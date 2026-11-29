@@ -40,12 +40,12 @@ func main() {
     res, err := s.Transaction.CreateAccountingTransaction(ctx, operations.CreateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("b51c5be6-b552-4531-a4b1-2faf1f6a92ac"),
+            ID: unifiedgosdk.Pointer("7bb0e91b-e47f-49f5-ad00-fce9c3b896bc"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("03746cd9-11ca-494f-aa55-be796af9e965"),
+                    ID: unifiedgosdk.Pointer("b64ebc69-2c13-40ad-a293-9cf082a8fef9"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -53,11 +53,12 @@ func main() {
                 },
             },
             Memo: unifiedgosdk.Pointer("withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676."),
+            ReconcileStatus: shared.ReconcileStatusCleared.ToPointer(),
             Status: shared.AccountingTransactionStatusPending.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T12:46:16.557Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T12:56:55.126Z"),
         },
         ConnectionID: "<id>",
     })
@@ -226,12 +227,12 @@ func main() {
     res, err := s.Transaction.PatchAccountingTransaction(ctx, operations.PatchAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("91be13ab-0485-4fe7-a00a-429c0d608f13"),
+            ID: unifiedgosdk.Pointer("015b953a-8e4a-4910-b67b-c89293e132c9"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("ef071f32-84c1-427d-a405-c7728060c83c"),
+                    ID: unifiedgosdk.Pointer("8f6d5027-51f5-4e77-b545-a279fdc1f0c2"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -239,11 +240,12 @@ func main() {
                 },
             },
             Memo: unifiedgosdk.Pointer("withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676."),
+            ReconcileStatus: shared.ReconcileStatusCleared.ToPointer(),
             Status: shared.AccountingTransactionStatusPending.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T12:46:16.557Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T12:56:55.126Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -359,12 +361,12 @@ func main() {
     res, err := s.Transaction.UpdateAccountingTransaction(ctx, operations.UpdateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("91be13ab-0485-4fe7-a00a-429c0d608f13"),
+            ID: unifiedgosdk.Pointer("015b953a-8e4a-4910-b67b-c89293e132c9"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("ef071f32-84c1-427d-a405-c7728060c83c"),
+                    ID: unifiedgosdk.Pointer("8f6d5027-51f5-4e77-b545-a279fdc1f0c2"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -372,11 +374,12 @@ func main() {
                 },
             },
             Memo: unifiedgosdk.Pointer("withdrawal confirmed at Doyle, White and Conroy for FJD 391.94, card ending in ****0497 associated with account ***6676."),
+            ReconcileStatus: shared.ReconcileStatusCleared.ToPointer(),
             Status: shared.AccountingTransactionStatusPending.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T12:46:16.557Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T12:56:55.126Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

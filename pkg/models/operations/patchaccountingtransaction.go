@@ -36,6 +36,7 @@ const (
 	PatchAccountingTransactionQueryParamFieldsExchangeRate    PatchAccountingTransactionQueryParamFields = "exchange_rate"
 	PatchAccountingTransactionQueryParamFieldsStatus          PatchAccountingTransactionQueryParamFields = "status"
 	PatchAccountingTransactionQueryParamFieldsMetadata        PatchAccountingTransactionQueryParamFields = "metadata"
+	PatchAccountingTransactionQueryParamFieldsReconcileStatus PatchAccountingTransactionQueryParamFields = "reconcile_status"
 	PatchAccountingTransactionQueryParamFieldsRaw             PatchAccountingTransactionQueryParamFields = "raw"
 )
 
@@ -70,6 +71,7 @@ func PatchAccountingTransactionQueryParamFieldsValues() []PatchAccountingTransac
 		PatchAccountingTransactionQueryParamFieldsExchangeRate,
 		PatchAccountingTransactionQueryParamFieldsStatus,
 		PatchAccountingTransactionQueryParamFieldsMetadata,
+		PatchAccountingTransactionQueryParamFieldsReconcileStatus,
 		PatchAccountingTransactionQueryParamFieldsRaw,
 	}
 }
@@ -126,6 +128,8 @@ func (e *PatchAccountingTransactionQueryParamFields) UnmarshalJSON(data []byte) 
 	case "status":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "reconcile_status":
 		fallthrough
 	case "raw":
 		*e = PatchAccountingTransactionQueryParamFields(v)

@@ -25,7 +25,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("431d14b1-6945-465e-92c5-4d9d4c75f6f0"),
+			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -38,7 +38,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T13:33:48.928Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
 		},
 		ConnectionID: "<id>",
 	})

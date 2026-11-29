@@ -7,6 +7,39 @@ import (
 	"time"
 )
 
+// ReconcileStatus - Bank reconciliation state of the transaction
+type ReconcileStatus string
+
+const (
+	ReconcileStatusUnreconciled ReconcileStatus = "UNRECONCILED"
+	ReconcileStatusCleared      ReconcileStatus = "CLEARED"
+	ReconcileStatusReconciled   ReconcileStatus = "RECONCILED"
+)
+
+func (e ReconcileStatus) ToPointer() *ReconcileStatus {
+	return &e
+}
+
+// ReconcileStatusValues returns every known ReconcileStatus value in schema order.
+func ReconcileStatusValues() []ReconcileStatus {
+	return []ReconcileStatus{
+		ReconcileStatusUnreconciled,
+		ReconcileStatusCleared,
+		ReconcileStatusReconciled,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ReconcileStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "UNRECONCILED", "CLEARED", "RECONCILED":
+			return true
+		}
+	}
+	return false
+}
+
 // AccountingTransactionStatus - Posting state of the transaction
 type AccountingTransactionStatus string
 
@@ -61,10 +94,12 @@ type AccountingTransaction struct {
 	PaymentMethod  *string                         `json:"payment_method,omitempty"`
 	PaymentTerms   *string                         `json:"payment_terms,omitempty"`
 	// (reference to TaskProject)
-	ProjectID      *string        `json:"project_id,omitempty"`
-	Raw            map[string]any `json:"raw,omitempty"`
-	Reference      *string        `json:"reference,omitempty"`
-	SplitAccountID *string        `json:"split_account_id,omitempty"`
+	ProjectID *string        `json:"project_id,omitempty"`
+	Raw       map[string]any `json:"raw,omitempty"`
+	// Bank reconciliation state of the transaction
+	ReconcileStatus *ReconcileStatus `json:"reconcile_status,omitempty"`
+	Reference       *string          `json:"reference,omitempty"`
+	SplitAccountID  *string          `json:"split_account_id,omitempty"`
 	// Posting state of the transaction
 	Status         *AccountingTransactionStatus `json:"status,omitempty"`
 	SubTotalAmount *float64                     `json:"sub_total_amount,omitempty"`
@@ -201,6 +236,13 @@ func (a *AccountingTransaction) GetRaw() map[string]any {
 		return nil
 	}
 	return a.Raw
+}
+
+func (a *AccountingTransaction) GetReconcileStatus() *ReconcileStatus {
+	if a == nil {
+		return nil
+	}
+	return a.ReconcileStatus
 }
 
 func (a *AccountingTransaction) GetReference() *string {

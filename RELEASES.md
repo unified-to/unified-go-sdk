@@ -5189,3 +5189,13 @@ Based on:
 - [go v0.39.32] .
 ### Releases
 - [Go v0.39.32] https://github.com/unified-to/unified-go-sdk/releases/tag/v0.39.32 - .
+
+## 2026-11-29 00:30:23
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.0 (2.969.4) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.39.33] .
+### Releases
+- [Go v0.39.33] https://github.com/unified-to/unified-go-sdk/releases/tag/v0.39.33 - .

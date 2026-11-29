@@ -39,4 +39,5 @@ value := operations.CreateAccountingTransactionQueryParamFieldsID
 | `CreateAccountingTransactionQueryParamFieldsExchangeRate`    | exchange_rate                                                |
 | `CreateAccountingTransactionQueryParamFieldsStatus`          | status                                                       |
 | `CreateAccountingTransactionQueryParamFieldsMetadata`        | metadata                                                     |
+| `CreateAccountingTransactionQueryParamFieldsReconcileStatus` | reconcile_status                                             |
 | `CreateAccountingTransactionQueryParamFieldsRaw`             | raw                                                          |

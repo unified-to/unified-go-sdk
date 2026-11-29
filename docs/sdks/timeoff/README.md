@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeoff.CreateHrisTimeoff(ctx, operations.CreateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-26T06:21:31.472Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-26T08:12:38.117Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -53,16 +53,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-01-22T01:43:04.656Z"),
-            ID: unifiedgosdk.Pointer("58746713-93e0-4577-a472-1b53efd62764"),
+            EndAt: types.MustNewTimeFromString("2025-01-22T17:21:14.399Z"),
+            ID: unifiedgosdk.Pointer("6653079f-b5a6-4517-a564-319069b3e590"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-19T05:25:55.316Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-19T14:41:23.983Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-18T14:02:05.233Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-18T17:44:09.407Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -231,7 +231,7 @@ func main() {
 
     res, err := s.Timeoff.PatchHrisTimeoff(ctx, operations.PatchHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-26T06:21:31.472Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-26T08:12:38.118Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -245,16 +245,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-01-22T01:43:04.663Z"),
-            ID: unifiedgosdk.Pointer("8c1c7315-c13a-47d6-88d5-f8cfbb99e736"),
+            EndAt: types.MustNewTimeFromString("2025-01-22T17:21:14.409Z"),
+            ID: unifiedgosdk.Pointer("167fb7e0-44db-4baa-922d-9d0508a5bdb3"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-19T05:25:55.320Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-19T14:41:23.989Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-18T14:02:05.234Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-18T17:44:09.409Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -370,7 +370,7 @@ func main() {
 
     res, err := s.Timeoff.UpdateHrisTimeoff(ctx, operations.UpdateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-26T06:21:31.472Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-26T08:12:38.118Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -384,16 +384,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-01-22T01:43:04.663Z"),
-            ID: unifiedgosdk.Pointer("8c1c7315-c13a-47d6-88d5-f8cfbb99e736"),
+            EndAt: types.MustNewTimeFromString("2025-01-22T17:21:14.409Z"),
+            ID: unifiedgosdk.Pointer("167fb7e0-44db-4baa-922d-9d0508a5bdb3"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-19T05:25:55.320Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-19T14:41:23.989Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-18T14:02:05.234Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-18T17:44:09.409Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",

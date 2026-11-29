@@ -42,7 +42,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("dab4eb9c-b410-4c82-b1af-e8a140a5fe6c"),
+            ID: unifiedgosdk.Pointer("af684862-73f8-4c0a-852c-87d7d43d725f"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "healthcare_document",
@@ -52,7 +52,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-18T04:24:10.347Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-18T21:52:46.816Z"),
         },
         ConnectionID: "<id>",
     })
@@ -276,7 +276,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("0b948f5b-d14b-48c3-9db2-a21359b30eb7"),
+            ID: unifiedgosdk.Pointer("6190c15f-6c74-4648-9955-067a5a15222e"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "healthcare_document",
@@ -286,7 +286,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-18T04:24:10.350Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-18T21:52:46.821Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -403,7 +403,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("0b948f5b-d14b-48c3-9db2-a21359b30eb7"),
+            ID: unifiedgosdk.Pointer("6190c15f-6c74-4648-9955-067a5a15222e"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "healthcare_document",
@@ -413,7 +413,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-18T04:24:10.350Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-18T21:52:46.821Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -39,4 +39,5 @@ value := operations.PatchAccountingTransactionQueryParamFieldsID
 | `PatchAccountingTransactionQueryParamFieldsExchangeRate`    | exchange_rate                                               |
 | `PatchAccountingTransactionQueryParamFieldsStatus`          | status                                                      |
 | `PatchAccountingTransactionQueryParamFieldsMetadata`        | metadata                                                    |
+| `PatchAccountingTransactionQueryParamFieldsReconcileStatus` | reconcile_status                                            |
 | `PatchAccountingTransactionQueryParamFieldsRaw`             | raw                                                         |
