@@ -7,25 +7,31 @@
 * [CreatePaymentLink](#createpaymentlink) - Create a link
 * [CreatePaymentPayment](#createpaymentpayment) - Create a payment
 * [CreatePaymentSubscription](#createpaymentsubscription) - Create a subscription
+* [CreatePropertyPayment](#createpropertypayment) - Create a payment
 * [GetPaymentLink](#getpaymentlink) - Retrieve a link
 * [GetPaymentPayment](#getpaymentpayment) - Retrieve a payment
 * [GetPaymentPayout](#getpaymentpayout) - Retrieve a payout
 * [GetPaymentRefund](#getpaymentrefund) - Retrieve a refund
 * [GetPaymentSubscription](#getpaymentsubscription) - Retrieve a subscription
+* [GetPropertyPayment](#getpropertypayment) - Retrieve a payment
 * [ListPaymentLinks](#listpaymentlinks) - List all links
 * [ListPaymentPayments](#listpaymentpayments) - List all payments
 * [ListPaymentPayouts](#listpaymentpayouts) - List all payouts
 * [ListPaymentRefunds](#listpaymentrefunds) - List all refunds
 * [ListPaymentSubscriptions](#listpaymentsubscriptions) - List all subscriptions
+* [ListPropertyPayments](#listpropertypayments) - List all payments
 * [PatchPaymentLink](#patchpaymentlink) - Update a link
 * [PatchPaymentPayment](#patchpaymentpayment) - Update a payment
 * [PatchPaymentSubscription](#patchpaymentsubscription) - Update a subscription
+* [PatchPropertyPayment](#patchpropertypayment) - Update a payment
 * [RemovePaymentLink](#removepaymentlink) - Remove a link
 * [RemovePaymentPayment](#removepaymentpayment) - Remove a payment
 * [RemovePaymentSubscription](#removepaymentsubscription) - Remove a subscription
+* [RemovePropertyPayment](#removepropertypayment) - Remove a payment
 * [UpdatePaymentLink](#updatepaymentlink) - Update a link
 * [UpdatePaymentPayment](#updatepaymentpayment) - Update a payment
 * [UpdatePaymentSubscription](#updatepaymentsubscription) - Update a subscription
+* [UpdatePropertyPayment](#updatepropertypayment) - Update a payment
 
 ## CreatePaymentLink
 
@@ -62,13 +68,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("79ce1506-db3e-4230-a807-ec9571751c04"),
+            ID: unifiedgosdk.Pointer("e61766e7-e105-46fa-afff-4ad949ee46e9"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("006e4591-e024-46be-803c-8a5d163a8da7"),
+                    ID: unifiedgosdk.Pointer("a685e242-2d9d-461f-8684-aecb4873d89b"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -80,7 +86,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("624557e0-e45c-4315-9352-ce607ed4aa53"),
+                    ID: unifiedgosdk.Pointer("4d66535b-a7d3-4314-9527-51fb1c13a944"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -92,7 +98,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("02084da2-945e-4222-b06e-10b93e321d43"),
+                    ID: unifiedgosdk.Pointer("a959035c-9dc7-4cfd-8213-c2b1061d5296"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -105,8 +111,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-23T07:34:45.079Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/79ce1506-db3e-4230-a807-ec9571751c04"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-23T19:32:43.608Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/e61766e7-e105-46fa-afff-4ad949ee46e9"),
         },
         ConnectionID: "<id>",
     })
@@ -172,7 +178,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-10T00:19:42.086Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             FeeAmount: unifiedgosdk.Pointer[float64](2055.82),
-            ID: unifiedgosdk.Pointer("70288823-6e00-48a3-93f8-26a836eea808"),
+            ID: unifiedgosdk.Pointer("64ee4f06-bc83-4c4e-9ddf-85671103f6c6"),
             Metadata: []shared.PaymentMetadata{},
             NetAmount: unifiedgosdk.Pointer[float64](68824.18),
             Notes: unifiedgosdk.Pointer("Auctus patruus causa vulnus decet thymum curvo eligendi."),
@@ -184,7 +190,7 @@ func main() {
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](70880.0),
             Type: shared.PaymentPaymentTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-07T07:14:01.653Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-08T19:45:34.325Z"),
         },
         ConnectionID: "<id>",
     })
@@ -249,7 +255,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("3c35122a-fea4-4a5d-8f4f-bb499ee883af"),
+            ID: unifiedgosdk.Pointer("8d9cbc2b-f5de-4b0a-8890-5a25f039c3fc"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -258,7 +264,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-09T03:35:06.907Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-09T09:08:59.898Z"),
         },
         ConnectionID: "<id>",
     })
@@ -282,6 +288,74 @@ func main() {
 ### Response
 
 **[*operations.CreatePaymentSubscriptionResponse](../../pkg/models/operations/createpaymentsubscriptionresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## CreatePropertyPayment
+
+Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createPropertyPayment" method="post" path="/property/{connection_id}/payment" example="property_payment" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Payment.CreatePropertyPayment(ctx, operations.CreatePropertyPaymentRequest{
+        PropertyPayment: shared.PropertyPayment{
+            CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
+            Currency: unifiedgosdk.Pointer("USD"),
+            ID: unifiedgosdk.Pointer("eca574c7-cb58-4332-9477-6642ae4b3957"),
+            Metadata: []shared.PropertyMetadata{},
+            Method: shared.MethodDebitCard.ToPointer(),
+            Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
+            PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
+            Status: shared.PropertyPaymentStatusOther.ToPointer(),
+            TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-21T09:27:28.697Z"),
+        },
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyPayment != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.CreatePropertyPaymentRequest](../../pkg/models/operations/createpropertypaymentrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                                           | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.CreatePropertyPaymentResponse](../../pkg/models/operations/createpropertypaymentresponse.md), error**
 
 ### Errors
 
@@ -564,6 +638,61 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## GetPropertyPayment
+
+Retrieves a single PropertyPayment by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getPropertyPayment" method="get" path="/property/{connection_id}/payment/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Payment.GetPropertyPayment(ctx, operations.GetPropertyPaymentRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyPayment != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `request`                                                                                        | [operations.GetPropertyPaymentRequest](../../pkg/models/operations/getpropertypaymentrequest.md) | :heavy_check_mark:                                                                               | The request object to use for the request.                                                       |
+| `opts`                                                                                           | [][operations.Option](../../pkg/models/operations/option.md)                                     | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.GetPropertyPaymentResponse](../../pkg/models/operations/getpropertypaymentresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## ListPaymentLinks
 
 Returns a list of PaymentLinks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -834,6 +963,60 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## ListPropertyPayments
+
+Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listPropertyPayments" method="get" path="/property/{connection_id}/payment" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Payment.ListPropertyPayments(ctx, operations.ListPropertyPaymentsRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyPayments != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `request`                                                                                            | [operations.ListPropertyPaymentsRequest](../../pkg/models/operations/listpropertypaymentsrequest.md) | :heavy_check_mark:                                                                                   | The request object to use for the request.                                                           |
+| `opts`                                                                                               | [][operations.Option](../../pkg/models/operations/option.md)                                         | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
+
+### Response
+
+**[*operations.ListPropertyPaymentsResponse](../../pkg/models/operations/listpropertypaymentsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## PatchPaymentLink
 
 Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
@@ -869,13 +1052,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("e32cef24-2d4c-44cb-83c5-be65f1cb026c"),
+            ID: unifiedgosdk.Pointer("90787f99-50fa-488b-9ed4-f84d7c530243"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("83c2215d-a235-4c71-a10a-63da555cd2c8"),
+                    ID: unifiedgosdk.Pointer("cadc94c7-637a-41ec-b158-c04822aed937"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -887,7 +1070,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("4fc074c7-28c2-481b-a4e9-bde89d13d02f"),
+                    ID: unifiedgosdk.Pointer("ac4c2f8e-4d0a-4c09-92be-c6cd92f1212a"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -899,7 +1082,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("4afe5e28-8f00-400c-9c16-88effcae48f2"),
+                    ID: unifiedgosdk.Pointer("50bdaf7a-3c62-4c50-b47b-a04aa1e8d673"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -912,8 +1095,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-23T07:34:45.085Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/e32cef24-2d4c-44cb-83c5-be65f1cb026c"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-23T19:32:43.615Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/90787f99-50fa-488b-9ed4-f84d7c530243"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -980,7 +1163,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-10T00:19:42.086Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             FeeAmount: unifiedgosdk.Pointer[float64](2055.82),
-            ID: unifiedgosdk.Pointer("c8453553-37d9-46cd-a6ce-79f23b514f40"),
+            ID: unifiedgosdk.Pointer("049e4a1f-9f0f-4fdf-b8c0-681bc3887603"),
             Metadata: []shared.PaymentMetadata{},
             NetAmount: unifiedgosdk.Pointer[float64](68824.18),
             Notes: unifiedgosdk.Pointer("Auctus patruus causa vulnus decet thymum curvo eligendi."),
@@ -992,7 +1175,7 @@ func main() {
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](70880.0),
             Type: shared.PaymentPaymentTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-07T07:14:01.676Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-08T19:45:34.350Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1058,7 +1241,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("09741da3-25f5-4447-b787-caeea52bf250"),
+            ID: unifiedgosdk.Pointer("d65e4fb7-4921-412c-8c95-6ef8d4fa58b5"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -1067,7 +1250,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-09T03:35:06.910Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-09T09:08:59.901Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1092,6 +1275,75 @@ func main() {
 ### Response
 
 **[*operations.PatchPaymentSubscriptionResponse](../../pkg/models/operations/patchpaymentsubscriptionresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## PatchPropertyPayment
+
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patchPropertyPayment" method="patch" path="/property/{connection_id}/payment/{id}" example="property_payment" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Payment.PatchPropertyPayment(ctx, operations.PatchPropertyPaymentRequest{
+        PropertyPayment: shared.PropertyPayment{
+            CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
+            Currency: unifiedgosdk.Pointer("USD"),
+            ID: unifiedgosdk.Pointer("7c9ffb77-1b55-4b07-8a0f-cfa79249c938"),
+            Metadata: []shared.PropertyMetadata{},
+            Method: shared.MethodDebitCard.ToPointer(),
+            Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
+            PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
+            Status: shared.PropertyPaymentStatusOther.ToPointer(),
+            TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-21T09:27:28.699Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyPayment != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `request`                                                                                            | [operations.PatchPropertyPaymentRequest](../../pkg/models/operations/patchpropertypaymentrequest.md) | :heavy_check_mark:                                                                                   | The request object to use for the request.                                                           |
+| `opts`                                                                                               | [][operations.Option](../../pkg/models/operations/option.md)                                         | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
+
+### Response
+
+**[*operations.PatchPropertyPaymentResponse](../../pkg/models/operations/patchpropertypaymentresponse.md), error**
 
 ### Errors
 
@@ -1264,6 +1516,61 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## RemovePropertyPayment
+
+Deletes the PropertyPayment identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="removePropertyPayment" method="delete" path="/property/{connection_id}/payment/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Payment.RemovePropertyPayment(ctx, operations.RemovePropertyPaymentRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.RemovePropertyPaymentRequest](../../pkg/models/operations/removepropertypaymentrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                                           | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.RemovePropertyPaymentResponse](../../pkg/models/operations/removepropertypaymentresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## UpdatePaymentLink
 
 Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
@@ -1299,13 +1606,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("e32cef24-2d4c-44cb-83c5-be65f1cb026c"),
+            ID: unifiedgosdk.Pointer("90787f99-50fa-488b-9ed4-f84d7c530243"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("83c2215d-a235-4c71-a10a-63da555cd2c8"),
+                    ID: unifiedgosdk.Pointer("cadc94c7-637a-41ec-b158-c04822aed937"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -1317,7 +1624,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("4fc074c7-28c2-481b-a4e9-bde89d13d02f"),
+                    ID: unifiedgosdk.Pointer("ac4c2f8e-4d0a-4c09-92be-c6cd92f1212a"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -1329,7 +1636,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("4afe5e28-8f00-400c-9c16-88effcae48f2"),
+                    ID: unifiedgosdk.Pointer("50bdaf7a-3c62-4c50-b47b-a04aa1e8d673"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -1342,8 +1649,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-23T07:34:45.085Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/e32cef24-2d4c-44cb-83c5-be65f1cb026c"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-23T19:32:43.615Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/90787f99-50fa-488b-9ed4-f84d7c530243"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1410,7 +1717,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-10T00:19:42.086Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             FeeAmount: unifiedgosdk.Pointer[float64](2055.82),
-            ID: unifiedgosdk.Pointer("c8453553-37d9-46cd-a6ce-79f23b514f40"),
+            ID: unifiedgosdk.Pointer("049e4a1f-9f0f-4fdf-b8c0-681bc3887603"),
             Metadata: []shared.PaymentMetadata{},
             NetAmount: unifiedgosdk.Pointer[float64](68824.18),
             Notes: unifiedgosdk.Pointer("Auctus patruus causa vulnus decet thymum curvo eligendi."),
@@ -1422,7 +1729,7 @@ func main() {
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](70880.0),
             Type: shared.PaymentPaymentTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-07T07:14:01.676Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-08T19:45:34.350Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1488,7 +1795,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("09741da3-25f5-4447-b787-caeea52bf250"),
+            ID: unifiedgosdk.Pointer("d65e4fb7-4921-412c-8c95-6ef8d4fa58b5"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -1497,7 +1804,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-09T03:35:06.910Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-09T09:08:59.901Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1522,6 +1829,75 @@ func main() {
 ### Response
 
 **[*operations.UpdatePaymentSubscriptionResponse](../../pkg/models/operations/updatepaymentsubscriptionresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## UpdatePropertyPayment
+
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updatePropertyPayment" method="put" path="/property/{connection_id}/payment/{id}" example="property_payment" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Payment.UpdatePropertyPayment(ctx, operations.UpdatePropertyPaymentRequest{
+        PropertyPayment: shared.PropertyPayment{
+            CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
+            Currency: unifiedgosdk.Pointer("USD"),
+            ID: unifiedgosdk.Pointer("7c9ffb77-1b55-4b07-8a0f-cfa79249c938"),
+            Metadata: []shared.PropertyMetadata{},
+            Method: shared.MethodDebitCard.ToPointer(),
+            Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
+            PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
+            Status: shared.PropertyPaymentStatusOther.ToPointer(),
+            TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-21T09:27:28.699Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyPayment != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.UpdatePropertyPaymentRequest](../../pkg/models/operations/updatepropertypaymentrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                                           | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.UpdatePropertyPaymentResponse](../../pkg/models/operations/updatepropertypaymentresponse.md), error**
 
 ### Errors
 

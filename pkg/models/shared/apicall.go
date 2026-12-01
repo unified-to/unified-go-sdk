@@ -7,6 +7,45 @@ import (
 	"time"
 )
 
+// AuthMethod - How the call was authenticated
+type AuthMethod string
+
+const (
+	AuthMethodSession            AuthMethod = "session"
+	AuthMethodEnterpriseManaged  AuthMethod = "enterprise_managed"
+	AuthMethodServiceKey         AuthMethod = "service_key"
+	AuthMethodAPIKey             AuthMethod = "api_key"
+	AuthMethodLegacyAPIKey       AuthMethod = "legacy_api_key"
+	AuthMethodMcpConnectionToken AuthMethod = "mcp_connection_token"
+)
+
+func (e AuthMethod) ToPointer() *AuthMethod {
+	return &e
+}
+
+// AuthMethodValues returns every known AuthMethod value in schema order.
+func AuthMethodValues() []AuthMethod {
+	return []AuthMethod{
+		AuthMethodSession,
+		AuthMethodEnterpriseManaged,
+		AuthMethodServiceKey,
+		AuthMethodAPIKey,
+		AuthMethodLegacyAPIKey,
+		AuthMethodMcpConnectionToken,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AuthMethod) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "session", "enterprise_managed", "service_key", "api_key", "legacy_api_key", "mcp_connection_token":
+			return true
+		}
+	}
+	return false
+}
+
 // APICallType - The type of API Call being logged
 type APICallType string
 
@@ -43,7 +82,9 @@ func (e *APICallType) IsExact() bool {
 }
 
 type APICall struct {
-	ConnectionID *string `json:"connection_id,omitempty"`
+	// How the call was authenticated
+	AuthMethod   *AuthMethod `json:"auth_method,omitempty"`
+	ConnectionID *string     `json:"connection_id,omitempty"`
 	// The date that this object was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt          *time.Time `json:"created_at,omitempty"`
 	EndapiResponseTime *float64   `json:"endapi_response_time,omitempty"`
@@ -58,7 +99,9 @@ type APICall struct {
 	IntegrationType string  `json:"integration_type"`
 	IPAddress       *string `json:"ip_address,omitempty"`
 	IsBillable      *bool   `json:"is_billable,omitempty"`
-	Method          string  `json:"method"`
+	// The ID of the API key that made this call (never the key itself)
+	KeyID  *string `json:"key_id,omitempty"`
+	Method string  `json:"method"`
 	// The called name of the API method
 	Name string `json:"name"`
 	// The called API method's HTTP verb and route path (PUT /crm/{integration}/deak/{id})
@@ -73,7 +116,9 @@ type APICall struct {
 	Type                APICallType `json:"type"`
 	UnifiedResponseTime *float64    `json:"unified_response_time,omitempty"`
 	UserAgent           *string     `json:"user_agent,omitempty"`
-	WebhookID           *string     `json:"webhook_id,omitempty"`
+	// The workspace user ID for the caller when known (omitted for service keys) (reference to HrisEmployee)
+	UserID    *string `json:"user_id,omitempty"`
+	WebhookID *string `json:"webhook_id,omitempty"`
 	// (reference to KmsSpace)
 	WorkspaceID *string `json:"workspace_id,omitempty"`
 }
@@ -87,6 +132,13 @@ func (a *APICall) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *APICall) GetAuthMethod() *AuthMethod {
+	if a == nil {
+		return nil
+	}
+	return a.AuthMethod
 }
 
 func (a *APICall) GetConnectionID() *string {
@@ -159,6 +211,13 @@ func (a *APICall) GetIsBillable() *bool {
 	return a.IsBillable
 }
 
+func (a *APICall) GetKeyID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.KeyID
+}
+
 func (a *APICall) GetMethod() string {
 	if a == nil {
 		return ""
@@ -220,6 +279,13 @@ func (a *APICall) GetUserAgent() *string {
 		return nil
 	}
 	return a.UserAgent
+}
+
+func (a *APICall) GetUserID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.UserID
 }
 
 func (a *APICall) GetWebhookID() *string {

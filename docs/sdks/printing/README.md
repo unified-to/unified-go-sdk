@@ -50,7 +50,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-22T04:25:39.825Z"),
             Dpi: unifiedgosdk.Pointer[float64](300.0),
             Height: unifiedgosdk.Pointer[float64](5400.0),
-            ID: unifiedgosdk.Pointer("df59c241-7d9e-4137-b6fe-3ca40cb5eb15"),
+            ID: unifiedgosdk.Pointer("d2a0ba33-2105-428f-824d-63273d04c296"),
             Metadata: []shared.PrintingMetadata{},
             MimeType: unifiedgosdk.Pointer("image/jpeg"),
             Name: unifiedgosdk.Pointer("blond-ecliptic.jpg"),
@@ -121,7 +121,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("d408a3fb-9b8d-482b-a17f-0d8e5007dbe5"),
+            ID: unifiedgosdk.Pointer("01229018-5e6a-418a-8b9e-03f2617ead20"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -171,7 +171,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-24T21:19:06.225Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-26T01:58:47.343Z"),
         },
         ConnectionID: "<id>",
     })
@@ -233,7 +233,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-02T03:42:06.944Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("180a7576-d2c3-44f7-819d-2a1e25687443"),
+            ID: unifiedgosdk.Pointer("5cca2813-47da-43c2-9704-86eaddc7075b"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -799,7 +799,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("63756896-fd02-4b39-874e-3142512c5d03"),
+            ID: unifiedgosdk.Pointer("7c2f8c73-c865-4fdd-8013-c1f975ea0bc8"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -849,7 +849,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-24T21:19:06.237Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-26T01:58:47.372Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -967,7 +967,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("63756896-fd02-4b39-874e-3142512c5d03"),
+            ID: unifiedgosdk.Pointer("7c2f8c73-c865-4fdd-8013-c1f975ea0bc8"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -1017,7 +1017,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-24T21:19:06.237Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-26T01:58:47.372Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

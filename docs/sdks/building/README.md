@@ -1,0 +1,463 @@
+# Building
+
+## Overview
+
+### Available Operations
+
+* [CreatePropertyBuilding](#createpropertybuilding) - Create a building
+* [GetPropertyBuilding](#getpropertybuilding) - Retrieve a building
+* [ListPropertyBuildings](#listpropertybuildings) - List all buildings
+* [PatchPropertyBuilding](#patchpropertybuilding) - Update a building
+* [RemovePropertyBuilding](#removepropertybuilding) - Remove a building
+* [UpdatePropertyBuilding](#updatepropertybuilding) - Update a building
+
+## CreatePropertyBuilding
+
+Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createPropertyBuilding" method="post" path="/property/{connection_id}/building" example="property_building" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Building.CreatePropertyBuilding(ctx, operations.CreatePropertyBuildingRequest{
+        PropertyBuilding: shared.PropertyBuilding{
+            Address: &shared.PropertyPropertyBuildingAddress{
+                Address1: unifiedgosdk.Pointer("29067 West Street"),
+                City: unifiedgosdk.Pointer("West Noemy"),
+                Country: unifiedgosdk.Pointer("United States"),
+                CountryCode: unifiedgosdk.Pointer("US"),
+                PostalCode: unifiedgosdk.Pointer("72912-3359"),
+                Region: unifiedgosdk.Pointer("Arkansas"),
+                RegionCode: unifiedgosdk.Pointer("NJ"),
+            },
+            CreatedAt: types.MustNewTimeFromString("2023-05-07T18:53:59.761Z"),
+            Description: unifiedgosdk.Pointer("Auctus asporto deserunt uredo vae adsidue mollitia laboriosam temeritas cerno. Venustas maiores consectetur. Cito somnus provident."),
+            Emails: []shared.PropertyEmail{
+                shared.PropertyEmail{
+                    Email: "Nathan_Walter@gmail.com",
+                    Type: shared.PropertyEmailTypeWork.ToPointer(),
+                },
+            },
+            ID: unifiedgosdk.Pointer("f83d402e-db17-4427-ba77-584bdbdf0423"),
+            ImageUrls: []string{
+                "https://picsum.photos/seed/iKwTH/3933/54",
+            },
+            IsActive: unifiedgosdk.Pointer(false),
+            Latitude: unifiedgosdk.Pointer[float64](-57.9167),
+            Longitude: unifiedgosdk.Pointer[float64](167.1389),
+            Metadata: []shared.PropertyMetadata{},
+            Name: unifiedgosdk.Pointer("Murphy Ways Lofts"),
+            Telephones: []shared.PropertyTelephone{
+                shared.PropertyTelephone{
+                    Telephone: "+19309710348",
+                    Type: shared.PropertyTelephoneTypeWork.ToPointer(),
+                },
+            },
+            Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
+            Type: shared.PropertyBuildingTypeStudent.ToPointer(),
+            UnitCount: unifiedgosdk.Pointer[float64](132.0),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-16T22:18:19.789Z"),
+            YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
+        },
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyBuilding != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.CreatePropertyBuildingRequest](../../pkg/models/operations/createpropertybuildingrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                                             | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.CreatePropertyBuildingResponse](../../pkg/models/operations/createpropertybuildingresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## GetPropertyBuilding
+
+Retrieves a single PropertyBuilding by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getPropertyBuilding" method="get" path="/property/{connection_id}/building/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Building.GetPropertyBuilding(ctx, operations.GetPropertyBuildingRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyBuilding != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `request`                                                                                          | [operations.GetPropertyBuildingRequest](../../pkg/models/operations/getpropertybuildingrequest.md) | :heavy_check_mark:                                                                                 | The request object to use for the request.                                                         |
+| `opts`                                                                                             | [][operations.Option](../../pkg/models/operations/option.md)                                       | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.GetPropertyBuildingResponse](../../pkg/models/operations/getpropertybuildingresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ListPropertyBuildings
+
+Returns a list of PropertyBuildings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listPropertyBuildings" method="get" path="/property/{connection_id}/building" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Building.ListPropertyBuildings(ctx, operations.ListPropertyBuildingsRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyBuildings != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.ListPropertyBuildingsRequest](../../pkg/models/operations/listpropertybuildingsrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                                           | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.ListPropertyBuildingsResponse](../../pkg/models/operations/listpropertybuildingsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## PatchPropertyBuilding
+
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patchPropertyBuilding" method="patch" path="/property/{connection_id}/building/{id}" example="property_building" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Building.PatchPropertyBuilding(ctx, operations.PatchPropertyBuildingRequest{
+        PropertyBuilding: shared.PropertyBuilding{
+            Address: &shared.PropertyPropertyBuildingAddress{
+                Address1: unifiedgosdk.Pointer("29067 West Street"),
+                City: unifiedgosdk.Pointer("West Noemy"),
+                Country: unifiedgosdk.Pointer("United States"),
+                CountryCode: unifiedgosdk.Pointer("US"),
+                PostalCode: unifiedgosdk.Pointer("72912-3359"),
+                Region: unifiedgosdk.Pointer("Arkansas"),
+                RegionCode: unifiedgosdk.Pointer("NJ"),
+            },
+            CreatedAt: types.MustNewTimeFromString("2023-05-07T18:53:59.761Z"),
+            Description: unifiedgosdk.Pointer("Auctus asporto deserunt uredo vae adsidue mollitia laboriosam temeritas cerno. Venustas maiores consectetur. Cito somnus provident."),
+            Emails: []shared.PropertyEmail{
+                shared.PropertyEmail{
+                    Email: "Nathan_Walter@gmail.com",
+                    Type: shared.PropertyEmailTypeWork.ToPointer(),
+                },
+            },
+            ID: unifiedgosdk.Pointer("8f66f288-e021-471a-ac22-23905d9ede6e"),
+            ImageUrls: []string{
+                "https://picsum.photos/seed/iKwTH/3933/54",
+            },
+            IsActive: unifiedgosdk.Pointer(false),
+            Latitude: unifiedgosdk.Pointer[float64](-57.9167),
+            Longitude: unifiedgosdk.Pointer[float64](167.1389),
+            Metadata: []shared.PropertyMetadata{},
+            Name: unifiedgosdk.Pointer("Murphy Ways Lofts"),
+            Telephones: []shared.PropertyTelephone{
+                shared.PropertyTelephone{
+                    Telephone: "+19309710348",
+                    Type: shared.PropertyTelephoneTypeWork.ToPointer(),
+                },
+            },
+            Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
+            Type: shared.PropertyBuildingTypeStudent.ToPointer(),
+            UnitCount: unifiedgosdk.Pointer[float64](132.0),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-16T22:18:19.816Z"),
+            YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyBuilding != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.PatchPropertyBuildingRequest](../../pkg/models/operations/patchpropertybuildingrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                                           | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.PatchPropertyBuildingResponse](../../pkg/models/operations/patchpropertybuildingresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## RemovePropertyBuilding
+
+Deletes the PropertyBuilding identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="removePropertyBuilding" method="delete" path="/property/{connection_id}/building/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Building.RemovePropertyBuilding(ctx, operations.RemovePropertyBuildingRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.RemovePropertyBuildingRequest](../../pkg/models/operations/removepropertybuildingrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                                             | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.RemovePropertyBuildingResponse](../../pkg/models/operations/removepropertybuildingresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## UpdatePropertyBuilding
+
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updatePropertyBuilding" method="put" path="/property/{connection_id}/building/{id}" example="property_building" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Building.UpdatePropertyBuilding(ctx, operations.UpdatePropertyBuildingRequest{
+        PropertyBuilding: shared.PropertyBuilding{
+            Address: &shared.PropertyPropertyBuildingAddress{
+                Address1: unifiedgosdk.Pointer("29067 West Street"),
+                City: unifiedgosdk.Pointer("West Noemy"),
+                Country: unifiedgosdk.Pointer("United States"),
+                CountryCode: unifiedgosdk.Pointer("US"),
+                PostalCode: unifiedgosdk.Pointer("72912-3359"),
+                Region: unifiedgosdk.Pointer("Arkansas"),
+                RegionCode: unifiedgosdk.Pointer("NJ"),
+            },
+            CreatedAt: types.MustNewTimeFromString("2023-05-07T18:53:59.761Z"),
+            Description: unifiedgosdk.Pointer("Auctus asporto deserunt uredo vae adsidue mollitia laboriosam temeritas cerno. Venustas maiores consectetur. Cito somnus provident."),
+            Emails: []shared.PropertyEmail{
+                shared.PropertyEmail{
+                    Email: "Nathan_Walter@gmail.com",
+                    Type: shared.PropertyEmailTypeWork.ToPointer(),
+                },
+            },
+            ID: unifiedgosdk.Pointer("8f66f288-e021-471a-ac22-23905d9ede6e"),
+            ImageUrls: []string{
+                "https://picsum.photos/seed/iKwTH/3933/54",
+            },
+            IsActive: unifiedgosdk.Pointer(false),
+            Latitude: unifiedgosdk.Pointer[float64](-57.9167),
+            Longitude: unifiedgosdk.Pointer[float64](167.1389),
+            Metadata: []shared.PropertyMetadata{},
+            Name: unifiedgosdk.Pointer("Murphy Ways Lofts"),
+            Telephones: []shared.PropertyTelephone{
+                shared.PropertyTelephone{
+                    Telephone: "+19309710348",
+                    Type: shared.PropertyTelephoneTypeWork.ToPointer(),
+                },
+            },
+            Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
+            Type: shared.PropertyBuildingTypeStudent.ToPointer(),
+            UnitCount: unifiedgosdk.Pointer[float64](132.0),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-16T22:18:19.816Z"),
+            YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyBuilding != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.UpdatePropertyBuildingRequest](../../pkg/models/operations/updatepropertybuildingrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                                             | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.UpdatePropertyBuildingResponse](../../pkg/models/operations/updatepropertybuildingresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |

@@ -257,6 +257,14 @@ custom := shared.WebhookObjectType("custom_value")
 | `WebhookObjectTypePropertyQuote`                 | property_quote                                   |
 | `WebhookObjectTypePropertyReview`                | property_review                                  |
 | `WebhookObjectTypePropertyConversation`          | property_conversation                            |
+| `WebhookObjectTypePropertyBuilding`              | property_building                                |
+| `WebhookObjectTypePropertyUnit`                  | property_unit                                    |
+| `WebhookObjectTypePropertyResident`              | property_resident                                |
+| `WebhookObjectTypePropertyLease`                 | property_lease                                   |
+| `WebhookObjectTypePropertyCharge`                | property_charge                                  |
+| `WebhookObjectTypePropertyPayment`               | property_payment                                 |
+| `WebhookObjectTypePropertyWorkorder`             | property_workorder                               |
+| `WebhookObjectTypePropertyProspect`              | property_prospect                                |
 | `WebhookObjectTypePlmPart`                       | plm_part                                         |
 | `WebhookObjectTypePlmBomline`                    | plm_bomline                                      |
 | `WebhookObjectTypePlmDocument`                   | plm_document                                     |

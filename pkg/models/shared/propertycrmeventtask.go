@@ -7,29 +7,29 @@ import (
 	"time"
 )
 
-type Priority string
+type PropertyCrmEventTaskPriority string
 
 const (
-	PriorityHigh   Priority = "HIGH"
-	PriorityMedium Priority = "MEDIUM"
-	PriorityLow    Priority = "LOW"
+	PropertyCrmEventTaskPriorityHigh   PropertyCrmEventTaskPriority = "HIGH"
+	PropertyCrmEventTaskPriorityMedium PropertyCrmEventTaskPriority = "MEDIUM"
+	PropertyCrmEventTaskPriorityLow    PropertyCrmEventTaskPriority = "LOW"
 )
 
-func (e Priority) ToPointer() *Priority {
+func (e PropertyCrmEventTaskPriority) ToPointer() *PropertyCrmEventTaskPriority {
 	return &e
 }
 
-// PriorityValues returns every known Priority value in schema order.
-func PriorityValues() []Priority {
-	return []Priority{
-		PriorityHigh,
-		PriorityMedium,
-		PriorityLow,
+// PropertyCrmEventTaskPriorityValues returns every known PropertyCrmEventTaskPriority value in schema order.
+func PropertyCrmEventTaskPriorityValues() []PropertyCrmEventTaskPriority {
+	return []PropertyCrmEventTaskPriority{
+		PropertyCrmEventTaskPriorityHigh,
+		PropertyCrmEventTaskPriorityMedium,
+		PropertyCrmEventTaskPriorityLow,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Priority) IsExact() bool {
+func (e *PropertyCrmEventTaskPriority) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "HIGH", "MEDIUM", "LOW":
@@ -81,8 +81,8 @@ type PropertyCrmEventTask struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	DueAt *time.Time `json:"due_at,omitempty"`
 	// The event task's nametitle/subject
-	Name     *string   `json:"name,omitempty"`
-	Priority *Priority `json:"priority,omitempty"`
+	Name     *string                       `json:"name,omitempty"`
+	Priority *PropertyCrmEventTaskPriority `json:"priority,omitempty"`
 	// The event task's status
 	Status *PropertyCrmEventTaskStatus `json:"status,omitempty"`
 }
@@ -119,7 +119,7 @@ func (p *PropertyCrmEventTask) GetName() *string {
 	return p.Name
 }
 
-func (p *PropertyCrmEventTask) GetPriority() *Priority {
+func (p *PropertyCrmEventTask) GetPriority() *PropertyCrmEventTaskPriority {
 	if p == nil {
 		return nil
 	}

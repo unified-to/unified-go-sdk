@@ -250,10 +250,17 @@ type UnifiedTo struct {
 	Printing             *Printing
 	File                 *File
 	Product              *Product
+	Building             *Building
+	Charge               *Charge
 	Conversation         *Conversation
 	Guest                *Guest
+	Lease                *Lease
 	Listing              *Listing
+	Prospect             *Prospect
+	Resident             *Resident
+	Unit                 *Unit
 	Unittype             *Unittype
+	Workorder            *Workorder
 	Qms                  *Qms
 	Action               *Action
 	Audit                *Audit
@@ -376,10 +383,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.33",
+		SDKVersion: "0.39.34",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.33 2.969.4 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.33",
+			UserAgent:         "speakeasy-sdk/go 0.39.34 2.969.4 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.34",
 			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -595,10 +602,17 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Printing = newPrinting(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.File = newFile(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Product = newProduct(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Building = newBuilding(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Charge = newCharge(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Conversation = newConversation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Guest = newGuest(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Lease = newLease(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Listing = newListing(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Prospect = newProspect(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Resident = newResident(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Unit = newUnit(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Unittype = newUnittype(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Workorder = newWorkorder(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Qms = newQms(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Action = newAction(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Audit = newAudit(sdk, sdk.sdkConfiguration, sdk.hooks)

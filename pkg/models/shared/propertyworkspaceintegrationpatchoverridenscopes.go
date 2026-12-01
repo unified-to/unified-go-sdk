@@ -393,19 +393,35 @@ type PropertyWorkspaceIntegrationPatchOverridenScopes struct {
 	PrintingTemplateRead               *string `json:"printing_template_read,omitempty"`
 	PrintingTemplateWrite              *string `json:"printing_template_write,omitempty"`
 	PropertyAvailabilityRead           *string `json:"property_availability_read,omitempty"`
+	PropertyBuildingRead               *string `json:"property_building_read,omitempty"`
+	PropertyBuildingWrite              *string `json:"property_building_write,omitempty"`
+	PropertyChargeRead                 *string `json:"property_charge_read,omitempty"`
+	PropertyChargeWrite                *string `json:"property_charge_write,omitempty"`
 	PropertyConversationRead           *string `json:"property_conversation_read,omitempty"`
 	PropertyConversationWrite          *string `json:"property_conversation_write,omitempty"`
 	PropertyGuestRead                  *string `json:"property_guest_read,omitempty"`
 	PropertyGuestWrite                 *string `json:"property_guest_write,omitempty"`
+	PropertyLeaseRead                  *string `json:"property_lease_read,omitempty"`
+	PropertyLeaseWrite                 *string `json:"property_lease_write,omitempty"`
 	PropertyListingRead                *string `json:"property_listing_read,omitempty"`
 	PropertyListingWrite               *string `json:"property_listing_write,omitempty"`
+	PropertyPaymentRead                *string `json:"property_payment_read,omitempty"`
+	PropertyPaymentWrite               *string `json:"property_payment_write,omitempty"`
+	PropertyProspectRead               *string `json:"property_prospect_read,omitempty"`
+	PropertyProspectWrite              *string `json:"property_prospect_write,omitempty"`
 	PropertyQuoteRead                  *string `json:"property_quote_read,omitempty"`
 	PropertyQuoteWrite                 *string `json:"property_quote_write,omitempty"`
 	PropertyReservationRead            *string `json:"property_reservation_read,omitempty"`
 	PropertyReservationWrite           *string `json:"property_reservation_write,omitempty"`
+	PropertyResidentRead               *string `json:"property_resident_read,omitempty"`
+	PropertyResidentWrite              *string `json:"property_resident_write,omitempty"`
 	PropertyReviewRead                 *string `json:"property_review_read,omitempty"`
 	PropertyReviewWrite                *string `json:"property_review_write,omitempty"`
+	PropertyUnitRead                   *string `json:"property_unit_read,omitempty"`
+	PropertyUnitWrite                  *string `json:"property_unit_write,omitempty"`
 	PropertyUnittypeRead               *string `json:"property_unittype_read,omitempty"`
+	PropertyWorkorderRead              *string `json:"property_workorder_read,omitempty"`
+	PropertyWorkorderWrite             *string `json:"property_workorder_write,omitempty"`
 	QmsActionRead                      *string `json:"qms_action_read,omitempty"`
 	QmsActionWrite                     *string `json:"qms_action_write,omitempty"`
 	QmsAuditRead                       *string `json:"qms_audit_read,omitempty"`
@@ -3216,6 +3232,34 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyAvailabili
 	return p.PropertyAvailabilityRead
 }
 
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyBuildingRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyBuildingRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyBuildingWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyBuildingWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyChargeRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyChargeRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyChargeWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyChargeWrite
+}
+
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyConversationRead() *string {
 	if p == nil {
 		return nil
@@ -3244,6 +3288,20 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyGuestWrite
 	return p.PropertyGuestWrite
 }
 
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyLeaseRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyLeaseRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyLeaseWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyLeaseWrite
+}
+
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyListingRead() *string {
 	if p == nil {
 		return nil
@@ -3256,6 +3314,34 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyListingWri
 		return nil
 	}
 	return p.PropertyListingWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyPaymentRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyPaymentRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyPaymentWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyPaymentWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyProspectRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyProspectRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyProspectWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyProspectWrite
 }
 
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyQuoteRead() *string {
@@ -3286,6 +3372,20 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyReservatio
 	return p.PropertyReservationWrite
 }
 
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyResidentRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyResidentRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyResidentWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyResidentWrite
+}
+
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyReviewRead() *string {
 	if p == nil {
 		return nil
@@ -3300,11 +3400,39 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyReviewWrit
 	return p.PropertyReviewWrite
 }
 
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyUnitRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyUnitRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyUnitWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyUnitWrite
+}
+
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyUnittypeRead() *string {
 	if p == nil {
 		return nil
 	}
 	return p.PropertyUnittypeRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyWorkorderRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyWorkorderRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetPropertyWorkorderWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyWorkorderWrite
 }
 
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetQmsActionRead() *string {

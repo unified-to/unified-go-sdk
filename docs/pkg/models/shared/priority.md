@@ -1,5 +1,7 @@
 # Priority
 
+the work order priority
+
 ## Example Usage
 
 ```go
@@ -7,7 +9,7 @@ import (
 	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
-value := shared.PriorityHigh
+value := shared.PriorityLow
 
 // Open enum: custom values can be created with a direct type cast
 custom := shared.Priority("custom_value")
@@ -16,8 +18,9 @@ custom := shared.Priority("custom_value")
 
 ## Values
 
-| Name             | Value            |
-| ---------------- | ---------------- |
-| `PriorityHigh`   | HIGH             |
-| `PriorityMedium` | MEDIUM           |
-| `PriorityLow`    | LOW              |
+| Name                | Value               |
+| ------------------- | ------------------- |
+| `PriorityLow`       | LOW                 |
+| `PriorityMedium`    | MEDIUM              |
+| `PriorityHigh`      | HIGH                |
+| `PriorityEmergency` | EMERGENCY           |

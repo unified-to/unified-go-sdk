@@ -2,6 +2,134 @@
 
 package shared
 
+type VirtualWebhookApplicationID string
+
+const (
+	VirtualWebhookApplicationIDSupportedRequired VirtualWebhookApplicationID = "supported-required"
+	VirtualWebhookApplicationIDSupported         VirtualWebhookApplicationID = "supported"
+	VirtualWebhookApplicationIDNotSupported      VirtualWebhookApplicationID = "not-supported"
+)
+
+func (e VirtualWebhookApplicationID) ToPointer() *VirtualWebhookApplicationID {
+	return &e
+}
+
+// VirtualWebhookApplicationIDValues returns every known VirtualWebhookApplicationID value in schema order.
+func VirtualWebhookApplicationIDValues() []VirtualWebhookApplicationID {
+	return []VirtualWebhookApplicationID{
+		VirtualWebhookApplicationIDSupportedRequired,
+		VirtualWebhookApplicationIDSupported,
+		VirtualWebhookApplicationIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookApplicationID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type VirtualWebhookApproverUserID string
+
+const (
+	VirtualWebhookApproverUserIDSupportedRequired VirtualWebhookApproverUserID = "supported-required"
+	VirtualWebhookApproverUserIDSupported         VirtualWebhookApproverUserID = "supported"
+	VirtualWebhookApproverUserIDNotSupported      VirtualWebhookApproverUserID = "not-supported"
+)
+
+func (e VirtualWebhookApproverUserID) ToPointer() *VirtualWebhookApproverUserID {
+	return &e
+}
+
+// VirtualWebhookApproverUserIDValues returns every known VirtualWebhookApproverUserID value in schema order.
+func VirtualWebhookApproverUserIDValues() []VirtualWebhookApproverUserID {
+	return []VirtualWebhookApproverUserID{
+		VirtualWebhookApproverUserIDSupportedRequired,
+		VirtualWebhookApproverUserIDSupported,
+		VirtualWebhookApproverUserIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookApproverUserID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type VirtualWebhookAssignedUserID string
+
+const (
+	VirtualWebhookAssignedUserIDSupportedRequired VirtualWebhookAssignedUserID = "supported-required"
+	VirtualWebhookAssignedUserIDSupported         VirtualWebhookAssignedUserID = "supported"
+	VirtualWebhookAssignedUserIDNotSupported      VirtualWebhookAssignedUserID = "not-supported"
+)
+
+func (e VirtualWebhookAssignedUserID) ToPointer() *VirtualWebhookAssignedUserID {
+	return &e
+}
+
+// VirtualWebhookAssignedUserIDValues returns every known VirtualWebhookAssignedUserID value in schema order.
+func VirtualWebhookAssignedUserIDValues() []VirtualWebhookAssignedUserID {
+	return []VirtualWebhookAssignedUserID{
+		VirtualWebhookAssignedUserIDSupportedRequired,
+		VirtualWebhookAssignedUserIDSupported,
+		VirtualWebhookAssignedUserIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookAssignedUserID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type VirtualWebhookBankfeedaccountID string
+
+const (
+	VirtualWebhookBankfeedaccountIDSupportedRequired VirtualWebhookBankfeedaccountID = "supported-required"
+	VirtualWebhookBankfeedaccountIDSupported         VirtualWebhookBankfeedaccountID = "supported"
+	VirtualWebhookBankfeedaccountIDNotSupported      VirtualWebhookBankfeedaccountID = "not-supported"
+)
+
+func (e VirtualWebhookBankfeedaccountID) ToPointer() *VirtualWebhookBankfeedaccountID {
+	return &e
+}
+
+// VirtualWebhookBankfeedaccountIDValues returns every known VirtualWebhookBankfeedaccountID value in schema order.
+func VirtualWebhookBankfeedaccountIDValues() []VirtualWebhookBankfeedaccountID {
+	return []VirtualWebhookBankfeedaccountID{
+		VirtualWebhookBankfeedaccountIDSupportedRequired,
+		VirtualWebhookBankfeedaccountIDSupported,
+		VirtualWebhookBankfeedaccountIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookBankfeedaccountID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type VirtualWebhookBenefitID string
 
 const (
@@ -89,6 +217,38 @@ func VirtualWebhookBranchIDValues() []VirtualWebhookBranchID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VirtualWebhookBranchID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type VirtualWebhookBuildingID string
+
+const (
+	VirtualWebhookBuildingIDSupportedRequired VirtualWebhookBuildingID = "supported-required"
+	VirtualWebhookBuildingIDSupported         VirtualWebhookBuildingID = "supported"
+	VirtualWebhookBuildingIDNotSupported      VirtualWebhookBuildingID = "not-supported"
+)
+
+func (e VirtualWebhookBuildingID) ToPointer() *VirtualWebhookBuildingID {
+	return &e
+}
+
+// VirtualWebhookBuildingIDValues returns every known VirtualWebhookBuildingID value in schema order.
+func VirtualWebhookBuildingIDValues() []VirtualWebhookBuildingID {
+	return []VirtualWebhookBuildingID{
+		VirtualWebhookBuildingIDSupportedRequired,
+		VirtualWebhookBuildingIDSupported,
+		VirtualWebhookBuildingIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookBuildingID) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
@@ -1058,6 +1218,38 @@ func (e *VirtualWebhookLeadID) IsExact() bool {
 	return false
 }
 
+type VirtualWebhookLeaseID string
+
+const (
+	VirtualWebhookLeaseIDSupportedRequired VirtualWebhookLeaseID = "supported-required"
+	VirtualWebhookLeaseIDSupported         VirtualWebhookLeaseID = "supported"
+	VirtualWebhookLeaseIDNotSupported      VirtualWebhookLeaseID = "not-supported"
+)
+
+func (e VirtualWebhookLeaseID) ToPointer() *VirtualWebhookLeaseID {
+	return &e
+}
+
+// VirtualWebhookLeaseIDValues returns every known VirtualWebhookLeaseID value in schema order.
+func VirtualWebhookLeaseIDValues() []VirtualWebhookLeaseID {
+	return []VirtualWebhookLeaseID{
+		VirtualWebhookLeaseIDSupportedRequired,
+		VirtualWebhookLeaseIDSupported,
+		VirtualWebhookLeaseIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookLeaseID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type VirtualWebhookLimit string
 
 const (
@@ -1826,6 +2018,38 @@ func (e *VirtualWebhookReservationID) IsExact() bool {
 	return false
 }
 
+type VirtualWebhookResidentID string
+
+const (
+	VirtualWebhookResidentIDSupportedRequired VirtualWebhookResidentID = "supported-required"
+	VirtualWebhookResidentIDSupported         VirtualWebhookResidentID = "supported"
+	VirtualWebhookResidentIDNotSupported      VirtualWebhookResidentID = "not-supported"
+)
+
+func (e VirtualWebhookResidentID) ToPointer() *VirtualWebhookResidentID {
+	return &e
+}
+
+// VirtualWebhookResidentIDValues returns every known VirtualWebhookResidentID value in schema order.
+func VirtualWebhookResidentIDValues() []VirtualWebhookResidentID {
+	return []VirtualWebhookResidentID{
+		VirtualWebhookResidentIDSupportedRequired,
+		VirtualWebhookResidentIDSupported,
+		VirtualWebhookResidentIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookResidentID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type VirtualWebhookSaleschannelID string
 
 const (
@@ -2210,6 +2434,38 @@ func (e *VirtualWebhookType) IsExact() bool {
 	return false
 }
 
+type VirtualWebhookUnitID string
+
+const (
+	VirtualWebhookUnitIDSupportedRequired VirtualWebhookUnitID = "supported-required"
+	VirtualWebhookUnitIDSupported         VirtualWebhookUnitID = "supported"
+	VirtualWebhookUnitIDNotSupported      VirtualWebhookUnitID = "not-supported"
+)
+
+func (e VirtualWebhookUnitID) ToPointer() *VirtualWebhookUnitID {
+	return &e
+}
+
+// VirtualWebhookUnitIDValues returns every known VirtualWebhookUnitID value in schema order.
+func VirtualWebhookUnitIDValues() []VirtualWebhookUnitID {
+	return []VirtualWebhookUnitID{
+		VirtualWebhookUnitIDSupportedRequired,
+		VirtualWebhookUnitIDSupported,
+		VirtualWebhookUnitIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookUnitID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type VirtualWebhookUpdatedGte string
 
 const (
@@ -2383,6 +2639,7 @@ type IntegrationSupport struct {
 	ListBenefitID           *ListBenefitID           `json:"list_benefit_id,omitempty"`
 	ListBillID              *ListBillID              `json:"list_bill_id,omitempty"`
 	ListBranchID            *ListBranchID            `json:"list_branch_id,omitempty"`
+	ListBuildingID          *ListBuildingID          `json:"list_building_id,omitempty"`
 	ListCalendarID          *ListCalendarID          `json:"list_calendar_id,omitempty"`
 	ListCallID              *ListCallID              `json:"list_call_id,omitempty"`
 	ListCampaignID          *ListCampaignID          `json:"list_campaign_id,omitempty"`
@@ -2424,6 +2681,7 @@ type IntegrationSupport struct {
 	ListJobID               *ListJobID               `json:"list_job_id,omitempty"`
 	ListLabelID             *ListLabelID             `json:"list_label_id,omitempty"`
 	ListLeadID              *ListLeadID              `json:"list_lead_id,omitempty"`
+	ListLeaseID             *ListLeaseID             `json:"list_lease_id,omitempty"`
 	ListLimit               *ListLimit               `json:"list_limit,omitempty"`
 	ListLinkID              *ListLinkID              `json:"list_link_id,omitempty"`
 	ListListID              *ListListID              `json:"list_list_id,omitempty"`
@@ -2457,6 +2715,7 @@ type IntegrationSupport struct {
 	ListRegionID            *ListRegionID            `json:"list_region_id,omitempty"`
 	ListRepoID              *ListRepoID              `json:"list_repo_id,omitempty"`
 	ListReservationID       *ListReservationID       `json:"list_reservation_id,omitempty"`
+	ListResidentID          *ListResidentID          `json:"list_resident_id,omitempty"`
 	ListRoleID              *ListRoleID              `json:"list_role_id,omitempty"`
 	ListRoomID              *ListRoomID              `json:"list_room_id,omitempty"`
 	ListRootID              *ListRootID              `json:"list_root_id,omitempty"`
@@ -2480,6 +2739,7 @@ type IntegrationSupport struct {
 	ListTemplateID          *ListTemplateID          `json:"list_template_id,omitempty"`
 	ListTicketID            *ListTicketID            `json:"list_ticket_id,omitempty"`
 	ListType                *ListType                `json:"list_type,omitempty"`
+	ListUnitID              *ListUnitID              `json:"list_unit_id,omitempty"`
 	ListUnittypeID          *ListUnittypeID          `json:"list_unittype_id,omitempty"`
 	ListUpdatedGte          *ListUpdatedGte          `json:"list_updated_gte,omitempty"`
 	ListUserID              *ListUserID              `json:"list_user_id,omitempty"`
@@ -2530,6 +2790,7 @@ type IntegrationSupport struct {
 	VirtualWebhookBenefitID         *VirtualWebhookBenefitID                 `json:"virtual_webhook_benefit_id,omitempty"`
 	VirtualWebhookBillID            *VirtualWebhookBillID                    `json:"virtual_webhook_bill_id,omitempty"`
 	VirtualWebhookBranchID          *VirtualWebhookBranchID                  `json:"virtual_webhook_branch_id,omitempty"`
+	VirtualWebhookBuildingID        *VirtualWebhookBuildingID                `json:"virtual_webhook_building_id,omitempty"`
 	VirtualWebhookCalendarID        *VirtualWebhookCalendarID                `json:"virtual_webhook_calendar_id,omitempty"`
 	VirtualWebhookCallID            *VirtualWebhookCallID                    `json:"virtual_webhook_call_id,omitempty"`
 	VirtualWebhookCampaignID        *VirtualWebhookCampaignID                `json:"virtual_webhook_campaign_id,omitempty"`
@@ -2560,6 +2821,7 @@ type IntegrationSupport struct {
 	VirtualWebhookJobID             *VirtualWebhookJobID                     `json:"virtual_webhook_job_id,omitempty"`
 	VirtualWebhookLabelID           *VirtualWebhookLabelID                   `json:"virtual_webhook_label_id,omitempty"`
 	VirtualWebhookLeadID            *VirtualWebhookLeadID                    `json:"virtual_webhook_lead_id,omitempty"`
+	VirtualWebhookLeaseID           *VirtualWebhookLeaseID                   `json:"virtual_webhook_lease_id,omitempty"`
 	VirtualWebhookLimit             *VirtualWebhookLimit                     `json:"virtual_webhook_limit,omitempty"`
 	VirtualWebhookLinkID            *VirtualWebhookLinkID                    `json:"virtual_webhook_link_id,omitempty"`
 	VirtualWebhookListID            *VirtualWebhookListID                    `json:"virtual_webhook_list_id,omitempty"`
@@ -2584,6 +2846,7 @@ type IntegrationSupport struct {
 	VirtualWebhookReference         *VirtualWebhookReference                 `json:"virtual_webhook_reference,omitempty"`
 	VirtualWebhookRepoID            *VirtualWebhookRepoID                    `json:"virtual_webhook_repo_id,omitempty"`
 	VirtualWebhookReservationID     *VirtualWebhookReservationID             `json:"virtual_webhook_reservation_id,omitempty"`
+	VirtualWebhookResidentID        *VirtualWebhookResidentID                `json:"virtual_webhook_resident_id,omitempty"`
 	VirtualWebhookSaleschannelID    *VirtualWebhookSaleschannelID            `json:"virtual_webhook_saleschannel_id,omitempty"`
 	VirtualWebhookSessionID         *VirtualWebhookSessionID                 `json:"virtual_webhook_session_id,omitempty"`
 	VirtualWebhookShipmentID        *VirtualWebhookShipmentID                `json:"virtual_webhook_shipment_id,omitempty"`
@@ -2596,6 +2859,7 @@ type IntegrationSupport struct {
 	VirtualWebhookTemplateID        *VirtualWebhookTemplateID                `json:"virtual_webhook_template_id,omitempty"`
 	VirtualWebhookTicketID          *VirtualWebhookTicketID                  `json:"virtual_webhook_ticket_id,omitempty"`
 	VirtualWebhookType              *VirtualWebhookType                      `json:"virtual_webhook_type,omitempty"`
+	VirtualWebhookUnitID            *VirtualWebhookUnitID                    `json:"virtual_webhook_unit_id,omitempty"`
 	VirtualWebhookUpdatedGte        *VirtualWebhookUpdatedGte                `json:"virtual_webhook_updated_gte,omitempty"`
 	VirtualWebhookUserID            *VirtualWebhookUserID                    `json:"virtual_webhook_user_id,omitempty"`
 	VirtualWebhookUserMentionedID   *VirtualWebhookUserMentionedID           `json:"virtual_webhook_user_mentioned_id,omitempty"`
@@ -2686,6 +2950,13 @@ func (i *IntegrationSupport) GetListBranchID() *ListBranchID {
 		return nil
 	}
 	return i.ListBranchID
+}
+
+func (i *IntegrationSupport) GetListBuildingID() *ListBuildingID {
+	if i == nil {
+		return nil
+	}
+	return i.ListBuildingID
 }
 
 func (i *IntegrationSupport) GetListCalendarID() *ListCalendarID {
@@ -2975,6 +3246,13 @@ func (i *IntegrationSupport) GetListLeadID() *ListLeadID {
 	return i.ListLeadID
 }
 
+func (i *IntegrationSupport) GetListLeaseID() *ListLeaseID {
+	if i == nil {
+		return nil
+	}
+	return i.ListLeaseID
+}
+
 func (i *IntegrationSupport) GetListLimit() *ListLimit {
 	if i == nil {
 		return nil
@@ -3206,6 +3484,13 @@ func (i *IntegrationSupport) GetListReservationID() *ListReservationID {
 	return i.ListReservationID
 }
 
+func (i *IntegrationSupport) GetListResidentID() *ListResidentID {
+	if i == nil {
+		return nil
+	}
+	return i.ListResidentID
+}
+
 func (i *IntegrationSupport) GetListRoleID() *ListRoleID {
 	if i == nil {
 		return nil
@@ -3365,6 +3650,13 @@ func (i *IntegrationSupport) GetListType() *ListType {
 		return nil
 	}
 	return i.ListType
+}
+
+func (i *IntegrationSupport) GetListUnitID() *ListUnitID {
+	if i == nil {
+		return nil
+	}
+	return i.ListUnitID
 }
 
 func (i *IntegrationSupport) GetListUnittypeID() *ListUnittypeID {
@@ -3710,6 +4002,13 @@ func (i *IntegrationSupport) GetVirtualWebhookBranchID() *VirtualWebhookBranchID
 	return i.VirtualWebhookBranchID
 }
 
+func (i *IntegrationSupport) GetVirtualWebhookBuildingID() *VirtualWebhookBuildingID {
+	if i == nil {
+		return nil
+	}
+	return i.VirtualWebhookBuildingID
+}
+
 func (i *IntegrationSupport) GetVirtualWebhookCalendarID() *VirtualWebhookCalendarID {
 	if i == nil {
 		return nil
@@ -3920,6 +4219,13 @@ func (i *IntegrationSupport) GetVirtualWebhookLeadID() *VirtualWebhookLeadID {
 	return i.VirtualWebhookLeadID
 }
 
+func (i *IntegrationSupport) GetVirtualWebhookLeaseID() *VirtualWebhookLeaseID {
+	if i == nil {
+		return nil
+	}
+	return i.VirtualWebhookLeaseID
+}
+
 func (i *IntegrationSupport) GetVirtualWebhookLimit() *VirtualWebhookLimit {
 	if i == nil {
 		return nil
@@ -4088,6 +4394,13 @@ func (i *IntegrationSupport) GetVirtualWebhookReservationID() *VirtualWebhookRes
 	return i.VirtualWebhookReservationID
 }
 
+func (i *IntegrationSupport) GetVirtualWebhookResidentID() *VirtualWebhookResidentID {
+	if i == nil {
+		return nil
+	}
+	return i.VirtualWebhookResidentID
+}
+
 func (i *IntegrationSupport) GetVirtualWebhookSaleschannelID() *VirtualWebhookSaleschannelID {
 	if i == nil {
 		return nil
@@ -4170,6 +4483,13 @@ func (i *IntegrationSupport) GetVirtualWebhookType() *VirtualWebhookType {
 		return nil
 	}
 	return i.VirtualWebhookType
+}
+
+func (i *IntegrationSupport) GetVirtualWebhookUnitID() *VirtualWebhookUnitID {
+	if i == nil {
+		return nil
+	}
+	return i.VirtualWebhookUnitID
 }
 
 func (i *IntegrationSupport) GetVirtualWebhookUpdatedGte() *VirtualWebhookUpdatedGte {

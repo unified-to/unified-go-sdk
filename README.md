@@ -66,7 +66,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
+			ID:                  unifiedgosdk.Pointer("5412ab0d-c512-4e4e-91a3-01d885c71f6d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -79,7 +79,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-17T07:44:07.364Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -603,6 +603,15 @@ func main() {
 * [RemoveRepoBranch](docs/sdks/branch/README.md#removerepobranch) - Remove a branch
 * [UpdateRepoBranch](docs/sdks/branch/README.md#updaterepobranch) - Update a branch
 
+### [Building](docs/sdks/building/README.md)
+
+* [CreatePropertyBuilding](docs/sdks/building/README.md#createpropertybuilding) - Create a building
+* [GetPropertyBuilding](docs/sdks/building/README.md#getpropertybuilding) - Retrieve a building
+* [ListPropertyBuildings](docs/sdks/building/README.md#listpropertybuildings) - List all buildings
+* [PatchPropertyBuilding](docs/sdks/building/README.md#patchpropertybuilding) - Update a building
+* [RemovePropertyBuilding](docs/sdks/building/README.md#removepropertybuilding) - Remove a building
+* [UpdatePropertyBuilding](docs/sdks/building/README.md#updatepropertybuilding) - Update a building
+
 ### [Busy](docs/sdks/busy/README.md)
 
 * [ListCalendarBusies](docs/sdks/busy/README.md#listcalendarbusies) - List all busies
@@ -768,6 +777,15 @@ func main() {
 * [PatchMessagingChannel](docs/sdks/channel/README.md#patchmessagingchannel) - Update a channel
 * [RemoveMessagingChannel](docs/sdks/channel/README.md#removemessagingchannel) - Remove a channel
 * [UpdateMessagingChannel](docs/sdks/channel/README.md#updatemessagingchannel) - Update a channel
+
+### [Charge](docs/sdks/charge/README.md)
+
+* [CreatePropertyCharge](docs/sdks/charge/README.md#createpropertycharge) - Create a charge
+* [GetPropertyCharge](docs/sdks/charge/README.md#getpropertycharge) - Retrieve a charge
+* [ListPropertyCharges](docs/sdks/charge/README.md#listpropertycharges) - List all charges
+* [PatchPropertyCharge](docs/sdks/charge/README.md#patchpropertycharge) - Update a charge
+* [RemovePropertyCharge](docs/sdks/charge/README.md#removepropertycharge) - Remove a charge
+* [UpdatePropertyCharge](docs/sdks/charge/README.md#updatepropertycharge) - Update a charge
 
 ### [Class](docs/sdks/class/README.md)
 
@@ -1862,6 +1880,15 @@ func main() {
 * [RemoveCrmLead](docs/sdks/lead/README.md#removecrmlead) - Remove a lead
 * [UpdateCrmLead](docs/sdks/lead/README.md#updatecrmlead) - Update a lead
 
+### [Lease](docs/sdks/lease/README.md)
+
+* [CreatePropertyLease](docs/sdks/lease/README.md#createpropertylease) - Create a lease
+* [GetPropertyLease](docs/sdks/lease/README.md#getpropertylease) - Retrieve a lease
+* [ListPropertyLeases](docs/sdks/lease/README.md#listpropertyleases) - List all leases
+* [PatchPropertyLease](docs/sdks/lease/README.md#patchpropertylease) - Update a lease
+* [RemovePropertyLease](docs/sdks/lease/README.md#removepropertylease) - Remove a lease
+* [UpdatePropertyLease](docs/sdks/lease/README.md#updatepropertylease) - Update a lease
+
 ### [Legal](docs/sdks/legal/README.md)
 
 * [CreateLegalExpense](docs/sdks/legal/README.md#createlegalexpense) - Create an expense
@@ -2238,25 +2265,31 @@ func main() {
 * [CreatePaymentLink](docs/sdks/payment/README.md#createpaymentlink) - Create a link
 * [CreatePaymentPayment](docs/sdks/payment/README.md#createpaymentpayment) - Create a payment
 * [CreatePaymentSubscription](docs/sdks/payment/README.md#createpaymentsubscription) - Create a subscription
+* [CreatePropertyPayment](docs/sdks/payment/README.md#createpropertypayment) - Create a payment
 * [GetPaymentLink](docs/sdks/payment/README.md#getpaymentlink) - Retrieve a link
 * [GetPaymentPayment](docs/sdks/payment/README.md#getpaymentpayment) - Retrieve a payment
 * [GetPaymentPayout](docs/sdks/payment/README.md#getpaymentpayout) - Retrieve a payout
 * [GetPaymentRefund](docs/sdks/payment/README.md#getpaymentrefund) - Retrieve a refund
 * [GetPaymentSubscription](docs/sdks/payment/README.md#getpaymentsubscription) - Retrieve a subscription
+* [GetPropertyPayment](docs/sdks/payment/README.md#getpropertypayment) - Retrieve a payment
 * [ListPaymentLinks](docs/sdks/payment/README.md#listpaymentlinks) - List all links
 * [ListPaymentPayments](docs/sdks/payment/README.md#listpaymentpayments) - List all payments
 * [ListPaymentPayouts](docs/sdks/payment/README.md#listpaymentpayouts) - List all payouts
 * [ListPaymentRefunds](docs/sdks/payment/README.md#listpaymentrefunds) - List all refunds
 * [ListPaymentSubscriptions](docs/sdks/payment/README.md#listpaymentsubscriptions) - List all subscriptions
+* [ListPropertyPayments](docs/sdks/payment/README.md#listpropertypayments) - List all payments
 * [PatchPaymentLink](docs/sdks/payment/README.md#patchpaymentlink) - Update a link
 * [PatchPaymentPayment](docs/sdks/payment/README.md#patchpaymentpayment) - Update a payment
 * [PatchPaymentSubscription](docs/sdks/payment/README.md#patchpaymentsubscription) - Update a subscription
+* [PatchPropertyPayment](docs/sdks/payment/README.md#patchpropertypayment) - Update a payment
 * [RemovePaymentLink](docs/sdks/payment/README.md#removepaymentlink) - Remove a link
 * [RemovePaymentPayment](docs/sdks/payment/README.md#removepaymentpayment) - Remove a payment
 * [RemovePaymentSubscription](docs/sdks/payment/README.md#removepaymentsubscription) - Remove a subscription
+* [RemovePropertyPayment](docs/sdks/payment/README.md#removepropertypayment) - Remove a payment
 * [UpdatePaymentLink](docs/sdks/payment/README.md#updatepaymentlink) - Update a link
 * [UpdatePaymentPayment](docs/sdks/payment/README.md#updatepaymentpayment) - Update a payment
 * [UpdatePaymentSubscription](docs/sdks/payment/README.md#updatepaymentsubscription) - Update a subscription
+* [UpdatePropertyPayment](docs/sdks/payment/README.md#updatepropertypayment) - Update a payment
 
 ### [Paymentterm](docs/sdks/paymentterm/README.md)
 
@@ -2436,40 +2469,97 @@ func main() {
 ### [Property](docs/sdks/property/README.md)
 
 * [CreateAnalyticsProperty](docs/sdks/property/README.md#createanalyticsproperty) - Create a property
+* [CreatePropertyBuilding](docs/sdks/property/README.md#createpropertybuilding) - Create a building
+* [CreatePropertyCharge](docs/sdks/property/README.md#createpropertycharge) - Create a charge
 * [CreatePropertyConversation](docs/sdks/property/README.md#createpropertyconversation) - Create a conversation
 * [CreatePropertyGuest](docs/sdks/property/README.md#createpropertyguest) - Create a guest
+* [CreatePropertyLease](docs/sdks/property/README.md#createpropertylease) - Create a lease
 * [CreatePropertyListing](docs/sdks/property/README.md#createpropertylisting) - Create a listing
+* [CreatePropertyPayment](docs/sdks/property/README.md#createpropertypayment) - Create a payment
+* [CreatePropertyProspect](docs/sdks/property/README.md#createpropertyprospect) - Create a prospect
 * [CreatePropertyQuote](docs/sdks/property/README.md#createpropertyquote) - Create a quote
 * [CreatePropertyReservation](docs/sdks/property/README.md#createpropertyreservation) - Create a reservation
+* [CreatePropertyResident](docs/sdks/property/README.md#createpropertyresident) - Create a resident
+* [CreatePropertyUnit](docs/sdks/property/README.md#createpropertyunit) - Create an unit
+* [CreatePropertyWorkorder](docs/sdks/property/README.md#createpropertyworkorder) - Create a workorder
 * [GetAnalyticsProperty](docs/sdks/property/README.md#getanalyticsproperty) - Retrieve a property
+* [GetPropertyBuilding](docs/sdks/property/README.md#getpropertybuilding) - Retrieve a building
+* [GetPropertyCharge](docs/sdks/property/README.md#getpropertycharge) - Retrieve a charge
 * [GetPropertyConversation](docs/sdks/property/README.md#getpropertyconversation) - Retrieve a conversation
 * [GetPropertyGuest](docs/sdks/property/README.md#getpropertyguest) - Retrieve a guest
+* [GetPropertyLease](docs/sdks/property/README.md#getpropertylease) - Retrieve a lease
 * [GetPropertyListing](docs/sdks/property/README.md#getpropertylisting) - Retrieve a listing
+* [GetPropertyPayment](docs/sdks/property/README.md#getpropertypayment) - Retrieve a payment
+* [GetPropertyProspect](docs/sdks/property/README.md#getpropertyprospect) - Retrieve a prospect
 * [GetPropertyReservation](docs/sdks/property/README.md#getpropertyreservation) - Retrieve a reservation
+* [GetPropertyResident](docs/sdks/property/README.md#getpropertyresident) - Retrieve a resident
 * [GetPropertyReview](docs/sdks/property/README.md#getpropertyreview) - Retrieve a review
+* [GetPropertyUnit](docs/sdks/property/README.md#getpropertyunit) - Retrieve an unit
 * [GetPropertyUnittype](docs/sdks/property/README.md#getpropertyunittype) - Retrieve an unittype
+* [GetPropertyWorkorder](docs/sdks/property/README.md#getpropertyworkorder) - Retrieve a workorder
 * [ListAnalyticsProperties](docs/sdks/property/README.md#listanalyticsproperties) - List all properties
 * [ListPropertyAvailabilities](docs/sdks/property/README.md#listpropertyavailabilities) - List all availabilities
+* [ListPropertyBuildings](docs/sdks/property/README.md#listpropertybuildings) - List all buildings
+* [ListPropertyCharges](docs/sdks/property/README.md#listpropertycharges) - List all charges
 * [ListPropertyConversations](docs/sdks/property/README.md#listpropertyconversations) - List all conversations
 * [ListPropertyGuests](docs/sdks/property/README.md#listpropertyguests) - List all guests
+* [ListPropertyLeases](docs/sdks/property/README.md#listpropertyleases) - List all leases
 * [ListPropertyListings](docs/sdks/property/README.md#listpropertylistings) - List all listings
+* [ListPropertyPayments](docs/sdks/property/README.md#listpropertypayments) - List all payments
+* [ListPropertyProspects](docs/sdks/property/README.md#listpropertyprospects) - List all prospects
 * [ListPropertyReservations](docs/sdks/property/README.md#listpropertyreservations) - List all reservations
+* [ListPropertyResidents](docs/sdks/property/README.md#listpropertyresidents) - List all residents
 * [ListPropertyReviews](docs/sdks/property/README.md#listpropertyreviews) - List all reviews
+* [ListPropertyUnits](docs/sdks/property/README.md#listpropertyunits) - List all units
 * [ListPropertyUnittypes](docs/sdks/property/README.md#listpropertyunittypes) - List all unittypes
+* [ListPropertyWorkorders](docs/sdks/property/README.md#listpropertyworkorders) - List all workorders
 * [PatchAnalyticsProperty](docs/sdks/property/README.md#patchanalyticsproperty) - Update a property
+* [PatchPropertyBuilding](docs/sdks/property/README.md#patchpropertybuilding) - Update a building
+* [PatchPropertyCharge](docs/sdks/property/README.md#patchpropertycharge) - Update a charge
 * [PatchPropertyGuest](docs/sdks/property/README.md#patchpropertyguest) - Update a guest
+* [PatchPropertyLease](docs/sdks/property/README.md#patchpropertylease) - Update a lease
 * [PatchPropertyListing](docs/sdks/property/README.md#patchpropertylisting) - Update a listing
+* [PatchPropertyPayment](docs/sdks/property/README.md#patchpropertypayment) - Update a payment
+* [PatchPropertyProspect](docs/sdks/property/README.md#patchpropertyprospect) - Update a prospect
 * [PatchPropertyReservation](docs/sdks/property/README.md#patchpropertyreservation) - Update a reservation
+* [PatchPropertyResident](docs/sdks/property/README.md#patchpropertyresident) - Update a resident
 * [PatchPropertyReview](docs/sdks/property/README.md#patchpropertyreview) - Update a review
+* [PatchPropertyUnit](docs/sdks/property/README.md#patchpropertyunit) - Update an unit
+* [PatchPropertyWorkorder](docs/sdks/property/README.md#patchpropertyworkorder) - Update a workorder
 * [RemoveAnalyticsProperty](docs/sdks/property/README.md#removeanalyticsproperty) - Remove a property
+* [RemovePropertyBuilding](docs/sdks/property/README.md#removepropertybuilding) - Remove a building
+* [RemovePropertyCharge](docs/sdks/property/README.md#removepropertycharge) - Remove a charge
 * [RemovePropertyGuest](docs/sdks/property/README.md#removepropertyguest) - Remove a guest
+* [RemovePropertyLease](docs/sdks/property/README.md#removepropertylease) - Remove a lease
 * [RemovePropertyListing](docs/sdks/property/README.md#removepropertylisting) - Remove a listing
+* [RemovePropertyPayment](docs/sdks/property/README.md#removepropertypayment) - Remove a payment
+* [RemovePropertyProspect](docs/sdks/property/README.md#removepropertyprospect) - Remove a prospect
 * [RemovePropertyReservation](docs/sdks/property/README.md#removepropertyreservation) - Remove a reservation
+* [RemovePropertyResident](docs/sdks/property/README.md#removepropertyresident) - Remove a resident
+* [RemovePropertyUnit](docs/sdks/property/README.md#removepropertyunit) - Remove an unit
+* [RemovePropertyWorkorder](docs/sdks/property/README.md#removepropertyworkorder) - Remove a workorder
 * [UpdateAnalyticsProperty](docs/sdks/property/README.md#updateanalyticsproperty) - Update a property
+* [UpdatePropertyBuilding](docs/sdks/property/README.md#updatepropertybuilding) - Update a building
+* [UpdatePropertyCharge](docs/sdks/property/README.md#updatepropertycharge) - Update a charge
 * [UpdatePropertyGuest](docs/sdks/property/README.md#updatepropertyguest) - Update a guest
+* [UpdatePropertyLease](docs/sdks/property/README.md#updatepropertylease) - Update a lease
 * [UpdatePropertyListing](docs/sdks/property/README.md#updatepropertylisting) - Update a listing
+* [UpdatePropertyPayment](docs/sdks/property/README.md#updatepropertypayment) - Update a payment
+* [UpdatePropertyProspect](docs/sdks/property/README.md#updatepropertyprospect) - Update a prospect
 * [UpdatePropertyReservation](docs/sdks/property/README.md#updatepropertyreservation) - Update a reservation
+* [UpdatePropertyResident](docs/sdks/property/README.md#updatepropertyresident) - Update a resident
 * [UpdatePropertyReview](docs/sdks/property/README.md#updatepropertyreview) - Update a review
+* [UpdatePropertyUnit](docs/sdks/property/README.md#updatepropertyunit) - Update an unit
+* [UpdatePropertyWorkorder](docs/sdks/property/README.md#updatepropertyworkorder) - Update a workorder
+
+### [Prospect](docs/sdks/prospect/README.md)
+
+* [CreatePropertyProspect](docs/sdks/prospect/README.md#createpropertyprospect) - Create a prospect
+* [GetPropertyProspect](docs/sdks/prospect/README.md#getpropertyprospect) - Retrieve a prospect
+* [ListPropertyProspects](docs/sdks/prospect/README.md#listpropertyprospects) - List all prospects
+* [PatchPropertyProspect](docs/sdks/prospect/README.md#patchpropertyprospect) - Update a prospect
+* [RemovePropertyProspect](docs/sdks/prospect/README.md#removepropertyprospect) - Remove a prospect
+* [UpdatePropertyProspect](docs/sdks/prospect/README.md#updatepropertyprospect) - Update a prospect
 
 ### [Pullrequest](docs/sdks/pullrequest/README.md)
 
@@ -2647,6 +2737,15 @@ func main() {
 * [RemovePropertyReservation](docs/sdks/reservation/README.md#removepropertyreservation) - Remove a reservation
 * [UpdateCommerceReservation](docs/sdks/reservation/README.md#updatecommercereservation) - Update a reservation
 * [UpdatePropertyReservation](docs/sdks/reservation/README.md#updatepropertyreservation) - Update a reservation
+
+### [Resident](docs/sdks/resident/README.md)
+
+* [CreatePropertyResident](docs/sdks/resident/README.md#createpropertyresident) - Create a resident
+* [GetPropertyResident](docs/sdks/resident/README.md#getpropertyresident) - Retrieve a resident
+* [ListPropertyResidents](docs/sdks/resident/README.md#listpropertyresidents) - List all residents
+* [PatchPropertyResident](docs/sdks/resident/README.md#patchpropertyresident) - Update a resident
+* [RemovePropertyResident](docs/sdks/resident/README.md#removepropertyresident) - Remove a resident
+* [UpdatePropertyResident](docs/sdks/resident/README.md#updatepropertyresident) - Update a resident
 
 ### [Return](docs/sdks/return/README.md)
 
@@ -3167,6 +3266,15 @@ func main() {
 * [UpdateUnifiedWebhookTrigger](docs/sdks/unified/README.md#updateunifiedwebhooktrigger) - Trigger webhook
 * [UpdateUnifiedWorkspaceintegration](docs/sdks/unified/README.md#updateunifiedworkspaceintegration) - Update workspace integration
 
+### [Unit](docs/sdks/unit/README.md)
+
+* [CreatePropertyUnit](docs/sdks/unit/README.md#createpropertyunit) - Create an unit
+* [GetPropertyUnit](docs/sdks/unit/README.md#getpropertyunit) - Retrieve an unit
+* [ListPropertyUnits](docs/sdks/unit/README.md#listpropertyunits) - List all units
+* [PatchPropertyUnit](docs/sdks/unit/README.md#patchpropertyunit) - Update an unit
+* [RemovePropertyUnit](docs/sdks/unit/README.md#removepropertyunit) - Remove an unit
+* [UpdatePropertyUnit](docs/sdks/unit/README.md#updatepropertyunit) - Update an unit
+
 ### [Unittype](docs/sdks/unittype/README.md)
 
 * [GetPropertyUnittype](docs/sdks/unittype/README.md#getpropertyunittype) - Retrieve an unittype
@@ -3261,6 +3369,15 @@ func main() {
 * [RemoveCalendarWebinar](docs/sdks/webinar/README.md#removecalendarwebinar) - Remove a webinar
 * [UpdateCalendarWebinar](docs/sdks/webinar/README.md#updatecalendarwebinar) - Update a webinar
 
+### [Workorder](docs/sdks/workorder/README.md)
+
+* [CreatePropertyWorkorder](docs/sdks/workorder/README.md#createpropertyworkorder) - Create a workorder
+* [GetPropertyWorkorder](docs/sdks/workorder/README.md#getpropertyworkorder) - Retrieve a workorder
+* [ListPropertyWorkorders](docs/sdks/workorder/README.md#listpropertyworkorders) - List all workorders
+* [PatchPropertyWorkorder](docs/sdks/workorder/README.md#patchpropertyworkorder) - Update a workorder
+* [RemovePropertyWorkorder](docs/sdks/workorder/README.md#removepropertyworkorder) - Remove a workorder
+* [UpdatePropertyWorkorder](docs/sdks/workorder/README.md#updatepropertyworkorder) - Update a workorder
+
 ### [Workspaceintegration](docs/sdks/workspaceintegration/README.md)
 
 * [CreateUnifiedWorkspaceintegration](docs/sdks/workspaceintegration/README.md#createunifiedworkspaceintegration) - Create workspace integration
@@ -3324,7 +3441,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
+			ID:                  unifiedgosdk.Pointer("5412ab0d-c512-4e4e-91a3-01d885c71f6d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3337,7 +3454,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-17T07:44:07.364Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3398,7 +3515,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
+			ID:                  unifiedgosdk.Pointer("5412ab0d-c512-4e4e-91a3-01d885c71f6d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3411,7 +3528,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-17T07:44:07.364Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3455,7 +3572,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
+			ID:                  unifiedgosdk.Pointer("5412ab0d-c512-4e4e-91a3-01d885c71f6d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3468,7 +3585,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-17T07:44:07.364Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3555,7 +3672,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
+			ID:                  unifiedgosdk.Pointer("5412ab0d-c512-4e4e-91a3-01d885c71f6d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3568,7 +3685,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-17T07:44:07.364Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3617,7 +3734,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
+			ID:                  unifiedgosdk.Pointer("5412ab0d-c512-4e4e-91a3-01d885c71f6d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3630,7 +3747,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-17T07:44:07.364Z"),
 		},
 		ConnectionID: "<id>",
 	}, operations.WithRetries(
@@ -3693,7 +3810,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("fa465e3d-ed1e-4653-a52f-6556466b9efa"),
+			ID:                  unifiedgosdk.Pointer("5412ab0d-c512-4e4e-91a3-01d885c71f6d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3706,7 +3823,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-16T19:46:03.439Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-17T07:44:07.364Z"),
 		},
 		ConnectionID: "<id>",
 	})

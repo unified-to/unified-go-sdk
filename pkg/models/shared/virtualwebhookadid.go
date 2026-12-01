@@ -354,6 +354,38 @@ func (e *ListBranchID) IsExact() bool {
 	return false
 }
 
+type ListBuildingID string
+
+const (
+	ListBuildingIDSupportedRequired ListBuildingID = "supported-required"
+	ListBuildingIDSupported         ListBuildingID = "supported"
+	ListBuildingIDNotSupported      ListBuildingID = "not-supported"
+)
+
+func (e ListBuildingID) ToPointer() *ListBuildingID {
+	return &e
+}
+
+// ListBuildingIDValues returns every known ListBuildingID value in schema order.
+func ListBuildingIDValues() []ListBuildingID {
+	return []ListBuildingID{
+		ListBuildingIDSupportedRequired,
+		ListBuildingIDSupported,
+		ListBuildingIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListBuildingID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type ListCalendarID string
 
 const (
@@ -1666,6 +1698,38 @@ func (e *ListLeadID) IsExact() bool {
 	return false
 }
 
+type ListLeaseID string
+
+const (
+	ListLeaseIDSupportedRequired ListLeaseID = "supported-required"
+	ListLeaseIDSupported         ListLeaseID = "supported"
+	ListLeaseIDNotSupported      ListLeaseID = "not-supported"
+)
+
+func (e ListLeaseID) ToPointer() *ListLeaseID {
+	return &e
+}
+
+// ListLeaseIDValues returns every known ListLeaseID value in schema order.
+func ListLeaseIDValues() []ListLeaseID {
+	return []ListLeaseID{
+		ListLeaseIDSupportedRequired,
+		ListLeaseIDSupported,
+		ListLeaseIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListLeaseID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type ListLimit string
 
 const (
@@ -2722,6 +2786,38 @@ func (e *ListReservationID) IsExact() bool {
 	return false
 }
 
+type ListResidentID string
+
+const (
+	ListResidentIDSupportedRequired ListResidentID = "supported-required"
+	ListResidentIDSupported         ListResidentID = "supported"
+	ListResidentIDNotSupported      ListResidentID = "not-supported"
+)
+
+func (e ListResidentID) ToPointer() *ListResidentID {
+	return &e
+}
+
+// ListResidentIDValues returns every known ListResidentID value in schema order.
+func ListResidentIDValues() []ListResidentID {
+	return []ListResidentID{
+		ListResidentIDSupportedRequired,
+		ListResidentIDSupported,
+		ListResidentIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListResidentID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type ListRoleID string
 
 const (
@@ -3449,6 +3545,38 @@ func ListTypeValues() []ListType {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListUnitID string
+
+const (
+	ListUnitIDSupportedRequired ListUnitID = "supported-required"
+	ListUnitIDSupported         ListUnitID = "supported"
+	ListUnitIDNotSupported      ListUnitID = "not-supported"
+)
+
+func (e ListUnitID) ToPointer() *ListUnitID {
+	return &e
+}
+
+// ListUnitIDValues returns every known ListUnitID value in schema order.
+func ListUnitIDValues() []ListUnitID {
+	return []ListUnitID{
+		ListUnitIDSupportedRequired,
+		ListUnitIDSupported,
+		ListUnitIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListUnitID) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
@@ -4665,134 +4793,6 @@ func VirtualWebhookAdIDValues() []VirtualWebhookAdID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VirtualWebhookAdID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type VirtualWebhookApplicationID string
-
-const (
-	VirtualWebhookApplicationIDSupportedRequired VirtualWebhookApplicationID = "supported-required"
-	VirtualWebhookApplicationIDSupported         VirtualWebhookApplicationID = "supported"
-	VirtualWebhookApplicationIDNotSupported      VirtualWebhookApplicationID = "not-supported"
-)
-
-func (e VirtualWebhookApplicationID) ToPointer() *VirtualWebhookApplicationID {
-	return &e
-}
-
-// VirtualWebhookApplicationIDValues returns every known VirtualWebhookApplicationID value in schema order.
-func VirtualWebhookApplicationIDValues() []VirtualWebhookApplicationID {
-	return []VirtualWebhookApplicationID{
-		VirtualWebhookApplicationIDSupportedRequired,
-		VirtualWebhookApplicationIDSupported,
-		VirtualWebhookApplicationIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *VirtualWebhookApplicationID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type VirtualWebhookApproverUserID string
-
-const (
-	VirtualWebhookApproverUserIDSupportedRequired VirtualWebhookApproverUserID = "supported-required"
-	VirtualWebhookApproverUserIDSupported         VirtualWebhookApproverUserID = "supported"
-	VirtualWebhookApproverUserIDNotSupported      VirtualWebhookApproverUserID = "not-supported"
-)
-
-func (e VirtualWebhookApproverUserID) ToPointer() *VirtualWebhookApproverUserID {
-	return &e
-}
-
-// VirtualWebhookApproverUserIDValues returns every known VirtualWebhookApproverUserID value in schema order.
-func VirtualWebhookApproverUserIDValues() []VirtualWebhookApproverUserID {
-	return []VirtualWebhookApproverUserID{
-		VirtualWebhookApproverUserIDSupportedRequired,
-		VirtualWebhookApproverUserIDSupported,
-		VirtualWebhookApproverUserIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *VirtualWebhookApproverUserID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type VirtualWebhookAssignedUserID string
-
-const (
-	VirtualWebhookAssignedUserIDSupportedRequired VirtualWebhookAssignedUserID = "supported-required"
-	VirtualWebhookAssignedUserIDSupported         VirtualWebhookAssignedUserID = "supported"
-	VirtualWebhookAssignedUserIDNotSupported      VirtualWebhookAssignedUserID = "not-supported"
-)
-
-func (e VirtualWebhookAssignedUserID) ToPointer() *VirtualWebhookAssignedUserID {
-	return &e
-}
-
-// VirtualWebhookAssignedUserIDValues returns every known VirtualWebhookAssignedUserID value in schema order.
-func VirtualWebhookAssignedUserIDValues() []VirtualWebhookAssignedUserID {
-	return []VirtualWebhookAssignedUserID{
-		VirtualWebhookAssignedUserIDSupportedRequired,
-		VirtualWebhookAssignedUserIDSupported,
-		VirtualWebhookAssignedUserIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *VirtualWebhookAssignedUserID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type VirtualWebhookBankfeedaccountID string
-
-const (
-	VirtualWebhookBankfeedaccountIDSupportedRequired VirtualWebhookBankfeedaccountID = "supported-required"
-	VirtualWebhookBankfeedaccountIDSupported         VirtualWebhookBankfeedaccountID = "supported"
-	VirtualWebhookBankfeedaccountIDNotSupported      VirtualWebhookBankfeedaccountID = "not-supported"
-)
-
-func (e VirtualWebhookBankfeedaccountID) ToPointer() *VirtualWebhookBankfeedaccountID {
-	return &e
-}
-
-// VirtualWebhookBankfeedaccountIDValues returns every known VirtualWebhookBankfeedaccountID value in schema order.
-func VirtualWebhookBankfeedaccountIDValues() []VirtualWebhookBankfeedaccountID {
-	return []VirtualWebhookBankfeedaccountID{
-		VirtualWebhookBankfeedaccountIDSupportedRequired,
-		VirtualWebhookBankfeedaccountIDSupported,
-		VirtualWebhookBankfeedaccountIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *VirtualWebhookBankfeedaccountID) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
