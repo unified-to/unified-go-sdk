@@ -41,10 +41,10 @@ func main() {
         CalendarWebinar: shared.CalendarWebinar{
             Conference: []shared.CalendarConference{},
             CreatedAt: types.MustNewTimeFromString("2022-07-06T11:45:14.631Z"),
-            EndAt: types.MustNewTimeFromString("2025-11-29T08:50:53.842Z"),
+            EndAt: types.MustNewTimeFromString("2025-11-30T03:55:14.612Z"),
             HasPolls: unifiedgosdk.Pointer(false),
             HasRecording: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("ae78f7d2-14df-47dd-823f-92b9fd1918f4"),
+            ID: unifiedgosdk.Pointer("e86b2a2f-cfcd-4d19-8b85-a6cd85b18858"),
             IsAutoApprove: unifiedgosdk.Pointer(false),
             IsEnabled: unifiedgosdk.Pointer(true),
             IsWebcast: unifiedgosdk.Pointer(false),
@@ -54,13 +54,13 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](10.0),
-                    EndAt: types.MustNewTimeFromString("2023-09-11T15:05:15.345Z"),
+                    EndAt: types.MustNewTimeFromString("2023-09-11T21:43:27.360Z"),
                     ExcludedDates: []string{
-                        "2025-03-09T22:22:00.251Z",
+                        "2025-03-10T13:22:40.893Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyMonthly.ToPointer(),
                     IncludedDates: []string{
-                        "2024-05-15T14:06:00.435Z",
+                        "2024-05-16T00:31:46.265Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](8.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -451,16 +451,16 @@ func main() {
                 },
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](3.0),
-                    EndAt: types.MustNewTimeFromString("2022-10-02T22:18:51.036Z"),
+                    EndAt: types.MustNewTimeFromString("2022-10-02T23:40:20.690Z"),
                     ExcludedDates: []string{
-                        "2024-09-22T08:47:00.250Z",
-                        "2024-09-06T10:03:49.494Z",
+                        "2024-09-22T21:12:21.247Z",
+                        "2024-09-06T22:14:28.837Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyDaily.ToPointer(),
                     IncludedDates: []string{
-                        "2024-04-10T14:06:38.117Z",
-                        "2026-02-16T01:17:22.687Z",
-                        "2023-08-24T19:45:46.433Z",
+                        "2024-04-11T00:00:08.898Z",
+                        "2026-02-16T21:34:13.782Z",
+                        "2023-08-25T02:07:34.037Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](1.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -604,16 +604,16 @@ func main() {
                 },
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](8.0),
-                    EndAt: types.MustNewTimeFromString("2026-09-03T06:15:28.279Z"),
+                    EndAt: types.MustNewTimeFromString("2026-09-04T05:35:53.094Z"),
                     ExcludedDates: []string{
-                        "2023-06-27T16:19:26.862Z",
-                        "2023-06-16T10:17:03.967Z",
+                        "2023-06-27T21:47:39.851Z",
+                        "2023-06-16T15:34:54.877Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyWeekly.ToPointer(),
                     IncludedDates: []string{
-                        "2024-04-18T20:01:32.627Z",
-                        "2023-08-30T18:50:08.816Z",
-                        "2024-10-18T05:22:46.245Z",
+                        "2024-04-19T06:02:39.336Z",
+                        "2023-08-31T01:17:26.012Z",
+                        "2024-10-18T18:11:56.884Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](8.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -766,11 +766,11 @@ func main() {
             RegistrantPassword: unifiedgosdk.Pointer("0W7J6Dhk"),
             RequireAddress: unifiedgosdk.Pointer(false),
             RequireJobTitle: unifiedgosdk.Pointer(false),
-            StartAt: types.MustNewTimeFromString("2025-05-27T11:37:13.992Z"),
+            StartAt: types.MustNewTimeFromString("2025-05-28T03:50:17.616Z"),
             Status: shared.CalendarWebinarStatusTentative.ToPointer(),
             Subject: unifiedgosdk.Pointer("Ex cubo ancilla cresco textor."),
             Timezone: unifiedgosdk.Pointer("Pacific/Pohnpei"),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-09T22:55:36.987Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-10T23:18:24.484Z"),
             WebURL: unifiedgosdk.Pointer("https://nervous-perp.name/"),
         },
         ConnectionID: "<id>",
@@ -941,10 +941,10 @@ func main() {
         CalendarWebinar: shared.CalendarWebinar{
             Conference: []shared.CalendarConference{},
             CreatedAt: types.MustNewTimeFromString("2022-07-06T11:45:14.631Z"),
-            EndAt: types.MustNewTimeFromString("2025-11-29T08:50:53.877Z"),
+            EndAt: types.MustNewTimeFromString("2025-11-30T03:55:14.656Z"),
             HasPolls: unifiedgosdk.Pointer(false),
             HasRecording: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("85485682-a01e-43c2-9d9c-f81db41204f7"),
+            ID: unifiedgosdk.Pointer("b3f99bfb-84b7-47ef-b0d6-b077f9ef9525"),
             IsAutoApprove: unifiedgosdk.Pointer(false),
             IsEnabled: unifiedgosdk.Pointer(true),
             IsWebcast: unifiedgosdk.Pointer(false),
@@ -954,13 +954,13 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](10.0),
-                    EndAt: types.MustNewTimeFromString("2023-09-11T15:05:15.357Z"),
+                    EndAt: types.MustNewTimeFromString("2023-09-11T21:43:27.375Z"),
                     ExcludedDates: []string{
-                        "2025-03-09T22:22:00.278Z",
+                        "2025-03-10T13:22:40.927Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyMonthly.ToPointer(),
                     IncludedDates: []string{
-                        "2024-05-15T14:06:00.454Z",
+                        "2024-05-16T00:31:46.289Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](8.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -1351,16 +1351,16 @@ func main() {
                 },
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](3.0),
-                    EndAt: types.MustNewTimeFromString("2022-10-02T22:18:51.038Z"),
+                    EndAt: types.MustNewTimeFromString("2022-10-02T23:40:20.694Z"),
                     ExcludedDates: []string{
-                        "2024-09-22T08:47:00.273Z",
-                        "2024-09-06T10:03:49.517Z",
+                        "2024-09-22T21:12:21.275Z",
+                        "2024-09-06T22:14:28.864Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyDaily.ToPointer(),
                     IncludedDates: []string{
-                        "2024-04-10T14:06:38.135Z",
-                        "2026-02-16T01:17:22.724Z",
-                        "2023-08-24T19:45:46.445Z",
+                        "2024-04-11T00:00:08.920Z",
+                        "2026-02-16T21:34:13.828Z",
+                        "2023-08-25T02:07:34.052Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](1.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -1504,16 +1504,16 @@ func main() {
                 },
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](8.0),
-                    EndAt: types.MustNewTimeFromString("2026-09-03T06:15:28.322Z"),
+                    EndAt: types.MustNewTimeFromString("2026-09-04T05:35:53.147Z"),
                     ExcludedDates: []string{
-                        "2023-06-27T16:19:26.872Z",
-                        "2023-06-16T10:17:03.977Z",
+                        "2023-06-27T21:47:39.864Z",
+                        "2023-06-16T15:34:54.889Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyWeekly.ToPointer(),
                     IncludedDates: []string{
-                        "2024-04-18T20:01:32.645Z",
-                        "2023-08-30T18:50:08.828Z",
-                        "2024-10-18T05:22:46.269Z",
+                        "2024-04-19T06:02:39.359Z",
+                        "2023-08-31T01:17:26.026Z",
+                        "2024-10-18T18:11:56.914Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](8.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -1666,11 +1666,11 @@ func main() {
             RegistrantPassword: unifiedgosdk.Pointer("0W7J6Dhk"),
             RequireAddress: unifiedgosdk.Pointer(false),
             RequireJobTitle: unifiedgosdk.Pointer(false),
-            StartAt: types.MustNewTimeFromString("2025-05-27T11:37:14.022Z"),
+            StartAt: types.MustNewTimeFromString("2025-05-28T03:50:17.653Z"),
             Status: shared.CalendarWebinarStatusTentative.ToPointer(),
             Subject: unifiedgosdk.Pointer("Ex cubo ancilla cresco textor."),
             Timezone: unifiedgosdk.Pointer("Pacific/Pohnpei"),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-09T22:55:37.031Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-10T23:18:24.540Z"),
             WebURL: unifiedgosdk.Pointer("https://nervous-perp.name/"),
         },
         ConnectionID: "<id>",
@@ -1788,10 +1788,10 @@ func main() {
         CalendarWebinar: shared.CalendarWebinar{
             Conference: []shared.CalendarConference{},
             CreatedAt: types.MustNewTimeFromString("2022-07-06T11:45:14.631Z"),
-            EndAt: types.MustNewTimeFromString("2025-11-29T08:50:53.877Z"),
+            EndAt: types.MustNewTimeFromString("2025-11-30T03:55:14.656Z"),
             HasPolls: unifiedgosdk.Pointer(false),
             HasRecording: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("85485682-a01e-43c2-9d9c-f81db41204f7"),
+            ID: unifiedgosdk.Pointer("b3f99bfb-84b7-47ef-b0d6-b077f9ef9525"),
             IsAutoApprove: unifiedgosdk.Pointer(false),
             IsEnabled: unifiedgosdk.Pointer(true),
             IsWebcast: unifiedgosdk.Pointer(false),
@@ -1801,13 +1801,13 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](10.0),
-                    EndAt: types.MustNewTimeFromString("2023-09-11T15:05:15.357Z"),
+                    EndAt: types.MustNewTimeFromString("2023-09-11T21:43:27.375Z"),
                     ExcludedDates: []string{
-                        "2025-03-09T22:22:00.278Z",
+                        "2025-03-10T13:22:40.927Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyMonthly.ToPointer(),
                     IncludedDates: []string{
-                        "2024-05-15T14:06:00.454Z",
+                        "2024-05-16T00:31:46.289Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](8.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -2198,16 +2198,16 @@ func main() {
                 },
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](3.0),
-                    EndAt: types.MustNewTimeFromString("2022-10-02T22:18:51.038Z"),
+                    EndAt: types.MustNewTimeFromString("2022-10-02T23:40:20.694Z"),
                     ExcludedDates: []string{
-                        "2024-09-22T08:47:00.273Z",
-                        "2024-09-06T10:03:49.517Z",
+                        "2024-09-22T21:12:21.275Z",
+                        "2024-09-06T22:14:28.864Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyDaily.ToPointer(),
                     IncludedDates: []string{
-                        "2024-04-10T14:06:38.135Z",
-                        "2026-02-16T01:17:22.724Z",
-                        "2023-08-24T19:45:46.445Z",
+                        "2024-04-11T00:00:08.920Z",
+                        "2026-02-16T21:34:13.828Z",
+                        "2023-08-25T02:07:34.052Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](1.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -2351,16 +2351,16 @@ func main() {
                 },
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](8.0),
-                    EndAt: types.MustNewTimeFromString("2026-09-03T06:15:28.322Z"),
+                    EndAt: types.MustNewTimeFromString("2026-09-04T05:35:53.147Z"),
                     ExcludedDates: []string{
-                        "2023-06-27T16:19:26.872Z",
-                        "2023-06-16T10:17:03.977Z",
+                        "2023-06-27T21:47:39.864Z",
+                        "2023-06-16T15:34:54.889Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyWeekly.ToPointer(),
                     IncludedDates: []string{
-                        "2024-04-18T20:01:32.645Z",
-                        "2023-08-30T18:50:08.828Z",
-                        "2024-10-18T05:22:46.269Z",
+                        "2024-04-19T06:02:39.359Z",
+                        "2023-08-31T01:17:26.026Z",
+                        "2024-10-18T18:11:56.914Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](8.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -2513,11 +2513,11 @@ func main() {
             RegistrantPassword: unifiedgosdk.Pointer("0W7J6Dhk"),
             RequireAddress: unifiedgosdk.Pointer(false),
             RequireJobTitle: unifiedgosdk.Pointer(false),
-            StartAt: types.MustNewTimeFromString("2025-05-27T11:37:14.022Z"),
+            StartAt: types.MustNewTimeFromString("2025-05-28T03:50:17.653Z"),
             Status: shared.CalendarWebinarStatusTentative.ToPointer(),
             Subject: unifiedgosdk.Pointer("Ex cubo ancilla cresco textor."),
             Timezone: unifiedgosdk.Pointer("Pacific/Pohnpei"),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-09T22:55:37.031Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-10T23:18:24.540Z"),
             WebURL: unifiedgosdk.Pointer("https://nervous-perp.name/"),
         },
         ConnectionID: "<id>",

@@ -11,6 +11,8 @@ type RemovePropertyGuestRequest struct {
 	ConnectionID string `pathParam:"style=simple,explode=false,name=connection_id"`
 	// ID of the Guest
 	ID string `pathParam:"style=simple,explode=false,name=id"`
+	// Whether to notify the people or systems attached to this resource (e.g. a calendar event's attendees) about its deletion. Only applies where the integration supports it; ignored otherwise. When omitted, the integration's default applies.
+	Notify *bool `queryParam:"style=form,explode=true,name=notify"`
 }
 
 func (r *RemovePropertyGuestRequest) GetConnectionID() string {
@@ -25,6 +27,13 @@ func (r *RemovePropertyGuestRequest) GetID() string {
 		return ""
 	}
 	return r.ID
+}
+
+func (r *RemovePropertyGuestRequest) GetNotify() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.Notify
 }
 
 type RemovePropertyGuestResponse struct {

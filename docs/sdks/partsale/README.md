@@ -43,10 +43,10 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             FreightAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("d1beec1d-f55a-4dbd-af99-7e25ee469eb4"),
+            ID: unifiedgosdk.Pointer("ee8cba2c-f708-43cd-a0db-6270ef9b15ff"),
             Lines: []shared.DmsPartline{
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("6c82a470-39fa-4217-9b5b-3ea1958f352e"),
+                    ID: unifiedgosdk.Pointer("4ed435f3-cf8a-42e5-9950-a849025480d9"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](5.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](5.0),
@@ -54,7 +54,7 @@ func main() {
                     UnitPriceAmount: unifiedgosdk.Pointer[float64](98.29),
                 },
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("be261efd-7622-4b8c-85c8-9d3aaabeb17a"),
+                    ID: unifiedgosdk.Pointer("4770cc26-f8fe-476a-8817-af760c88d611"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](2.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -62,7 +62,7 @@ func main() {
                     UnitPriceAmount: unifiedgosdk.Pointer[float64](120.45),
                 },
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("9910af79-1de8-4d18-be1d-87ca6fc79dee"),
+                    ID: unifiedgosdk.Pointer("e2aa2e3b-9e73-4e6e-b4bb-2ea2e25c348d"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](3.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](3.0),
@@ -78,7 +78,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](68.73),
             TotalAmount: unifiedgosdk.Pointer[float64](1050.62),
             Type: shared.DmsPartsaleTypeSale.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-21T20:03:49.438Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-22T16:29:22.685Z"),
         },
         ConnectionID: "<id>",
     })
@@ -251,10 +251,10 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             FreightAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("df91fd7b-69d6-430d-8e08-9486c4b669ea"),
+            ID: unifiedgosdk.Pointer("41d5cf7f-e9dd-43b8-8bc7-29d9f3298031"),
             Lines: []shared.DmsPartline{
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("de6aee06-4aef-44b4-a175-8500d1810fd8"),
+                    ID: unifiedgosdk.Pointer("6937c9c6-38cf-4ab3-a3b9-6306381205f3"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](5.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](5.0),
@@ -262,7 +262,7 @@ func main() {
                     UnitPriceAmount: unifiedgosdk.Pointer[float64](98.29),
                 },
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("158b645e-4edd-43c5-b73c-e4fb9ff579b2"),
+                    ID: unifiedgosdk.Pointer("762efa1f-5e84-42da-9b40-523a0569bafa"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](2.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -270,7 +270,7 @@ func main() {
                     UnitPriceAmount: unifiedgosdk.Pointer[float64](120.45),
                 },
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("e5b546fc-1c1a-4431-b437-f2f8a7b3e4e2"),
+                    ID: unifiedgosdk.Pointer("e08400c9-477c-4ba2-9a76-6ecc5a319ea5"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](3.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](3.0),
@@ -286,7 +286,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](68.73),
             TotalAmount: unifiedgosdk.Pointer[float64](1050.62),
             Type: shared.DmsPartsaleTypeSale.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-21T20:03:49.483Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-22T16:29:22.708Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -351,10 +351,10 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             FreightAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("df91fd7b-69d6-430d-8e08-9486c4b669ea"),
+            ID: unifiedgosdk.Pointer("41d5cf7f-e9dd-43b8-8bc7-29d9f3298031"),
             Lines: []shared.DmsPartline{
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("de6aee06-4aef-44b4-a175-8500d1810fd8"),
+                    ID: unifiedgosdk.Pointer("6937c9c6-38cf-4ab3-a3b9-6306381205f3"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](5.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](5.0),
@@ -362,7 +362,7 @@ func main() {
                     UnitPriceAmount: unifiedgosdk.Pointer[float64](98.29),
                 },
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("158b645e-4edd-43c5-b73c-e4fb9ff579b2"),
+                    ID: unifiedgosdk.Pointer("762efa1f-5e84-42da-9b40-523a0569bafa"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](2.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -370,7 +370,7 @@ func main() {
                     UnitPriceAmount: unifiedgosdk.Pointer[float64](120.45),
                 },
                 shared.DmsPartline{
-                    ID: unifiedgosdk.Pointer("e5b546fc-1c1a-4431-b437-f2f8a7b3e4e2"),
+                    ID: unifiedgosdk.Pointer("e08400c9-477c-4ba2-9a76-6ecc5a319ea5"),
                     PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                     Quantity: unifiedgosdk.Pointer[float64](3.0),
                     QuantityOrdered: unifiedgosdk.Pointer[float64](3.0),
@@ -386,7 +386,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](68.73),
             TotalAmount: unifiedgosdk.Pointer[float64](1050.62),
             Type: shared.DmsPartsaleTypeSale.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-21T20:03:49.483Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-22T16:29:22.708Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

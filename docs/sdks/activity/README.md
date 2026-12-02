@@ -49,7 +49,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("18ebac8d-dca7-4bce-8275-71c827cda7a5"),
+            ID: unifiedgosdk.Pointer("ece1746c-99e7-4a5d-ab31-64fd4a504d2b"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -59,7 +59,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("56c9b9ee-1808-4ad5-ba31-98bfca321e50"),
+                    ID: unifiedgosdk.Pointer("ac2e132a-154b-4c33-b639-64d9f71477f0"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -70,7 +70,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-09T22:24:48.510Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-10T19:54:14.363Z"),
         },
         ConnectionID: "<id>",
     })
@@ -130,15 +130,15 @@ func main() {
     res, err := s.Activity.CreateLmsActivity(ctx, operations.CreateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2023-12-27T08:47:34.534Z"),
+            CompletedAt: types.MustNewTimeFromString("2023-12-27T21:40:42.579Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("9e1c8501-aa6e-4298-8efb-00b53f7cd40b"),
+            ID: unifiedgosdk.Pointer("ba53a22d-9346-4257-92d5-a2ecaf2271cf"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-28T17:35:56.454Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-08T18:44:31.264Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-28T19:44:19.536Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-09T00:02:31.444Z"),
         },
         ConnectionID: "<id>",
     })
@@ -526,7 +526,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("f544fa8c-3511-4652-bbc3-b6a5199e09b3"),
+            ID: unifiedgosdk.Pointer("2f12442d-da88-4fc8-aed3-a4ff3bffc2aa"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -536,7 +536,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("7bfd787e-f231-41a6-935c-f4f9abf9de4e"),
+                    ID: unifiedgosdk.Pointer("9f614f05-13c6-448e-9dfb-6376e49b10c6"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -547,7 +547,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-09T22:24:48.529Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-10T19:54:14.385Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -608,15 +608,15 @@ func main() {
     res, err := s.Activity.PatchLmsActivity(ctx, operations.PatchLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2023-12-27T08:47:34.541Z"),
+            CompletedAt: types.MustNewTimeFromString("2023-12-27T21:40:42.588Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("7b4358c1-98a1-4171-9d80-74fade5bc1fe"),
+            ID: unifiedgosdk.Pointer("b6a56081-13d5-4d56-9f16-a64ab18e288f"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-28T17:35:56.455Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-08T18:44:31.267Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-28T19:44:19.537Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-09T00:02:31.448Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -788,7 +788,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("f544fa8c-3511-4652-bbc3-b6a5199e09b3"),
+            ID: unifiedgosdk.Pointer("2f12442d-da88-4fc8-aed3-a4ff3bffc2aa"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -798,7 +798,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("7bfd787e-f231-41a6-935c-f4f9abf9de4e"),
+                    ID: unifiedgosdk.Pointer("9f614f05-13c6-448e-9dfb-6376e49b10c6"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -809,7 +809,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-09T22:24:48.529Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-10T19:54:14.385Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -870,15 +870,15 @@ func main() {
     res, err := s.Activity.UpdateLmsActivity(ctx, operations.UpdateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2023-12-27T08:47:34.541Z"),
+            CompletedAt: types.MustNewTimeFromString("2023-12-27T21:40:42.588Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("7b4358c1-98a1-4171-9d80-74fade5bc1fe"),
+            ID: unifiedgosdk.Pointer("b6a56081-13d5-4d56-9f16-a64ab18e288f"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-28T17:35:56.455Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-08T18:44:31.267Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-28T19:44:19.537Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-09T00:02:31.448Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -383,10 +383,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.34",
+		SDKVersion: "0.39.35",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.34 2.969.4 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.34",
+			UserAgent:         "speakeasy-sdk/go 0.39.35 2.969.4 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.35",
 			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,

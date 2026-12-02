@@ -11,6 +11,8 @@ type RemoveComputeSnapshotRequest struct {
 	ConnectionID string `pathParam:"style=simple,explode=false,name=connection_id"`
 	// ID of the Snapshot
 	ID string `pathParam:"style=simple,explode=false,name=id"`
+	// Whether to notify the people or systems attached to this resource (e.g. a calendar event's attendees) about its deletion. Only applies where the integration supports it; ignored otherwise. When omitted, the integration's default applies.
+	Notify *bool `queryParam:"style=form,explode=true,name=notify"`
 }
 
 func (r *RemoveComputeSnapshotRequest) GetConnectionID() string {
@@ -25,6 +27,13 @@ func (r *RemoveComputeSnapshotRequest) GetID() string {
 		return ""
 	}
 	return r.ID
+}
+
+func (r *RemoveComputeSnapshotRequest) GetNotify() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.Notify
 }
 
 type RemoveComputeSnapshotResponse struct {

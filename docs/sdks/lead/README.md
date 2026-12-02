@@ -56,7 +56,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("a0b79af5-b94a-485c-987c-fb2d729c2721"),
+            ID: unifiedgosdk.Pointer("d5537f7d-ec94-4167-8a47-fc049596ca3f"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -70,7 +70,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("c7fe8559-cf54-4c42-bd49-76ecc1c1b98f"),
+                    ID: unifiedgosdk.Pointer("03f01a60-7daa-4b6b-9972-5ab4662fc3ea"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -96,7 +96,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-21T09:19:45.810Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-21T11:25:57.048Z"),
         },
         ConnectionID: "<id>",
     })
@@ -281,7 +281,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("bf643b43-dd01-4413-8bd8-f80496b3c746"),
+            ID: unifiedgosdk.Pointer("761297e8-d48f-4d09-9959-941278f0c10f"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -295,7 +295,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("010304ac-70fb-4389-8bb0-c55107ef2345"),
+                    ID: unifiedgosdk.Pointer("f9e9dc38-3c36-4965-a713-72ae7c40d11b"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -321,7 +321,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-21T09:19:45.812Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-21T11:25:57.052Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -453,7 +453,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("bf643b43-dd01-4413-8bd8-f80496b3c746"),
+            ID: unifiedgosdk.Pointer("761297e8-d48f-4d09-9959-941278f0c10f"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -467,7 +467,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("010304ac-70fb-4389-8bb0-c55107ef2345"),
+                    ID: unifiedgosdk.Pointer("f9e9dc38-3c36-4965-a713-72ae7c40d11b"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -493,7 +493,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-21T09:19:45.812Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-21T11:25:57.052Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
