@@ -42,6 +42,7 @@ const (
 	CreatePropertyReservationQueryParamFieldsNotes                  CreatePropertyReservationQueryParamFields = "notes"
 	CreatePropertyReservationQueryParamFieldsCancelledAt            CreatePropertyReservationQueryParamFields = "cancelled_at"
 	CreatePropertyReservationQueryParamFieldsWebURL                 CreatePropertyReservationQueryParamFields = "web_url"
+	CreatePropertyReservationQueryParamFieldsRateplanIds            CreatePropertyReservationQueryParamFields = "rateplan_ids"
 	CreatePropertyReservationQueryParamFieldsMetadata               CreatePropertyReservationQueryParamFields = "metadata"
 	CreatePropertyReservationQueryParamFieldsRaw                    CreatePropertyReservationQueryParamFields = "raw"
 )
@@ -83,6 +84,7 @@ func CreatePropertyReservationQueryParamFieldsValues() []CreatePropertyReservati
 		CreatePropertyReservationQueryParamFieldsNotes,
 		CreatePropertyReservationQueryParamFieldsCancelledAt,
 		CreatePropertyReservationQueryParamFieldsWebURL,
+		CreatePropertyReservationQueryParamFieldsRateplanIds,
 		CreatePropertyReservationQueryParamFieldsMetadata,
 		CreatePropertyReservationQueryParamFieldsRaw,
 	}
@@ -152,6 +154,8 @@ func (e *CreatePropertyReservationQueryParamFields) UnmarshalJSON(data []byte) e
 	case "cancelled_at":
 		fallthrough
 	case "web_url":
+		fallthrough
+	case "rateplan_ids":
 		fallthrough
 	case "metadata":
 		fallthrough

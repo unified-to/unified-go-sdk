@@ -26,4 +26,5 @@ value := operations.ListPropertyAvailabilitiesQueryParamFieldsListingID
 | `ListPropertyAvailabilitiesQueryParamFieldsMinNights`      | min_nights                                                 |
 | `ListPropertyAvailabilitiesQueryParamFieldsMaxNights`      | max_nights                                                 |
 | `ListPropertyAvailabilitiesQueryParamFieldsReservationIds` | reservation_ids                                            |
+| `ListPropertyAvailabilitiesQueryParamFieldsRateplanID`     | rateplan_id                                                |
 | `ListPropertyAvailabilitiesQueryParamFieldsRaw`            | raw                                                        |

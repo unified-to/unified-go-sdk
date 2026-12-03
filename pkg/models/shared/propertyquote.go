@@ -30,6 +30,8 @@ type PropertyQuote struct {
 	ListingID *string `json:"listing_id,omitempty"`
 	// promotion or coupon code to apply
 	PromotionCode *string `json:"promotion_code,omitempty"`
+	// pointer to the Property Rateplan to price the stay with
+	RateplanID *string `json:"rateplan_id,omitempty"`
 	// raw data from the integration
 	Raw map[string]any `json:"raw,omitempty"`
 	// the arrival (check-in) date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -126,6 +128,13 @@ func (p *PropertyQuote) GetPromotionCode() *string {
 		return nil
 	}
 	return p.PromotionCode
+}
+
+func (p *PropertyQuote) GetRateplanID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.RateplanID
 }
 
 func (p *PropertyQuote) GetRaw() map[string]any {

@@ -411,6 +411,7 @@ type PropertyWorkspaceIntegrationOverridenScopes struct {
 	PropertyProspectWrite              *string `json:"property_prospect_write,omitempty"`
 	PropertyQuoteRead                  *string `json:"property_quote_read,omitempty"`
 	PropertyQuoteWrite                 *string `json:"property_quote_write,omitempty"`
+	PropertyRateplanRead               *string `json:"property_rateplan_read,omitempty"`
 	PropertyReservationRead            *string `json:"property_reservation_read,omitempty"`
 	PropertyReservationWrite           *string `json:"property_reservation_write,omitempty"`
 	PropertyResidentRead               *string `json:"property_resident_read,omitempty"`
@@ -3356,6 +3357,13 @@ func (p *PropertyWorkspaceIntegrationOverridenScopes) GetPropertyQuoteWrite() *s
 		return nil
 	}
 	return p.PropertyQuoteWrite
+}
+
+func (p *PropertyWorkspaceIntegrationOverridenScopes) GetPropertyRateplanRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PropertyRateplanRead
 }
 
 func (p *PropertyWorkspaceIntegrationOverridenScopes) GetPropertyReservationRead() *string {

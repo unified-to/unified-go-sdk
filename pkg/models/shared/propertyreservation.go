@@ -99,6 +99,8 @@ type PropertyReservation struct {
 	PaidAmount *float64 `json:"paid_amount,omitempty"`
 	// number of pets
 	Pets *float64 `json:"pets,omitempty"`
+	// Property Rateplans the booked rooms are priced with
+	RateplanIds []string `json:"rateplan_ids,omitempty"`
 	// raw data from the integration
 	Raw map[string]any `json:"raw,omitempty"`
 	// the booking channel, eg. Airbnb, Booking.com or direct
@@ -294,6 +296,13 @@ func (p *PropertyReservation) GetPets() *float64 {
 		return nil
 	}
 	return p.Pets
+}
+
+func (p *PropertyReservation) GetRateplanIds() []string {
+	if p == nil {
+		return nil
+	}
+	return p.RateplanIds
 }
 
 func (p *PropertyReservation) GetRaw() map[string]any {

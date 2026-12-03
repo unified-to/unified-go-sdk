@@ -45,5 +45,6 @@ value := operations.UpdatePropertyReservationQueryParamFieldsID
 | `UpdatePropertyReservationQueryParamFieldsNotes`                  | notes                                                             |
 | `UpdatePropertyReservationQueryParamFieldsCancelledAt`            | cancelled_at                                                      |
 | `UpdatePropertyReservationQueryParamFieldsWebURL`                 | web_url                                                           |
+| `UpdatePropertyReservationQueryParamFieldsRateplanIds`            | rateplan_ids                                                      |
 | `UpdatePropertyReservationQueryParamFieldsMetadata`               | metadata                                                          |
 | `UpdatePropertyReservationQueryParamFieldsRaw`                    | raw                                                               |

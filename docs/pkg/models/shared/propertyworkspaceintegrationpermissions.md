@@ -473,6 +473,7 @@ custom := shared.PropertyWorkspaceIntegrationPermissions("custom_value")
 | `PropertyWorkspaceIntegrationPermissionsPropertyWorkorderWrite`             | property_workorder_write                                                    |
 | `PropertyWorkspaceIntegrationPermissionsPropertyProspectRead`               | property_prospect_read                                                      |
 | `PropertyWorkspaceIntegrationPermissionsPropertyProspectWrite`              | property_prospect_write                                                     |
+| `PropertyWorkspaceIntegrationPermissionsPropertyRateplanRead`               | property_rateplan_read                                                      |
 | `PropertyWorkspaceIntegrationPermissionsPlmPartRead`                        | plm_part_read                                                               |
 | `PropertyWorkspaceIntegrationPermissionsPlmPartWrite`                       | plm_part_write                                                              |
 | `PropertyWorkspaceIntegrationPermissionsPlmBomlineRead`                     | plm_bomline_read                                                            |

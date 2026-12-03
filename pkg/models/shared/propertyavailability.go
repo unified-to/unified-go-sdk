@@ -53,6 +53,8 @@ type PropertyAvailability struct {
 	MinNights *float64 `json:"min_nights,omitempty"`
 	// the nightly price
 	PriceAmount *float64 `json:"price_amount,omitempty"`
+	// pointer to the Property Rateplan this price and stay restriction belong to
+	RateplanID *string `json:"rateplan_id,omitempty"`
 	// raw data from the integration
 	Raw map[string]any `json:"raw,omitempty"`
 	// Property Reservations that occupy this period
@@ -118,6 +120,13 @@ func (p *PropertyAvailability) GetPriceAmount() *float64 {
 		return nil
 	}
 	return p.PriceAmount
+}
+
+func (p *PropertyAvailability) GetRateplanID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.RateplanID
 }
 
 func (p *PropertyAvailability) GetRaw() map[string]any {

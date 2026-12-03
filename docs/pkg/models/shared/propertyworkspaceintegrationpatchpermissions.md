@@ -473,6 +473,7 @@ custom := shared.PropertyWorkspaceIntegrationPatchPermissions("custom_value")
 | `PropertyWorkspaceIntegrationPatchPermissionsPropertyWorkorderWrite`             | property_workorder_write                                                         |
 | `PropertyWorkspaceIntegrationPatchPermissionsPropertyProspectRead`               | property_prospect_read                                                           |
 | `PropertyWorkspaceIntegrationPatchPermissionsPropertyProspectWrite`              | property_prospect_write                                                          |
+| `PropertyWorkspaceIntegrationPatchPermissionsPropertyRateplanRead`               | property_rateplan_read                                                           |
 | `PropertyWorkspaceIntegrationPatchPermissionsPlmPartRead`                        | plm_part_read                                                                    |
 | `PropertyWorkspaceIntegrationPatchPermissionsPlmPartWrite`                       | plm_part_write                                                                   |
 | `PropertyWorkspaceIntegrationPatchPermissionsPlmBomlineRead`                     | plm_bomline_read                                                                 |

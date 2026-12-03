@@ -27,6 +27,7 @@
 * [GetPropertyListing](#getpropertylisting) - Retrieve a listing
 * [GetPropertyPayment](#getpropertypayment) - Retrieve a payment
 * [GetPropertyProspect](#getpropertyprospect) - Retrieve a prospect
+* [GetPropertyRateplan](#getpropertyrateplan) - Retrieve a rateplan
 * [GetPropertyReservation](#getpropertyreservation) - Retrieve a reservation
 * [GetPropertyResident](#getpropertyresident) - Retrieve a resident
 * [GetPropertyReview](#getpropertyreview) - Retrieve a review
@@ -43,6 +44,7 @@
 * [ListPropertyListings](#listpropertylistings) - List all listings
 * [ListPropertyPayments](#listpropertypayments) - List all payments
 * [ListPropertyProspects](#listpropertyprospects) - List all prospects
+* [ListPropertyRateplans](#listpropertyrateplans) - List all rateplans
 * [ListPropertyReservations](#listpropertyreservations) - List all reservations
 * [ListPropertyResidents](#listpropertyresidents) - List all residents
 * [ListPropertyReviews](#listpropertyreviews) - List all reviews
@@ -118,10 +120,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("67af1d66-1e87-43ad-b164-93adf9dbb940"),
+            ID: unifiedgosdk.Pointer("3a679441-4459-48f4-b9a8-516d143d03bc"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T01:19:08.320Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T01:25:36.291Z"),
         },
         ConnectionID: "<id>",
     })
@@ -197,7 +199,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("a3935da9-0aae-45e2-8c35-8b5b74a548f1"),
+            ID: unifiedgosdk.Pointer("d60382e5-bc71-4c7e-8786-61734d9da73b"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -215,7 +217,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-17T21:35:08.800Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-18T18:34:11.833Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -279,14 +281,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("6e4f76e0-7527-425f-98cb-70ea4eece45b"),
+            ID: unifiedgosdk.Pointer("80f9edd3-252d-447e-be0a-a0f0cb6804f2"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-04T09:33:29.038Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-04T14:22:47.251Z"),
         },
         ConnectionID: "<id>",
     })
@@ -347,13 +349,13 @@ func main() {
         PropertyConversation: shared.PropertyConversation{
             CreatedAt: types.MustNewTimeFromString("2022-06-20T00:02:46.530Z"),
             GuestName: unifiedgosdk.Pointer("Maida Funk"),
-            ID: unifiedgosdk.Pointer("ae915ba2-063f-4e69-81d0-64c0fd28e400"),
+            ID: unifiedgosdk.Pointer("1acac496-1ee9-4def-84b8-571f9395c5e0"),
             IsUnread: unifiedgosdk.Pointer(false),
             Messages: []shared.PropertyMessage{
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2025-05-13T21:29:45.757Z"),
-                    ID: unifiedgosdk.Pointer("704ae1e0-4f12-4ba3-9887-99e918b26670"),
+                    CreatedAt: types.MustNewTimeFromString("2025-05-14T11:59:47.378Z"),
+                    ID: unifiedgosdk.Pointer("baebdf07-39a1-4647-a940-fe2222178508"),
                     IsAutomatic: unifiedgosdk.Pointer(false),
                     Message: unifiedgosdk.Pointer("Sophismata admitto colo."),
                     SenderName: unifiedgosdk.Pointer("Maida Funk"),
@@ -361,8 +363,8 @@ func main() {
                 },
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2026-06-03T23:59:05.204Z"),
-                    ID: unifiedgosdk.Pointer("13aa0d01-7df4-406a-8e97-c5db3586418c"),
+                    CreatedAt: types.MustNewTimeFromString("2026-06-04T19:46:21.066Z"),
+                    ID: unifiedgosdk.Pointer("dc1bcf17-a67f-4b4f-914c-31869c6612bf"),
                     Message: unifiedgosdk.Pointer("Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor."),
                     SenderName: unifiedgosdk.Pointer("Alysson Sanford"),
                     SenderType: shared.SenderTypeHost.ToPointer(),
@@ -370,7 +372,7 @@ func main() {
             },
             Metadata: []shared.PropertyMetadata{},
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-03T23:59:05.204Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-04T19:46:21.066Z"),
         },
         ConnectionID: "<id>",
     })
@@ -446,7 +448,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("ad4ea61b-731a-4121-9c51-79623be377be"),
+            ID: unifiedgosdk.Pointer("e5e5abe6-b3a4-487d-a8a4-1dcc00a97683"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -460,7 +462,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-07-27T21:10:49.990Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-28T13:35:33.721Z"),
         },
         ConnectionID: "<id>",
     })
@@ -523,7 +525,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("cff4b81d-7864-41bb-a15e-de873587b694"),
+            ID: unifiedgosdk.Pointer("2a6b2393-80d6-425b-a1f0-ae7bc53f4639"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -531,7 +533,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-23T16:59:20.543Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-23T20:51:06.592Z"),
         },
         ConnectionID: "<id>",
     })
@@ -621,7 +623,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("26620515-802c-4001-9ad6-7efa2804a4c7"),
+            ID: unifiedgosdk.Pointer("ef9077e7-879d-4e51-b66a-8831bdda49cb"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -638,7 +640,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-09T01:17:39.410Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T23:00:10.557Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -700,14 +702,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("db62fcc4-3315-4319-9e82-6721eef07ee5"),
+            ID: unifiedgosdk.Pointer("8391b78d-5473-4567-89bd-1256d1db1479"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-21T12:29:25.768Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-21T15:13:26.081Z"),
         },
         ConnectionID: "<id>",
     })
@@ -776,7 +778,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("1adb728c-cce5-467d-aa49-19058858fbfd"),
+            ID: unifiedgosdk.Pointer("64c4893e-8dbc-4bf7-a1f1-8878fe4e9d9d"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -789,7 +791,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T02:20:49.475Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T00:15:49.099Z"),
         },
         ConnectionID: "<id>",
     })
@@ -853,9 +855,9 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-12-18T19:14:11.415Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DepositAmount: unifiedgosdk.Pointer[float64](594.54),
-            EndAt: types.MustNewTimeFromString("2026-12-16"),
+            EndAt: types.MustNewTimeFromString("2026-12-17"),
             Guests: unifiedgosdk.Pointer[float64](2.0),
-            ID: unifiedgosdk.Pointer("78f281d9-b3a3-4a9f-95c4-be2ec1f15268"),
+            ID: unifiedgosdk.Pointer("4528d140-23ef-4800-8922-4f83260d2575"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1665.0),
@@ -877,7 +879,7 @@ func main() {
                     Type: shared.PropertyLineitemTypeTax.ToPointer(),
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-12-07"),
+            StartAt: types.MustNewTimeFromString("2026-12-08"),
             TotalAmount: unifiedgosdk.Pointer[float64](1981.8),
         },
         ConnectionID: "<id>",
@@ -948,7 +950,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("c4691f6a-05f2-4e57-975f-be9a7b51fecc"),
+            ID: unifiedgosdk.Pointer("f296e950-98ad-432d-a1a1-063b1a44ad45"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -985,7 +987,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-19T20:37:06.398Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-19T22:55:10.471Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -1055,7 +1057,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("c81dfe2b-0be0-42d8-8b6e-0c58771983e8"),
+            ID: unifiedgosdk.Pointer("a4d1eeea-6dcb-4639-b9c7-a91eaa425f1f"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -1069,7 +1071,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-27T20:35:37.133Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-28T01:42:27.094Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1139,7 +1141,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("23455b4c-2994-4191-9d27-bc2539be2d40"),
+            ID: unifiedgosdk.Pointer("ccff92c4-b81a-44fe-9d79-64695e882d2d"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -1147,7 +1149,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-09T01:22:10.462Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-09T20:25:50.644Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1207,20 +1209,20 @@ func main() {
     res, err := s.Property.CreatePropertyWorkorder(ctx, operations.CreatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-10T19:05:35.335Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-11T00:57:39.689Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("b243c82b-b2d6-4a4d-89a9-7670a7612e82"),
+            ID: unifiedgosdk.Pointer("396e7819-a052-4823-bfe6-577117300074"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-27T00:36:10.761Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-27T03:03:10.243Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1739,6 +1741,61 @@ func main() {
 ### Response
 
 **[*operations.GetPropertyProspectResponse](../../pkg/models/operations/getpropertyprospectresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## GetPropertyRateplan
+
+Retrieves a single PropertyRateplan by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getPropertyRateplan" method="get" path="/property/{connection_id}/rateplan/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Property.GetPropertyRateplan(ctx, operations.GetPropertyRateplanRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyRateplan != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `request`                                                                                          | [operations.GetPropertyRateplanRequest](../../pkg/models/operations/getpropertyrateplanrequest.md) | :heavy_check_mark:                                                                                 | The request object to use for the request.                                                         |
+| `opts`                                                                                             | [][operations.Option](../../pkg/models/operations/option.md)                                       | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.GetPropertyRateplanResponse](../../pkg/models/operations/getpropertyrateplanresponse.md), error**
 
 ### Errors
 
@@ -2616,6 +2673,60 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## ListPropertyRateplans
+
+Returns a list of PropertyRateplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listPropertyRateplans" method="get" path="/property/{connection_id}/rateplan" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Property.ListPropertyRateplans(ctx, operations.ListPropertyRateplansRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PropertyRateplans != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.ListPropertyRateplansRequest](../../pkg/models/operations/listpropertyrateplansrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                                           | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.ListPropertyRateplansResponse](../../pkg/models/operations/listpropertyrateplansresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## ListPropertyReservations
 
 Returns a list of PropertyReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -2970,10 +3081,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("2e0a351f-36a1-44fd-a448-e785bff73966"),
+            ID: unifiedgosdk.Pointer("d27851ab-5967-4969-8e18-c83983e615b2"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T01:19:08.320Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T01:25:36.291Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3050,7 +3161,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("463eaf65-6509-423b-9523-015cd54ab5b9"),
+            ID: unifiedgosdk.Pointer("4a63be2f-1b20-4b00-892c-dde9d06ab818"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -3068,7 +3179,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-17T21:35:08.825Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-18T18:34:11.843Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -3133,14 +3244,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("23e475d8-106b-47b3-9c88-460233538e21"),
+            ID: unifiedgosdk.Pointer("17fc9167-774f-414c-aafa-c45e112f01aa"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-04T09:33:29.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-04T14:22:47.253Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3217,7 +3328,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("654141ca-61f7-4d87-9d1d-5e02ffb1983f"),
+            ID: unifiedgosdk.Pointer("839eb277-6172-44b5-8c9a-af1de0a5f672"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -3231,7 +3342,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-07-27T21:10:50.012Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-28T13:35:33.730Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3295,7 +3406,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("1aec988a-d3aa-4228-a2a5-cad18307f3cd"),
+            ID: unifiedgosdk.Pointer("c708adba-82e0-4030-8827-13d3bbceeabc"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -3303,7 +3414,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-23T16:59:20.546Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-23T20:51:06.593Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3394,7 +3505,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("ba73902d-7e69-42ed-aa65-6c006219d174"),
+            ID: unifiedgosdk.Pointer("46a7ac1e-58ae-4e9b-8402-ef212548c34c"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -3411,7 +3522,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-09T01:17:39.445Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T23:00:10.569Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -3474,14 +3585,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("538f5780-69cd-4757-9f22-b15004d51d52"),
+            ID: unifiedgosdk.Pointer("e822899e-cc9d-47fb-aa9b-da85e4a355b4"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-21T12:29:25.770Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-21T15:13:26.082Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3551,7 +3662,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8b6e4e93-a644-4c56-b799-cda104958865"),
+            ID: unifiedgosdk.Pointer("dd76e904-9938-4328-893a-2048e0fb6341"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -3564,7 +3675,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T02:20:49.498Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T00:15:49.106Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3635,7 +3746,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("bd360f4c-402a-45c3-a5a9-a32c57b9fe59"),
+            ID: unifiedgosdk.Pointer("d8d4c214-4e2b-4e8f-b0dc-198fdb486cba"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -3672,7 +3783,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-19T20:37:06.401Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-19T22:55:10.472Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -3743,7 +3854,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("a6dba7f2-c983-445a-8f43-7213e7f079ee"),
+            ID: unifiedgosdk.Pointer("23c0f57a-0368-4f67-af54-90d886db8a58"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -3757,7 +3868,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-27T20:35:37.141Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-28T01:42:27.097Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3849,13 +3960,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("859e0d98-980d-43ee-ad68-ff8ed158e318"),
+            ID: unifiedgosdk.Pointer("09175424-5ff8-41a4-ab58-290e28cb4339"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-17T17:04:44.815Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-18T11:30:47.580Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3926,7 +4037,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("42572a36-244a-4a55-8610-8fe59a4a72e1"),
+            ID: unifiedgosdk.Pointer("05daa756-3b7f-4a55-837e-a2c9ad71c720"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -3934,7 +4045,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-09T01:22:10.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-09T20:25:50.652Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3995,20 +4106,20 @@ func main() {
     res, err := s.Property.PatchPropertyWorkorder(ctx, operations.PatchPropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-10T19:05:35.339Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-11T00:57:39.691Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("bd533f3a-e65b-4bfc-b269-8e76696fc15b"),
+            ID: unifiedgosdk.Pointer("88473fb4-d874-4b26-82e8-b57222723bb3"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-27T00:36:10.763Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-27T03:03:10.244Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4730,10 +4841,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("2e0a351f-36a1-44fd-a448-e785bff73966"),
+            ID: unifiedgosdk.Pointer("d27851ab-5967-4969-8e18-c83983e615b2"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T01:19:08.320Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T01:25:36.291Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4810,7 +4921,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("463eaf65-6509-423b-9523-015cd54ab5b9"),
+            ID: unifiedgosdk.Pointer("4a63be2f-1b20-4b00-892c-dde9d06ab818"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -4828,7 +4939,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-17T21:35:08.825Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-18T18:34:11.843Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -4893,14 +5004,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("23e475d8-106b-47b3-9c88-460233538e21"),
+            ID: unifiedgosdk.Pointer("17fc9167-774f-414c-aafa-c45e112f01aa"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-04T09:33:29.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-04T14:22:47.253Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4977,7 +5088,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("654141ca-61f7-4d87-9d1d-5e02ffb1983f"),
+            ID: unifiedgosdk.Pointer("839eb277-6172-44b5-8c9a-af1de0a5f672"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -4991,7 +5102,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-07-27T21:10:50.012Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-28T13:35:33.730Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5055,7 +5166,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("1aec988a-d3aa-4228-a2a5-cad18307f3cd"),
+            ID: unifiedgosdk.Pointer("c708adba-82e0-4030-8827-13d3bbceeabc"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -5063,7 +5174,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-23T16:59:20.546Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-23T20:51:06.593Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5154,7 +5265,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("ba73902d-7e69-42ed-aa65-6c006219d174"),
+            ID: unifiedgosdk.Pointer("46a7ac1e-58ae-4e9b-8402-ef212548c34c"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -5171,7 +5282,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-09T01:17:39.445Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T23:00:10.569Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -5234,14 +5345,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("538f5780-69cd-4757-9f22-b15004d51d52"),
+            ID: unifiedgosdk.Pointer("e822899e-cc9d-47fb-aa9b-da85e4a355b4"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-21T12:29:25.770Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-21T15:13:26.082Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5311,7 +5422,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8b6e4e93-a644-4c56-b799-cda104958865"),
+            ID: unifiedgosdk.Pointer("dd76e904-9938-4328-893a-2048e0fb6341"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -5324,7 +5435,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T02:20:49.498Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T00:15:49.106Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5395,7 +5506,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("bd360f4c-402a-45c3-a5a9-a32c57b9fe59"),
+            ID: unifiedgosdk.Pointer("d8d4c214-4e2b-4e8f-b0dc-198fdb486cba"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -5432,7 +5543,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-19T20:37:06.401Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-19T22:55:10.472Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -5503,7 +5614,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("a6dba7f2-c983-445a-8f43-7213e7f079ee"),
+            ID: unifiedgosdk.Pointer("23c0f57a-0368-4f67-af54-90d886db8a58"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -5517,7 +5628,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-27T20:35:37.141Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-28T01:42:27.097Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5609,13 +5720,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("859e0d98-980d-43ee-ad68-ff8ed158e318"),
+            ID: unifiedgosdk.Pointer("09175424-5ff8-41a4-ab58-290e28cb4339"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-17T17:04:44.815Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-18T11:30:47.580Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5686,7 +5797,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("42572a36-244a-4a55-8610-8fe59a4a72e1"),
+            ID: unifiedgosdk.Pointer("05daa756-3b7f-4a55-837e-a2c9ad71c720"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -5694,7 +5805,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-09T01:22:10.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-09T20:25:50.652Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5755,20 +5866,20 @@ func main() {
     res, err := s.Property.UpdatePropertyWorkorder(ctx, operations.UpdatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-10T19:05:35.339Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-11T00:57:39.691Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("bd533f3a-e65b-4bfc-b269-8e76696fc15b"),
+            ID: unifiedgosdk.Pointer("88473fb4-d874-4b26-82e8-b57222723bb3"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-27T00:36:10.763Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-27T03:03:10.244Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

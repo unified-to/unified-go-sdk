@@ -23,6 +23,7 @@ const (
 	ListPropertyAvailabilitiesQueryParamFieldsMinNights      ListPropertyAvailabilitiesQueryParamFields = "min_nights"
 	ListPropertyAvailabilitiesQueryParamFieldsMaxNights      ListPropertyAvailabilitiesQueryParamFields = "max_nights"
 	ListPropertyAvailabilitiesQueryParamFieldsReservationIds ListPropertyAvailabilitiesQueryParamFields = "reservation_ids"
+	ListPropertyAvailabilitiesQueryParamFieldsRateplanID     ListPropertyAvailabilitiesQueryParamFields = "rateplan_id"
 	ListPropertyAvailabilitiesQueryParamFieldsRaw            ListPropertyAvailabilitiesQueryParamFields = "raw"
 )
 
@@ -44,6 +45,7 @@ func ListPropertyAvailabilitiesQueryParamFieldsValues() []ListPropertyAvailabili
 		ListPropertyAvailabilitiesQueryParamFieldsMinNights,
 		ListPropertyAvailabilitiesQueryParamFieldsMaxNights,
 		ListPropertyAvailabilitiesQueryParamFieldsReservationIds,
+		ListPropertyAvailabilitiesQueryParamFieldsRateplanID,
 		ListPropertyAvailabilitiesQueryParamFieldsRaw,
 	}
 }
@@ -75,6 +77,8 @@ func (e *ListPropertyAvailabilitiesQueryParamFields) UnmarshalJSON(data []byte) 
 		fallthrough
 	case "reservation_ids":
 		fallthrough
+	case "rateplan_id":
+		fallthrough
 	case "raw":
 		*e = ListPropertyAvailabilitiesQueryParamFields(v)
 		return nil
@@ -97,6 +101,8 @@ type ListPropertyAvailabilitiesRequest struct {
 	Order     *string  `queryParam:"style=form,explode=true,name=order"`
 	// Query string to search. eg. email address or name
 	Query *string `queryParam:"style=form,explode=true,name=query"`
+	// The property rate plan ID to filter by
+	RateplanID *string `queryParam:"style=form,explode=true,name=rateplan_id"`
 	// Raw parameters to include in the 3rd-party request. Encoded as a URL component. eg. raw parameters: foo=bar&zoo=bar -> raw=foo%3Dbar%26zoo%3Dbar
 	Raw  *string `queryParam:"style=form,explode=true,name=raw"`
 	Sort *string `queryParam:"style=form,explode=true,name=sort"`
@@ -162,6 +168,13 @@ func (l *ListPropertyAvailabilitiesRequest) GetQuery() *string {
 		return nil
 	}
 	return l.Query
+}
+
+func (l *ListPropertyAvailabilitiesRequest) GetRateplanID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.RateplanID
 }
 
 func (l *ListPropertyAvailabilitiesRequest) GetRaw() *string {

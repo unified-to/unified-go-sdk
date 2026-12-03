@@ -473,6 +473,7 @@ custom := shared.PropertyConnectionPermissions("custom_value")
 | `PropertyConnectionPermissionsPropertyWorkorderWrite`             | property_workorder_write                                          |
 | `PropertyConnectionPermissionsPropertyProspectRead`               | property_prospect_read                                            |
 | `PropertyConnectionPermissionsPropertyProspectWrite`              | property_prospect_write                                           |
+| `PropertyConnectionPermissionsPropertyRateplanRead`               | property_rateplan_read                                            |
 | `PropertyConnectionPermissionsPlmPartRead`                        | plm_part_read                                                     |
 | `PropertyConnectionPermissionsPlmPartWrite`                       | plm_part_write                                                    |
 | `PropertyConnectionPermissionsPlmBomlineRead`                     | plm_bomline_read                                                  |

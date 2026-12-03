@@ -8,13 +8,22 @@ import (
 )
 
 type Person struct {
-	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time `json:"created_at,omitempty"`
-	ID          *string    `json:"id,omitempty"`
-	NewID       *string    `json:"new_id,omitempty"`
-	PreviousIds []string   `json:"previous_ids,omitempty"`
-	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	Hashes []string `json:"hashes,omitempty"`
+	ID     *string  `json:"id,omitempty"`
+	// internal: version of the key this person was last written with; each hash also carries its own `v<version>:` prefix, for an emergency key rotation
+	KeyVersion *float64 `json:"key_version,omitempty"`
+	// internal: last time a record with these emails was seen in the workspace's data; drives the retention TTL (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	LastSeenAt *time.Time `json:"last_seen_at,omitempty"`
+	// internal: a merged-away person's hashes, parked here until the surviving person holds them (crash-safe merge)
+	MergingHashes []string `json:"merging_hashes,omitempty"`
+	// set when this person was merged into another; clients should follow new_id to the surviving record
+	NewID *string `json:"new_id,omitempty"`
+	// ids of persons that were merged into this one; a stored id matching any of these refers to this person
+	PreviousIds []string `json:"previous_ids,omitempty"`
+	// internal: each hash with the connection whose record carried it, so deleting the connection deletes its data
+	Sources []PersonSource `json:"sources,omitempty"`
+	// internal: the person's scope. The workspace whose records built it (unified_person), or the reserved GLOBAL_PERSON_SCOPE for the shared cross-workspace graph (unified_person_global). never returned by the API (reference to KmsSpace)
+	WorkspaceID *string `json:"workspace_id,omitempty"`
 }
 
 func (p Person) MarshalJSON() ([]byte, error) {
@@ -28,11 +37,11 @@ func (p *Person) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (p *Person) GetCreatedAt() *time.Time {
+func (p *Person) GetHashes() []string {
 	if p == nil {
 		return nil
 	}
-	return p.CreatedAt
+	return p.Hashes
 }
 
 func (p *Person) GetID() *string {
@@ -40,6 +49,27 @@ func (p *Person) GetID() *string {
 		return nil
 	}
 	return p.ID
+}
+
+func (p *Person) GetKeyVersion() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.KeyVersion
+}
+
+func (p *Person) GetLastSeenAt() *time.Time {
+	if p == nil {
+		return nil
+	}
+	return p.LastSeenAt
+}
+
+func (p *Person) GetMergingHashes() []string {
+	if p == nil {
+		return nil
+	}
+	return p.MergingHashes
 }
 
 func (p *Person) GetNewID() *string {
@@ -56,9 +86,16 @@ func (p *Person) GetPreviousIds() []string {
 	return p.PreviousIds
 }
 
-func (p *Person) GetUpdatedAt() *time.Time {
+func (p *Person) GetSources() []PersonSource {
 	if p == nil {
 		return nil
 	}
-	return p.UpdatedAt
+	return p.Sources
+}
+
+func (p *Person) GetWorkspaceID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.WorkspaceID
 }

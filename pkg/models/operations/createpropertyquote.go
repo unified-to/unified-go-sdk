@@ -26,6 +26,7 @@ const (
 	CreatePropertyQuoteQueryParamFieldsTotalAmount   CreatePropertyQuoteQueryParamFields = "total_amount"
 	CreatePropertyQuoteQueryParamFieldsDepositAmount CreatePropertyQuoteQueryParamFields = "deposit_amount"
 	CreatePropertyQuoteQueryParamFieldsLineItems     CreatePropertyQuoteQueryParamFields = "line_items"
+	CreatePropertyQuoteQueryParamFieldsRateplanID    CreatePropertyQuoteQueryParamFields = "rateplan_id"
 	CreatePropertyQuoteQueryParamFieldsRaw           CreatePropertyQuoteQueryParamFields = "raw"
 )
 
@@ -50,6 +51,7 @@ func CreatePropertyQuoteQueryParamFieldsValues() []CreatePropertyQuoteQueryParam
 		CreatePropertyQuoteQueryParamFieldsTotalAmount,
 		CreatePropertyQuoteQueryParamFieldsDepositAmount,
 		CreatePropertyQuoteQueryParamFieldsLineItems,
+		CreatePropertyQuoteQueryParamFieldsRateplanID,
 		CreatePropertyQuoteQueryParamFieldsRaw,
 	}
 }
@@ -86,6 +88,8 @@ func (e *CreatePropertyQuoteQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "deposit_amount":
 		fallthrough
 	case "line_items":
+		fallthrough
+	case "rateplan_id":
 		fallthrough
 	case "raw":
 		*e = CreatePropertyQuoteQueryParamFields(v)

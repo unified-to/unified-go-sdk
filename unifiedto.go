@@ -257,6 +257,7 @@ type UnifiedTo struct {
 	Lease                *Lease
 	Listing              *Listing
 	Prospect             *Prospect
+	Rateplan             *Rateplan
 	Resident             *Resident
 	Unit                 *Unit
 	Unittype             *Unittype
@@ -383,10 +384,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.35",
+		SDKVersion: "0.39.36",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.35 2.969.4 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.35",
+			UserAgent:         "speakeasy-sdk/go 0.39.36 2.969.4 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.36",
 			GenVersion:        "2.969.4",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -609,6 +610,7 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Lease = newLease(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Listing = newListing(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Prospect = newProspect(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Rateplan = newRateplan(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Resident = newResident(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Unit = newUnit(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Unittype = newUnittype(sdk, sdk.sdkConfiguration, sdk.hooks)

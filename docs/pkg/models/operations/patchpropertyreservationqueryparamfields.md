@@ -45,5 +45,6 @@ value := operations.PatchPropertyReservationQueryParamFieldsID
 | `PatchPropertyReservationQueryParamFieldsNotes`                  | notes                                                            |
 | `PatchPropertyReservationQueryParamFieldsCancelledAt`            | cancelled_at                                                     |
 | `PatchPropertyReservationQueryParamFieldsWebURL`                 | web_url                                                          |
+| `PatchPropertyReservationQueryParamFieldsRateplanIds`            | rateplan_ids                                                     |
 | `PatchPropertyReservationQueryParamFieldsMetadata`               | metadata                                                         |
 | `PatchPropertyReservationQueryParamFieldsRaw`                    | raw                                                              |

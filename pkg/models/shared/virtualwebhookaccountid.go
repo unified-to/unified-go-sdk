@@ -2626,6 +2626,38 @@ func (e *ListQuery) IsExact() bool {
 	return false
 }
 
+type ListRateplanID string
+
+const (
+	ListRateplanIDSupportedRequired ListRateplanID = "supported-required"
+	ListRateplanIDSupported         ListRateplanID = "supported"
+	ListRateplanIDNotSupported      ListRateplanID = "not-supported"
+)
+
+func (e ListRateplanID) ToPointer() *ListRateplanID {
+	return &e
+}
+
+// ListRateplanIDValues returns every known ListRateplanID value in schema order.
+func ListRateplanIDValues() []ListRateplanID {
+	return []ListRateplanID{
+		ListRateplanIDSupportedRequired,
+		ListRateplanIDSupported,
+		ListRateplanIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListRateplanID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type ListRawFields string
 
 const (
@@ -4761,38 +4793,6 @@ func VirtualWebhookAccountIDValues() []VirtualWebhookAccountID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VirtualWebhookAccountID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type VirtualWebhookAdID string
-
-const (
-	VirtualWebhookAdIDSupportedRequired VirtualWebhookAdID = "supported-required"
-	VirtualWebhookAdIDSupported         VirtualWebhookAdID = "supported"
-	VirtualWebhookAdIDNotSupported      VirtualWebhookAdID = "not-supported"
-)
-
-func (e VirtualWebhookAdID) ToPointer() *VirtualWebhookAdID {
-	return &e
-}
-
-// VirtualWebhookAdIDValues returns every known VirtualWebhookAdID value in schema order.
-func VirtualWebhookAdIDValues() []VirtualWebhookAdID {
-	return []VirtualWebhookAdID{
-		VirtualWebhookAdIDSupportedRequired,
-		VirtualWebhookAdIDSupported,
-		VirtualWebhookAdIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *VirtualWebhookAdID) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":

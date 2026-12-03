@@ -29,4 +29,5 @@ value := operations.CreatePropertyQuoteQueryParamFieldsID
 | `CreatePropertyQuoteQueryParamFieldsTotalAmount`   | total_amount                                       |
 | `CreatePropertyQuoteQueryParamFieldsDepositAmount` | deposit_amount                                     |
 | `CreatePropertyQuoteQueryParamFieldsLineItems`     | line_items                                         |
+| `CreatePropertyQuoteQueryParamFieldsRateplanID`    | rateplan_id                                        |
 | `CreatePropertyQuoteQueryParamFieldsRaw`           | raw                                                |

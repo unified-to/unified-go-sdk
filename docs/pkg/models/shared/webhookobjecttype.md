@@ -265,6 +265,7 @@ custom := shared.WebhookObjectType("custom_value")
 | `WebhookObjectTypePropertyPayment`               | property_payment                                 |
 | `WebhookObjectTypePropertyWorkorder`             | property_workorder                               |
 | `WebhookObjectTypePropertyProspect`              | property_prospect                                |
+| `WebhookObjectTypePropertyRateplan`              | property_rateplan                                |
 | `WebhookObjectTypePlmPart`                       | plm_part                                         |
 | `WebhookObjectTypePlmBomline`                    | plm_bomline                                      |
 | `WebhookObjectTypePlmDocument`                   | plm_document                                     |

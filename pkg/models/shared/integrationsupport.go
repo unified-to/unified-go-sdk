@@ -2,6 +2,38 @@
 
 package shared
 
+type VirtualWebhookAdID string
+
+const (
+	VirtualWebhookAdIDSupportedRequired VirtualWebhookAdID = "supported-required"
+	VirtualWebhookAdIDSupported         VirtualWebhookAdID = "supported"
+	VirtualWebhookAdIDNotSupported      VirtualWebhookAdID = "not-supported"
+)
+
+func (e VirtualWebhookAdID) ToPointer() *VirtualWebhookAdID {
+	return &e
+}
+
+// VirtualWebhookAdIDValues returns every known VirtualWebhookAdID value in schema order.
+func VirtualWebhookAdIDValues() []VirtualWebhookAdID {
+	return []VirtualWebhookAdID{
+		VirtualWebhookAdIDSupportedRequired,
+		VirtualWebhookAdIDSupported,
+		VirtualWebhookAdIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookAdID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type VirtualWebhookApplicationID string
 
 const (
@@ -2710,6 +2742,7 @@ type IntegrationSupport struct {
 	ListProjectID           *ListProjectID           `json:"list_project_id,omitempty"`
 	ListPropertyID          *ListPropertyID          `json:"list_property_id,omitempty"`
 	ListQuery               *ListQuery               `json:"list_query,omitempty"`
+	ListRateplanID          *ListRateplanID          `json:"list_rateplan_id,omitempty"`
 	ListRawFields           *ListRawFields           `json:"list_raw_fields,omitempty"`
 	ListReference           *ListReference           `json:"list_reference,omitempty"`
 	ListRegionID            *ListRegionID            `json:"list_region_id,omitempty"`
@@ -3447,6 +3480,13 @@ func (i *IntegrationSupport) GetListQuery() *ListQuery {
 		return nil
 	}
 	return i.ListQuery
+}
+
+func (i *IntegrationSupport) GetListRateplanID() *ListRateplanID {
+	if i == nil {
+		return nil
+	}
+	return i.ListRateplanID
 }
 
 func (i *IntegrationSupport) GetListRawFields() *ListRawFields {

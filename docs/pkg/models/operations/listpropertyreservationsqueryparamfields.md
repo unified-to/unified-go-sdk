@@ -45,5 +45,6 @@ value := operations.ListPropertyReservationsQueryParamFieldsID
 | `ListPropertyReservationsQueryParamFieldsNotes`                  | notes                                                            |
 | `ListPropertyReservationsQueryParamFieldsCancelledAt`            | cancelled_at                                                     |
 | `ListPropertyReservationsQueryParamFieldsWebURL`                 | web_url                                                          |
+| `ListPropertyReservationsQueryParamFieldsRateplanIds`            | rateplan_ids                                                     |
 | `ListPropertyReservationsQueryParamFieldsMetadata`               | metadata                                                         |
 | `ListPropertyReservationsQueryParamFieldsRaw`                    | raw                                                              |
