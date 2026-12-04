@@ -47,7 +47,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-01"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-02"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -70,7 +70,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("cd8ec35b-9197-4d8c-b159-41afb9e05877"),
+            ID: unifiedgosdk.Pointer("81ccb77a-ed2d-4817-a219-3af8ee1a360d"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -90,7 +90,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T03:53:25.067Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T02:12:47.090Z"),
         },
         ConnectionID: "<id>",
     })
@@ -374,7 +374,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-01"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-02"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -397,7 +397,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("0c91076f-bb6a-47ab-a536-c3dca89d85be"),
+            ID: unifiedgosdk.Pointer("1a9dd1f9-c68e-4b9d-af84-d1ad8a9d33f0"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -417,7 +417,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T03:53:25.083Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T02:12:47.105Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -484,7 +484,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-01"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-02"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -507,7 +507,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("0c91076f-bb6a-47ab-a536-c3dca89d85be"),
+            ID: unifiedgosdk.Pointer("1a9dd1f9-c68e-4b9d-af84-d1ad8a9d33f0"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -527,7 +527,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T03:53:25.083Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T02:12:47.105Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

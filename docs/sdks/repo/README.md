@@ -64,11 +64,11 @@ func main() {
     res, err := s.Repo.CreateRepoBranch(ctx, operations.CreateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("d0d22a0e-c936-460b-a2b9-445913fe0425"),
+            ID: unifiedgosdk.Pointer("2bc80d54-3a72-4bc9-a103-d3b2b7a1546c"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-12T04:53:41.294Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-12T07:35:25.888Z"),
         },
         ConnectionID: "<id>",
     })
@@ -128,14 +128,14 @@ func main() {
     res, err := s.Repo.CreateRepoCommit(ctx, operations.CreateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("b3d0108e-f8e8-4c08-b4c9-226c4176a839"),
+            ID: unifiedgosdk.Pointer("770b2dc3-9bd8-458d-bfcf-9fb2fdde5c35"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-20T00:19:54.704Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-20T11:15:18.919Z"),
         },
         ConnectionID: "<id>",
     })
@@ -197,10 +197,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("7973f6fd-c72c-45ee-983f-2d148a6ff787"),
+            ID: unifiedgosdk.Pointer("c461a09a-7d9b-4824-96e6-338c50a680ef"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-01T21:13:01.889Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-02T03:26:53.161Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -260,9 +260,9 @@ func main() {
 
     res, err := s.Repo.CreateRepoPullrequest(ctx, operations.CreateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-05-27T04:34:52.876Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-05-27T18:45:46.469Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("bea7b49d-422e-4091-ab06-0b17c6330667"),
+            ID: unifiedgosdk.Pointer("eb7b3c20-1158-4c53-8c06-c8603afd80cc"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -271,7 +271,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-20T07:35:50.238Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-21T02:26:04.014Z"),
         },
         ConnectionID: "<id>",
     })
@@ -332,11 +332,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("3f2e30cf-4ed9-4122-ad1b-3f233e426684"),
+            ID: unifiedgosdk.Pointer("bc7cb981-7613-4467-9511-48acf482ac23"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-10T06:48:30.792Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-10T11:54:02.907Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -942,11 +942,11 @@ func main() {
     res, err := s.Repo.PatchRepoBranch(ctx, operations.PatchRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("674251e9-5433-4038-a37f-e3b58fc2dbf4"),
+            ID: unifiedgosdk.Pointer("9d2ad934-15e4-4df4-b8ef-a2d14b94d1b0"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-12T04:53:41.295Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-12T07:35:25.888Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1007,14 +1007,14 @@ func main() {
     res, err := s.Repo.PatchRepoCommit(ctx, operations.PatchRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("1daf1c86-6206-49b9-855e-605bf3ae2b9d"),
+            ID: unifiedgosdk.Pointer("c610b924-cd74-4e2e-b119-02fc73aba5ed"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-20T00:19:54.706Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-20T11:15:18.922Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1077,10 +1077,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("d3df5580-23d9-4c9e-9a9e-a469f7331a9c"),
+            ID: unifiedgosdk.Pointer("cbd816b6-7fcd-4a9e-9715-056e8fda6b2c"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-01T21:13:01.890Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-02T03:26:53.162Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1141,9 +1141,9 @@ func main() {
 
     res, err := s.Repo.PatchRepoPullrequest(ctx, operations.PatchRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-05-27T04:34:52.879Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-05-27T18:45:46.472Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("086a34c4-4791-4f62-864f-a67171e6678e"),
+            ID: unifiedgosdk.Pointer("1f548d92-86cd-4f57-b434-34a9c8dd90a2"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -1152,7 +1152,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-20T07:35:50.242Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-21T02:26:04.018Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1214,11 +1214,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("9b51a42a-0693-454e-818f-f0bc346bc690"),
+            ID: unifiedgosdk.Pointer("3f1c8811-e81a-4146-89d0-cdeb0fd15dec"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-10T06:48:30.794Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-10T11:54:02.908Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -1555,11 +1555,11 @@ func main() {
     res, err := s.Repo.UpdateRepoBranch(ctx, operations.UpdateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("674251e9-5433-4038-a37f-e3b58fc2dbf4"),
+            ID: unifiedgosdk.Pointer("9d2ad934-15e4-4df4-b8ef-a2d14b94d1b0"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-12T04:53:41.295Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-12T07:35:25.888Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1620,14 +1620,14 @@ func main() {
     res, err := s.Repo.UpdateRepoCommit(ctx, operations.UpdateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("1daf1c86-6206-49b9-855e-605bf3ae2b9d"),
+            ID: unifiedgosdk.Pointer("c610b924-cd74-4e2e-b119-02fc73aba5ed"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-20T00:19:54.706Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-20T11:15:18.922Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1690,10 +1690,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("d3df5580-23d9-4c9e-9a9e-a469f7331a9c"),
+            ID: unifiedgosdk.Pointer("cbd816b6-7fcd-4a9e-9715-056e8fda6b2c"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-01T21:13:01.890Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-02T03:26:53.162Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1754,9 +1754,9 @@ func main() {
 
     res, err := s.Repo.UpdateRepoPullrequest(ctx, operations.UpdateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-05-27T04:34:52.879Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-05-27T18:45:46.472Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("086a34c4-4791-4f62-864f-a67171e6678e"),
+            ID: unifiedgosdk.Pointer("1f548d92-86cd-4f57-b434-34a9c8dd90a2"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -1765,7 +1765,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-20T07:35:50.242Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-21T02:26:04.018Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1827,11 +1827,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("9b51a42a-0693-454e-818f-f0bc346bc690"),
+            ID: unifiedgosdk.Pointer("3f1c8811-e81a-4146-89d0-cdeb0fd15dec"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-10T06:48:30.794Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-10T11:54:02.908Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",

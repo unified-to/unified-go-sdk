@@ -63,6 +63,8 @@ type WorkspaceIntegrationOutput struct {
 	Permissions  []PropertyWorkspaceIntegrationPermissions `json:"permissions,omitempty"`
 	PromptRegion *bool                                     `json:"prompt_region,omitempty"`
 	RefreshURL   *string                                   `json:"refresh_url,omitempty"`
+	// every permission the integration offered when `permissions` was last saved; permissions added since are new to this workspace
+	ReviewedPermissions []PropertyWorkspaceIntegrationReviewedPermissions `json:"reviewed_permissions,omitempty"`
 	// the ID of the SecretsManager object
 	SecretsmanagerID *string `json:"secretsmanager_id,omitempty"`
 	// the key/path/name of the secret within the vault
@@ -200,6 +202,13 @@ func (w *WorkspaceIntegrationOutput) GetRefreshURL() *string {
 	return w.RefreshURL
 }
 
+func (w *WorkspaceIntegrationOutput) GetReviewedPermissions() []PropertyWorkspaceIntegrationReviewedPermissions {
+	if w == nil {
+		return nil
+	}
+	return w.ReviewedPermissions
+}
+
 func (w *WorkspaceIntegrationOutput) GetSecretsmanagerID() *string {
 	if w == nil {
 		return nil
@@ -272,6 +281,8 @@ type WorkspaceIntegration struct {
 	Permissions  []PropertyWorkspaceIntegrationPermissions `json:"permissions,omitempty"`
 	PromptRegion *bool                                     `json:"prompt_region,omitempty"`
 	RefreshURL   *string                                   `json:"refresh_url,omitempty"`
+	// every permission the integration offered when `permissions` was last saved; permissions added since are new to this workspace
+	ReviewedPermissions []PropertyWorkspaceIntegrationReviewedPermissions `json:"reviewed_permissions,omitempty"`
 	// the ID of the SecretsManager object
 	SecretsmanagerID *string `json:"secretsmanager_id,omitempty"`
 	// the key/path/name of the secret within the vault
@@ -407,6 +418,13 @@ func (w *WorkspaceIntegration) GetRefreshURL() *string {
 		return nil
 	}
 	return w.RefreshURL
+}
+
+func (w *WorkspaceIntegration) GetReviewedPermissions() []PropertyWorkspaceIntegrationReviewedPermissions {
+	if w == nil {
+		return nil
+	}
+	return w.ReviewedPermissions
 }
 
 func (w *WorkspaceIntegration) GetSecretsmanagerID() *string {
