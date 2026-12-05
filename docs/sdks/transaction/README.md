@@ -40,12 +40,12 @@ func main() {
     res, err := s.Transaction.CreateAccountingTransaction(ctx, operations.CreateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("2640b6c9-649c-4a48-8005-335049546440"),
+            ID: unifiedgosdk.Pointer("c74ce874-8b2c-49b9-9941-e45660c31393"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("4702c408-43b9-4be3-9b3b-4a16dd39b278"),
+                    ID: unifiedgosdk.Pointer("a294edb2-de29-4231-9741-81b23e29332b"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -58,7 +58,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T13:48:18.027Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T13:59:04.110Z"),
         },
         ConnectionID: "<id>",
     })
@@ -227,12 +227,12 @@ func main() {
     res, err := s.Transaction.PatchAccountingTransaction(ctx, operations.PatchAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("6caa26d2-5fd7-428d-9db7-278d7f46cd06"),
+            ID: unifiedgosdk.Pointer("0e17fa83-dd0c-46b8-b614-a63b02fdadea"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("6a781a4b-1f17-4735-bbc4-a5ab86f660b2"),
+                    ID: unifiedgosdk.Pointer("f05bda28-dc33-4cba-8ee2-fcefd2b1c8e7"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -245,7 +245,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T13:48:18.027Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T13:59:04.110Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -361,12 +361,12 @@ func main() {
     res, err := s.Transaction.UpdateAccountingTransaction(ctx, operations.UpdateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("6caa26d2-5fd7-428d-9db7-278d7f46cd06"),
+            ID: unifiedgosdk.Pointer("0e17fa83-dd0c-46b8-b614-a63b02fdadea"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("6a781a4b-1f17-4735-bbc4-a5ab86f660b2"),
+                    ID: unifiedgosdk.Pointer("f05bda28-dc33-4cba-8ee2-fcefd2b1c8e7"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -379,7 +379,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T13:48:18.027Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T13:59:04.110Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

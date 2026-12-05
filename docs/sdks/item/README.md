@@ -44,7 +44,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Abeo surculus custodia ventus solio."),
             Duration: unifiedgosdk.Pointer[float64](104.0),
             GlobalCode: unifiedgosdk.Pointer("978-0-85270-680-0"),
-            ID: unifiedgosdk.Pointer("dea602e4-11cc-4173-93be-c8bb1a195929"),
+            ID: unifiedgosdk.Pointer("13636ab5-44cc-4c08-8d47-3e8fbf2fc926"),
             IsActive: unifiedgosdk.Pointer(false),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsTaxable: unifiedgosdk.Pointer(true),
@@ -53,10 +53,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Eveniet acies."),
                     Height: unifiedgosdk.Pointer[float64](876.0),
-                    ID: unifiedgosdk.Pointer("797c545b-b649-4a59-bb53-6d61e84cff6c"),
+                    ID: unifiedgosdk.Pointer("56d5d0c4-9634-435a-8d28-313db513b82b"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("cdd0d69d-725f-475e-997b-8dd95a5d31d7"),
+                            ID: unifiedgosdk.Pointer("f30b0427-ba2f-405a-9095-ccdf20c9c649"),
                             Slug: unifiedgosdk.Pointer("candidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "doloremque",
@@ -71,10 +71,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Comedo."),
                     Height: unifiedgosdk.Pointer[float64](651.0),
-                    ID: unifiedgosdk.Pointer("6aa48cdc-cea8-4533-9f7e-9b48aa1fc466"),
+                    ID: unifiedgosdk.Pointer("839cd3c6-17a9-44a7-88bd-a88dc8970fb4"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("e6e9e0e8-d6ae-4483-b38e-3808099563ad"),
+                            ID: unifiedgosdk.Pointer("c4c00de5-48bb-4310-893e-c73398985aaf"),
                             Slug: unifiedgosdk.Pointer("bis"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "somniculosus",
@@ -95,7 +95,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("78dc65a1-8378-4c47-815a-6b080e76249f"),
+                    ID: unifiedgosdk.Pointer("801964cf-88fa-4c83-ab82-0142bbe453ea"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -120,7 +120,7 @@ func main() {
             },
             TotalStock: unifiedgosdk.Pointer[float64](682.0),
             Type: unifiedgosdk.Pointer("SERVICE"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-06T10:36:07.616Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-06T20:07:24.558Z"),
             VendorName: unifiedgosdk.Pointer("Rohan - Pouros"),
             Weight: unifiedgosdk.Pointer[float64](37.0),
             WeightUnit: shared.WeightUnitOz.ToPointer(),
@@ -296,7 +296,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Abeo surculus custodia ventus solio."),
             Duration: unifiedgosdk.Pointer[float64](104.0),
             GlobalCode: unifiedgosdk.Pointer("978-0-85270-680-0"),
-            ID: unifiedgosdk.Pointer("7cf0a674-c342-4832-9b93-4b38fcaefe62"),
+            ID: unifiedgosdk.Pointer("f1f69152-0f69-4156-9f6a-fa6837622bde"),
             IsActive: unifiedgosdk.Pointer(false),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsTaxable: unifiedgosdk.Pointer(true),
@@ -305,10 +305,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Eveniet acies."),
                     Height: unifiedgosdk.Pointer[float64](876.0),
-                    ID: unifiedgosdk.Pointer("923fb79f-9e88-4888-ab53-76a1b44a570d"),
+                    ID: unifiedgosdk.Pointer("e5c34b6a-a571-4710-b336-fb6a56a92f35"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("f588ad84-62ab-4971-93ac-6937f4157f9f"),
+                            ID: unifiedgosdk.Pointer("915eb846-d329-49de-a51b-0a0a2d741e7b"),
                             Slug: unifiedgosdk.Pointer("candidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "doloremque",
@@ -323,10 +323,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Comedo."),
                     Height: unifiedgosdk.Pointer[float64](651.0),
-                    ID: unifiedgosdk.Pointer("93e28915-22ea-4da0-a256-4c9d114831b2"),
+                    ID: unifiedgosdk.Pointer("23180c0c-f806-4d06-8c23-878499611fa3"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("efc5a309-3343-4890-b0cc-65ff086bb90a"),
+                            ID: unifiedgosdk.Pointer("16d08892-0ccc-4397-b5a2-5e56f069e99a"),
                             Slug: unifiedgosdk.Pointer("bis"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "somniculosus",
@@ -347,7 +347,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ac7c7750-5c4a-4bc8-b545-d2b7516c5fc3"),
+                    ID: unifiedgosdk.Pointer("c5d633b6-2874-41fe-9618-868ecf67a10c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -372,7 +372,7 @@ func main() {
             },
             TotalStock: unifiedgosdk.Pointer[float64](682.0),
             Type: unifiedgosdk.Pointer("SERVICE"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-06T10:36:07.621Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-06T20:07:24.562Z"),
             VendorName: unifiedgosdk.Pointer("Rohan - Pouros"),
             Weight: unifiedgosdk.Pointer[float64](37.0),
             WeightUnit: shared.WeightUnitOz.ToPointer(),
@@ -495,7 +495,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Abeo surculus custodia ventus solio."),
             Duration: unifiedgosdk.Pointer[float64](104.0),
             GlobalCode: unifiedgosdk.Pointer("978-0-85270-680-0"),
-            ID: unifiedgosdk.Pointer("7cf0a674-c342-4832-9b93-4b38fcaefe62"),
+            ID: unifiedgosdk.Pointer("f1f69152-0f69-4156-9f6a-fa6837622bde"),
             IsActive: unifiedgosdk.Pointer(false),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsTaxable: unifiedgosdk.Pointer(true),
@@ -504,10 +504,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Eveniet acies."),
                     Height: unifiedgosdk.Pointer[float64](876.0),
-                    ID: unifiedgosdk.Pointer("923fb79f-9e88-4888-ab53-76a1b44a570d"),
+                    ID: unifiedgosdk.Pointer("e5c34b6a-a571-4710-b336-fb6a56a92f35"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("f588ad84-62ab-4971-93ac-6937f4157f9f"),
+                            ID: unifiedgosdk.Pointer("915eb846-d329-49de-a51b-0a0a2d741e7b"),
                             Slug: unifiedgosdk.Pointer("candidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "doloremque",
@@ -522,10 +522,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Comedo."),
                     Height: unifiedgosdk.Pointer[float64](651.0),
-                    ID: unifiedgosdk.Pointer("93e28915-22ea-4da0-a256-4c9d114831b2"),
+                    ID: unifiedgosdk.Pointer("23180c0c-f806-4d06-8c23-878499611fa3"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("efc5a309-3343-4890-b0cc-65ff086bb90a"),
+                            ID: unifiedgosdk.Pointer("16d08892-0ccc-4397-b5a2-5e56f069e99a"),
                             Slug: unifiedgosdk.Pointer("bis"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "somniculosus",
@@ -546,7 +546,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ac7c7750-5c4a-4bc8-b545-d2b7516c5fc3"),
+                    ID: unifiedgosdk.Pointer("c5d633b6-2874-41fe-9618-868ecf67a10c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -571,7 +571,7 @@ func main() {
             },
             TotalStock: unifiedgosdk.Pointer[float64](682.0),
             Type: unifiedgosdk.Pointer("SERVICE"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-06T10:36:07.621Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-06T20:07:24.562Z"),
             VendorName: unifiedgosdk.Pointer("Rohan - Pouros"),
             Weight: unifiedgosdk.Pointer[float64](37.0),
             WeightUnit: shared.WeightUnitOz.ToPointer(),

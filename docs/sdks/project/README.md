@@ -105,7 +105,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("19bdf378-03ee-4d35-8a98-315d059ecc27"),
+            ID: unifiedgosdk.Pointer("d4ffb8e4-173a-4771-bc6b-e09e3376c493"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -114,7 +114,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("1e021fec-2c6f-44a3-a427-1951ce967d92"),
+                    ID: unifiedgosdk.Pointer("f3e0b5d7-7358-45de-86ed-6feca4a02736"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -128,7 +128,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("54c4cef2-ddad-4ba1-9fb6-60dfe82e8072"),
+                    ID: unifiedgosdk.Pointer("b7474816-731f-428c-bfbd-14864a2efdb6"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -137,7 +137,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-15T13:52:18.084Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-15T16:06:17.736Z"),
         },
         ConnectionID: "<id>",
     })
@@ -475,7 +475,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("5a5a6d8a-f0c1-43a8-9a69-23705e557f56"),
+            ID: unifiedgosdk.Pointer("2ddb707c-26a9-47dd-9075-51ee2b7675df"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -484,7 +484,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b4f2f98f-1cd7-42e7-ad49-6a3f1dc4e89f"),
+                    ID: unifiedgosdk.Pointer("142a4981-c530-47b7-a1a3-05229640b523"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -498,7 +498,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("a121debf-257b-470e-8219-09395a06577c"),
+                    ID: unifiedgosdk.Pointer("4097faf1-6062-4620-9257-32b65f805617"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -507,7 +507,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-15T13:52:18.085Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-15T16:06:17.736Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -738,7 +738,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("5a5a6d8a-f0c1-43a8-9a69-23705e557f56"),
+            ID: unifiedgosdk.Pointer("2ddb707c-26a9-47dd-9075-51ee2b7675df"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -747,7 +747,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b4f2f98f-1cd7-42e7-ad49-6a3f1dc4e89f"),
+                    ID: unifiedgosdk.Pointer("142a4981-c530-47b7-a1a3-05229640b523"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -761,7 +761,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("a121debf-257b-470e-8219-09395a06577c"),
+                    ID: unifiedgosdk.Pointer("4097faf1-6062-4620-9257-32b65f805617"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -770,7 +770,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-15T13:52:18.085Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-15T16:06:17.736Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

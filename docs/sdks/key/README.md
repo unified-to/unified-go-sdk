@@ -40,11 +40,11 @@ func main() {
     res, err := s.Key.CreateComputeKey(ctx, operations.CreateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("13de7112-5ad0-4c11-bb51-ef60ffb2b243"),
+            ID: unifiedgosdk.Pointer("36817ecd-9ff1-4f04-9147-37774db1e73d"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-22T16:31:47.475Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-23T01:21:46.340Z"),
         },
         ConnectionID: "<id>",
     })
@@ -213,11 +213,11 @@ func main() {
     res, err := s.Key.PatchComputeKey(ctx, operations.PatchComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("bbbb5394-d359-4aec-9409-883a5f31b703"),
+            ID: unifiedgosdk.Pointer("09fa32a2-cbd5-4268-8a8d-c81efd92086b"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-22T16:31:47.477Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-23T01:21:46.341Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -333,11 +333,11 @@ func main() {
     res, err := s.Key.UpdateComputeKey(ctx, operations.UpdateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("bbbb5394-d359-4aec-9409-883a5f31b703"),
+            ID: unifiedgosdk.Pointer("09fa32a2-cbd5-4268-8a8d-c81efd92086b"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-22T16:31:47.477Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-23T01:21:46.341Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
