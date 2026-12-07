@@ -43,7 +43,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("20f53980-689d-44d7-b074-7c4266f685d0"),
+            ID: unifiedgosdk.Pointer("34ea47c1-94c8-4b8e-b4f2-c98dccdea40e"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -57,7 +57,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-17T23:20:59.824Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-17T23:30:49.770Z"),
         },
         ConnectionID: "<id>",
     })
@@ -336,7 +336,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("cdab7ac9-6636-447a-b3e1-147a5b054b12"),
+            ID: unifiedgosdk.Pointer("6b19f9ac-6cc3-468f-8056-d1466fad80d0"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -350,7 +350,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-17T23:20:59.825Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-17T23:30:49.771Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -467,7 +467,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("cdab7ac9-6636-447a-b3e1-147a5b054b12"),
+            ID: unifiedgosdk.Pointer("6b19f9ac-6cc3-468f-8056-d1466fad80d0"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -481,7 +481,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-17T23:20:59.825Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-17T23:30:49.771Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
