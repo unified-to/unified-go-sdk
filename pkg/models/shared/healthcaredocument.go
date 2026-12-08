@@ -108,6 +108,10 @@ type HealthcareDocument struct {
 	Filename *string `json:"filename,omitempty"`
 	// Unique identifier for the document
 	ID *string `json:"id,omitempty"`
+	// Whether the document was written by an AI or automated system rather than a person
+	IsAiGenerated *bool `json:"is_ai_generated,omitempty"`
+	// Whether the document is an unsigned draft awaiting clinician review and sign-off (e.g. FHIR docStatus preliminary)
+	IsDraft *bool `json:"is_draft,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// MIME type of the document content (e.g. text/plain, application/pdf)
@@ -122,6 +126,8 @@ type HealthcareDocument struct {
 	Raw map[string]any `json:"raw,omitempty"`
 	// Status of the document
 	Status *HealthcareDocumentStatus `json:"status,omitempty"`
+	// Plain-text content of the document; on create, may be sent instead of document_data where text notes are accepted
+	Text *string `json:"text,omitempty"`
 	// Unified, normalized kind of clinical document (OTHER when unmappable)
 	Type *HealthcareDocumentType `json:"type,omitempty"`
 	// When the document record was last updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -195,6 +201,20 @@ func (h *HealthcareDocument) GetID() *string {
 	return h.ID
 }
 
+func (h *HealthcareDocument) GetIsAiGenerated() *bool {
+	if h == nil {
+		return nil
+	}
+	return h.IsAiGenerated
+}
+
+func (h *HealthcareDocument) GetIsDraft() *bool {
+	if h == nil {
+		return nil
+	}
+	return h.IsDraft
+}
+
 func (h *HealthcareDocument) GetMetadata() []HealthcareMetadata {
 	if h == nil {
 		return nil
@@ -242,6 +262,13 @@ func (h *HealthcareDocument) GetStatus() *HealthcareDocumentStatus {
 		return nil
 	}
 	return h.Status
+}
+
+func (h *HealthcareDocument) GetText() *string {
+	if h == nil {
+		return nil
+	}
+	return h.Text
 }
 
 func (h *HealthcareDocument) GetType() *HealthcareDocumentType {

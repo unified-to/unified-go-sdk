@@ -24,6 +24,8 @@ const (
 	UpdateSocialCommentQueryParamFieldsContent          UpdateSocialCommentQueryParamFields = "content"
 	UpdateSocialCommentQueryParamFieldsURL              UpdateSocialCommentQueryParamFields = "url"
 	UpdateSocialCommentQueryParamFieldsIsHidden         UpdateSocialCommentQueryParamFields = "is_hidden"
+	UpdateSocialCommentQueryParamFieldsIsDeleted        UpdateSocialCommentQueryParamFields = "is_deleted"
+	UpdateSocialCommentQueryParamFieldsIsFromProfile    UpdateSocialCommentQueryParamFields = "is_from_profile"
 	UpdateSocialCommentQueryParamFieldsMetrics          UpdateSocialCommentQueryParamFields = "metrics"
 	UpdateSocialCommentQueryParamFieldsRaw              UpdateSocialCommentQueryParamFields = "raw"
 )
@@ -47,6 +49,8 @@ func UpdateSocialCommentQueryParamFieldsValues() []UpdateSocialCommentQueryParam
 		UpdateSocialCommentQueryParamFieldsContent,
 		UpdateSocialCommentQueryParamFieldsURL,
 		UpdateSocialCommentQueryParamFieldsIsHidden,
+		UpdateSocialCommentQueryParamFieldsIsDeleted,
+		UpdateSocialCommentQueryParamFieldsIsFromProfile,
 		UpdateSocialCommentQueryParamFieldsMetrics,
 		UpdateSocialCommentQueryParamFieldsRaw,
 	}
@@ -80,6 +84,10 @@ func (e *UpdateSocialCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "url":
 		fallthrough
 	case "is_hidden":
+		fallthrough
+	case "is_deleted":
+		fallthrough
+	case "is_from_profile":
 		fallthrough
 	case "metrics":
 		fallthrough

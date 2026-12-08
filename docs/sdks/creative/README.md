@@ -40,7 +40,7 @@ func main() {
     res, err := s.Creative.CreateAdsCreative(ctx, operations.CreateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("fc1ab559-7b43-433d-b5f4-21d2815e7e4c"),
+            ID: unifiedgosdk.Pointer("7000b98d-77b0-4324-9c6d-4fe4878ee9fa"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -49,7 +49,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-06T22:07:40.414Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-07T12:46:50.198Z"),
         },
         ConnectionID: "<id>",
     })
@@ -218,7 +218,7 @@ func main() {
     res, err := s.Creative.PatchAdsCreative(ctx, operations.PatchAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("a1c23f4d-de06-42dc-8850-4d601da9cb63"),
+            ID: unifiedgosdk.Pointer("3e62f500-73e0-4842-957a-98c64e2acf18"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -227,7 +227,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-06T22:07:40.417Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-07T12:46:50.201Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -343,7 +343,7 @@ func main() {
     res, err := s.Creative.UpdateAdsCreative(ctx, operations.UpdateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("a1c23f4d-de06-42dc-8850-4d601da9cb63"),
+            ID: unifiedgosdk.Pointer("3e62f500-73e0-4842-957a-98c64e2acf18"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -352,7 +352,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-06T22:07:40.417Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-07T12:46:50.201Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

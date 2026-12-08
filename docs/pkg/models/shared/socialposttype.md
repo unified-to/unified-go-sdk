@@ -18,14 +18,17 @@ custom := shared.SocialPostType("custom_value")
 
 ## Values
 
-| Name                   | Value                  |
-| ---------------------- | ---------------------- |
-| `SocialPostTypePost`   | POST                   |
-| `SocialPostTypeReply`  | REPLY                  |
-| `SocialPostTypeRepost` | REPOST                 |
-| `SocialPostTypeQuote`  | QUOTE                  |
-| `SocialPostTypeEvent`  | EVENT                  |
-| `SocialPostTypeOffer`  | OFFER                  |
-| `SocialPostTypeAlert`  | ALERT                  |
-| `SocialPostTypeStory`  | STORY                  |
-| `SocialPostTypeOther`  | OTHER                  |
+| Name                     | Value                    |
+| ------------------------ | ------------------------ |
+| `SocialPostTypePost`     | POST                     |
+| `SocialPostTypeReply`    | REPLY                    |
+| `SocialPostTypeRepost`   | REPOST                   |
+| `SocialPostTypeQuote`    | QUOTE                    |
+| `SocialPostTypeEvent`    | EVENT                    |
+| `SocialPostTypeOffer`    | OFFER                    |
+| `SocialPostTypeAlert`    | ALERT                    |
+| `SocialPostTypeStory`    | STORY                    |
+| `SocialPostTypeReel`     | REEL                     |
+| `SocialPostTypeShort`    | SHORT                    |
+| `SocialPostTypeCarousel` | CAROUSEL                 |
+| `SocialPostTypeOther`    | OTHER                    |

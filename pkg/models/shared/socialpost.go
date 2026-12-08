@@ -7,6 +7,65 @@ import (
 	"time"
 )
 
+// Platform - The social network the post is published on
+type Platform string
+
+const (
+	PlatformBluesky        Platform = "BLUESKY"
+	PlatformFacebook       Platform = "FACEBOOK"
+	PlatformGoogleBusiness Platform = "GOOGLE_BUSINESS"
+	PlatformInstagram      Platform = "INSTAGRAM"
+	PlatformLinkedin       Platform = "LINKEDIN"
+	PlatformMastodon       Platform = "MASTODON"
+	PlatformPinterest      Platform = "PINTEREST"
+	PlatformReddit         Platform = "REDDIT"
+	PlatformSnapchat       Platform = "SNAPCHAT"
+	PlatformTelegram       Platform = "TELEGRAM"
+	PlatformThreads        Platform = "THREADS"
+	PlatformTiktok         Platform = "TIKTOK"
+	PlatformTumblr         Platform = "TUMBLR"
+	PlatformTwitter        Platform = "TWITTER"
+	PlatformYoutube        Platform = "YOUTUBE"
+	PlatformOther          Platform = "OTHER"
+)
+
+func (e Platform) ToPointer() *Platform {
+	return &e
+}
+
+// PlatformValues returns every known Platform value in schema order.
+func PlatformValues() []Platform {
+	return []Platform{
+		PlatformBluesky,
+		PlatformFacebook,
+		PlatformGoogleBusiness,
+		PlatformInstagram,
+		PlatformLinkedin,
+		PlatformMastodon,
+		PlatformPinterest,
+		PlatformReddit,
+		PlatformSnapchat,
+		PlatformTelegram,
+		PlatformThreads,
+		PlatformTiktok,
+		PlatformTumblr,
+		PlatformTwitter,
+		PlatformYoutube,
+		PlatformOther,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Platform) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "BLUESKY", "FACEBOOK", "GOOGLE_BUSINESS", "INSTAGRAM", "LINKEDIN", "MASTODON", "PINTEREST", "REDDIT", "SNAPCHAT", "TELEGRAM", "THREADS", "TIKTOK", "TUMBLR", "TWITTER", "YOUTUBE", "OTHER":
+			return true
+		}
+	}
+	return false
+}
+
 // SocialPostStatus - Publication status of the post
 type SocialPostStatus string
 
@@ -17,6 +76,7 @@ const (
 	SocialPostStatusRejected   SocialPostStatus = "REJECTED"
 	SocialPostStatusProcessing SocialPostStatus = "PROCESSING"
 	SocialPostStatusDeleted    SocialPostStatus = "DELETED"
+	SocialPostStatusFailed     SocialPostStatus = "FAILED"
 	SocialPostStatusOther      SocialPostStatus = "OTHER"
 )
 
@@ -33,6 +93,7 @@ func SocialPostStatusValues() []SocialPostStatus {
 		SocialPostStatusRejected,
 		SocialPostStatusProcessing,
 		SocialPostStatusDeleted,
+		SocialPostStatusFailed,
 		SocialPostStatusOther,
 	}
 }
@@ -41,7 +102,7 @@ func SocialPostStatusValues() []SocialPostStatus {
 func (e *SocialPostStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "DRAFT", "SCHEDULED", "PUBLISHED", "REJECTED", "PROCESSING", "DELETED", "OTHER":
+		case "DRAFT", "SCHEDULED", "PUBLISHED", "REJECTED", "PROCESSING", "DELETED", "FAILED", "OTHER":
 			return true
 		}
 	}
@@ -52,15 +113,18 @@ func (e *SocialPostStatus) IsExact() bool {
 type SocialPostType string
 
 const (
-	SocialPostTypePost   SocialPostType = "POST"
-	SocialPostTypeReply  SocialPostType = "REPLY"
-	SocialPostTypeRepost SocialPostType = "REPOST"
-	SocialPostTypeQuote  SocialPostType = "QUOTE"
-	SocialPostTypeEvent  SocialPostType = "EVENT"
-	SocialPostTypeOffer  SocialPostType = "OFFER"
-	SocialPostTypeAlert  SocialPostType = "ALERT"
-	SocialPostTypeStory  SocialPostType = "STORY"
-	SocialPostTypeOther  SocialPostType = "OTHER"
+	SocialPostTypePost     SocialPostType = "POST"
+	SocialPostTypeReply    SocialPostType = "REPLY"
+	SocialPostTypeRepost   SocialPostType = "REPOST"
+	SocialPostTypeQuote    SocialPostType = "QUOTE"
+	SocialPostTypeEvent    SocialPostType = "EVENT"
+	SocialPostTypeOffer    SocialPostType = "OFFER"
+	SocialPostTypeAlert    SocialPostType = "ALERT"
+	SocialPostTypeStory    SocialPostType = "STORY"
+	SocialPostTypeReel     SocialPostType = "REEL"
+	SocialPostTypeShort    SocialPostType = "SHORT"
+	SocialPostTypeCarousel SocialPostType = "CAROUSEL"
+	SocialPostTypeOther    SocialPostType = "OTHER"
 )
 
 func (e SocialPostType) ToPointer() *SocialPostType {
@@ -78,6 +142,9 @@ func SocialPostTypeValues() []SocialPostType {
 		SocialPostTypeOffer,
 		SocialPostTypeAlert,
 		SocialPostTypeStory,
+		SocialPostTypeReel,
+		SocialPostTypeShort,
+		SocialPostTypeCarousel,
 		SocialPostTypeOther,
 	}
 }
@@ -86,7 +153,44 @@ func SocialPostTypeValues() []SocialPostType {
 func (e *SocialPostType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "POST", "REPLY", "REPOST", "QUOTE", "EVENT", "OFFER", "ALERT", "STORY", "OTHER":
+		case "POST", "REPLY", "REPOST", "QUOTE", "EVENT", "OFFER", "ALERT", "STORY", "REEL", "SHORT", "CAROUSEL", "OTHER":
+			return true
+		}
+	}
+	return false
+}
+
+// SocialPostVisibility - Who can see the post
+type SocialPostVisibility string
+
+const (
+	SocialPostVisibilityPublic    SocialPostVisibility = "PUBLIC"
+	SocialPostVisibilityUnlisted  SocialPostVisibility = "UNLISTED"
+	SocialPostVisibilityPrivate   SocialPostVisibility = "PRIVATE"
+	SocialPostVisibilityFollowers SocialPostVisibility = "FOLLOWERS"
+	SocialPostVisibilityOther     SocialPostVisibility = "OTHER"
+)
+
+func (e SocialPostVisibility) ToPointer() *SocialPostVisibility {
+	return &e
+}
+
+// SocialPostVisibilityValues returns every known SocialPostVisibility value in schema order.
+func SocialPostVisibilityValues() []SocialPostVisibility {
+	return []SocialPostVisibility{
+		SocialPostVisibilityPublic,
+		SocialPostVisibilityUnlisted,
+		SocialPostVisibilityPrivate,
+		SocialPostVisibilityFollowers,
+		SocialPostVisibilityOther,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SocialPostVisibility) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "PUBLIC", "UNLISTED", "PRIVATE", "FOLLOWERS", "OTHER":
 			return true
 		}
 	}
@@ -100,8 +204,14 @@ type SocialPost struct {
 	CallToAction *PropertySocialPostCallToAction `json:"call_to_action,omitempty"`
 	// When the post was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
+	// Why publishing failed, when status is FAILED
+	ErrorMessage *string `json:"error_message,omitempty"`
+	// Comment the network posts on the post right after publishing
+	FirstComment *string `json:"first_comment,omitempty"`
 	// Unique identifier for the post
 	ID *string `json:"id,omitempty"`
+	// Whether the post is labelled as AI-generated content
+	IsAiGenerated *bool `json:"is_ai_generated,omitempty"`
 	// Language code of the post content
 	Language *string `json:"language,omitempty"`
 	// Media assets attached to the post
@@ -111,8 +221,12 @@ type SocialPost struct {
 	Metrics *PropertySocialPostMetrics `json:"metrics,omitempty"`
 	// The post this one replies to or references
 	ParentID *string `json:"parent_id,omitempty"`
+	// The social network the post is published on
+	Platform *Platform `json:"platform,omitempty"`
 	// The social profile (page/handle/listing) that owns this post
 	ProfileID *string `json:"profile_id,omitempty"`
+	// When the post was published on the network (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	PublishedAt *time.Time `json:"published_at,omitempty"`
 	// Raw data from integration
 	Raw map[string]any `json:"raw,omitempty"`
 	// When the post is scheduled to publish (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -127,6 +241,8 @@ type SocialPost struct {
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// Public permalink to the post
 	URL *string `json:"url,omitempty"`
+	// Who can see the post
+	Visibility *SocialPostVisibility `json:"visibility,omitempty"`
 }
 
 func (s SocialPost) MarshalJSON() ([]byte, error) {
@@ -161,11 +277,32 @@ func (s *SocialPost) GetCreatedAt() *time.Time {
 	return s.CreatedAt
 }
 
+func (s *SocialPost) GetErrorMessage() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ErrorMessage
+}
+
+func (s *SocialPost) GetFirstComment() *string {
+	if s == nil {
+		return nil
+	}
+	return s.FirstComment
+}
+
 func (s *SocialPost) GetID() *string {
 	if s == nil {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *SocialPost) GetIsAiGenerated() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.IsAiGenerated
 }
 
 func (s *SocialPost) GetLanguage() *string {
@@ -203,11 +340,25 @@ func (s *SocialPost) GetParentID() *string {
 	return s.ParentID
 }
 
+func (s *SocialPost) GetPlatform() *Platform {
+	if s == nil {
+		return nil
+	}
+	return s.Platform
+}
+
 func (s *SocialPost) GetProfileID() *string {
 	if s == nil {
 		return nil
 	}
 	return s.ProfileID
+}
+
+func (s *SocialPost) GetPublishedAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.PublishedAt
 }
 
 func (s *SocialPost) GetRaw() map[string]any {
@@ -257,4 +408,11 @@ func (s *SocialPost) GetURL() *string {
 		return nil
 	}
 	return s.URL
+}
+
+func (s *SocialPost) GetVisibility() *SocialPostVisibility {
+	if s == nil {
+		return nil
+	}
+	return s.Visibility
 }

@@ -29,6 +29,9 @@ const (
 	CreateHealthcareDocumentQueryParamFieldsAuthoredAt     CreateHealthcareDocumentQueryParamFields = "authored_at"
 	CreateHealthcareDocumentQueryParamFieldsMetadata       CreateHealthcareDocumentQueryParamFields = "metadata"
 	CreateHealthcareDocumentQueryParamFieldsRaw            CreateHealthcareDocumentQueryParamFields = "raw"
+	CreateHealthcareDocumentQueryParamFieldsIsDraft        CreateHealthcareDocumentQueryParamFields = "is_draft"
+	CreateHealthcareDocumentQueryParamFieldsIsAiGenerated  CreateHealthcareDocumentQueryParamFields = "is_ai_generated"
+	CreateHealthcareDocumentQueryParamFieldsText           CreateHealthcareDocumentQueryParamFields = "text"
 )
 
 func (e CreateHealthcareDocumentQueryParamFields) ToPointer() *CreateHealthcareDocumentQueryParamFields {
@@ -55,6 +58,9 @@ func CreateHealthcareDocumentQueryParamFieldsValues() []CreateHealthcareDocument
 		CreateHealthcareDocumentQueryParamFieldsAuthoredAt,
 		CreateHealthcareDocumentQueryParamFieldsMetadata,
 		CreateHealthcareDocumentQueryParamFieldsRaw,
+		CreateHealthcareDocumentQueryParamFieldsIsDraft,
+		CreateHealthcareDocumentQueryParamFieldsIsAiGenerated,
+		CreateHealthcareDocumentQueryParamFieldsText,
 	}
 }
 func (e *CreateHealthcareDocumentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +102,12 @@ func (e *CreateHealthcareDocumentQueryParamFields) UnmarshalJSON(data []byte) er
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "is_draft":
+		fallthrough
+	case "is_ai_generated":
+		fallthrough
+	case "text":
 		*e = CreateHealthcareDocumentQueryParamFields(v)
 		return nil
 	default:

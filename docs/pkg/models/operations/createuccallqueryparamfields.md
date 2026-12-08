@@ -38,3 +38,7 @@ value := operations.CreateUcCallQueryParamFieldsID
 | `CreateUcCallQueryParamFieldsCurrency`               | currency                                             |
 | `CreateUcCallQueryParamFieldsParentID`               | parent_id                                            |
 | `CreateUcCallQueryParamFieldsInstructions`           | instructions                                         |
+| `CreateUcCallQueryParamFieldsQueueIdentifier`        | queue_identifier                                     |
+| `CreateUcCallQueryParamFieldsDisposition`            | disposition                                          |
+| `CreateUcCallQueryParamFieldsNotes`                  | notes                                                |
+| `CreateUcCallQueryParamFieldsTags`                   | tags                                                 |

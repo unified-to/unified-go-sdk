@@ -35,6 +35,10 @@ const (
 	CreateUcCallQueryParamFieldsCurrency               CreateUcCallQueryParamFields = "currency"
 	CreateUcCallQueryParamFieldsParentID               CreateUcCallQueryParamFields = "parent_id"
 	CreateUcCallQueryParamFieldsInstructions           CreateUcCallQueryParamFields = "instructions"
+	CreateUcCallQueryParamFieldsQueueIdentifier        CreateUcCallQueryParamFields = "queue_identifier"
+	CreateUcCallQueryParamFieldsDisposition            CreateUcCallQueryParamFields = "disposition"
+	CreateUcCallQueryParamFieldsNotes                  CreateUcCallQueryParamFields = "notes"
+	CreateUcCallQueryParamFieldsTags                   CreateUcCallQueryParamFields = "tags"
 )
 
 func (e CreateUcCallQueryParamFields) ToPointer() *CreateUcCallQueryParamFields {
@@ -67,6 +71,10 @@ func CreateUcCallQueryParamFieldsValues() []CreateUcCallQueryParamFields {
 		CreateUcCallQueryParamFieldsCurrency,
 		CreateUcCallQueryParamFieldsParentID,
 		CreateUcCallQueryParamFieldsInstructions,
+		CreateUcCallQueryParamFieldsQueueIdentifier,
+		CreateUcCallQueryParamFieldsDisposition,
+		CreateUcCallQueryParamFieldsNotes,
+		CreateUcCallQueryParamFieldsTags,
 	}
 }
 func (e *CreateUcCallQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +128,14 @@ func (e *CreateUcCallQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "parent_id":
 		fallthrough
 	case "instructions":
+		fallthrough
+	case "queue_identifier":
+		fallthrough
+	case "disposition":
+		fallthrough
+	case "notes":
+		fallthrough
+	case "tags":
 		*e = CreateUcCallQueryParamFields(v)
 		return nil
 	default:

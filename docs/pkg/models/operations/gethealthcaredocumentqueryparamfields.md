@@ -32,3 +32,6 @@ value := operations.GetHealthcareDocumentQueryParamFieldsID
 | `GetHealthcareDocumentQueryParamFieldsAuthoredAt`     | authored_at                                           |
 | `GetHealthcareDocumentQueryParamFieldsMetadata`       | metadata                                              |
 | `GetHealthcareDocumentQueryParamFieldsRaw`            | raw                                                   |
+| `GetHealthcareDocumentQueryParamFieldsIsDraft`        | is_draft                                              |
+| `GetHealthcareDocumentQueryParamFieldsIsAiGenerated`  | is_ai_generated                                       |
+| `GetHealthcareDocumentQueryParamFieldsText`           | text                                                  |

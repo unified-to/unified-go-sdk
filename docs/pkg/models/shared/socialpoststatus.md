@@ -26,4 +26,5 @@ custom := shared.SocialPostStatus("custom_value")
 | `SocialPostStatusRejected`   | REJECTED                     |
 | `SocialPostStatusProcessing` | PROCESSING                   |
 | `SocialPostStatusDeleted`    | DELETED                      |
+| `SocialPostStatusFailed`     | FAILED                       |
 | `SocialPostStatusOther`      | OTHER                        |

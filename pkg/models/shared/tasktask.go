@@ -59,10 +59,12 @@ type TaskTask struct {
 	ID              *string        `json:"id,omitempty"`
 	Metadata        []TaskMetadata `json:"metadata,omitempty"`
 	// The task's title
-	Name     *string `json:"name,omitempty"`
-	Notes    *string `json:"notes,omitempty"`
-	ParentID *string `json:"parent_id,omitempty"`
-	Priority *string `json:"priority,omitempty"`
+	Name  *string `json:"name,omitempty"`
+	Notes *string `json:"notes,omitempty"`
+	// The integration's original status, e.g. a custom workflow status
+	OriginalStatus *string `json:"original_status,omitempty"`
+	ParentID       *string `json:"parent_id,omitempty"`
+	Priority       *string `json:"priority,omitempty"`
 	// 0-100
 	Progress *float64 `json:"progress,omitempty"`
 	// (reference to TaskProject)
@@ -189,6 +191,13 @@ func (t *TaskTask) GetNotes() *string {
 		return nil
 	}
 	return t.Notes
+}
+
+func (t *TaskTask) GetOriginalStatus() *string {
+	if t == nil {
+		return nil
+	}
+	return t.OriginalStatus
 }
 
 func (t *TaskTask) GetParentID() *string {

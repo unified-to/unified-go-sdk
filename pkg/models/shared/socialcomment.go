@@ -22,6 +22,10 @@ type SocialComment struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// Unique identifier for the comment
 	ID *string `json:"id,omitempty"`
+	// True if the comment was deleted but is still reported by the network
+	IsDeleted *bool `json:"is_deleted,omitempty"`
+	// True if the connected social profile wrote the comment
+	IsFromProfile *bool `json:"is_from_profile,omitempty"`
 	// True if the comment is hidden or held for moderation
 	IsHidden *bool                         `json:"is_hidden,omitempty"`
 	Metrics  *PropertySocialCommentMetrics `json:"metrics,omitempty"`
@@ -95,6 +99,20 @@ func (s *SocialComment) GetID() *string {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *SocialComment) GetIsDeleted() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.IsDeleted
+}
+
+func (s *SocialComment) GetIsFromProfile() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.IsFromProfile
 }
 
 func (s *SocialComment) GetIsHidden() *bool {

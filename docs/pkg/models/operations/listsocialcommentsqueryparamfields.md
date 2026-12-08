@@ -27,5 +27,7 @@ value := operations.ListSocialCommentsQueryParamFieldsID
 | `ListSocialCommentsQueryParamFieldsContent`          | content                                              |
 | `ListSocialCommentsQueryParamFieldsURL`              | url                                                  |
 | `ListSocialCommentsQueryParamFieldsIsHidden`         | is_hidden                                            |
+| `ListSocialCommentsQueryParamFieldsIsDeleted`        | is_deleted                                           |
+| `ListSocialCommentsQueryParamFieldsIsFromProfile`    | is_from_profile                                      |
 | `ListSocialCommentsQueryParamFieldsMetrics`          | metrics                                              |
 | `ListSocialCommentsQueryParamFieldsRaw`              | raw                                                  |

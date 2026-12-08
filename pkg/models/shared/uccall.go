@@ -96,6 +96,8 @@ type UcCall struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// ISO 4217 currency of cost_amount
 	Currency *string `json:"currency,omitempty"`
+	// The vendor disposition / wrap-up code set on the call
+	Disposition *string `json:"disposition,omitempty"`
 	// Call length in seconds
 	DurationSeconds *float64 `json:"duration_seconds,omitempty"`
 	// The end time of the call (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -106,14 +108,20 @@ type UcCall struct {
 	Instructions []UcCallInstruction `json:"instructions,omitempty"`
 	IsPrivate    *bool               `json:"is_private,omitempty"`
 	Metadata     []UcMetadata        `json:"metadata,omitempty"`
+	// Agent notes on the call (wrap-up or disposition notes)
+	Notes *string `json:"notes,omitempty"`
 	// The parent call (leg) that this call belongs to
 	ParentID *string `json:"parent_id,omitempty"`
+	// The vendor queue, skill, campaign or dialing list the call was routed through or placed into
+	QueueIdentifier *string `json:"queue_identifier,omitempty"`
 	// The raw data returned by the integration for this call
 	Raw map[string]any `json:"raw,omitempty"`
 	// The start time of the call (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time `json:"start_at,omitempty"`
 	// The current or final status of the call
 	Status *UcCallStatus `json:"status,omitempty"`
+	// Tags set on the call
+	Tags []string `json:"tags,omitempty"`
 	// The telephone number called
 	Telephone *PropertyUcCallTelephone `json:"telephone,omitempty"`
 	Type      *UcCallType              `json:"type,omitempty"`
@@ -185,6 +193,13 @@ func (u *UcCall) GetCurrency() *string {
 	return u.Currency
 }
 
+func (u *UcCall) GetDisposition() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Disposition
+}
+
 func (u *UcCall) GetDurationSeconds() *float64 {
 	if u == nil {
 		return nil
@@ -227,11 +242,25 @@ func (u *UcCall) GetMetadata() []UcMetadata {
 	return u.Metadata
 }
 
+func (u *UcCall) GetNotes() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Notes
+}
+
 func (u *UcCall) GetParentID() *string {
 	if u == nil {
 		return nil
 	}
 	return u.ParentID
+}
+
+func (u *UcCall) GetQueueIdentifier() *string {
+	if u == nil {
+		return nil
+	}
+	return u.QueueIdentifier
 }
 
 func (u *UcCall) GetRaw() map[string]any {
@@ -253,6 +282,13 @@ func (u *UcCall) GetStatus() *UcCallStatus {
 		return nil
 	}
 	return u.Status
+}
+
+func (u *UcCall) GetTags() []string {
+	if u == nil {
+		return nil
+	}
+	return u.Tags
 }
 
 func (u *UcCall) GetTelephone() *PropertyUcCallTelephone {

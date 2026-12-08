@@ -35,6 +35,10 @@ const (
 	ListUcCallsQueryParamFieldsCurrency               ListUcCallsQueryParamFields = "currency"
 	ListUcCallsQueryParamFieldsParentID               ListUcCallsQueryParamFields = "parent_id"
 	ListUcCallsQueryParamFieldsInstructions           ListUcCallsQueryParamFields = "instructions"
+	ListUcCallsQueryParamFieldsQueueIdentifier        ListUcCallsQueryParamFields = "queue_identifier"
+	ListUcCallsQueryParamFieldsDisposition            ListUcCallsQueryParamFields = "disposition"
+	ListUcCallsQueryParamFieldsNotes                  ListUcCallsQueryParamFields = "notes"
+	ListUcCallsQueryParamFieldsTags                   ListUcCallsQueryParamFields = "tags"
 )
 
 func (e ListUcCallsQueryParamFields) ToPointer() *ListUcCallsQueryParamFields {
@@ -67,6 +71,10 @@ func ListUcCallsQueryParamFieldsValues() []ListUcCallsQueryParamFields {
 		ListUcCallsQueryParamFieldsCurrency,
 		ListUcCallsQueryParamFieldsParentID,
 		ListUcCallsQueryParamFieldsInstructions,
+		ListUcCallsQueryParamFieldsQueueIdentifier,
+		ListUcCallsQueryParamFieldsDisposition,
+		ListUcCallsQueryParamFieldsNotes,
+		ListUcCallsQueryParamFieldsTags,
 	}
 }
 func (e *ListUcCallsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +128,14 @@ func (e *ListUcCallsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "parent_id":
 		fallthrough
 	case "instructions":
+		fallthrough
+	case "queue_identifier":
+		fallthrough
+	case "disposition":
+		fallthrough
+	case "notes":
+		fallthrough
+	case "tags":
 		*e = ListUcCallsQueryParamFields(v)
 		return nil
 	default:
@@ -146,6 +162,7 @@ type ListUcCallsRequest struct {
 	Sort *string `queryParam:"style=form,explode=true,name=sort"`
 	// The start date to filter by (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartGte *string `queryParam:"style=form,explode=true,name=start_gte"`
+	Status   *string `queryParam:"style=form,explode=true,name=status"`
 	// Return only results whose updated date is equal or greater to this value (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedGte *string `queryParam:"style=form,explode=true,name=updated_gte"`
 	// The user/employee ID to filter by (reference to HrisEmployee)
@@ -227,6 +244,13 @@ func (l *ListUcCallsRequest) GetStartGte() *string {
 		return nil
 	}
 	return l.StartGte
+}
+
+func (l *ListUcCallsRequest) GetStatus() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Status
 }
 
 func (l *ListUcCallsRequest) GetUpdatedGte() *string {

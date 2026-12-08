@@ -6,10 +6,11 @@ package shared
 type SocialMediaType string
 
 const (
-	SocialMediaTypePhoto SocialMediaType = "PHOTO"
-	SocialMediaTypeVideo SocialMediaType = "VIDEO"
-	SocialMediaTypeGif   SocialMediaType = "GIF"
-	SocialMediaTypeOther SocialMediaType = "OTHER"
+	SocialMediaTypePhoto    SocialMediaType = "PHOTO"
+	SocialMediaTypeVideo    SocialMediaType = "VIDEO"
+	SocialMediaTypeGif      SocialMediaType = "GIF"
+	SocialMediaTypeDocument SocialMediaType = "DOCUMENT"
+	SocialMediaTypeOther    SocialMediaType = "OTHER"
 )
 
 func (e SocialMediaType) ToPointer() *SocialMediaType {
@@ -22,6 +23,7 @@ func SocialMediaTypeValues() []SocialMediaType {
 		SocialMediaTypePhoto,
 		SocialMediaTypeVideo,
 		SocialMediaTypeGif,
+		SocialMediaTypeDocument,
 		SocialMediaTypeOther,
 	}
 }
@@ -30,7 +32,7 @@ func SocialMediaTypeValues() []SocialMediaType {
 func (e *SocialMediaType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "PHOTO", "VIDEO", "GIF", "OTHER":
+		case "PHOTO", "VIDEO", "GIF", "DOCUMENT", "OTHER":
 			return true
 		}
 	}
@@ -46,6 +48,8 @@ type SocialMedia struct {
 	ID *string `json:"id,omitempty"`
 	// Ordering of the media within the post; 1 is the first
 	Position *float64 `json:"position,omitempty"`
+	// Thumbnail or cover image URL for video media
+	ThumbnailURL *string `json:"thumbnail_url,omitempty"`
 	// Type of media
 	Type *SocialMediaType `json:"type,omitempty"`
 	// URL of the media asset
@@ -80,6 +84,13 @@ func (s *SocialMedia) GetPosition() *float64 {
 		return nil
 	}
 	return s.Position
+}
+
+func (s *SocialMedia) GetThumbnailURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ThumbnailURL
 }
 
 func (s *SocialMedia) GetType() *SocialMediaType {

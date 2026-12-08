@@ -38,3 +38,7 @@ value := operations.PatchUcCallQueryParamFieldsID
 | `PatchUcCallQueryParamFieldsCurrency`               | currency                                            |
 | `PatchUcCallQueryParamFieldsParentID`               | parent_id                                           |
 | `PatchUcCallQueryParamFieldsInstructions`           | instructions                                        |
+| `PatchUcCallQueryParamFieldsQueueIdentifier`        | queue_identifier                                    |
+| `PatchUcCallQueryParamFieldsDisposition`            | disposition                                         |
+| `PatchUcCallQueryParamFieldsNotes`                  | notes                                               |
+| `PatchUcCallQueryParamFieldsTags`                   | tags                                                |

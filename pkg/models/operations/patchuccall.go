@@ -35,6 +35,10 @@ const (
 	PatchUcCallQueryParamFieldsCurrency               PatchUcCallQueryParamFields = "currency"
 	PatchUcCallQueryParamFieldsParentID               PatchUcCallQueryParamFields = "parent_id"
 	PatchUcCallQueryParamFieldsInstructions           PatchUcCallQueryParamFields = "instructions"
+	PatchUcCallQueryParamFieldsQueueIdentifier        PatchUcCallQueryParamFields = "queue_identifier"
+	PatchUcCallQueryParamFieldsDisposition            PatchUcCallQueryParamFields = "disposition"
+	PatchUcCallQueryParamFieldsNotes                  PatchUcCallQueryParamFields = "notes"
+	PatchUcCallQueryParamFieldsTags                   PatchUcCallQueryParamFields = "tags"
 )
 
 func (e PatchUcCallQueryParamFields) ToPointer() *PatchUcCallQueryParamFields {
@@ -67,6 +71,10 @@ func PatchUcCallQueryParamFieldsValues() []PatchUcCallQueryParamFields {
 		PatchUcCallQueryParamFieldsCurrency,
 		PatchUcCallQueryParamFieldsParentID,
 		PatchUcCallQueryParamFieldsInstructions,
+		PatchUcCallQueryParamFieldsQueueIdentifier,
+		PatchUcCallQueryParamFieldsDisposition,
+		PatchUcCallQueryParamFieldsNotes,
+		PatchUcCallQueryParamFieldsTags,
 	}
 }
 func (e *PatchUcCallQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +128,14 @@ func (e *PatchUcCallQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "parent_id":
 		fallthrough
 	case "instructions":
+		fallthrough
+	case "queue_identifier":
+		fallthrough
+	case "disposition":
+		fallthrough
+	case "notes":
+		fallthrough
+	case "tags":
 		*e = PatchUcCallQueryParamFields(v)
 		return nil
 	default:

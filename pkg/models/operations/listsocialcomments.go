@@ -24,6 +24,8 @@ const (
 	ListSocialCommentsQueryParamFieldsContent          ListSocialCommentsQueryParamFields = "content"
 	ListSocialCommentsQueryParamFieldsURL              ListSocialCommentsQueryParamFields = "url"
 	ListSocialCommentsQueryParamFieldsIsHidden         ListSocialCommentsQueryParamFields = "is_hidden"
+	ListSocialCommentsQueryParamFieldsIsDeleted        ListSocialCommentsQueryParamFields = "is_deleted"
+	ListSocialCommentsQueryParamFieldsIsFromProfile    ListSocialCommentsQueryParamFields = "is_from_profile"
 	ListSocialCommentsQueryParamFieldsMetrics          ListSocialCommentsQueryParamFields = "metrics"
 	ListSocialCommentsQueryParamFieldsRaw              ListSocialCommentsQueryParamFields = "raw"
 )
@@ -47,6 +49,8 @@ func ListSocialCommentsQueryParamFieldsValues() []ListSocialCommentsQueryParamFi
 		ListSocialCommentsQueryParamFieldsContent,
 		ListSocialCommentsQueryParamFieldsURL,
 		ListSocialCommentsQueryParamFieldsIsHidden,
+		ListSocialCommentsQueryParamFieldsIsDeleted,
+		ListSocialCommentsQueryParamFieldsIsFromProfile,
 		ListSocialCommentsQueryParamFieldsMetrics,
 		ListSocialCommentsQueryParamFieldsRaw,
 	}
@@ -80,6 +84,10 @@ func (e *ListSocialCommentsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "url":
 		fallthrough
 	case "is_hidden":
+		fallthrough
+	case "is_deleted":
+		fallthrough
+	case "is_from_profile":
 		fallthrough
 	case "metrics":
 		fallthrough

@@ -42,4 +42,5 @@ value := operations.ListTaskTasksQueryParamFieldsID
 | `ListTaskTasksQueryParamFieldsTimeSpentUnit`   | time_spent_unit                                |
 | `ListTaskTasksQueryParamFieldsProgress`        | progress                                       |
 | `ListTaskTasksQueryParamFieldsStoryPoints`     | story_points                                   |
+| `ListTaskTasksQueryParamFieldsOriginalStatus`  | original_status                                |
 | `ListTaskTasksQueryParamFieldsRaw`             | raw                                            |

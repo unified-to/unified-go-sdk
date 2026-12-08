@@ -1,0 +1,14 @@
+# APICallUsage
+
+API call counts for a workspace, grouped by environment and/or day
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `GroupBy`                                                                                         | [][shared.PropertyAPICallUsageGroupBy](../../../pkg/models/shared/propertyapicallusagegroupby.md) | :heavy_check_mark:                                                                                | The groupings of each row                                                                         |
+| `Gte`                                                                                             | `string`                                                                                          | :heavy_check_mark:                                                                                | First day counted (UTC, YYYY-MM-DD)                                                               |
+| `Lte`                                                                                             | `string`                                                                                          | :heavy_check_mark:                                                                                | Last day counted (UTC, YYYY-MM-DD)                                                                |
+| `Rows`                                                                                            | [][shared.APICallUsageRow](../../../pkg/models/shared/apicallusagerow.md)                         | :heavy_check_mark:                                                                                | One row per group                                                                                 |
+| `Totals`                                                                                          | [shared.PropertyAPICallUsageTotals](../../../pkg/models/shared/propertyapicallusagetotals.md)     | :heavy_check_mark:                                                                                | Sum of all the rows                                                                               |

@@ -39,6 +39,7 @@ const (
 	PatchTaskTaskQueryParamFieldsTimeSpentUnit   PatchTaskTaskQueryParamFields = "time_spent_unit"
 	PatchTaskTaskQueryParamFieldsProgress        PatchTaskTaskQueryParamFields = "progress"
 	PatchTaskTaskQueryParamFieldsStoryPoints     PatchTaskTaskQueryParamFields = "story_points"
+	PatchTaskTaskQueryParamFieldsOriginalStatus  PatchTaskTaskQueryParamFields = "original_status"
 	PatchTaskTaskQueryParamFieldsRaw             PatchTaskTaskQueryParamFields = "raw"
 )
 
@@ -76,6 +77,7 @@ func PatchTaskTaskQueryParamFieldsValues() []PatchTaskTaskQueryParamFields {
 		PatchTaskTaskQueryParamFieldsTimeSpentUnit,
 		PatchTaskTaskQueryParamFieldsProgress,
 		PatchTaskTaskQueryParamFieldsStoryPoints,
+		PatchTaskTaskQueryParamFieldsOriginalStatus,
 		PatchTaskTaskQueryParamFieldsRaw,
 	}
 }
@@ -138,6 +140,8 @@ func (e *PatchTaskTaskQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "progress":
 		fallthrough
 	case "story_points":
+		fallthrough
+	case "original_status":
 		fallthrough
 	case "raw":
 		*e = PatchTaskTaskQueryParamFields(v)

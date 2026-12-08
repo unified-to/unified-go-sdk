@@ -12,25 +12,26 @@ import (
 type PatchTicketingTicketQueryParamFields string
 
 const (
-	PatchTicketingTicketQueryParamFieldsID            PatchTicketingTicketQueryParamFields = "id"
-	PatchTicketingTicketQueryParamFieldsCreatedAt     PatchTicketingTicketQueryParamFields = "created_at"
-	PatchTicketingTicketQueryParamFieldsUpdatedAt     PatchTicketingTicketQueryParamFields = "updated_at"
-	PatchTicketingTicketQueryParamFieldsCustomerID    PatchTicketingTicketQueryParamFields = "customer_id"
-	PatchTicketingTicketQueryParamFieldsSubject       PatchTicketingTicketQueryParamFields = "subject"
-	PatchTicketingTicketQueryParamFieldsDescription   PatchTicketingTicketQueryParamFields = "description"
-	PatchTicketingTicketQueryParamFieldsStatus        PatchTicketingTicketQueryParamFields = "status"
-	PatchTicketingTicketQueryParamFieldsClosedAt      PatchTicketingTicketQueryParamFields = "closed_at"
-	PatchTicketingTicketQueryParamFieldsPriority      PatchTicketingTicketQueryParamFields = "priority"
-	PatchTicketingTicketQueryParamFieldsCategoryID    PatchTicketingTicketQueryParamFields = "category_id"
-	PatchTicketingTicketQueryParamFieldsSource        PatchTicketingTicketQueryParamFields = "source"
-	PatchTicketingTicketQueryParamFieldsSourceRef     PatchTicketingTicketQueryParamFields = "source_ref"
-	PatchTicketingTicketQueryParamFieldsTags          PatchTicketingTicketQueryParamFields = "tags"
-	PatchTicketingTicketQueryParamFieldsUserID        PatchTicketingTicketQueryParamFields = "user_id"
-	PatchTicketingTicketQueryParamFieldsURL           PatchTicketingTicketQueryParamFields = "url"
-	PatchTicketingTicketQueryParamFieldsAttachmentIds PatchTicketingTicketQueryParamFields = "attachment_ids"
-	PatchTicketingTicketQueryParamFieldsDueAt         PatchTicketingTicketQueryParamFields = "due_at"
-	PatchTicketingTicketQueryParamFieldsMetadata      PatchTicketingTicketQueryParamFields = "metadata"
-	PatchTicketingTicketQueryParamFieldsRaw           PatchTicketingTicketQueryParamFields = "raw"
+	PatchTicketingTicketQueryParamFieldsID             PatchTicketingTicketQueryParamFields = "id"
+	PatchTicketingTicketQueryParamFieldsCreatedAt      PatchTicketingTicketQueryParamFields = "created_at"
+	PatchTicketingTicketQueryParamFieldsUpdatedAt      PatchTicketingTicketQueryParamFields = "updated_at"
+	PatchTicketingTicketQueryParamFieldsCustomerID     PatchTicketingTicketQueryParamFields = "customer_id"
+	PatchTicketingTicketQueryParamFieldsSubject        PatchTicketingTicketQueryParamFields = "subject"
+	PatchTicketingTicketQueryParamFieldsDescription    PatchTicketingTicketQueryParamFields = "description"
+	PatchTicketingTicketQueryParamFieldsStatus         PatchTicketingTicketQueryParamFields = "status"
+	PatchTicketingTicketQueryParamFieldsClosedAt       PatchTicketingTicketQueryParamFields = "closed_at"
+	PatchTicketingTicketQueryParamFieldsPriority       PatchTicketingTicketQueryParamFields = "priority"
+	PatchTicketingTicketQueryParamFieldsCategoryID     PatchTicketingTicketQueryParamFields = "category_id"
+	PatchTicketingTicketQueryParamFieldsSource         PatchTicketingTicketQueryParamFields = "source"
+	PatchTicketingTicketQueryParamFieldsSourceRef      PatchTicketingTicketQueryParamFields = "source_ref"
+	PatchTicketingTicketQueryParamFieldsTags           PatchTicketingTicketQueryParamFields = "tags"
+	PatchTicketingTicketQueryParamFieldsUserID         PatchTicketingTicketQueryParamFields = "user_id"
+	PatchTicketingTicketQueryParamFieldsURL            PatchTicketingTicketQueryParamFields = "url"
+	PatchTicketingTicketQueryParamFieldsAttachmentIds  PatchTicketingTicketQueryParamFields = "attachment_ids"
+	PatchTicketingTicketQueryParamFieldsDueAt          PatchTicketingTicketQueryParamFields = "due_at"
+	PatchTicketingTicketQueryParamFieldsMetadata       PatchTicketingTicketQueryParamFields = "metadata"
+	PatchTicketingTicketQueryParamFieldsOriginalStatus PatchTicketingTicketQueryParamFields = "original_status"
+	PatchTicketingTicketQueryParamFieldsRaw            PatchTicketingTicketQueryParamFields = "raw"
 )
 
 func (e PatchTicketingTicketQueryParamFields) ToPointer() *PatchTicketingTicketQueryParamFields {
@@ -58,6 +59,7 @@ func PatchTicketingTicketQueryParamFieldsValues() []PatchTicketingTicketQueryPar
 		PatchTicketingTicketQueryParamFieldsAttachmentIds,
 		PatchTicketingTicketQueryParamFieldsDueAt,
 		PatchTicketingTicketQueryParamFieldsMetadata,
+		PatchTicketingTicketQueryParamFieldsOriginalStatus,
 		PatchTicketingTicketQueryParamFieldsRaw,
 	}
 }
@@ -102,6 +104,8 @@ func (e *PatchTicketingTicketQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "due_at":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "original_status":
 		fallthrough
 	case "raw":
 		*e = PatchTicketingTicketQueryParamFields(v)

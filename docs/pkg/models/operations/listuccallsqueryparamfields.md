@@ -38,3 +38,7 @@ value := operations.ListUcCallsQueryParamFieldsID
 | `ListUcCallsQueryParamFieldsCurrency`               | currency                                            |
 | `ListUcCallsQueryParamFieldsParentID`               | parent_id                                           |
 | `ListUcCallsQueryParamFieldsInstructions`           | instructions                                        |
+| `ListUcCallsQueryParamFieldsQueueIdentifier`        | queue_identifier                                    |
+| `ListUcCallsQueryParamFieldsDisposition`            | disposition                                         |
+| `ListUcCallsQueryParamFieldsNotes`                  | notes                                               |
+| `ListUcCallsQueryParamFieldsTags`                   | tags                                                |

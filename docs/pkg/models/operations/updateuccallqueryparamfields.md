@@ -38,3 +38,7 @@ value := operations.UpdateUcCallQueryParamFieldsID
 | `UpdateUcCallQueryParamFieldsCurrency`               | currency                                             |
 | `UpdateUcCallQueryParamFieldsParentID`               | parent_id                                            |
 | `UpdateUcCallQueryParamFieldsInstructions`           | instructions                                         |
+| `UpdateUcCallQueryParamFieldsQueueIdentifier`        | queue_identifier                                     |
+| `UpdateUcCallQueryParamFieldsDisposition`            | disposition                                          |
+| `UpdateUcCallQueryParamFieldsNotes`                  | notes                                                |
+| `UpdateUcCallQueryParamFieldsTags`                   | tags                                                 |

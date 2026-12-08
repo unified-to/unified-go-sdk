@@ -42,4 +42,5 @@ value := operations.PatchTaskTaskQueryParamFieldsID
 | `PatchTaskTaskQueryParamFieldsTimeSpentUnit`   | time_spent_unit                                |
 | `PatchTaskTaskQueryParamFieldsProgress`        | progress                                       |
 | `PatchTaskTaskQueryParamFieldsStoryPoints`     | story_points                                   |
+| `PatchTaskTaskQueryParamFieldsOriginalStatus`  | original_status                                |
 | `PatchTaskTaskQueryParamFieldsRaw`             | raw                                            |

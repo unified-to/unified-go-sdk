@@ -29,6 +29,7 @@ const (
 	ListSocialProfilesQueryParamFieldsIsVerified  ListSocialProfilesQueryParamFields = "is_verified"
 	ListSocialProfilesQueryParamFieldsIsPrivate   ListSocialProfilesQueryParamFields = "is_private"
 	ListSocialProfilesQueryParamFieldsMetrics     ListSocialProfilesQueryParamFields = "metrics"
+	ListSocialProfilesQueryParamFieldsPlatform    ListSocialProfilesQueryParamFields = "platform"
 	ListSocialProfilesQueryParamFieldsMetadata    ListSocialProfilesQueryParamFields = "metadata"
 	ListSocialProfilesQueryParamFieldsRaw         ListSocialProfilesQueryParamFields = "raw"
 )
@@ -57,6 +58,7 @@ func ListSocialProfilesQueryParamFieldsValues() []ListSocialProfilesQueryParamFi
 		ListSocialProfilesQueryParamFieldsIsVerified,
 		ListSocialProfilesQueryParamFieldsIsPrivate,
 		ListSocialProfilesQueryParamFieldsMetrics,
+		ListSocialProfilesQueryParamFieldsPlatform,
 		ListSocialProfilesQueryParamFieldsMetadata,
 		ListSocialProfilesQueryParamFieldsRaw,
 	}
@@ -100,6 +102,8 @@ func (e *ListSocialProfilesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "is_private":
 		fallthrough
 	case "metrics":
+		fallthrough
+	case "platform":
 		fallthrough
 	case "metadata":
 		fallthrough

@@ -12,23 +12,29 @@ import (
 type PatchSocialPostQueryParamFields string
 
 const (
-	PatchSocialPostQueryParamFieldsID           PatchSocialPostQueryParamFields = "id"
-	PatchSocialPostQueryParamFieldsCreatedAt    PatchSocialPostQueryParamFields = "created_at"
-	PatchSocialPostQueryParamFieldsUpdatedAt    PatchSocialPostQueryParamFields = "updated_at"
-	PatchSocialPostQueryParamFieldsProfileID    PatchSocialPostQueryParamFields = "profile_id"
-	PatchSocialPostQueryParamFieldsParentID     PatchSocialPostQueryParamFields = "parent_id"
-	PatchSocialPostQueryParamFieldsTitle        PatchSocialPostQueryParamFields = "title"
-	PatchSocialPostQueryParamFieldsBody         PatchSocialPostQueryParamFields = "body"
-	PatchSocialPostQueryParamFieldsStatus       PatchSocialPostQueryParamFields = "status"
-	PatchSocialPostQueryParamFieldsType         PatchSocialPostQueryParamFields = "type"
-	PatchSocialPostQueryParamFieldsMedia        PatchSocialPostQueryParamFields = "media"
-	PatchSocialPostQueryParamFieldsURL          PatchSocialPostQueryParamFields = "url"
-	PatchSocialPostQueryParamFieldsLanguage     PatchSocialPostQueryParamFields = "language"
-	PatchSocialPostQueryParamFieldsScheduledAt  PatchSocialPostQueryParamFields = "scheduled_at"
-	PatchSocialPostQueryParamFieldsCallToAction PatchSocialPostQueryParamFields = "call_to_action"
-	PatchSocialPostQueryParamFieldsMetrics      PatchSocialPostQueryParamFields = "metrics"
-	PatchSocialPostQueryParamFieldsMetadata     PatchSocialPostQueryParamFields = "metadata"
-	PatchSocialPostQueryParamFieldsRaw          PatchSocialPostQueryParamFields = "raw"
+	PatchSocialPostQueryParamFieldsID            PatchSocialPostQueryParamFields = "id"
+	PatchSocialPostQueryParamFieldsCreatedAt     PatchSocialPostQueryParamFields = "created_at"
+	PatchSocialPostQueryParamFieldsUpdatedAt     PatchSocialPostQueryParamFields = "updated_at"
+	PatchSocialPostQueryParamFieldsProfileID     PatchSocialPostQueryParamFields = "profile_id"
+	PatchSocialPostQueryParamFieldsParentID      PatchSocialPostQueryParamFields = "parent_id"
+	PatchSocialPostQueryParamFieldsTitle         PatchSocialPostQueryParamFields = "title"
+	PatchSocialPostQueryParamFieldsBody          PatchSocialPostQueryParamFields = "body"
+	PatchSocialPostQueryParamFieldsStatus        PatchSocialPostQueryParamFields = "status"
+	PatchSocialPostQueryParamFieldsType          PatchSocialPostQueryParamFields = "type"
+	PatchSocialPostQueryParamFieldsMedia         PatchSocialPostQueryParamFields = "media"
+	PatchSocialPostQueryParamFieldsURL           PatchSocialPostQueryParamFields = "url"
+	PatchSocialPostQueryParamFieldsLanguage      PatchSocialPostQueryParamFields = "language"
+	PatchSocialPostQueryParamFieldsScheduledAt   PatchSocialPostQueryParamFields = "scheduled_at"
+	PatchSocialPostQueryParamFieldsCallToAction  PatchSocialPostQueryParamFields = "call_to_action"
+	PatchSocialPostQueryParamFieldsMetrics       PatchSocialPostQueryParamFields = "metrics"
+	PatchSocialPostQueryParamFieldsPlatform      PatchSocialPostQueryParamFields = "platform"
+	PatchSocialPostQueryParamFieldsPublishedAt   PatchSocialPostQueryParamFields = "published_at"
+	PatchSocialPostQueryParamFieldsErrorMessage  PatchSocialPostQueryParamFields = "error_message"
+	PatchSocialPostQueryParamFieldsFirstComment  PatchSocialPostQueryParamFields = "first_comment"
+	PatchSocialPostQueryParamFieldsVisibility    PatchSocialPostQueryParamFields = "visibility"
+	PatchSocialPostQueryParamFieldsIsAiGenerated PatchSocialPostQueryParamFields = "is_ai_generated"
+	PatchSocialPostQueryParamFieldsMetadata      PatchSocialPostQueryParamFields = "metadata"
+	PatchSocialPostQueryParamFieldsRaw           PatchSocialPostQueryParamFields = "raw"
 )
 
 func (e PatchSocialPostQueryParamFields) ToPointer() *PatchSocialPostQueryParamFields {
@@ -53,6 +59,12 @@ func PatchSocialPostQueryParamFieldsValues() []PatchSocialPostQueryParamFields {
 		PatchSocialPostQueryParamFieldsScheduledAt,
 		PatchSocialPostQueryParamFieldsCallToAction,
 		PatchSocialPostQueryParamFieldsMetrics,
+		PatchSocialPostQueryParamFieldsPlatform,
+		PatchSocialPostQueryParamFieldsPublishedAt,
+		PatchSocialPostQueryParamFieldsErrorMessage,
+		PatchSocialPostQueryParamFieldsFirstComment,
+		PatchSocialPostQueryParamFieldsVisibility,
+		PatchSocialPostQueryParamFieldsIsAiGenerated,
 		PatchSocialPostQueryParamFieldsMetadata,
 		PatchSocialPostQueryParamFieldsRaw,
 	}
@@ -92,6 +104,18 @@ func (e *PatchSocialPostQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "call_to_action":
 		fallthrough
 	case "metrics":
+		fallthrough
+	case "platform":
+		fallthrough
+	case "published_at":
+		fallthrough
+	case "error_message":
+		fallthrough
+	case "first_comment":
+		fallthrough
+	case "visibility":
+		fallthrough
+	case "is_ai_generated":
 		fallthrough
 	case "metadata":
 		fallthrough

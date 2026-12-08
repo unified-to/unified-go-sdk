@@ -65,5 +65,7 @@ value := operations.PatchHrisEmployeeQueryParamFieldsID
 | `PatchHrisEmployeeQueryParamFieldsLeaveStartAt`           | leave_start_at                                            |
 | `PatchHrisEmployeeQueryParamFieldsLeaveEndAt`             | leave_end_at                                              |
 | `PatchHrisEmployeeQueryParamFieldsEmploymentStatusReason` | employment_status_reason                                  |
+| `PatchHrisEmployeeQueryParamFieldsIsI9Verified`           | is_i9_verified                                            |
+| `PatchHrisEmployeeQueryParamFieldsI9VerifiedAt`           | i9_verified_at                                            |
 | `PatchHrisEmployeeQueryParamFieldsRaw`                    | raw                                                       |
 | `PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds`       | __unified_person_ids                                      |

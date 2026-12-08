@@ -12,25 +12,26 @@ import (
 type ListTicketingTicketsQueryParamFields string
 
 const (
-	ListTicketingTicketsQueryParamFieldsID            ListTicketingTicketsQueryParamFields = "id"
-	ListTicketingTicketsQueryParamFieldsCreatedAt     ListTicketingTicketsQueryParamFields = "created_at"
-	ListTicketingTicketsQueryParamFieldsUpdatedAt     ListTicketingTicketsQueryParamFields = "updated_at"
-	ListTicketingTicketsQueryParamFieldsCustomerID    ListTicketingTicketsQueryParamFields = "customer_id"
-	ListTicketingTicketsQueryParamFieldsSubject       ListTicketingTicketsQueryParamFields = "subject"
-	ListTicketingTicketsQueryParamFieldsDescription   ListTicketingTicketsQueryParamFields = "description"
-	ListTicketingTicketsQueryParamFieldsStatus        ListTicketingTicketsQueryParamFields = "status"
-	ListTicketingTicketsQueryParamFieldsClosedAt      ListTicketingTicketsQueryParamFields = "closed_at"
-	ListTicketingTicketsQueryParamFieldsPriority      ListTicketingTicketsQueryParamFields = "priority"
-	ListTicketingTicketsQueryParamFieldsCategoryID    ListTicketingTicketsQueryParamFields = "category_id"
-	ListTicketingTicketsQueryParamFieldsSource        ListTicketingTicketsQueryParamFields = "source"
-	ListTicketingTicketsQueryParamFieldsSourceRef     ListTicketingTicketsQueryParamFields = "source_ref"
-	ListTicketingTicketsQueryParamFieldsTags          ListTicketingTicketsQueryParamFields = "tags"
-	ListTicketingTicketsQueryParamFieldsUserID        ListTicketingTicketsQueryParamFields = "user_id"
-	ListTicketingTicketsQueryParamFieldsURL           ListTicketingTicketsQueryParamFields = "url"
-	ListTicketingTicketsQueryParamFieldsAttachmentIds ListTicketingTicketsQueryParamFields = "attachment_ids"
-	ListTicketingTicketsQueryParamFieldsDueAt         ListTicketingTicketsQueryParamFields = "due_at"
-	ListTicketingTicketsQueryParamFieldsMetadata      ListTicketingTicketsQueryParamFields = "metadata"
-	ListTicketingTicketsQueryParamFieldsRaw           ListTicketingTicketsQueryParamFields = "raw"
+	ListTicketingTicketsQueryParamFieldsID             ListTicketingTicketsQueryParamFields = "id"
+	ListTicketingTicketsQueryParamFieldsCreatedAt      ListTicketingTicketsQueryParamFields = "created_at"
+	ListTicketingTicketsQueryParamFieldsUpdatedAt      ListTicketingTicketsQueryParamFields = "updated_at"
+	ListTicketingTicketsQueryParamFieldsCustomerID     ListTicketingTicketsQueryParamFields = "customer_id"
+	ListTicketingTicketsQueryParamFieldsSubject        ListTicketingTicketsQueryParamFields = "subject"
+	ListTicketingTicketsQueryParamFieldsDescription    ListTicketingTicketsQueryParamFields = "description"
+	ListTicketingTicketsQueryParamFieldsStatus         ListTicketingTicketsQueryParamFields = "status"
+	ListTicketingTicketsQueryParamFieldsClosedAt       ListTicketingTicketsQueryParamFields = "closed_at"
+	ListTicketingTicketsQueryParamFieldsPriority       ListTicketingTicketsQueryParamFields = "priority"
+	ListTicketingTicketsQueryParamFieldsCategoryID     ListTicketingTicketsQueryParamFields = "category_id"
+	ListTicketingTicketsQueryParamFieldsSource         ListTicketingTicketsQueryParamFields = "source"
+	ListTicketingTicketsQueryParamFieldsSourceRef      ListTicketingTicketsQueryParamFields = "source_ref"
+	ListTicketingTicketsQueryParamFieldsTags           ListTicketingTicketsQueryParamFields = "tags"
+	ListTicketingTicketsQueryParamFieldsUserID         ListTicketingTicketsQueryParamFields = "user_id"
+	ListTicketingTicketsQueryParamFieldsURL            ListTicketingTicketsQueryParamFields = "url"
+	ListTicketingTicketsQueryParamFieldsAttachmentIds  ListTicketingTicketsQueryParamFields = "attachment_ids"
+	ListTicketingTicketsQueryParamFieldsDueAt          ListTicketingTicketsQueryParamFields = "due_at"
+	ListTicketingTicketsQueryParamFieldsMetadata       ListTicketingTicketsQueryParamFields = "metadata"
+	ListTicketingTicketsQueryParamFieldsOriginalStatus ListTicketingTicketsQueryParamFields = "original_status"
+	ListTicketingTicketsQueryParamFieldsRaw            ListTicketingTicketsQueryParamFields = "raw"
 )
 
 func (e ListTicketingTicketsQueryParamFields) ToPointer() *ListTicketingTicketsQueryParamFields {
@@ -58,6 +59,7 @@ func ListTicketingTicketsQueryParamFieldsValues() []ListTicketingTicketsQueryPar
 		ListTicketingTicketsQueryParamFieldsAttachmentIds,
 		ListTicketingTicketsQueryParamFieldsDueAt,
 		ListTicketingTicketsQueryParamFieldsMetadata,
+		ListTicketingTicketsQueryParamFieldsOriginalStatus,
 		ListTicketingTicketsQueryParamFieldsRaw,
 	}
 }
@@ -102,6 +104,8 @@ func (e *ListTicketingTicketsQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "due_at":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "original_status":
 		fallthrough
 	case "raw":
 		*e = ListTicketingTicketsQueryParamFields(v)

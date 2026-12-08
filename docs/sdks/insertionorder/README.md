@@ -40,11 +40,11 @@ func main() {
     res, err := s.Insertionorder.CreateAdsInsertionorder(ctx, operations.CreateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("378463dd-58d7-4367-8947-938fca941047"),
+            ID: unifiedgosdk.Pointer("4edef0b4-6483-43bc-affc-1c50aee9c852"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T05:42:00.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T06:21:37.970Z"),
         },
         ConnectionID: "<id>",
     })
@@ -213,11 +213,11 @@ func main() {
     res, err := s.Insertionorder.PatchAdsInsertionorder(ctx, operations.PatchAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("e1bcc736-a061-4b6d-a656-f1b95220e684"),
+            ID: unifiedgosdk.Pointer("37599be2-f6b6-43f8-b833-62d67d065f85"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T05:42:00.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T06:21:37.970Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -333,11 +333,11 @@ func main() {
     res, err := s.Insertionorder.UpdateAdsInsertionorder(ctx, operations.UpdateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("e1bcc736-a061-4b6d-a656-f1b95220e684"),
+            ID: unifiedgosdk.Pointer("37599be2-f6b6-43f8-b833-62d67d065f85"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T05:42:00.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T06:21:37.970Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

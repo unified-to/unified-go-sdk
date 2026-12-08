@@ -12,23 +12,29 @@ import (
 type ListSocialPostsQueryParamFields string
 
 const (
-	ListSocialPostsQueryParamFieldsID           ListSocialPostsQueryParamFields = "id"
-	ListSocialPostsQueryParamFieldsCreatedAt    ListSocialPostsQueryParamFields = "created_at"
-	ListSocialPostsQueryParamFieldsUpdatedAt    ListSocialPostsQueryParamFields = "updated_at"
-	ListSocialPostsQueryParamFieldsProfileID    ListSocialPostsQueryParamFields = "profile_id"
-	ListSocialPostsQueryParamFieldsParentID     ListSocialPostsQueryParamFields = "parent_id"
-	ListSocialPostsQueryParamFieldsTitle        ListSocialPostsQueryParamFields = "title"
-	ListSocialPostsQueryParamFieldsBody         ListSocialPostsQueryParamFields = "body"
-	ListSocialPostsQueryParamFieldsStatus       ListSocialPostsQueryParamFields = "status"
-	ListSocialPostsQueryParamFieldsType         ListSocialPostsQueryParamFields = "type"
-	ListSocialPostsQueryParamFieldsMedia        ListSocialPostsQueryParamFields = "media"
-	ListSocialPostsQueryParamFieldsURL          ListSocialPostsQueryParamFields = "url"
-	ListSocialPostsQueryParamFieldsLanguage     ListSocialPostsQueryParamFields = "language"
-	ListSocialPostsQueryParamFieldsScheduledAt  ListSocialPostsQueryParamFields = "scheduled_at"
-	ListSocialPostsQueryParamFieldsCallToAction ListSocialPostsQueryParamFields = "call_to_action"
-	ListSocialPostsQueryParamFieldsMetrics      ListSocialPostsQueryParamFields = "metrics"
-	ListSocialPostsQueryParamFieldsMetadata     ListSocialPostsQueryParamFields = "metadata"
-	ListSocialPostsQueryParamFieldsRaw          ListSocialPostsQueryParamFields = "raw"
+	ListSocialPostsQueryParamFieldsID            ListSocialPostsQueryParamFields = "id"
+	ListSocialPostsQueryParamFieldsCreatedAt     ListSocialPostsQueryParamFields = "created_at"
+	ListSocialPostsQueryParamFieldsUpdatedAt     ListSocialPostsQueryParamFields = "updated_at"
+	ListSocialPostsQueryParamFieldsProfileID     ListSocialPostsQueryParamFields = "profile_id"
+	ListSocialPostsQueryParamFieldsParentID      ListSocialPostsQueryParamFields = "parent_id"
+	ListSocialPostsQueryParamFieldsTitle         ListSocialPostsQueryParamFields = "title"
+	ListSocialPostsQueryParamFieldsBody          ListSocialPostsQueryParamFields = "body"
+	ListSocialPostsQueryParamFieldsStatus        ListSocialPostsQueryParamFields = "status"
+	ListSocialPostsQueryParamFieldsType          ListSocialPostsQueryParamFields = "type"
+	ListSocialPostsQueryParamFieldsMedia         ListSocialPostsQueryParamFields = "media"
+	ListSocialPostsQueryParamFieldsURL           ListSocialPostsQueryParamFields = "url"
+	ListSocialPostsQueryParamFieldsLanguage      ListSocialPostsQueryParamFields = "language"
+	ListSocialPostsQueryParamFieldsScheduledAt   ListSocialPostsQueryParamFields = "scheduled_at"
+	ListSocialPostsQueryParamFieldsCallToAction  ListSocialPostsQueryParamFields = "call_to_action"
+	ListSocialPostsQueryParamFieldsMetrics       ListSocialPostsQueryParamFields = "metrics"
+	ListSocialPostsQueryParamFieldsPlatform      ListSocialPostsQueryParamFields = "platform"
+	ListSocialPostsQueryParamFieldsPublishedAt   ListSocialPostsQueryParamFields = "published_at"
+	ListSocialPostsQueryParamFieldsErrorMessage  ListSocialPostsQueryParamFields = "error_message"
+	ListSocialPostsQueryParamFieldsFirstComment  ListSocialPostsQueryParamFields = "first_comment"
+	ListSocialPostsQueryParamFieldsVisibility    ListSocialPostsQueryParamFields = "visibility"
+	ListSocialPostsQueryParamFieldsIsAiGenerated ListSocialPostsQueryParamFields = "is_ai_generated"
+	ListSocialPostsQueryParamFieldsMetadata      ListSocialPostsQueryParamFields = "metadata"
+	ListSocialPostsQueryParamFieldsRaw           ListSocialPostsQueryParamFields = "raw"
 )
 
 func (e ListSocialPostsQueryParamFields) ToPointer() *ListSocialPostsQueryParamFields {
@@ -53,6 +59,12 @@ func ListSocialPostsQueryParamFieldsValues() []ListSocialPostsQueryParamFields {
 		ListSocialPostsQueryParamFieldsScheduledAt,
 		ListSocialPostsQueryParamFieldsCallToAction,
 		ListSocialPostsQueryParamFieldsMetrics,
+		ListSocialPostsQueryParamFieldsPlatform,
+		ListSocialPostsQueryParamFieldsPublishedAt,
+		ListSocialPostsQueryParamFieldsErrorMessage,
+		ListSocialPostsQueryParamFieldsFirstComment,
+		ListSocialPostsQueryParamFieldsVisibility,
+		ListSocialPostsQueryParamFieldsIsAiGenerated,
 		ListSocialPostsQueryParamFieldsMetadata,
 		ListSocialPostsQueryParamFieldsRaw,
 	}
@@ -93,6 +105,18 @@ func (e *ListSocialPostsQueryParamFields) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "metrics":
 		fallthrough
+	case "platform":
+		fallthrough
+	case "published_at":
+		fallthrough
+	case "error_message":
+		fallthrough
+	case "first_comment":
+		fallthrough
+	case "visibility":
+		fallthrough
+	case "is_ai_generated":
+		fallthrough
 	case "metadata":
 		fallthrough
 	case "raw":
@@ -106,6 +130,8 @@ func (e *ListSocialPostsQueryParamFields) UnmarshalJSON(data []byte) error {
 type ListSocialPostsRequest struct {
 	// ID of the connection
 	ConnectionID string `pathParam:"style=simple,explode=false,name=connection_id"`
+	// Posts published (or scheduled to publish) before this time (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	EndLt *string `queryParam:"style=form,explode=true,name=end_lt"`
 	// Fields to return
 	Fields []ListSocialPostsQueryParamFields `queryParam:"style=form,explode=true,name=fields"`
 	Limit  *float64                          `queryParam:"style=form,explode=true,name=limit"`
@@ -118,6 +144,10 @@ type ListSocialPostsRequest struct {
 	// Raw parameters to include in the 3rd-party request. Encoded as a URL component. eg. raw parameters: foo=bar&zoo=bar -> raw=foo%3Dbar%26zoo%3Dbar
 	Raw  *string `queryParam:"style=form,explode=true,name=raw"`
 	Sort *string `queryParam:"style=form,explode=true,name=sort"`
+	// Posts published (or scheduled to publish) at or after this time (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	StartGte *string `queryParam:"style=form,explode=true,name=start_gte"`
+	Status   *string `queryParam:"style=form,explode=true,name=status"`
+	Type     *string `queryParam:"style=form,explode=true,name=type"`
 	// Return only results whose updated date is equal or greater to this value (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedGte *string `queryParam:"style=form,explode=true,name=updated_gte"`
 }
@@ -127,6 +157,13 @@ func (l *ListSocialPostsRequest) GetConnectionID() string {
 		return ""
 	}
 	return l.ConnectionID
+}
+
+func (l *ListSocialPostsRequest) GetEndLt() *string {
+	if l == nil {
+		return nil
+	}
+	return l.EndLt
 }
 
 func (l *ListSocialPostsRequest) GetFields() []ListSocialPostsQueryParamFields {
@@ -183,6 +220,27 @@ func (l *ListSocialPostsRequest) GetSort() *string {
 		return nil
 	}
 	return l.Sort
+}
+
+func (l *ListSocialPostsRequest) GetStartGte() *string {
+	if l == nil {
+		return nil
+	}
+	return l.StartGte
+}
+
+func (l *ListSocialPostsRequest) GetStatus() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Status
+}
+
+func (l *ListSocialPostsRequest) GetType() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Type
 }
 
 func (l *ListSocialPostsRequest) GetUpdatedGte() *string {

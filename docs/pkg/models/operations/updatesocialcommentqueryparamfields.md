@@ -27,5 +27,7 @@ value := operations.UpdateSocialCommentQueryParamFieldsID
 | `UpdateSocialCommentQueryParamFieldsContent`          | content                                               |
 | `UpdateSocialCommentQueryParamFieldsURL`              | url                                                   |
 | `UpdateSocialCommentQueryParamFieldsIsHidden`         | is_hidden                                             |
+| `UpdateSocialCommentQueryParamFieldsIsDeleted`        | is_deleted                                            |
+| `UpdateSocialCommentQueryParamFieldsIsFromProfile`    | is_from_profile                                       |
 | `UpdateSocialCommentQueryParamFieldsMetrics`          | metrics                                               |
 | `UpdateSocialCommentQueryParamFieldsRaw`              | raw                                                   |

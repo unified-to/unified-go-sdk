@@ -32,5 +32,6 @@ value := operations.ListSocialProfilesQueryParamFieldsID
 | `ListSocialProfilesQueryParamFieldsIsVerified`  | is_verified                                     |
 | `ListSocialProfilesQueryParamFieldsIsPrivate`   | is_private                                      |
 | `ListSocialProfilesQueryParamFieldsMetrics`     | metrics                                         |
+| `ListSocialProfilesQueryParamFieldsPlatform`    | platform                                        |
 | `ListSocialProfilesQueryParamFieldsMetadata`    | metadata                                        |
 | `ListSocialProfilesQueryParamFieldsRaw`         | raw                                             |

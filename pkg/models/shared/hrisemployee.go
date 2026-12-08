@@ -301,9 +301,13 @@ type HrisEmployee struct {
 	HasMfa *bool `json:"has_mfa,omitempty"`
 	// The employee's start date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	HiredAt *time.Time `json:"hired_at,omitempty"`
-	ID      *string    `json:"id,omitempty"`
+	// when the employee's US Form I-9 was verified (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	I9VerifiedAt *time.Time `json:"i9_verified_at,omitempty"`
+	ID           *string    `json:"id,omitempty"`
 	// This link expires after 1 hour.
 	ImageURL *string `json:"image_url,omitempty"`
+	// whether the employee's US Form I-9 (employment eligibility) has been verified
+	IsI9Verified *bool `json:"is_i9_verified,omitempty"`
 	// the hris_job (position) this employee holds; their primary job when they hold more than one
 	JobID          *string `json:"job_id,omitempty"`
 	LanguageLocale *string `json:"language_locale,omitempty"`
@@ -502,6 +506,13 @@ func (h *HrisEmployee) GetHiredAt() *time.Time {
 	return h.HiredAt
 }
 
+func (h *HrisEmployee) GetI9VerifiedAt() *time.Time {
+	if h == nil {
+		return nil
+	}
+	return h.I9VerifiedAt
+}
+
 func (h *HrisEmployee) GetID() *string {
 	if h == nil {
 		return nil
@@ -514,6 +525,13 @@ func (h *HrisEmployee) GetImageURL() *string {
 		return nil
 	}
 	return h.ImageURL
+}
+
+func (h *HrisEmployee) GetIsI9Verified() *bool {
+	if h == nil {
+		return nil
+	}
+	return h.IsI9Verified
 }
 
 func (h *HrisEmployee) GetJobID() *string {

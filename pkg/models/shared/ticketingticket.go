@@ -53,8 +53,10 @@ type TicketingTicket struct {
 	DueAt    *time.Time          `json:"due_at,omitempty"`
 	ID       *string             `json:"id,omitempty"`
 	Metadata []TicketingMetadata `json:"metadata,omitempty"`
-	Priority *string             `json:"priority,omitempty"`
-	Raw      map[string]any      `json:"raw,omitempty"`
+	// The integration's original status, e.g. a custom workflow status
+	OriginalStatus *string        `json:"original_status,omitempty"`
+	Priority       *string        `json:"priority,omitempty"`
+	Raw            map[string]any `json:"raw,omitempty"`
 	// Channel where ticket was originally submitted
 	Source *string `json:"source,omitempty"`
 	// Reference to source-specific object
@@ -142,6 +144,13 @@ func (t *TicketingTicket) GetMetadata() []TicketingMetadata {
 		return nil
 	}
 	return t.Metadata
+}
+
+func (t *TicketingTicket) GetOriginalStatus() *string {
+	if t == nil {
+		return nil
+	}
+	return t.OriginalStatus
 }
 
 func (t *TicketingTicket) GetPriority() *string {

@@ -27,5 +27,7 @@ value := operations.PatchSocialCommentQueryParamFieldsID
 | `PatchSocialCommentQueryParamFieldsContent`          | content                                              |
 | `PatchSocialCommentQueryParamFieldsURL`              | url                                                  |
 | `PatchSocialCommentQueryParamFieldsIsHidden`         | is_hidden                                            |
+| `PatchSocialCommentQueryParamFieldsIsDeleted`        | is_deleted                                           |
+| `PatchSocialCommentQueryParamFieldsIsFromProfile`    | is_from_profile                                      |
 | `PatchSocialCommentQueryParamFieldsMetrics`          | metrics                                              |
 | `PatchSocialCommentQueryParamFieldsRaw`              | raw                                                  |

@@ -7,6 +7,65 @@ import (
 	"time"
 )
 
+// SocialProfilePlatform - The social network the profile belongs to
+type SocialProfilePlatform string
+
+const (
+	SocialProfilePlatformBluesky        SocialProfilePlatform = "BLUESKY"
+	SocialProfilePlatformFacebook       SocialProfilePlatform = "FACEBOOK"
+	SocialProfilePlatformGoogleBusiness SocialProfilePlatform = "GOOGLE_BUSINESS"
+	SocialProfilePlatformInstagram      SocialProfilePlatform = "INSTAGRAM"
+	SocialProfilePlatformLinkedin       SocialProfilePlatform = "LINKEDIN"
+	SocialProfilePlatformMastodon       SocialProfilePlatform = "MASTODON"
+	SocialProfilePlatformPinterest      SocialProfilePlatform = "PINTEREST"
+	SocialProfilePlatformReddit         SocialProfilePlatform = "REDDIT"
+	SocialProfilePlatformSnapchat       SocialProfilePlatform = "SNAPCHAT"
+	SocialProfilePlatformTelegram       SocialProfilePlatform = "TELEGRAM"
+	SocialProfilePlatformThreads        SocialProfilePlatform = "THREADS"
+	SocialProfilePlatformTiktok         SocialProfilePlatform = "TIKTOK"
+	SocialProfilePlatformTumblr         SocialProfilePlatform = "TUMBLR"
+	SocialProfilePlatformTwitter        SocialProfilePlatform = "TWITTER"
+	SocialProfilePlatformYoutube        SocialProfilePlatform = "YOUTUBE"
+	SocialProfilePlatformOther          SocialProfilePlatform = "OTHER"
+)
+
+func (e SocialProfilePlatform) ToPointer() *SocialProfilePlatform {
+	return &e
+}
+
+// SocialProfilePlatformValues returns every known SocialProfilePlatform value in schema order.
+func SocialProfilePlatformValues() []SocialProfilePlatform {
+	return []SocialProfilePlatform{
+		SocialProfilePlatformBluesky,
+		SocialProfilePlatformFacebook,
+		SocialProfilePlatformGoogleBusiness,
+		SocialProfilePlatformInstagram,
+		SocialProfilePlatformLinkedin,
+		SocialProfilePlatformMastodon,
+		SocialProfilePlatformPinterest,
+		SocialProfilePlatformReddit,
+		SocialProfilePlatformSnapchat,
+		SocialProfilePlatformTelegram,
+		SocialProfilePlatformThreads,
+		SocialProfilePlatformTiktok,
+		SocialProfilePlatformTumblr,
+		SocialProfilePlatformTwitter,
+		SocialProfilePlatformYoutube,
+		SocialProfilePlatformOther,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SocialProfilePlatform) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "BLUESKY", "FACEBOOK", "GOOGLE_BUSINESS", "INSTAGRAM", "LINKEDIN", "MASTODON", "PINTEREST", "REDDIT", "SNAPCHAT", "TELEGRAM", "THREADS", "TIKTOK", "TUMBLR", "TWITTER", "YOUTUBE", "OTHER":
+			return true
+		}
+	}
+	return false
+}
+
 type SocialProfile struct {
 	// Structured postal address
 	Address *PropertySocialProfileAddress `json:"address,omitempty"`
@@ -35,6 +94,8 @@ type SocialProfile struct {
 	ParentID *string `json:"parent_id,omitempty"`
 	// Contact phone number
 	Phone *string `json:"phone,omitempty"`
+	// The social network the profile belongs to
+	Platform *SocialProfilePlatform `json:"platform,omitempty"`
 	// Raw data from integration
 	Raw map[string]any `json:"raw,omitempty"`
 	// When the profile was last updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -154,6 +215,13 @@ func (s *SocialProfile) GetPhone() *string {
 		return nil
 	}
 	return s.Phone
+}
+
+func (s *SocialProfile) GetPlatform() *SocialProfilePlatform {
+	if s == nil {
+		return nil
+	}
+	return s.Platform
 }
 
 func (s *SocialProfile) GetRaw() map[string]any {

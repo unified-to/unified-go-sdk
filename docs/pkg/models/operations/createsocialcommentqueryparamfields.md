@@ -27,5 +27,7 @@ value := operations.CreateSocialCommentQueryParamFieldsID
 | `CreateSocialCommentQueryParamFieldsContent`          | content                                               |
 | `CreateSocialCommentQueryParamFieldsURL`              | url                                                   |
 | `CreateSocialCommentQueryParamFieldsIsHidden`         | is_hidden                                             |
+| `CreateSocialCommentQueryParamFieldsIsDeleted`        | is_deleted                                            |
+| `CreateSocialCommentQueryParamFieldsIsFromProfile`    | is_from_profile                                       |
 | `CreateSocialCommentQueryParamFieldsMetrics`          | metrics                                               |
 | `CreateSocialCommentQueryParamFieldsRaw`              | raw                                                   |

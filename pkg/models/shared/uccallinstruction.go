@@ -56,6 +56,8 @@ type UcCallInstruction struct {
 	Type           UcCallInstructionType `json:"type"`
 	// DIAL: caller ID on the dialed leg (defaults to the call's user_phone)
 	UserPhone *string `json:"user_phone,omitempty"`
+	// SAY: integration voice name (e.g. Polly.Joanna, Mariana), passed to the integration as-is
+	Voice *string `json:"voice,omitempty"`
 }
 
 func (u *UcCallInstruction) GetAudioURL() *string {
@@ -119,4 +121,11 @@ func (u *UcCallInstruction) GetUserPhone() *string {
 		return nil
 	}
 	return u.UserPhone
+}
+
+func (u *UcCallInstruction) GetVoice() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Voice
 }

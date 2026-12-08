@@ -39,6 +39,7 @@ const (
 	ListTaskTasksQueryParamFieldsTimeSpentUnit   ListTaskTasksQueryParamFields = "time_spent_unit"
 	ListTaskTasksQueryParamFieldsProgress        ListTaskTasksQueryParamFields = "progress"
 	ListTaskTasksQueryParamFieldsStoryPoints     ListTaskTasksQueryParamFields = "story_points"
+	ListTaskTasksQueryParamFieldsOriginalStatus  ListTaskTasksQueryParamFields = "original_status"
 	ListTaskTasksQueryParamFieldsRaw             ListTaskTasksQueryParamFields = "raw"
 )
 
@@ -76,6 +77,7 @@ func ListTaskTasksQueryParamFieldsValues() []ListTaskTasksQueryParamFields {
 		ListTaskTasksQueryParamFieldsTimeSpentUnit,
 		ListTaskTasksQueryParamFieldsProgress,
 		ListTaskTasksQueryParamFieldsStoryPoints,
+		ListTaskTasksQueryParamFieldsOriginalStatus,
 		ListTaskTasksQueryParamFieldsRaw,
 	}
 }
@@ -138,6 +140,8 @@ func (e *ListTaskTasksQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "progress":
 		fallthrough
 	case "story_points":
+		fallthrough
+	case "original_status":
 		fallthrough
 	case "raw":
 		*e = ListTaskTasksQueryParamFields(v)

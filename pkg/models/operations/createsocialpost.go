@@ -12,23 +12,29 @@ import (
 type CreateSocialPostQueryParamFields string
 
 const (
-	CreateSocialPostQueryParamFieldsID           CreateSocialPostQueryParamFields = "id"
-	CreateSocialPostQueryParamFieldsCreatedAt    CreateSocialPostQueryParamFields = "created_at"
-	CreateSocialPostQueryParamFieldsUpdatedAt    CreateSocialPostQueryParamFields = "updated_at"
-	CreateSocialPostQueryParamFieldsProfileID    CreateSocialPostQueryParamFields = "profile_id"
-	CreateSocialPostQueryParamFieldsParentID     CreateSocialPostQueryParamFields = "parent_id"
-	CreateSocialPostQueryParamFieldsTitle        CreateSocialPostQueryParamFields = "title"
-	CreateSocialPostQueryParamFieldsBody         CreateSocialPostQueryParamFields = "body"
-	CreateSocialPostQueryParamFieldsStatus       CreateSocialPostQueryParamFields = "status"
-	CreateSocialPostQueryParamFieldsType         CreateSocialPostQueryParamFields = "type"
-	CreateSocialPostQueryParamFieldsMedia        CreateSocialPostQueryParamFields = "media"
-	CreateSocialPostQueryParamFieldsURL          CreateSocialPostQueryParamFields = "url"
-	CreateSocialPostQueryParamFieldsLanguage     CreateSocialPostQueryParamFields = "language"
-	CreateSocialPostQueryParamFieldsScheduledAt  CreateSocialPostQueryParamFields = "scheduled_at"
-	CreateSocialPostQueryParamFieldsCallToAction CreateSocialPostQueryParamFields = "call_to_action"
-	CreateSocialPostQueryParamFieldsMetrics      CreateSocialPostQueryParamFields = "metrics"
-	CreateSocialPostQueryParamFieldsMetadata     CreateSocialPostQueryParamFields = "metadata"
-	CreateSocialPostQueryParamFieldsRaw          CreateSocialPostQueryParamFields = "raw"
+	CreateSocialPostQueryParamFieldsID            CreateSocialPostQueryParamFields = "id"
+	CreateSocialPostQueryParamFieldsCreatedAt     CreateSocialPostQueryParamFields = "created_at"
+	CreateSocialPostQueryParamFieldsUpdatedAt     CreateSocialPostQueryParamFields = "updated_at"
+	CreateSocialPostQueryParamFieldsProfileID     CreateSocialPostQueryParamFields = "profile_id"
+	CreateSocialPostQueryParamFieldsParentID      CreateSocialPostQueryParamFields = "parent_id"
+	CreateSocialPostQueryParamFieldsTitle         CreateSocialPostQueryParamFields = "title"
+	CreateSocialPostQueryParamFieldsBody          CreateSocialPostQueryParamFields = "body"
+	CreateSocialPostQueryParamFieldsStatus        CreateSocialPostQueryParamFields = "status"
+	CreateSocialPostQueryParamFieldsType          CreateSocialPostQueryParamFields = "type"
+	CreateSocialPostQueryParamFieldsMedia         CreateSocialPostQueryParamFields = "media"
+	CreateSocialPostQueryParamFieldsURL           CreateSocialPostQueryParamFields = "url"
+	CreateSocialPostQueryParamFieldsLanguage      CreateSocialPostQueryParamFields = "language"
+	CreateSocialPostQueryParamFieldsScheduledAt   CreateSocialPostQueryParamFields = "scheduled_at"
+	CreateSocialPostQueryParamFieldsCallToAction  CreateSocialPostQueryParamFields = "call_to_action"
+	CreateSocialPostQueryParamFieldsMetrics       CreateSocialPostQueryParamFields = "metrics"
+	CreateSocialPostQueryParamFieldsPlatform      CreateSocialPostQueryParamFields = "platform"
+	CreateSocialPostQueryParamFieldsPublishedAt   CreateSocialPostQueryParamFields = "published_at"
+	CreateSocialPostQueryParamFieldsErrorMessage  CreateSocialPostQueryParamFields = "error_message"
+	CreateSocialPostQueryParamFieldsFirstComment  CreateSocialPostQueryParamFields = "first_comment"
+	CreateSocialPostQueryParamFieldsVisibility    CreateSocialPostQueryParamFields = "visibility"
+	CreateSocialPostQueryParamFieldsIsAiGenerated CreateSocialPostQueryParamFields = "is_ai_generated"
+	CreateSocialPostQueryParamFieldsMetadata      CreateSocialPostQueryParamFields = "metadata"
+	CreateSocialPostQueryParamFieldsRaw           CreateSocialPostQueryParamFields = "raw"
 )
 
 func (e CreateSocialPostQueryParamFields) ToPointer() *CreateSocialPostQueryParamFields {
@@ -53,6 +59,12 @@ func CreateSocialPostQueryParamFieldsValues() []CreateSocialPostQueryParamFields
 		CreateSocialPostQueryParamFieldsScheduledAt,
 		CreateSocialPostQueryParamFieldsCallToAction,
 		CreateSocialPostQueryParamFieldsMetrics,
+		CreateSocialPostQueryParamFieldsPlatform,
+		CreateSocialPostQueryParamFieldsPublishedAt,
+		CreateSocialPostQueryParamFieldsErrorMessage,
+		CreateSocialPostQueryParamFieldsFirstComment,
+		CreateSocialPostQueryParamFieldsVisibility,
+		CreateSocialPostQueryParamFieldsIsAiGenerated,
 		CreateSocialPostQueryParamFieldsMetadata,
 		CreateSocialPostQueryParamFieldsRaw,
 	}
@@ -92,6 +104,18 @@ func (e *CreateSocialPostQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "call_to_action":
 		fallthrough
 	case "metrics":
+		fallthrough
+	case "platform":
+		fallthrough
+	case "published_at":
+		fallthrough
+	case "error_message":
+		fallthrough
+	case "first_comment":
+		fallthrough
+	case "visibility":
+		fallthrough
+	case "is_ai_generated":
 		fallthrough
 	case "metadata":
 		fallthrough

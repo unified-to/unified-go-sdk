@@ -24,6 +24,8 @@ const (
 	PatchSocialCommentQueryParamFieldsContent          PatchSocialCommentQueryParamFields = "content"
 	PatchSocialCommentQueryParamFieldsURL              PatchSocialCommentQueryParamFields = "url"
 	PatchSocialCommentQueryParamFieldsIsHidden         PatchSocialCommentQueryParamFields = "is_hidden"
+	PatchSocialCommentQueryParamFieldsIsDeleted        PatchSocialCommentQueryParamFields = "is_deleted"
+	PatchSocialCommentQueryParamFieldsIsFromProfile    PatchSocialCommentQueryParamFields = "is_from_profile"
 	PatchSocialCommentQueryParamFieldsMetrics          PatchSocialCommentQueryParamFields = "metrics"
 	PatchSocialCommentQueryParamFieldsRaw              PatchSocialCommentQueryParamFields = "raw"
 )
@@ -47,6 +49,8 @@ func PatchSocialCommentQueryParamFieldsValues() []PatchSocialCommentQueryParamFi
 		PatchSocialCommentQueryParamFieldsContent,
 		PatchSocialCommentQueryParamFieldsURL,
 		PatchSocialCommentQueryParamFieldsIsHidden,
+		PatchSocialCommentQueryParamFieldsIsDeleted,
+		PatchSocialCommentQueryParamFieldsIsFromProfile,
 		PatchSocialCommentQueryParamFieldsMetrics,
 		PatchSocialCommentQueryParamFieldsRaw,
 	}
@@ -80,6 +84,10 @@ func (e *PatchSocialCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "url":
 		fallthrough
 	case "is_hidden":
+		fallthrough
+	case "is_deleted":
+		fallthrough
+	case "is_from_profile":
 		fallthrough
 	case "metrics":
 		fallthrough

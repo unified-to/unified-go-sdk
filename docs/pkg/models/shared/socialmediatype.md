@@ -18,9 +18,10 @@ custom := shared.SocialMediaType("custom_value")
 
 ## Values
 
-| Name                   | Value                  |
-| ---------------------- | ---------------------- |
-| `SocialMediaTypePhoto` | PHOTO                  |
-| `SocialMediaTypeVideo` | VIDEO                  |
-| `SocialMediaTypeGif`   | GIF                    |
-| `SocialMediaTypeOther` | OTHER                  |
+| Name                      | Value                     |
+| ------------------------- | ------------------------- |
+| `SocialMediaTypePhoto`    | PHOTO                     |
+| `SocialMediaTypeVideo`    | VIDEO                     |
+| `SocialMediaTypeGif`      | GIF                       |
+| `SocialMediaTypeDocument` | DOCUMENT                  |
+| `SocialMediaTypeOther`    | OTHER                     |
