@@ -18,6 +18,13 @@ const (
 	FhirBundleResourceTypeOperationOutcome    FhirBundleResourceType = "OperationOutcome"
 	FhirBundleResourceTypeCapabilityStatement FhirBundleResourceType = "CapabilityStatement"
 	FhirBundleResourceTypeDiagnosticReport    FhirBundleResourceType = "DiagnosticReport"
+	FhirBundleResourceTypeDocumentReference   FhirBundleResourceType = "DocumentReference"
+	FhirBundleResourceTypeProcedure           FhirBundleResourceType = "Procedure"
+	FhirBundleResourceTypeCarePlan            FhirBundleResourceType = "CarePlan"
+	FhirBundleResourceTypeGoal                FhirBundleResourceType = "Goal"
+	FhirBundleResourceTypeCoverage            FhirBundleResourceType = "Coverage"
+	FhirBundleResourceTypeAppointment         FhirBundleResourceType = "Appointment"
+	FhirBundleResourceTypeLocation            FhirBundleResourceType = "Location"
 )
 
 func (e FhirBundleResourceType) ToPointer() *FhirBundleResourceType {
@@ -39,6 +46,13 @@ func FhirBundleResourceTypeValues() []FhirBundleResourceType {
 		FhirBundleResourceTypeOperationOutcome,
 		FhirBundleResourceTypeCapabilityStatement,
 		FhirBundleResourceTypeDiagnosticReport,
+		FhirBundleResourceTypeDocumentReference,
+		FhirBundleResourceTypeProcedure,
+		FhirBundleResourceTypeCarePlan,
+		FhirBundleResourceTypeGoal,
+		FhirBundleResourceTypeCoverage,
+		FhirBundleResourceTypeAppointment,
+		FhirBundleResourceTypeLocation,
 	}
 }
 
@@ -46,7 +60,7 @@ func FhirBundleResourceTypeValues() []FhirBundleResourceType {
 func (e *FhirBundleResourceType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport":
+		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport", "DocumentReference", "Procedure", "CarePlan", "Goal", "Coverage", "Appointment", "Location":
 			return true
 		}
 	}

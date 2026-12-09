@@ -32,3 +32,10 @@ custom := shared.ResourceType("custom_value")
 | `ResourceTypeOperationOutcome`    | OperationOutcome                  |
 | `ResourceTypeCapabilityStatement` | CapabilityStatement               |
 | `ResourceTypeDiagnosticReport`    | DiagnosticReport                  |
+| `ResourceTypeDocumentReference`   | DocumentReference                 |
+| `ResourceTypeProcedure`           | Procedure                         |
+| `ResourceTypeCarePlan`            | CarePlan                          |
+| `ResourceTypeGoal`                | Goal                              |
+| `ResourceTypeCoverage`            | Coverage                          |
+| `ResourceTypeAppointment`         | Appointment                       |
+| `ResourceTypeLocation`            | Location                          |

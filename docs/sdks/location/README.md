@@ -9,11 +9,13 @@
 * [GetCalendarLocation](#getcalendarlocation) - Retrieve a location
 * [GetClubsLocation](#getclubslocation) - Retrieve a location
 * [GetCommerceLocation](#getcommercelocation) - Retrieve a location
+* [GetFhirLocation](#getfhirlocation) - Read a Location
 * [GetHealthcareLocation](#gethealthcarelocation) - Retrieve a location
 * [GetHrisLocation](#gethrislocation) - Retrieve a location
 * [ListCalendarLocations](#listcalendarlocations) - List all locations
 * [ListClubsLocations](#listclubslocations) - List all locations
 * [ListCommerceLocations](#listcommercelocations) - List all locations
+* [ListFhirLocations](#listfhirlocations) - Search Location resources
 * [ListHealthcareLocations](#listhealthcarelocations) - List all locations
 * [ListHrisLocations](#listhrislocations) - List all locations
 * [PatchCommerceLocation](#patchcommercelocation) - Update a location
@@ -63,7 +65,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("a3b801bd-1d61-4d64-b716-6f32b608248f"),
+            ID: unifiedgosdk.Pointer("6fab9a12-1959-48c7-bcf3-9a59a1bdcc22"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -74,10 +76,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("d25b5190-9322-4746-8cd8-e76371f57275"),
+                    ID: unifiedgosdk.Pointer("bb18e95e-2098-4eb9-b0ef-7ce92295c559"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("75abbf80-c29c-41d9-9060-8d27e25b0049"),
+                            ID: unifiedgosdk.Pointer("5fdb6cfb-28c5-4d8b-a11a-66cc212deb3e"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -105,7 +107,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-07T05:57:11.224Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-07T13:32:17.960Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -177,7 +179,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("cb5fd0a4-e450-4ce2-b548-7003d48a90d7"),
+            ID: unifiedgosdk.Pointer("dcbb1457-941a-4b09-a4dc-32b3ed4f1516"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -198,7 +200,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T15:49:26.540Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-08T23:53:41.793Z"),
         },
         ConnectionID: "<id>",
     })
@@ -387,6 +389,61 @@ func main() {
 ### Response
 
 **[*operations.GetCommerceLocationResponse](../../pkg/models/operations/getcommercelocationresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## GetFhirLocation
+
+Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getFhirLocation" method="get" path="/fhir/{connection_id}/Location/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Location.GetFhirLocation(ctx, operations.GetFhirLocationRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FhirLocation != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `request`                                                                                  | [operations.GetFhirLocationRequest](../../pkg/models/operations/getfhirlocationrequest.md) | :heavy_check_mark:                                                                         | The request object to use for the request.                                                 |
+| `opts`                                                                                     | [][operations.Option](../../pkg/models/operations/option.md)                               | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+
+### Response
+
+**[*operations.GetFhirLocationResponse](../../pkg/models/operations/getfhirlocationresponse.md), error**
 
 ### Errors
 
@@ -666,6 +723,60 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## ListFhirLocations
+
+Returns a searchset Bundle; follow its next link for more pages. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listFhirLocations" method="get" path="/fhir/{connection_id}/Location" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Location.ListFhirLocations(ctx, operations.ListFhirLocationsRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FhirBundle != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `request`                                                                                      | [operations.ListFhirLocationsRequest](../../pkg/models/operations/listfhirlocationsrequest.md) | :heavy_check_mark:                                                                             | The request object to use for the request.                                                     |
+| `opts`                                                                                         | [][operations.Option](../../pkg/models/operations/option.md)                                   | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.ListFhirLocationsResponse](../../pkg/models/operations/listfhirlocationsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## ListHealthcareLocations
 
 Returns a list of HealthcareLocations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -814,7 +925,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("75f6c961-ce9b-4c06-8581-cb5a66449068"),
+            ID: unifiedgosdk.Pointer("a459ef67-3705-4b7d-b38d-aa77a08ec2b3"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -825,10 +936,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("09851494-8989-4504-8eae-077a6ffef09b"),
+                    ID: unifiedgosdk.Pointer("34222846-db77-4cc5-a97d-c4805e87e34a"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("ba91f110-42d0-4db8-89f5-be5b7d7bc909"),
+                            ID: unifiedgosdk.Pointer("8b0aa7e2-3734-4ad8-8eed-56d22a517ce6"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -856,7 +967,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-07T05:57:11.229Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-07T13:32:17.966Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -929,7 +1040,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("1ff3543b-ff8c-4aa9-8144-bfd709dbc732"),
+            ID: unifiedgosdk.Pointer("63c87af2-637e-4774-a980-f2d95dbf42c2"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -950,7 +1061,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T15:49:26.543Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-08T23:53:41.798Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1132,7 +1243,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("75f6c961-ce9b-4c06-8581-cb5a66449068"),
+            ID: unifiedgosdk.Pointer("a459ef67-3705-4b7d-b38d-aa77a08ec2b3"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -1143,10 +1254,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("09851494-8989-4504-8eae-077a6ffef09b"),
+                    ID: unifiedgosdk.Pointer("34222846-db77-4cc5-a97d-c4805e87e34a"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("ba91f110-42d0-4db8-89f5-be5b7d7bc909"),
+                            ID: unifiedgosdk.Pointer("8b0aa7e2-3734-4ad8-8eed-56d22a517ce6"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -1174,7 +1285,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-07T05:57:11.229Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-07T13:32:17.966Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -1247,7 +1358,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("1ff3543b-ff8c-4aa9-8144-bfd709dbc732"),
+            ID: unifiedgosdk.Pointer("63c87af2-637e-4774-a980-f2d95dbf42c2"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -1268,7 +1379,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T15:49:26.543Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-08T23:53:41.798Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

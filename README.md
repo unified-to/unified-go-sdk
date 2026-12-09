@@ -66,7 +66,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("6988f45f-8046-4d12-98e5-5f1228d0237b"),
+			ID:                  unifiedgosdk.Pointer("3e9289af-87b4-4b35-856d-85ddeb410810"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -79,7 +79,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T02:26:30.073Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T08:02:57.404Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -396,7 +396,7 @@ func main() {
 
 * [GetUnifiedApicall](docs/sdks/apicall/README.md#getunifiedapicall) - Retrieve specific API Call by its ID
 * [ListUnifiedApicalls](docs/sdks/apicall/README.md#listunifiedapicalls) - Returns API Calls
-* [ListUnifiedApicallusages](docs/sdks/apicall/README.md#listunifiedapicallusages) - Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
+* [ListUnifiedApicallusages](docs/sdks/apicall/README.md#listunifiedapicallusages) - Returns API call usage
 
 ### [Application](docs/sdks/application/README.md)
 
@@ -417,8 +417,10 @@ func main() {
 * [CreateDmsAppointment](docs/sdks/appointment/README.md#createdmsappointment) - Create an appointment
 * [CreateHealthcareAppointment](docs/sdks/appointment/README.md#createhealthcareappointment) - Create an appointment
 * [GetDmsAppointment](docs/sdks/appointment/README.md#getdmsappointment) - Retrieve an appointment
+* [GetFhirAppointment](docs/sdks/appointment/README.md#getfhirappointment) - Read a Appointment
 * [GetHealthcareAppointment](docs/sdks/appointment/README.md#gethealthcareappointment) - Retrieve an appointment
 * [ListDmsAppointments](docs/sdks/appointment/README.md#listdmsappointments) - List all appointments
+* [ListFhirAppointments](docs/sdks/appointment/README.md#listfhirappointments) - Search Appointment resources
 * [ListHealthcareAppointments](docs/sdks/appointment/README.md#listhealthcareappointments) - List all appointments
 * [PatchDmsAppointment](docs/sdks/appointment/README.md#patchdmsappointment) - Update an appointment
 * [PatchHealthcareAppointment](docs/sdks/appointment/README.md#patchhealthcareappointment) - Update an appointment
@@ -691,7 +693,9 @@ func main() {
 
 ### [Careplan](docs/sdks/careplan/README.md)
 
+* [GetFhirCareplan](docs/sdks/careplan/README.md#getfhircareplan) - Read a CarePlan
 * [GetHealthcareCareplan](docs/sdks/careplan/README.md#gethealthcarecareplan) - Retrieve a careplan
+* [ListFhirCareplans](docs/sdks/careplan/README.md#listfhircareplans) - Search CarePlan resources
 * [ListHealthcareCareplans](docs/sdks/careplan/README.md#listhealthcarecareplans) - List all careplans
 
 ### [Carrier](docs/sdks/carrier/README.md)
@@ -1065,7 +1069,9 @@ func main() {
 
 ### [Coverage](docs/sdks/coverage/README.md)
 
+* [GetFhirCoverage](docs/sdks/coverage/README.md#getfhircoverage) - Read a Coverage
 * [GetHealthcareCoverage](docs/sdks/coverage/README.md#gethealthcarecoverage) - Retrieve a coverage
+* [ListFhirCoverages](docs/sdks/coverage/README.md#listfhircoverages) - Search Coverage resources
 * [ListHealthcareCoverages](docs/sdks/coverage/README.md#listhealthcarecoverages) - List all coverages
 
 ### [Creative](docs/sdks/creative/README.md)
@@ -1289,6 +1295,11 @@ func main() {
 * [UpdatePlmDocument](docs/sdks/document/README.md#updateplmdocument) - Update a document
 * [UpdateSigningDocument](docs/sdks/document/README.md#updatesigningdocument) - Update a document
 
+### [Documentreference](docs/sdks/documentreference/README.md)
+
+* [GetFhirDocumentreference](docs/sdks/documentreference/README.md#getfhirdocumentreference) - Read a DocumentReference
+* [ListFhirDocumentreferences](docs/sdks/documentreference/README.md#listfhirdocumentreferences) - Search DocumentReference resources
+
 ### [Domain](docs/sdks/domain/README.md)
 
 * [CreateComputeDomain](docs/sdks/domain/README.md#createcomputedomain) - Create a domain
@@ -1415,24 +1426,39 @@ func main() {
 ### [Fhir](docs/sdks/fhir/README.md)
 
 * [GetFhirAllergyintolerance](docs/sdks/fhir/README.md#getfhirallergyintolerance) - Read a AllergyIntolerance
+* [GetFhirAppointment](docs/sdks/fhir/README.md#getfhirappointment) - Read a Appointment
+* [GetFhirCareplan](docs/sdks/fhir/README.md#getfhircareplan) - Read a CarePlan
 * [GetFhirCondition](docs/sdks/fhir/README.md#getfhircondition) - Read a Condition
+* [GetFhirCoverage](docs/sdks/fhir/README.md#getfhircoverage) - Read a Coverage
 * [GetFhirDiagnosticreport](docs/sdks/fhir/README.md#getfhirdiagnosticreport) - Read a DiagnosticReport
+* [GetFhirDocumentreference](docs/sdks/fhir/README.md#getfhirdocumentreference) - Read a DocumentReference
 * [GetFhirEncounter](docs/sdks/fhir/README.md#getfhirencounter) - Read a Encounter
+* [GetFhirGoal](docs/sdks/fhir/README.md#getfhirgoal) - Read a Goal
 * [GetFhirImmunization](docs/sdks/fhir/README.md#getfhirimmunization) - Read a Immunization
+* [GetFhirLocation](docs/sdks/fhir/README.md#getfhirlocation) - Read a Location
 * [GetFhirMedicationrequest](docs/sdks/fhir/README.md#getfhirmedicationrequest) - Read a MedicationRequest
 * [GetFhirObservation](docs/sdks/fhir/README.md#getfhirobservation) - Read a Observation
 * [GetFhirPatient](docs/sdks/fhir/README.md#getfhirpatient) - Read a Patient
+* [GetFhirPatientDollarEverything](docs/sdks/fhir/README.md#getfhirpatientdollareverything) - Get patient everything
 * [GetFhirPractitioner](docs/sdks/fhir/README.md#getfhirpractitioner) - Read a Practitioner
+* [GetFhirProcedure](docs/sdks/fhir/README.md#getfhirprocedure) - Read a Procedure
 * [ListFhirAllergyintolerances](docs/sdks/fhir/README.md#listfhirallergyintolerances) - Search AllergyIntolerance resources
+* [ListFhirAppointments](docs/sdks/fhir/README.md#listfhirappointments) - Search Appointment resources
+* [ListFhirCareplans](docs/sdks/fhir/README.md#listfhircareplans) - Search CarePlan resources
 * [ListFhirConditions](docs/sdks/fhir/README.md#listfhirconditions) - Search Condition resources
+* [ListFhirCoverages](docs/sdks/fhir/README.md#listfhircoverages) - Search Coverage resources
 * [ListFhirDiagnosticreports](docs/sdks/fhir/README.md#listfhirdiagnosticreports) - Search DiagnosticReport resources
+* [ListFhirDocumentreferences](docs/sdks/fhir/README.md#listfhirdocumentreferences) - Search DocumentReference resources
 * [ListFhirEncounters](docs/sdks/fhir/README.md#listfhirencounters) - Search Encounter resources
+* [ListFhirGoals](docs/sdks/fhir/README.md#listfhirgoals) - Search Goal resources
 * [ListFhirImmunizations](docs/sdks/fhir/README.md#listfhirimmunizations) - Search Immunization resources
+* [ListFhirLocations](docs/sdks/fhir/README.md#listfhirlocations) - Search Location resources
 * [ListFhirMedicationrequests](docs/sdks/fhir/README.md#listfhirmedicationrequests) - Search MedicationRequest resources
 * [ListFhirMetadatas](docs/sdks/fhir/README.md#listfhirmetadatas) - Get the CapabilityStatement
 * [ListFhirObservations](docs/sdks/fhir/README.md#listfhirobservations) - Search Observation resources
 * [ListFhirPatients](docs/sdks/fhir/README.md#listfhirpatients) - Search Patient resources
 * [ListFhirPractitioners](docs/sdks/fhir/README.md#listfhirpractitioners) - Search Practitioner resources
+* [ListFhirProcedures](docs/sdks/fhir/README.md#listfhirprocedures) - Search Procedure resources
 
 ### [File](docs/sdks/file/README.md)
 
@@ -1503,8 +1529,10 @@ func main() {
 ### [Goal](docs/sdks/goal/README.md)
 
 * [CreatePerformanceGoal](docs/sdks/goal/README.md#createperformancegoal) - Create a goal
+* [GetFhirGoal](docs/sdks/goal/README.md#getfhirgoal) - Read a Goal
 * [GetHealthcareGoal](docs/sdks/goal/README.md#gethealthcaregoal) - Retrieve a goal
 * [GetPerformanceGoal](docs/sdks/goal/README.md#getperformancegoal) - Retrieve a goal
+* [ListFhirGoals](docs/sdks/goal/README.md#listfhirgoals) - Search Goal resources
 * [ListHealthcareGoals](docs/sdks/goal/README.md#listhealthcaregoals) - List all goals
 * [ListPerformanceGoals](docs/sdks/goal/README.md#listperformancegoals) - List all goals
 * [PatchPerformanceGoal](docs/sdks/goal/README.md#patchperformancegoal) - Update a goal
@@ -1567,7 +1595,7 @@ func main() {
 * [GetHealthcareMedication](docs/sdks/healthcare/README.md#gethealthcaremedication) - Retrieve a medication
 * [GetHealthcareObservation](docs/sdks/healthcare/README.md#gethealthcareobservation) - Retrieve an observation
 * [GetHealthcarePatient](docs/sdks/healthcare/README.md#gethealthcarepatient) - Retrieve a patient
-* [GetHealthcarePatientRecord](docs/sdks/healthcare/README.md#gethealthcarepatientrecord) - Retrieve a patient's record
+* [GetHealthcarePatientRecord](docs/sdks/healthcare/README.md#gethealthcarepatientrecord) - Retrieve a patient record
 * [GetHealthcarePractitioner](docs/sdks/healthcare/README.md#gethealthcarepractitioner) - Retrieve a practitioner
 * [GetHealthcareProcedure](docs/sdks/healthcare/README.md#gethealthcareprocedure) - Retrieve a procedure
 * [GetHealthcareReport](docs/sdks/healthcare/README.md#gethealthcarereport) - Retrieve a report
@@ -2003,11 +2031,13 @@ func main() {
 * [GetCalendarLocation](docs/sdks/location/README.md#getcalendarlocation) - Retrieve a location
 * [GetClubsLocation](docs/sdks/location/README.md#getclubslocation) - Retrieve a location
 * [GetCommerceLocation](docs/sdks/location/README.md#getcommercelocation) - Retrieve a location
+* [GetFhirLocation](docs/sdks/location/README.md#getfhirlocation) - Read a Location
 * [GetHealthcareLocation](docs/sdks/location/README.md#gethealthcarelocation) - Retrieve a location
 * [GetHrisLocation](docs/sdks/location/README.md#gethrislocation) - Retrieve a location
 * [ListCalendarLocations](docs/sdks/location/README.md#listcalendarlocations) - List all locations
 * [ListClubsLocations](docs/sdks/location/README.md#listclubslocations) - List all locations
 * [ListCommerceLocations](docs/sdks/location/README.md#listcommercelocations) - List all locations
+* [ListFhirLocations](docs/sdks/location/README.md#listfhirlocations) - Search Location resources
 * [ListHealthcareLocations](docs/sdks/location/README.md#listhealthcarelocations) - List all locations
 * [ListHrisLocations](docs/sdks/location/README.md#listhrislocations) - List all locations
 * [PatchCommerceLocation](docs/sdks/location/README.md#patchcommercelocation) - Update a location
@@ -2251,8 +2281,9 @@ func main() {
 
 * [CreateHealthcarePatient](docs/sdks/patient/README.md#createhealthcarepatient) - Create a patient
 * [GetFhirPatient](docs/sdks/patient/README.md#getfhirpatient) - Read a Patient
+* [GetFhirPatientDollarEverything](docs/sdks/patient/README.md#getfhirpatientdollareverything) - Get patient everything
 * [GetHealthcarePatient](docs/sdks/patient/README.md#gethealthcarepatient) - Retrieve a patient
-* [GetHealthcarePatientRecord](docs/sdks/patient/README.md#gethealthcarepatientrecord) - Retrieve a patient's record
+* [GetHealthcarePatientRecord](docs/sdks/patient/README.md#gethealthcarepatientrecord) - Retrieve a patient record
 * [ListFhirPatients](docs/sdks/patient/README.md#listfhirpatients) - Search Patient resources
 * [ListHealthcarePatients](docs/sdks/patient/README.md#listhealthcarepatients) - List all patients
 * [PatchHealthcarePatient](docs/sdks/patient/README.md#patchhealthcarepatient) - Update a patient
@@ -2421,7 +2452,9 @@ func main() {
 
 ### [Procedure](docs/sdks/procedure/README.md)
 
+* [GetFhirProcedure](docs/sdks/procedure/README.md#getfhirprocedure) - Read a Procedure
 * [GetHealthcareProcedure](docs/sdks/procedure/README.md#gethealthcareprocedure) - Retrieve a procedure
+* [ListFhirProcedures](docs/sdks/procedure/README.md#listfhirprocedures) - Search Procedure resources
 * [ListHealthcareProcedures](docs/sdks/procedure/README.md#listhealthcareprocedures) - List all procedures
 
 ### [Product](docs/sdks/product/README.md)
@@ -3245,7 +3278,7 @@ func main() {
 * [GetUnifiedWebhook](docs/sdks/unified/README.md#getunifiedwebhook) - Retrieve webhook by its ID
 * [GetUnifiedWorkspaceintegration](docs/sdks/unified/README.md#getunifiedworkspaceintegration) - Retrieve workspace integration
 * [ListUnifiedApicalls](docs/sdks/unified/README.md#listunifiedapicalls) - Returns API Calls
-* [ListUnifiedApicallusages](docs/sdks/unified/README.md#listunifiedapicallusages) - Returns API call usage (billable, non-billable and total calls) grouped by environment and/or day
+* [ListUnifiedApicallusages](docs/sdks/unified/README.md#listunifiedapicallusages) - Returns API call usage
 * [ListUnifiedConnections](docs/sdks/unified/README.md#listunifiedconnections) - List all connections
 * [ListUnifiedEnvironments](docs/sdks/unified/README.md#listunifiedenvironments) - Returns all environments
 * [ListUnifiedIntegrationWorkspaces](docs/sdks/unified/README.md#listunifiedintegrationworkspaces) - Returns all activated integrations in a workspace
@@ -3452,7 +3485,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("6988f45f-8046-4d12-98e5-5f1228d0237b"),
+			ID:                  unifiedgosdk.Pointer("3e9289af-87b4-4b35-856d-85ddeb410810"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3465,7 +3498,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T02:26:30.073Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T08:02:57.404Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3526,7 +3559,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("6988f45f-8046-4d12-98e5-5f1228d0237b"),
+			ID:                  unifiedgosdk.Pointer("3e9289af-87b4-4b35-856d-85ddeb410810"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3539,7 +3572,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T02:26:30.073Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T08:02:57.404Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3583,7 +3616,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("6988f45f-8046-4d12-98e5-5f1228d0237b"),
+			ID:                  unifiedgosdk.Pointer("3e9289af-87b4-4b35-856d-85ddeb410810"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3596,7 +3629,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T02:26:30.073Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T08:02:57.404Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3683,7 +3716,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("6988f45f-8046-4d12-98e5-5f1228d0237b"),
+			ID:                  unifiedgosdk.Pointer("3e9289af-87b4-4b35-856d-85ddeb410810"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3696,7 +3729,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T02:26:30.073Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T08:02:57.404Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3745,7 +3778,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("6988f45f-8046-4d12-98e5-5f1228d0237b"),
+			ID:                  unifiedgosdk.Pointer("3e9289af-87b4-4b35-856d-85ddeb410810"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3758,7 +3791,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T02:26:30.073Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T08:02:57.404Z"),
 		},
 		ConnectionID: "<id>",
 	}, operations.WithRetries(
@@ -3821,7 +3854,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("6988f45f-8046-4d12-98e5-5f1228d0237b"),
+			ID:                  unifiedgosdk.Pointer("3e9289af-87b4-4b35-856d-85ddeb410810"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3834,7 +3867,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T02:26:30.073Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T08:02:57.404Z"),
 		},
 		ConnectionID: "<id>",
 	})

@@ -1,6 +1,6 @@
 # PropertyFhirBundleEntrySearchMode
 
-match
+match | include | outcome
 
 ## Example Usage
 
@@ -18,6 +18,8 @@ custom := shared.PropertyFhirBundleEntrySearchMode("custom_value")
 
 ## Values
 
-| Name                                     | Value                                    |
-| ---------------------------------------- | ---------------------------------------- |
-| `PropertyFhirBundleEntrySearchModeMatch` | match                                    |
+| Name                                       | Value                                      |
+| ------------------------------------------ | ------------------------------------------ |
+| `PropertyFhirBundleEntrySearchModeMatch`   | match                                      |
+| `PropertyFhirBundleEntrySearchModeInclude` | include                                    |
+| `PropertyFhirBundleEntrySearchModeOutcome` | outcome                                    |

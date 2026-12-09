@@ -5,6 +5,8 @@ package shared
 type FhirCapabilityStatementResource struct {
 	// What operations are supported?
 	Interaction []FhirCapabilityStatementInteraction `json:"interaction,omitempty"`
+	// Definition of a resource operation
+	Operation []FhirCapabilityStatementOperation `json:"operation,omitempty"`
 	// Search parameters supported by implementation
 	SearchParam []FhirCapabilityStatementSearchParam `json:"searchParam,omitempty"`
 	// A resource type that is supported
@@ -16,6 +18,13 @@ func (f *FhirCapabilityStatementResource) GetInteraction() []FhirCapabilityState
 		return nil
 	}
 	return f.Interaction
+}
+
+func (f *FhirCapabilityStatementResource) GetOperation() []FhirCapabilityStatementOperation {
+	if f == nil {
+		return nil
+	}
+	return f.Operation
 }
 
 func (f *FhirCapabilityStatementResource) GetSearchParam() []FhirCapabilityStatementSearchParam {

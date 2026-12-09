@@ -32,3 +32,10 @@ custom := shared.FhirBundleResourceType("custom_value")
 | `FhirBundleResourceTypeOperationOutcome`    | OperationOutcome                            |
 | `FhirBundleResourceTypeCapabilityStatement` | CapabilityStatement                         |
 | `FhirBundleResourceTypeDiagnosticReport`    | DiagnosticReport                            |
+| `FhirBundleResourceTypeDocumentReference`   | DocumentReference                           |
+| `FhirBundleResourceTypeProcedure`           | Procedure                                   |
+| `FhirBundleResourceTypeCarePlan`            | CarePlan                                    |
+| `FhirBundleResourceTypeGoal`                | Goal                                        |
+| `FhirBundleResourceTypeCoverage`            | Coverage                                    |
+| `FhirBundleResourceTypeAppointment`         | Appointment                                 |
+| `FhirBundleResourceTypeLocation`            | Location                                    |

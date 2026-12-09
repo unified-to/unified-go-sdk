@@ -3,8 +3,53 @@
 package shared
 
 type FhirAttachment struct {
+	// Mime type of the content, with charset etc.
+	ContentType *string `json:"contentType,omitempty"`
+	// Date attachment was first created
+	Creation *string `json:"creation,omitempty"`
+	// Data inline, base64ed
+	Data *string `json:"data,omitempty"`
+	// data-absent-reason when nothing is known about the content
+	Extension []FhirExtension `json:"extension,omitempty"`
+	// Label to display in place of the data
+	Title *string `json:"title,omitempty"`
 	// Uri where the data can be found
 	URL *string `json:"url,omitempty"`
+}
+
+func (f *FhirAttachment) GetContentType() *string {
+	if f == nil {
+		return nil
+	}
+	return f.ContentType
+}
+
+func (f *FhirAttachment) GetCreation() *string {
+	if f == nil {
+		return nil
+	}
+	return f.Creation
+}
+
+func (f *FhirAttachment) GetData() *string {
+	if f == nil {
+		return nil
+	}
+	return f.Data
+}
+
+func (f *FhirAttachment) GetExtension() []FhirExtension {
+	if f == nil {
+		return nil
+	}
+	return f.Extension
+}
+
+func (f *FhirAttachment) GetTitle() *string {
+	if f == nil {
+		return nil
+	}
+	return f.Title
 }
 
 func (f *FhirAttachment) GetURL() *string {

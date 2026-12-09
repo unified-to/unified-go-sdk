@@ -2,11 +2,13 @@
 
 package shared
 
-// PropertyFhirBundleEntrySearchMode - match
+// PropertyFhirBundleEntrySearchMode - match | include | outcome
 type PropertyFhirBundleEntrySearchMode string
 
 const (
-	PropertyFhirBundleEntrySearchModeMatch PropertyFhirBundleEntrySearchMode = "match"
+	PropertyFhirBundleEntrySearchModeMatch   PropertyFhirBundleEntrySearchMode = "match"
+	PropertyFhirBundleEntrySearchModeInclude PropertyFhirBundleEntrySearchMode = "include"
+	PropertyFhirBundleEntrySearchModeOutcome PropertyFhirBundleEntrySearchMode = "outcome"
 )
 
 func (e PropertyFhirBundleEntrySearchMode) ToPointer() *PropertyFhirBundleEntrySearchMode {
@@ -17,6 +19,8 @@ func (e PropertyFhirBundleEntrySearchMode) ToPointer() *PropertyFhirBundleEntryS
 func PropertyFhirBundleEntrySearchModeValues() []PropertyFhirBundleEntrySearchMode {
 	return []PropertyFhirBundleEntrySearchMode{
 		PropertyFhirBundleEntrySearchModeMatch,
+		PropertyFhirBundleEntrySearchModeInclude,
+		PropertyFhirBundleEntrySearchModeOutcome,
 	}
 }
 
@@ -24,7 +28,7 @@ func PropertyFhirBundleEntrySearchModeValues() []PropertyFhirBundleEntrySearchMo
 func (e *PropertyFhirBundleEntrySearchMode) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "match":
+		case "match", "include", "outcome":
 			return true
 		}
 	}
@@ -33,7 +37,7 @@ func (e *PropertyFhirBundleEntrySearchMode) IsExact() bool {
 
 // PropertyFhirBundleEntrySearch - Search related information
 type PropertyFhirBundleEntrySearch struct {
-	// match
+	// match | include | outcome
 	Mode *PropertyFhirBundleEntrySearchMode `json:"mode,omitempty"`
 }
 

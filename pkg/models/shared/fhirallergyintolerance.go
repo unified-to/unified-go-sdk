@@ -51,6 +51,13 @@ const (
 	ResourceTypeOperationOutcome    ResourceType = "OperationOutcome"
 	ResourceTypeCapabilityStatement ResourceType = "CapabilityStatement"
 	ResourceTypeDiagnosticReport    ResourceType = "DiagnosticReport"
+	ResourceTypeDocumentReference   ResourceType = "DocumentReference"
+	ResourceTypeProcedure           ResourceType = "Procedure"
+	ResourceTypeCarePlan            ResourceType = "CarePlan"
+	ResourceTypeGoal                ResourceType = "Goal"
+	ResourceTypeCoverage            ResourceType = "Coverage"
+	ResourceTypeAppointment         ResourceType = "Appointment"
+	ResourceTypeLocation            ResourceType = "Location"
 )
 
 func (e ResourceType) ToPointer() *ResourceType {
@@ -72,6 +79,13 @@ func ResourceTypeValues() []ResourceType {
 		ResourceTypeOperationOutcome,
 		ResourceTypeCapabilityStatement,
 		ResourceTypeDiagnosticReport,
+		ResourceTypeDocumentReference,
+		ResourceTypeProcedure,
+		ResourceTypeCarePlan,
+		ResourceTypeGoal,
+		ResourceTypeCoverage,
+		ResourceTypeAppointment,
+		ResourceTypeLocation,
 	}
 }
 
@@ -79,7 +93,7 @@ func ResourceTypeValues() []ResourceType {
 func (e *ResourceType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport":
+		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport", "DocumentReference", "Procedure", "CarePlan", "Goal", "Coverage", "Appointment", "Location":
 			return true
 		}
 	}

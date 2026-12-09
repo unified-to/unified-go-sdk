@@ -32,3 +32,10 @@ custom := shared.FhirObservationResourceType("custom_value")
 | `FhirObservationResourceTypeOperationOutcome`    | OperationOutcome                                 |
 | `FhirObservationResourceTypeCapabilityStatement` | CapabilityStatement                              |
 | `FhirObservationResourceTypeDiagnosticReport`    | DiagnosticReport                                 |
+| `FhirObservationResourceTypeDocumentReference`   | DocumentReference                                |
+| `FhirObservationResourceTypeProcedure`           | Procedure                                        |
+| `FhirObservationResourceTypeCarePlan`            | CarePlan                                         |
+| `FhirObservationResourceTypeGoal`                | Goal                                             |
+| `FhirObservationResourceTypeCoverage`            | Coverage                                         |
+| `FhirObservationResourceTypeAppointment`         | Appointment                                      |
+| `FhirObservationResourceTypeLocation`            | Location                                         |

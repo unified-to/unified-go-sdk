@@ -1,0 +1,25 @@
+# FhirLocationStatus
+
+active | suspended | inactive
+
+## Example Usage
+
+```go
+import (
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+)
+
+value := shared.FhirLocationStatusActive
+
+// Open enum: custom values can be created with a direct type cast
+custom := shared.FhirLocationStatus("custom_value")
+```
+
+
+## Values
+
+| Name                          | Value                         |
+| ----------------------------- | ----------------------------- |
+| `FhirLocationStatusActive`    | active                        |
+| `FhirLocationStatusSuspended` | suspended                     |
+| `FhirLocationStatusInactive`  | inactive                      |

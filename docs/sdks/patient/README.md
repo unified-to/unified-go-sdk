@@ -6,8 +6,9 @@
 
 * [CreateHealthcarePatient](#createhealthcarepatient) - Create a patient
 * [GetFhirPatient](#getfhirpatient) - Read a Patient
+* [GetFhirPatientDollarEverything](#getfhirpatientdollareverything) - Get patient everything
 * [GetHealthcarePatient](#gethealthcarepatient) - Retrieve a patient
-* [GetHealthcarePatientRecord](#gethealthcarepatientrecord) - Retrieve a patient's record
+* [GetHealthcarePatientRecord](#gethealthcarepatientrecord) - Retrieve a patient record
 * [ListFhirPatients](#listfhirpatients) - Search Patient resources
 * [ListHealthcarePatients](#listhealthcarepatients) - List all patients
 * [PatchHealthcarePatient](#patchhealthcarepatient) - Update a patient
@@ -48,7 +49,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-06"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-07"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -71,7 +72,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("4d6900f1-ae00-47b0-b992-6c4136ae8036"),
+            ID: unifiedgosdk.Pointer("2cbf7503-339e-4388-86ef-4540269a8eb2"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -91,7 +92,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-06T21:30:55.319Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-07T18:13:30.794Z"),
         },
         ConnectionID: "<id>",
     })
@@ -170,6 +171,61 @@ func main() {
 ### Response
 
 **[*operations.GetFhirPatientResponse](../../pkg/models/operations/getfhirpatientresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## GetFhirPatientDollarEverything
+
+The Patient and every resource in its compartment this connection's integration can search by patient, plus the Practitioners they reference, in one searchset Bundle (Patient: search.mode match, the rest: include). Each resource type is searched like the search route (and billed and logged as such), at most 500 resources per type. A resource type that was capped, failed or could not be filtered as asked is reported in an OperationOutcome entry (search.mode outcome) instead of failing the call. Responses use the application/fhir+json media type; errors are OperationOutcome resources. Read-only (FHIR R4 4.0.1).
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getFhirPatient$everything" method="get" path="/fhir/{connection_id}/Patient/{id}/$everything" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Patient.GetFhirPatientDollarEverything(ctx, operations.GetFhirPatientDollarEverythingRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FhirBundle != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                    | :heavy_check_mark:                                                                                                       | The context to use for the request.                                                                                      |
+| `request`                                                                                                                | [operations.GetFhirPatientDollarEverythingRequest](../../pkg/models/operations/getfhirpatientdollareverythingrequest.md) | :heavy_check_mark:                                                                                                       | The request object to use for the request.                                                                               |
+| `opts`                                                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                                                             | :heavy_minus_sign:                                                                                                       | The options for this request.                                                                                            |
+
+### Response
+
+**[*operations.GetFhirPatientDollarEverythingResponse](../../pkg/models/operations/getfhirpatientdollareverythingresponse.md), error**
 
 ### Errors
 
@@ -430,7 +486,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-06"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-07"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -453,7 +509,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("fd9fd6f6-d380-4ba3-be85-7fec766ed007"),
+            ID: unifiedgosdk.Pointer("f7a75a1d-6023-4fcb-b059-080206f4d81f"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -473,7 +529,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-06T21:30:55.335Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-07T18:13:30.815Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -540,7 +596,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-06"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-07"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -563,7 +619,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("fd9fd6f6-d380-4ba3-be85-7fec766ed007"),
+            ID: unifiedgosdk.Pointer("f7a75a1d-6023-4fcb-b059-080206f4d81f"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -583,7 +639,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-06T21:30:55.335Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-07T18:13:30.815Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -18,6 +18,13 @@ const (
 	FhirMedicationRequestResourceTypeOperationOutcome    FhirMedicationRequestResourceType = "OperationOutcome"
 	FhirMedicationRequestResourceTypeCapabilityStatement FhirMedicationRequestResourceType = "CapabilityStatement"
 	FhirMedicationRequestResourceTypeDiagnosticReport    FhirMedicationRequestResourceType = "DiagnosticReport"
+	FhirMedicationRequestResourceTypeDocumentReference   FhirMedicationRequestResourceType = "DocumentReference"
+	FhirMedicationRequestResourceTypeProcedure           FhirMedicationRequestResourceType = "Procedure"
+	FhirMedicationRequestResourceTypeCarePlan            FhirMedicationRequestResourceType = "CarePlan"
+	FhirMedicationRequestResourceTypeGoal                FhirMedicationRequestResourceType = "Goal"
+	FhirMedicationRequestResourceTypeCoverage            FhirMedicationRequestResourceType = "Coverage"
+	FhirMedicationRequestResourceTypeAppointment         FhirMedicationRequestResourceType = "Appointment"
+	FhirMedicationRequestResourceTypeLocation            FhirMedicationRequestResourceType = "Location"
 )
 
 func (e FhirMedicationRequestResourceType) ToPointer() *FhirMedicationRequestResourceType {
@@ -39,6 +46,13 @@ func FhirMedicationRequestResourceTypeValues() []FhirMedicationRequestResourceTy
 		FhirMedicationRequestResourceTypeOperationOutcome,
 		FhirMedicationRequestResourceTypeCapabilityStatement,
 		FhirMedicationRequestResourceTypeDiagnosticReport,
+		FhirMedicationRequestResourceTypeDocumentReference,
+		FhirMedicationRequestResourceTypeProcedure,
+		FhirMedicationRequestResourceTypeCarePlan,
+		FhirMedicationRequestResourceTypeGoal,
+		FhirMedicationRequestResourceTypeCoverage,
+		FhirMedicationRequestResourceTypeAppointment,
+		FhirMedicationRequestResourceTypeLocation,
 	}
 }
 
@@ -46,7 +60,7 @@ func FhirMedicationRequestResourceTypeValues() []FhirMedicationRequestResourceTy
 func (e *FhirMedicationRequestResourceType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport":
+		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport", "DocumentReference", "Procedure", "CarePlan", "Goal", "Coverage", "Appointment", "Location":
 			return true
 		}
 	}

@@ -32,3 +32,10 @@ custom := shared.FhirImmunizationResourceType("custom_value")
 | `FhirImmunizationResourceTypeOperationOutcome`    | OperationOutcome                                  |
 | `FhirImmunizationResourceTypeCapabilityStatement` | CapabilityStatement                               |
 | `FhirImmunizationResourceTypeDiagnosticReport`    | DiagnosticReport                                  |
+| `FhirImmunizationResourceTypeDocumentReference`   | DocumentReference                                 |
+| `FhirImmunizationResourceTypeProcedure`           | Procedure                                         |
+| `FhirImmunizationResourceTypeCarePlan`            | CarePlan                                          |
+| `FhirImmunizationResourceTypeGoal`                | Goal                                              |
+| `FhirImmunizationResourceTypeCoverage`            | Coverage                                          |
+| `FhirImmunizationResourceTypeAppointment`         | Appointment                                       |
+| `FhirImmunizationResourceTypeLocation`            | Location                                          |

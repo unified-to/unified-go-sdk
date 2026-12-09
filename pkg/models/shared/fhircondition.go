@@ -18,6 +18,13 @@ const (
 	FhirConditionResourceTypeOperationOutcome    FhirConditionResourceType = "OperationOutcome"
 	FhirConditionResourceTypeCapabilityStatement FhirConditionResourceType = "CapabilityStatement"
 	FhirConditionResourceTypeDiagnosticReport    FhirConditionResourceType = "DiagnosticReport"
+	FhirConditionResourceTypeDocumentReference   FhirConditionResourceType = "DocumentReference"
+	FhirConditionResourceTypeProcedure           FhirConditionResourceType = "Procedure"
+	FhirConditionResourceTypeCarePlan            FhirConditionResourceType = "CarePlan"
+	FhirConditionResourceTypeGoal                FhirConditionResourceType = "Goal"
+	FhirConditionResourceTypeCoverage            FhirConditionResourceType = "Coverage"
+	FhirConditionResourceTypeAppointment         FhirConditionResourceType = "Appointment"
+	FhirConditionResourceTypeLocation            FhirConditionResourceType = "Location"
 )
 
 func (e FhirConditionResourceType) ToPointer() *FhirConditionResourceType {
@@ -39,6 +46,13 @@ func FhirConditionResourceTypeValues() []FhirConditionResourceType {
 		FhirConditionResourceTypeOperationOutcome,
 		FhirConditionResourceTypeCapabilityStatement,
 		FhirConditionResourceTypeDiagnosticReport,
+		FhirConditionResourceTypeDocumentReference,
+		FhirConditionResourceTypeProcedure,
+		FhirConditionResourceTypeCarePlan,
+		FhirConditionResourceTypeGoal,
+		FhirConditionResourceTypeCoverage,
+		FhirConditionResourceTypeAppointment,
+		FhirConditionResourceTypeLocation,
 	}
 }
 
@@ -46,7 +60,7 @@ func FhirConditionResourceTypeValues() []FhirConditionResourceType {
 func (e *FhirConditionResourceType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport":
+		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport", "DocumentReference", "Procedure", "CarePlan", "Goal", "Coverage", "Appointment", "Location":
 			return true
 		}
 	}

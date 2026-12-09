@@ -53,6 +53,13 @@ const (
 	FhirPatientResourceTypeOperationOutcome    FhirPatientResourceType = "OperationOutcome"
 	FhirPatientResourceTypeCapabilityStatement FhirPatientResourceType = "CapabilityStatement"
 	FhirPatientResourceTypeDiagnosticReport    FhirPatientResourceType = "DiagnosticReport"
+	FhirPatientResourceTypeDocumentReference   FhirPatientResourceType = "DocumentReference"
+	FhirPatientResourceTypeProcedure           FhirPatientResourceType = "Procedure"
+	FhirPatientResourceTypeCarePlan            FhirPatientResourceType = "CarePlan"
+	FhirPatientResourceTypeGoal                FhirPatientResourceType = "Goal"
+	FhirPatientResourceTypeCoverage            FhirPatientResourceType = "Coverage"
+	FhirPatientResourceTypeAppointment         FhirPatientResourceType = "Appointment"
+	FhirPatientResourceTypeLocation            FhirPatientResourceType = "Location"
 )
 
 func (e FhirPatientResourceType) ToPointer() *FhirPatientResourceType {
@@ -74,6 +81,13 @@ func FhirPatientResourceTypeValues() []FhirPatientResourceType {
 		FhirPatientResourceTypeOperationOutcome,
 		FhirPatientResourceTypeCapabilityStatement,
 		FhirPatientResourceTypeDiagnosticReport,
+		FhirPatientResourceTypeDocumentReference,
+		FhirPatientResourceTypeProcedure,
+		FhirPatientResourceTypeCarePlan,
+		FhirPatientResourceTypeGoal,
+		FhirPatientResourceTypeCoverage,
+		FhirPatientResourceTypeAppointment,
+		FhirPatientResourceTypeLocation,
 	}
 }
 
@@ -81,7 +95,7 @@ func FhirPatientResourceTypeValues() []FhirPatientResourceType {
 func (e *FhirPatientResourceType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport":
+		case "Patient", "Practitioner", "Encounter", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "Immunization", "Bundle", "OperationOutcome", "CapabilityStatement", "DiagnosticReport", "DocumentReference", "Procedure", "CarePlan", "Goal", "Coverage", "Appointment", "Location":
 			return true
 		}
 	}

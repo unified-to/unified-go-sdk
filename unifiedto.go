@@ -175,14 +175,19 @@ type UnifiedTo struct {
 	Person               *Person
 	Fhir                 *Fhir
 	Allergyintolerance   *Allergyintolerance
+	Careplan             *Careplan
 	Condition            *Condition
+	Coverage             *Coverage
 	Diagnosticreport     *Diagnosticreport
+	Documentreference    *Documentreference
 	Encounter            *Encounter
+	Goal                 *Goal
 	Immunization         *Immunization
 	Medicationrequest    *Medicationrequest
 	Observation          *Observation
 	Patient              *Patient
 	Practitioner         *Practitioner
+	Procedure            *Procedure
 	Metadata             *Metadata
 	Forms                *Forms
 	Form                 *Form
@@ -197,11 +202,7 @@ type UnifiedTo struct {
 	Task                 *Task
 	Healthcare           *Healthcare
 	Allergy              *Allergy
-	Careplan             *Careplan
-	Coverage             *Coverage
-	Goal                 *Goal
 	Medication           *Medication
-	Procedure            *Procedure
 	Slot                 *Slot
 	Hris                 *Hris
 	Attendance           *Attendance
@@ -384,10 +385,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.40",
+		SDKVersion: "0.39.41",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.40 2.969.7 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.40",
+			UserAgent:         "speakeasy-sdk/go 0.39.41 2.969.7 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.41",
 			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -528,14 +529,19 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Person = newPerson(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Fhir = newFhir(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Allergyintolerance = newAllergyintolerance(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Careplan = newCareplan(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Condition = newCondition(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Coverage = newCoverage(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Diagnosticreport = newDiagnosticreport(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Documentreference = newDocumentreference(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Encounter = newEncounter(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Goal = newGoal(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Immunization = newImmunization(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Medicationrequest = newMedicationrequest(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Observation = newObservation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Patient = newPatient(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Practitioner = newPractitioner(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Procedure = newProcedure(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Metadata = newMetadata(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Forms = newForms(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Form = newForm(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -550,11 +556,7 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Task = newTask(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Healthcare = newHealthcare(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Allergy = newAllergy(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.Careplan = newCareplan(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.Coverage = newCoverage(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.Goal = newGoal(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Medication = newMedication(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.Procedure = newProcedure(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Slot = newSlot(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Hris = newHris(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Attendance = newAttendance(sdk, sdk.sdkConfiguration, sdk.hooks)

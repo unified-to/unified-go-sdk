@@ -32,3 +32,10 @@ custom := shared.FhirMedicationRequestResourceType("custom_value")
 | `FhirMedicationRequestResourceTypeOperationOutcome`    | OperationOutcome                                       |
 | `FhirMedicationRequestResourceTypeCapabilityStatement` | CapabilityStatement                                    |
 | `FhirMedicationRequestResourceTypeDiagnosticReport`    | DiagnosticReport                                       |
+| `FhirMedicationRequestResourceTypeDocumentReference`   | DocumentReference                                      |
+| `FhirMedicationRequestResourceTypeProcedure`           | Procedure                                              |
+| `FhirMedicationRequestResourceTypeCarePlan`            | CarePlan                                               |
+| `FhirMedicationRequestResourceTypeGoal`                | Goal                                                   |
+| `FhirMedicationRequestResourceTypeCoverage`            | Coverage                                               |
+| `FhirMedicationRequestResourceTypeAppointment`         | Appointment                                            |
+| `FhirMedicationRequestResourceTypeLocation`            | Location                                               |

@@ -32,3 +32,10 @@ custom := shared.FhirConditionResourceType("custom_value")
 | `FhirConditionResourceTypeOperationOutcome`    | OperationOutcome                               |
 | `FhirConditionResourceTypeCapabilityStatement` | CapabilityStatement                            |
 | `FhirConditionResourceTypeDiagnosticReport`    | DiagnosticReport                               |
+| `FhirConditionResourceTypeDocumentReference`   | DocumentReference                              |
+| `FhirConditionResourceTypeProcedure`           | Procedure                                      |
+| `FhirConditionResourceTypeCarePlan`            | CarePlan                                       |
+| `FhirConditionResourceTypeGoal`                | Goal                                           |
+| `FhirConditionResourceTypeCoverage`            | Coverage                                       |
+| `FhirConditionResourceTypeAppointment`         | Appointment                                    |
+| `FhirConditionResourceTypeLocation`            | Location                                       |
