@@ -43,10 +43,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("0dd88dce-c6a8-45a9-b518-80bb24f93267"),
+            ID: unifiedgosdk.Pointer("085ce0c9-7280-4722-bd67-0f5277642fe2"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-04T10:26:14.339Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-05T00:22:25.190Z"),
         },
         ConnectionID: "<id>",
     })
@@ -218,10 +218,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("620f7799-681a-4a5c-bc86-0292fc1c9aac"),
+            ID: unifiedgosdk.Pointer("00ae6c82-150e-44eb-87f5-54089c4cff18"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-04T10:26:14.343Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-05T00:22:25.194Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -340,10 +340,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("620f7799-681a-4a5c-bc86-0292fc1c9aac"),
+            ID: unifiedgosdk.Pointer("00ae6c82-150e-44eb-87f5-54089c4cff18"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-04T10:26:14.343Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-05T00:22:25.194Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

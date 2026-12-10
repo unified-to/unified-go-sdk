@@ -64,6 +64,7 @@ const (
 	PatchHrisEmployeeQueryParamFieldsEmploymentStatusReason PatchHrisEmployeeQueryParamFields = "employment_status_reason"
 	PatchHrisEmployeeQueryParamFieldsIsI9Verified           PatchHrisEmployeeQueryParamFields = "is_i9_verified"
 	PatchHrisEmployeeQueryParamFieldsI9VerifiedAt           PatchHrisEmployeeQueryParamFields = "i9_verified_at"
+	PatchHrisEmployeeQueryParamFieldsVisas                  PatchHrisEmployeeQueryParamFields = "visas"
 	PatchHrisEmployeeQueryParamFieldsRaw                    PatchHrisEmployeeQueryParamFields = "raw"
 	PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds       PatchHrisEmployeeQueryParamFields = "__unified_person_ids"
 )
@@ -127,6 +128,7 @@ func PatchHrisEmployeeQueryParamFieldsValues() []PatchHrisEmployeeQueryParamFiel
 		PatchHrisEmployeeQueryParamFieldsEmploymentStatusReason,
 		PatchHrisEmployeeQueryParamFieldsIsI9Verified,
 		PatchHrisEmployeeQueryParamFieldsI9VerifiedAt,
+		PatchHrisEmployeeQueryParamFieldsVisas,
 		PatchHrisEmployeeQueryParamFieldsRaw,
 		PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds,
 	}
@@ -240,6 +242,8 @@ func (e *PatchHrisEmployeeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "is_i9_verified":
 		fallthrough
 	case "i9_verified_at":
+		fallthrough
+	case "visas":
 		fallthrough
 	case "raw":
 		fallthrough

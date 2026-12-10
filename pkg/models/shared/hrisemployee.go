@@ -353,6 +353,8 @@ type HrisEmployee struct {
 	Title           *string  `json:"title,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	// the employee's visas and work permits
+	Visas []HrisVisa `json:"visas,omitempty"`
 }
 
 func (h HrisEmployee) MarshalJSON() ([]byte, error) {
@@ -742,4 +744,11 @@ func (h *HrisEmployee) GetUpdatedAt() *time.Time {
 		return nil
 	}
 	return h.UpdatedAt
+}
+
+func (h *HrisEmployee) GetVisas() []HrisVisa {
+	if h == nil {
+		return nil
+	}
+	return h.Visas
 }

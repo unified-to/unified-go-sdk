@@ -67,5 +67,6 @@ value := operations.CreateHrisEmployeeQueryParamFieldsID
 | `CreateHrisEmployeeQueryParamFieldsEmploymentStatusReason` | employment_status_reason                                   |
 | `CreateHrisEmployeeQueryParamFieldsIsI9Verified`           | is_i9_verified                                             |
 | `CreateHrisEmployeeQueryParamFieldsI9VerifiedAt`           | i9_verified_at                                             |
+| `CreateHrisEmployeeQueryParamFieldsVisas`                  | visas                                                      |
 | `CreateHrisEmployeeQueryParamFieldsRaw`                    | raw                                                        |
 | `CreateHrisEmployeeQueryParamFieldsUnifiedPersonIds`       | __unified_person_ids                                       |

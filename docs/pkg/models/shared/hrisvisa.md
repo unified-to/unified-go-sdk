@@ -1,0 +1,15 @@
+# HrisVisa
+
+
+## Fields
+
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `CountryCode`                                                          | `*string`                                                              | :heavy_minus_sign:                                                     | issuing country, ISO 3166-1 alpha-2                                    |
+| `ExpiresAt`                                                            | [*time.Time](https://pkg.go.dev/time#Time)                             | :heavy_minus_sign:                                                     | YYYY-MM-DD (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                    |
+| `IssuedAt`                                                             | [*time.Time](https://pkg.go.dev/time#Time)                             | :heavy_minus_sign:                                                     | YYYY-MM-DD (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                    |
+| `Number`                                                               | `*string`                                                              | :heavy_minus_sign:                                                     | the visa or work permit number                                         |
+| `OriginalType`                                                         | `*string`                                                              | :heavy_minus_sign:                                                     | the integration's visa type (eg. H-1B, Skilled Worker)                 |
+| `Status`                                                               | [*shared.HrisVisaStatus](../../../pkg/models/shared/hrisvisastatus.md) | :heavy_minus_sign:                                                     | N/A                                                                    |
+| `Type`                                                                 | [*shared.HrisVisaType](../../../pkg/models/shared/hrisvisatype.md)     | :heavy_minus_sign:                                                     | whether this is a visa, a work permit or a residence permit            |
+| `VerifiedAt`                                                           | [*time.Time](https://pkg.go.dev/time#Time)                             | :heavy_minus_sign:                                                     | YYYY-MM-DD (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)                    |

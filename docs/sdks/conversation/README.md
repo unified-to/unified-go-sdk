@@ -38,13 +38,13 @@ func main() {
         PropertyConversation: shared.PropertyConversation{
             CreatedAt: types.MustNewTimeFromString("2022-06-20T00:02:46.530Z"),
             GuestName: unifiedgosdk.Pointer("Maida Funk"),
-            ID: unifiedgosdk.Pointer("9b550968-5172-41b1-b9e0-f2f2d9c4452b"),
+            ID: unifiedgosdk.Pointer("b516e5c1-6f59-4d37-88c9-10355c4dae3c"),
             IsUnread: unifiedgosdk.Pointer(false),
             Messages: []shared.PropertyMessage{
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2025-05-18T09:10:54.276Z"),
-                    ID: unifiedgosdk.Pointer("e2f1c118-1ffc-4308-92e8-794b1dcee5df"),
+                    CreatedAt: types.MustNewTimeFromString("2025-05-18T23:49:45.177Z"),
+                    ID: unifiedgosdk.Pointer("190abda3-498a-4647-863b-5ea82d8c06b0"),
                     IsAutomatic: unifiedgosdk.Pointer(false),
                     Message: unifiedgosdk.Pointer("Sophismata admitto colo."),
                     SenderName: unifiedgosdk.Pointer("Maida Funk"),
@@ -52,8 +52,8 @@ func main() {
                 },
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2026-06-10T02:56:09.028Z"),
-                    ID: unifiedgosdk.Pointer("9c71c0b7-7bae-48c6-bae2-3c0752c93076"),
+                    CreatedAt: types.MustNewTimeFromString("2026-06-10T22:55:27.162Z"),
+                    ID: unifiedgosdk.Pointer("0efbbdad-9f32-4da0-b75d-4b3b09f873d6"),
                     Message: unifiedgosdk.Pointer("Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor."),
                     SenderName: unifiedgosdk.Pointer("Alysson Sanford"),
                     SenderType: shared.SenderTypeHost.ToPointer(),
@@ -61,7 +61,7 @@ func main() {
             },
             Metadata: []shared.PropertyMetadata{},
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-10T02:56:09.028Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-10T22:55:27.162Z"),
         },
         ConnectionID: "<id>",
     })
