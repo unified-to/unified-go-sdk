@@ -59,3 +59,4 @@ value := operations.ListUnifiedWorkspaceintegrationsQueryParamCategoriesPassthro
 | `ListUnifiedWorkspaceintegrationsQueryParamCategoriesDms`          | dms                                                                |
 | `ListUnifiedWorkspaceintegrationsQueryParamCategoriesFhir`         | fhir                                                               |
 | `ListUnifiedWorkspaceintegrationsQueryParamCategoriesPrinting`     | printing                                                           |
+| `ListUnifiedWorkspaceintegrationsQueryParamCategoriesAffiliate`    | affiliate                                                          |

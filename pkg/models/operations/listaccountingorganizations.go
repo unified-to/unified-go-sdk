@@ -29,6 +29,7 @@ const (
 	ListAccountingOrganizationsQueryParamFieldsIsElimination      ListAccountingOrganizationsQueryParamFields = "is_elimination"
 	ListAccountingOrganizationsQueryParamFieldsBooksCloseAt       ListAccountingOrganizationsQueryParamFields = "books_close_at"
 	ListAccountingOrganizationsQueryParamFieldsMetadata           ListAccountingOrganizationsQueryParamFields = "metadata"
+	ListAccountingOrganizationsQueryParamFieldsRegistrationNumber ListAccountingOrganizationsQueryParamFields = "registration_number"
 	ListAccountingOrganizationsQueryParamFieldsRaw                ListAccountingOrganizationsQueryParamFields = "raw"
 )
 
@@ -56,6 +57,7 @@ func ListAccountingOrganizationsQueryParamFieldsValues() []ListAccountingOrganiz
 		ListAccountingOrganizationsQueryParamFieldsIsElimination,
 		ListAccountingOrganizationsQueryParamFieldsBooksCloseAt,
 		ListAccountingOrganizationsQueryParamFieldsMetadata,
+		ListAccountingOrganizationsQueryParamFieldsRegistrationNumber,
 		ListAccountingOrganizationsQueryParamFieldsRaw,
 	}
 }
@@ -98,6 +100,8 @@ func (e *ListAccountingOrganizationsQueryParamFields) UnmarshalJSON(data []byte)
 	case "books_close_at":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "registration_number":
 		fallthrough
 	case "raw":
 		*e = ListAccountingOrganizationsQueryParamFields(v)

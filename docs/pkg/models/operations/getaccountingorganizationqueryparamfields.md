@@ -32,4 +32,5 @@ value := operations.GetAccountingOrganizationQueryParamFieldsID
 | `GetAccountingOrganizationQueryParamFieldsIsElimination`      | is_elimination                                                |
 | `GetAccountingOrganizationQueryParamFieldsBooksCloseAt`       | books_close_at                                                |
 | `GetAccountingOrganizationQueryParamFieldsMetadata`           | metadata                                                      |
+| `GetAccountingOrganizationQueryParamFieldsRegistrationNumber` | registration_number                                           |
 | `GetAccountingOrganizationQueryParamFieldsRaw`                | raw                                                           |

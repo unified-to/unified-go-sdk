@@ -59,3 +59,4 @@ value := operations.ListUnifiedIntegrationsQueryParamCategoriesPassthrough
 | `ListUnifiedIntegrationsQueryParamCategoriesDms`          | dms                                                       |
 | `ListUnifiedIntegrationsQueryParamCategoriesFhir`         | fhir                                                      |
 | `ListUnifiedIntegrationsQueryParamCategoriesPrinting`     | printing                                                  |
+| `ListUnifiedIntegrationsQueryParamCategoriesAffiliate`    | affiliate                                                 |

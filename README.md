@@ -66,7 +66,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8804bff4-5e66-4742-9f9d-8fae274fe7c4"),
+			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -79,7 +79,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T13:46:00.628Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -341,6 +341,24 @@ func main() {
 * [UpdateAdsGroup](docs/sdks/ads/README.md#updateadsgroup) - Update a group
 * [UpdateAdsInsertionorder](docs/sdks/ads/README.md#updateadsinsertionorder) - Update an insertionorder
 * [UpdateAdsOrganization](docs/sdks/ads/README.md#updateadsorganization) - Update an organization
+
+### [Affiliate](docs/sdks/affiliate/README.md)
+
+* [CreateAffiliatePartner](docs/sdks/affiliate/README.md#createaffiliatepartner) - Create a partner
+* [CreateAffiliateProgram](docs/sdks/affiliate/README.md#createaffiliateprogram) - Create a program
+* [GetAffiliateConversion](docs/sdks/affiliate/README.md#getaffiliateconversion) - Retrieve a conversion
+* [GetAffiliatePartner](docs/sdks/affiliate/README.md#getaffiliatepartner) - Retrieve a partner
+* [GetAffiliateProgram](docs/sdks/affiliate/README.md#getaffiliateprogram) - Retrieve a program
+* [ListAffiliateConversions](docs/sdks/affiliate/README.md#listaffiliateconversions) - List all conversions
+* [ListAffiliatePartners](docs/sdks/affiliate/README.md#listaffiliatepartners) - List all partners
+* [ListAffiliatePrograms](docs/sdks/affiliate/README.md#listaffiliateprograms) - List all programs
+* [ListAffiliateReports](docs/sdks/affiliate/README.md#listaffiliatereports) - List all reports
+* [PatchAffiliatePartner](docs/sdks/affiliate/README.md#patchaffiliatepartner) - Update a partner
+* [PatchAffiliateProgram](docs/sdks/affiliate/README.md#patchaffiliateprogram) - Update a program
+* [RemoveAffiliatePartner](docs/sdks/affiliate/README.md#removeaffiliatepartner) - Remove a partner
+* [RemoveAffiliateProgram](docs/sdks/affiliate/README.md#removeaffiliateprogram) - Remove a program
+* [UpdateAffiliatePartner](docs/sdks/affiliate/README.md#updateaffiliatepartner) - Update a partner
+* [UpdateAffiliateProgram](docs/sdks/affiliate/README.md#updateaffiliateprogram) - Update a program
 
 ### [Agedpayable](docs/sdks/agedpayable/README.md)
 
@@ -1057,6 +1075,11 @@ func main() {
 * [CreatePropertyConversation](docs/sdks/conversation/README.md#createpropertyconversation) - Create a conversation
 * [GetPropertyConversation](docs/sdks/conversation/README.md#getpropertyconversation) - Retrieve a conversation
 * [ListPropertyConversations](docs/sdks/conversation/README.md#listpropertyconversations) - List all conversations
+
+### [Conversion](docs/sdks/conversion/README.md)
+
+* [GetAffiliateConversion](docs/sdks/conversion/README.md#getaffiliateconversion) - Retrieve a conversion
+* [ListAffiliateConversions](docs/sdks/conversion/README.md#listaffiliateconversions) - List all conversions
 
 ### [Course](docs/sdks/course/README.md)
 
@@ -2258,6 +2281,15 @@ func main() {
 * [UpdateDmsPart](docs/sdks/part/README.md#updatedmspart) - Update a part
 * [UpdatePlmPart](docs/sdks/part/README.md#updateplmpart) - Update a part
 
+### [Partner](docs/sdks/partner/README.md)
+
+* [CreateAffiliatePartner](docs/sdks/partner/README.md#createaffiliatepartner) - Create a partner
+* [GetAffiliatePartner](docs/sdks/partner/README.md#getaffiliatepartner) - Retrieve a partner
+* [ListAffiliatePartners](docs/sdks/partner/README.md#listaffiliatepartners) - List all partners
+* [PatchAffiliatePartner](docs/sdks/partner/README.md#patchaffiliatepartner) - Update a partner
+* [RemoveAffiliatePartner](docs/sdks/partner/README.md#removeaffiliatepartner) - Remove a partner
+* [UpdateAffiliatePartner](docs/sdks/partner/README.md#updateaffiliatepartner) - Update a partner
+
 ### [Partsale](docs/sdks/partsale/README.md)
 
 * [CreateDmsPartsale](docs/sdks/partsale/README.md#createdmspartsale) - Create a partsale
@@ -2477,6 +2509,15 @@ func main() {
 
 * [GetAccountingProfitloss](docs/sdks/profitloss/README.md#getaccountingprofitloss) - Retrieve a profitloss
 * [ListAccountingProfitlosses](docs/sdks/profitloss/README.md#listaccountingprofitlosses) - List all profitlosses
+
+### [Program](docs/sdks/program/README.md)
+
+* [CreateAffiliateProgram](docs/sdks/program/README.md#createaffiliateprogram) - Create a program
+* [GetAffiliateProgram](docs/sdks/program/README.md#getaffiliateprogram) - Retrieve a program
+* [ListAffiliatePrograms](docs/sdks/program/README.md#listaffiliateprograms) - List all programs
+* [PatchAffiliateProgram](docs/sdks/program/README.md#patchaffiliateprogram) - Update a program
+* [RemoveAffiliateProgram](docs/sdks/program/README.md#removeaffiliateprogram) - Remove a program
+* [UpdateAffiliateProgram](docs/sdks/program/README.md#updateaffiliateprogram) - Update a program
 
 ### [Project](docs/sdks/project/README.md)
 
@@ -2744,6 +2785,7 @@ func main() {
 
 * [GetHealthcareReport](docs/sdks/report/README.md#gethealthcarereport) - Retrieve a report
 * [ListAdsReports](docs/sdks/report/README.md#listadsreports) - List all reports
+* [ListAffiliateReports](docs/sdks/report/README.md#listaffiliatereports) - List all reports
 * [ListAnalyticsReports](docs/sdks/report/README.md#listanalyticsreports) - List all reports
 * [ListHealthcareReports](docs/sdks/report/README.md#listhealthcarereports) - List all reports
 * [ListMartechReports](docs/sdks/report/README.md#listmartechreports) - List all reports
@@ -3485,7 +3527,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8804bff4-5e66-4742-9f9d-8fae274fe7c4"),
+			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3498,7 +3540,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T13:46:00.628Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3559,7 +3601,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8804bff4-5e66-4742-9f9d-8fae274fe7c4"),
+			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3572,7 +3614,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T13:46:00.628Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3616,7 +3658,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8804bff4-5e66-4742-9f9d-8fae274fe7c4"),
+			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3629,7 +3671,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T13:46:00.628Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3716,7 +3758,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8804bff4-5e66-4742-9f9d-8fae274fe7c4"),
+			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3729,7 +3771,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T13:46:00.628Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3778,7 +3820,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8804bff4-5e66-4742-9f9d-8fae274fe7c4"),
+			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3791,7 +3833,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T13:46:00.628Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
 		},
 		ConnectionID: "<id>",
 	}, operations.WithRetries(
@@ -3854,7 +3896,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8804bff4-5e66-4742-9f9d-8fae274fe7c4"),
+			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3867,7 +3909,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T13:46:00.628Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
 		},
 		ConnectionID: "<id>",
 	})

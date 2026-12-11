@@ -65,6 +65,10 @@ custom := shared.WebhookObjectType("custom_value")
 | `WebhookObjectTypeCommerceTable`                 | commerce_table                                   |
 | `WebhookObjectTypeCommerceReturn`                | commerce_return                                  |
 | `WebhookObjectTypeCommerceAvailability`          | commerce_availability                            |
+| `WebhookObjectTypeAffiliatePartner`              | affiliate_partner                                |
+| `WebhookObjectTypeAffiliateProgram`              | affiliate_program                                |
+| `WebhookObjectTypeAffiliateConversion`           | affiliate_conversion                             |
+| `WebhookObjectTypeAffiliateReport`               | affiliate_report                                 |
 | `WebhookObjectTypeVerificationPackage`           | verification_package                             |
 | `WebhookObjectTypeVerificationRequest`           | verification_request                             |
 | `WebhookObjectTypeAssessmentPackage`             | assessment_package                               |

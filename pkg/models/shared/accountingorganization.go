@@ -62,6 +62,8 @@ type AccountingOrganization struct {
 	OrganizationCode *string        `json:"organization_code,omitempty"`
 	ParentID         *string        `json:"parent_id,omitempty"`
 	Raw              map[string]any `json:"raw,omitempty"`
+	// Company number in the national business register, e.g. SIREN or SIRET (France) or Companies House number (UK). The VAT / tax ID stays in tax_number
+	RegistrationNumber *string `json:"registration_number,omitempty"`
 	// Organization's tax number.  For example, in the U.S., this is an Employer Identification Number (EIN).
 	TaxNumber *string `json:"tax_number,omitempty"`
 	Timezone  *string `json:"timezone,omitempty"`
@@ -172,6 +174,13 @@ func (a *AccountingOrganization) GetRaw() map[string]any {
 		return nil
 	}
 	return a.Raw
+}
+
+func (a *AccountingOrganization) GetRegistrationNumber() *string {
+	if a == nil {
+		return nil
+	}
+	return a.RegistrationNumber
 }
 
 func (a *AccountingOrganization) GetTaxNumber() *string {

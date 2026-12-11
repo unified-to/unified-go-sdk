@@ -52,4 +52,8 @@ value := operations.PatchAccountingBillQueryParamFieldsID
 | `PatchAccountingBillQueryParamFieldsSubTotalAmount`          | sub_total_amount                                             |
 | `PatchAccountingBillQueryParamFieldsExchangeRate`            | exchange_rate                                                |
 | `PatchAccountingBillQueryParamFieldsPurchaseorderIds`        | purchaseorder_ids                                            |
+| `PatchAccountingBillQueryParamFieldsIssuedAt`                | issued_at                                                    |
+| `PatchAccountingBillQueryParamFieldsDeliveredAt`             | delivered_at                                                 |
+| `PatchAccountingBillQueryParamFieldsServiceStartAt`          | service_start_at                                             |
+| `PatchAccountingBillQueryParamFieldsServiceEndAt`            | service_end_at                                               |
 | `PatchAccountingBillQueryParamFieldsRaw`                     | raw                                                          |

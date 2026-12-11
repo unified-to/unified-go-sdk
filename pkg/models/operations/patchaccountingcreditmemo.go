@@ -42,6 +42,10 @@ const (
 	PatchAccountingCreditmemoQueryParamFieldsApplyAmount             PatchAccountingCreditmemoQueryParamFields = "apply_amount"
 	PatchAccountingCreditmemoQueryParamFieldsApplications            PatchAccountingCreditmemoQueryParamFields = "applications"
 	PatchAccountingCreditmemoQueryParamFieldsMetadata                PatchAccountingCreditmemoQueryParamFields = "metadata"
+	PatchAccountingCreditmemoQueryParamFieldsIssuedAt                PatchAccountingCreditmemoQueryParamFields = "issued_at"
+	PatchAccountingCreditmemoQueryParamFieldsDeliveredAt             PatchAccountingCreditmemoQueryParamFields = "delivered_at"
+	PatchAccountingCreditmemoQueryParamFieldsServiceStartAt          PatchAccountingCreditmemoQueryParamFields = "service_start_at"
+	PatchAccountingCreditmemoQueryParamFieldsServiceEndAt            PatchAccountingCreditmemoQueryParamFields = "service_end_at"
 	PatchAccountingCreditmemoQueryParamFieldsRaw                     PatchAccountingCreditmemoQueryParamFields = "raw"
 )
 
@@ -82,6 +86,10 @@ func PatchAccountingCreditmemoQueryParamFieldsValues() []PatchAccountingCreditme
 		PatchAccountingCreditmemoQueryParamFieldsApplyAmount,
 		PatchAccountingCreditmemoQueryParamFieldsApplications,
 		PatchAccountingCreditmemoQueryParamFieldsMetadata,
+		PatchAccountingCreditmemoQueryParamFieldsIssuedAt,
+		PatchAccountingCreditmemoQueryParamFieldsDeliveredAt,
+		PatchAccountingCreditmemoQueryParamFieldsServiceStartAt,
+		PatchAccountingCreditmemoQueryParamFieldsServiceEndAt,
 		PatchAccountingCreditmemoQueryParamFieldsRaw,
 	}
 }
@@ -150,6 +158,14 @@ func (e *PatchAccountingCreditmemoQueryParamFields) UnmarshalJSON(data []byte) e
 	case "applications":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "issued_at":
+		fallthrough
+	case "delivered_at":
+		fallthrough
+	case "service_start_at":
+		fallthrough
+	case "service_end_at":
 		fallthrough
 	case "raw":
 		*e = PatchAccountingCreditmemoQueryParamFields(v)

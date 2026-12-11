@@ -2274,6 +2274,38 @@ func (e *ListPartID) IsExact() bool {
 	return false
 }
 
+type ListPartnerID string
+
+const (
+	ListPartnerIDSupportedRequired ListPartnerID = "supported-required"
+	ListPartnerIDSupported         ListPartnerID = "supported"
+	ListPartnerIDNotSupported      ListPartnerID = "not-supported"
+)
+
+func (e ListPartnerID) ToPointer() *ListPartnerID {
+	return &e
+}
+
+// ListPartnerIDValues returns every known ListPartnerID value in schema order.
+func ListPartnerIDValues() []ListPartnerID {
+	return []ListPartnerID{
+		ListPartnerIDSupportedRequired,
+		ListPartnerIDSupported,
+		ListPartnerIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListPartnerID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type ListPatientID string
 
 const (
@@ -2521,6 +2553,38 @@ func ListProfileIDValues() []ListProfileID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListProfileID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListProgramID string
+
+const (
+	ListProgramIDSupportedRequired ListProgramID = "supported-required"
+	ListProgramIDSupported         ListProgramID = "supported"
+	ListProgramIDNotSupported      ListProgramID = "not-supported"
+)
+
+func (e ListProgramID) ToPointer() *ListProgramID {
+	return &e
+}
+
+// ListProgramIDValues returns every known ListProgramID value in schema order.
+func ListProgramIDValues() []ListProgramID {
+	return []ListProgramID{
+		ListProgramIDSupportedRequired,
+		ListProgramIDSupported,
+		ListProgramIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListProgramID) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
@@ -4729,70 +4793,6 @@ func SearchNameValues() []SearchName {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SearchName) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type SearchTwitter string
-
-const (
-	SearchTwitterSupportedRequired SearchTwitter = "supported-required"
-	SearchTwitterSupported         SearchTwitter = "supported"
-	SearchTwitterNotSupported      SearchTwitter = "not-supported"
-)
-
-func (e SearchTwitter) ToPointer() *SearchTwitter {
-	return &e
-}
-
-// SearchTwitterValues returns every known SearchTwitter value in schema order.
-func SearchTwitterValues() []SearchTwitter {
-	return []SearchTwitter{
-		SearchTwitterSupportedRequired,
-		SearchTwitterSupported,
-		SearchTwitterNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SearchTwitter) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type VirtualWebhookAccountID string
-
-const (
-	VirtualWebhookAccountIDSupportedRequired VirtualWebhookAccountID = "supported-required"
-	VirtualWebhookAccountIDSupported         VirtualWebhookAccountID = "supported"
-	VirtualWebhookAccountIDNotSupported      VirtualWebhookAccountID = "not-supported"
-)
-
-func (e VirtualWebhookAccountID) ToPointer() *VirtualWebhookAccountID {
-	return &e
-}
-
-// VirtualWebhookAccountIDValues returns every known VirtualWebhookAccountID value in schema order.
-func VirtualWebhookAccountIDValues() []VirtualWebhookAccountID {
-	return []VirtualWebhookAccountID{
-		VirtualWebhookAccountIDSupportedRequired,
-		VirtualWebhookAccountIDSupported,
-		VirtualWebhookAccountIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *VirtualWebhookAccountID) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":

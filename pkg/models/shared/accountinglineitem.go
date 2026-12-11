@@ -35,8 +35,14 @@ type AccountingLineitem struct {
 	RefundAmount *float64 `json:"refund_amount,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	RefundedAt *time.Time `json:"refunded_at,omitempty"`
-	TaxAmount  *float64   `json:"tax_amount,omitempty"`
-	TaxrateID  *string    `json:"taxrate_id,omitempty"`
+	// End of the period this line covers (EN 16931 BT-135) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceEndAt *time.Time `json:"service_end_at,omitempty"`
+	// Start of the period this line covers (EN 16931 BT-134) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceStartAt *time.Time `json:"service_start_at,omitempty"`
+	// Line amount before tax, after the line discount
+	SubTotalAmount *float64 `json:"sub_total_amount,omitempty"`
+	TaxAmount      *float64 `json:"tax_amount,omitempty"`
+	TaxrateID      *string  `json:"taxrate_id,omitempty"`
 	// unit_quantity * unit_amount + tax_amount
 	TotalAmount  *float64 `json:"total_amount,omitempty"`
 	UnitAmount   *float64 `json:"unit_amount,omitempty"`
@@ -187,6 +193,27 @@ func (a *AccountingLineitem) GetRefundedAt() *time.Time {
 		return nil
 	}
 	return a.RefundedAt
+}
+
+func (a *AccountingLineitem) GetServiceEndAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceEndAt
+}
+
+func (a *AccountingLineitem) GetServiceStartAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceStartAt
+}
+
+func (a *AccountingLineitem) GetSubTotalAmount() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.SubTotalAmount
 }
 
 func (a *AccountingLineitem) GetTaxAmount() *float64 {

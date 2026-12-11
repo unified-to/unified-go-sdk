@@ -49,6 +49,7 @@ const (
 	PropertyWorkspaceIntegrationPatchCategoriesDms          PropertyWorkspaceIntegrationPatchCategories = "dms"
 	PropertyWorkspaceIntegrationPatchCategoriesFhir         PropertyWorkspaceIntegrationPatchCategories = "fhir"
 	PropertyWorkspaceIntegrationPatchCategoriesPrinting     PropertyWorkspaceIntegrationPatchCategories = "printing"
+	PropertyWorkspaceIntegrationPatchCategoriesAffiliate    PropertyWorkspaceIntegrationPatchCategories = "affiliate"
 )
 
 func (e PropertyWorkspaceIntegrationPatchCategories) ToPointer() *PropertyWorkspaceIntegrationPatchCategories {
@@ -102,6 +103,7 @@ func PropertyWorkspaceIntegrationPatchCategoriesValues() []PropertyWorkspaceInte
 		PropertyWorkspaceIntegrationPatchCategoriesDms,
 		PropertyWorkspaceIntegrationPatchCategoriesFhir,
 		PropertyWorkspaceIntegrationPatchCategoriesPrinting,
+		PropertyWorkspaceIntegrationPatchCategoriesAffiliate,
 	}
 }
 
@@ -109,7 +111,7 @@ func PropertyWorkspaceIntegrationPatchCategoriesValues() []PropertyWorkspaceInte
 func (e *PropertyWorkspaceIntegrationPatchCategories) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "passthrough", "hris", "ats", "auth", "saml", "crm", "enrich", "martech", "ticketing", "uc", "accounting", "storage", "commerce", "payment", "genai", "messaging", "kms", "task", "scim", "lms", "repo", "metadata", "calendar", "verification", "ads", "analytics", "forms", "shipping", "assessment", "signing", "clubs", "datastore", "cdp", "performance", "social", "legal", "compute", "healthcare", "property", "plm", "qms", "dms", "fhir", "printing":
+		case "passthrough", "hris", "ats", "auth", "saml", "crm", "enrich", "martech", "ticketing", "uc", "accounting", "storage", "commerce", "payment", "genai", "messaging", "kms", "task", "scim", "lms", "repo", "metadata", "calendar", "verification", "ads", "analytics", "forms", "shipping", "assessment", "signing", "clubs", "datastore", "cdp", "performance", "social", "legal", "compute", "healthcare", "property", "plm", "qms", "dms", "fhir", "printing", "affiliate":
 			return true
 		}
 	}

@@ -97,14 +97,18 @@ type AccountingCreditmemo struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// External identifier for this invoice
-	CreditmemoNumber *string  `json:"creditmemo_number,omitempty"`
-	Currency         *string  `json:"currency,omitempty"`
-	DiscountAmount   *float64 `json:"discount_amount,omitempty"`
+	CreditmemoNumber *string `json:"creditmemo_number,omitempty"`
+	Currency         *string `json:"currency,omitempty"`
+	// Actual delivery date of the goods or services (EN 16931 BT-72) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	DeliveredAt    *time.Time `json:"delivered_at,omitempty"`
+	DiscountAmount *float64   `json:"discount_amount,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	DueAt *time.Time `json:"due_at,omitempty"`
 	ID    *string    `json:"id,omitempty"`
 	// (reference to AccountingInvoice)
-	InvoiceID      *string              `json:"invoice_id,omitempty"`
+	InvoiceID *string `json:"invoice_id,omitempty"`
+	// Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	IssuedAt       *time.Time           `json:"issued_at,omitempty"`
 	Lineitems      []AccountingLineitem `json:"lineitems,omitempty"`
 	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
 	Notes          *string              `json:"notes,omitempty"`
@@ -120,11 +124,15 @@ type AccountingCreditmemo struct {
 	RefundAmount *float64       `json:"refund_amount,omitempty"`
 	RefundReason *string        `json:"refund_reason,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	RefundedAt  *time.Time                  `json:"refunded_at,omitempty"`
-	Send        *bool                       `json:"send,omitempty"`
-	Status      *AccountingCreditmemoStatus `json:"status,omitempty"`
-	TaxAmount   *float64                    `json:"tax_amount,omitempty"`
-	TotalAmount *float64                    `json:"total_amount,omitempty"`
+	RefundedAt *time.Time `json:"refunded_at,omitempty"`
+	Send       *bool      `json:"send,omitempty"`
+	// End of the period the document covers (EN 16931 BT-74) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceEndAt *time.Time `json:"service_end_at,omitempty"`
+	// Start of the period the document covers (EN 16931 BT-73) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceStartAt *time.Time                  `json:"service_start_at,omitempty"`
+	Status         *AccountingCreditmemoStatus `json:"status,omitempty"`
+	TaxAmount      *float64                    `json:"tax_amount,omitempty"`
+	TotalAmount    *float64                    `json:"total_amount,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// The public URL for the invoice to send to a customer to view or pay.
@@ -205,6 +213,13 @@ func (a *AccountingCreditmemo) GetCurrency() *string {
 	return a.Currency
 }
 
+func (a *AccountingCreditmemo) GetDeliveredAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.DeliveredAt
+}
+
 func (a *AccountingCreditmemo) GetDiscountAmount() *float64 {
 	if a == nil {
 		return nil
@@ -231,6 +246,13 @@ func (a *AccountingCreditmemo) GetInvoiceID() *string {
 		return nil
 	}
 	return a.InvoiceID
+}
+
+func (a *AccountingCreditmemo) GetIssuedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.IssuedAt
 }
 
 func (a *AccountingCreditmemo) GetLineitems() []AccountingLineitem {
@@ -322,6 +344,20 @@ func (a *AccountingCreditmemo) GetSend() *bool {
 		return nil
 	}
 	return a.Send
+}
+
+func (a *AccountingCreditmemo) GetServiceEndAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceEndAt
+}
+
+func (a *AccountingCreditmemo) GetServiceStartAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceStartAt
 }
 
 func (a *AccountingCreditmemo) GetStatus() *AccountingCreditmemoStatus {

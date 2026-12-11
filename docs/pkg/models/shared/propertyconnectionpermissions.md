@@ -103,6 +103,14 @@ custom := shared.PropertyConnectionPermissions("custom_value")
 | `PropertyConnectionPermissionsCommerceReturnWrite`                | commerce_return_write                                             |
 | `PropertyConnectionPermissionsCommerceAvailabilityRead`           | commerce_availability_read                                        |
 | `PropertyConnectionPermissionsCommerceAvailabilityWrite`          | commerce_availability_write                                       |
+| `PropertyConnectionPermissionsAffiliatePartnerRead`               | affiliate_partner_read                                            |
+| `PropertyConnectionPermissionsAffiliatePartnerWrite`              | affiliate_partner_write                                           |
+| `PropertyConnectionPermissionsAffiliateProgramRead`               | affiliate_program_read                                            |
+| `PropertyConnectionPermissionsAffiliateProgramWrite`              | affiliate_program_write                                           |
+| `PropertyConnectionPermissionsAffiliateConversionRead`            | affiliate_conversion_read                                         |
+| `PropertyConnectionPermissionsAffiliateConversionWrite`           | affiliate_conversion_write                                        |
+| `PropertyConnectionPermissionsAffiliateReportRead`                | affiliate_report_read                                             |
+| `PropertyConnectionPermissionsAffiliateReportWrite`               | affiliate_report_write                                            |
 | `PropertyConnectionPermissionsVerificationPackageRead`            | verification_package_read                                         |
 | `PropertyConnectionPermissionsVerificationRequestRead`            | verification_request_read                                         |
 | `PropertyConnectionPermissionsVerificationRequestWrite`           | verification_request_write                                        |

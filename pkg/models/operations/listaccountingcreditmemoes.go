@@ -42,6 +42,10 @@ const (
 	ListAccountingCreditmemoesQueryParamFieldsApplyAmount             ListAccountingCreditmemoesQueryParamFields = "apply_amount"
 	ListAccountingCreditmemoesQueryParamFieldsApplications            ListAccountingCreditmemoesQueryParamFields = "applications"
 	ListAccountingCreditmemoesQueryParamFieldsMetadata                ListAccountingCreditmemoesQueryParamFields = "metadata"
+	ListAccountingCreditmemoesQueryParamFieldsIssuedAt                ListAccountingCreditmemoesQueryParamFields = "issued_at"
+	ListAccountingCreditmemoesQueryParamFieldsDeliveredAt             ListAccountingCreditmemoesQueryParamFields = "delivered_at"
+	ListAccountingCreditmemoesQueryParamFieldsServiceStartAt          ListAccountingCreditmemoesQueryParamFields = "service_start_at"
+	ListAccountingCreditmemoesQueryParamFieldsServiceEndAt            ListAccountingCreditmemoesQueryParamFields = "service_end_at"
 	ListAccountingCreditmemoesQueryParamFieldsRaw                     ListAccountingCreditmemoesQueryParamFields = "raw"
 )
 
@@ -82,6 +86,10 @@ func ListAccountingCreditmemoesQueryParamFieldsValues() []ListAccountingCreditme
 		ListAccountingCreditmemoesQueryParamFieldsApplyAmount,
 		ListAccountingCreditmemoesQueryParamFieldsApplications,
 		ListAccountingCreditmemoesQueryParamFieldsMetadata,
+		ListAccountingCreditmemoesQueryParamFieldsIssuedAt,
+		ListAccountingCreditmemoesQueryParamFieldsDeliveredAt,
+		ListAccountingCreditmemoesQueryParamFieldsServiceStartAt,
+		ListAccountingCreditmemoesQueryParamFieldsServiceEndAt,
 		ListAccountingCreditmemoesQueryParamFieldsRaw,
 	}
 }
@@ -150,6 +158,14 @@ func (e *ListAccountingCreditmemoesQueryParamFields) UnmarshalJSON(data []byte) 
 	case "applications":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "issued_at":
+		fallthrough
+	case "delivered_at":
+		fallthrough
+	case "service_start_at":
+		fallthrough
+	case "service_end_at":
 		fallthrough
 	case "raw":
 		*e = ListAccountingCreditmemoesQueryParamFields(v)

@@ -221,8 +221,10 @@ type AccountingInvoice struct {
 	// (reference to AccountingContact)
 	ContactID *string `json:"contact_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time `json:"created_at,omitempty"`
-	Currency       *string    `json:"currency,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	Currency  *string    `json:"currency,omitempty"`
+	// Actual delivery date of the goods or services (EN 16931 BT-72) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	DeliveredAt    *time.Time `json:"delivered_at,omitempty"`
 	DiscountAmount *float64   `json:"discount_amount,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	DueAt *time.Time `json:"due_at,omitempty"`
@@ -234,6 +236,8 @@ type AccountingInvoice struct {
 	InvoiceNumber *string `json:"invoice_number,omitempty"`
 	// True when the document amounts already include tax
 	IsInclusiveOfTax *bool `json:"is_inclusive_of_tax,omitempty"`
+	// Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	IssuedAt *time.Time `json:"issued_at,omitempty"`
 	// The invoice's line items: what is billed, with the quantity, price and amount of each
 	Lineitems      []AccountingLineitem `json:"lineitems,omitempty"`
 	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
@@ -259,9 +263,13 @@ type AccountingInvoice struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	RefundedAt *time.Time `json:"refunded_at,omitempty"`
 	// refs -> AccountingSalesorder; the sales orders this invoice was raised from
-	SalesorderIds []string                 `json:"salesorder_ids,omitempty"`
-	Send          *bool                    `json:"send,omitempty"`
-	Status        *AccountingInvoiceStatus `json:"status,omitempty"`
+	SalesorderIds []string `json:"salesorder_ids,omitempty"`
+	Send          *bool    `json:"send,omitempty"`
+	// End of the period the document covers (EN 16931 BT-74) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceEndAt *time.Time `json:"service_end_at,omitempty"`
+	// Start of the period the document covers (EN 16931 BT-73) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceStartAt *time.Time               `json:"service_start_at,omitempty"`
+	Status         *AccountingInvoiceStatus `json:"status,omitempty"`
 	// Total before tax
 	SubTotalAmount *float64 `json:"sub_total_amount,omitempty"`
 	TaxAmount      *float64 `json:"tax_amount,omitempty"`
@@ -336,6 +344,13 @@ func (a *AccountingInvoice) GetCurrency() *string {
 	return a.Currency
 }
 
+func (a *AccountingInvoice) GetDeliveredAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.DeliveredAt
+}
+
 func (a *AccountingInvoice) GetDiscountAmount() *float64 {
 	if a == nil {
 		return nil
@@ -383,6 +398,13 @@ func (a *AccountingInvoice) GetIsInclusiveOfTax() *bool {
 		return nil
 	}
 	return a.IsInclusiveOfTax
+}
+
+func (a *AccountingInvoice) GetIssuedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.IssuedAt
 }
 
 func (a *AccountingInvoice) GetLineitems() []AccountingLineitem {
@@ -516,6 +538,20 @@ func (a *AccountingInvoice) GetSend() *bool {
 		return nil
 	}
 	return a.Send
+}
+
+func (a *AccountingInvoice) GetServiceEndAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceEndAt
+}
+
+func (a *AccountingInvoice) GetServiceStartAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceStartAt
 }
 
 func (a *AccountingInvoice) GetStatus() *AccountingInvoiceStatus {

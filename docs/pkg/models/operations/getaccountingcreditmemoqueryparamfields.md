@@ -45,4 +45,8 @@ value := operations.GetAccountingCreditmemoQueryParamFieldsID
 | `GetAccountingCreditmemoQueryParamFieldsApplyAmount`             | apply_amount                                                     |
 | `GetAccountingCreditmemoQueryParamFieldsApplications`            | applications                                                     |
 | `GetAccountingCreditmemoQueryParamFieldsMetadata`                | metadata                                                         |
+| `GetAccountingCreditmemoQueryParamFieldsIssuedAt`                | issued_at                                                        |
+| `GetAccountingCreditmemoQueryParamFieldsDeliveredAt`             | delivered_at                                                     |
+| `GetAccountingCreditmemoQueryParamFieldsServiceStartAt`          | service_start_at                                                 |
+| `GetAccountingCreditmemoQueryParamFieldsServiceEndAt`            | service_end_at                                                   |
 | `GetAccountingCreditmemoQueryParamFieldsRaw`                     | raw                                                              |

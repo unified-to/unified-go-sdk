@@ -62,3 +62,4 @@ custom := shared.PropertyConnectionCategories("custom_value")
 | `PropertyConnectionCategoriesDms`          | dms                                        |
 | `PropertyConnectionCategoriesFhir`         | fhir                                       |
 | `PropertyConnectionCategoriesPrinting`     | printing                                   |
+| `PropertyConnectionCategoriesAffiliate`    | affiliate                                  |

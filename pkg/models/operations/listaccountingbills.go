@@ -49,6 +49,10 @@ const (
 	ListAccountingBillsQueryParamFieldsSubTotalAmount          ListAccountingBillsQueryParamFields = "sub_total_amount"
 	ListAccountingBillsQueryParamFieldsExchangeRate            ListAccountingBillsQueryParamFields = "exchange_rate"
 	ListAccountingBillsQueryParamFieldsPurchaseorderIds        ListAccountingBillsQueryParamFields = "purchaseorder_ids"
+	ListAccountingBillsQueryParamFieldsIssuedAt                ListAccountingBillsQueryParamFields = "issued_at"
+	ListAccountingBillsQueryParamFieldsDeliveredAt             ListAccountingBillsQueryParamFields = "delivered_at"
+	ListAccountingBillsQueryParamFieldsServiceStartAt          ListAccountingBillsQueryParamFields = "service_start_at"
+	ListAccountingBillsQueryParamFieldsServiceEndAt            ListAccountingBillsQueryParamFields = "service_end_at"
 	ListAccountingBillsQueryParamFieldsRaw                     ListAccountingBillsQueryParamFields = "raw"
 )
 
@@ -96,6 +100,10 @@ func ListAccountingBillsQueryParamFieldsValues() []ListAccountingBillsQueryParam
 		ListAccountingBillsQueryParamFieldsSubTotalAmount,
 		ListAccountingBillsQueryParamFieldsExchangeRate,
 		ListAccountingBillsQueryParamFieldsPurchaseorderIds,
+		ListAccountingBillsQueryParamFieldsIssuedAt,
+		ListAccountingBillsQueryParamFieldsDeliveredAt,
+		ListAccountingBillsQueryParamFieldsServiceStartAt,
+		ListAccountingBillsQueryParamFieldsServiceEndAt,
 		ListAccountingBillsQueryParamFieldsRaw,
 	}
 }
@@ -178,6 +186,14 @@ func (e *ListAccountingBillsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "exchange_rate":
 		fallthrough
 	case "purchaseorder_ids":
+		fallthrough
+	case "issued_at":
+		fallthrough
+	case "delivered_at":
+		fallthrough
+	case "service_start_at":
+		fallthrough
+	case "service_end_at":
 		fallthrough
 	case "raw":
 		*e = ListAccountingBillsQueryParamFields(v)

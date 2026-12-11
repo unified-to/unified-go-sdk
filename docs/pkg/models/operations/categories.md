@@ -59,3 +59,4 @@ value := operations.CategoriesPassthrough
 | `CategoriesDms`          | dms                      |
 | `CategoriesFhir`         | fhir                     |
 | `CategoriesPrinting`     | printing                 |
+| `CategoriesAffiliate`    | affiliate                |

@@ -49,6 +49,7 @@ const (
 	PropertyIntegrationCategoriesDms          PropertyIntegrationCategories = "dms"
 	PropertyIntegrationCategoriesFhir         PropertyIntegrationCategories = "fhir"
 	PropertyIntegrationCategoriesPrinting     PropertyIntegrationCategories = "printing"
+	PropertyIntegrationCategoriesAffiliate    PropertyIntegrationCategories = "affiliate"
 )
 
 func (e PropertyIntegrationCategories) ToPointer() *PropertyIntegrationCategories {
@@ -102,6 +103,7 @@ func PropertyIntegrationCategoriesValues() []PropertyIntegrationCategories {
 		PropertyIntegrationCategoriesDms,
 		PropertyIntegrationCategoriesFhir,
 		PropertyIntegrationCategoriesPrinting,
+		PropertyIntegrationCategoriesAffiliate,
 	}
 }
 
@@ -109,7 +111,7 @@ func PropertyIntegrationCategoriesValues() []PropertyIntegrationCategories {
 func (e *PropertyIntegrationCategories) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "passthrough", "hris", "ats", "auth", "saml", "crm", "enrich", "martech", "ticketing", "uc", "accounting", "storage", "commerce", "payment", "genai", "messaging", "kms", "task", "scim", "lms", "repo", "metadata", "calendar", "verification", "ads", "analytics", "forms", "shipping", "assessment", "signing", "clubs", "datastore", "cdp", "performance", "social", "legal", "compute", "healthcare", "property", "plm", "qms", "dms", "fhir", "printing":
+		case "passthrough", "hris", "ats", "auth", "saml", "crm", "enrich", "martech", "ticketing", "uc", "accounting", "storage", "commerce", "payment", "genai", "messaging", "kms", "task", "scim", "lms", "repo", "metadata", "calendar", "verification", "ads", "analytics", "forms", "shipping", "assessment", "signing", "clubs", "datastore", "cdp", "performance", "social", "legal", "compute", "healthcare", "property", "plm", "qms", "dms", "fhir", "printing", "affiliate":
 			return true
 		}
 	}

@@ -52,6 +52,10 @@ const (
 	PatchAccountingInvoiceQueryParamFieldsExchangeRate            PatchAccountingInvoiceQueryParamFields = "exchange_rate"
 	PatchAccountingInvoiceQueryParamFieldsIsInclusiveOfTax        PatchAccountingInvoiceQueryParamFields = "is_inclusive_of_tax"
 	PatchAccountingInvoiceQueryParamFieldsSalesorderIds           PatchAccountingInvoiceQueryParamFields = "salesorder_ids"
+	PatchAccountingInvoiceQueryParamFieldsIssuedAt                PatchAccountingInvoiceQueryParamFields = "issued_at"
+	PatchAccountingInvoiceQueryParamFieldsDeliveredAt             PatchAccountingInvoiceQueryParamFields = "delivered_at"
+	PatchAccountingInvoiceQueryParamFieldsServiceStartAt          PatchAccountingInvoiceQueryParamFields = "service_start_at"
+	PatchAccountingInvoiceQueryParamFieldsServiceEndAt            PatchAccountingInvoiceQueryParamFields = "service_end_at"
 	PatchAccountingInvoiceQueryParamFieldsRaw                     PatchAccountingInvoiceQueryParamFields = "raw"
 )
 
@@ -102,6 +106,10 @@ func PatchAccountingInvoiceQueryParamFieldsValues() []PatchAccountingInvoiceQuer
 		PatchAccountingInvoiceQueryParamFieldsExchangeRate,
 		PatchAccountingInvoiceQueryParamFieldsIsInclusiveOfTax,
 		PatchAccountingInvoiceQueryParamFieldsSalesorderIds,
+		PatchAccountingInvoiceQueryParamFieldsIssuedAt,
+		PatchAccountingInvoiceQueryParamFieldsDeliveredAt,
+		PatchAccountingInvoiceQueryParamFieldsServiceStartAt,
+		PatchAccountingInvoiceQueryParamFieldsServiceEndAt,
 		PatchAccountingInvoiceQueryParamFieldsRaw,
 	}
 }
@@ -190,6 +198,14 @@ func (e *PatchAccountingInvoiceQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "is_inclusive_of_tax":
 		fallthrough
 	case "salesorder_ids":
+		fallthrough
+	case "issued_at":
+		fallthrough
+	case "delivered_at":
+		fallthrough
+	case "service_start_at":
+		fallthrough
+	case "service_end_at":
 		fallthrough
 	case "raw":
 		*e = PatchAccountingInvoiceQueryParamFields(v)

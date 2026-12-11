@@ -66,18 +66,26 @@ type AccountingVendorcredit struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
+	// Actual delivery date of the goods or services (EN 16931 BT-72) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	DeliveredAt *time.Time `json:"delivered_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	DueAt          *time.Time           `json:"due_at,omitempty"`
-	ID             *string              `json:"id,omitempty"`
+	DueAt *time.Time `json:"due_at,omitempty"`
+	ID    *string    `json:"id,omitempty"`
+	// Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	IssuedAt       *time.Time           `json:"issued_at,omitempty"`
 	Lineitems      []AccountingLineitem `json:"lineitems,omitempty"`
 	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
 	Notes          *string              `json:"notes,omitempty"`
 	OrganizationID *string              `json:"organization_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	PostedAt    *time.Time                    `json:"posted_at,omitempty"`
-	Raw         map[string]any                `json:"raw,omitempty"`
-	Status      *AccountingVendorcreditStatus `json:"status,omitempty"`
-	TotalAmount *float64                      `json:"total_amount,omitempty"`
+	PostedAt *time.Time     `json:"posted_at,omitempty"`
+	Raw      map[string]any `json:"raw,omitempty"`
+	// End of the period the document covers (EN 16931 BT-74) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceEndAt *time.Time `json:"service_end_at,omitempty"`
+	// Start of the period the document covers (EN 16931 BT-73) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	ServiceStartAt *time.Time                    `json:"service_start_at,omitempty"`
+	Status         *AccountingVendorcreditStatus `json:"status,omitempty"`
+	TotalAmount    *float64                      `json:"total_amount,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -149,6 +157,13 @@ func (a *AccountingVendorcredit) GetCurrency() *string {
 	return a.Currency
 }
 
+func (a *AccountingVendorcredit) GetDeliveredAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.DeliveredAt
+}
+
 func (a *AccountingVendorcredit) GetDueAt() *time.Time {
 	if a == nil {
 		return nil
@@ -161,6 +176,13 @@ func (a *AccountingVendorcredit) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AccountingVendorcredit) GetIssuedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.IssuedAt
 }
 
 func (a *AccountingVendorcredit) GetLineitems() []AccountingLineitem {
@@ -203,6 +225,20 @@ func (a *AccountingVendorcredit) GetRaw() map[string]any {
 		return nil
 	}
 	return a.Raw
+}
+
+func (a *AccountingVendorcredit) GetServiceEndAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceEndAt
+}
+
+func (a *AccountingVendorcredit) GetServiceStartAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.ServiceStartAt
 }
 
 func (a *AccountingVendorcredit) GetStatus() *AccountingVendorcreditStatus {

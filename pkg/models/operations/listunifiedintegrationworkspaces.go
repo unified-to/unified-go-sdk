@@ -56,6 +56,7 @@ const (
 	QueryParamCategoriesDms          QueryParamCategories = "dms"
 	QueryParamCategoriesFhir         QueryParamCategories = "fhir"
 	QueryParamCategoriesPrinting     QueryParamCategories = "printing"
+	QueryParamCategoriesAffiliate    QueryParamCategories = "affiliate"
 )
 
 func (e QueryParamCategories) ToPointer() *QueryParamCategories {
@@ -109,6 +110,7 @@ func QueryParamCategoriesValues() []QueryParamCategories {
 		QueryParamCategoriesDms,
 		QueryParamCategoriesFhir,
 		QueryParamCategoriesPrinting,
+		QueryParamCategoriesAffiliate,
 	}
 }
 func (e *QueryParamCategories) UnmarshalJSON(data []byte) error {
@@ -204,6 +206,8 @@ func (e *QueryParamCategories) UnmarshalJSON(data []byte) error {
 	case "fhir":
 		fallthrough
 	case "printing":
+		fallthrough
+	case "affiliate":
 		*e = QueryParamCategories(v)
 		return nil
 	default:

@@ -103,6 +103,14 @@ custom := shared.PropertyWorkspaceIntegrationPermissions("custom_value")
 | `PropertyWorkspaceIntegrationPermissionsCommerceReturnWrite`                | commerce_return_write                                                       |
 | `PropertyWorkspaceIntegrationPermissionsCommerceAvailabilityRead`           | commerce_availability_read                                                  |
 | `PropertyWorkspaceIntegrationPermissionsCommerceAvailabilityWrite`          | commerce_availability_write                                                 |
+| `PropertyWorkspaceIntegrationPermissionsAffiliatePartnerRead`               | affiliate_partner_read                                                      |
+| `PropertyWorkspaceIntegrationPermissionsAffiliatePartnerWrite`              | affiliate_partner_write                                                     |
+| `PropertyWorkspaceIntegrationPermissionsAffiliateProgramRead`               | affiliate_program_read                                                      |
+| `PropertyWorkspaceIntegrationPermissionsAffiliateProgramWrite`              | affiliate_program_write                                                     |
+| `PropertyWorkspaceIntegrationPermissionsAffiliateConversionRead`            | affiliate_conversion_read                                                   |
+| `PropertyWorkspaceIntegrationPermissionsAffiliateConversionWrite`           | affiliate_conversion_write                                                  |
+| `PropertyWorkspaceIntegrationPermissionsAffiliateReportRead`                | affiliate_report_read                                                       |
+| `PropertyWorkspaceIntegrationPermissionsAffiliateReportWrite`               | affiliate_report_write                                                      |
 | `PropertyWorkspaceIntegrationPermissionsVerificationPackageRead`            | verification_package_read                                                   |
 | `PropertyWorkspaceIntegrationPermissionsVerificationRequestRead`            | verification_request_read                                                   |
 | `PropertyWorkspaceIntegrationPermissionsVerificationRequestWrite`           | verification_request_write                                                  |

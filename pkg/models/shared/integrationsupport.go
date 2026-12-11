@@ -2,6 +2,70 @@
 
 package shared
 
+type SearchTwitter string
+
+const (
+	SearchTwitterSupportedRequired SearchTwitter = "supported-required"
+	SearchTwitterSupported         SearchTwitter = "supported"
+	SearchTwitterNotSupported      SearchTwitter = "not-supported"
+)
+
+func (e SearchTwitter) ToPointer() *SearchTwitter {
+	return &e
+}
+
+// SearchTwitterValues returns every known SearchTwitter value in schema order.
+func SearchTwitterValues() []SearchTwitter {
+	return []SearchTwitter{
+		SearchTwitterSupportedRequired,
+		SearchTwitterSupported,
+		SearchTwitterNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SearchTwitter) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type VirtualWebhookAccountID string
+
+const (
+	VirtualWebhookAccountIDSupportedRequired VirtualWebhookAccountID = "supported-required"
+	VirtualWebhookAccountIDSupported         VirtualWebhookAccountID = "supported"
+	VirtualWebhookAccountIDNotSupported      VirtualWebhookAccountID = "not-supported"
+)
+
+func (e VirtualWebhookAccountID) ToPointer() *VirtualWebhookAccountID {
+	return &e
+}
+
+// VirtualWebhookAccountIDValues returns every known VirtualWebhookAccountID value in schema order.
+func VirtualWebhookAccountIDValues() []VirtualWebhookAccountID {
+	return []VirtualWebhookAccountID{
+		VirtualWebhookAccountIDSupportedRequired,
+		VirtualWebhookAccountIDSupported,
+		VirtualWebhookAccountIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *VirtualWebhookAccountID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type VirtualWebhookAdID string
 
 const (
@@ -2731,6 +2795,7 @@ type IntegrationSupport struct {
 	ListPageID              *ListPageID              `json:"list_page_id,omitempty"`
 	ListParentID            *ListParentID            `json:"list_parent_id,omitempty"`
 	ListPartID              *ListPartID              `json:"list_part_id,omitempty"`
+	ListPartnerID           *ListPartnerID           `json:"list_partner_id,omitempty"`
 	ListPatientID           *ListPatientID           `json:"list_patient_id,omitempty"`
 	ListPaymentID           *ListPaymentID           `json:"list_payment_id,omitempty"`
 	ListPayslipID           *ListPayslipID           `json:"list_payslip_id,omitempty"`
@@ -2739,6 +2804,7 @@ type IntegrationSupport struct {
 	ListPracticeareaID      *ListPracticeareaID      `json:"list_practicearea_id,omitempty"`
 	ListPractitionerID      *ListPractitionerID      `json:"list_practitioner_id,omitempty"`
 	ListProfileID           *ListProfileID           `json:"list_profile_id,omitempty"`
+	ListProgramID           *ListProgramID           `json:"list_program_id,omitempty"`
 	ListProjectID           *ListProjectID           `json:"list_project_id,omitempty"`
 	ListPropertyID          *ListPropertyID          `json:"list_property_id,omitempty"`
 	ListQuery               *ListQuery               `json:"list_query,omitempty"`
@@ -3405,6 +3471,13 @@ func (i *IntegrationSupport) GetListPartID() *ListPartID {
 	return i.ListPartID
 }
 
+func (i *IntegrationSupport) GetListPartnerID() *ListPartnerID {
+	if i == nil {
+		return nil
+	}
+	return i.ListPartnerID
+}
+
 func (i *IntegrationSupport) GetListPatientID() *ListPatientID {
 	if i == nil {
 		return nil
@@ -3459,6 +3532,13 @@ func (i *IntegrationSupport) GetListProfileID() *ListProfileID {
 		return nil
 	}
 	return i.ListProfileID
+}
+
+func (i *IntegrationSupport) GetListProgramID() *ListProgramID {
+	if i == nil {
+		return nil
+	}
+	return i.ListProgramID
 }
 
 func (i *IntegrationSupport) GetListProjectID() *ListProjectID {

@@ -43,5 +43,6 @@ value := operations.CreateAccountingContactQueryParamFieldsID
 | `CreateAccountingContactQueryParamFieldsWebsite`            | website                                                     |
 | `CreateAccountingContactQueryParamFieldsNotes`              | notes                                                       |
 | `CreateAccountingContactQueryParamFieldsMetadata`           | metadata                                                    |
+| `CreateAccountingContactQueryParamFieldsRegistrationNumber` | registration_number                                         |
 | `CreateAccountingContactQueryParamFieldsRaw`                | raw                                                         |
 | `CreateAccountingContactQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                        |

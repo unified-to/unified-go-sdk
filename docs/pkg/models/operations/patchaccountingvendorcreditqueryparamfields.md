@@ -33,4 +33,8 @@ value := operations.PatchAccountingVendorcreditQueryParamFieldsID
 | `PatchAccountingVendorcreditQueryParamFieldsApplyAmount`    | apply_amount                                                |
 | `PatchAccountingVendorcreditQueryParamFieldsApplications`   | applications                                                |
 | `PatchAccountingVendorcreditQueryParamFieldsMetadata`       | metadata                                                    |
+| `PatchAccountingVendorcreditQueryParamFieldsIssuedAt`       | issued_at                                                   |
+| `PatchAccountingVendorcreditQueryParamFieldsDeliveredAt`    | delivered_at                                                |
+| `PatchAccountingVendorcreditQueryParamFieldsServiceStartAt` | service_start_at                                            |
+| `PatchAccountingVendorcreditQueryParamFieldsServiceEndAt`   | service_end_at                                              |
 | `PatchAccountingVendorcreditQueryParamFieldsRaw`            | raw                                                         |

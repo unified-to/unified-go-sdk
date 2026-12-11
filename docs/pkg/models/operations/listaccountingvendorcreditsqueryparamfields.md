@@ -33,4 +33,8 @@ value := operations.ListAccountingVendorcreditsQueryParamFieldsID
 | `ListAccountingVendorcreditsQueryParamFieldsApplyAmount`    | apply_amount                                                |
 | `ListAccountingVendorcreditsQueryParamFieldsApplications`   | applications                                                |
 | `ListAccountingVendorcreditsQueryParamFieldsMetadata`       | metadata                                                    |
+| `ListAccountingVendorcreditsQueryParamFieldsIssuedAt`       | issued_at                                                   |
+| `ListAccountingVendorcreditsQueryParamFieldsDeliveredAt`    | delivered_at                                                |
+| `ListAccountingVendorcreditsQueryParamFieldsServiceStartAt` | service_start_at                                            |
+| `ListAccountingVendorcreditsQueryParamFieldsServiceEndAt`   | service_end_at                                              |
 | `ListAccountingVendorcreditsQueryParamFieldsRaw`            | raw                                                         |

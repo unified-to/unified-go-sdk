@@ -55,4 +55,8 @@ value := operations.PatchAccountingInvoiceQueryParamFieldsID
 | `PatchAccountingInvoiceQueryParamFieldsExchangeRate`            | exchange_rate                                                   |
 | `PatchAccountingInvoiceQueryParamFieldsIsInclusiveOfTax`        | is_inclusive_of_tax                                             |
 | `PatchAccountingInvoiceQueryParamFieldsSalesorderIds`           | salesorder_ids                                                  |
+| `PatchAccountingInvoiceQueryParamFieldsIssuedAt`                | issued_at                                                       |
+| `PatchAccountingInvoiceQueryParamFieldsDeliveredAt`             | delivered_at                                                    |
+| `PatchAccountingInvoiceQueryParamFieldsServiceStartAt`          | service_start_at                                                |
+| `PatchAccountingInvoiceQueryParamFieldsServiceEndAt`            | service_end_at                                                  |
 | `PatchAccountingInvoiceQueryParamFieldsRaw`                     | raw                                                             |

@@ -62,3 +62,4 @@ custom := shared.PropertyWorkspaceIntegrationCategories("custom_value")
 | `PropertyWorkspaceIntegrationCategoriesDms`          | dms                                                  |
 | `PropertyWorkspaceIntegrationCategoriesFhir`         | fhir                                                 |
 | `PropertyWorkspaceIntegrationCategoriesPrinting`     | printing                                             |
+| `PropertyWorkspaceIntegrationCategoriesAffiliate`    | affiliate                                            |

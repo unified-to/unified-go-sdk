@@ -1,5 +1,7 @@
 # ContentType
 
+The content that drove the sale
+
 ## Example Usage
 
 ```go
@@ -7,7 +9,7 @@ import (
 	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
-value := shared.ContentTypeHTML
+value := shared.ContentTypeVideo
 
 // Open enum: custom values can be created with a direct type cast
 custom := shared.ContentType("custom_value")
@@ -18,7 +20,7 @@ custom := shared.ContentType("custom_value")
 
 | Name                  | Value                 |
 | --------------------- | --------------------- |
-| `ContentTypeHTML`     | HTML                  |
-| `ContentTypeMarkdown` | MARKDOWN              |
-| `ContentTypeText`     | TEXT                  |
+| `ContentTypeVideo`    | VIDEO                 |
+| `ContentTypeLive`     | LIVE                  |
+| `ContentTypeShowcase` | SHOWCASE              |
 | `ContentTypeOther`    | OTHER                 |

@@ -103,6 +103,14 @@ custom := shared.PropertyWorkspaceIntegrationPatchReviewedPermissions("custom_va
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsCommerceReturnWrite`                | commerce_return_write                                                                    |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsCommerceAvailabilityRead`           | commerce_availability_read                                                               |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsCommerceAvailabilityWrite`          | commerce_availability_write                                                              |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliatePartnerRead`               | affiliate_partner_read                                                                   |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliatePartnerWrite`              | affiliate_partner_write                                                                  |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliateProgramRead`               | affiliate_program_read                                                                   |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliateProgramWrite`              | affiliate_program_write                                                                  |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliateConversionRead`            | affiliate_conversion_read                                                                |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliateConversionWrite`           | affiliate_conversion_write                                                               |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliateReportRead`                | affiliate_report_read                                                                    |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsAffiliateReportWrite`               | affiliate_report_write                                                                   |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsVerificationPackageRead`            | verification_package_read                                                                |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsVerificationRequestRead`            | verification_request_read                                                                |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsVerificationRequestWrite`           | verification_request_write                                                               |

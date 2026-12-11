@@ -30,6 +30,10 @@ const (
 	UpdateAccountingVendorcreditQueryParamFieldsApplyAmount    UpdateAccountingVendorcreditQueryParamFields = "apply_amount"
 	UpdateAccountingVendorcreditQueryParamFieldsApplications   UpdateAccountingVendorcreditQueryParamFields = "applications"
 	UpdateAccountingVendorcreditQueryParamFieldsMetadata       UpdateAccountingVendorcreditQueryParamFields = "metadata"
+	UpdateAccountingVendorcreditQueryParamFieldsIssuedAt       UpdateAccountingVendorcreditQueryParamFields = "issued_at"
+	UpdateAccountingVendorcreditQueryParamFieldsDeliveredAt    UpdateAccountingVendorcreditQueryParamFields = "delivered_at"
+	UpdateAccountingVendorcreditQueryParamFieldsServiceStartAt UpdateAccountingVendorcreditQueryParamFields = "service_start_at"
+	UpdateAccountingVendorcreditQueryParamFieldsServiceEndAt   UpdateAccountingVendorcreditQueryParamFields = "service_end_at"
 	UpdateAccountingVendorcreditQueryParamFieldsRaw            UpdateAccountingVendorcreditQueryParamFields = "raw"
 )
 
@@ -58,6 +62,10 @@ func UpdateAccountingVendorcreditQueryParamFieldsValues() []UpdateAccountingVend
 		UpdateAccountingVendorcreditQueryParamFieldsApplyAmount,
 		UpdateAccountingVendorcreditQueryParamFieldsApplications,
 		UpdateAccountingVendorcreditQueryParamFieldsMetadata,
+		UpdateAccountingVendorcreditQueryParamFieldsIssuedAt,
+		UpdateAccountingVendorcreditQueryParamFieldsDeliveredAt,
+		UpdateAccountingVendorcreditQueryParamFieldsServiceStartAt,
+		UpdateAccountingVendorcreditQueryParamFieldsServiceEndAt,
 		UpdateAccountingVendorcreditQueryParamFieldsRaw,
 	}
 }
@@ -102,6 +110,14 @@ func (e *UpdateAccountingVendorcreditQueryParamFields) UnmarshalJSON(data []byte
 	case "applications":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "issued_at":
+		fallthrough
+	case "delivered_at":
+		fallthrough
+	case "service_start_at":
+		fallthrough
+	case "service_end_at":
 		fallthrough
 	case "raw":
 		*e = UpdateAccountingVendorcreditQueryParamFields(v)

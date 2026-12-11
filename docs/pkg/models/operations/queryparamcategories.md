@@ -59,3 +59,4 @@ value := operations.QueryParamCategoriesPassthrough
 | `QueryParamCategoriesDms`          | dms                                |
 | `QueryParamCategoriesFhir`         | fhir                               |
 | `QueryParamCategoriesPrinting`     | printing                           |
+| `QueryParamCategoriesAffiliate`    | affiliate                          |

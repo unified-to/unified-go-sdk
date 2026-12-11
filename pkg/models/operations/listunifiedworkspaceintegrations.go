@@ -56,6 +56,7 @@ const (
 	ListUnifiedWorkspaceintegrationsQueryParamCategoriesDms          ListUnifiedWorkspaceintegrationsQueryParamCategories = "dms"
 	ListUnifiedWorkspaceintegrationsQueryParamCategoriesFhir         ListUnifiedWorkspaceintegrationsQueryParamCategories = "fhir"
 	ListUnifiedWorkspaceintegrationsQueryParamCategoriesPrinting     ListUnifiedWorkspaceintegrationsQueryParamCategories = "printing"
+	ListUnifiedWorkspaceintegrationsQueryParamCategoriesAffiliate    ListUnifiedWorkspaceintegrationsQueryParamCategories = "affiliate"
 )
 
 func (e ListUnifiedWorkspaceintegrationsQueryParamCategories) ToPointer() *ListUnifiedWorkspaceintegrationsQueryParamCategories {
@@ -109,6 +110,7 @@ func ListUnifiedWorkspaceintegrationsQueryParamCategoriesValues() []ListUnifiedW
 		ListUnifiedWorkspaceintegrationsQueryParamCategoriesDms,
 		ListUnifiedWorkspaceintegrationsQueryParamCategoriesFhir,
 		ListUnifiedWorkspaceintegrationsQueryParamCategoriesPrinting,
+		ListUnifiedWorkspaceintegrationsQueryParamCategoriesAffiliate,
 	}
 }
 func (e *ListUnifiedWorkspaceintegrationsQueryParamCategories) UnmarshalJSON(data []byte) error {
@@ -204,6 +206,8 @@ func (e *ListUnifiedWorkspaceintegrationsQueryParamCategories) UnmarshalJSON(dat
 	case "fhir":
 		fallthrough
 	case "printing":
+		fallthrough
+	case "affiliate":
 		*e = ListUnifiedWorkspaceintegrationsQueryParamCategories(v)
 		return nil
 	default:

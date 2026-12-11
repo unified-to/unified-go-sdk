@@ -56,6 +56,7 @@ const (
 	CategoriesDms          Categories = "dms"
 	CategoriesFhir         Categories = "fhir"
 	CategoriesPrinting     Categories = "printing"
+	CategoriesAffiliate    Categories = "affiliate"
 )
 
 func (e Categories) ToPointer() *Categories {
@@ -109,6 +110,7 @@ func CategoriesValues() []Categories {
 		CategoriesDms,
 		CategoriesFhir,
 		CategoriesPrinting,
+		CategoriesAffiliate,
 	}
 }
 func (e *Categories) UnmarshalJSON(data []byte) error {
@@ -204,6 +206,8 @@ func (e *Categories) UnmarshalJSON(data []byte) error {
 	case "fhir":
 		fallthrough
 	case "printing":
+		fallthrough
+	case "affiliate":
 		*e = Categories(v)
 		return nil
 	default:

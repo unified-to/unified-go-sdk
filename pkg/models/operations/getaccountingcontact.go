@@ -40,6 +40,7 @@ const (
 	GetAccountingContactQueryParamFieldsWebsite            GetAccountingContactQueryParamFields = "website"
 	GetAccountingContactQueryParamFieldsNotes              GetAccountingContactQueryParamFields = "notes"
 	GetAccountingContactQueryParamFieldsMetadata           GetAccountingContactQueryParamFields = "metadata"
+	GetAccountingContactQueryParamFieldsRegistrationNumber GetAccountingContactQueryParamFields = "registration_number"
 	GetAccountingContactQueryParamFieldsRaw                GetAccountingContactQueryParamFields = "raw"
 	GetAccountingContactQueryParamFieldsUnifiedPersonIds   GetAccountingContactQueryParamFields = "__unified_person_ids"
 )
@@ -79,6 +80,7 @@ func GetAccountingContactQueryParamFieldsValues() []GetAccountingContactQueryPar
 		GetAccountingContactQueryParamFieldsWebsite,
 		GetAccountingContactQueryParamFieldsNotes,
 		GetAccountingContactQueryParamFieldsMetadata,
+		GetAccountingContactQueryParamFieldsRegistrationNumber,
 		GetAccountingContactQueryParamFieldsRaw,
 		GetAccountingContactQueryParamFieldsUnifiedPersonIds,
 	}
@@ -144,6 +146,8 @@ func (e *GetAccountingContactQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "notes":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "registration_number":
 		fallthrough
 	case "raw":
 		fallthrough

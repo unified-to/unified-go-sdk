@@ -58,12 +58,12 @@ func main() {
     res, err := s.Comment.CreateKmsComment(ctx, operations.CreateKmsCommentRequest{
         KmsComment: shared.KmsComment{
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
-            ContentType: shared.ContentTypeHTML.ToPointer(),
+            ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("f9ceff83-4f28-4b5d-84b5-e5d59767deba"),
+            ID: unifiedgosdk.Pointer("0047b731-4af0-4acc-a27f-32fcead19b05"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-11T07:03:15.607Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-11T15:27:46.810Z"),
         },
         ConnectionID: "<id>",
     })
@@ -180,10 +180,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("e1db18de-31a8-4252-a9e5-8785dfd347f9"),
+            ID: unifiedgosdk.Pointer("363b4df6-03e8-4c91-91a4-b08e26e4fb80"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-17T08:27:05.877Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-17T16:18:17.142Z"),
         },
         ConnectionID: "<id>",
     })
@@ -243,9 +243,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("99d5b37f-2530-4413-9a70-5f4e0895fddc"),
+            ID: unifiedgosdk.Pointer("12600b5d-e511-4ca9-b5fc-3017128d63cc"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-21T18:59:08.267Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-22T01:43:08.363Z"),
         },
         ConnectionID: "<id>",
     })
@@ -741,12 +741,12 @@ func main() {
     res, err := s.Comment.PatchKmsComment(ctx, operations.PatchKmsCommentRequest{
         KmsComment: shared.KmsComment{
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
-            ContentType: shared.ContentTypeHTML.ToPointer(),
+            ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("276764af-5d77-4b47-9042-f1e3e3ec5e2c"),
+            ID: unifiedgosdk.Pointer("a62ef49e-a339-46b0-b671-aa762bf940b4"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-11T07:03:15.608Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-11T15:27:46.813Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -865,10 +865,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("69a784ec-71d9-4f0d-aa03-793b1c7bafae"),
+            ID: unifiedgosdk.Pointer("ae4ff4f6-819c-409a-bd09-c1d71fd9041c"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-17T08:27:05.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-17T16:18:17.144Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -929,9 +929,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("4daf6d16-2a2c-49b9-875e-ba3ca7858ff9"),
+            ID: unifiedgosdk.Pointer("b149a890-41a0-439b-b253-654a8f65b88a"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-21T18:59:08.267Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-22T01:43:08.364Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1212,12 +1212,12 @@ func main() {
     res, err := s.Comment.UpdateKmsComment(ctx, operations.UpdateKmsCommentRequest{
         KmsComment: shared.KmsComment{
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
-            ContentType: shared.ContentTypeHTML.ToPointer(),
+            ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("276764af-5d77-4b47-9042-f1e3e3ec5e2c"),
+            ID: unifiedgosdk.Pointer("a62ef49e-a339-46b0-b671-aa762bf940b4"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-11T07:03:15.608Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-11T15:27:46.813Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1336,10 +1336,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("69a784ec-71d9-4f0d-aa03-793b1c7bafae"),
+            ID: unifiedgosdk.Pointer("ae4ff4f6-819c-409a-bd09-c1d71fd9041c"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-17T08:27:05.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-17T16:18:17.144Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1400,9 +1400,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("4daf6d16-2a2c-49b9-875e-ba3ca7858ff9"),
+            ID: unifiedgosdk.Pointer("b149a890-41a0-439b-b253-654a8f65b88a"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-21T18:59:08.267Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-22T01:43:08.364Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -133,10 +133,12 @@ type AccountingContact struct {
 	PaymentTerms   *AccountingContactPaymentTerms   `json:"payment_terms,omitempty"`
 	PaymenttermID  *string                          `json:"paymentterm_id,omitempty"`
 	// URL for the contact’s portal
-	PortalURL       *string                                   `json:"portal_url,omitempty"`
-	Raw             map[string]any                            `json:"raw,omitempty"`
-	ShippingAddress *PropertyAccountingContactShippingAddress `json:"shipping_address,omitempty"`
-	TaxExemption    *TaxExemption                             `json:"tax_exemption,omitempty"`
+	PortalURL *string        `json:"portal_url,omitempty"`
+	Raw       map[string]any `json:"raw,omitempty"`
+	// Company number in the national business register, e.g. SIREN or SIRET (France) or Companies House number (UK). The VAT / tax ID stays in tax_number
+	RegistrationNumber *string                                   `json:"registration_number,omitempty"`
+	ShippingAddress    *PropertyAccountingContactShippingAddress `json:"shipping_address,omitempty"`
+	TaxExemption       *TaxExemption                             `json:"tax_exemption,omitempty"`
 	// The ID/number of the customer's tax number.  This is also known as the ABN (Australia), GST Number (New Zealand), VAT Number (UK) or Tax ID Number (US and global).
 	TaxNumber  *string               `json:"tax_number,omitempty"`
 	Telephones []AccountingTelephone `json:"telephones,omitempty"`
@@ -322,6 +324,13 @@ func (a *AccountingContact) GetRaw() map[string]any {
 		return nil
 	}
 	return a.Raw
+}
+
+func (a *AccountingContact) GetRegistrationNumber() *string {
+	if a == nil {
+		return nil
+	}
+	return a.RegistrationNumber
 }
 
 func (a *AccountingContact) GetShippingAddress() *PropertyAccountingContactShippingAddress {

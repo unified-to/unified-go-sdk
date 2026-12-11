@@ -98,6 +98,10 @@ type UnifiedTo struct {
 	Promoted             *Promoted
 	Report               *Report
 	Target               *Target
+	Affiliate            *Affiliate
+	Conversion           *Conversion
+	Partner              *Partner
+	Program              *Program
 	Analytics            *Analytics
 	Event                *Event
 	Property             *Property
@@ -385,10 +389,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.42",
+		SDKVersion: "0.39.43",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.42 2.970.2 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.42",
+			UserAgent:         "speakeasy-sdk/go 0.39.43 2.970.2 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.43",
 			GenVersion:        "2.970.2",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -452,6 +456,10 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Promoted = newPromoted(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Report = newReport(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Target = newTarget(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Affiliate = newAffiliate(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Conversion = newConversion(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Partner = newPartner(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Program = newProgram(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Analytics = newAnalytics(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Event = newEvent(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Property = newProperty(sdk, sdk.sdkConfiguration, sdk.hooks)

@@ -43,5 +43,6 @@ value := operations.PatchAccountingContactQueryParamFieldsID
 | `PatchAccountingContactQueryParamFieldsWebsite`            | website                                                    |
 | `PatchAccountingContactQueryParamFieldsNotes`              | notes                                                      |
 | `PatchAccountingContactQueryParamFieldsMetadata`           | metadata                                                   |
+| `PatchAccountingContactQueryParamFieldsRegistrationNumber` | registration_number                                        |
 | `PatchAccountingContactQueryParamFieldsRaw`                | raw                                                        |
 | `PatchAccountingContactQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                       |

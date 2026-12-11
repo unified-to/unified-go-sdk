@@ -7,31 +7,31 @@ import (
 	"time"
 )
 
-type ContentType string
+type KmsCommentContentType string
 
 const (
-	ContentTypeHTML     ContentType = "HTML"
-	ContentTypeMarkdown ContentType = "MARKDOWN"
-	ContentTypeText     ContentType = "TEXT"
-	ContentTypeOther    ContentType = "OTHER"
+	KmsCommentContentTypeHTML     KmsCommentContentType = "HTML"
+	KmsCommentContentTypeMarkdown KmsCommentContentType = "MARKDOWN"
+	KmsCommentContentTypeText     KmsCommentContentType = "TEXT"
+	KmsCommentContentTypeOther    KmsCommentContentType = "OTHER"
 )
 
-func (e ContentType) ToPointer() *ContentType {
+func (e KmsCommentContentType) ToPointer() *KmsCommentContentType {
 	return &e
 }
 
-// ContentTypeValues returns every known ContentType value in schema order.
-func ContentTypeValues() []ContentType {
-	return []ContentType{
-		ContentTypeHTML,
-		ContentTypeMarkdown,
-		ContentTypeText,
-		ContentTypeOther,
+// KmsCommentContentTypeValues returns every known KmsCommentContentType value in schema order.
+func KmsCommentContentTypeValues() []KmsCommentContentType {
+	return []KmsCommentContentType{
+		KmsCommentContentTypeHTML,
+		KmsCommentContentTypeMarkdown,
+		KmsCommentContentTypeText,
+		KmsCommentContentTypeOther,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ContentType) IsExact() bool {
+func (e *KmsCommentContentType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "HTML", "MARKDOWN", "TEXT", "OTHER":
@@ -72,8 +72,8 @@ func (e *KmsCommentType) IsExact() bool {
 }
 
 type KmsComment struct {
-	Content     *string      `json:"content,omitempty"`
-	ContentType *ContentType `json:"content_type,omitempty"`
+	Content     *string                `json:"content,omitempty"`
+	ContentType *KmsCommentContentType `json:"content_type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time        `json:"created_at,omitempty"`
 	ID        *string           `json:"id,omitempty"`
@@ -107,7 +107,7 @@ func (k *KmsComment) GetContent() *string {
 	return k.Content
 }
 
-func (k *KmsComment) GetContentType() *ContentType {
+func (k *KmsComment) GetContentType() *KmsCommentContentType {
 	if k == nil {
 		return nil
 	}

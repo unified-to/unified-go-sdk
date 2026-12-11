@@ -76,6 +76,14 @@ type PropertyWorkspaceIntegrationPatchOverridenScopes struct {
 	AdsPromotedRead                    *string `json:"ads_promoted_read,omitempty"`
 	AdsReportRead                      *string `json:"ads_report_read,omitempty"`
 	AdsTargetRead                      *string `json:"ads_target_read,omitempty"`
+	AffiliateConversionRead            *string `json:"affiliate_conversion_read,omitempty"`
+	AffiliateConversionWrite           *string `json:"affiliate_conversion_write,omitempty"`
+	AffiliatePartnerRead               *string `json:"affiliate_partner_read,omitempty"`
+	AffiliatePartnerWrite              *string `json:"affiliate_partner_write,omitempty"`
+	AffiliateProgramRead               *string `json:"affiliate_program_read,omitempty"`
+	AffiliateProgramWrite              *string `json:"affiliate_program_write,omitempty"`
+	AffiliateReportRead                *string `json:"affiliate_report_read,omitempty"`
+	AffiliateReportWrite               *string `json:"affiliate_report_write,omitempty"`
 	AnalyticsEventRead                 *string `json:"analytics_event_read,omitempty"`
 	AnalyticsEventWrite                *string `json:"analytics_event_write,omitempty"`
 	AnalyticsPropertyRead              *string `json:"analytics_property_read,omitempty"`
@@ -1012,6 +1020,62 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsTargetRead() *s
 		return nil
 	}
 	return p.AdsTargetRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliateConversionRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliateConversionRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliateConversionWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliateConversionWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliatePartnerRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliatePartnerRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliatePartnerWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliatePartnerWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliateProgramRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliateProgramRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliateProgramWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliateProgramWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliateReportRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliateReportRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAffiliateReportWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AffiliateReportWrite
 }
 
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAnalyticsEventRead() *string {
