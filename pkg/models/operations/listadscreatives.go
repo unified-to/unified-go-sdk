@@ -44,6 +44,8 @@ const (
 	ListAdsCreativesQueryParamFieldsLabels                     ListAdsCreativesQueryParamFields = "labels"
 	ListAdsCreativesQueryParamFieldsMetadata                   ListAdsCreativesQueryParamFields = "metadata"
 	ListAdsCreativesQueryParamFieldsRaw                        ListAdsCreativesQueryParamFields = "raw"
+	ListAdsCreativesQueryParamFieldsHeadlines                  ListAdsCreativesQueryParamFields = "headlines"
+	ListAdsCreativesQueryParamFieldsDescriptions               ListAdsCreativesQueryParamFields = "descriptions"
 )
 
 func (e ListAdsCreativesQueryParamFields) ToPointer() *ListAdsCreativesQueryParamFields {
@@ -85,6 +87,8 @@ func ListAdsCreativesQueryParamFieldsValues() []ListAdsCreativesQueryParamFields
 		ListAdsCreativesQueryParamFieldsLabels,
 		ListAdsCreativesQueryParamFieldsMetadata,
 		ListAdsCreativesQueryParamFieldsRaw,
+		ListAdsCreativesQueryParamFieldsHeadlines,
+		ListAdsCreativesQueryParamFieldsDescriptions,
 	}
 }
 func (e *ListAdsCreativesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -156,6 +160,10 @@ func (e *ListAdsCreativesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "headlines":
+		fallthrough
+	case "descriptions":
 		*e = ListAdsCreativesQueryParamFields(v)
 		return nil
 	default:

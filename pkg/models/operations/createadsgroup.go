@@ -51,6 +51,10 @@ const (
 	CreateAdsGroupQueryParamFieldsDeliveryGoal         CreateAdsGroupQueryParamFields = "delivery_goal"
 	CreateAdsGroupQueryParamFieldsCreativeSizes        CreateAdsGroupQueryParamFields = "creative_sizes"
 	CreateAdsGroupQueryParamFieldsConversionTracking   CreateAdsGroupQueryParamFields = "conversion_tracking"
+	CreateAdsGroupQueryParamFieldsBeneficiaryName      CreateAdsGroupQueryParamFields = "beneficiary_name"
+	CreateAdsGroupQueryParamFieldsPayerName            CreateAdsGroupQueryParamFields = "payer_name"
+	CreateAdsGroupQueryParamFieldsDestinationType      CreateAdsGroupQueryParamFields = "destination_type"
+	CreateAdsGroupQueryParamFieldsFinalURL             CreateAdsGroupQueryParamFields = "final_url"
 )
 
 func (e CreateAdsGroupQueryParamFields) ToPointer() *CreateAdsGroupQueryParamFields {
@@ -99,6 +103,10 @@ func CreateAdsGroupQueryParamFieldsValues() []CreateAdsGroupQueryParamFields {
 		CreateAdsGroupQueryParamFieldsDeliveryGoal,
 		CreateAdsGroupQueryParamFieldsCreativeSizes,
 		CreateAdsGroupQueryParamFieldsConversionTracking,
+		CreateAdsGroupQueryParamFieldsBeneficiaryName,
+		CreateAdsGroupQueryParamFieldsPayerName,
+		CreateAdsGroupQueryParamFieldsDestinationType,
+		CreateAdsGroupQueryParamFieldsFinalURL,
 	}
 }
 func (e *CreateAdsGroupQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -184,6 +192,14 @@ func (e *CreateAdsGroupQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "creative_sizes":
 		fallthrough
 	case "conversion_tracking":
+		fallthrough
+	case "beneficiary_name":
+		fallthrough
+	case "payer_name":
+		fallthrough
+	case "destination_type":
+		fallthrough
+	case "final_url":
 		*e = CreateAdsGroupQueryParamFields(v)
 		return nil
 	default:

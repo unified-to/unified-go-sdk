@@ -54,3 +54,7 @@ value := operations.ListAdsGroupsQueryParamFieldsID
 | `ListAdsGroupsQueryParamFieldsDeliveryGoal`         | delivery_goal                                       |
 | `ListAdsGroupsQueryParamFieldsCreativeSizes`        | creative_sizes                                      |
 | `ListAdsGroupsQueryParamFieldsConversionTracking`   | conversion_tracking                                 |
+| `ListAdsGroupsQueryParamFieldsBeneficiaryName`      | beneficiary_name                                    |
+| `ListAdsGroupsQueryParamFieldsPayerName`            | payer_name                                          |
+| `ListAdsGroupsQueryParamFieldsDestinationType`      | destination_type                                    |
+| `ListAdsGroupsQueryParamFieldsFinalURL`             | final_url                                           |

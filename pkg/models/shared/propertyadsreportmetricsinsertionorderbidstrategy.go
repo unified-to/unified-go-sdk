@@ -46,13 +46,54 @@ func (e *PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType) I
 	return false
 }
 
+type PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation string
+
+const (
+	PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationAnywhereOnPage    PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation = "ANYWHERE_ON_PAGE"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationTopOfPage         PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation = "TOP_OF_PAGE"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationAbsoluteTopOfPage PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation = "ABSOLUTE_TOP_OF_PAGE"
+)
+
+func (e PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation) ToPointer() *PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation {
+	return &e
+}
+
+// PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationValues returns every known PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation value in schema order.
+func PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationValues() []PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation {
+	return []PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation{
+		PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationAnywhereOnPage,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationTopOfPage,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocationAbsoluteTopOfPage,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "ANYWHERE_ON_PAGE", "TOP_OF_PAGE", "ABSOLUTE_TOP_OF_PAGE":
+			return true
+		}
+	}
+	return false
+}
+
 type PropertyAdsReportMetricsInsertionorderBidStrategyType string
 
 const (
-	PropertyAdsReportMetricsInsertionorderBidStrategyTypeFixedBid           PropertyAdsReportMetricsInsertionorderBidStrategyType = "FIXED_BID"
-	PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeSpend      PropertyAdsReportMetricsInsertionorderBidStrategyType = "MAXIMIZE_SPEND"
-	PropertyAdsReportMetricsInsertionorderBidStrategyTypePerformanceGoal    PropertyAdsReportMetricsInsertionorderBidStrategyType = "PERFORMANCE_GOAL"
-	PropertyAdsReportMetricsInsertionorderBidStrategyTypeYoutubeAndPartners PropertyAdsReportMetricsInsertionorderBidStrategyType = "YOUTUBE_AND_PARTNERS"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeFixedBid                PropertyAdsReportMetricsInsertionorderBidStrategyType = "FIXED_BID"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeSpend           PropertyAdsReportMetricsInsertionorderBidStrategyType = "MAXIMIZE_SPEND"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypePerformanceGoal         PropertyAdsReportMetricsInsertionorderBidStrategyType = "PERFORMANCE_GOAL"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeYoutubeAndPartners      PropertyAdsReportMetricsInsertionorderBidStrategyType = "YOUTUBE_AND_PARTNERS"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeManualCpc               PropertyAdsReportMetricsInsertionorderBidStrategyType = "MANUAL_CPC"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeManualCpm               PropertyAdsReportMetricsInsertionorderBidStrategyType = "MANUAL_CPM"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeManualCpv               PropertyAdsReportMetricsInsertionorderBidStrategyType = "MANUAL_CPV"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeClicks          PropertyAdsReportMetricsInsertionorderBidStrategyType = "MAXIMIZE_CLICKS"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeConversions     PropertyAdsReportMetricsInsertionorderBidStrategyType = "MAXIMIZE_CONVERSIONS"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeConversionValue PropertyAdsReportMetricsInsertionorderBidStrategyType = "MAXIMIZE_CONVERSION_VALUE"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeTargetCpa               PropertyAdsReportMetricsInsertionorderBidStrategyType = "TARGET_CPA"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeTargetRoas              PropertyAdsReportMetricsInsertionorderBidStrategyType = "TARGET_ROAS"
+	PropertyAdsReportMetricsInsertionorderBidStrategyTypeTargetImpressionShare   PropertyAdsReportMetricsInsertionorderBidStrategyType = "TARGET_IMPRESSION_SHARE"
 )
 
 func (e PropertyAdsReportMetricsInsertionorderBidStrategyType) ToPointer() *PropertyAdsReportMetricsInsertionorderBidStrategyType {
@@ -66,6 +107,15 @@ func PropertyAdsReportMetricsInsertionorderBidStrategyTypeValues() []PropertyAds
 		PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeSpend,
 		PropertyAdsReportMetricsInsertionorderBidStrategyTypePerformanceGoal,
 		PropertyAdsReportMetricsInsertionorderBidStrategyTypeYoutubeAndPartners,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeManualCpc,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeManualCpm,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeManualCpv,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeClicks,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeConversions,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeMaximizeConversionValue,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeTargetCpa,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeTargetRoas,
+		PropertyAdsReportMetricsInsertionorderBidStrategyTypeTargetImpressionShare,
 	}
 }
 
@@ -73,7 +123,7 @@ func PropertyAdsReportMetricsInsertionorderBidStrategyTypeValues() []PropertyAds
 func (e *PropertyAdsReportMetricsInsertionorderBidStrategyType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "FIXED_BID", "MAXIMIZE_SPEND", "PERFORMANCE_GOAL", "YOUTUBE_AND_PARTNERS":
+		case "FIXED_BID", "MAXIMIZE_SPEND", "PERFORMANCE_GOAL", "YOUTUBE_AND_PARTNERS", "MANUAL_CPC", "MANUAL_CPM", "MANUAL_CPV", "MAXIMIZE_CLICKS", "MAXIMIZE_CONVERSIONS", "MAXIMIZE_CONVERSION_VALUE", "TARGET_CPA", "TARGET_ROAS", "TARGET_IMPRESSION_SHARE":
 			return true
 		}
 	}
@@ -130,12 +180,20 @@ func (e *PropertyAdsReportMetricsInsertionorderBidStrategyYoutubeAndPartnersType
 
 // PropertyAdsReportMetricsInsertionorderBidStrategy - YOUTUBE_AND_PARTNERS
 type PropertyAdsReportMetricsInsertionorderBidStrategy struct {
-	CustomBiddingAlgorithmID *string                                                               `json:"custom_bidding_algorithm_id,omitempty"`
-	FixedBidAmount           *float64                                                              `json:"fixed_bid_amount,omitempty"`
-	MaxAverageCpmBidAmount   *float64                                                              `json:"max_average_cpm_bid_amount,omitempty"`
-	PerformanceGoalAmount    *float64                                                              `json:"performance_goal_amount,omitempty"`
-	PerformanceGoalType      *PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType `json:"performance_goal_type,omitempty"`
-	RaiseBidForDeals         *bool                                                                 `json:"raise_bid_for_deals,omitempty"`
+	CustomBiddingAlgorithmID *string  `json:"custom_bidding_algorithm_id,omitempty"`
+	FixedBidAmount           *float64 `json:"fixed_bid_amount,omitempty"`
+	// Portfolio (shared) bid strategy the campaign uses (Google Ads bidding_strategy id); unset for a campaign's own strategy
+	ID                     *string  `json:"id,omitempty"`
+	MaxAverageCpmBidAmount *float64 `json:"max_average_cpm_bid_amount,omitempty"`
+	// Bid ceiling for automated strategies
+	MaxCpcBidAmount       *float64                                                              `json:"max_cpc_bid_amount,omitempty"`
+	PerformanceGoalAmount *float64                                                              `json:"performance_goal_amount,omitempty"`
+	PerformanceGoalType   *PropertyAdsReportMetricsInsertionorderBidStrategyPerformanceGoalType `json:"performance_goal_type,omitempty"`
+	RaiseBidForDeals      *bool                                                                 `json:"raise_bid_for_deals,omitempty"`
+	TargetCpaAmount       *float64                                                              `json:"target_cpa_amount,omitempty"`
+	// 0-1
+	TargetImpressionShare         *float64                                                                        `json:"target_impression_share,omitempty"`
+	TargetImpressionShareLocation *PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation `json:"target_impression_share_location,omitempty"`
 	// Target ROAS e.g. 2.5 = 250% (Google)
 	TargetRoas              *float64                                                                 `json:"target_roas,omitempty"`
 	Type                    PropertyAdsReportMetricsInsertionorderBidStrategyType                    `json:"type"`
@@ -157,11 +215,25 @@ func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetFixedBidAmount() 
 	return p.FixedBidAmount
 }
 
+func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ID
+}
+
 func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetMaxAverageCpmBidAmount() *float64 {
 	if p == nil {
 		return nil
 	}
 	return p.MaxAverageCpmBidAmount
+}
+
+func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetMaxCpcBidAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.MaxCpcBidAmount
 }
 
 func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetPerformanceGoalAmount() *float64 {
@@ -183,6 +255,27 @@ func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetRaiseBidForDeals(
 		return nil
 	}
 	return p.RaiseBidForDeals
+}
+
+func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetTargetCpaAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.TargetCpaAmount
+}
+
+func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetTargetImpressionShare() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.TargetImpressionShare
+}
+
+func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetTargetImpressionShareLocation() *PropertyAdsReportMetricsInsertionorderBidStrategyTargetImpressionShareLocation {
+	if p == nil {
+		return nil
+	}
+	return p.TargetImpressionShareLocation
 }
 
 func (p *PropertyAdsReportMetricsInsertionorderBidStrategy) GetTargetRoas() *float64 {

@@ -42,17 +42,17 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("9e9546f4-5631-4b3c-bbd6-3b2fe8c9272f"),
+            ID: unifiedgosdk.Pointer("8f2e0ce4-7883-4923-899e-1a8861c41622"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
-            ObjectType: "property_unittype",
+            ObjectType: "property_listing",
             Objects: map[string]string{
 
             },
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-27T11:47:32.104Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-28T04:13:51.496Z"),
         },
         ConnectionID: "<id>",
     })
@@ -276,17 +276,17 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("3fe47412-e84a-42d4-a3b2-9f0c965d6eae"),
+            ID: unifiedgosdk.Pointer("dbd4d27b-814b-4baf-90d1-2b5689d719c4"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
-            ObjectType: "property_unittype",
+            ObjectType: "property_listing",
             Objects: map[string]string{
 
             },
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-27T11:47:32.107Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-28T04:13:51.498Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -403,17 +403,17 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("3fe47412-e84a-42d4-a3b2-9f0c965d6eae"),
+            ID: unifiedgosdk.Pointer("dbd4d27b-814b-4baf-90d1-2b5689d719c4"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
-            ObjectType: "property_unittype",
+            ObjectType: "property_listing",
             Objects: map[string]string{
 
             },
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-27T11:47:32.107Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-28T04:13:51.498Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -54,3 +54,7 @@ value := operations.PatchAdsGroupQueryParamFieldsID
 | `PatchAdsGroupQueryParamFieldsDeliveryGoal`         | delivery_goal                                       |
 | `PatchAdsGroupQueryParamFieldsCreativeSizes`        | creative_sizes                                      |
 | `PatchAdsGroupQueryParamFieldsConversionTracking`   | conversion_tracking                                 |
+| `PatchAdsGroupQueryParamFieldsBeneficiaryName`      | beneficiary_name                                    |
+| `PatchAdsGroupQueryParamFieldsPayerName`            | payer_name                                          |
+| `PatchAdsGroupQueryParamFieldsDestinationType`      | destination_type                                    |
+| `PatchAdsGroupQueryParamFieldsFinalURL`             | final_url                                           |

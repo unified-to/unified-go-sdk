@@ -2,29 +2,116 @@
 
 package shared
 
-type MatchType string
-
-const (
-	MatchTypeBroad  MatchType = "BROAD"
-	MatchTypePhrase MatchType = "PHRASE"
-	MatchTypeExact  MatchType = "EXACT"
+import (
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+	"time"
 )
 
-func (e MatchType) ToPointer() *MatchType {
+type AdsKeywordApprovalStatus string
+
+const (
+	AdsKeywordApprovalStatusApproved        AdsKeywordApprovalStatus = "APPROVED"
+	AdsKeywordApprovalStatusApprovedLimited AdsKeywordApprovalStatus = "APPROVED_LIMITED"
+	AdsKeywordApprovalStatusDisapproved     AdsKeywordApprovalStatus = "DISAPPROVED"
+	AdsKeywordApprovalStatusUnderReview     AdsKeywordApprovalStatus = "UNDER_REVIEW"
+)
+
+func (e AdsKeywordApprovalStatus) ToPointer() *AdsKeywordApprovalStatus {
 	return &e
 }
 
-// MatchTypeValues returns every known MatchType value in schema order.
-func MatchTypeValues() []MatchType {
-	return []MatchType{
-		MatchTypeBroad,
-		MatchTypePhrase,
-		MatchTypeExact,
+// AdsKeywordApprovalStatusValues returns every known AdsKeywordApprovalStatus value in schema order.
+func AdsKeywordApprovalStatusValues() []AdsKeywordApprovalStatus {
+	return []AdsKeywordApprovalStatus{
+		AdsKeywordApprovalStatusApproved,
+		AdsKeywordApprovalStatusApprovedLimited,
+		AdsKeywordApprovalStatusDisapproved,
+		AdsKeywordApprovalStatusUnderReview,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *MatchType) IsExact() bool {
+func (e *AdsKeywordApprovalStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "APPROVED", "APPROVED_LIMITED", "DISAPPROVED", "UNDER_REVIEW":
+			return true
+		}
+	}
+	return false
+}
+
+type AdsKeywordEffectiveStatus string
+
+const (
+	AdsKeywordEffectiveStatusUnspecified   AdsKeywordEffectiveStatus = "UNSPECIFIED"
+	AdsKeywordEffectiveStatusServing       AdsKeywordEffectiveStatus = "SERVING"
+	AdsKeywordEffectiveStatusLimited       AdsKeywordEffectiveStatus = "LIMITED"
+	AdsKeywordEffectiveStatusLearning      AdsKeywordEffectiveStatus = "LEARNING"
+	AdsKeywordEffectiveStatusPaused        AdsKeywordEffectiveStatus = "PAUSED"
+	AdsKeywordEffectiveStatusPending       AdsKeywordEffectiveStatus = "PENDING"
+	AdsKeywordEffectiveStatusEnded         AdsKeywordEffectiveStatus = "ENDED"
+	AdsKeywordEffectiveStatusMisconfigured AdsKeywordEffectiveStatus = "MISCONFIGURED"
+	AdsKeywordEffectiveStatusNotEligible   AdsKeywordEffectiveStatus = "NOT_ELIGIBLE"
+	AdsKeywordEffectiveStatusArchived      AdsKeywordEffectiveStatus = "ARCHIVED"
+	AdsKeywordEffectiveStatusRemoved       AdsKeywordEffectiveStatus = "REMOVED"
+)
+
+func (e AdsKeywordEffectiveStatus) ToPointer() *AdsKeywordEffectiveStatus {
+	return &e
+}
+
+// AdsKeywordEffectiveStatusValues returns every known AdsKeywordEffectiveStatus value in schema order.
+func AdsKeywordEffectiveStatusValues() []AdsKeywordEffectiveStatus {
+	return []AdsKeywordEffectiveStatus{
+		AdsKeywordEffectiveStatusUnspecified,
+		AdsKeywordEffectiveStatusServing,
+		AdsKeywordEffectiveStatusLimited,
+		AdsKeywordEffectiveStatusLearning,
+		AdsKeywordEffectiveStatusPaused,
+		AdsKeywordEffectiveStatusPending,
+		AdsKeywordEffectiveStatusEnded,
+		AdsKeywordEffectiveStatusMisconfigured,
+		AdsKeywordEffectiveStatusNotEligible,
+		AdsKeywordEffectiveStatusArchived,
+		AdsKeywordEffectiveStatusRemoved,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AdsKeywordEffectiveStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "UNSPECIFIED", "SERVING", "LIMITED", "LEARNING", "PAUSED", "PENDING", "ENDED", "MISCONFIGURED", "NOT_ELIGIBLE", "ARCHIVED", "REMOVED":
+			return true
+		}
+	}
+	return false
+}
+
+type AdsKeywordMatchType string
+
+const (
+	AdsKeywordMatchTypeBroad  AdsKeywordMatchType = "BROAD"
+	AdsKeywordMatchTypePhrase AdsKeywordMatchType = "PHRASE"
+	AdsKeywordMatchTypeExact  AdsKeywordMatchType = "EXACT"
+)
+
+func (e AdsKeywordMatchType) ToPointer() *AdsKeywordMatchType {
+	return &e
+}
+
+// AdsKeywordMatchTypeValues returns every known AdsKeywordMatchType value in schema order.
+func AdsKeywordMatchTypeValues() []AdsKeywordMatchType {
+	return []AdsKeywordMatchType{
+		AdsKeywordMatchTypeBroad,
+		AdsKeywordMatchTypePhrase,
+		AdsKeywordMatchTypeExact,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AdsKeywordMatchType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "BROAD", "PHRASE", "EXACT":
@@ -34,17 +121,190 @@ func (e *MatchType) IsExact() bool {
 	return false
 }
 
-// AdsKeyword - Content targeting (keywords, topics, placements, video)
-type AdsKeyword struct {
-	MatchType *MatchType `json:"match_type,omitempty"`
-	Text      string     `json:"text"`
+type AdsKeywordStatus string
+
+const (
+	AdsKeywordStatusUnspecified          AdsKeywordStatus = "UNSPECIFIED"
+	AdsKeywordStatusActive               AdsKeywordStatus = "ACTIVE"
+	AdsKeywordStatusPaused               AdsKeywordStatus = "PAUSED"
+	AdsKeywordStatusArchived             AdsKeywordStatus = "ARCHIVED"
+	AdsKeywordStatusDraft                AdsKeywordStatus = "DRAFT"
+	AdsKeywordStatusScheduledForDeletion AdsKeywordStatus = "SCHEDULED_FOR_DELETION"
+	AdsKeywordStatusProcessing           AdsKeywordStatus = "PROCESSING"
+	AdsKeywordStatusProcessingFailed     AdsKeywordStatus = "PROCESSING_FAILED"
+)
+
+func (e AdsKeywordStatus) ToPointer() *AdsKeywordStatus {
+	return &e
 }
 
-func (a *AdsKeyword) GetMatchType() *MatchType {
+// AdsKeywordStatusValues returns every known AdsKeywordStatus value in schema order.
+func AdsKeywordStatusValues() []AdsKeywordStatus {
+	return []AdsKeywordStatus{
+		AdsKeywordStatusUnspecified,
+		AdsKeywordStatusActive,
+		AdsKeywordStatusPaused,
+		AdsKeywordStatusArchived,
+		AdsKeywordStatusDraft,
+		AdsKeywordStatusScheduledForDeletion,
+		AdsKeywordStatusProcessing,
+		AdsKeywordStatusProcessingFailed,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AdsKeywordStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "UNSPECIFIED", "ACTIVE", "PAUSED", "ARCHIVED", "DRAFT", "SCHEDULED_FOR_DELETION", "PROCESSING", "PROCESSING_FAILED":
+			return true
+		}
+	}
+	return false
+}
+
+// AdsKeyword - A search keyword: a targeting entry ({ text, match_type }) or an ads_keyword object
+type AdsKeyword struct {
+	ApprovalStatus *AdsKeywordApprovalStatus `json:"approval_status,omitempty"`
+	// Max cost-per-click bid for this keyword, overriding the ad group's bid
+	BidAmount  *float64 `json:"bid_amount,omitempty"`
+	CampaignID *string  `json:"campaign_id,omitempty"`
+	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	CreatedAt       *time.Time                 `json:"created_at,omitempty"`
+	EffectiveStatus *AdsKeywordEffectiveStatus `json:"effective_status,omitempty"`
+	// Landing page for this keyword, overriding the ad's
+	FinalURL *string `json:"final_url,omitempty"`
+	// Unset for campaign-level (negative) keywords (reference to AdsGroup)
+	GroupID *string `json:"group_id,omitempty"`
+	// Set when the keyword is an ads_keyword object; targeting entries leave the fields below unset
+	ID             *string              `json:"id,omitempty"`
+	IsNegative     *bool                `json:"is_negative,omitempty"`
+	MatchType      *AdsKeywordMatchType `json:"match_type,omitempty"`
+	Metadata       []AdsMetadata        `json:"metadata,omitempty"`
+	OrganizationID *string              `json:"organization_id,omitempty"`
+	// Platform quality score (Google: 1-10)
+	QualityScore *float64          `json:"quality_score,omitempty"`
+	Raw          map[string]any    `json:"raw,omitempty"`
+	Status       *AdsKeywordStatus `json:"status,omitempty"`
+	Text         string            `json:"text"`
+	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+func (a AdsKeyword) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsKeyword) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AdsKeyword) GetApprovalStatus() *AdsKeywordApprovalStatus {
+	if a == nil {
+		return nil
+	}
+	return a.ApprovalStatus
+}
+
+func (a *AdsKeyword) GetBidAmount() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.BidAmount
+}
+
+func (a *AdsKeyword) GetCampaignID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.CampaignID
+}
+
+func (a *AdsKeyword) GetCreatedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.CreatedAt
+}
+
+func (a *AdsKeyword) GetEffectiveStatus() *AdsKeywordEffectiveStatus {
+	if a == nil {
+		return nil
+	}
+	return a.EffectiveStatus
+}
+
+func (a *AdsKeyword) GetFinalURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.FinalURL
+}
+
+func (a *AdsKeyword) GetGroupID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.GroupID
+}
+
+func (a *AdsKeyword) GetID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ID
+}
+
+func (a *AdsKeyword) GetIsNegative() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.IsNegative
+}
+
+func (a *AdsKeyword) GetMatchType() *AdsKeywordMatchType {
 	if a == nil {
 		return nil
 	}
 	return a.MatchType
+}
+
+func (a *AdsKeyword) GetMetadata() []AdsMetadata {
+	if a == nil {
+		return nil
+	}
+	return a.Metadata
+}
+
+func (a *AdsKeyword) GetOrganizationID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.OrganizationID
+}
+
+func (a *AdsKeyword) GetQualityScore() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.QualityScore
+}
+
+func (a *AdsKeyword) GetRaw() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.Raw
+}
+
+func (a *AdsKeyword) GetStatus() *AdsKeywordStatus {
+	if a == nil {
+		return nil
+	}
+	return a.Status
 }
 
 func (a *AdsKeyword) GetText() string {
@@ -52,4 +312,11 @@ func (a *AdsKeyword) GetText() string {
 		return ""
 	}
 	return a.Text
+}
+
+func (a *AdsKeyword) GetUpdatedAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.UpdatedAt
 }

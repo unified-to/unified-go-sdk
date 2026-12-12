@@ -16,7 +16,7 @@ type AccountingLineitem struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt      *time.Time `json:"created_at,omitempty"`
 	DiscountAmount *float64   `json:"discount_amount,omitempty"`
-	// The exchange rate applied to this line, for multi-currency documents
+	// The exchange rate applied to this line, for multi-currency documents; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
 	ExchangeRate *float64        `json:"exchange_rate,omitempty"`
 	Fees         []AccountingFee `json:"fees,omitempty"`
 	ID           *string         `json:"id,omitempty"`

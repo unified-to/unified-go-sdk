@@ -54,3 +54,7 @@ value := operations.GetAdsGroupQueryParamFieldsID
 | `GetAdsGroupQueryParamFieldsDeliveryGoal`         | delivery_goal                                     |
 | `GetAdsGroupQueryParamFieldsCreativeSizes`        | creative_sizes                                    |
 | `GetAdsGroupQueryParamFieldsConversionTracking`   | conversion_tracking                               |
+| `GetAdsGroupQueryParamFieldsBeneficiaryName`      | beneficiary_name                                  |
+| `GetAdsGroupQueryParamFieldsPayerName`            | payer_name                                        |
+| `GetAdsGroupQueryParamFieldsDestinationType`      | destination_type                                  |
+| `GetAdsGroupQueryParamFieldsFinalURL`             | final_url                                         |

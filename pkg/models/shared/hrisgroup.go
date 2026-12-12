@@ -63,6 +63,7 @@ const (
 	HrisGroupTypeBranch        HrisGroupType = "BRANCH"
 	HrisGroupTypeSubDepartment HrisGroupType = "SUB_DEPARTMENT"
 	HrisGroupTypePayGroup      HrisGroupType = "PAY_GROUP"
+	HrisGroupTypeCostCenter    HrisGroupType = "COST_CENTER"
 )
 
 func (e HrisGroupType) ToPointer() *HrisGroupType {
@@ -80,6 +81,7 @@ func HrisGroupTypeValues() []HrisGroupType {
 		HrisGroupTypeBranch,
 		HrisGroupTypeSubDepartment,
 		HrisGroupTypePayGroup,
+		HrisGroupTypeCostCenter,
 	}
 }
 
@@ -87,7 +89,7 @@ func HrisGroupTypeValues() []HrisGroupType {
 func (e *HrisGroupType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "TEAM", "GROUP", "DEPARTMENT", "DIVISION", "BUSINESS_UNIT", "BRANCH", "SUB_DEPARTMENT", "PAY_GROUP":
+		case "TEAM", "GROUP", "DEPARTMENT", "DIVISION", "BUSINESS_UNIT", "BRANCH", "SUB_DEPARTMENT", "PAY_GROUP", "COST_CENTER":
 			return true
 		}
 	}

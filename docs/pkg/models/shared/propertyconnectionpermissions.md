@@ -310,6 +310,16 @@ custom := shared.PropertyConnectionPermissions("custom_value")
 | `PropertyConnectionPermissionsAdsCreativeWrite`                   | ads_creative_write                                                |
 | `PropertyConnectionPermissionsAdsAssetRead`                       | ads_asset_read                                                    |
 | `PropertyConnectionPermissionsAdsAssetWrite`                      | ads_asset_write                                                   |
+| `PropertyConnectionPermissionsAdsConversionRead`                  | ads_conversion_read                                               |
+| `PropertyConnectionPermissionsAdsConversionWrite`                 | ads_conversion_write                                              |
+| `PropertyConnectionPermissionsAdsConversioneventRead`             | ads_conversionevent_read                                          |
+| `PropertyConnectionPermissionsAdsConversioneventWrite`            | ads_conversionevent_write                                         |
+| `PropertyConnectionPermissionsAdsAudienceRead`                    | ads_audience_read                                                 |
+| `PropertyConnectionPermissionsAdsAudienceWrite`                   | ads_audience_write                                                |
+| `PropertyConnectionPermissionsAdsAudiencememberRead`              | ads_audiencemember_read                                           |
+| `PropertyConnectionPermissionsAdsAudiencememberWrite`             | ads_audiencemember_write                                          |
+| `PropertyConnectionPermissionsAdsKeywordRead`                     | ads_keyword_read                                                  |
+| `PropertyConnectionPermissionsAdsKeywordWrite`                    | ads_keyword_write                                                 |
 | `PropertyConnectionPermissionsAdsInsertionorderRead`              | ads_insertionorder_read                                           |
 | `PropertyConnectionPermissionsAdsInsertionorderWrite`             | ads_insertionorder_write                                          |
 | `PropertyConnectionPermissionsAdsTargetRead`                      | ads_target_read                                                   |

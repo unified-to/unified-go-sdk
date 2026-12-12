@@ -62,8 +62,16 @@ type PropertyWorkspaceIntegrationPatchOverridenScopes struct {
 	AdsAdWrite                         *string `json:"ads_ad_write,omitempty"`
 	AdsAssetRead                       *string `json:"ads_asset_read,omitempty"`
 	AdsAssetWrite                      *string `json:"ads_asset_write,omitempty"`
+	AdsAudienceRead                    *string `json:"ads_audience_read,omitempty"`
+	AdsAudienceWrite                   *string `json:"ads_audience_write,omitempty"`
+	AdsAudiencememberRead              *string `json:"ads_audiencemember_read,omitempty"`
+	AdsAudiencememberWrite             *string `json:"ads_audiencemember_write,omitempty"`
 	AdsCampaignRead                    *string `json:"ads_campaign_read,omitempty"`
 	AdsCampaignWrite                   *string `json:"ads_campaign_write,omitempty"`
+	AdsConversionRead                  *string `json:"ads_conversion_read,omitempty"`
+	AdsConversionWrite                 *string `json:"ads_conversion_write,omitempty"`
+	AdsConversioneventRead             *string `json:"ads_conversionevent_read,omitempty"`
+	AdsConversioneventWrite            *string `json:"ads_conversionevent_write,omitempty"`
 	AdsCreativeRead                    *string `json:"ads_creative_read,omitempty"`
 	AdsCreativeWrite                   *string `json:"ads_creative_write,omitempty"`
 	AdsGroupRead                       *string `json:"ads_group_read,omitempty"`
@@ -71,6 +79,8 @@ type PropertyWorkspaceIntegrationPatchOverridenScopes struct {
 	AdsInsertionorderRead              *string `json:"ads_insertionorder_read,omitempty"`
 	AdsInsertionorderWrite             *string `json:"ads_insertionorder_write,omitempty"`
 	AdsInventoryRead                   *string `json:"ads_inventory_read,omitempty"`
+	AdsKeywordRead                     *string `json:"ads_keyword_read,omitempty"`
+	AdsKeywordWrite                    *string `json:"ads_keyword_write,omitempty"`
 	AdsOrganizationRead                *string `json:"ads_organization_read,omitempty"`
 	AdsOrganizationWrite               *string `json:"ads_organization_write,omitempty"`
 	AdsPromotedRead                    *string `json:"ads_promoted_read,omitempty"`
@@ -924,6 +934,34 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsAssetWrite() *s
 	return p.AdsAssetWrite
 }
 
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsAudienceRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsAudienceRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsAudienceWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsAudienceWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsAudiencememberRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsAudiencememberRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsAudiencememberWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsAudiencememberWrite
+}
+
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsCampaignRead() *string {
 	if p == nil {
 		return nil
@@ -936,6 +974,34 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsCampaignWrite()
 		return nil
 	}
 	return p.AdsCampaignWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsConversionRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsConversionRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsConversionWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsConversionWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsConversioneventRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsConversioneventRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsConversioneventWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsConversioneventWrite
 }
 
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsCreativeRead() *string {
@@ -985,6 +1051,20 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsInventoryRead()
 		return nil
 	}
 	return p.AdsInventoryRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsKeywordRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsKeywordRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsKeywordWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.AdsKeywordWrite
 }
 
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetAdsOrganizationRead() *string {

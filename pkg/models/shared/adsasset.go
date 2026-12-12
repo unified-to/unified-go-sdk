@@ -7,14 +7,98 @@ import (
 	"time"
 )
 
+type PriceQualifier string
+
+const (
+	PriceQualifierFrom    PriceQualifier = "FROM"
+	PriceQualifierUpTo    PriceQualifier = "UP_TO"
+	PriceQualifierAverage PriceQualifier = "AVERAGE"
+)
+
+func (e PriceQualifier) ToPointer() *PriceQualifier {
+	return &e
+}
+
+// PriceQualifierValues returns every known PriceQualifier value in schema order.
+func PriceQualifierValues() []PriceQualifier {
+	return []PriceQualifier{
+		PriceQualifierFrom,
+		PriceQualifierUpTo,
+		PriceQualifierAverage,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PriceQualifier) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "FROM", "UP_TO", "AVERAGE":
+			return true
+		}
+	}
+	return false
+}
+
+type PriceType string
+
+const (
+	PriceTypeBrands            PriceType = "BRANDS"
+	PriceTypeEvents            PriceType = "EVENTS"
+	PriceTypeLocations         PriceType = "LOCATIONS"
+	PriceTypeNeighborhoods     PriceType = "NEIGHBORHOODS"
+	PriceTypeProductCategories PriceType = "PRODUCT_CATEGORIES"
+	PriceTypeProductTiers      PriceType = "PRODUCT_TIERS"
+	PriceTypeServices          PriceType = "SERVICES"
+	PriceTypeServiceCategories PriceType = "SERVICE_CATEGORIES"
+	PriceTypeServiceTiers      PriceType = "SERVICE_TIERS"
+)
+
+func (e PriceType) ToPointer() *PriceType {
+	return &e
+}
+
+// PriceTypeValues returns every known PriceType value in schema order.
+func PriceTypeValues() []PriceType {
+	return []PriceType{
+		PriceTypeBrands,
+		PriceTypeEvents,
+		PriceTypeLocations,
+		PriceTypeNeighborhoods,
+		PriceTypeProductCategories,
+		PriceTypeProductTiers,
+		PriceTypeServices,
+		PriceTypeServiceCategories,
+		PriceTypeServiceTiers,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PriceType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "BRANDS", "EVENTS", "LOCATIONS", "NEIGHBORHOODS", "PRODUCT_CATEGORIES", "PRODUCT_TIERS", "SERVICES", "SERVICE_CATEGORIES", "SERVICE_TIERS":
+			return true
+		}
+	}
+	return false
+}
+
 type AdsAssetType string
 
 const (
-	AdsAssetTypeImage        AdsAssetType = "IMAGE"
-	AdsAssetTypeVideo        AdsAssetType = "VIDEO"
-	AdsAssetTypeYoutubeVideo AdsAssetType = "YOUTUBE_VIDEO"
-	AdsAssetTypeMediaBundle  AdsAssetType = "MEDIA_BUNDLE"
-	AdsAssetTypeText         AdsAssetType = "TEXT"
+	AdsAssetTypeImage             AdsAssetType = "IMAGE"
+	AdsAssetTypeVideo             AdsAssetType = "VIDEO"
+	AdsAssetTypeYoutubeVideo      AdsAssetType = "YOUTUBE_VIDEO"
+	AdsAssetTypeMediaBundle       AdsAssetType = "MEDIA_BUNDLE"
+	AdsAssetTypeText              AdsAssetType = "TEXT"
+	AdsAssetTypeSitelink          AdsAssetType = "SITELINK"
+	AdsAssetTypeCallout           AdsAssetType = "CALLOUT"
+	AdsAssetTypeStructuredSnippet AdsAssetType = "STRUCTURED_SNIPPET"
+	AdsAssetTypeCall              AdsAssetType = "CALL"
+	AdsAssetTypePrice             AdsAssetType = "PRICE"
+	AdsAssetTypePromotion         AdsAssetType = "PROMOTION"
+	AdsAssetTypeLeadForm          AdsAssetType = "LEAD_FORM"
+	AdsAssetTypeLocation          AdsAssetType = "LOCATION"
 )
 
 func (e AdsAssetType) ToPointer() *AdsAssetType {
@@ -29,6 +113,14 @@ func AdsAssetTypeValues() []AdsAssetType {
 		AdsAssetTypeYoutubeVideo,
 		AdsAssetTypeMediaBundle,
 		AdsAssetTypeText,
+		AdsAssetTypeSitelink,
+		AdsAssetTypeCallout,
+		AdsAssetTypeStructuredSnippet,
+		AdsAssetTypeCall,
+		AdsAssetTypePrice,
+		AdsAssetTypePromotion,
+		AdsAssetTypeLeadForm,
+		AdsAssetTypeLocation,
 	}
 }
 
@@ -36,7 +128,7 @@ func AdsAssetTypeValues() []AdsAssetType {
 func (e *AdsAssetType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "IMAGE", "VIDEO", "YOUTUBE_VIDEO", "MEDIA_BUNDLE", "TEXT":
+		case "IMAGE", "VIDEO", "YOUTUBE_VIDEO", "MEDIA_BUNDLE", "TEXT", "SITELINK", "CALLOUT", "STRUCTURED_SNIPPET", "CALL", "PRICE", "PROMOTION", "LEAD_FORM", "LOCATION":
 			return true
 		}
 	}
@@ -44,20 +136,64 @@ func (e *AdsAssetType) IsExact() bool {
 }
 
 type AdsAsset struct {
+	// Campaigns the asset is attached to
+	CampaignIds []string `json:"campaign_ids,omitempty"`
 	// inbound create-only: base64-encoded image/media bytes to upload
 	Content *string `json:"content,omitempty"`
+	// CALL: ISO 3166-1 alpha-2 country of the phone number
+	Country *string `json:"country,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
-	FileSize  *float64   `json:"file_size,omitempty"`
-	Height    *float64   `json:"height,omitempty"`
+	// PRICE, PROMOTION: ISO 4217 currency of the amounts
+	Currency *string `json:"currency,omitempty"`
+	// SITELINK description lines
+	Descriptions []string `json:"descriptions,omitempty"`
+	// Last day the asset may serve (SITELINK, CALLOUT, PROMOTION) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	EndAt    *time.Time `json:"end_at,omitempty"`
+	FileSize *float64   `json:"file_size,omitempty"`
+	// Landing page (SITELINK, PROMOTION)
+	FinalURL *string `json:"final_url,omitempty"`
+	// Ad groups the asset is attached to
+	GroupIds []string `json:"group_ids,omitempty"`
+	Height   *float64 `json:"height,omitempty"`
 	// provider asset resource name/id (e.g. Google Ads customers/{cid}/assets/{id}, TikTok image/video id, DV360 mediaId)
-	ID             *string        `json:"id,omitempty"`
-	Metadata       []AdsMetadata  `json:"metadata,omitempty"`
-	MimeType       *string        `json:"mime_type,omitempty"`
-	Name           *string        `json:"name,omitempty"`
-	OrganizationID *string        `json:"organization_id,omitempty"`
-	Raw            map[string]any `json:"raw,omitempty"`
-	Type           *AdsAssetType  `json:"type,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Attached to the whole account
+	IsOrganizationLevel *bool `json:"is_organization_level,omitempty"`
+	// The discount is "up to" the percent or amount
+	IsPromotionUpTo *bool `json:"is_promotion_up_to,omitempty"`
+	// PRICE, PROMOTION: BCP 47 language tag
+	Language       *string                 `json:"language,omitempty"`
+	Metadata       []AdsMetadata           `json:"metadata,omitempty"`
+	MimeType       *string                 `json:"mime_type,omitempty"`
+	Name           *string                 `json:"name,omitempty"`
+	OrganizationID *string                 `json:"organization_id,omitempty"`
+	PriceOfferings []AdsAssetPriceOffering `json:"price_offerings,omitempty"`
+	PriceQualifier *PriceQualifier         `json:"price_qualifier,omitempty"`
+	PriceType      *PriceType              `json:"price_type,omitempty"`
+	PromotionCode  *string                 `json:"promotion_code,omitempty"`
+	// Money off; set this or promotion_percent_off
+	PromotionDiscountAmount *float64 `json:"promotion_discount_amount,omitempty"`
+	// Minimum order total to qualify
+	PromotionMinOrderAmount *float64 `json:"promotion_min_order_amount,omitempty"`
+	// Platform occasion value (e.g. BLACK_FRIDAY)
+	PromotionOccasion *string `json:"promotion_occasion,omitempty"`
+	// 0-100; set this or promotion_discount_amount
+	PromotionPercentOff *float64 `json:"promotion_percent_off,omitempty"`
+	// What the promotion is for (e.g. "Summer shoes")
+	PromotionTarget *string        `json:"promotion_target,omitempty"`
+	Raw             map[string]any `json:"raw,omitempty"`
+	// STRUCTURED_SNIPPET: header from the platform's predefined list (e.g. Brands, Services)
+	SnippetHeader *string `json:"snippet_header,omitempty"`
+	// STRUCTURED_SNIPPET values
+	SnippetValues []string `json:"snippet_values,omitempty"`
+	// First day the asset may serve (SITELINK, CALLOUT, PROMOTION) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	StartAt *time.Time `json:"start_at,omitempty"`
+	// CALL: phone number
+	Telephone *string `json:"telephone,omitempty"`
+	// TEXT asset text, SITELINK link text, CALLOUT text
+	Text *string       `json:"text,omitempty"`
+	Type *AdsAssetType `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// outbound: public asset URL; inbound (create): source URL to fetch bytes from when content is not supplied
@@ -76,11 +212,25 @@ func (a *AdsAsset) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (a *AdsAsset) GetCampaignIds() []string {
+	if a == nil {
+		return nil
+	}
+	return a.CampaignIds
+}
+
 func (a *AdsAsset) GetContent() *string {
 	if a == nil {
 		return nil
 	}
 	return a.Content
+}
+
+func (a *AdsAsset) GetCountry() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Country
 }
 
 func (a *AdsAsset) GetCreatedAt() *time.Time {
@@ -90,11 +240,46 @@ func (a *AdsAsset) GetCreatedAt() *time.Time {
 	return a.CreatedAt
 }
 
+func (a *AdsAsset) GetCurrency() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Currency
+}
+
+func (a *AdsAsset) GetDescriptions() []string {
+	if a == nil {
+		return nil
+	}
+	return a.Descriptions
+}
+
+func (a *AdsAsset) GetEndAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.EndAt
+}
+
 func (a *AdsAsset) GetFileSize() *float64 {
 	if a == nil {
 		return nil
 	}
 	return a.FileSize
+}
+
+func (a *AdsAsset) GetFinalURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.FinalURL
+}
+
+func (a *AdsAsset) GetGroupIds() []string {
+	if a == nil {
+		return nil
+	}
+	return a.GroupIds
 }
 
 func (a *AdsAsset) GetHeight() *float64 {
@@ -109,6 +294,27 @@ func (a *AdsAsset) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AdsAsset) GetIsOrganizationLevel() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.IsOrganizationLevel
+}
+
+func (a *AdsAsset) GetIsPromotionUpTo() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.IsPromotionUpTo
+}
+
+func (a *AdsAsset) GetLanguage() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Language
 }
 
 func (a *AdsAsset) GetMetadata() []AdsMetadata {
@@ -139,11 +345,109 @@ func (a *AdsAsset) GetOrganizationID() *string {
 	return a.OrganizationID
 }
 
+func (a *AdsAsset) GetPriceOfferings() []AdsAssetPriceOffering {
+	if a == nil {
+		return nil
+	}
+	return a.PriceOfferings
+}
+
+func (a *AdsAsset) GetPriceQualifier() *PriceQualifier {
+	if a == nil {
+		return nil
+	}
+	return a.PriceQualifier
+}
+
+func (a *AdsAsset) GetPriceType() *PriceType {
+	if a == nil {
+		return nil
+	}
+	return a.PriceType
+}
+
+func (a *AdsAsset) GetPromotionCode() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PromotionCode
+}
+
+func (a *AdsAsset) GetPromotionDiscountAmount() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.PromotionDiscountAmount
+}
+
+func (a *AdsAsset) GetPromotionMinOrderAmount() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.PromotionMinOrderAmount
+}
+
+func (a *AdsAsset) GetPromotionOccasion() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PromotionOccasion
+}
+
+func (a *AdsAsset) GetPromotionPercentOff() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.PromotionPercentOff
+}
+
+func (a *AdsAsset) GetPromotionTarget() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PromotionTarget
+}
+
 func (a *AdsAsset) GetRaw() map[string]any {
 	if a == nil {
 		return nil
 	}
 	return a.Raw
+}
+
+func (a *AdsAsset) GetSnippetHeader() *string {
+	if a == nil {
+		return nil
+	}
+	return a.SnippetHeader
+}
+
+func (a *AdsAsset) GetSnippetValues() []string {
+	if a == nil {
+		return nil
+	}
+	return a.SnippetValues
+}
+
+func (a *AdsAsset) GetStartAt() *time.Time {
+	if a == nil {
+		return nil
+	}
+	return a.StartAt
+}
+
+func (a *AdsAsset) GetTelephone() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Telephone
+}
+
+func (a *AdsAsset) GetText() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Text
 }
 
 func (a *AdsAsset) GetType() *AdsAssetType {

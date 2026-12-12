@@ -30,4 +30,5 @@ value := operations.ListHrisJobsQueryParamFieldsID
 | `ListHrisJobsQueryParamFieldsUsers`          | users                                        |
 | `ListHrisJobsQueryParamFieldsCompensation`   | compensation                                 |
 | `ListHrisJobsQueryParamFieldsMetadata`       | metadata                                     |
+| `ListHrisJobsQueryParamFieldsJobLevel`       | job_level                                    |
 | `ListHrisJobsQueryParamFieldsRaw`            | raw                                          |

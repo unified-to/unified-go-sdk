@@ -16,9 +16,18 @@ custom := shared.PropertyAdsReportMetricsGroupBidStrategyType("custom_value")
 
 ## Values
 
-| Name                                                             | Value                                                            |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `PropertyAdsReportMetricsGroupBidStrategyTypeFixedBid`           | FIXED_BID                                                        |
-| `PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeSpend`      | MAXIMIZE_SPEND                                                   |
-| `PropertyAdsReportMetricsGroupBidStrategyTypePerformanceGoal`    | PERFORMANCE_GOAL                                                 |
-| `PropertyAdsReportMetricsGroupBidStrategyTypeYoutubeAndPartners` | YOUTUBE_AND_PARTNERS                                             |
+| Name                                                                  | Value                                                                 |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeFixedBid`                | FIXED_BID                                                             |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeSpend`           | MAXIMIZE_SPEND                                                        |
+| `PropertyAdsReportMetricsGroupBidStrategyTypePerformanceGoal`         | PERFORMANCE_GOAL                                                      |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeYoutubeAndPartners`      | YOUTUBE_AND_PARTNERS                                                  |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeManualCpc`               | MANUAL_CPC                                                            |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeManualCpm`               | MANUAL_CPM                                                            |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeManualCpv`               | MANUAL_CPV                                                            |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeClicks`          | MAXIMIZE_CLICKS                                                       |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeConversions`     | MAXIMIZE_CONVERSIONS                                                  |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeConversionValue` | MAXIMIZE_CONVERSION_VALUE                                             |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeTargetCpa`               | TARGET_CPA                                                            |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeTargetRoas`              | TARGET_ROAS                                                           |
+| `PropertyAdsReportMetricsGroupBidStrategyTypeTargetImpressionShare`   | TARGET_IMPRESSION_SHARE                                               |

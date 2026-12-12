@@ -138,7 +138,7 @@ type PaymentPayment struct {
 	Currency  *string    `default:"USD" json:"currency"`
 	// POS terminal/register/device (hr device)
 	DeviceID *string `json:"device_id,omitempty"`
-	// Exchange rate to the base/home currency at the payment date
+	// Exchange rate to the base/home currency at the payment date; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
 	ExchangeRate *float64 `json:"exchange_rate,omitempty"`
 	// processing/processor fee
 	FeeAmount *float64 `json:"fee_amount,omitempty"`

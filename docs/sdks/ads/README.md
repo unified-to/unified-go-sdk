@@ -6,49 +6,71 @@
 
 * [CreateAdsAd](#createadsad) - Create an ad
 * [CreateAdsAsset](#createadsasset) - Create an asset
+* [CreateAdsAudience](#createadsaudience) - Create an audience
+* [CreateAdsAudiencemember](#createadsaudiencemember) - Create an audiencemember
 * [CreateAdsCampaign](#createadscampaign) - Create a campaign
+* [CreateAdsConversion](#createadsconversion) - Create a conversion
+* [CreateAdsConversionevent](#createadsconversionevent) - Create a conversionevent
 * [CreateAdsCreative](#createadscreative) - Create a creative
 * [CreateAdsGroup](#createadsgroup) - Create a group
 * [CreateAdsInsertionorder](#createadsinsertionorder) - Create an insertionorder
+* [CreateAdsKeyword](#createadskeyword) - Create a keyword
 * [CreateAdsOrganization](#createadsorganization) - Create an organization
 * [GetAdsAd](#getadsad) - Retrieve an ad
 * [GetAdsAsset](#getadsasset) - Retrieve an asset
+* [GetAdsAudience](#getadsaudience) - Retrieve an audience
 * [GetAdsCampaign](#getadscampaign) - Retrieve a campaign
+* [GetAdsConversion](#getadsconversion) - Retrieve a conversion
 * [GetAdsCreative](#getadscreative) - Retrieve a creative
 * [GetAdsGroup](#getadsgroup) - Retrieve a group
 * [GetAdsInsertionorder](#getadsinsertionorder) - Retrieve an insertionorder
 * [GetAdsInventory](#getadsinventory) - Retrieve an inventory
+* [GetAdsKeyword](#getadskeyword) - Retrieve a keyword
 * [GetAdsOrganization](#getadsorganization) - Retrieve an organization
 * [GetAdsPromoted](#getadspromoted) - Retrieve a promoted
 * [GetAdsTarget](#getadstarget) - Retrieve a target
 * [ListAdsAds](#listadsads) - List all ads
 * [ListAdsAssets](#listadsassets) - List all assets
+* [ListAdsAudiences](#listadsaudiences) - List all audiences
 * [ListAdsCampaigns](#listadscampaigns) - List all campaigns
+* [ListAdsConversions](#listadsconversions) - List all conversions
 * [ListAdsCreatives](#listadscreatives) - List all creatives
 * [ListAdsGroups](#listadsgroups) - List all groups
 * [ListAdsInsertionorders](#listadsinsertionorders) - List all insertionorders
 * [ListAdsInventories](#listadsinventories) - List all inventories
+* [ListAdsKeywords](#listadskeywords) - List all keywords
 * [ListAdsOrganizations](#listadsorganizations) - List all organizations
 * [ListAdsPromoteds](#listadspromoteds) - List all promoteds
 * [ListAdsReports](#listadsreports) - List all reports
 * [ListAdsTargets](#listadstargets) - List all targets
 * [PatchAdsAd](#patchadsad) - Update an ad
+* [PatchAdsAsset](#patchadsasset) - Update an asset
+* [PatchAdsAudience](#patchadsaudience) - Update an audience
 * [PatchAdsCampaign](#patchadscampaign) - Update a campaign
+* [PatchAdsConversion](#patchadsconversion) - Update a conversion
 * [PatchAdsCreative](#patchadscreative) - Update a creative
 * [PatchAdsGroup](#patchadsgroup) - Update a group
 * [PatchAdsInsertionorder](#patchadsinsertionorder) - Update an insertionorder
+* [PatchAdsKeyword](#patchadskeyword) - Update a keyword
 * [PatchAdsOrganization](#patchadsorganization) - Update an organization
 * [RemoveAdsAd](#removeadsad) - Remove an ad
+* [RemoveAdsAudience](#removeadsaudience) - Remove an audience
 * [RemoveAdsCampaign](#removeadscampaign) - Remove a campaign
+* [RemoveAdsConversion](#removeadsconversion) - Remove a conversion
 * [RemoveAdsCreative](#removeadscreative) - Remove a creative
 * [RemoveAdsGroup](#removeadsgroup) - Remove a group
 * [RemoveAdsInsertionorder](#removeadsinsertionorder) - Remove an insertionorder
+* [RemoveAdsKeyword](#removeadskeyword) - Remove a keyword
 * [RemoveAdsOrganization](#removeadsorganization) - Remove an organization
 * [UpdateAdsAd](#updateadsad) - Update an ad
+* [UpdateAdsAsset](#updateadsasset) - Update an asset
+* [UpdateAdsAudience](#updateadsaudience) - Update an audience
 * [UpdateAdsCampaign](#updateadscampaign) - Update a campaign
+* [UpdateAdsConversion](#updateadsconversion) - Update a conversion
 * [UpdateAdsCreative](#updateadscreative) - Update a creative
 * [UpdateAdsGroup](#updateadsgroup) - Update a group
 * [UpdateAdsInsertionorder](#updateadsinsertionorder) - Update an insertionorder
+* [UpdateAdsKeyword](#updateadskeyword) - Update a keyword
 * [UpdateAdsOrganization](#updateadsorganization) - Update an organization
 
 ## CreateAdsAd
@@ -85,12 +107,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-11-08T03:38:20.978Z"),
             CreativeAssetURL: unifiedgosdk.Pointer("https://picsum.photos/seed/RjqoANMizQ/2569/2440"),
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
+            EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("df473df4-a4bf-48ad-9a74-eba4347b96a1"),
+            ID: unifiedgosdk.Pointer("34d1599c-bdef-4537-b224-813ad3378e72"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-09T08:53:54.987Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-09T18:15:38.744Z"),
         },
         ConnectionID: "<id>",
     })
@@ -150,15 +173,18 @@ func main() {
     res, err := s.Ads.CreateAdsAsset(ctx, operations.CreateAdsAssetRequest{
         AdsAsset: shared.AdsAsset{
             CreatedAt: types.MustNewTimeFromString("2020-03-27T20:14:38.603Z"),
-            Height: unifiedgosdk.Pointer[float64](400.0),
-            ID: unifiedgosdk.Pointer("84a0e527-8873-4a91-9a4d-32e331a957af"),
+            Descriptions: []string{
+                "incidunt terga nobis",
+                "talus coma alienus",
+            },
+            FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
+            ID: unifiedgosdk.Pointer("30115d77-04de-4250-9951-9676317c1a19"),
+            IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
-            MimeType: unifiedgosdk.Pointer("IMAGE_PNG"),
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
-            Type: shared.AdsAssetTypeImage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-09T15:56:09.831Z"),
-            URL: unifiedgosdk.Pointer("https://soulful-mom.net"),
-            Width: unifiedgosdk.Pointer[float64](600.0),
+            Text: unifiedgosdk.Pointer("Shop now"),
+            Type: shared.AdsAssetTypeSitelink.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T05:48:59.315Z"),
         },
         ConnectionID: "<id>",
     })
@@ -182,6 +208,149 @@ func main() {
 ### Response
 
 **[*operations.CreateAdsAssetResponse](../../pkg/models/operations/createadsassetresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## CreateAdsAudience
+
+Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAdsAudience" method="post" path="/ads/{connection_id}/audience" example="ads_audience" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.CreateAdsAudience(ctx, operations.CreateAdsAudienceRequest{
+        AdsAudience: shared.AdsAudience{
+            CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
+            ID: unifiedgosdk.Pointer("bf50701f-7844-44bd-9cd8-5e6ed8725517"),
+            IsReadOnly: unifiedgosdk.Pointer(false),
+            MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
+            MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Customers"),
+            Size: unifiedgosdk.Pointer[float64](352652.0),
+            Status: shared.AdsAudienceStatusActive.ToPointer(),
+            Type: shared.AdsAudienceTypeLookalike.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-18T22:45:56.516Z"),
+        },
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAudience != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `request`                                                                                      | [operations.CreateAdsAudienceRequest](../../pkg/models/operations/createadsaudiencerequest.md) | :heavy_check_mark:                                                                             | The request object to use for the request.                                                     |
+| `opts`                                                                                         | [][operations.Option](../../pkg/models/operations/option.md)                                   | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.CreateAdsAudienceResponse](../../pkg/models/operations/createadsaudienceresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## CreateAdsAudiencemember
+
+Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Returns the created AdsAudiencemember.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAdsAudiencemember" method="post" path="/ads/{connection_id}/audiencemember" example="ads_audiencemember" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.CreateAdsAudiencemember(ctx, operations.CreateAdsAudiencememberRequest{
+        AdsAudiencemember: shared.AdsAudiencemember{
+            Action: shared.ActionAdd.ToPointer(),
+            AdPersonalizationConsent: shared.AdPersonalizationConsentGranted.ToPointer(),
+            AdUserDataConsent: shared.AdUserDataConsentGranted.ToPointer(),
+            CompanyName: unifiedgosdk.Pointer("Crist, Moen and Shanahan"),
+            Country: unifiedgosdk.Pointer("US"),
+            CreatedAt: types.MustNewTimeFromString("2021-05-06T13:32:24.653Z"),
+            Emails: []string{
+                "Dolly.Johnson30@gmail.com",
+            },
+            FirstName: unifiedgosdk.Pointer("Amber"),
+            ID: unifiedgosdk.Pointer("c3707ad2-093d-42c4-8128-74269d38841e"),
+            JobTitle: unifiedgosdk.Pointer("Chief Assurance Administrator"),
+            LastName: unifiedgosdk.Pointer("O'Reilly"),
+            Metadata: []shared.AdsMetadata{},
+            PostalCode: unifiedgosdk.Pointer("92677"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-06T05:24:24.416Z"),
+        },
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAudiencemember != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |
+| `request`                                                                                                  | [operations.CreateAdsAudiencememberRequest](../../pkg/models/operations/createadsaudiencememberrequest.md) | :heavy_check_mark:                                                                                         | The request object to use for the request.                                                                 |
+| `opts`                                                                                                     | [][operations.Option](../../pkg/models/operations/option.md)                                               | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |
+
+### Response
+
+**[*operations.CreateAdsAudiencememberResponse](../../pkg/models/operations/createadsaudiencememberresponse.md), error**
 
 ### Errors
 
@@ -222,19 +391,19 @@ func main() {
             Category: unifiedgosdk.Pointer("CREDIT"),
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            EffectiveStatus: shared.EffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-05T23:01:49.184Z"),
-            ID: unifiedgosdk.Pointer("f491a604-b941-4dbc-9586-c1b442386ea2"),
+            EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
+            EndAt: types.MustNewTimeFromString("2025-07-06T14:46:25.723Z"),
+            ID: unifiedgosdk.Pointer("8c09213e-1575-4343-88bd-86d2442d4767"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T09:10:44.720Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T10:02:53.138Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-12T08:27:59.328Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-13T03:15:47.375Z"),
         },
         ConnectionID: "<id>",
     })
@@ -258,6 +427,168 @@ func main() {
 ### Response
 
 **[*operations.CreateAdsCampaignResponse](../../pkg/models/operations/createadscampaignresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## CreateAdsConversion
+
+Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAdsConversion" method="post" path="/ads/{connection_id}/conversion" example="ads_conversion" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.CreateAdsConversion(ctx, operations.CreateAdsConversionRequest{
+        AdsConversion: shared.AdsConversion{
+            Category: shared.AdsConversionCategoryDownload.ToPointer(),
+            CountType: shared.CountTypeOne.ToPointer(),
+            CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
+            Currency: unifiedgosdk.Pointer("USD"),
+            DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
+            ID: unifiedgosdk.Pointer("28366d30-bb36-4633-992d-a3cd2f813c43"),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Phone call"),
+            PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
+            PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
+            Status: shared.AdsConversionStatusActive.ToPointer(),
+            Type: shared.AdsConversionTypeOther.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-18T01:09:56.093Z"),
+            URLRules: []shared.AdsConversionURLRule{
+                shared.AdsConversionURLRule{
+                    MatchType: shared.MatchTypeContains,
+                    Value: "thank-you",
+                },
+            },
+        },
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsConversion != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `request`                                                                                          | [operations.CreateAdsConversionRequest](../../pkg/models/operations/createadsconversionrequest.md) | :heavy_check_mark:                                                                                 | The request object to use for the request.                                                         |
+| `opts`                                                                                             | [][operations.Option](../../pkg/models/operations/option.md)                                       | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.CreateAdsConversionResponse](../../pkg/models/operations/createadsconversionresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## CreateAdsConversionevent
+
+Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAdsConversionevent" method="post" path="/ads/{connection_id}/conversionevent" example="ads_conversionevent" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.CreateAdsConversionevent(ctx, operations.CreateAdsConversioneventRequest{
+        AdsConversionevent: shared.AdsConversionevent{
+            AdUserDataConsent: shared.AdsConversioneventAdUserDataConsentGranted.ToPointer(),
+            Category: shared.AdsConversioneventCategoryPurchase.ToPointer(),
+            ClickIdentifier: unifiedgosdk.Pointer("zP0SnlEAm31SxzqDwKN64seOZNbVauqmHxJ92aed"),
+            ClickIdentifierType: shared.ClickIdentifierTypeGclid.ToPointer(),
+            CreatedAt: types.MustNewTimeFromString("2022-10-25T23:05:38.574Z"),
+            Currency: unifiedgosdk.Pointer("USD"),
+            Emails: []string{
+                "Giuseppe71@gmail.com",
+            },
+            EventIdentifier: unifiedgosdk.Pointer("43af85e4-db0e-4351-968f-8df92f480f7e"),
+            ID: unifiedgosdk.Pointer("6521cea2-eb41-4bef-8379-da9c8cad406a"),
+            Items: []shared.AdsConversioneventItem{
+                shared.AdsConversioneventItem{
+                    Identifier: "uVc1e9Ay",
+                    PriceAmount: unifiedgosdk.Pointer[float64](59.20555452397093),
+                    Quantity: unifiedgosdk.Pointer[float64](1.0),
+                },
+            },
+            Metadata: []shared.AdsMetadata{},
+            OccurredAt: types.MustNewTimeFromString("2022-10-25T23:05:38.574Z"),
+            OrderIdentifier: unifiedgosdk.Pointer("mkjGTPiZL0HX"),
+            Source: shared.SourceWebsite.ToPointer(),
+            SourceURL: unifiedgosdk.Pointer("https://circular-mixture.name/"),
+            Type: shared.AdsConversioneventTypeConversion.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-13T06:17:39.087Z"),
+            UserAgent: unifiedgosdk.Pointer("Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)"),
+            ValueAmount: unifiedgosdk.Pointer[float64](23.588218060322106),
+        },
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsConversionevent != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                    | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                                        | :heavy_check_mark:                                                                                           | The context to use for the request.                                                                          |
+| `request`                                                                                                    | [operations.CreateAdsConversioneventRequest](../../pkg/models/operations/createadsconversioneventrequest.md) | :heavy_check_mark:                                                                                           | The request object to use for the request.                                                                   |
+| `opts`                                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                           | The options for this request.                                                                                |
+
+### Response
+
+**[*operations.CreateAdsConversioneventResponse](../../pkg/models/operations/createadsconversioneventresponse.md), error**
 
 ### Errors
 
@@ -294,7 +625,7 @@ func main() {
     res, err := s.Ads.CreateAdsCreative(ctx, operations.CreateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("bf528396-3bad-45d9-a3bc-ac15fa09e77f"),
+            ID: unifiedgosdk.Pointer("956f89f5-3e10-4ae6-a31d-4559b44330e2"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -303,7 +634,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T03:32:11.019Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-08T08:12:37.563Z"),
         },
         ConnectionID: "<id>",
     })
@@ -362,21 +693,23 @@ func main() {
 
     res, err := s.Ads.CreateAdsGroup(ctx, operations.CreateAdsGroupRequest{
         AdsGroup: shared.AdsGroup{
+            BeneficiaryName: unifiedgosdk.Pointer("Wiza, Pollich-Wiegand and Frami"),
             BidAmount: unifiedgosdk.Pointer[float64](26.16030164062977),
             BudgetAmount: unifiedgosdk.Pointer[float64](5099.175239447504),
             BudgetPeriod: shared.AdsGroupBudgetPeriodMonthly.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-12T18:25:07.217Z"),
-            ID: unifiedgosdk.Pointer("1c05d38d-f49e-4ce4-998e-dadc9d0da065"),
+            EndAt: types.MustNewTimeFromString("2026-08-13T16:20:15.904Z"),
+            FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
+            ID: unifiedgosdk.Pointer("6f477cd6-2500-4658-a446-fa0c1981f0d6"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-23T17:24:33.434Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-24T13:51:39.561Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-30T15:26:03.017Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-30T23:04:13.286Z"),
         },
         ConnectionID: "<id>",
     })
@@ -436,11 +769,11 @@ func main() {
     res, err := s.Ads.CreateAdsInsertionorder(ctx, operations.CreateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("14a287a6-cc8a-4341-a374-d8ea281dac64"),
+            ID: unifiedgosdk.Pointer("333e2a07-4164-4f49-a8c9-261ebd7caf70"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:01:32.261Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:14:10.677Z"),
         },
         ConnectionID: "<id>",
     })
@@ -464,6 +797,76 @@ func main() {
 ### Response
 
 **[*operations.CreateAdsInsertionorderResponse](../../pkg/models/operations/createadsinsertionorderresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## CreateAdsKeyword
+
+Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAdsKeyword" method="post" path="/ads/{connection_id}/keyword" example="ads_keyword" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.CreateAdsKeyword(ctx, operations.CreateAdsKeywordRequest{
+        AdsKeyword: shared.AdsKeyword{
+            ApprovalStatus: shared.AdsKeywordApprovalStatusApprovedLimited.ToPointer(),
+            BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
+            CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
+            FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
+            ID: unifiedgosdk.Pointer("39d6713c-fc0a-4e0a-9b5a-521e6977326c"),
+            IsNegative: unifiedgosdk.Pointer(false),
+            MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
+            Metadata: []shared.AdsMetadata{},
+            QualityScore: unifiedgosdk.Pointer[float64](10.0),
+            Status: shared.AdsKeywordStatusPaused.ToPointer(),
+            Text: "trail running shoes",
+            UpdatedAt: types.MustNewTimeFromString("2020-12-15T11:16:08.144Z"),
+        },
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsKeyword != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.CreateAdsKeywordRequest](../../pkg/models/operations/createadskeywordrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                 | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.CreateAdsKeywordResponse](../../pkg/models/operations/createadskeywordresponse.md), error**
 
 ### Errors
 
@@ -502,13 +905,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("0bd82294-a863-4df0-b325-8df29f9e0cc2"),
+            ID: unifiedgosdk.Pointer("87ee0b82-dd09-4d67-8047-396305d56a80"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-14T12:43:02.794Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-15T09:36:04.868Z"),
         },
         ConnectionID: "<id>",
     })
@@ -649,6 +1052,61 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## GetAdsAudience
+
+Retrieves a single AdsAudience by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getAdsAudience" method="get" path="/ads/{connection_id}/audience/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.GetAdsAudience(ctx, operations.GetAdsAudienceRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAudience != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
+| `request`                                                                                | [operations.GetAdsAudienceRequest](../../pkg/models/operations/getadsaudiencerequest.md) | :heavy_check_mark:                                                                       | The request object to use for the request.                                               |
+| `opts`                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                             | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
+
+### Response
+
+**[*operations.GetAdsAudienceResponse](../../pkg/models/operations/getadsaudienceresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## GetAdsCampaign
 
 Retrieves a single AdsCampaign by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
@@ -697,6 +1155,61 @@ func main() {
 ### Response
 
 **[*operations.GetAdsCampaignResponse](../../pkg/models/operations/getadscampaignresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## GetAdsConversion
+
+Retrieves a single AdsConversion by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getAdsConversion" method="get" path="/ads/{connection_id}/conversion/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.GetAdsConversion(ctx, operations.GetAdsConversionRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsConversion != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.GetAdsConversionRequest](../../pkg/models/operations/getadsconversionrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                 | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.GetAdsConversionResponse](../../pkg/models/operations/getadsconversionresponse.md), error**
 
 ### Errors
 
@@ -917,6 +1430,61 @@ func main() {
 ### Response
 
 **[*operations.GetAdsInventoryResponse](../../pkg/models/operations/getadsinventoryresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## GetAdsKeyword
+
+Retrieves a single AdsKeyword by its `id`. Obtain `id` values from the corresponding list endpoint. Use `fields` to return only the fields you need.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getAdsKeyword" method="get" path="/ads/{connection_id}/keyword/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.GetAdsKeyword(ctx, operations.GetAdsKeywordRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsKeyword != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | :heavy_check_mark:                                                                     | The context to use for the request.                                                    |
+| `request`                                                                              | [operations.GetAdsKeywordRequest](../../pkg/models/operations/getadskeywordrequest.md) | :heavy_check_mark:                                                                     | The request object to use for the request.                                             |
+| `opts`                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                           | :heavy_minus_sign:                                                                     | The options for this request.                                                          |
+
+### Response
+
+**[*operations.GetAdsKeywordResponse](../../pkg/models/operations/getadskeywordresponse.md), error**
 
 ### Errors
 
@@ -1197,6 +1765,60 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## ListAdsAudiences
+
+Returns a list of AdsAudiences. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listAdsAudiences" method="get" path="/ads/{connection_id}/audience" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.ListAdsAudiences(ctx, operations.ListAdsAudiencesRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAudiences != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.ListAdsAudiencesRequest](../../pkg/models/operations/listadsaudiencesrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                 | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.ListAdsAudiencesResponse](../../pkg/models/operations/listadsaudiencesresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## ListAdsCampaigns
 
 Returns a list of AdsCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
@@ -1244,6 +1866,60 @@ func main() {
 ### Response
 
 **[*operations.ListAdsCampaignsResponse](../../pkg/models/operations/listadscampaignsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ListAdsConversions
+
+Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listAdsConversions" method="get" path="/ads/{connection_id}/conversion" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.ListAdsConversions(ctx, operations.ListAdsConversionsRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsConversions != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `request`                                                                                        | [operations.ListAdsConversionsRequest](../../pkg/models/operations/listadsconversionsrequest.md) | :heavy_check_mark:                                                                               | The request object to use for the request.                                                       |
+| `opts`                                                                                           | [][operations.Option](../../pkg/models/operations/option.md)                                     | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.ListAdsConversionsResponse](../../pkg/models/operations/listadsconversionsresponse.md), error**
 
 ### Errors
 
@@ -1460,6 +2136,60 @@ func main() {
 ### Response
 
 **[*operations.ListAdsInventoriesResponse](../../pkg/models/operations/listadsinventoriesresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## ListAdsKeywords
+
+Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listAdsKeywords" method="get" path="/ads/{connection_id}/keyword" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.ListAdsKeywords(ctx, operations.ListAdsKeywordsRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsKeywords != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `request`                                                                                  | [operations.ListAdsKeywordsRequest](../../pkg/models/operations/listadskeywordsrequest.md) | :heavy_check_mark:                                                                         | The request object to use for the request.                                                 |
+| `opts`                                                                                     | [][operations.Option](../../pkg/models/operations/option.md)                               | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+
+### Response
+
+**[*operations.ListAdsKeywordsResponse](../../pkg/models/operations/listadskeywordsresponse.md), error**
 
 ### Errors
 
@@ -1717,12 +2447,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-11-08T03:38:20.978Z"),
             CreativeAssetURL: unifiedgosdk.Pointer("https://picsum.photos/seed/RjqoANMizQ/2569/2440"),
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
+            EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("2dde4232-4c3f-4c5c-ac36-133a540dd0dc"),
+            ID: unifiedgosdk.Pointer("ff224003-6ec8-40ce-82d5-a9f21fb3f77f"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-09T08:53:54.993Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-09T18:15:38.749Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1747,6 +2478,148 @@ func main() {
 ### Response
 
 **[*operations.PatchAdsAdResponse](../../pkg/models/operations/patchadsadresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## PatchAdsAsset
+
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patchAdsAsset" method="patch" path="/ads/{connection_id}/asset/{id}" example="ads_asset" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.PatchAdsAsset(ctx, operations.PatchAdsAssetRequest{
+        AdsAsset: shared.AdsAsset{
+            CreatedAt: types.MustNewTimeFromString("2020-03-27T20:14:38.603Z"),
+            Descriptions: []string{
+                "incidunt terga nobis",
+                "talus coma alienus",
+            },
+            FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
+            ID: unifiedgosdk.Pointer("ae1c636f-cb30-4a37-9446-dd3f641b9048"),
+            IsOrganizationLevel: unifiedgosdk.Pointer(false),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Gibson and Sons"),
+            Text: unifiedgosdk.Pointer("Shop now"),
+            Type: shared.AdsAssetTypeSitelink.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T05:48:59.315Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAsset != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | :heavy_check_mark:                                                                     | The context to use for the request.                                                    |
+| `request`                                                                              | [operations.PatchAdsAssetRequest](../../pkg/models/operations/patchadsassetrequest.md) | :heavy_check_mark:                                                                     | The request object to use for the request.                                             |
+| `opts`                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                           | :heavy_minus_sign:                                                                     | The options for this request.                                                          |
+
+### Response
+
+**[*operations.PatchAdsAssetResponse](../../pkg/models/operations/patchadsassetresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## PatchAdsAudience
+
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patchAdsAudience" method="patch" path="/ads/{connection_id}/audience/{id}" example="ads_audience" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.PatchAdsAudience(ctx, operations.PatchAdsAudienceRequest{
+        AdsAudience: shared.AdsAudience{
+            CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
+            ID: unifiedgosdk.Pointer("25f085c7-182b-478c-93a1-1a8c2fa28bf7"),
+            IsReadOnly: unifiedgosdk.Pointer(false),
+            MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
+            MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Customers"),
+            Size: unifiedgosdk.Pointer[float64](352652.0),
+            Status: shared.AdsAudienceStatusActive.ToPointer(),
+            Type: shared.AdsAudienceTypeLookalike.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-18T22:45:56.528Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAudience != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.PatchAdsAudienceRequest](../../pkg/models/operations/patchadsaudiencerequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                 | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.PatchAdsAudienceResponse](../../pkg/models/operations/patchadsaudienceresponse.md), error**
 
 ### Errors
 
@@ -1787,19 +2660,19 @@ func main() {
             Category: unifiedgosdk.Pointer("CREDIT"),
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            EffectiveStatus: shared.EffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-05T23:01:49.229Z"),
-            ID: unifiedgosdk.Pointer("f410e076-6927-4412-8c54-955c2a8da7c3"),
+            EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
+            EndAt: types.MustNewTimeFromString("2025-07-06T14:46:25.758Z"),
+            ID: unifiedgosdk.Pointer("c4eb01c1-af3d-44fe-8458-2c5b1a0896d7"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T09:10:44.722Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T10:02:53.140Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-12T08:27:59.383Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-13T03:15:47.417Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1824,6 +2697,84 @@ func main() {
 ### Response
 
 **[*operations.PatchAdsCampaignResponse](../../pkg/models/operations/patchadscampaignresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## PatchAdsConversion
+
+Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patchAdsConversion" method="patch" path="/ads/{connection_id}/conversion/{id}" example="ads_conversion" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.PatchAdsConversion(ctx, operations.PatchAdsConversionRequest{
+        AdsConversion: shared.AdsConversion{
+            Category: shared.AdsConversionCategoryDownload.ToPointer(),
+            CountType: shared.CountTypeOne.ToPointer(),
+            CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
+            Currency: unifiedgosdk.Pointer("USD"),
+            DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
+            ID: unifiedgosdk.Pointer("70f12c11-208d-4b43-92d0-9ce8ccb0996e"),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Phone call"),
+            PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
+            PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
+            Status: shared.AdsConversionStatusActive.ToPointer(),
+            Type: shared.AdsConversionTypeOther.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-18T01:09:56.098Z"),
+            URLRules: []shared.AdsConversionURLRule{
+                shared.AdsConversionURLRule{
+                    MatchType: shared.MatchTypeContains,
+                    Value: "thank-you",
+                },
+            },
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsConversion != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `request`                                                                                        | [operations.PatchAdsConversionRequest](../../pkg/models/operations/patchadsconversionrequest.md) | :heavy_check_mark:                                                                               | The request object to use for the request.                                                       |
+| `opts`                                                                                           | [][operations.Option](../../pkg/models/operations/option.md)                                     | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.PatchAdsConversionResponse](../../pkg/models/operations/patchadsconversionresponse.md), error**
 
 ### Errors
 
@@ -1860,7 +2811,7 @@ func main() {
     res, err := s.Ads.PatchAdsCreative(ctx, operations.PatchAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("dcb81de2-0626-4663-a476-1f5f14b8caab"),
+            ID: unifiedgosdk.Pointer("6f687f12-34c1-4a75-94cb-c873efcd3f93"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -1869,7 +2820,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T03:32:11.022Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-08T08:12:37.566Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1929,21 +2880,23 @@ func main() {
 
     res, err := s.Ads.PatchAdsGroup(ctx, operations.PatchAdsGroupRequest{
         AdsGroup: shared.AdsGroup{
+            BeneficiaryName: unifiedgosdk.Pointer("Wiza, Pollich-Wiegand and Frami"),
             BidAmount: unifiedgosdk.Pointer[float64](26.16030164062977),
             BudgetAmount: unifiedgosdk.Pointer[float64](5099.175239447504),
             BudgetPeriod: shared.AdsGroupBudgetPeriodMonthly.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-12T18:25:07.295Z"),
-            ID: unifiedgosdk.Pointer("4fade107-5971-4553-9684-7b05e410d852"),
+            EndAt: types.MustNewTimeFromString("2026-08-13T16:20:15.958Z"),
+            FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
+            ID: unifiedgosdk.Pointer("999559e1-9b83-487d-9b6a-82acfddf50a5"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-23T17:24:33.506Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-24T13:51:39.612Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-30T15:26:03.044Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-30T23:04:13.305Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2004,11 +2957,11 @@ func main() {
     res, err := s.Ads.PatchAdsInsertionorder(ctx, operations.PatchAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("d5829b86-52d4-409f-a0a5-7460aa6a0d5b"),
+            ID: unifiedgosdk.Pointer("af08f3b5-0514-43e2-9a50-6b97bcbc1c92"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:01:32.261Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:14:10.677Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2033,6 +2986,77 @@ func main() {
 ### Response
 
 **[*operations.PatchAdsInsertionorderResponse](../../pkg/models/operations/patchadsinsertionorderresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## PatchAdsKeyword
+
+Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patchAdsKeyword" method="patch" path="/ads/{connection_id}/keyword/{id}" example="ads_keyword" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.PatchAdsKeyword(ctx, operations.PatchAdsKeywordRequest{
+        AdsKeywordPatch: shared.AdsKeywordPatch{
+            ApprovalStatus: shared.AdsKeywordPatchApprovalStatusApprovedLimited.ToPointer(),
+            BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
+            CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
+            FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
+            ID: unifiedgosdk.Pointer("2854cd07-be1b-4f94-8b83-bdd4d5dcebc6"),
+            IsNegative: unifiedgosdk.Pointer(false),
+            MatchType: shared.AdsKeywordPatchMatchTypePhrase.ToPointer(),
+            Metadata: []shared.AdsMetadata{},
+            QualityScore: unifiedgosdk.Pointer[float64](10.0),
+            Status: shared.AdsKeywordPatchStatusPaused.ToPointer(),
+            Text: unifiedgosdk.Pointer("trail running shoes"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-15T11:16:08.146Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsKeyword != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `request`                                                                                  | [operations.PatchAdsKeywordRequest](../../pkg/models/operations/patchadskeywordrequest.md) | :heavy_check_mark:                                                                         | The request object to use for the request.                                                 |
+| `opts`                                                                                     | [][operations.Option](../../pkg/models/operations/option.md)                               | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+
+### Response
+
+**[*operations.PatchAdsKeywordResponse](../../pkg/models/operations/patchadskeywordresponse.md), error**
 
 ### Errors
 
@@ -2071,13 +3095,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3fde8ba0-3e03-4d48-806e-cbd167e45fad"),
+            ID: unifiedgosdk.Pointer("9114ee76-9d92-4f27-bb53-ee36c821f8fd"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-14T12:43:02.800Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-15T09:36:04.870Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2164,6 +3188,61 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## RemoveAdsAudience
+
+Deletes the AdsAudience identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="removeAdsAudience" method="delete" path="/ads/{connection_id}/audience/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.RemoveAdsAudience(ctx, operations.RemoveAdsAudienceRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `request`                                                                                      | [operations.RemoveAdsAudienceRequest](../../pkg/models/operations/removeadsaudiencerequest.md) | :heavy_check_mark:                                                                             | The request object to use for the request.                                                     |
+| `opts`                                                                                         | [][operations.Option](../../pkg/models/operations/option.md)                                   | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.RemoveAdsAudienceResponse](../../pkg/models/operations/removeadsaudienceresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## RemoveAdsCampaign
 
 Deletes the AdsCampaign identified by `id`.
@@ -2212,6 +3291,61 @@ func main() {
 ### Response
 
 **[*operations.RemoveAdsCampaignResponse](../../pkg/models/operations/removeadscampaignresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## RemoveAdsConversion
+
+Deletes the AdsConversion identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="removeAdsConversion" method="delete" path="/ads/{connection_id}/conversion/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.RemoveAdsConversion(ctx, operations.RemoveAdsConversionRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `request`                                                                                          | [operations.RemoveAdsConversionRequest](../../pkg/models/operations/removeadsconversionrequest.md) | :heavy_check_mark:                                                                                 | The request object to use for the request.                                                         |
+| `opts`                                                                                             | [][operations.Option](../../pkg/models/operations/option.md)                                       | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.RemoveAdsConversionResponse](../../pkg/models/operations/removeadsconversionresponse.md), error**
 
 ### Errors
 
@@ -2384,6 +3518,61 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## RemoveAdsKeyword
+
+Deletes the AdsKeyword identified by `id`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="removeAdsKeyword" method="delete" path="/ads/{connection_id}/keyword/{id}" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.RemoveAdsKeyword(ctx, operations.RemoveAdsKeywordRequest{
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.RemoveAdsKeywordRequest](../../pkg/models/operations/removeadskeywordrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                 | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.RemoveAdsKeywordResponse](../../pkg/models/operations/removeadskeywordresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## RemoveAdsOrganization
 
 Deletes the AdsOrganization identified by `id`.
@@ -2473,12 +3662,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-11-08T03:38:20.978Z"),
             CreativeAssetURL: unifiedgosdk.Pointer("https://picsum.photos/seed/RjqoANMizQ/2569/2440"),
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
+            EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("2dde4232-4c3f-4c5c-ac36-133a540dd0dc"),
+            ID: unifiedgosdk.Pointer("ff224003-6ec8-40ce-82d5-a9f21fb3f77f"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-09T08:53:54.993Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-09T18:15:38.749Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2503,6 +3693,148 @@ func main() {
 ### Response
 
 **[*operations.UpdateAdsAdResponse](../../pkg/models/operations/updateadsadresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## UpdateAdsAsset
+
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAdsAsset" method="put" path="/ads/{connection_id}/asset/{id}" example="ads_asset" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.UpdateAdsAsset(ctx, operations.UpdateAdsAssetRequest{
+        AdsAsset: shared.AdsAsset{
+            CreatedAt: types.MustNewTimeFromString("2020-03-27T20:14:38.603Z"),
+            Descriptions: []string{
+                "incidunt terga nobis",
+                "talus coma alienus",
+            },
+            FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
+            ID: unifiedgosdk.Pointer("ae1c636f-cb30-4a37-9446-dd3f641b9048"),
+            IsOrganizationLevel: unifiedgosdk.Pointer(false),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Gibson and Sons"),
+            Text: unifiedgosdk.Pointer("Shop now"),
+            Type: shared.AdsAssetTypeSitelink.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T05:48:59.315Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAsset != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
+| `request`                                                                                | [operations.UpdateAdsAssetRequest](../../pkg/models/operations/updateadsassetrequest.md) | :heavy_check_mark:                                                                       | The request object to use for the request.                                               |
+| `opts`                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                             | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
+
+### Response
+
+**[*operations.UpdateAdsAssetResponse](../../pkg/models/operations/updateadsassetresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## UpdateAdsAudience
+
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAdsAudience" method="put" path="/ads/{connection_id}/audience/{id}" example="ads_audience" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.UpdateAdsAudience(ctx, operations.UpdateAdsAudienceRequest{
+        AdsAudience: shared.AdsAudience{
+            CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
+            ID: unifiedgosdk.Pointer("25f085c7-182b-478c-93a1-1a8c2fa28bf7"),
+            IsReadOnly: unifiedgosdk.Pointer(false),
+            MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
+            MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Customers"),
+            Size: unifiedgosdk.Pointer[float64](352652.0),
+            Status: shared.AdsAudienceStatusActive.ToPointer(),
+            Type: shared.AdsAudienceTypeLookalike.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-18T22:45:56.528Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAudience != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `request`                                                                                      | [operations.UpdateAdsAudienceRequest](../../pkg/models/operations/updateadsaudiencerequest.md) | :heavy_check_mark:                                                                             | The request object to use for the request.                                                     |
+| `opts`                                                                                         | [][operations.Option](../../pkg/models/operations/option.md)                                   | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.UpdateAdsAudienceResponse](../../pkg/models/operations/updateadsaudienceresponse.md), error**
 
 ### Errors
 
@@ -2543,19 +3875,19 @@ func main() {
             Category: unifiedgosdk.Pointer("CREDIT"),
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            EffectiveStatus: shared.EffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-05T23:01:49.229Z"),
-            ID: unifiedgosdk.Pointer("f410e076-6927-4412-8c54-955c2a8da7c3"),
+            EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
+            EndAt: types.MustNewTimeFromString("2025-07-06T14:46:25.758Z"),
+            ID: unifiedgosdk.Pointer("c4eb01c1-af3d-44fe-8458-2c5b1a0896d7"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T09:10:44.722Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T10:02:53.140Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-12T08:27:59.383Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-13T03:15:47.417Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2580,6 +3912,84 @@ func main() {
 ### Response
 
 **[*operations.UpdateAdsCampaignResponse](../../pkg/models/operations/updateadscampaignresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## UpdateAdsConversion
+
+Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAdsConversion" method="put" path="/ads/{connection_id}/conversion/{id}" example="ads_conversion" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.UpdateAdsConversion(ctx, operations.UpdateAdsConversionRequest{
+        AdsConversion: shared.AdsConversion{
+            Category: shared.AdsConversionCategoryDownload.ToPointer(),
+            CountType: shared.CountTypeOne.ToPointer(),
+            CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
+            Currency: unifiedgosdk.Pointer("USD"),
+            DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
+            ID: unifiedgosdk.Pointer("70f12c11-208d-4b43-92d0-9ce8ccb0996e"),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Phone call"),
+            PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
+            PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
+            Status: shared.AdsConversionStatusActive.ToPointer(),
+            Type: shared.AdsConversionTypeOther.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-18T01:09:56.098Z"),
+            URLRules: []shared.AdsConversionURLRule{
+                shared.AdsConversionURLRule{
+                    MatchType: shared.MatchTypeContains,
+                    Value: "thank-you",
+                },
+            },
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsConversion != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `request`                                                                                          | [operations.UpdateAdsConversionRequest](../../pkg/models/operations/updateadsconversionrequest.md) | :heavy_check_mark:                                                                                 | The request object to use for the request.                                                         |
+| `opts`                                                                                             | [][operations.Option](../../pkg/models/operations/option.md)                                       | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.UpdateAdsConversionResponse](../../pkg/models/operations/updateadsconversionresponse.md), error**
 
 ### Errors
 
@@ -2616,7 +4026,7 @@ func main() {
     res, err := s.Ads.UpdateAdsCreative(ctx, operations.UpdateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("dcb81de2-0626-4663-a476-1f5f14b8caab"),
+            ID: unifiedgosdk.Pointer("6f687f12-34c1-4a75-94cb-c873efcd3f93"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -2625,7 +4035,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T03:32:11.022Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-08T08:12:37.566Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2685,21 +4095,23 @@ func main() {
 
     res, err := s.Ads.UpdateAdsGroup(ctx, operations.UpdateAdsGroupRequest{
         AdsGroup: shared.AdsGroup{
+            BeneficiaryName: unifiedgosdk.Pointer("Wiza, Pollich-Wiegand and Frami"),
             BidAmount: unifiedgosdk.Pointer[float64](26.16030164062977),
             BudgetAmount: unifiedgosdk.Pointer[float64](5099.175239447504),
             BudgetPeriod: shared.AdsGroupBudgetPeriodMonthly.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-12T18:25:07.295Z"),
-            ID: unifiedgosdk.Pointer("4fade107-5971-4553-9684-7b05e410d852"),
+            EndAt: types.MustNewTimeFromString("2026-08-13T16:20:15.958Z"),
+            FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
+            ID: unifiedgosdk.Pointer("999559e1-9b83-487d-9b6a-82acfddf50a5"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-23T17:24:33.506Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-24T13:51:39.612Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-30T15:26:03.044Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-30T23:04:13.305Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2760,11 +4172,11 @@ func main() {
     res, err := s.Ads.UpdateAdsInsertionorder(ctx, operations.UpdateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("d5829b86-52d4-409f-a0a5-7460aa6a0d5b"),
+            ID: unifiedgosdk.Pointer("af08f3b5-0514-43e2-9a50-6b97bcbc1c92"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:01:32.261Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:14:10.677Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2789,6 +4201,77 @@ func main() {
 ### Response
 
 **[*operations.UpdateAdsInsertionorderResponse](../../pkg/models/operations/updateadsinsertionorderresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## UpdateAdsKeyword
+
+Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAdsKeyword" method="put" path="/ads/{connection_id}/keyword/{id}" example="ads_keyword" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Ads.UpdateAdsKeyword(ctx, operations.UpdateAdsKeywordRequest{
+        AdsKeyword: shared.AdsKeyword{
+            ApprovalStatus: shared.AdsKeywordApprovalStatusApprovedLimited.ToPointer(),
+            BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
+            CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
+            FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
+            ID: unifiedgosdk.Pointer("c5bfb720-d48b-4a69-b3ba-1b83cd2821be"),
+            IsNegative: unifiedgosdk.Pointer(false),
+            MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
+            Metadata: []shared.AdsMetadata{},
+            QualityScore: unifiedgosdk.Pointer[float64](10.0),
+            Status: shared.AdsKeywordStatusPaused.ToPointer(),
+            Text: "trail running shoes",
+            UpdatedAt: types.MustNewTimeFromString("2020-12-15T11:16:08.145Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsKeyword != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.UpdateAdsKeywordRequest](../../pkg/models/operations/updateadskeywordrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../pkg/models/operations/option.md)                                 | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.UpdateAdsKeywordResponse](../../pkg/models/operations/updateadskeywordresponse.md), error**
 
 ### Errors
 
@@ -2827,13 +4310,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3fde8ba0-3e03-4d48-806e-cbd167e45fad"),
+            ID: unifiedgosdk.Pointer("9114ee76-9d92-4f27-bb53-ee36c821f8fd"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-14T12:43:02.800Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-15T09:36:04.870Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

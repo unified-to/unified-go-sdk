@@ -143,15 +143,19 @@ type AdsCreative struct {
 	// Carousel cards, in display order
 	Cards []AdsCreativeCard `json:"cards,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt                  *time.Time    `json:"created_at,omitempty"`
-	CreativeType               *CreativeType `json:"creative_type,omitempty"`
-	Cta                        *string       `json:"cta,omitempty"`
-	Data                       *string       `json:"data,omitempty"`
-	ExternalAdReference        *string       `json:"external_ad_reference,omitempty"`
-	ExternalCreativeReference  *string       `json:"external_creative_reference,omitempty"`
-	ExternalPlacementReference *string       `json:"external_placement_reference,omitempty"`
+	CreatedAt    *time.Time    `json:"created_at,omitempty"`
+	CreativeType *CreativeType `json:"creative_type,omitempty"`
+	Cta          *string       `json:"cta,omitempty"`
+	Data         *string       `json:"data,omitempty"`
+	// Body text options the platform rotates (Meta asset_feed_spec bodies)
+	Descriptions               []AdsAdText `json:"descriptions,omitempty"`
+	ExternalAdReference        *string     `json:"external_ad_reference,omitempty"`
+	ExternalCreativeReference  *string     `json:"external_creative_reference,omitempty"`
+	ExternalPlacementReference *string     `json:"external_placement_reference,omitempty"`
 	// (reference to AdsGroup)
-	GroupID       *string        `json:"group_id,omitempty"`
+	GroupID *string `json:"group_id,omitempty"`
+	// Text options the platform rotates (Meta asset_feed_spec titles); same shape as AdsAd headlines
+	Headlines     []AdsAdText    `json:"headlines,omitempty"`
 	Height        *float64       `json:"height,omitempty"`
 	HostingSource *HostingSource `json:"hosting_source,omitempty"`
 	ID            *string        `json:"id,omitempty"`
@@ -248,6 +252,13 @@ func (a *AdsCreative) GetData() *string {
 	return a.Data
 }
 
+func (a *AdsCreative) GetDescriptions() []AdsAdText {
+	if a == nil {
+		return nil
+	}
+	return a.Descriptions
+}
+
 func (a *AdsCreative) GetExternalAdReference() *string {
 	if a == nil {
 		return nil
@@ -274,6 +285,13 @@ func (a *AdsCreative) GetGroupID() *string {
 		return nil
 	}
 	return a.GroupID
+}
+
+func (a *AdsCreative) GetHeadlines() []AdsAdText {
+	if a == nil {
+		return nil
+	}
+	return a.Headlines
 }
 
 func (a *AdsCreative) GetHeight() *float64 {

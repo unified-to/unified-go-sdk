@@ -47,3 +47,5 @@ value := operations.UpdateAdsCreativeQueryParamFieldsID
 | `UpdateAdsCreativeQueryParamFieldsLabels`                     | labels                                                        |
 | `UpdateAdsCreativeQueryParamFieldsMetadata`                   | metadata                                                      |
 | `UpdateAdsCreativeQueryParamFieldsRaw`                        | raw                                                           |
+| `UpdateAdsCreativeQueryParamFieldsHeadlines`                  | headlines                                                     |
+| `UpdateAdsCreativeQueryParamFieldsDescriptions`               | descriptions                                                  |

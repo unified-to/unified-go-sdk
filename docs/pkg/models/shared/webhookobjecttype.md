@@ -177,6 +177,11 @@ custom := shared.WebhookObjectType("custom_value")
 | `WebhookObjectTypeAdsGroup`                      | ads_group                                        |
 | `WebhookObjectTypeAdsCreative`                   | ads_creative                                     |
 | `WebhookObjectTypeAdsAsset`                      | ads_asset                                        |
+| `WebhookObjectTypeAdsConversion`                 | ads_conversion                                   |
+| `WebhookObjectTypeAdsConversionevent`            | ads_conversionevent                              |
+| `WebhookObjectTypeAdsAudience`                   | ads_audience                                     |
+| `WebhookObjectTypeAdsAudiencemember`             | ads_audiencemember                               |
+| `WebhookObjectTypeAdsKeyword`                    | ads_keyword                                      |
 | `WebhookObjectTypeAdsInsertionorder`             | ads_insertionorder                               |
 | `WebhookObjectTypeAdsTarget`                     | ads_target                                       |
 | `WebhookObjectTypeAdsPromoted`                   | ads_promoted                                     |

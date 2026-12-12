@@ -53,7 +53,7 @@ type PaymentAllocation struct {
 	Amount *float64 `json:"amount,omitempty"`
 	// ISO 4217 currency code of the applied amount
 	Currency *string `json:"currency,omitempty"`
-	// The exchange rate at the time the payment was applied, for multi-currency
+	// The exchange rate at the time the payment was applied, for multi-currency; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
 	ExchangeRate *float64 `json:"exchange_rate,omitempty"`
 	// The id of the object this payment was applied to
 	ObjectID *string `json:"object_id,omitempty"`

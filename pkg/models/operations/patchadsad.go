@@ -34,8 +34,17 @@ const (
 	PatchAdsAdQueryParamFieldsPath2            PatchAdsAdQueryParamFields = "path2"
 	PatchAdsAdQueryParamFieldsPromoted         PatchAdsAdQueryParamFields = "promoted"
 	PatchAdsAdQueryParamFieldsLogoCreativeID   PatchAdsAdQueryParamFields = "logo_creative_id"
+	PatchAdsAdQueryParamFieldsHeadlines        PatchAdsAdQueryParamFields = "headlines"
+	PatchAdsAdQueryParamFieldsDescriptions     PatchAdsAdQueryParamFields = "descriptions"
+	PatchAdsAdQueryParamFieldsLongHeadline     PatchAdsAdQueryParamFields = "long_headline"
+	PatchAdsAdQueryParamFieldsBusinessName     PatchAdsAdQueryParamFields = "business_name"
+	PatchAdsAdQueryParamFieldsAssetIds         PatchAdsAdQueryParamFields = "asset_ids"
+	PatchAdsAdQueryParamFieldsApprovalStatus   PatchAdsAdQueryParamFields = "approval_status"
+	PatchAdsAdQueryParamFieldsPolicyIssues     PatchAdsAdQueryParamFields = "policy_issues"
+	PatchAdsAdQueryParamFieldsAdStrength       PatchAdsAdQueryParamFields = "ad_strength"
 	PatchAdsAdQueryParamFieldsMetadata         PatchAdsAdQueryParamFields = "metadata"
 	PatchAdsAdQueryParamFieldsRaw              PatchAdsAdQueryParamFields = "raw"
+	PatchAdsAdQueryParamFieldsEffectiveStatus  PatchAdsAdQueryParamFields = "effective_status"
 )
 
 func (e PatchAdsAdQueryParamFields) ToPointer() *PatchAdsAdQueryParamFields {
@@ -67,8 +76,17 @@ func PatchAdsAdQueryParamFieldsValues() []PatchAdsAdQueryParamFields {
 		PatchAdsAdQueryParamFieldsPath2,
 		PatchAdsAdQueryParamFieldsPromoted,
 		PatchAdsAdQueryParamFieldsLogoCreativeID,
+		PatchAdsAdQueryParamFieldsHeadlines,
+		PatchAdsAdQueryParamFieldsDescriptions,
+		PatchAdsAdQueryParamFieldsLongHeadline,
+		PatchAdsAdQueryParamFieldsBusinessName,
+		PatchAdsAdQueryParamFieldsAssetIds,
+		PatchAdsAdQueryParamFieldsApprovalStatus,
+		PatchAdsAdQueryParamFieldsPolicyIssues,
+		PatchAdsAdQueryParamFieldsAdStrength,
 		PatchAdsAdQueryParamFieldsMetadata,
 		PatchAdsAdQueryParamFieldsRaw,
+		PatchAdsAdQueryParamFieldsEffectiveStatus,
 	}
 }
 func (e *PatchAdsAdQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -121,9 +139,27 @@ func (e *PatchAdsAdQueryParamFields) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "logo_creative_id":
 		fallthrough
+	case "headlines":
+		fallthrough
+	case "descriptions":
+		fallthrough
+	case "long_headline":
+		fallthrough
+	case "business_name":
+		fallthrough
+	case "asset_ids":
+		fallthrough
+	case "approval_status":
+		fallthrough
+	case "policy_issues":
+		fallthrough
+	case "ad_strength":
+		fallthrough
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "effective_status":
 		*e = PatchAdsAdQueryParamFields(v)
 		return nil
 	default:

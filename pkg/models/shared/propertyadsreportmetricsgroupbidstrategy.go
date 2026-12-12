@@ -46,13 +46,54 @@ func (e *PropertyAdsReportMetricsGroupBidStrategyPerformanceGoalType) IsExact() 
 	return false
 }
 
+type PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation string
+
+const (
+	PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationAnywhereOnPage    PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation = "ANYWHERE_ON_PAGE"
+	PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationTopOfPage         PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation = "TOP_OF_PAGE"
+	PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationAbsoluteTopOfPage PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation = "ABSOLUTE_TOP_OF_PAGE"
+)
+
+func (e PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation) ToPointer() *PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation {
+	return &e
+}
+
+// PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationValues returns every known PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation value in schema order.
+func PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationValues() []PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation {
+	return []PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation{
+		PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationAnywhereOnPage,
+		PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationTopOfPage,
+		PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocationAbsoluteTopOfPage,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "ANYWHERE_ON_PAGE", "TOP_OF_PAGE", "ABSOLUTE_TOP_OF_PAGE":
+			return true
+		}
+	}
+	return false
+}
+
 type PropertyAdsReportMetricsGroupBidStrategyType string
 
 const (
-	PropertyAdsReportMetricsGroupBidStrategyTypeFixedBid           PropertyAdsReportMetricsGroupBidStrategyType = "FIXED_BID"
-	PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeSpend      PropertyAdsReportMetricsGroupBidStrategyType = "MAXIMIZE_SPEND"
-	PropertyAdsReportMetricsGroupBidStrategyTypePerformanceGoal    PropertyAdsReportMetricsGroupBidStrategyType = "PERFORMANCE_GOAL"
-	PropertyAdsReportMetricsGroupBidStrategyTypeYoutubeAndPartners PropertyAdsReportMetricsGroupBidStrategyType = "YOUTUBE_AND_PARTNERS"
+	PropertyAdsReportMetricsGroupBidStrategyTypeFixedBid                PropertyAdsReportMetricsGroupBidStrategyType = "FIXED_BID"
+	PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeSpend           PropertyAdsReportMetricsGroupBidStrategyType = "MAXIMIZE_SPEND"
+	PropertyAdsReportMetricsGroupBidStrategyTypePerformanceGoal         PropertyAdsReportMetricsGroupBidStrategyType = "PERFORMANCE_GOAL"
+	PropertyAdsReportMetricsGroupBidStrategyTypeYoutubeAndPartners      PropertyAdsReportMetricsGroupBidStrategyType = "YOUTUBE_AND_PARTNERS"
+	PropertyAdsReportMetricsGroupBidStrategyTypeManualCpc               PropertyAdsReportMetricsGroupBidStrategyType = "MANUAL_CPC"
+	PropertyAdsReportMetricsGroupBidStrategyTypeManualCpm               PropertyAdsReportMetricsGroupBidStrategyType = "MANUAL_CPM"
+	PropertyAdsReportMetricsGroupBidStrategyTypeManualCpv               PropertyAdsReportMetricsGroupBidStrategyType = "MANUAL_CPV"
+	PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeClicks          PropertyAdsReportMetricsGroupBidStrategyType = "MAXIMIZE_CLICKS"
+	PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeConversions     PropertyAdsReportMetricsGroupBidStrategyType = "MAXIMIZE_CONVERSIONS"
+	PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeConversionValue PropertyAdsReportMetricsGroupBidStrategyType = "MAXIMIZE_CONVERSION_VALUE"
+	PropertyAdsReportMetricsGroupBidStrategyTypeTargetCpa               PropertyAdsReportMetricsGroupBidStrategyType = "TARGET_CPA"
+	PropertyAdsReportMetricsGroupBidStrategyTypeTargetRoas              PropertyAdsReportMetricsGroupBidStrategyType = "TARGET_ROAS"
+	PropertyAdsReportMetricsGroupBidStrategyTypeTargetImpressionShare   PropertyAdsReportMetricsGroupBidStrategyType = "TARGET_IMPRESSION_SHARE"
 )
 
 func (e PropertyAdsReportMetricsGroupBidStrategyType) ToPointer() *PropertyAdsReportMetricsGroupBidStrategyType {
@@ -66,6 +107,15 @@ func PropertyAdsReportMetricsGroupBidStrategyTypeValues() []PropertyAdsReportMet
 		PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeSpend,
 		PropertyAdsReportMetricsGroupBidStrategyTypePerformanceGoal,
 		PropertyAdsReportMetricsGroupBidStrategyTypeYoutubeAndPartners,
+		PropertyAdsReportMetricsGroupBidStrategyTypeManualCpc,
+		PropertyAdsReportMetricsGroupBidStrategyTypeManualCpm,
+		PropertyAdsReportMetricsGroupBidStrategyTypeManualCpv,
+		PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeClicks,
+		PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeConversions,
+		PropertyAdsReportMetricsGroupBidStrategyTypeMaximizeConversionValue,
+		PropertyAdsReportMetricsGroupBidStrategyTypeTargetCpa,
+		PropertyAdsReportMetricsGroupBidStrategyTypeTargetRoas,
+		PropertyAdsReportMetricsGroupBidStrategyTypeTargetImpressionShare,
 	}
 }
 
@@ -73,7 +123,7 @@ func PropertyAdsReportMetricsGroupBidStrategyTypeValues() []PropertyAdsReportMet
 func (e *PropertyAdsReportMetricsGroupBidStrategyType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "FIXED_BID", "MAXIMIZE_SPEND", "PERFORMANCE_GOAL", "YOUTUBE_AND_PARTNERS":
+		case "FIXED_BID", "MAXIMIZE_SPEND", "PERFORMANCE_GOAL", "YOUTUBE_AND_PARTNERS", "MANUAL_CPC", "MANUAL_CPM", "MANUAL_CPV", "MAXIMIZE_CLICKS", "MAXIMIZE_CONVERSIONS", "MAXIMIZE_CONVERSION_VALUE", "TARGET_CPA", "TARGET_ROAS", "TARGET_IMPRESSION_SHARE":
 			return true
 		}
 	}
@@ -130,12 +180,20 @@ func (e *PropertyAdsReportMetricsGroupBidStrategyYoutubeAndPartnersType) IsExact
 
 // PropertyAdsReportMetricsGroupBidStrategy - YOUTUBE_AND_PARTNERS
 type PropertyAdsReportMetricsGroupBidStrategy struct {
-	CustomBiddingAlgorithmID *string                                                      `json:"custom_bidding_algorithm_id,omitempty"`
-	FixedBidAmount           *float64                                                     `json:"fixed_bid_amount,omitempty"`
-	MaxAverageCpmBidAmount   *float64                                                     `json:"max_average_cpm_bid_amount,omitempty"`
-	PerformanceGoalAmount    *float64                                                     `json:"performance_goal_amount,omitempty"`
-	PerformanceGoalType      *PropertyAdsReportMetricsGroupBidStrategyPerformanceGoalType `json:"performance_goal_type,omitempty"`
-	RaiseBidForDeals         *bool                                                        `json:"raise_bid_for_deals,omitempty"`
+	CustomBiddingAlgorithmID *string  `json:"custom_bidding_algorithm_id,omitempty"`
+	FixedBidAmount           *float64 `json:"fixed_bid_amount,omitempty"`
+	// Portfolio (shared) bid strategy the campaign uses (Google Ads bidding_strategy id); unset for a campaign's own strategy
+	ID                     *string  `json:"id,omitempty"`
+	MaxAverageCpmBidAmount *float64 `json:"max_average_cpm_bid_amount,omitempty"`
+	// Bid ceiling for automated strategies
+	MaxCpcBidAmount       *float64                                                     `json:"max_cpc_bid_amount,omitempty"`
+	PerformanceGoalAmount *float64                                                     `json:"performance_goal_amount,omitempty"`
+	PerformanceGoalType   *PropertyAdsReportMetricsGroupBidStrategyPerformanceGoalType `json:"performance_goal_type,omitempty"`
+	RaiseBidForDeals      *bool                                                        `json:"raise_bid_for_deals,omitempty"`
+	TargetCpaAmount       *float64                                                     `json:"target_cpa_amount,omitempty"`
+	// 0-1
+	TargetImpressionShare         *float64                                                               `json:"target_impression_share,omitempty"`
+	TargetImpressionShareLocation *PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation `json:"target_impression_share_location,omitempty"`
 	// Target ROAS e.g. 2.5 = 250% (Google)
 	TargetRoas              *float64                                                        `json:"target_roas,omitempty"`
 	Type                    PropertyAdsReportMetricsGroupBidStrategyType                    `json:"type"`
@@ -157,11 +215,25 @@ func (p *PropertyAdsReportMetricsGroupBidStrategy) GetFixedBidAmount() *float64 
 	return p.FixedBidAmount
 }
 
+func (p *PropertyAdsReportMetricsGroupBidStrategy) GetID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ID
+}
+
 func (p *PropertyAdsReportMetricsGroupBidStrategy) GetMaxAverageCpmBidAmount() *float64 {
 	if p == nil {
 		return nil
 	}
 	return p.MaxAverageCpmBidAmount
+}
+
+func (p *PropertyAdsReportMetricsGroupBidStrategy) GetMaxCpcBidAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.MaxCpcBidAmount
 }
 
 func (p *PropertyAdsReportMetricsGroupBidStrategy) GetPerformanceGoalAmount() *float64 {
@@ -183,6 +255,27 @@ func (p *PropertyAdsReportMetricsGroupBidStrategy) GetRaiseBidForDeals() *bool {
 		return nil
 	}
 	return p.RaiseBidForDeals
+}
+
+func (p *PropertyAdsReportMetricsGroupBidStrategy) GetTargetCpaAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.TargetCpaAmount
+}
+
+func (p *PropertyAdsReportMetricsGroupBidStrategy) GetTargetImpressionShare() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.TargetImpressionShare
+}
+
+func (p *PropertyAdsReportMetricsGroupBidStrategy) GetTargetImpressionShareLocation() *PropertyAdsReportMetricsGroupBidStrategyTargetImpressionShareLocation {
+	if p == nil {
+		return nil
+	}
+	return p.TargetImpressionShareLocation
 }
 
 func (p *PropertyAdsReportMetricsGroupBidStrategy) GetTargetRoas() *float64 {

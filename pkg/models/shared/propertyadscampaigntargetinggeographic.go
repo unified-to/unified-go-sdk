@@ -2,27 +2,27 @@
 
 package shared
 
-type PresenceType string
+type PropertyAdsCampaignTargetingGeographicPresenceType string
 
 const (
-	PresenceTypePresence           PresenceType = "PRESENCE"
-	PresenceTypePresenceOrInterest PresenceType = "PRESENCE_OR_INTEREST"
+	PropertyAdsCampaignTargetingGeographicPresenceTypePresence           PropertyAdsCampaignTargetingGeographicPresenceType = "PRESENCE"
+	PropertyAdsCampaignTargetingGeographicPresenceTypePresenceOrInterest PropertyAdsCampaignTargetingGeographicPresenceType = "PRESENCE_OR_INTEREST"
 )
 
-func (e PresenceType) ToPointer() *PresenceType {
+func (e PropertyAdsCampaignTargetingGeographicPresenceType) ToPointer() *PropertyAdsCampaignTargetingGeographicPresenceType {
 	return &e
 }
 
-// PresenceTypeValues returns every known PresenceType value in schema order.
-func PresenceTypeValues() []PresenceType {
-	return []PresenceType{
-		PresenceTypePresence,
-		PresenceTypePresenceOrInterest,
+// PropertyAdsCampaignTargetingGeographicPresenceTypeValues returns every known PropertyAdsCampaignTargetingGeographicPresenceType value in schema order.
+func PropertyAdsCampaignTargetingGeographicPresenceTypeValues() []PropertyAdsCampaignTargetingGeographicPresenceType {
+	return []PropertyAdsCampaignTargetingGeographicPresenceType{
+		PropertyAdsCampaignTargetingGeographicPresenceTypePresence,
+		PropertyAdsCampaignTargetingGeographicPresenceTypePresenceOrInterest,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PresenceType) IsExact() bool {
+func (e *PropertyAdsCampaignTargetingGeographicPresenceType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "PRESENCE", "PRESENCE_OR_INTEREST":
@@ -42,7 +42,7 @@ type PropertyAdsCampaignTargetingGeographic struct {
 	ExcludedUsDmas      []TargetRef                                           `json:"excluded_us_dmas,omitempty"`
 	LocationTypes       []PropertyAdsCampaignTargetingGeographicLocationTypes `json:"location_types,omitempty"`
 	PostalCodes         []TargetRef                                           `json:"postal_codes,omitempty"`
-	PresenceType        *PresenceType                                         `json:"presence_type,omitempty"`
+	PresenceType        *PropertyAdsCampaignTargetingGeographicPresenceType   `json:"presence_type,omitempty"`
 	Regions             []TargetRef                                           `json:"regions,omitempty"`
 	UsDmas              []TargetRef                                           `json:"us_dmas,omitempty"`
 }
@@ -110,7 +110,7 @@ func (p *PropertyAdsCampaignTargetingGeographic) GetPostalCodes() []TargetRef {
 	return p.PostalCodes
 }
 
-func (p *PropertyAdsCampaignTargetingGeographic) GetPresenceType() *PresenceType {
+func (p *PropertyAdsCampaignTargetingGeographic) GetPresenceType() *PropertyAdsCampaignTargetingGeographicPresenceType {
 	if p == nil {
 		return nil
 	}

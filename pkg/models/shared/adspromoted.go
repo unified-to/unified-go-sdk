@@ -21,6 +21,8 @@ const (
 	AdsPromotedTypeProductID          AdsPromotedType = "PRODUCT_ID"
 	AdsPromotedTypeTweetID            AdsPromotedType = "TWEET_ID"
 	AdsPromotedTypeAdGroupType        AdsPromotedType = "AD_GROUP_TYPE"
+	AdsPromotedTypeInstagramAccountID AdsPromotedType = "INSTAGRAM_ACCOUNT_ID"
+	AdsPromotedTypePostID             AdsPromotedType = "POST_ID"
 )
 
 func (e AdsPromotedType) ToPointer() *AdsPromotedType {
@@ -45,6 +47,8 @@ func AdsPromotedTypeValues() []AdsPromotedType {
 		AdsPromotedTypeProductID,
 		AdsPromotedTypeTweetID,
 		AdsPromotedTypeAdGroupType,
+		AdsPromotedTypeInstagramAccountID,
+		AdsPromotedTypePostID,
 	}
 }
 
@@ -52,7 +56,7 @@ func AdsPromotedTypeValues() []AdsPromotedType {
 func (e *AdsPromotedType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "PAGE_ID", "APP_ID", "STORE_URL", "PIXEL_ID", "CUSTOM_CONVERSION_ID", "CATALOG_ID", "PRODUCT_SET_ID", "PRIORITIZED_SET_ID", "EVENT_ID", "OFFER_ID", "LEAD_FORM_ID", "MESSAGING_CHANNEL_ID", "PRODUCT_ID", "TWEET_ID", "AD_GROUP_TYPE":
+		case "PAGE_ID", "APP_ID", "STORE_URL", "PIXEL_ID", "CUSTOM_CONVERSION_ID", "CATALOG_ID", "PRODUCT_SET_ID", "PRIORITIZED_SET_ID", "EVENT_ID", "OFFER_ID", "LEAD_FORM_ID", "MESSAGING_CHANNEL_ID", "PRODUCT_ID", "TWEET_ID", "AD_GROUP_TYPE", "INSTAGRAM_ACCOUNT_ID", "POST_ID":
 			return true
 		}
 	}

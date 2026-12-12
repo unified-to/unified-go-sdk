@@ -30,4 +30,5 @@ value := operations.CreateHrisJobQueryParamFieldsID
 | `CreateHrisJobQueryParamFieldsUsers`          | users                                         |
 | `CreateHrisJobQueryParamFieldsCompensation`   | compensation                                  |
 | `CreateHrisJobQueryParamFieldsMetadata`       | metadata                                      |
+| `CreateHrisJobQueryParamFieldsJobLevel`       | job_level                                     |
 | `CreateHrisJobQueryParamFieldsRaw`            | raw                                           |

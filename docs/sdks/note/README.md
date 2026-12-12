@@ -41,9 +41,9 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("3906e535-a832-4507-92ba-b5c418065ea6"),
+            ID: unifiedgosdk.Pointer("a5308a9d-72be-4d29-93cb-3b0bc234d42f"),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-04T19:09:27.718Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-05T11:35:36.931Z"),
         },
         ConnectionID: "<id>",
     })
@@ -213,9 +213,9 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("1209d86e-65dd-4717-a684-ccd83d5db9d4"),
+            ID: unifiedgosdk.Pointer("4aa05ae6-cbcb-4ef5-aae5-90c34c4aba3e"),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-04T19:09:27.725Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-05T11:35:36.934Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -332,9 +332,9 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("1209d86e-65dd-4717-a684-ccd83d5db9d4"),
+            ID: unifiedgosdk.Pointer("4aa05ae6-cbcb-4ef5-aae5-90c34c4aba3e"),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-04T19:09:27.725Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-05T11:35:36.934Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

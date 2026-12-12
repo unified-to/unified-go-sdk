@@ -27,6 +27,7 @@ const (
 	ListHrisJobsQueryParamFieldsUsers          ListHrisJobsQueryParamFields = "users"
 	ListHrisJobsQueryParamFieldsCompensation   ListHrisJobsQueryParamFields = "compensation"
 	ListHrisJobsQueryParamFieldsMetadata       ListHrisJobsQueryParamFields = "metadata"
+	ListHrisJobsQueryParamFieldsJobLevel       ListHrisJobsQueryParamFields = "job_level"
 	ListHrisJobsQueryParamFieldsRaw            ListHrisJobsQueryParamFields = "raw"
 )
 
@@ -52,6 +53,7 @@ func ListHrisJobsQueryParamFieldsValues() []ListHrisJobsQueryParamFields {
 		ListHrisJobsQueryParamFieldsUsers,
 		ListHrisJobsQueryParamFieldsCompensation,
 		ListHrisJobsQueryParamFieldsMetadata,
+		ListHrisJobsQueryParamFieldsJobLevel,
 		ListHrisJobsQueryParamFieldsRaw,
 	}
 }
@@ -90,6 +92,8 @@ func (e *ListHrisJobsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "compensation":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "job_level":
 		fallthrough
 	case "raw":
 		*e = ListHrisJobsQueryParamFields(v)

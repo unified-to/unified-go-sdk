@@ -7,6 +7,43 @@ import (
 	"time"
 )
 
+// AdStrength - read-only
+type AdStrength string
+
+const (
+	AdStrengthExcellent AdStrength = "EXCELLENT"
+	AdStrengthGood      AdStrength = "GOOD"
+	AdStrengthAverage   AdStrength = "AVERAGE"
+	AdStrengthPoor      AdStrength = "POOR"
+	AdStrengthPending   AdStrength = "PENDING"
+)
+
+func (e AdStrength) ToPointer() *AdStrength {
+	return &e
+}
+
+// AdStrengthValues returns every known AdStrength value in schema order.
+func AdStrengthValues() []AdStrength {
+	return []AdStrength{
+		AdStrengthExcellent,
+		AdStrengthGood,
+		AdStrengthAverage,
+		AdStrengthPoor,
+		AdStrengthPending,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AdStrength) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "EXCELLENT", "GOOD", "AVERAGE", "POOR", "PENDING":
+			return true
+		}
+	}
+	return false
+}
+
 type AdType string
 
 const (
@@ -67,6 +104,90 @@ func (e *AdType) IsExact() bool {
 	return false
 }
 
+// ApprovalStatus - read-only; provider policy review outcome
+type ApprovalStatus string
+
+const (
+	ApprovalStatusApproved        ApprovalStatus = "APPROVED"
+	ApprovalStatusApprovedLimited ApprovalStatus = "APPROVED_LIMITED"
+	ApprovalStatusDisapproved     ApprovalStatus = "DISAPPROVED"
+	ApprovalStatusUnderReview     ApprovalStatus = "UNDER_REVIEW"
+)
+
+func (e ApprovalStatus) ToPointer() *ApprovalStatus {
+	return &e
+}
+
+// ApprovalStatusValues returns every known ApprovalStatus value in schema order.
+func ApprovalStatusValues() []ApprovalStatus {
+	return []ApprovalStatus{
+		ApprovalStatusApproved,
+		ApprovalStatusApprovedLimited,
+		ApprovalStatusDisapproved,
+		ApprovalStatusUnderReview,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ApprovalStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "APPROVED", "APPROVED_LIMITED", "DISAPPROVED", "UNDER_REVIEW":
+			return true
+		}
+	}
+	return false
+}
+
+// EffectiveStatus - read-only; whether / why the ad can serve, like the campaign and group effective_status
+type EffectiveStatus string
+
+const (
+	EffectiveStatusUnspecified   EffectiveStatus = "UNSPECIFIED"
+	EffectiveStatusServing       EffectiveStatus = "SERVING"
+	EffectiveStatusLimited       EffectiveStatus = "LIMITED"
+	EffectiveStatusLearning      EffectiveStatus = "LEARNING"
+	EffectiveStatusPaused        EffectiveStatus = "PAUSED"
+	EffectiveStatusPending       EffectiveStatus = "PENDING"
+	EffectiveStatusEnded         EffectiveStatus = "ENDED"
+	EffectiveStatusMisconfigured EffectiveStatus = "MISCONFIGURED"
+	EffectiveStatusNotEligible   EffectiveStatus = "NOT_ELIGIBLE"
+	EffectiveStatusArchived      EffectiveStatus = "ARCHIVED"
+	EffectiveStatusRemoved       EffectiveStatus = "REMOVED"
+)
+
+func (e EffectiveStatus) ToPointer() *EffectiveStatus {
+	return &e
+}
+
+// EffectiveStatusValues returns every known EffectiveStatus value in schema order.
+func EffectiveStatusValues() []EffectiveStatus {
+	return []EffectiveStatus{
+		EffectiveStatusUnspecified,
+		EffectiveStatusServing,
+		EffectiveStatusLimited,
+		EffectiveStatusLearning,
+		EffectiveStatusPaused,
+		EffectiveStatusPending,
+		EffectiveStatusEnded,
+		EffectiveStatusMisconfigured,
+		EffectiveStatusNotEligible,
+		EffectiveStatusArchived,
+		EffectiveStatusRemoved,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *EffectiveStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "UNSPECIFIED", "SERVING", "LIMITED", "LEARNING", "PAUSED", "PENDING", "ENDED", "MISCONFIGURED", "NOT_ELIGIBLE", "ARCHIVED", "REMOVED":
+			return true
+		}
+	}
+	return false
+}
+
 type AdsAdStatus string
 
 const (
@@ -110,32 +231,48 @@ func (e *AdsAdStatus) IsExact() bool {
 }
 
 type AdsAd struct {
-	AdCopy         *string `json:"ad_copy,omitempty"`
-	AdType         *AdType `json:"ad_type,omitempty"`
-	AdvertiserName *string `json:"advertiser_name,omitempty"`
-	CampaignID     *string `json:"campaign_id,omitempty"`
+	AdCopy *string `json:"ad_copy,omitempty"`
+	// read-only
+	AdStrength     *AdStrength `json:"ad_strength,omitempty"`
+	AdType         *AdType     `json:"ad_type,omitempty"`
+	AdvertiserName *string     `json:"advertiser_name,omitempty"`
+	// read-only; provider policy review outcome
+	ApprovalStatus *ApprovalStatus `json:"approval_status,omitempty"`
+	// AdsAsset IDs used by the ad (images, logos, videos)
+	AssetIds     []string `json:"asset_ids,omitempty"`
+	BusinessName *string  `json:"business_name,omitempty"`
+	CampaignID   *string  `json:"campaign_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt        *time.Time `json:"created_at,omitempty"`
 	CreativeAssetURL *string    `json:"creative_asset_url,omitempty"`
 	CreativeIds      []string   `json:"creative_ids,omitempty"`
 	Cta              *string    `json:"cta,omitempty"`
 	Description      *string    `json:"description,omitempty"`
-	DisplayURL       *string    `json:"display_url,omitempty"`
-	FinalURL         *string    `json:"final_url,omitempty"`
+	// All descriptions of a multi-description ad
+	Descriptions []AdsAdText `json:"descriptions,omitempty"`
+	DisplayURL   *string     `json:"display_url,omitempty"`
+	// read-only; whether / why the ad can serve, like the campaign and group effective_status
+	EffectiveStatus *EffectiveStatus `json:"effective_status,omitempty"`
+	FinalURL        *string          `json:"final_url,omitempty"`
 	// (reference to AdsGroup)
-	GroupID        *string       `json:"group_id,omitempty"`
-	Headline       *string       `json:"headline,omitempty"`
+	GroupID  *string `json:"group_id,omitempty"`
+	Headline *string `json:"headline,omitempty"`
+	// All headlines of a multi-headline ad (e.g. Google responsive search / display ads)
+	Headlines      []AdsAdText   `json:"headlines,omitempty"`
 	ID             *string       `json:"id,omitempty"`
 	LogoCreativeID *string       `json:"logo_creative_id,omitempty"`
+	LongHeadline   *string       `json:"long_headline,omitempty"`
 	Metadata       []AdsMetadata `json:"metadata,omitempty"`
 	// The ad's name
-	Name           *string        `json:"name,omitempty"`
-	OrganizationID *string        `json:"organization_id,omitempty"`
-	Path1          *string        `json:"path1,omitempty"`
-	Path2          *string        `json:"path2,omitempty"`
-	Promoted       []AdsPromoted  `json:"promoted,omitempty"`
-	Raw            map[string]any `json:"raw,omitempty"`
-	Status         *AdsAdStatus   `json:"status,omitempty"`
+	Name           *string `json:"name,omitempty"`
+	OrganizationID *string `json:"organization_id,omitempty"`
+	Path1          *string `json:"path1,omitempty"`
+	Path2          *string `json:"path2,omitempty"`
+	// read-only; policy topics flagged during review
+	PolicyIssues []string       `json:"policy_issues,omitempty"`
+	Promoted     []AdsPromoted  `json:"promoted,omitempty"`
+	Raw          map[string]any `json:"raw,omitempty"`
+	Status       *AdsAdStatus   `json:"status,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -158,6 +295,13 @@ func (a *AdsAd) GetAdCopy() *string {
 	return a.AdCopy
 }
 
+func (a *AdsAd) GetAdStrength() *AdStrength {
+	if a == nil {
+		return nil
+	}
+	return a.AdStrength
+}
+
 func (a *AdsAd) GetAdType() *AdType {
 	if a == nil {
 		return nil
@@ -170,6 +314,27 @@ func (a *AdsAd) GetAdvertiserName() *string {
 		return nil
 	}
 	return a.AdvertiserName
+}
+
+func (a *AdsAd) GetApprovalStatus() *ApprovalStatus {
+	if a == nil {
+		return nil
+	}
+	return a.ApprovalStatus
+}
+
+func (a *AdsAd) GetAssetIds() []string {
+	if a == nil {
+		return nil
+	}
+	return a.AssetIds
+}
+
+func (a *AdsAd) GetBusinessName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.BusinessName
 }
 
 func (a *AdsAd) GetCampaignID() *string {
@@ -214,11 +379,25 @@ func (a *AdsAd) GetDescription() *string {
 	return a.Description
 }
 
+func (a *AdsAd) GetDescriptions() []AdsAdText {
+	if a == nil {
+		return nil
+	}
+	return a.Descriptions
+}
+
 func (a *AdsAd) GetDisplayURL() *string {
 	if a == nil {
 		return nil
 	}
 	return a.DisplayURL
+}
+
+func (a *AdsAd) GetEffectiveStatus() *EffectiveStatus {
+	if a == nil {
+		return nil
+	}
+	return a.EffectiveStatus
 }
 
 func (a *AdsAd) GetFinalURL() *string {
@@ -242,6 +421,13 @@ func (a *AdsAd) GetHeadline() *string {
 	return a.Headline
 }
 
+func (a *AdsAd) GetHeadlines() []AdsAdText {
+	if a == nil {
+		return nil
+	}
+	return a.Headlines
+}
+
 func (a *AdsAd) GetID() *string {
 	if a == nil {
 		return nil
@@ -254,6 +440,13 @@ func (a *AdsAd) GetLogoCreativeID() *string {
 		return nil
 	}
 	return a.LogoCreativeID
+}
+
+func (a *AdsAd) GetLongHeadline() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LongHeadline
 }
 
 func (a *AdsAd) GetMetadata() []AdsMetadata {
@@ -289,6 +482,13 @@ func (a *AdsAd) GetPath2() *string {
 		return nil
 	}
 	return a.Path2
+}
+
+func (a *AdsAd) GetPolicyIssues() []string {
+	if a == nil {
+		return nil
+	}
+	return a.PolicyIssues
 }
 
 func (a *AdsAd) GetPromoted() []AdsPromoted {

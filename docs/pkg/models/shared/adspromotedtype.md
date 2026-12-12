@@ -35,3 +35,5 @@ custom := shared.AdsPromotedType("custom_value")
 | `AdsPromotedTypeProductID`          | PRODUCT_ID                          |
 | `AdsPromotedTypeTweetID`            | TWEET_ID                            |
 | `AdsPromotedTypeAdGroupType`        | AD_GROUP_TYPE                       |
+| `AdsPromotedTypeInstagramAccountID` | INSTAGRAM_ACCOUNT_ID                |
+| `AdsPromotedTypePostID`             | POST_ID                             |

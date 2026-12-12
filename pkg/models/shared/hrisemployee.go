@@ -309,7 +309,9 @@ type HrisEmployee struct {
 	// whether the employee's US Form I-9 (employment eligibility) has been verified
 	IsI9Verified *bool `json:"is_i9_verified,omitempty"`
 	// the hris_job (position) this employee holds; their primary job when they hold more than one
-	JobID          *string `json:"job_id,omitempty"`
+	JobID *string `json:"job_id,omitempty"`
+	// the job level or seniority, as the integration names it (eg. Junior, Senior, L3)
+	JobLevel       *string `json:"job_level,omitempty"`
 	LanguageLocale *string `json:"language_locale,omitempty"`
 	// The employee's last (family) name
 	LastName *string `json:"last_name,omitempty"`
@@ -541,6 +543,13 @@ func (h *HrisEmployee) GetJobID() *string {
 		return nil
 	}
 	return h.JobID
+}
+
+func (h *HrisEmployee) GetJobLevel() *string {
+	if h == nil {
+		return nil
+	}
+	return h.JobLevel
 }
 
 func (h *HrisEmployee) GetLanguageLocale() *string {

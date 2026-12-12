@@ -12,20 +12,44 @@ import (
 type ListAdsAssetsQueryParamFields string
 
 const (
-	ListAdsAssetsQueryParamFieldsID             ListAdsAssetsQueryParamFields = "id"
-	ListAdsAssetsQueryParamFieldsCreatedAt      ListAdsAssetsQueryParamFields = "created_at"
-	ListAdsAssetsQueryParamFieldsUpdatedAt      ListAdsAssetsQueryParamFields = "updated_at"
-	ListAdsAssetsQueryParamFieldsOrganizationID ListAdsAssetsQueryParamFields = "organization_id"
-	ListAdsAssetsQueryParamFieldsName           ListAdsAssetsQueryParamFields = "name"
-	ListAdsAssetsQueryParamFieldsType           ListAdsAssetsQueryParamFields = "type"
-	ListAdsAssetsQueryParamFieldsURL            ListAdsAssetsQueryParamFields = "url"
-	ListAdsAssetsQueryParamFieldsContent        ListAdsAssetsQueryParamFields = "content"
-	ListAdsAssetsQueryParamFieldsMimeType       ListAdsAssetsQueryParamFields = "mime_type"
-	ListAdsAssetsQueryParamFieldsWidth          ListAdsAssetsQueryParamFields = "width"
-	ListAdsAssetsQueryParamFieldsHeight         ListAdsAssetsQueryParamFields = "height"
-	ListAdsAssetsQueryParamFieldsFileSize       ListAdsAssetsQueryParamFields = "file_size"
-	ListAdsAssetsQueryParamFieldsMetadata       ListAdsAssetsQueryParamFields = "metadata"
-	ListAdsAssetsQueryParamFieldsRaw            ListAdsAssetsQueryParamFields = "raw"
+	ListAdsAssetsQueryParamFieldsID                      ListAdsAssetsQueryParamFields = "id"
+	ListAdsAssetsQueryParamFieldsCreatedAt               ListAdsAssetsQueryParamFields = "created_at"
+	ListAdsAssetsQueryParamFieldsUpdatedAt               ListAdsAssetsQueryParamFields = "updated_at"
+	ListAdsAssetsQueryParamFieldsOrganizationID          ListAdsAssetsQueryParamFields = "organization_id"
+	ListAdsAssetsQueryParamFieldsName                    ListAdsAssetsQueryParamFields = "name"
+	ListAdsAssetsQueryParamFieldsType                    ListAdsAssetsQueryParamFields = "type"
+	ListAdsAssetsQueryParamFieldsURL                     ListAdsAssetsQueryParamFields = "url"
+	ListAdsAssetsQueryParamFieldsContent                 ListAdsAssetsQueryParamFields = "content"
+	ListAdsAssetsQueryParamFieldsMimeType                ListAdsAssetsQueryParamFields = "mime_type"
+	ListAdsAssetsQueryParamFieldsWidth                   ListAdsAssetsQueryParamFields = "width"
+	ListAdsAssetsQueryParamFieldsHeight                  ListAdsAssetsQueryParamFields = "height"
+	ListAdsAssetsQueryParamFieldsFileSize                ListAdsAssetsQueryParamFields = "file_size"
+	ListAdsAssetsQueryParamFieldsText                    ListAdsAssetsQueryParamFields = "text"
+	ListAdsAssetsQueryParamFieldsDescriptions            ListAdsAssetsQueryParamFields = "descriptions"
+	ListAdsAssetsQueryParamFieldsFinalURL                ListAdsAssetsQueryParamFields = "final_url"
+	ListAdsAssetsQueryParamFieldsTelephone               ListAdsAssetsQueryParamFields = "telephone"
+	ListAdsAssetsQueryParamFieldsCountry                 ListAdsAssetsQueryParamFields = "country"
+	ListAdsAssetsQueryParamFieldsSnippetHeader           ListAdsAssetsQueryParamFields = "snippet_header"
+	ListAdsAssetsQueryParamFieldsSnippetValues           ListAdsAssetsQueryParamFields = "snippet_values"
+	ListAdsAssetsQueryParamFieldsStartAt                 ListAdsAssetsQueryParamFields = "start_at"
+	ListAdsAssetsQueryParamFieldsEndAt                   ListAdsAssetsQueryParamFields = "end_at"
+	ListAdsAssetsQueryParamFieldsLanguage                ListAdsAssetsQueryParamFields = "language"
+	ListAdsAssetsQueryParamFieldsCurrency                ListAdsAssetsQueryParamFields = "currency"
+	ListAdsAssetsQueryParamFieldsPriceType               ListAdsAssetsQueryParamFields = "price_type"
+	ListAdsAssetsQueryParamFieldsPriceQualifier          ListAdsAssetsQueryParamFields = "price_qualifier"
+	ListAdsAssetsQueryParamFieldsPriceOfferings          ListAdsAssetsQueryParamFields = "price_offerings"
+	ListAdsAssetsQueryParamFieldsPromotionTarget         ListAdsAssetsQueryParamFields = "promotion_target"
+	ListAdsAssetsQueryParamFieldsPromotionPercentOff     ListAdsAssetsQueryParamFields = "promotion_percent_off"
+	ListAdsAssetsQueryParamFieldsPromotionDiscountAmount ListAdsAssetsQueryParamFields = "promotion_discount_amount"
+	ListAdsAssetsQueryParamFieldsIsPromotionUpTo         ListAdsAssetsQueryParamFields = "is_promotion_up_to"
+	ListAdsAssetsQueryParamFieldsPromotionCode           ListAdsAssetsQueryParamFields = "promotion_code"
+	ListAdsAssetsQueryParamFieldsPromotionMinOrderAmount ListAdsAssetsQueryParamFields = "promotion_min_order_amount"
+	ListAdsAssetsQueryParamFieldsPromotionOccasion       ListAdsAssetsQueryParamFields = "promotion_occasion"
+	ListAdsAssetsQueryParamFieldsCampaignIds             ListAdsAssetsQueryParamFields = "campaign_ids"
+	ListAdsAssetsQueryParamFieldsGroupIds                ListAdsAssetsQueryParamFields = "group_ids"
+	ListAdsAssetsQueryParamFieldsIsOrganizationLevel     ListAdsAssetsQueryParamFields = "is_organization_level"
+	ListAdsAssetsQueryParamFieldsMetadata                ListAdsAssetsQueryParamFields = "metadata"
+	ListAdsAssetsQueryParamFieldsRaw                     ListAdsAssetsQueryParamFields = "raw"
 )
 
 func (e ListAdsAssetsQueryParamFields) ToPointer() *ListAdsAssetsQueryParamFields {
@@ -47,6 +71,30 @@ func ListAdsAssetsQueryParamFieldsValues() []ListAdsAssetsQueryParamFields {
 		ListAdsAssetsQueryParamFieldsWidth,
 		ListAdsAssetsQueryParamFieldsHeight,
 		ListAdsAssetsQueryParamFieldsFileSize,
+		ListAdsAssetsQueryParamFieldsText,
+		ListAdsAssetsQueryParamFieldsDescriptions,
+		ListAdsAssetsQueryParamFieldsFinalURL,
+		ListAdsAssetsQueryParamFieldsTelephone,
+		ListAdsAssetsQueryParamFieldsCountry,
+		ListAdsAssetsQueryParamFieldsSnippetHeader,
+		ListAdsAssetsQueryParamFieldsSnippetValues,
+		ListAdsAssetsQueryParamFieldsStartAt,
+		ListAdsAssetsQueryParamFieldsEndAt,
+		ListAdsAssetsQueryParamFieldsLanguage,
+		ListAdsAssetsQueryParamFieldsCurrency,
+		ListAdsAssetsQueryParamFieldsPriceType,
+		ListAdsAssetsQueryParamFieldsPriceQualifier,
+		ListAdsAssetsQueryParamFieldsPriceOfferings,
+		ListAdsAssetsQueryParamFieldsPromotionTarget,
+		ListAdsAssetsQueryParamFieldsPromotionPercentOff,
+		ListAdsAssetsQueryParamFieldsPromotionDiscountAmount,
+		ListAdsAssetsQueryParamFieldsIsPromotionUpTo,
+		ListAdsAssetsQueryParamFieldsPromotionCode,
+		ListAdsAssetsQueryParamFieldsPromotionMinOrderAmount,
+		ListAdsAssetsQueryParamFieldsPromotionOccasion,
+		ListAdsAssetsQueryParamFieldsCampaignIds,
+		ListAdsAssetsQueryParamFieldsGroupIds,
+		ListAdsAssetsQueryParamFieldsIsOrganizationLevel,
 		ListAdsAssetsQueryParamFieldsMetadata,
 		ListAdsAssetsQueryParamFieldsRaw,
 	}
@@ -80,6 +128,54 @@ func (e *ListAdsAssetsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "height":
 		fallthrough
 	case "file_size":
+		fallthrough
+	case "text":
+		fallthrough
+	case "descriptions":
+		fallthrough
+	case "final_url":
+		fallthrough
+	case "telephone":
+		fallthrough
+	case "country":
+		fallthrough
+	case "snippet_header":
+		fallthrough
+	case "snippet_values":
+		fallthrough
+	case "start_at":
+		fallthrough
+	case "end_at":
+		fallthrough
+	case "language":
+		fallthrough
+	case "currency":
+		fallthrough
+	case "price_type":
+		fallthrough
+	case "price_qualifier":
+		fallthrough
+	case "price_offerings":
+		fallthrough
+	case "promotion_target":
+		fallthrough
+	case "promotion_percent_off":
+		fallthrough
+	case "promotion_discount_amount":
+		fallthrough
+	case "is_promotion_up_to":
+		fallthrough
+	case "promotion_code":
+		fallthrough
+	case "promotion_min_order_amount":
+		fallthrough
+	case "promotion_occasion":
+		fallthrough
+	case "campaign_ids":
+		fallthrough
+	case "group_ids":
+		fallthrough
+	case "is_organization_level":
 		fallthrough
 	case "metadata":
 		fallthrough

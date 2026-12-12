@@ -26,3 +26,4 @@ custom := shared.HrisGroupType("custom_value")
 | `HrisGroupTypeBranch`        | BRANCH                       |
 | `HrisGroupTypeSubDepartment` | SUB_DEPARTMENT               |
 | `HrisGroupTypePayGroup`      | PAY_GROUP                    |
+| `HrisGroupTypeCostCenter`    | COST_CENTER                  |

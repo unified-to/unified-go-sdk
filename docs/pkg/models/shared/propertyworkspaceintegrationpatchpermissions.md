@@ -310,6 +310,16 @@ custom := shared.PropertyWorkspaceIntegrationPatchPermissions("custom_value")
 | `PropertyWorkspaceIntegrationPatchPermissionsAdsCreativeWrite`                   | ads_creative_write                                                               |
 | `PropertyWorkspaceIntegrationPatchPermissionsAdsAssetRead`                       | ads_asset_read                                                                   |
 | `PropertyWorkspaceIntegrationPatchPermissionsAdsAssetWrite`                      | ads_asset_write                                                                  |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsConversionRead`                  | ads_conversion_read                                                              |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsConversionWrite`                 | ads_conversion_write                                                             |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsConversioneventRead`             | ads_conversionevent_read                                                         |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsConversioneventWrite`            | ads_conversionevent_write                                                        |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsAudienceRead`                    | ads_audience_read                                                                |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsAudienceWrite`                   | ads_audience_write                                                               |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsAudiencememberRead`              | ads_audiencemember_read                                                          |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsAudiencememberWrite`             | ads_audiencemember_write                                                         |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsKeywordRead`                     | ads_keyword_read                                                                 |
+| `PropertyWorkspaceIntegrationPatchPermissionsAdsKeywordWrite`                    | ads_keyword_write                                                                |
 | `PropertyWorkspaceIntegrationPatchPermissionsAdsInsertionorderRead`              | ads_insertionorder_read                                                          |
 | `PropertyWorkspaceIntegrationPatchPermissionsAdsInsertionorderWrite`             | ads_insertionorder_write                                                         |
 | `PropertyWorkspaceIntegrationPatchPermissionsAdsTargetRead`                      | ads_target_read                                                                  |

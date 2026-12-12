@@ -36,6 +36,12 @@ const (
 	PatchAdsCampaignQueryParamFieldsHasEuPoliticalAds        PatchAdsCampaignQueryParamFields = "has_eu_political_ads"
 	PatchAdsCampaignQueryParamFieldsLabels                   PatchAdsCampaignQueryParamFields = "labels"
 	PatchAdsCampaignQueryParamFieldsKpi                      PatchAdsCampaignQueryParamFields = "kpi"
+	PatchAdsCampaignQueryParamFieldsBidStrategy              PatchAdsCampaignQueryParamFields = "bid_strategy"
+	PatchAdsCampaignQueryParamFieldsTrackingURLTemplate      PatchAdsCampaignQueryParamFields = "tracking_url_template"
+	PatchAdsCampaignQueryParamFieldsFinalURLSuffix           PatchAdsCampaignQueryParamFields = "final_url_suffix"
+	PatchAdsCampaignQueryParamFieldsURLCustomParameters      PatchAdsCampaignQueryParamFields = "url_custom_parameters"
+	PatchAdsCampaignQueryParamFieldsNetworks                 PatchAdsCampaignQueryParamFields = "networks"
+	PatchAdsCampaignQueryParamFieldsOptimizationScore        PatchAdsCampaignQueryParamFields = "optimization_score"
 	PatchAdsCampaignQueryParamFieldsMetadata                 PatchAdsCampaignQueryParamFields = "metadata"
 	PatchAdsCampaignQueryParamFieldsRaw                      PatchAdsCampaignQueryParamFields = "raw"
 )
@@ -71,6 +77,12 @@ func PatchAdsCampaignQueryParamFieldsValues() []PatchAdsCampaignQueryParamFields
 		PatchAdsCampaignQueryParamFieldsHasEuPoliticalAds,
 		PatchAdsCampaignQueryParamFieldsLabels,
 		PatchAdsCampaignQueryParamFieldsKpi,
+		PatchAdsCampaignQueryParamFieldsBidStrategy,
+		PatchAdsCampaignQueryParamFieldsTrackingURLTemplate,
+		PatchAdsCampaignQueryParamFieldsFinalURLSuffix,
+		PatchAdsCampaignQueryParamFieldsURLCustomParameters,
+		PatchAdsCampaignQueryParamFieldsNetworks,
+		PatchAdsCampaignQueryParamFieldsOptimizationScore,
 		PatchAdsCampaignQueryParamFieldsMetadata,
 		PatchAdsCampaignQueryParamFieldsRaw,
 	}
@@ -128,6 +140,18 @@ func (e *PatchAdsCampaignQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "labels":
 		fallthrough
 	case "kpi":
+		fallthrough
+	case "bid_strategy":
+		fallthrough
+	case "tracking_url_template":
+		fallthrough
+	case "final_url_suffix":
+		fallthrough
+	case "url_custom_parameters":
+		fallthrough
+	case "networks":
+		fallthrough
+	case "optimization_score":
 		fallthrough
 	case "metadata":
 		fallthrough

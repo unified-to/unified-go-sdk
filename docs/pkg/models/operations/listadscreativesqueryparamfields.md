@@ -47,3 +47,5 @@ value := operations.ListAdsCreativesQueryParamFieldsID
 | `ListAdsCreativesQueryParamFieldsLabels`                     | labels                                                       |
 | `ListAdsCreativesQueryParamFieldsMetadata`                   | metadata                                                     |
 | `ListAdsCreativesQueryParamFieldsRaw`                        | raw                                                          |
+| `ListAdsCreativesQueryParamFieldsHeadlines`                  | headlines                                                    |
+| `ListAdsCreativesQueryParamFieldsDescriptions`               | descriptions                                                 |

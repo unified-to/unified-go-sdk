@@ -2,7 +2,7 @@
 
 package unifiedgosdk
 
-// Generated from OpenAPI doc version 1.0 and generator version 2.970.2
+// Generated from OpenAPI doc version 1.0 and generator version 2.973.1
 
 import (
 	"context"
@@ -90,16 +90,20 @@ type UnifiedTo struct {
 	Ads                  *Ads
 	Ad                   *Ad
 	Asset                *Asset
+	Audience             *Audience
+	Audiencemember       *Audiencemember
 	Campaign             *Campaign
+	Conversion           *Conversion
+	Conversionevent      *Conversionevent
 	Creative             *Creative
 	Group                *Group
 	Insertionorder       *Insertionorder
 	Inventory            *Inventory
+	Keyword              *Keyword
 	Promoted             *Promoted
 	Report               *Report
 	Target               *Target
 	Affiliate            *Affiliate
-	Conversion           *Conversion
 	Partner              *Partner
 	Program              *Program
 	Analytics            *Analytics
@@ -389,11 +393,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.43",
+		SDKVersion: "0.39.44",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.43 2.970.2 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.43",
-			GenVersion:        "2.970.2",
+			UserAgent:         "speakeasy-sdk/go 0.39.44 2.973.1 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.44",
+			GenVersion:        "2.973.1",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
 		},
@@ -448,16 +452,20 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Ads = newAds(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Ad = newAd(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Asset = newAsset(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Audience = newAudience(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Audiencemember = newAudiencemember(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Campaign = newCampaign(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Conversion = newConversion(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Conversionevent = newConversionevent(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Creative = newCreative(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Group = newGroup(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Insertionorder = newInsertionorder(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Inventory = newInventory(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Keyword = newKeyword(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Promoted = newPromoted(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Report = newReport(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Target = newTarget(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Affiliate = newAffiliate(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.Conversion = newConversion(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Partner = newPartner(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Program = newProgram(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Analytics = newAnalytics(sdk, sdk.sdkConfiguration, sdk.hooks)

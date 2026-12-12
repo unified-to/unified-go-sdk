@@ -7,30 +7,30 @@ import (
 	"time"
 )
 
-// Source - Whether a part is made in-house or bought
-type Source string
+// PlmPartSource - Whether a part is made in-house or bought
+type PlmPartSource string
 
 const (
-	SourceMake  Source = "MAKE"
-	SourceBuy   Source = "BUY"
-	SourceOther Source = "OTHER"
+	PlmPartSourceMake  PlmPartSource = "MAKE"
+	PlmPartSourceBuy   PlmPartSource = "BUY"
+	PlmPartSourceOther PlmPartSource = "OTHER"
 )
 
-func (e Source) ToPointer() *Source {
+func (e PlmPartSource) ToPointer() *PlmPartSource {
 	return &e
 }
 
-// SourceValues returns every known Source value in schema order.
-func SourceValues() []Source {
-	return []Source{
-		SourceMake,
-		SourceBuy,
-		SourceOther,
+// PlmPartSourceValues returns every known PlmPartSource value in schema order.
+func PlmPartSourceValues() []PlmPartSource {
+	return []PlmPartSource{
+		PlmPartSourceMake,
+		PlmPartSourceBuy,
+		PlmPartSourceOther,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Source) IsExact() bool {
+func (e *PlmPartSource) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "MAKE", "BUY", "OTHER":
@@ -146,7 +146,7 @@ type PlmPart struct {
 	// Revision label, e.g. B
 	Revision *string `json:"revision,omitempty"`
 	// Whether a part is made in-house or bought
-	Source *Source `json:"source,omitempty"`
+	Source *PlmPartSource `json:"source,omitempty"`
 	// Normalized lifecycle status
 	Status *PlmPartStatus `json:"status,omitempty"`
 	// Normalized part type
@@ -276,7 +276,7 @@ func (p *PlmPart) GetRevision() *string {
 	return p.Revision
 }
 
-func (p *PlmPart) GetSource() *Source {
+func (p *PlmPart) GetSource() *PlmPartSource {
 	if p == nil {
 		return nil
 	}

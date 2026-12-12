@@ -16,10 +16,18 @@ custom := shared.AdsAssetType("custom_value")
 
 ## Values
 
-| Name                       | Value                      |
-| -------------------------- | -------------------------- |
-| `AdsAssetTypeImage`        | IMAGE                      |
-| `AdsAssetTypeVideo`        | VIDEO                      |
-| `AdsAssetTypeYoutubeVideo` | YOUTUBE_VIDEO              |
-| `AdsAssetTypeMediaBundle`  | MEDIA_BUNDLE               |
-| `AdsAssetTypeText`         | TEXT                       |
+| Name                            | Value                           |
+| ------------------------------- | ------------------------------- |
+| `AdsAssetTypeImage`             | IMAGE                           |
+| `AdsAssetTypeVideo`             | VIDEO                           |
+| `AdsAssetTypeYoutubeVideo`      | YOUTUBE_VIDEO                   |
+| `AdsAssetTypeMediaBundle`       | MEDIA_BUNDLE                    |
+| `AdsAssetTypeText`              | TEXT                            |
+| `AdsAssetTypeSitelink`          | SITELINK                        |
+| `AdsAssetTypeCallout`           | CALLOUT                         |
+| `AdsAssetTypeStructuredSnippet` | STRUCTURED_SNIPPET              |
+| `AdsAssetTypeCall`              | CALL                            |
+| `AdsAssetTypePrice`             | PRICE                           |
+| `AdsAssetTypePromotion`         | PROMOTION                       |
+| `AdsAssetTypeLeadForm`          | LEAD_FORM                       |
+| `AdsAssetTypeLocation`          | LOCATION                        |

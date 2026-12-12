@@ -7,6 +7,8 @@
 * [CreateAdsAsset](#createadsasset) - Create an asset
 * [GetAdsAsset](#getadsasset) - Retrieve an asset
 * [ListAdsAssets](#listadsassets) - List all assets
+* [PatchAdsAsset](#patchadsasset) - Update an asset
+* [UpdateAdsAsset](#updateadsasset) - Update an asset
 
 ## CreateAdsAsset
 
@@ -37,15 +39,18 @@ func main() {
     res, err := s.Asset.CreateAdsAsset(ctx, operations.CreateAdsAssetRequest{
         AdsAsset: shared.AdsAsset{
             CreatedAt: types.MustNewTimeFromString("2020-03-27T20:14:38.603Z"),
-            Height: unifiedgosdk.Pointer[float64](400.0),
-            ID: unifiedgosdk.Pointer("84a0e527-8873-4a91-9a4d-32e331a957af"),
+            Descriptions: []string{
+                "incidunt terga nobis",
+                "talus coma alienus",
+            },
+            FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
+            ID: unifiedgosdk.Pointer("30115d77-04de-4250-9951-9676317c1a19"),
+            IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
-            MimeType: unifiedgosdk.Pointer("IMAGE_PNG"),
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
-            Type: shared.AdsAssetTypeImage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-09T15:56:09.831Z"),
-            URL: unifiedgosdk.Pointer("https://soulful-mom.net"),
-            Width: unifiedgosdk.Pointer[float64](600.0),
+            Text: unifiedgosdk.Pointer("Shop now"),
+            Type: shared.AdsAssetTypeSitelink.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T05:48:59.315Z"),
         },
         ConnectionID: "<id>",
     })
@@ -178,6 +183,150 @@ func main() {
 ### Response
 
 **[*operations.ListAdsAssetsResponse](../../pkg/models/operations/listadsassetsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## PatchAdsAsset
+
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="patchAdsAsset" method="patch" path="/ads/{connection_id}/asset/{id}" example="ads_asset" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Asset.PatchAdsAsset(ctx, operations.PatchAdsAssetRequest{
+        AdsAsset: shared.AdsAsset{
+            CreatedAt: types.MustNewTimeFromString("2020-03-27T20:14:38.603Z"),
+            Descriptions: []string{
+                "incidunt terga nobis",
+                "talus coma alienus",
+            },
+            FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
+            ID: unifiedgosdk.Pointer("ae1c636f-cb30-4a37-9446-dd3f641b9048"),
+            IsOrganizationLevel: unifiedgosdk.Pointer(false),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Gibson and Sons"),
+            Text: unifiedgosdk.Pointer("Shop now"),
+            Type: shared.AdsAssetTypeSitelink.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T05:48:59.315Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAsset != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | :heavy_check_mark:                                                                     | The context to use for the request.                                                    |
+| `request`                                                                              | [operations.PatchAdsAssetRequest](../../pkg/models/operations/patchadsassetrequest.md) | :heavy_check_mark:                                                                     | The request object to use for the request.                                             |
+| `opts`                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                           | :heavy_minus_sign:                                                                     | The options for this request.                                                          |
+
+### Response
+
+**[*operations.PatchAdsAssetResponse](../../pkg/models/operations/patchadsassetresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## UpdateAdsAsset
+
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAdsAsset" method="put" path="/ads/{connection_id}/asset/{id}" example="ads_asset" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/types"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Asset.UpdateAdsAsset(ctx, operations.UpdateAdsAssetRequest{
+        AdsAsset: shared.AdsAsset{
+            CreatedAt: types.MustNewTimeFromString("2020-03-27T20:14:38.603Z"),
+            Descriptions: []string{
+                "incidunt terga nobis",
+                "talus coma alienus",
+            },
+            FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
+            ID: unifiedgosdk.Pointer("ae1c636f-cb30-4a37-9446-dd3f641b9048"),
+            IsOrganizationLevel: unifiedgosdk.Pointer(false),
+            Metadata: []shared.AdsMetadata{},
+            Name: unifiedgosdk.Pointer("Gibson and Sons"),
+            Text: unifiedgosdk.Pointer("Shop now"),
+            Type: shared.AdsAssetTypeSitelink.ToPointer(),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T05:48:59.315Z"),
+        },
+        ConnectionID: "<id>",
+        ID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AdsAsset != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
+| `request`                                                                                | [operations.UpdateAdsAssetRequest](../../pkg/models/operations/updateadsassetrequest.md) | :heavy_check_mark:                                                                       | The request object to use for the request.                                               |
+| `opts`                                                                                   | [][operations.Option](../../pkg/models/operations/option.md)                             | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
+
+### Response
+
+**[*operations.UpdateAdsAssetResponse](../../pkg/models/operations/updateadsassetresponse.md), error**
 
 ### Errors
 

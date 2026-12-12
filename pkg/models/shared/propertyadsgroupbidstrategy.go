@@ -2,41 +2,41 @@
 
 package shared
 
-type PerformanceGoalType string
+type PropertyAdsGroupBidStrategyPerformanceGoalType string
 
 const (
-	PerformanceGoalTypeUnspecified PerformanceGoalType = "UNSPECIFIED"
-	PerformanceGoalTypeCpa         PerformanceGoalType = "CPA"
-	PerformanceGoalTypeCpc         PerformanceGoalType = "CPC"
-	PerformanceGoalTypeViewableCpm PerformanceGoalType = "VIEWABLE_CPM"
-	PerformanceGoalTypeCustomAlgo  PerformanceGoalType = "CUSTOM_ALGO"
-	PerformanceGoalTypeCiva        PerformanceGoalType = "CIVA"
-	PerformanceGoalTypeIvoTen      PerformanceGoalType = "IVO_TEN"
-	PerformanceGoalTypeAvViewed    PerformanceGoalType = "AV_VIEWED"
-	PerformanceGoalTypeReach       PerformanceGoalType = "REACH"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeUnspecified PropertyAdsGroupBidStrategyPerformanceGoalType = "UNSPECIFIED"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeCpa         PropertyAdsGroupBidStrategyPerformanceGoalType = "CPA"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeCpc         PropertyAdsGroupBidStrategyPerformanceGoalType = "CPC"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeViewableCpm PropertyAdsGroupBidStrategyPerformanceGoalType = "VIEWABLE_CPM"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeCustomAlgo  PropertyAdsGroupBidStrategyPerformanceGoalType = "CUSTOM_ALGO"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeCiva        PropertyAdsGroupBidStrategyPerformanceGoalType = "CIVA"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeIvoTen      PropertyAdsGroupBidStrategyPerformanceGoalType = "IVO_TEN"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeAvViewed    PropertyAdsGroupBidStrategyPerformanceGoalType = "AV_VIEWED"
+	PropertyAdsGroupBidStrategyPerformanceGoalTypeReach       PropertyAdsGroupBidStrategyPerformanceGoalType = "REACH"
 )
 
-func (e PerformanceGoalType) ToPointer() *PerformanceGoalType {
+func (e PropertyAdsGroupBidStrategyPerformanceGoalType) ToPointer() *PropertyAdsGroupBidStrategyPerformanceGoalType {
 	return &e
 }
 
-// PerformanceGoalTypeValues returns every known PerformanceGoalType value in schema order.
-func PerformanceGoalTypeValues() []PerformanceGoalType {
-	return []PerformanceGoalType{
-		PerformanceGoalTypeUnspecified,
-		PerformanceGoalTypeCpa,
-		PerformanceGoalTypeCpc,
-		PerformanceGoalTypeViewableCpm,
-		PerformanceGoalTypeCustomAlgo,
-		PerformanceGoalTypeCiva,
-		PerformanceGoalTypeIvoTen,
-		PerformanceGoalTypeAvViewed,
-		PerformanceGoalTypeReach,
+// PropertyAdsGroupBidStrategyPerformanceGoalTypeValues returns every known PropertyAdsGroupBidStrategyPerformanceGoalType value in schema order.
+func PropertyAdsGroupBidStrategyPerformanceGoalTypeValues() []PropertyAdsGroupBidStrategyPerformanceGoalType {
+	return []PropertyAdsGroupBidStrategyPerformanceGoalType{
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeUnspecified,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeCpa,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeCpc,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeViewableCpm,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeCustomAlgo,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeCiva,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeIvoTen,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeAvViewed,
+		PropertyAdsGroupBidStrategyPerformanceGoalTypeReach,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *PerformanceGoalType) IsExact() bool {
+func (e *PropertyAdsGroupBidStrategyPerformanceGoalType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "UNSPECIFIED", "CPA", "CPC", "VIEWABLE_CPM", "CUSTOM_ALGO", "CIVA", "IVO_TEN", "AV_VIEWED", "REACH":
@@ -46,13 +46,54 @@ func (e *PerformanceGoalType) IsExact() bool {
 	return false
 }
 
+type PropertyAdsGroupBidStrategyTargetImpressionShareLocation string
+
+const (
+	PropertyAdsGroupBidStrategyTargetImpressionShareLocationAnywhereOnPage    PropertyAdsGroupBidStrategyTargetImpressionShareLocation = "ANYWHERE_ON_PAGE"
+	PropertyAdsGroupBidStrategyTargetImpressionShareLocationTopOfPage         PropertyAdsGroupBidStrategyTargetImpressionShareLocation = "TOP_OF_PAGE"
+	PropertyAdsGroupBidStrategyTargetImpressionShareLocationAbsoluteTopOfPage PropertyAdsGroupBidStrategyTargetImpressionShareLocation = "ABSOLUTE_TOP_OF_PAGE"
+)
+
+func (e PropertyAdsGroupBidStrategyTargetImpressionShareLocation) ToPointer() *PropertyAdsGroupBidStrategyTargetImpressionShareLocation {
+	return &e
+}
+
+// PropertyAdsGroupBidStrategyTargetImpressionShareLocationValues returns every known PropertyAdsGroupBidStrategyTargetImpressionShareLocation value in schema order.
+func PropertyAdsGroupBidStrategyTargetImpressionShareLocationValues() []PropertyAdsGroupBidStrategyTargetImpressionShareLocation {
+	return []PropertyAdsGroupBidStrategyTargetImpressionShareLocation{
+		PropertyAdsGroupBidStrategyTargetImpressionShareLocationAnywhereOnPage,
+		PropertyAdsGroupBidStrategyTargetImpressionShareLocationTopOfPage,
+		PropertyAdsGroupBidStrategyTargetImpressionShareLocationAbsoluteTopOfPage,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PropertyAdsGroupBidStrategyTargetImpressionShareLocation) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "ANYWHERE_ON_PAGE", "TOP_OF_PAGE", "ABSOLUTE_TOP_OF_PAGE":
+			return true
+		}
+	}
+	return false
+}
+
 type PropertyAdsGroupBidStrategyType string
 
 const (
-	PropertyAdsGroupBidStrategyTypeFixedBid           PropertyAdsGroupBidStrategyType = "FIXED_BID"
-	PropertyAdsGroupBidStrategyTypeMaximizeSpend      PropertyAdsGroupBidStrategyType = "MAXIMIZE_SPEND"
-	PropertyAdsGroupBidStrategyTypePerformanceGoal    PropertyAdsGroupBidStrategyType = "PERFORMANCE_GOAL"
-	PropertyAdsGroupBidStrategyTypeYoutubeAndPartners PropertyAdsGroupBidStrategyType = "YOUTUBE_AND_PARTNERS"
+	PropertyAdsGroupBidStrategyTypeFixedBid                PropertyAdsGroupBidStrategyType = "FIXED_BID"
+	PropertyAdsGroupBidStrategyTypeMaximizeSpend           PropertyAdsGroupBidStrategyType = "MAXIMIZE_SPEND"
+	PropertyAdsGroupBidStrategyTypePerformanceGoal         PropertyAdsGroupBidStrategyType = "PERFORMANCE_GOAL"
+	PropertyAdsGroupBidStrategyTypeYoutubeAndPartners      PropertyAdsGroupBidStrategyType = "YOUTUBE_AND_PARTNERS"
+	PropertyAdsGroupBidStrategyTypeManualCpc               PropertyAdsGroupBidStrategyType = "MANUAL_CPC"
+	PropertyAdsGroupBidStrategyTypeManualCpm               PropertyAdsGroupBidStrategyType = "MANUAL_CPM"
+	PropertyAdsGroupBidStrategyTypeManualCpv               PropertyAdsGroupBidStrategyType = "MANUAL_CPV"
+	PropertyAdsGroupBidStrategyTypeMaximizeClicks          PropertyAdsGroupBidStrategyType = "MAXIMIZE_CLICKS"
+	PropertyAdsGroupBidStrategyTypeMaximizeConversions     PropertyAdsGroupBidStrategyType = "MAXIMIZE_CONVERSIONS"
+	PropertyAdsGroupBidStrategyTypeMaximizeConversionValue PropertyAdsGroupBidStrategyType = "MAXIMIZE_CONVERSION_VALUE"
+	PropertyAdsGroupBidStrategyTypeTargetCpa               PropertyAdsGroupBidStrategyType = "TARGET_CPA"
+	PropertyAdsGroupBidStrategyTypeTargetRoas              PropertyAdsGroupBidStrategyType = "TARGET_ROAS"
+	PropertyAdsGroupBidStrategyTypeTargetImpressionShare   PropertyAdsGroupBidStrategyType = "TARGET_IMPRESSION_SHARE"
 )
 
 func (e PropertyAdsGroupBidStrategyType) ToPointer() *PropertyAdsGroupBidStrategyType {
@@ -66,6 +107,15 @@ func PropertyAdsGroupBidStrategyTypeValues() []PropertyAdsGroupBidStrategyType {
 		PropertyAdsGroupBidStrategyTypeMaximizeSpend,
 		PropertyAdsGroupBidStrategyTypePerformanceGoal,
 		PropertyAdsGroupBidStrategyTypeYoutubeAndPartners,
+		PropertyAdsGroupBidStrategyTypeManualCpc,
+		PropertyAdsGroupBidStrategyTypeManualCpm,
+		PropertyAdsGroupBidStrategyTypeManualCpv,
+		PropertyAdsGroupBidStrategyTypeMaximizeClicks,
+		PropertyAdsGroupBidStrategyTypeMaximizeConversions,
+		PropertyAdsGroupBidStrategyTypeMaximizeConversionValue,
+		PropertyAdsGroupBidStrategyTypeTargetCpa,
+		PropertyAdsGroupBidStrategyTypeTargetRoas,
+		PropertyAdsGroupBidStrategyTypeTargetImpressionShare,
 	}
 }
 
@@ -73,52 +123,52 @@ func PropertyAdsGroupBidStrategyTypeValues() []PropertyAdsGroupBidStrategyType {
 func (e *PropertyAdsGroupBidStrategyType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "FIXED_BID", "MAXIMIZE_SPEND", "PERFORMANCE_GOAL", "YOUTUBE_AND_PARTNERS":
+		case "FIXED_BID", "MAXIMIZE_SPEND", "PERFORMANCE_GOAL", "YOUTUBE_AND_PARTNERS", "MANUAL_CPC", "MANUAL_CPM", "MANUAL_CPV", "MAXIMIZE_CLICKS", "MAXIMIZE_CONVERSIONS", "MAXIMIZE_CONVERSION_VALUE", "TARGET_CPA", "TARGET_ROAS", "TARGET_IMPRESSION_SHARE":
 			return true
 		}
 	}
 	return false
 }
 
-type YoutubeAndPartnersType string
+type PropertyAdsGroupBidStrategyYoutubeAndPartnersType string
 
 const (
-	YoutubeAndPartnersTypeUnspecified             YoutubeAndPartnersType = "UNSPECIFIED"
-	YoutubeAndPartnersTypeManualCpv               YoutubeAndPartnersType = "MANUAL_CPV"
-	YoutubeAndPartnersTypeManualCpm               YoutubeAndPartnersType = "MANUAL_CPM"
-	YoutubeAndPartnersTypeTargetCpa               YoutubeAndPartnersType = "TARGET_CPA"
-	YoutubeAndPartnersTypeTargetCpm               YoutubeAndPartnersType = "TARGET_CPM"
-	YoutubeAndPartnersTypeReserveCpm              YoutubeAndPartnersType = "RESERVE_CPM"
-	YoutubeAndPartnersTypeMaximizeLift            YoutubeAndPartnersType = "MAXIMIZE_LIFT"
-	YoutubeAndPartnersTypeMaximizeConversions     YoutubeAndPartnersType = "MAXIMIZE_CONVERSIONS"
-	YoutubeAndPartnersTypeTargetCpv               YoutubeAndPartnersType = "TARGET_CPV"
-	YoutubeAndPartnersTypeTargetRoas              YoutubeAndPartnersType = "TARGET_ROAS"
-	YoutubeAndPartnersTypeMaximizeConversionValue YoutubeAndPartnersType = "MAXIMIZE_CONVERSION_VALUE"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeUnspecified             PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "UNSPECIFIED"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeManualCpv               PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "MANUAL_CPV"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeManualCpm               PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "MANUAL_CPM"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetCpa               PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "TARGET_CPA"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetCpm               PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "TARGET_CPM"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeReserveCpm              PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "RESERVE_CPM"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeMaximizeLift            PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "MAXIMIZE_LIFT"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeMaximizeConversions     PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "MAXIMIZE_CONVERSIONS"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetCpv               PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "TARGET_CPV"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetRoas              PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "TARGET_ROAS"
+	PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeMaximizeConversionValue PropertyAdsGroupBidStrategyYoutubeAndPartnersType = "MAXIMIZE_CONVERSION_VALUE"
 )
 
-func (e YoutubeAndPartnersType) ToPointer() *YoutubeAndPartnersType {
+func (e PropertyAdsGroupBidStrategyYoutubeAndPartnersType) ToPointer() *PropertyAdsGroupBidStrategyYoutubeAndPartnersType {
 	return &e
 }
 
-// YoutubeAndPartnersTypeValues returns every known YoutubeAndPartnersType value in schema order.
-func YoutubeAndPartnersTypeValues() []YoutubeAndPartnersType {
-	return []YoutubeAndPartnersType{
-		YoutubeAndPartnersTypeUnspecified,
-		YoutubeAndPartnersTypeManualCpv,
-		YoutubeAndPartnersTypeManualCpm,
-		YoutubeAndPartnersTypeTargetCpa,
-		YoutubeAndPartnersTypeTargetCpm,
-		YoutubeAndPartnersTypeReserveCpm,
-		YoutubeAndPartnersTypeMaximizeLift,
-		YoutubeAndPartnersTypeMaximizeConversions,
-		YoutubeAndPartnersTypeTargetCpv,
-		YoutubeAndPartnersTypeTargetRoas,
-		YoutubeAndPartnersTypeMaximizeConversionValue,
+// PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeValues returns every known PropertyAdsGroupBidStrategyYoutubeAndPartnersType value in schema order.
+func PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeValues() []PropertyAdsGroupBidStrategyYoutubeAndPartnersType {
+	return []PropertyAdsGroupBidStrategyYoutubeAndPartnersType{
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeUnspecified,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeManualCpv,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeManualCpm,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetCpa,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetCpm,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeReserveCpm,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeMaximizeLift,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeMaximizeConversions,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetCpv,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeTargetRoas,
+		PropertyAdsGroupBidStrategyYoutubeAndPartnersTypeMaximizeConversionValue,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *YoutubeAndPartnersType) IsExact() bool {
+func (e *PropertyAdsGroupBidStrategyYoutubeAndPartnersType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "UNSPECIFIED", "MANUAL_CPV", "MANUAL_CPM", "TARGET_CPA", "TARGET_CPM", "RESERVE_CPM", "MAXIMIZE_LIFT", "MAXIMIZE_CONVERSIONS", "TARGET_CPV", "TARGET_ROAS", "MAXIMIZE_CONVERSION_VALUE":
@@ -130,17 +180,25 @@ func (e *YoutubeAndPartnersType) IsExact() bool {
 
 // PropertyAdsGroupBidStrategy - YOUTUBE_AND_PARTNERS
 type PropertyAdsGroupBidStrategy struct {
-	CustomBiddingAlgorithmID *string              `json:"custom_bidding_algorithm_id,omitempty"`
-	FixedBidAmount           *float64             `json:"fixed_bid_amount,omitempty"`
-	MaxAverageCpmBidAmount   *float64             `json:"max_average_cpm_bid_amount,omitempty"`
-	PerformanceGoalAmount    *float64             `json:"performance_goal_amount,omitempty"`
-	PerformanceGoalType      *PerformanceGoalType `json:"performance_goal_type,omitempty"`
-	RaiseBidForDeals         *bool                `json:"raise_bid_for_deals,omitempty"`
+	CustomBiddingAlgorithmID *string  `json:"custom_bidding_algorithm_id,omitempty"`
+	FixedBidAmount           *float64 `json:"fixed_bid_amount,omitempty"`
+	// Portfolio (shared) bid strategy the campaign uses (Google Ads bidding_strategy id); unset for a campaign's own strategy
+	ID                     *string  `json:"id,omitempty"`
+	MaxAverageCpmBidAmount *float64 `json:"max_average_cpm_bid_amount,omitempty"`
+	// Bid ceiling for automated strategies
+	MaxCpcBidAmount       *float64                                        `json:"max_cpc_bid_amount,omitempty"`
+	PerformanceGoalAmount *float64                                        `json:"performance_goal_amount,omitempty"`
+	PerformanceGoalType   *PropertyAdsGroupBidStrategyPerformanceGoalType `json:"performance_goal_type,omitempty"`
+	RaiseBidForDeals      *bool                                           `json:"raise_bid_for_deals,omitempty"`
+	TargetCpaAmount       *float64                                        `json:"target_cpa_amount,omitempty"`
+	// 0-1
+	TargetImpressionShare         *float64                                                  `json:"target_impression_share,omitempty"`
+	TargetImpressionShareLocation *PropertyAdsGroupBidStrategyTargetImpressionShareLocation `json:"target_impression_share_location,omitempty"`
 	// Target ROAS e.g. 2.5 = 250% (Google)
-	TargetRoas              *float64                        `json:"target_roas,omitempty"`
-	Type                    PropertyAdsGroupBidStrategyType `json:"type"`
-	YoutubeAndPartnersType  *YoutubeAndPartnersType         `json:"youtube_and_partners_type,omitempty"`
-	YoutubeAndPartnersValue *string                         `json:"youtube_and_partners_value,omitempty"`
+	TargetRoas              *float64                                           `json:"target_roas,omitempty"`
+	Type                    PropertyAdsGroupBidStrategyType                    `json:"type"`
+	YoutubeAndPartnersType  *PropertyAdsGroupBidStrategyYoutubeAndPartnersType `json:"youtube_and_partners_type,omitempty"`
+	YoutubeAndPartnersValue *string                                            `json:"youtube_and_partners_value,omitempty"`
 }
 
 func (p *PropertyAdsGroupBidStrategy) GetCustomBiddingAlgorithmID() *string {
@@ -157,11 +215,25 @@ func (p *PropertyAdsGroupBidStrategy) GetFixedBidAmount() *float64 {
 	return p.FixedBidAmount
 }
 
+func (p *PropertyAdsGroupBidStrategy) GetID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ID
+}
+
 func (p *PropertyAdsGroupBidStrategy) GetMaxAverageCpmBidAmount() *float64 {
 	if p == nil {
 		return nil
 	}
 	return p.MaxAverageCpmBidAmount
+}
+
+func (p *PropertyAdsGroupBidStrategy) GetMaxCpcBidAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.MaxCpcBidAmount
 }
 
 func (p *PropertyAdsGroupBidStrategy) GetPerformanceGoalAmount() *float64 {
@@ -171,7 +243,7 @@ func (p *PropertyAdsGroupBidStrategy) GetPerformanceGoalAmount() *float64 {
 	return p.PerformanceGoalAmount
 }
 
-func (p *PropertyAdsGroupBidStrategy) GetPerformanceGoalType() *PerformanceGoalType {
+func (p *PropertyAdsGroupBidStrategy) GetPerformanceGoalType() *PropertyAdsGroupBidStrategyPerformanceGoalType {
 	if p == nil {
 		return nil
 	}
@@ -183,6 +255,27 @@ func (p *PropertyAdsGroupBidStrategy) GetRaiseBidForDeals() *bool {
 		return nil
 	}
 	return p.RaiseBidForDeals
+}
+
+func (p *PropertyAdsGroupBidStrategy) GetTargetCpaAmount() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.TargetCpaAmount
+}
+
+func (p *PropertyAdsGroupBidStrategy) GetTargetImpressionShare() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.TargetImpressionShare
+}
+
+func (p *PropertyAdsGroupBidStrategy) GetTargetImpressionShareLocation() *PropertyAdsGroupBidStrategyTargetImpressionShareLocation {
+	if p == nil {
+		return nil
+	}
+	return p.TargetImpressionShareLocation
 }
 
 func (p *PropertyAdsGroupBidStrategy) GetTargetRoas() *float64 {
@@ -199,7 +292,7 @@ func (p *PropertyAdsGroupBidStrategy) GetType() PropertyAdsGroupBidStrategyType 
 	return p.Type
 }
 
-func (p *PropertyAdsGroupBidStrategy) GetYoutubeAndPartnersType() *YoutubeAndPartnersType {
+func (p *PropertyAdsGroupBidStrategy) GetYoutubeAndPartnersType() *PropertyAdsGroupBidStrategyYoutubeAndPartnersType {
 	if p == nil {
 		return nil
 	}

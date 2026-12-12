@@ -277,6 +277,57 @@ func (e *DeliveryType) IsExact() bool {
 	return false
 }
 
+// DestinationType - Where people go when they act on the ad
+type DestinationType string
+
+const (
+	DestinationTypeWebsite         DestinationType = "WEBSITE"
+	DestinationTypeApp             DestinationType = "APP"
+	DestinationTypeMessaging       DestinationType = "MESSAGING"
+	DestinationTypeMessenger       DestinationType = "MESSENGER"
+	DestinationTypeWhatsapp        DestinationType = "WHATSAPP"
+	DestinationTypeInstagramDirect DestinationType = "INSTAGRAM_DIRECT"
+	DestinationTypeLeadForm        DestinationType = "LEAD_FORM"
+	DestinationTypePhoneCall       DestinationType = "PHONE_CALL"
+	DestinationTypeProfile         DestinationType = "PROFILE"
+	DestinationTypeShop            DestinationType = "SHOP"
+	DestinationTypeOnAd            DestinationType = "ON_AD"
+	DestinationTypeOther           DestinationType = "OTHER"
+)
+
+func (e DestinationType) ToPointer() *DestinationType {
+	return &e
+}
+
+// DestinationTypeValues returns every known DestinationType value in schema order.
+func DestinationTypeValues() []DestinationType {
+	return []DestinationType{
+		DestinationTypeWebsite,
+		DestinationTypeApp,
+		DestinationTypeMessaging,
+		DestinationTypeMessenger,
+		DestinationTypeWhatsapp,
+		DestinationTypeInstagramDirect,
+		DestinationTypeLeadForm,
+		DestinationTypePhoneCall,
+		DestinationTypeProfile,
+		DestinationTypeShop,
+		DestinationTypeOnAd,
+		DestinationTypeOther,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DestinationType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "WEBSITE", "APP", "MESSAGING", "MESSENGER", "WHATSAPP", "INSTAGRAM_DIRECT", "LEAD_FORM", "PHONE_CALL", "PROFILE", "SHOP", "ON_AD", "OTHER":
+			return true
+		}
+	}
+	return false
+}
+
 type AdsGroupEffectiveStatus string
 
 const (
@@ -479,7 +530,9 @@ func (e *AdsGroupType) IsExact() bool {
 }
 
 type AdsGroup struct {
-	BidAmount *float64 `json:"bid_amount,omitempty"`
+	// Person or organization the ads benefit, shown in the EU ad transparency disclosure (Meta dsa_beneficiary)
+	BeneficiaryName *string  `json:"beneficiary_name,omitempty"`
+	BidAmount       *float64 `json:"bid_amount,omitempty"`
 	// YOUTUBE_AND_PARTNERS
 	BidStrategy *PropertyAdsGroupBidStrategy `json:"bid_strategy,omitempty"`
 	// Billing events for ads_group (what you pay for; cross-platform; platform-specific values allowed as pass-through)
@@ -506,10 +559,14 @@ type AdsGroup struct {
 	// Booked delivery goal (Google Ad Manager goal)
 	DeliveryGoal *PropertyAdsGroupDeliveryGoal `json:"delivery_goal,omitempty"`
 	// Ad server line item type / delivery class (Google Ad Manager lineItemType)
-	DeliveryType    *DeliveryType            `json:"delivery_type,omitempty"`
+	DeliveryType *DeliveryType `json:"delivery_type,omitempty"`
+	// Where people go when they act on the ad
+	DestinationType *DestinationType         `json:"destination_type,omitempty"`
 	EffectiveStatus *AdsGroupEffectiveStatus `json:"effective_status,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt             *time.Time                    `json:"end_at,omitempty"`
+	EndAt *time.Time `json:"end_at,omitempty"`
+	// Landing page for the group (Google Ads Performance Max asset group final_urls)
+	FinalURL          *string                       `json:"final_url,omitempty"`
 	FrequencyCap      *PropertyAdsGroupFrequencyCap `json:"frequency_cap,omitempty"`
 	HasEuPoliticalAds *bool                         `json:"has_eu_political_ads,omitempty"`
 	ID                *string                       `json:"id,omitempty"`
@@ -524,6 +581,8 @@ type AdsGroup struct {
 	OrganizationID   *string                 `json:"organization_id,omitempty"`
 	Pacing           *PropertyAdsGroupPacing `json:"pacing,omitempty"`
 	ParentID         *string                 `json:"parent_id,omitempty"`
+	// Person or organization paying for the ads, if different from the beneficiary (Meta dsa_payor)
+	PayerName *string `json:"payer_name,omitempty"`
 	// Ad server delivery priority, lower serves first (Google Ad Manager priority, Kevel priority)
 	Priority *float64       `json:"priority,omitempty"`
 	Promoted []AdsPromoted  `json:"promoted,omitempty"`
@@ -546,6 +605,13 @@ func (a *AdsGroup) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AdsGroup) GetBeneficiaryName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.BeneficiaryName
 }
 
 func (a *AdsGroup) GetBidAmount() *float64 {
@@ -674,6 +740,13 @@ func (a *AdsGroup) GetDeliveryType() *DeliveryType {
 	return a.DeliveryType
 }
 
+func (a *AdsGroup) GetDestinationType() *DestinationType {
+	if a == nil {
+		return nil
+	}
+	return a.DestinationType
+}
+
 func (a *AdsGroup) GetEffectiveStatus() *AdsGroupEffectiveStatus {
 	if a == nil {
 		return nil
@@ -686,6 +759,13 @@ func (a *AdsGroup) GetEndAt() *time.Time {
 		return nil
 	}
 	return a.EndAt
+}
+
+func (a *AdsGroup) GetFinalURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.FinalURL
 }
 
 func (a *AdsGroup) GetFrequencyCap() *PropertyAdsGroupFrequencyCap {
@@ -763,6 +843,13 @@ func (a *AdsGroup) GetParentID() *string {
 		return nil
 	}
 	return a.ParentID
+}
+
+func (a *AdsGroup) GetPayerName() *string {
+	if a == nil {
+		return nil
+	}
+	return a.PayerName
 }
 
 func (a *AdsGroup) GetPriority() *float64 {

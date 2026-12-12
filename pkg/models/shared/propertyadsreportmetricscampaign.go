@@ -268,9 +268,11 @@ func (e *PropertyAdsReportMetricsCampaignStatus) IsExact() bool {
 
 type PropertyAdsReportMetricsCampaign struct {
 	AdvertisingChannelType *PropertyAdsReportMetricsCampaignAdvertisingChannelType `json:"advertising_channel_type,omitempty"`
-	BudgetAmount           *float64                                                `json:"budget_amount,omitempty"`
-	BudgetPeriod           *PropertyAdsReportMetricsCampaignBudgetPeriod           `json:"budget_period,omitempty"`
-	BudgetUnit             *PropertyAdsReportMetricsCampaignBudgetUnit             `json:"budget_unit,omitempty"`
+	// YOUTUBE_AND_PARTNERS
+	BidStrategy  *PropertyAdsReportMetricsCampaignBidStrategy  `json:"bid_strategy,omitempty"`
+	BudgetAmount *float64                                      `json:"budget_amount,omitempty"`
+	BudgetPeriod *PropertyAdsReportMetricsCampaignBudgetPeriod `json:"budget_period,omitempty"`
+	BudgetUnit   *PropertyAdsReportMetricsCampaignBudgetUnit   `json:"budget_unit,omitempty"`
 	// Resource name for existing/shared budget (Google)
 	CampaignBudgetIdentifier *string `json:"campaign_budget_identifier,omitempty"`
 	// Housing, employment, credit, NONE (Meta)
@@ -282,6 +284,7 @@ type PropertyAdsReportMetricsCampaign struct {
 	EffectiveStatus *PropertyAdsReportMetricsCampaignEffectiveStatus `json:"effective_status,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	EndAt             *time.Time                                    `json:"end_at,omitempty"`
+	FinalURLSuffix    *string                                       `json:"final_url_suffix,omitempty"`
 	FrequencyCap      *PropertyAdsReportMetricsCampaignFrequencyCap `json:"frequency_cap,omitempty"`
 	Goal              *PropertyAdsReportMetricsCampaignGoal         `json:"goal,omitempty"`
 	HasEuPoliticalAds *bool                                         `json:"has_eu_political_ads,omitempty"`
@@ -290,18 +293,23 @@ type PropertyAdsReportMetricsCampaign struct {
 	Labels            []string                                      `json:"labels,omitempty"`
 	Metadata          []AdsMetadata                                 `json:"metadata,omitempty"`
 	// The campaign's name
-	Name *string `json:"name,omitempty"`
+	Name     *string                                    `json:"name,omitempty"`
+	Networks []PropertyAdsReportMetricsCampaignNetworks `json:"networks,omitempty"`
+	// read-only; 0-1
+	OptimizationScore *float64 `json:"optimization_score,omitempty"`
 	// The ID of the ad account the campaign belongs to (an AdsOrganization ID)
 	OrganizationID     *string        `json:"organization_id,omitempty"`
 	PlannedSpendAmount *float64       `json:"planned_spend_amount,omitempty"`
 	Raw                map[string]any `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	StartAt          *time.Time                                 `json:"start_at,omitempty"`
-	Status           *PropertyAdsReportMetricsCampaignStatus    `json:"status,omitempty"`
-	Targeting        *PropertyAdsReportMetricsCampaignTargeting `json:"targeting,omitempty"`
-	TotalSpendAmount *float64                                   `json:"total_spend_amount,omitempty"`
+	StartAt             *time.Time                                 `json:"start_at,omitempty"`
+	Status              *PropertyAdsReportMetricsCampaignStatus    `json:"status,omitempty"`
+	Targeting           *PropertyAdsReportMetricsCampaignTargeting `json:"targeting,omitempty"`
+	TotalSpendAmount    *float64                                   `json:"total_spend_amount,omitempty"`
+	TrackingURLTemplate *string                                    `json:"tracking_url_template,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	UpdatedAt           *time.Time        `json:"updated_at,omitempty"`
+	URLCustomParameters []AdsURLParameter `json:"url_custom_parameters,omitempty"`
 }
 
 func (p PropertyAdsReportMetricsCampaign) MarshalJSON() ([]byte, error) {
@@ -320,6 +328,13 @@ func (p *PropertyAdsReportMetricsCampaign) GetAdvertisingChannelType() *Property
 		return nil
 	}
 	return p.AdvertisingChannelType
+}
+
+func (p *PropertyAdsReportMetricsCampaign) GetBidStrategy() *PropertyAdsReportMetricsCampaignBidStrategy {
+	if p == nil {
+		return nil
+	}
+	return p.BidStrategy
 }
 
 func (p *PropertyAdsReportMetricsCampaign) GetBudgetAmount() *float64 {
@@ -385,6 +400,13 @@ func (p *PropertyAdsReportMetricsCampaign) GetEndAt() *time.Time {
 	return p.EndAt
 }
 
+func (p *PropertyAdsReportMetricsCampaign) GetFinalURLSuffix() *string {
+	if p == nil {
+		return nil
+	}
+	return p.FinalURLSuffix
+}
+
 func (p *PropertyAdsReportMetricsCampaign) GetFrequencyCap() *PropertyAdsReportMetricsCampaignFrequencyCap {
 	if p == nil {
 		return nil
@@ -441,6 +463,20 @@ func (p *PropertyAdsReportMetricsCampaign) GetName() *string {
 	return p.Name
 }
 
+func (p *PropertyAdsReportMetricsCampaign) GetNetworks() []PropertyAdsReportMetricsCampaignNetworks {
+	if p == nil {
+		return nil
+	}
+	return p.Networks
+}
+
+func (p *PropertyAdsReportMetricsCampaign) GetOptimizationScore() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.OptimizationScore
+}
+
 func (p *PropertyAdsReportMetricsCampaign) GetOrganizationID() *string {
 	if p == nil {
 		return nil
@@ -490,9 +526,23 @@ func (p *PropertyAdsReportMetricsCampaign) GetTotalSpendAmount() *float64 {
 	return p.TotalSpendAmount
 }
 
+func (p *PropertyAdsReportMetricsCampaign) GetTrackingURLTemplate() *string {
+	if p == nil {
+		return nil
+	}
+	return p.TrackingURLTemplate
+}
+
 func (p *PropertyAdsReportMetricsCampaign) GetUpdatedAt() *time.Time {
 	if p == nil {
 		return nil
 	}
 	return p.UpdatedAt
+}
+
+func (p *PropertyAdsReportMetricsCampaign) GetURLCustomParameters() []AdsURLParameter {
+	if p == nil {
+		return nil
+	}
+	return p.URLCustomParameters
 }

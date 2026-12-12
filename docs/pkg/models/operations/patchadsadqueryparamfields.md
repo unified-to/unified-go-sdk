@@ -37,5 +37,14 @@ value := operations.PatchAdsAdQueryParamFieldsID
 | `PatchAdsAdQueryParamFieldsPath2`            | path2                                        |
 | `PatchAdsAdQueryParamFieldsPromoted`         | promoted                                     |
 | `PatchAdsAdQueryParamFieldsLogoCreativeID`   | logo_creative_id                             |
+| `PatchAdsAdQueryParamFieldsHeadlines`        | headlines                                    |
+| `PatchAdsAdQueryParamFieldsDescriptions`     | descriptions                                 |
+| `PatchAdsAdQueryParamFieldsLongHeadline`     | long_headline                                |
+| `PatchAdsAdQueryParamFieldsBusinessName`     | business_name                                |
+| `PatchAdsAdQueryParamFieldsAssetIds`         | asset_ids                                    |
+| `PatchAdsAdQueryParamFieldsApprovalStatus`   | approval_status                              |
+| `PatchAdsAdQueryParamFieldsPolicyIssues`     | policy_issues                                |
+| `PatchAdsAdQueryParamFieldsAdStrength`       | ad_strength                                  |
 | `PatchAdsAdQueryParamFieldsMetadata`         | metadata                                     |
 | `PatchAdsAdQueryParamFieldsRaw`              | raw                                          |
+| `PatchAdsAdQueryParamFieldsEffectiveStatus`  | effective_status                             |

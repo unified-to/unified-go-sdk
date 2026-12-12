@@ -39,5 +39,11 @@ value := operations.GetAdsCampaignQueryParamFieldsID
 | `GetAdsCampaignQueryParamFieldsHasEuPoliticalAds`        | has_eu_political_ads                                     |
 | `GetAdsCampaignQueryParamFieldsLabels`                   | labels                                                   |
 | `GetAdsCampaignQueryParamFieldsKpi`                      | kpi                                                      |
+| `GetAdsCampaignQueryParamFieldsBidStrategy`              | bid_strategy                                             |
+| `GetAdsCampaignQueryParamFieldsTrackingURLTemplate`      | tracking_url_template                                    |
+| `GetAdsCampaignQueryParamFieldsFinalURLSuffix`           | final_url_suffix                                         |
+| `GetAdsCampaignQueryParamFieldsURLCustomParameters`      | url_custom_parameters                                    |
+| `GetAdsCampaignQueryParamFieldsNetworks`                 | networks                                                 |
+| `GetAdsCampaignQueryParamFieldsOptimizationScore`        | optimization_score                                       |
 | `GetAdsCampaignQueryParamFieldsMetadata`                 | metadata                                                 |
 | `GetAdsCampaignQueryParamFieldsRaw`                      | raw                                                      |

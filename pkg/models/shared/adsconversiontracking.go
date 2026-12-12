@@ -8,6 +8,7 @@ const (
 	AdsConversionTrackingTypeFloodlightActivity AdsConversionTrackingType = "FLOODLIGHT_ACTIVITY"
 	AdsConversionTrackingTypeConversionTag      AdsConversionTrackingType = "CONVERSION_TAG"
 	AdsConversionTrackingTypePixel              AdsConversionTrackingType = "PIXEL"
+	AdsConversionTrackingTypeConversionAction   AdsConversionTrackingType = "CONVERSION_ACTION"
 	AdsConversionTrackingTypeOther              AdsConversionTrackingType = "OTHER"
 )
 
@@ -21,6 +22,7 @@ func AdsConversionTrackingTypeValues() []AdsConversionTrackingType {
 		AdsConversionTrackingTypeFloodlightActivity,
 		AdsConversionTrackingTypeConversionTag,
 		AdsConversionTrackingTypePixel,
+		AdsConversionTrackingTypeConversionAction,
 		AdsConversionTrackingTypeOther,
 	}
 }
@@ -29,7 +31,7 @@ func AdsConversionTrackingTypeValues() []AdsConversionTrackingType {
 func (e *AdsConversionTrackingType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "FLOODLIGHT_ACTIVITY", "CONVERSION_TAG", "PIXEL", "OTHER":
+		case "FLOODLIGHT_ACTIVITY", "CONVERSION_TAG", "PIXEL", "CONVERSION_ACTION", "OTHER":
 			return true
 		}
 	}

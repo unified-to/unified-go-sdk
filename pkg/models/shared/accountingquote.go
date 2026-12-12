@@ -144,7 +144,7 @@ type AccountingQuote struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
-	// exchange rate to the organization's base currency
+	// exchange rate to the organization's base currency; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
 	CurrencyRate *float64 `json:"currency_rate,omitempty"`
 	// customer-visible message
 	CustomerMessage *string `json:"customer_message,omitempty"`

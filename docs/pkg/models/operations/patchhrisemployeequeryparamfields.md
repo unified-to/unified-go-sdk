@@ -68,5 +68,6 @@ value := operations.PatchHrisEmployeeQueryParamFieldsID
 | `PatchHrisEmployeeQueryParamFieldsIsI9Verified`           | is_i9_verified                                            |
 | `PatchHrisEmployeeQueryParamFieldsI9VerifiedAt`           | i9_verified_at                                            |
 | `PatchHrisEmployeeQueryParamFieldsVisas`                  | visas                                                     |
+| `PatchHrisEmployeeQueryParamFieldsJobLevel`               | job_level                                                 |
 | `PatchHrisEmployeeQueryParamFieldsRaw`                    | raw                                                       |
 | `PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds`       | __unified_person_ids                                      |

@@ -21,4 +21,5 @@ custom := shared.AdsConversionTrackingType("custom_value")
 | `AdsConversionTrackingTypeFloodlightActivity` | FLOODLIGHT_ACTIVITY                           |
 | `AdsConversionTrackingTypeConversionTag`      | CONVERSION_TAG                                |
 | `AdsConversionTrackingTypePixel`              | PIXEL                                         |
+| `AdsConversionTrackingTypeConversionAction`   | CONVERSION_ACTION                             |
 | `AdsConversionTrackingTypeOther`              | OTHER                                         |

@@ -2,30 +2,30 @@
 
 package shared
 
-// AuthorizedSellerStatus - ads.txt seller authorization to buy from
-type AuthorizedSellerStatus string
+// PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus - ads.txt seller authorization to buy from
+type PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus string
 
 const (
-	AuthorizedSellerStatusAuthorizedDirectOnly          AuthorizedSellerStatus = "AUTHORIZED_DIRECT_ONLY"
-	AuthorizedSellerStatusAuthorizedDirectAndResellers  AuthorizedSellerStatus = "AUTHORIZED_DIRECT_AND_RESELLERS"
-	AuthorizedSellerStatusAuthorizedAndNonParticipating AuthorizedSellerStatus = "AUTHORIZED_AND_NON_PARTICIPATING"
+	PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusAuthorizedDirectOnly          PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus = "AUTHORIZED_DIRECT_ONLY"
+	PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusAuthorizedDirectAndResellers  PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus = "AUTHORIZED_DIRECT_AND_RESELLERS"
+	PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusAuthorizedAndNonParticipating PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus = "AUTHORIZED_AND_NON_PARTICIPATING"
 )
 
-func (e AuthorizedSellerStatus) ToPointer() *AuthorizedSellerStatus {
+func (e PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus) ToPointer() *PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus {
 	return &e
 }
 
-// AuthorizedSellerStatusValues returns every known AuthorizedSellerStatus value in schema order.
-func AuthorizedSellerStatusValues() []AuthorizedSellerStatus {
-	return []AuthorizedSellerStatus{
-		AuthorizedSellerStatusAuthorizedDirectOnly,
-		AuthorizedSellerStatusAuthorizedDirectAndResellers,
-		AuthorizedSellerStatusAuthorizedAndNonParticipating,
+// PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusValues returns every known PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus value in schema order.
+func PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusValues() []PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus {
+	return []PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus{
+		PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusAuthorizedDirectOnly,
+		PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusAuthorizedDirectAndResellers,
+		PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatusAuthorizedAndNonParticipating,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *AuthorizedSellerStatus) IsExact() bool {
+func (e *PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "AUTHORIZED_DIRECT_ONLY", "AUTHORIZED_DIRECT_AND_RESELLERS", "AUTHORIZED_AND_NON_PARTICIPATING":
@@ -38,7 +38,7 @@ func (e *AuthorizedSellerStatus) IsExact() bool {
 // PropertyAdsCampaignTargetingSupply - Buy-side inventory: exchanges, deals, deal groups and seller authorization (DSPs)
 type PropertyAdsCampaignTargetingSupply struct {
 	// ads.txt seller authorization to buy from
-	AuthorizedSellerStatus *AuthorizedSellerStatus `json:"authorized_seller_status,omitempty"`
+	AuthorizedSellerStatus *PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus `json:"authorized_seller_status,omitempty"`
 	// Groups of deals (ads_target type DEAL_GROUP)
 	DealGroups []TargetRef `json:"deal_groups,omitempty"`
 	// Deals / inventory packages (ads_target type DEAL)
@@ -47,7 +47,7 @@ type PropertyAdsCampaignTargetingSupply struct {
 	Exchanges []TargetRef `json:"exchanges,omitempty"`
 }
 
-func (p *PropertyAdsCampaignTargetingSupply) GetAuthorizedSellerStatus() *AuthorizedSellerStatus {
+func (p *PropertyAdsCampaignTargetingSupply) GetAuthorizedSellerStatus() *PropertyAdsCampaignTargetingSupplyAuthorizedSellerStatus {
 	if p == nil {
 		return nil
 	}

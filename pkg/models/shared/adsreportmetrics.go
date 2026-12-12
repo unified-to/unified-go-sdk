@@ -9,6 +9,24 @@ const (
 	DimensionPlatform         Dimension = "PLATFORM"
 	DimensionPlatformPosition Dimension = "PLATFORM_POSITION"
 	DimensionDevice           Dimension = "DEVICE"
+	DimensionHour             Dimension = "HOUR"
+	DimensionDayOfWeek        Dimension = "DAY_OF_WEEK"
+	DimensionWeek             Dimension = "WEEK"
+	DimensionMonth            Dimension = "MONTH"
+	DimensionAge              Dimension = "AGE"
+	DimensionGender           Dimension = "GENDER"
+	DimensionCountry          Dimension = "COUNTRY"
+	DimensionRegion           Dimension = "REGION"
+	DimensionConversionAction Dimension = "CONVERSION_ACTION"
+	DimensionSearchTerm       Dimension = "SEARCH_TERM"
+	DimensionLandingPage      Dimension = "LANDING_PAGE"
+	DimensionKeyword          Dimension = "KEYWORD"
+	DimensionCompany          Dimension = "COMPANY"
+	DimensionCompanySize      Dimension = "COMPANY_SIZE"
+	DimensionIndustry         Dimension = "INDUSTRY"
+	DimensionSeniority        Dimension = "SENIORITY"
+	DimensionJobTitle         Dimension = "JOB_TITLE"
+	DimensionJobFunction      Dimension = "JOB_FUNCTION"
 )
 
 func (e Dimension) ToPointer() *Dimension {
@@ -22,6 +40,24 @@ func DimensionValues() []Dimension {
 		DimensionPlatform,
 		DimensionPlatformPosition,
 		DimensionDevice,
+		DimensionHour,
+		DimensionDayOfWeek,
+		DimensionWeek,
+		DimensionMonth,
+		DimensionAge,
+		DimensionGender,
+		DimensionCountry,
+		DimensionRegion,
+		DimensionConversionAction,
+		DimensionSearchTerm,
+		DimensionLandingPage,
+		DimensionKeyword,
+		DimensionCompany,
+		DimensionCompanySize,
+		DimensionIndustry,
+		DimensionSeniority,
+		DimensionJobTitle,
+		DimensionJobFunction,
 	}
 }
 
@@ -29,7 +65,7 @@ func DimensionValues() []Dimension {
 func (e *Dimension) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "DATE", "PLATFORM", "PLATFORM_POSITION", "DEVICE":
+		case "DATE", "PLATFORM", "PLATFORM_POSITION", "DEVICE", "HOUR", "DAY_OF_WEEK", "WEEK", "MONTH", "AGE", "GENDER", "COUNTRY", "REGION", "CONVERSION_ACTION", "SEARCH_TERM", "LANDING_PAGE", "KEYWORD", "COMPANY", "COMPANY_SIZE", "INDUSTRY", "SENIORITY", "JOB_TITLE", "JOB_FUNCTION":
 			return true
 		}
 	}
@@ -166,6 +202,26 @@ const (
 	AdsReportMetricsTypeThirtyDClick                     AdsReportMetricsType = "30D_CLICK"
 	AdsReportMetricsTypeVisits                           AdsReportMetricsType = "VISITS"
 	AdsReportMetricsTypeAudioMutes                       AdsReportMetricsType = "AUDIO_MUTES"
+	AdsReportMetricsTypeSearchImpressionShare            AdsReportMetricsType = "SEARCH_IMPRESSION_SHARE"
+	AdsReportMetricsTypeSearchBudgetLostImpressionShare  AdsReportMetricsType = "SEARCH_BUDGET_LOST_IMPRESSION_SHARE"
+	AdsReportMetricsTypeSearchRankLostImpressionShare    AdsReportMetricsType = "SEARCH_RANK_LOST_IMPRESSION_SHARE"
+	AdsReportMetricsTypePhoneCalls                       AdsReportMetricsType = "PHONE_CALLS"
+	AdsReportMetricsTypeInvalidClicks                    AdsReportMetricsType = "INVALID_CLICKS"
+	AdsReportMetricsTypeFrequency                        AdsReportMetricsType = "FREQUENCY"
+	AdsReportMetricsTypeOutboundClicks                   AdsReportMetricsType = "OUTBOUND_CLICKS"
+	AdsReportMetricsTypeLandingPageViews                 AdsReportMetricsType = "LANDING_PAGE_VIEWS"
+	AdsReportMetricsTypePurchases                        AdsReportMetricsType = "PURCHASES"
+	AdsReportMetricsTypePurchaseValue                    AdsReportMetricsType = "PURCHASE_VALUE"
+	AdsReportMetricsTypeAddToCarts                       AdsReportMetricsType = "ADD_TO_CARTS"
+	AdsReportMetricsTypeCheckouts                        AdsReportMetricsType = "CHECKOUTS"
+	AdsReportMetricsTypeRegistrations                    AdsReportMetricsType = "REGISTRATIONS"
+	AdsReportMetricsTypeAppInstalls                      AdsReportMetricsType = "APP_INSTALLS"
+	AdsReportMetricsTypeQualifiedLeads                   AdsReportMetricsType = "QUALIFIED_LEADS"
+	AdsReportMetricsTypeSends                            AdsReportMetricsType = "SENDS"
+	AdsReportMetricsTypeJobApplications                  AdsReportMetricsType = "JOB_APPLICATIONS"
+	AdsReportMetricsTypeDocumentCompletions              AdsReportMetricsType = "DOCUMENT_COMPLETIONS"
+	AdsReportMetricsTypeAudiencePenetration              AdsReportMetricsType = "AUDIENCE_PENETRATION"
+	AdsReportMetricsTypeAvgDwellTime                     AdsReportMetricsType = "AVG_DWELL_TIME"
 )
 
 func (e AdsReportMetricsType) ToPointer() *AdsReportMetricsType {
@@ -302,6 +358,26 @@ func AdsReportMetricsTypeValues() []AdsReportMetricsType {
 		AdsReportMetricsTypeThirtyDClick,
 		AdsReportMetricsTypeVisits,
 		AdsReportMetricsTypeAudioMutes,
+		AdsReportMetricsTypeSearchImpressionShare,
+		AdsReportMetricsTypeSearchBudgetLostImpressionShare,
+		AdsReportMetricsTypeSearchRankLostImpressionShare,
+		AdsReportMetricsTypePhoneCalls,
+		AdsReportMetricsTypeInvalidClicks,
+		AdsReportMetricsTypeFrequency,
+		AdsReportMetricsTypeOutboundClicks,
+		AdsReportMetricsTypeLandingPageViews,
+		AdsReportMetricsTypePurchases,
+		AdsReportMetricsTypePurchaseValue,
+		AdsReportMetricsTypeAddToCarts,
+		AdsReportMetricsTypeCheckouts,
+		AdsReportMetricsTypeRegistrations,
+		AdsReportMetricsTypeAppInstalls,
+		AdsReportMetricsTypeQualifiedLeads,
+		AdsReportMetricsTypeSends,
+		AdsReportMetricsTypeJobApplications,
+		AdsReportMetricsTypeDocumentCompletions,
+		AdsReportMetricsTypeAudiencePenetration,
+		AdsReportMetricsTypeAvgDwellTime,
 	}
 }
 
@@ -309,7 +385,7 @@ func AdsReportMetricsTypeValues() []AdsReportMetricsType {
 func (e *AdsReportMetricsType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "CLICKS", "IMPRESSIONS", "CONVERSIONS", "COST", "CTR", "CPC", "CONVERSION_VALUE", "CPA", "ROAS", "CPM", "ECPM", "ENGAGEMENT", "VIDEO_COMPLETIONS", "VIDEO_VIEWS", "LEADS", "ENGAGEMENTS", "SAVES", "LIKES", "SHARES", "COMMENTS", "FOLLOWS", "POST_CLICK_CONVERSIONS", "VIEW_THROUGH_CONVERSIONS", "ALL_CONVERSIONS", "ALL_CONVERSION_VALUE", "INTERACTIONS", "REVENUE", "MEDIA_COST", "TOTAL_MEDIA_COST", "VIDEO_PLAYS", "VIDEO_QUARTILE_25", "VIDEO_QUARTILE_50", "VIDEO_QUARTILE_75", "VIDEO_QUARTILE_100", "VIDEO_AVG_TIME_WATCHED", "VIDEO_THRUPLAY", "VIEWABLE_IMPRESSIONS", "MEASURABLE_IMPRESSIONS", "VIEWABILITY_RATE", "BILLABLE_IMPRESSIONS", "DATA_FEES", "PLATFORM_FEES", "PROFIT", "LANDING_PAGE_CLICKS", "LEAD_FORM_OPENS", "AD_UNIT_CLICKS", "CARD_CLICKS", "CARD_IMPRESSIONS", "COMMENT_LIKES", "COMPANY_PAGE_CLICKS", "ACTION_CLICKS", "TEXT_URL_CLICKS", "OTHER_ENGAGEMENTS", "OPENS", "TOTAL_ENGAGEMENTS", "UNIQUE_IMPRESSIONS", "UNIQUE_CLICKS", "VIRAL_IMPRESSIONS", "VIRAL_CLICKS", "VIRAL_LIKES", "VIRAL_COMMENTS", "VIRAL_SHARES", "VIRAL_FOLLOWS", "VIRAL_VIDEO_PLAYS", "VIRAL_VIDEO_VIEWS", "VIRAL_VIDEO_COMPLETIONS", "VIRAL_VIDEO_QUARTILE_25", "VIRAL_VIDEO_QUARTILE_50", "VIRAL_VIDEO_QUARTILE_75", "VIRAL_LEADS", "VIRAL_LEAD_FORM_OPENS", "VIRAL_LANDING_PAGE_CLICKS", "VIRAL_CONVERSIONS", "VIRAL_POST_CLICK_CONVERSIONS", "VIRAL_VIEW_THROUGH_CONVERSIONS", "VIRAL_ENGAGEMENTS", "GMAIL_SECONDARY_CLICKS", "AVERAGE_CPV", "VIDEO_VIEWS_FROM_SEARCH", "CROSS_DEVICE_CONVERSIONS", "ABSOLUTE_TOP_IMPRESSION_SHARE", "TOP_IMPRESSION_SHARE", "ABSOLUTE_TOP_IMPRESSION_RATE_PERCENT", "TOP_IMPRESSION_RATE_PERCENT", "VIDEO_FULLSCREENS", "VIDEO_PAUSES", "VIDEO_MUTES", "VIDEO_SKIPS", "COMPANION_CLICKS", "COMPANION_VIEWS", "ACTIVE_VIEW_AVG_TIME", "ELIGIBLE_IMPRESSIONS", "EARNED_VIEWS", "UNIQUE_VIEWERS", "COST_USD", "VIRAL_CARD_CLICKS", "VIRAL_CARD_IMPRESSIONS", "VIRAL_COMPANY_PAGE_CLICKS", "VIRAL_VIDEO_FULLSCREENS", "VIRAL_OTHER_ENGAGEMENTS", "LEAD_GEN_CONTACT_SHARES", "LEAD_GEN_INTERESTED_CLICKS", "CM360_POST_CLICK_REVENUE", "CM360_POST_VIEW_REVENUE", "SCROLLS", "MEDIA_FEE_1", "MEDIA_FEE_2", "MEDIA_FEE_3", "MEDIA_FEE_4", "MEDIA_FEE_5", "ACTIVE_VIEW_DIST_UNMEASURABLE", "ACTIVE_VIEW_DIST_UNVIEWABLE", "ACTIVE_VIEW_DIST_VIEWABLE", "ACTIVE_VIEW_AUDIBLE_VISIBLE_COMPLETE", "ACTIVE_VIEW_VISIBLE_10S", "NOT_MEASURABLE_IMPRESSIONS", "NOT_VIEWABLE_IMPRESSIONS", "1D_VIEW", "1D_CLICK", "7D_VIEW", "7D_CLICK", "14D_CLICK", "28D_VIEW", "28D_CLICK", "30D_CLICK", "VISITS", "AUDIO_MUTES":
+		case "CLICKS", "IMPRESSIONS", "CONVERSIONS", "COST", "CTR", "CPC", "CONVERSION_VALUE", "CPA", "ROAS", "CPM", "ECPM", "ENGAGEMENT", "VIDEO_COMPLETIONS", "VIDEO_VIEWS", "LEADS", "ENGAGEMENTS", "SAVES", "LIKES", "SHARES", "COMMENTS", "FOLLOWS", "POST_CLICK_CONVERSIONS", "VIEW_THROUGH_CONVERSIONS", "ALL_CONVERSIONS", "ALL_CONVERSION_VALUE", "INTERACTIONS", "REVENUE", "MEDIA_COST", "TOTAL_MEDIA_COST", "VIDEO_PLAYS", "VIDEO_QUARTILE_25", "VIDEO_QUARTILE_50", "VIDEO_QUARTILE_75", "VIDEO_QUARTILE_100", "VIDEO_AVG_TIME_WATCHED", "VIDEO_THRUPLAY", "VIEWABLE_IMPRESSIONS", "MEASURABLE_IMPRESSIONS", "VIEWABILITY_RATE", "BILLABLE_IMPRESSIONS", "DATA_FEES", "PLATFORM_FEES", "PROFIT", "LANDING_PAGE_CLICKS", "LEAD_FORM_OPENS", "AD_UNIT_CLICKS", "CARD_CLICKS", "CARD_IMPRESSIONS", "COMMENT_LIKES", "COMPANY_PAGE_CLICKS", "ACTION_CLICKS", "TEXT_URL_CLICKS", "OTHER_ENGAGEMENTS", "OPENS", "TOTAL_ENGAGEMENTS", "UNIQUE_IMPRESSIONS", "UNIQUE_CLICKS", "VIRAL_IMPRESSIONS", "VIRAL_CLICKS", "VIRAL_LIKES", "VIRAL_COMMENTS", "VIRAL_SHARES", "VIRAL_FOLLOWS", "VIRAL_VIDEO_PLAYS", "VIRAL_VIDEO_VIEWS", "VIRAL_VIDEO_COMPLETIONS", "VIRAL_VIDEO_QUARTILE_25", "VIRAL_VIDEO_QUARTILE_50", "VIRAL_VIDEO_QUARTILE_75", "VIRAL_LEADS", "VIRAL_LEAD_FORM_OPENS", "VIRAL_LANDING_PAGE_CLICKS", "VIRAL_CONVERSIONS", "VIRAL_POST_CLICK_CONVERSIONS", "VIRAL_VIEW_THROUGH_CONVERSIONS", "VIRAL_ENGAGEMENTS", "GMAIL_SECONDARY_CLICKS", "AVERAGE_CPV", "VIDEO_VIEWS_FROM_SEARCH", "CROSS_DEVICE_CONVERSIONS", "ABSOLUTE_TOP_IMPRESSION_SHARE", "TOP_IMPRESSION_SHARE", "ABSOLUTE_TOP_IMPRESSION_RATE_PERCENT", "TOP_IMPRESSION_RATE_PERCENT", "VIDEO_FULLSCREENS", "VIDEO_PAUSES", "VIDEO_MUTES", "VIDEO_SKIPS", "COMPANION_CLICKS", "COMPANION_VIEWS", "ACTIVE_VIEW_AVG_TIME", "ELIGIBLE_IMPRESSIONS", "EARNED_VIEWS", "UNIQUE_VIEWERS", "COST_USD", "VIRAL_CARD_CLICKS", "VIRAL_CARD_IMPRESSIONS", "VIRAL_COMPANY_PAGE_CLICKS", "VIRAL_VIDEO_FULLSCREENS", "VIRAL_OTHER_ENGAGEMENTS", "LEAD_GEN_CONTACT_SHARES", "LEAD_GEN_INTERESTED_CLICKS", "CM360_POST_CLICK_REVENUE", "CM360_POST_VIEW_REVENUE", "SCROLLS", "MEDIA_FEE_1", "MEDIA_FEE_2", "MEDIA_FEE_3", "MEDIA_FEE_4", "MEDIA_FEE_5", "ACTIVE_VIEW_DIST_UNMEASURABLE", "ACTIVE_VIEW_DIST_UNVIEWABLE", "ACTIVE_VIEW_DIST_VIEWABLE", "ACTIVE_VIEW_AUDIBLE_VISIBLE_COMPLETE", "ACTIVE_VIEW_VISIBLE_10S", "NOT_MEASURABLE_IMPRESSIONS", "NOT_VIEWABLE_IMPRESSIONS", "1D_VIEW", "1D_CLICK", "7D_VIEW", "7D_CLICK", "14D_CLICK", "28D_VIEW", "28D_CLICK", "30D_CLICK", "VISITS", "AUDIO_MUTES", "SEARCH_IMPRESSION_SHARE", "SEARCH_BUDGET_LOST_IMPRESSION_SHARE", "SEARCH_RANK_LOST_IMPRESSION_SHARE", "PHONE_CALLS", "INVALID_CLICKS", "FREQUENCY", "OUTBOUND_CLICKS", "LANDING_PAGE_VIEWS", "PURCHASES", "PURCHASE_VALUE", "ADD_TO_CARTS", "CHECKOUTS", "REGISTRATIONS", "APP_INSTALLS", "QUALIFIED_LEADS", "SENDS", "JOB_APPLICATIONS", "DOCUMENT_COMPLETIONS", "AUDIENCE_PENETRATION", "AVG_DWELL_TIME":
 			return true
 		}
 	}

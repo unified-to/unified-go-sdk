@@ -92,7 +92,7 @@ type AccountingExpense struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
-	// Exchange rate to the base/home currency at the expense date
+	// Exchange rate to the base/home currency at the expense date; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
 	ExchangeRate   *float64             `json:"exchange_rate,omitempty"`
 	ExternalNumber *string              `json:"external_number,omitempty"`
 	ID             *string              `json:"id,omitempty"`

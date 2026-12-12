@@ -66,7 +66,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
+			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -79,7 +79,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -297,49 +297,71 @@ func main() {
 
 * [CreateAdsAd](docs/sdks/ads/README.md#createadsad) - Create an ad
 * [CreateAdsAsset](docs/sdks/ads/README.md#createadsasset) - Create an asset
+* [CreateAdsAudience](docs/sdks/ads/README.md#createadsaudience) - Create an audience
+* [CreateAdsAudiencemember](docs/sdks/ads/README.md#createadsaudiencemember) - Create an audiencemember
 * [CreateAdsCampaign](docs/sdks/ads/README.md#createadscampaign) - Create a campaign
+* [CreateAdsConversion](docs/sdks/ads/README.md#createadsconversion) - Create a conversion
+* [CreateAdsConversionevent](docs/sdks/ads/README.md#createadsconversionevent) - Create a conversionevent
 * [CreateAdsCreative](docs/sdks/ads/README.md#createadscreative) - Create a creative
 * [CreateAdsGroup](docs/sdks/ads/README.md#createadsgroup) - Create a group
 * [CreateAdsInsertionorder](docs/sdks/ads/README.md#createadsinsertionorder) - Create an insertionorder
+* [CreateAdsKeyword](docs/sdks/ads/README.md#createadskeyword) - Create a keyword
 * [CreateAdsOrganization](docs/sdks/ads/README.md#createadsorganization) - Create an organization
 * [GetAdsAd](docs/sdks/ads/README.md#getadsad) - Retrieve an ad
 * [GetAdsAsset](docs/sdks/ads/README.md#getadsasset) - Retrieve an asset
+* [GetAdsAudience](docs/sdks/ads/README.md#getadsaudience) - Retrieve an audience
 * [GetAdsCampaign](docs/sdks/ads/README.md#getadscampaign) - Retrieve a campaign
+* [GetAdsConversion](docs/sdks/ads/README.md#getadsconversion) - Retrieve a conversion
 * [GetAdsCreative](docs/sdks/ads/README.md#getadscreative) - Retrieve a creative
 * [GetAdsGroup](docs/sdks/ads/README.md#getadsgroup) - Retrieve a group
 * [GetAdsInsertionorder](docs/sdks/ads/README.md#getadsinsertionorder) - Retrieve an insertionorder
 * [GetAdsInventory](docs/sdks/ads/README.md#getadsinventory) - Retrieve an inventory
+* [GetAdsKeyword](docs/sdks/ads/README.md#getadskeyword) - Retrieve a keyword
 * [GetAdsOrganization](docs/sdks/ads/README.md#getadsorganization) - Retrieve an organization
 * [GetAdsPromoted](docs/sdks/ads/README.md#getadspromoted) - Retrieve a promoted
 * [GetAdsTarget](docs/sdks/ads/README.md#getadstarget) - Retrieve a target
 * [ListAdsAds](docs/sdks/ads/README.md#listadsads) - List all ads
 * [ListAdsAssets](docs/sdks/ads/README.md#listadsassets) - List all assets
+* [ListAdsAudiences](docs/sdks/ads/README.md#listadsaudiences) - List all audiences
 * [ListAdsCampaigns](docs/sdks/ads/README.md#listadscampaigns) - List all campaigns
+* [ListAdsConversions](docs/sdks/ads/README.md#listadsconversions) - List all conversions
 * [ListAdsCreatives](docs/sdks/ads/README.md#listadscreatives) - List all creatives
 * [ListAdsGroups](docs/sdks/ads/README.md#listadsgroups) - List all groups
 * [ListAdsInsertionorders](docs/sdks/ads/README.md#listadsinsertionorders) - List all insertionorders
 * [ListAdsInventories](docs/sdks/ads/README.md#listadsinventories) - List all inventories
+* [ListAdsKeywords](docs/sdks/ads/README.md#listadskeywords) - List all keywords
 * [ListAdsOrganizations](docs/sdks/ads/README.md#listadsorganizations) - List all organizations
 * [ListAdsPromoteds](docs/sdks/ads/README.md#listadspromoteds) - List all promoteds
 * [ListAdsReports](docs/sdks/ads/README.md#listadsreports) - List all reports
 * [ListAdsTargets](docs/sdks/ads/README.md#listadstargets) - List all targets
 * [PatchAdsAd](docs/sdks/ads/README.md#patchadsad) - Update an ad
+* [PatchAdsAsset](docs/sdks/ads/README.md#patchadsasset) - Update an asset
+* [PatchAdsAudience](docs/sdks/ads/README.md#patchadsaudience) - Update an audience
 * [PatchAdsCampaign](docs/sdks/ads/README.md#patchadscampaign) - Update a campaign
+* [PatchAdsConversion](docs/sdks/ads/README.md#patchadsconversion) - Update a conversion
 * [PatchAdsCreative](docs/sdks/ads/README.md#patchadscreative) - Update a creative
 * [PatchAdsGroup](docs/sdks/ads/README.md#patchadsgroup) - Update a group
 * [PatchAdsInsertionorder](docs/sdks/ads/README.md#patchadsinsertionorder) - Update an insertionorder
+* [PatchAdsKeyword](docs/sdks/ads/README.md#patchadskeyword) - Update a keyword
 * [PatchAdsOrganization](docs/sdks/ads/README.md#patchadsorganization) - Update an organization
 * [RemoveAdsAd](docs/sdks/ads/README.md#removeadsad) - Remove an ad
+* [RemoveAdsAudience](docs/sdks/ads/README.md#removeadsaudience) - Remove an audience
 * [RemoveAdsCampaign](docs/sdks/ads/README.md#removeadscampaign) - Remove a campaign
+* [RemoveAdsConversion](docs/sdks/ads/README.md#removeadsconversion) - Remove a conversion
 * [RemoveAdsCreative](docs/sdks/ads/README.md#removeadscreative) - Remove a creative
 * [RemoveAdsGroup](docs/sdks/ads/README.md#removeadsgroup) - Remove a group
 * [RemoveAdsInsertionorder](docs/sdks/ads/README.md#removeadsinsertionorder) - Remove an insertionorder
+* [RemoveAdsKeyword](docs/sdks/ads/README.md#removeadskeyword) - Remove a keyword
 * [RemoveAdsOrganization](docs/sdks/ads/README.md#removeadsorganization) - Remove an organization
 * [UpdateAdsAd](docs/sdks/ads/README.md#updateadsad) - Update an ad
+* [UpdateAdsAsset](docs/sdks/ads/README.md#updateadsasset) - Update an asset
+* [UpdateAdsAudience](docs/sdks/ads/README.md#updateadsaudience) - Update an audience
 * [UpdateAdsCampaign](docs/sdks/ads/README.md#updateadscampaign) - Update a campaign
+* [UpdateAdsConversion](docs/sdks/ads/README.md#updateadsconversion) - Update a conversion
 * [UpdateAdsCreative](docs/sdks/ads/README.md#updateadscreative) - Update a creative
 * [UpdateAdsGroup](docs/sdks/ads/README.md#updateadsgroup) - Update a group
 * [UpdateAdsInsertionorder](docs/sdks/ads/README.md#updateadsinsertionorder) - Update an insertionorder
+* [UpdateAdsKeyword](docs/sdks/ads/README.md#updateadskeyword) - Update a keyword
 * [UpdateAdsOrganization](docs/sdks/ads/README.md#updateadsorganization) - Update an organization
 
 ### [Affiliate](docs/sdks/affiliate/README.md)
@@ -465,6 +487,8 @@ func main() {
 * [CreateAdsAsset](docs/sdks/asset/README.md#createadsasset) - Create an asset
 * [GetAdsAsset](docs/sdks/asset/README.md#getadsasset) - Retrieve an asset
 * [ListAdsAssets](docs/sdks/asset/README.md#listadsassets) - List all assets
+* [PatchAdsAsset](docs/sdks/asset/README.md#patchadsasset) - Update an asset
+* [UpdateAdsAsset](docs/sdks/asset/README.md#updateadsasset) - Update an asset
 
 ### [Ats](docs/sdks/ats/README.md)
 
@@ -527,6 +551,19 @@ func main() {
 * [PatchHrisAttendance](docs/sdks/attendance/README.md#patchhrisattendance) - Update an attendance
 * [RemoveHrisAttendance](docs/sdks/attendance/README.md#removehrisattendance) - Remove an attendance
 * [UpdateHrisAttendance](docs/sdks/attendance/README.md#updatehrisattendance) - Update an attendance
+
+### [Audience](docs/sdks/audience/README.md)
+
+* [CreateAdsAudience](docs/sdks/audience/README.md#createadsaudience) - Create an audience
+* [GetAdsAudience](docs/sdks/audience/README.md#getadsaudience) - Retrieve an audience
+* [ListAdsAudiences](docs/sdks/audience/README.md#listadsaudiences) - List all audiences
+* [PatchAdsAudience](docs/sdks/audience/README.md#patchadsaudience) - Update an audience
+* [RemoveAdsAudience](docs/sdks/audience/README.md#removeadsaudience) - Remove an audience
+* [UpdateAdsAudience](docs/sdks/audience/README.md#updateadsaudience) - Update an audience
+
+### [Audiencemember](docs/sdks/audiencemember/README.md)
+
+* [CreateAdsAudiencemember](docs/sdks/audiencemember/README.md#createadsaudiencemember) - Create an audiencemember
 
 ### [Audit](docs/sdks/audit/README.md)
 
@@ -1078,8 +1115,18 @@ func main() {
 
 ### [Conversion](docs/sdks/conversion/README.md)
 
+* [CreateAdsConversion](docs/sdks/conversion/README.md#createadsconversion) - Create a conversion
+* [GetAdsConversion](docs/sdks/conversion/README.md#getadsconversion) - Retrieve a conversion
 * [GetAffiliateConversion](docs/sdks/conversion/README.md#getaffiliateconversion) - Retrieve a conversion
+* [ListAdsConversions](docs/sdks/conversion/README.md#listadsconversions) - List all conversions
 * [ListAffiliateConversions](docs/sdks/conversion/README.md#listaffiliateconversions) - List all conversions
+* [PatchAdsConversion](docs/sdks/conversion/README.md#patchadsconversion) - Update a conversion
+* [RemoveAdsConversion](docs/sdks/conversion/README.md#removeadsconversion) - Remove a conversion
+* [UpdateAdsConversion](docs/sdks/conversion/README.md#updateadsconversion) - Update a conversion
+
+### [Conversionevent](docs/sdks/conversionevent/README.md)
+
+* [CreateAdsConversionevent](docs/sdks/conversionevent/README.md#createadsconversionevent) - Create a conversionevent
 
 ### [Course](docs/sdks/course/README.md)
 
@@ -1893,6 +1940,15 @@ func main() {
 * [PatchComputeKey](docs/sdks/key/README.md#patchcomputekey) - Update a key
 * [RemoveComputeKey](docs/sdks/key/README.md#removecomputekey) - Remove a key
 * [UpdateComputeKey](docs/sdks/key/README.md#updatecomputekey) - Update a key
+
+### [Keyword](docs/sdks/keyword/README.md)
+
+* [CreateAdsKeyword](docs/sdks/keyword/README.md#createadskeyword) - Create a keyword
+* [GetAdsKeyword](docs/sdks/keyword/README.md#getadskeyword) - Retrieve a keyword
+* [ListAdsKeywords](docs/sdks/keyword/README.md#listadskeywords) - List all keywords
+* [PatchAdsKeyword](docs/sdks/keyword/README.md#patchadskeyword) - Update a keyword
+* [RemoveAdsKeyword](docs/sdks/keyword/README.md#removeadskeyword) - Remove a keyword
+* [UpdateAdsKeyword](docs/sdks/keyword/README.md#updateadskeyword) - Update a keyword
 
 ### [Kms](docs/sdks/kms/README.md)
 
@@ -3527,7 +3583,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
+			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3540,7 +3596,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3601,7 +3657,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
+			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3614,7 +3670,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3658,7 +3714,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
+			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3671,7 +3727,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3758,7 +3814,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
+			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3771,7 +3827,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3820,7 +3876,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
+			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3833,7 +3889,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
 		},
 		ConnectionID: "<id>",
 	}, operations.WithRetries(
@@ -3896,7 +3952,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("d3a91ff7-9b98-47c3-ae61-c5f7b96eb699"),
+			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3909,7 +3965,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-19T20:51:51.629Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
 		},
 		ConnectionID: "<id>",
 	})

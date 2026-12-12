@@ -277,6 +277,57 @@ func (e *PropertyAdsReportMetricsGroupDeliveryType) IsExact() bool {
 	return false
 }
 
+// PropertyAdsReportMetricsGroupDestinationType - Where people go when they act on the ad
+type PropertyAdsReportMetricsGroupDestinationType string
+
+const (
+	PropertyAdsReportMetricsGroupDestinationTypeWebsite         PropertyAdsReportMetricsGroupDestinationType = "WEBSITE"
+	PropertyAdsReportMetricsGroupDestinationTypeApp             PropertyAdsReportMetricsGroupDestinationType = "APP"
+	PropertyAdsReportMetricsGroupDestinationTypeMessaging       PropertyAdsReportMetricsGroupDestinationType = "MESSAGING"
+	PropertyAdsReportMetricsGroupDestinationTypeMessenger       PropertyAdsReportMetricsGroupDestinationType = "MESSENGER"
+	PropertyAdsReportMetricsGroupDestinationTypeWhatsapp        PropertyAdsReportMetricsGroupDestinationType = "WHATSAPP"
+	PropertyAdsReportMetricsGroupDestinationTypeInstagramDirect PropertyAdsReportMetricsGroupDestinationType = "INSTAGRAM_DIRECT"
+	PropertyAdsReportMetricsGroupDestinationTypeLeadForm        PropertyAdsReportMetricsGroupDestinationType = "LEAD_FORM"
+	PropertyAdsReportMetricsGroupDestinationTypePhoneCall       PropertyAdsReportMetricsGroupDestinationType = "PHONE_CALL"
+	PropertyAdsReportMetricsGroupDestinationTypeProfile         PropertyAdsReportMetricsGroupDestinationType = "PROFILE"
+	PropertyAdsReportMetricsGroupDestinationTypeShop            PropertyAdsReportMetricsGroupDestinationType = "SHOP"
+	PropertyAdsReportMetricsGroupDestinationTypeOnAd            PropertyAdsReportMetricsGroupDestinationType = "ON_AD"
+	PropertyAdsReportMetricsGroupDestinationTypeOther           PropertyAdsReportMetricsGroupDestinationType = "OTHER"
+)
+
+func (e PropertyAdsReportMetricsGroupDestinationType) ToPointer() *PropertyAdsReportMetricsGroupDestinationType {
+	return &e
+}
+
+// PropertyAdsReportMetricsGroupDestinationTypeValues returns every known PropertyAdsReportMetricsGroupDestinationType value in schema order.
+func PropertyAdsReportMetricsGroupDestinationTypeValues() []PropertyAdsReportMetricsGroupDestinationType {
+	return []PropertyAdsReportMetricsGroupDestinationType{
+		PropertyAdsReportMetricsGroupDestinationTypeWebsite,
+		PropertyAdsReportMetricsGroupDestinationTypeApp,
+		PropertyAdsReportMetricsGroupDestinationTypeMessaging,
+		PropertyAdsReportMetricsGroupDestinationTypeMessenger,
+		PropertyAdsReportMetricsGroupDestinationTypeWhatsapp,
+		PropertyAdsReportMetricsGroupDestinationTypeInstagramDirect,
+		PropertyAdsReportMetricsGroupDestinationTypeLeadForm,
+		PropertyAdsReportMetricsGroupDestinationTypePhoneCall,
+		PropertyAdsReportMetricsGroupDestinationTypeProfile,
+		PropertyAdsReportMetricsGroupDestinationTypeShop,
+		PropertyAdsReportMetricsGroupDestinationTypeOnAd,
+		PropertyAdsReportMetricsGroupDestinationTypeOther,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PropertyAdsReportMetricsGroupDestinationType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "WEBSITE", "APP", "MESSAGING", "MESSENGER", "WHATSAPP", "INSTAGRAM_DIRECT", "LEAD_FORM", "PHONE_CALL", "PROFILE", "SHOP", "ON_AD", "OTHER":
+			return true
+		}
+	}
+	return false
+}
+
 type PropertyAdsReportMetricsGroupEffectiveStatus string
 
 const (
@@ -479,7 +530,9 @@ func (e *PropertyAdsReportMetricsGroupType) IsExact() bool {
 }
 
 type PropertyAdsReportMetricsGroup struct {
-	BidAmount *float64 `json:"bid_amount,omitempty"`
+	// Person or organization the ads benefit, shown in the EU ad transparency disclosure (Meta dsa_beneficiary)
+	BeneficiaryName *string  `json:"beneficiary_name,omitempty"`
+	BidAmount       *float64 `json:"bid_amount,omitempty"`
 	// YOUTUBE_AND_PARTNERS
 	BidStrategy *PropertyAdsReportMetricsGroupBidStrategy `json:"bid_strategy,omitempty"`
 	// Billing events for ads_group (what you pay for; cross-platform; platform-specific values allowed as pass-through)
@@ -506,10 +559,14 @@ type PropertyAdsReportMetricsGroup struct {
 	// Booked delivery goal (Google Ad Manager goal)
 	DeliveryGoal *PropertyAdsReportMetricsGroupDeliveryGoal `json:"delivery_goal,omitempty"`
 	// Ad server line item type / delivery class (Google Ad Manager lineItemType)
-	DeliveryType    *PropertyAdsReportMetricsGroupDeliveryType    `json:"delivery_type,omitempty"`
+	DeliveryType *PropertyAdsReportMetricsGroupDeliveryType `json:"delivery_type,omitempty"`
+	// Where people go when they act on the ad
+	DestinationType *PropertyAdsReportMetricsGroupDestinationType `json:"destination_type,omitempty"`
 	EffectiveStatus *PropertyAdsReportMetricsGroupEffectiveStatus `json:"effective_status,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt             *time.Time                                 `json:"end_at,omitempty"`
+	EndAt *time.Time `json:"end_at,omitempty"`
+	// Landing page for the group (Google Ads Performance Max asset group final_urls)
+	FinalURL          *string                                    `json:"final_url,omitempty"`
 	FrequencyCap      *PropertyAdsReportMetricsGroupFrequencyCap `json:"frequency_cap,omitempty"`
 	HasEuPoliticalAds *bool                                      `json:"has_eu_political_ads,omitempty"`
 	ID                *string                                    `json:"id,omitempty"`
@@ -524,6 +581,8 @@ type PropertyAdsReportMetricsGroup struct {
 	OrganizationID   *string                                        `json:"organization_id,omitempty"`
 	Pacing           *PropertyAdsReportMetricsGroupPacing           `json:"pacing,omitempty"`
 	ParentID         *string                                        `json:"parent_id,omitempty"`
+	// Person or organization paying for the ads, if different from the beneficiary (Meta dsa_payor)
+	PayerName *string `json:"payer_name,omitempty"`
 	// Ad server delivery priority, lower serves first (Google Ad Manager priority, Kevel priority)
 	Priority *float64       `json:"priority,omitempty"`
 	Promoted []AdsPromoted  `json:"promoted,omitempty"`
@@ -546,6 +605,13 @@ func (p *PropertyAdsReportMetricsGroup) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (p *PropertyAdsReportMetricsGroup) GetBeneficiaryName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.BeneficiaryName
 }
 
 func (p *PropertyAdsReportMetricsGroup) GetBidAmount() *float64 {
@@ -674,6 +740,13 @@ func (p *PropertyAdsReportMetricsGroup) GetDeliveryType() *PropertyAdsReportMetr
 	return p.DeliveryType
 }
 
+func (p *PropertyAdsReportMetricsGroup) GetDestinationType() *PropertyAdsReportMetricsGroupDestinationType {
+	if p == nil {
+		return nil
+	}
+	return p.DestinationType
+}
+
 func (p *PropertyAdsReportMetricsGroup) GetEffectiveStatus() *PropertyAdsReportMetricsGroupEffectiveStatus {
 	if p == nil {
 		return nil
@@ -686,6 +759,13 @@ func (p *PropertyAdsReportMetricsGroup) GetEndAt() *time.Time {
 		return nil
 	}
 	return p.EndAt
+}
+
+func (p *PropertyAdsReportMetricsGroup) GetFinalURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.FinalURL
 }
 
 func (p *PropertyAdsReportMetricsGroup) GetFrequencyCap() *PropertyAdsReportMetricsGroupFrequencyCap {
@@ -763,6 +843,13 @@ func (p *PropertyAdsReportMetricsGroup) GetParentID() *string {
 		return nil
 	}
 	return p.ParentID
+}
+
+func (p *PropertyAdsReportMetricsGroup) GetPayerName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.PayerName
 }
 
 func (p *PropertyAdsReportMetricsGroup) GetPriority() *float64 {

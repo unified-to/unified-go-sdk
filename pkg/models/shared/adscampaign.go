@@ -133,46 +133,46 @@ func (e *BudgetUnit) IsExact() bool {
 	return false
 }
 
-// EffectiveStatus - read-only; controlled by the provider (whether/why the campaign can serve), unlike the user-managed status
-type EffectiveStatus string
+// AdsCampaignEffectiveStatus - read-only; controlled by the provider (whether/why the campaign can serve), unlike the user-managed status
+type AdsCampaignEffectiveStatus string
 
 const (
-	EffectiveStatusUnspecified   EffectiveStatus = "UNSPECIFIED"
-	EffectiveStatusServing       EffectiveStatus = "SERVING"
-	EffectiveStatusLimited       EffectiveStatus = "LIMITED"
-	EffectiveStatusLearning      EffectiveStatus = "LEARNING"
-	EffectiveStatusPaused        EffectiveStatus = "PAUSED"
-	EffectiveStatusPending       EffectiveStatus = "PENDING"
-	EffectiveStatusEnded         EffectiveStatus = "ENDED"
-	EffectiveStatusMisconfigured EffectiveStatus = "MISCONFIGURED"
-	EffectiveStatusNotEligible   EffectiveStatus = "NOT_ELIGIBLE"
-	EffectiveStatusArchived      EffectiveStatus = "ARCHIVED"
-	EffectiveStatusRemoved       EffectiveStatus = "REMOVED"
+	AdsCampaignEffectiveStatusUnspecified   AdsCampaignEffectiveStatus = "UNSPECIFIED"
+	AdsCampaignEffectiveStatusServing       AdsCampaignEffectiveStatus = "SERVING"
+	AdsCampaignEffectiveStatusLimited       AdsCampaignEffectiveStatus = "LIMITED"
+	AdsCampaignEffectiveStatusLearning      AdsCampaignEffectiveStatus = "LEARNING"
+	AdsCampaignEffectiveStatusPaused        AdsCampaignEffectiveStatus = "PAUSED"
+	AdsCampaignEffectiveStatusPending       AdsCampaignEffectiveStatus = "PENDING"
+	AdsCampaignEffectiveStatusEnded         AdsCampaignEffectiveStatus = "ENDED"
+	AdsCampaignEffectiveStatusMisconfigured AdsCampaignEffectiveStatus = "MISCONFIGURED"
+	AdsCampaignEffectiveStatusNotEligible   AdsCampaignEffectiveStatus = "NOT_ELIGIBLE"
+	AdsCampaignEffectiveStatusArchived      AdsCampaignEffectiveStatus = "ARCHIVED"
+	AdsCampaignEffectiveStatusRemoved       AdsCampaignEffectiveStatus = "REMOVED"
 )
 
-func (e EffectiveStatus) ToPointer() *EffectiveStatus {
+func (e AdsCampaignEffectiveStatus) ToPointer() *AdsCampaignEffectiveStatus {
 	return &e
 }
 
-// EffectiveStatusValues returns every known EffectiveStatus value in schema order.
-func EffectiveStatusValues() []EffectiveStatus {
-	return []EffectiveStatus{
-		EffectiveStatusUnspecified,
-		EffectiveStatusServing,
-		EffectiveStatusLimited,
-		EffectiveStatusLearning,
-		EffectiveStatusPaused,
-		EffectiveStatusPending,
-		EffectiveStatusEnded,
-		EffectiveStatusMisconfigured,
-		EffectiveStatusNotEligible,
-		EffectiveStatusArchived,
-		EffectiveStatusRemoved,
+// AdsCampaignEffectiveStatusValues returns every known AdsCampaignEffectiveStatus value in schema order.
+func AdsCampaignEffectiveStatusValues() []AdsCampaignEffectiveStatus {
+	return []AdsCampaignEffectiveStatus{
+		AdsCampaignEffectiveStatusUnspecified,
+		AdsCampaignEffectiveStatusServing,
+		AdsCampaignEffectiveStatusLimited,
+		AdsCampaignEffectiveStatusLearning,
+		AdsCampaignEffectiveStatusPaused,
+		AdsCampaignEffectiveStatusPending,
+		AdsCampaignEffectiveStatusEnded,
+		AdsCampaignEffectiveStatusMisconfigured,
+		AdsCampaignEffectiveStatusNotEligible,
+		AdsCampaignEffectiveStatusArchived,
+		AdsCampaignEffectiveStatusRemoved,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *EffectiveStatus) IsExact() bool {
+func (e *AdsCampaignEffectiveStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "UNSPECIFIED", "SERVING", "LIMITED", "LEARNING", "PAUSED", "PENDING", "ENDED", "MISCONFIGURED", "NOT_ELIGIBLE", "ARCHIVED", "REMOVED":
@@ -268,9 +268,11 @@ func (e *AdsCampaignStatus) IsExact() bool {
 
 type AdsCampaign struct {
 	AdvertisingChannelType *AdvertisingChannelType `json:"advertising_channel_type,omitempty"`
-	BudgetAmount           *float64                `json:"budget_amount,omitempty"`
-	BudgetPeriod           *BudgetPeriod           `json:"budget_period,omitempty"`
-	BudgetUnit             *BudgetUnit             `json:"budget_unit,omitempty"`
+	// YOUTUBE_AND_PARTNERS
+	BidStrategy  *PropertyAdsCampaignBidStrategy `json:"bid_strategy,omitempty"`
+	BudgetAmount *float64                        `json:"budget_amount,omitempty"`
+	BudgetPeriod *BudgetPeriod                   `json:"budget_period,omitempty"`
+	BudgetUnit   *BudgetUnit                     `json:"budget_unit,omitempty"`
 	// Resource name for existing/shared budget (Google)
 	CampaignBudgetIdentifier *string `json:"campaign_budget_identifier,omitempty"`
 	// Housing, employment, credit, NONE (Meta)
@@ -279,9 +281,10 @@ type AdsCampaign struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
 	// read-only; controlled by the provider (whether/why the campaign can serve), unlike the user-managed status
-	EffectiveStatus *EffectiveStatus `json:"effective_status,omitempty"`
+	EffectiveStatus *AdsCampaignEffectiveStatus `json:"effective_status,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	EndAt             *time.Time                       `json:"end_at,omitempty"`
+	FinalURLSuffix    *string                          `json:"final_url_suffix,omitempty"`
 	FrequencyCap      *PropertyAdsCampaignFrequencyCap `json:"frequency_cap,omitempty"`
 	Goal              *Goal                            `json:"goal,omitempty"`
 	HasEuPoliticalAds *bool                            `json:"has_eu_political_ads,omitempty"`
@@ -290,18 +293,23 @@ type AdsCampaign struct {
 	Labels            []string                         `json:"labels,omitempty"`
 	Metadata          []AdsMetadata                    `json:"metadata,omitempty"`
 	// The campaign's name
-	Name *string `json:"name,omitempty"`
+	Name     *string                       `json:"name,omitempty"`
+	Networks []PropertyAdsCampaignNetworks `json:"networks,omitempty"`
+	// read-only; 0-1
+	OptimizationScore *float64 `json:"optimization_score,omitempty"`
 	// The ID of the ad account the campaign belongs to (an AdsOrganization ID)
 	OrganizationID     *string        `json:"organization_id,omitempty"`
 	PlannedSpendAmount *float64       `json:"planned_spend_amount,omitempty"`
 	Raw                map[string]any `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	StartAt          *time.Time                    `json:"start_at,omitempty"`
-	Status           *AdsCampaignStatus            `json:"status,omitempty"`
-	Targeting        *PropertyAdsCampaignTargeting `json:"targeting,omitempty"`
-	TotalSpendAmount *float64                      `json:"total_spend_amount,omitempty"`
+	StartAt             *time.Time                    `json:"start_at,omitempty"`
+	Status              *AdsCampaignStatus            `json:"status,omitempty"`
+	Targeting           *PropertyAdsCampaignTargeting `json:"targeting,omitempty"`
+	TotalSpendAmount    *float64                      `json:"total_spend_amount,omitempty"`
+	TrackingURLTemplate *string                       `json:"tracking_url_template,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	UpdatedAt           *time.Time        `json:"updated_at,omitempty"`
+	URLCustomParameters []AdsURLParameter `json:"url_custom_parameters,omitempty"`
 }
 
 func (a AdsCampaign) MarshalJSON() ([]byte, error) {
@@ -320,6 +328,13 @@ func (a *AdsCampaign) GetAdvertisingChannelType() *AdvertisingChannelType {
 		return nil
 	}
 	return a.AdvertisingChannelType
+}
+
+func (a *AdsCampaign) GetBidStrategy() *PropertyAdsCampaignBidStrategy {
+	if a == nil {
+		return nil
+	}
+	return a.BidStrategy
 }
 
 func (a *AdsCampaign) GetBudgetAmount() *float64 {
@@ -371,7 +386,7 @@ func (a *AdsCampaign) GetCurrency() *string {
 	return a.Currency
 }
 
-func (a *AdsCampaign) GetEffectiveStatus() *EffectiveStatus {
+func (a *AdsCampaign) GetEffectiveStatus() *AdsCampaignEffectiveStatus {
 	if a == nil {
 		return nil
 	}
@@ -383,6 +398,13 @@ func (a *AdsCampaign) GetEndAt() *time.Time {
 		return nil
 	}
 	return a.EndAt
+}
+
+func (a *AdsCampaign) GetFinalURLSuffix() *string {
+	if a == nil {
+		return nil
+	}
+	return a.FinalURLSuffix
 }
 
 func (a *AdsCampaign) GetFrequencyCap() *PropertyAdsCampaignFrequencyCap {
@@ -441,6 +463,20 @@ func (a *AdsCampaign) GetName() *string {
 	return a.Name
 }
 
+func (a *AdsCampaign) GetNetworks() []PropertyAdsCampaignNetworks {
+	if a == nil {
+		return nil
+	}
+	return a.Networks
+}
+
+func (a *AdsCampaign) GetOptimizationScore() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.OptimizationScore
+}
+
 func (a *AdsCampaign) GetOrganizationID() *string {
 	if a == nil {
 		return nil
@@ -490,9 +526,23 @@ func (a *AdsCampaign) GetTotalSpendAmount() *float64 {
 	return a.TotalSpendAmount
 }
 
+func (a *AdsCampaign) GetTrackingURLTemplate() *string {
+	if a == nil {
+		return nil
+	}
+	return a.TrackingURLTemplate
+}
+
 func (a *AdsCampaign) GetUpdatedAt() *time.Time {
 	if a == nil {
 		return nil
 	}
 	return a.UpdatedAt
+}
+
+func (a *AdsCampaign) GetURLCustomParameters() []AdsURLParameter {
+	if a == nil {
+		return nil
+	}
+	return a.URLCustomParameters
 }

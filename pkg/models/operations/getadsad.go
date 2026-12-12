@@ -34,8 +34,17 @@ const (
 	GetAdsAdQueryParamFieldsPath2            GetAdsAdQueryParamFields = "path2"
 	GetAdsAdQueryParamFieldsPromoted         GetAdsAdQueryParamFields = "promoted"
 	GetAdsAdQueryParamFieldsLogoCreativeID   GetAdsAdQueryParamFields = "logo_creative_id"
+	GetAdsAdQueryParamFieldsHeadlines        GetAdsAdQueryParamFields = "headlines"
+	GetAdsAdQueryParamFieldsDescriptions     GetAdsAdQueryParamFields = "descriptions"
+	GetAdsAdQueryParamFieldsLongHeadline     GetAdsAdQueryParamFields = "long_headline"
+	GetAdsAdQueryParamFieldsBusinessName     GetAdsAdQueryParamFields = "business_name"
+	GetAdsAdQueryParamFieldsAssetIds         GetAdsAdQueryParamFields = "asset_ids"
+	GetAdsAdQueryParamFieldsApprovalStatus   GetAdsAdQueryParamFields = "approval_status"
+	GetAdsAdQueryParamFieldsPolicyIssues     GetAdsAdQueryParamFields = "policy_issues"
+	GetAdsAdQueryParamFieldsAdStrength       GetAdsAdQueryParamFields = "ad_strength"
 	GetAdsAdQueryParamFieldsMetadata         GetAdsAdQueryParamFields = "metadata"
 	GetAdsAdQueryParamFieldsRaw              GetAdsAdQueryParamFields = "raw"
+	GetAdsAdQueryParamFieldsEffectiveStatus  GetAdsAdQueryParamFields = "effective_status"
 )
 
 func (e GetAdsAdQueryParamFields) ToPointer() *GetAdsAdQueryParamFields {
@@ -67,8 +76,17 @@ func GetAdsAdQueryParamFieldsValues() []GetAdsAdQueryParamFields {
 		GetAdsAdQueryParamFieldsPath2,
 		GetAdsAdQueryParamFieldsPromoted,
 		GetAdsAdQueryParamFieldsLogoCreativeID,
+		GetAdsAdQueryParamFieldsHeadlines,
+		GetAdsAdQueryParamFieldsDescriptions,
+		GetAdsAdQueryParamFieldsLongHeadline,
+		GetAdsAdQueryParamFieldsBusinessName,
+		GetAdsAdQueryParamFieldsAssetIds,
+		GetAdsAdQueryParamFieldsApprovalStatus,
+		GetAdsAdQueryParamFieldsPolicyIssues,
+		GetAdsAdQueryParamFieldsAdStrength,
 		GetAdsAdQueryParamFieldsMetadata,
 		GetAdsAdQueryParamFieldsRaw,
+		GetAdsAdQueryParamFieldsEffectiveStatus,
 	}
 }
 func (e *GetAdsAdQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -121,9 +139,27 @@ func (e *GetAdsAdQueryParamFields) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "logo_creative_id":
 		fallthrough
+	case "headlines":
+		fallthrough
+	case "descriptions":
+		fallthrough
+	case "long_headline":
+		fallthrough
+	case "business_name":
+		fallthrough
+	case "asset_ids":
+		fallthrough
+	case "approval_status":
+		fallthrough
+	case "policy_issues":
+		fallthrough
+	case "ad_strength":
+		fallthrough
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "effective_status":
 		*e = GetAdsAdQueryParamFields(v)
 		return nil
 	default:

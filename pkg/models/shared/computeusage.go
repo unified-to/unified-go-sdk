@@ -46,38 +46,38 @@ func (e *ComputeUsageCategory) IsExact() bool {
 	return false
 }
 
-// Unit of quantity
-type Unit string
+// ComputeUsageUnit - Unit of quantity
+type ComputeUsageUnit string
 
 const (
-	UnitGpuHour    Unit = "GPU_HOUR"
-	UnitVcpuSecond Unit = "VCPU_SECOND"
-	UnitGbSecond   Unit = "GB_SECOND"
-	UnitGbMonth    Unit = "GB_MONTH"
-	UnitByte       Unit = "BYTE"
-	UnitSecond     Unit = "SECOND"
-	UnitOther      Unit = "OTHER"
+	ComputeUsageUnitGpuHour    ComputeUsageUnit = "GPU_HOUR"
+	ComputeUsageUnitVcpuSecond ComputeUsageUnit = "VCPU_SECOND"
+	ComputeUsageUnitGbSecond   ComputeUsageUnit = "GB_SECOND"
+	ComputeUsageUnitGbMonth    ComputeUsageUnit = "GB_MONTH"
+	ComputeUsageUnitByte       ComputeUsageUnit = "BYTE"
+	ComputeUsageUnitSecond     ComputeUsageUnit = "SECOND"
+	ComputeUsageUnitOther      ComputeUsageUnit = "OTHER"
 )
 
-func (e Unit) ToPointer() *Unit {
+func (e ComputeUsageUnit) ToPointer() *ComputeUsageUnit {
 	return &e
 }
 
-// UnitValues returns every known Unit value in schema order.
-func UnitValues() []Unit {
-	return []Unit{
-		UnitGpuHour,
-		UnitVcpuSecond,
-		UnitGbSecond,
-		UnitGbMonth,
-		UnitByte,
-		UnitSecond,
-		UnitOther,
+// ComputeUsageUnitValues returns every known ComputeUsageUnit value in schema order.
+func ComputeUsageUnitValues() []ComputeUsageUnit {
+	return []ComputeUsageUnit{
+		ComputeUsageUnitGpuHour,
+		ComputeUsageUnitVcpuSecond,
+		ComputeUsageUnitGbSecond,
+		ComputeUsageUnitGbMonth,
+		ComputeUsageUnitByte,
+		ComputeUsageUnitSecond,
+		ComputeUsageUnitOther,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Unit) IsExact() bool {
+func (e *ComputeUsageUnit) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "GPU_HOUR", "VCPU_SECOND", "GB_SECOND", "GB_MONTH", "BYTE", "SECOND", "OTHER":
@@ -110,7 +110,7 @@ type ComputeUsage struct {
 	// Start of the usage period (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time `json:"start_at,omitempty"`
 	// Unit of quantity
-	Unit *Unit `json:"unit,omitempty"`
+	Unit *ComputeUsageUnit `json:"unit,omitempty"`
 	// When the usage record was last updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -203,7 +203,7 @@ func (c *ComputeUsage) GetStartAt() *time.Time {
 	return c.StartAt
 }
 
-func (c *ComputeUsage) GetUnit() *Unit {
+func (c *ComputeUsage) GetUnit() *ComputeUsageUnit {
 	if c == nil {
 		return nil
 	}

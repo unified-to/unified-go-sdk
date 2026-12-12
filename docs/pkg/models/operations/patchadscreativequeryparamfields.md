@@ -47,3 +47,5 @@ value := operations.PatchAdsCreativeQueryParamFieldsID
 | `PatchAdsCreativeQueryParamFieldsLabels`                     | labels                                                       |
 | `PatchAdsCreativeQueryParamFieldsMetadata`                   | metadata                                                     |
 | `PatchAdsCreativeQueryParamFieldsRaw`                        | raw                                                          |
+| `PatchAdsCreativeQueryParamFieldsHeadlines`                  | headlines                                                    |
+| `PatchAdsCreativeQueryParamFieldsDescriptions`               | descriptions                                                 |

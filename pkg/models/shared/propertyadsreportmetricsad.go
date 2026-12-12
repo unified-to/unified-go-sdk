@@ -7,6 +7,43 @@ import (
 	"time"
 )
 
+// PropertyAdsReportMetricsAdAdStrength - read-only
+type PropertyAdsReportMetricsAdAdStrength string
+
+const (
+	PropertyAdsReportMetricsAdAdStrengthExcellent PropertyAdsReportMetricsAdAdStrength = "EXCELLENT"
+	PropertyAdsReportMetricsAdAdStrengthGood      PropertyAdsReportMetricsAdAdStrength = "GOOD"
+	PropertyAdsReportMetricsAdAdStrengthAverage   PropertyAdsReportMetricsAdAdStrength = "AVERAGE"
+	PropertyAdsReportMetricsAdAdStrengthPoor      PropertyAdsReportMetricsAdAdStrength = "POOR"
+	PropertyAdsReportMetricsAdAdStrengthPending   PropertyAdsReportMetricsAdAdStrength = "PENDING"
+)
+
+func (e PropertyAdsReportMetricsAdAdStrength) ToPointer() *PropertyAdsReportMetricsAdAdStrength {
+	return &e
+}
+
+// PropertyAdsReportMetricsAdAdStrengthValues returns every known PropertyAdsReportMetricsAdAdStrength value in schema order.
+func PropertyAdsReportMetricsAdAdStrengthValues() []PropertyAdsReportMetricsAdAdStrength {
+	return []PropertyAdsReportMetricsAdAdStrength{
+		PropertyAdsReportMetricsAdAdStrengthExcellent,
+		PropertyAdsReportMetricsAdAdStrengthGood,
+		PropertyAdsReportMetricsAdAdStrengthAverage,
+		PropertyAdsReportMetricsAdAdStrengthPoor,
+		PropertyAdsReportMetricsAdAdStrengthPending,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PropertyAdsReportMetricsAdAdStrength) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "EXCELLENT", "GOOD", "AVERAGE", "POOR", "PENDING":
+			return true
+		}
+	}
+	return false
+}
+
 type PropertyAdsReportMetricsAdAdType string
 
 const (
@@ -67,6 +104,90 @@ func (e *PropertyAdsReportMetricsAdAdType) IsExact() bool {
 	return false
 }
 
+// PropertyAdsReportMetricsAdApprovalStatus - read-only; provider policy review outcome
+type PropertyAdsReportMetricsAdApprovalStatus string
+
+const (
+	PropertyAdsReportMetricsAdApprovalStatusApproved        PropertyAdsReportMetricsAdApprovalStatus = "APPROVED"
+	PropertyAdsReportMetricsAdApprovalStatusApprovedLimited PropertyAdsReportMetricsAdApprovalStatus = "APPROVED_LIMITED"
+	PropertyAdsReportMetricsAdApprovalStatusDisapproved     PropertyAdsReportMetricsAdApprovalStatus = "DISAPPROVED"
+	PropertyAdsReportMetricsAdApprovalStatusUnderReview     PropertyAdsReportMetricsAdApprovalStatus = "UNDER_REVIEW"
+)
+
+func (e PropertyAdsReportMetricsAdApprovalStatus) ToPointer() *PropertyAdsReportMetricsAdApprovalStatus {
+	return &e
+}
+
+// PropertyAdsReportMetricsAdApprovalStatusValues returns every known PropertyAdsReportMetricsAdApprovalStatus value in schema order.
+func PropertyAdsReportMetricsAdApprovalStatusValues() []PropertyAdsReportMetricsAdApprovalStatus {
+	return []PropertyAdsReportMetricsAdApprovalStatus{
+		PropertyAdsReportMetricsAdApprovalStatusApproved,
+		PropertyAdsReportMetricsAdApprovalStatusApprovedLimited,
+		PropertyAdsReportMetricsAdApprovalStatusDisapproved,
+		PropertyAdsReportMetricsAdApprovalStatusUnderReview,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PropertyAdsReportMetricsAdApprovalStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "APPROVED", "APPROVED_LIMITED", "DISAPPROVED", "UNDER_REVIEW":
+			return true
+		}
+	}
+	return false
+}
+
+// PropertyAdsReportMetricsAdEffectiveStatus - read-only; whether / why the ad can serve, like the campaign and group effective_status
+type PropertyAdsReportMetricsAdEffectiveStatus string
+
+const (
+	PropertyAdsReportMetricsAdEffectiveStatusUnspecified   PropertyAdsReportMetricsAdEffectiveStatus = "UNSPECIFIED"
+	PropertyAdsReportMetricsAdEffectiveStatusServing       PropertyAdsReportMetricsAdEffectiveStatus = "SERVING"
+	PropertyAdsReportMetricsAdEffectiveStatusLimited       PropertyAdsReportMetricsAdEffectiveStatus = "LIMITED"
+	PropertyAdsReportMetricsAdEffectiveStatusLearning      PropertyAdsReportMetricsAdEffectiveStatus = "LEARNING"
+	PropertyAdsReportMetricsAdEffectiveStatusPaused        PropertyAdsReportMetricsAdEffectiveStatus = "PAUSED"
+	PropertyAdsReportMetricsAdEffectiveStatusPending       PropertyAdsReportMetricsAdEffectiveStatus = "PENDING"
+	PropertyAdsReportMetricsAdEffectiveStatusEnded         PropertyAdsReportMetricsAdEffectiveStatus = "ENDED"
+	PropertyAdsReportMetricsAdEffectiveStatusMisconfigured PropertyAdsReportMetricsAdEffectiveStatus = "MISCONFIGURED"
+	PropertyAdsReportMetricsAdEffectiveStatusNotEligible   PropertyAdsReportMetricsAdEffectiveStatus = "NOT_ELIGIBLE"
+	PropertyAdsReportMetricsAdEffectiveStatusArchived      PropertyAdsReportMetricsAdEffectiveStatus = "ARCHIVED"
+	PropertyAdsReportMetricsAdEffectiveStatusRemoved       PropertyAdsReportMetricsAdEffectiveStatus = "REMOVED"
+)
+
+func (e PropertyAdsReportMetricsAdEffectiveStatus) ToPointer() *PropertyAdsReportMetricsAdEffectiveStatus {
+	return &e
+}
+
+// PropertyAdsReportMetricsAdEffectiveStatusValues returns every known PropertyAdsReportMetricsAdEffectiveStatus value in schema order.
+func PropertyAdsReportMetricsAdEffectiveStatusValues() []PropertyAdsReportMetricsAdEffectiveStatus {
+	return []PropertyAdsReportMetricsAdEffectiveStatus{
+		PropertyAdsReportMetricsAdEffectiveStatusUnspecified,
+		PropertyAdsReportMetricsAdEffectiveStatusServing,
+		PropertyAdsReportMetricsAdEffectiveStatusLimited,
+		PropertyAdsReportMetricsAdEffectiveStatusLearning,
+		PropertyAdsReportMetricsAdEffectiveStatusPaused,
+		PropertyAdsReportMetricsAdEffectiveStatusPending,
+		PropertyAdsReportMetricsAdEffectiveStatusEnded,
+		PropertyAdsReportMetricsAdEffectiveStatusMisconfigured,
+		PropertyAdsReportMetricsAdEffectiveStatusNotEligible,
+		PropertyAdsReportMetricsAdEffectiveStatusArchived,
+		PropertyAdsReportMetricsAdEffectiveStatusRemoved,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PropertyAdsReportMetricsAdEffectiveStatus) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "UNSPECIFIED", "SERVING", "LIMITED", "LEARNING", "PAUSED", "PENDING", "ENDED", "MISCONFIGURED", "NOT_ELIGIBLE", "ARCHIVED", "REMOVED":
+			return true
+		}
+	}
+	return false
+}
+
 type PropertyAdsReportMetricsAdStatus string
 
 const (
@@ -110,32 +231,48 @@ func (e *PropertyAdsReportMetricsAdStatus) IsExact() bool {
 }
 
 type PropertyAdsReportMetricsAd struct {
-	AdCopy         *string                           `json:"ad_copy,omitempty"`
-	AdType         *PropertyAdsReportMetricsAdAdType `json:"ad_type,omitempty"`
-	AdvertiserName *string                           `json:"advertiser_name,omitempty"`
-	CampaignID     *string                           `json:"campaign_id,omitempty"`
+	AdCopy *string `json:"ad_copy,omitempty"`
+	// read-only
+	AdStrength     *PropertyAdsReportMetricsAdAdStrength `json:"ad_strength,omitempty"`
+	AdType         *PropertyAdsReportMetricsAdAdType     `json:"ad_type,omitempty"`
+	AdvertiserName *string                               `json:"advertiser_name,omitempty"`
+	// read-only; provider policy review outcome
+	ApprovalStatus *PropertyAdsReportMetricsAdApprovalStatus `json:"approval_status,omitempty"`
+	// AdsAsset IDs used by the ad (images, logos, videos)
+	AssetIds     []string `json:"asset_ids,omitempty"`
+	BusinessName *string  `json:"business_name,omitempty"`
+	CampaignID   *string  `json:"campaign_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt        *time.Time `json:"created_at,omitempty"`
 	CreativeAssetURL *string    `json:"creative_asset_url,omitempty"`
 	CreativeIds      []string   `json:"creative_ids,omitempty"`
 	Cta              *string    `json:"cta,omitempty"`
 	Description      *string    `json:"description,omitempty"`
-	DisplayURL       *string    `json:"display_url,omitempty"`
-	FinalURL         *string    `json:"final_url,omitempty"`
+	// All descriptions of a multi-description ad
+	Descriptions []AdsAdText `json:"descriptions,omitempty"`
+	DisplayURL   *string     `json:"display_url,omitempty"`
+	// read-only; whether / why the ad can serve, like the campaign and group effective_status
+	EffectiveStatus *PropertyAdsReportMetricsAdEffectiveStatus `json:"effective_status,omitempty"`
+	FinalURL        *string                                    `json:"final_url,omitempty"`
 	// (reference to AdsGroup)
-	GroupID        *string       `json:"group_id,omitempty"`
-	Headline       *string       `json:"headline,omitempty"`
+	GroupID  *string `json:"group_id,omitempty"`
+	Headline *string `json:"headline,omitempty"`
+	// All headlines of a multi-headline ad (e.g. Google responsive search / display ads)
+	Headlines      []AdsAdText   `json:"headlines,omitempty"`
 	ID             *string       `json:"id,omitempty"`
 	LogoCreativeID *string       `json:"logo_creative_id,omitempty"`
+	LongHeadline   *string       `json:"long_headline,omitempty"`
 	Metadata       []AdsMetadata `json:"metadata,omitempty"`
 	// The ad's name
-	Name           *string                           `json:"name,omitempty"`
-	OrganizationID *string                           `json:"organization_id,omitempty"`
-	Path1          *string                           `json:"path1,omitempty"`
-	Path2          *string                           `json:"path2,omitempty"`
-	Promoted       []AdsPromoted                     `json:"promoted,omitempty"`
-	Raw            map[string]any                    `json:"raw,omitempty"`
-	Status         *PropertyAdsReportMetricsAdStatus `json:"status,omitempty"`
+	Name           *string `json:"name,omitempty"`
+	OrganizationID *string `json:"organization_id,omitempty"`
+	Path1          *string `json:"path1,omitempty"`
+	Path2          *string `json:"path2,omitempty"`
+	// read-only; policy topics flagged during review
+	PolicyIssues []string                          `json:"policy_issues,omitempty"`
+	Promoted     []AdsPromoted                     `json:"promoted,omitempty"`
+	Raw          map[string]any                    `json:"raw,omitempty"`
+	Status       *PropertyAdsReportMetricsAdStatus `json:"status,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -158,6 +295,13 @@ func (p *PropertyAdsReportMetricsAd) GetAdCopy() *string {
 	return p.AdCopy
 }
 
+func (p *PropertyAdsReportMetricsAd) GetAdStrength() *PropertyAdsReportMetricsAdAdStrength {
+	if p == nil {
+		return nil
+	}
+	return p.AdStrength
+}
+
 func (p *PropertyAdsReportMetricsAd) GetAdType() *PropertyAdsReportMetricsAdAdType {
 	if p == nil {
 		return nil
@@ -170,6 +314,27 @@ func (p *PropertyAdsReportMetricsAd) GetAdvertiserName() *string {
 		return nil
 	}
 	return p.AdvertiserName
+}
+
+func (p *PropertyAdsReportMetricsAd) GetApprovalStatus() *PropertyAdsReportMetricsAdApprovalStatus {
+	if p == nil {
+		return nil
+	}
+	return p.ApprovalStatus
+}
+
+func (p *PropertyAdsReportMetricsAd) GetAssetIds() []string {
+	if p == nil {
+		return nil
+	}
+	return p.AssetIds
+}
+
+func (p *PropertyAdsReportMetricsAd) GetBusinessName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.BusinessName
 }
 
 func (p *PropertyAdsReportMetricsAd) GetCampaignID() *string {
@@ -214,11 +379,25 @@ func (p *PropertyAdsReportMetricsAd) GetDescription() *string {
 	return p.Description
 }
 
+func (p *PropertyAdsReportMetricsAd) GetDescriptions() []AdsAdText {
+	if p == nil {
+		return nil
+	}
+	return p.Descriptions
+}
+
 func (p *PropertyAdsReportMetricsAd) GetDisplayURL() *string {
 	if p == nil {
 		return nil
 	}
 	return p.DisplayURL
+}
+
+func (p *PropertyAdsReportMetricsAd) GetEffectiveStatus() *PropertyAdsReportMetricsAdEffectiveStatus {
+	if p == nil {
+		return nil
+	}
+	return p.EffectiveStatus
 }
 
 func (p *PropertyAdsReportMetricsAd) GetFinalURL() *string {
@@ -242,6 +421,13 @@ func (p *PropertyAdsReportMetricsAd) GetHeadline() *string {
 	return p.Headline
 }
 
+func (p *PropertyAdsReportMetricsAd) GetHeadlines() []AdsAdText {
+	if p == nil {
+		return nil
+	}
+	return p.Headlines
+}
+
 func (p *PropertyAdsReportMetricsAd) GetID() *string {
 	if p == nil {
 		return nil
@@ -254,6 +440,13 @@ func (p *PropertyAdsReportMetricsAd) GetLogoCreativeID() *string {
 		return nil
 	}
 	return p.LogoCreativeID
+}
+
+func (p *PropertyAdsReportMetricsAd) GetLongHeadline() *string {
+	if p == nil {
+		return nil
+	}
+	return p.LongHeadline
 }
 
 func (p *PropertyAdsReportMetricsAd) GetMetadata() []AdsMetadata {
@@ -289,6 +482,13 @@ func (p *PropertyAdsReportMetricsAd) GetPath2() *string {
 		return nil
 	}
 	return p.Path2
+}
+
+func (p *PropertyAdsReportMetricsAd) GetPolicyIssues() []string {
+	if p == nil {
+		return nil
+	}
+	return p.PolicyIssues
 }
 
 func (p *PropertyAdsReportMetricsAd) GetPromoted() []AdsPromoted {

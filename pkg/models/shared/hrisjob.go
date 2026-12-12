@@ -68,6 +68,8 @@ type HrisJob struct {
 	Groups   []HrisGroup `json:"groups,omitempty"`
 	ID       *string     `json:"id,omitempty"`
 	IsActive *bool       `json:"is_active,omitempty"`
+	// the job level or seniority, as the integration names it (eg. Junior, Senior, L3)
+	JobLevel *string `json:"job_level,omitempty"`
 	// where this job is worked. May not have all of the Location fields present, but should have id and name
 	Locations []HrisLocation `json:"locations,omitempty"`
 	Metadata  []HrisMetadata `json:"metadata,omitempty"`
@@ -154,6 +156,13 @@ func (h *HrisJob) GetIsActive() *bool {
 		return nil
 	}
 	return h.IsActive
+}
+
+func (h *HrisJob) GetJobLevel() *string {
+	if h == nil {
+		return nil
+	}
+	return h.JobLevel
 }
 
 func (h *HrisJob) GetLocations() []HrisLocation {
