@@ -2,6 +2,454 @@
 
 package shared
 
+type NativeWebhookSessionID string
+
+const (
+	NativeWebhookSessionIDSupportedRequired NativeWebhookSessionID = "supported-required"
+	NativeWebhookSessionIDSupported         NativeWebhookSessionID = "supported"
+	NativeWebhookSessionIDNotSupported      NativeWebhookSessionID = "not-supported"
+)
+
+func (e NativeWebhookSessionID) ToPointer() *NativeWebhookSessionID {
+	return &e
+}
+
+// NativeWebhookSessionIDValues returns every known NativeWebhookSessionID value in schema order.
+func NativeWebhookSessionIDValues() []NativeWebhookSessionID {
+	return []NativeWebhookSessionID{
+		NativeWebhookSessionIDSupportedRequired,
+		NativeWebhookSessionIDSupported,
+		NativeWebhookSessionIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookSessionID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookShipmentID string
+
+const (
+	NativeWebhookShipmentIDSupportedRequired NativeWebhookShipmentID = "supported-required"
+	NativeWebhookShipmentIDSupported         NativeWebhookShipmentID = "supported"
+	NativeWebhookShipmentIDNotSupported      NativeWebhookShipmentID = "not-supported"
+)
+
+func (e NativeWebhookShipmentID) ToPointer() *NativeWebhookShipmentID {
+	return &e
+}
+
+// NativeWebhookShipmentIDValues returns every known NativeWebhookShipmentID value in schema order.
+func NativeWebhookShipmentIDValues() []NativeWebhookShipmentID {
+	return []NativeWebhookShipmentID{
+		NativeWebhookShipmentIDSupportedRequired,
+		NativeWebhookShipmentIDSupported,
+		NativeWebhookShipmentIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookShipmentID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookStudentID string
+
+const (
+	NativeWebhookStudentIDSupportedRequired NativeWebhookStudentID = "supported-required"
+	NativeWebhookStudentIDSupported         NativeWebhookStudentID = "supported"
+	NativeWebhookStudentIDNotSupported      NativeWebhookStudentID = "not-supported"
+)
+
+func (e NativeWebhookStudentID) ToPointer() *NativeWebhookStudentID {
+	return &e
+}
+
+// NativeWebhookStudentIDValues returns every known NativeWebhookStudentID value in schema order.
+func NativeWebhookStudentIDValues() []NativeWebhookStudentID {
+	return []NativeWebhookStudentID{
+		NativeWebhookStudentIDSupportedRequired,
+		NativeWebhookStudentIDSupported,
+		NativeWebhookStudentIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookStudentID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookTableID string
+
+const (
+	NativeWebhookTableIDSupportedRequired NativeWebhookTableID = "supported-required"
+	NativeWebhookTableIDSupported         NativeWebhookTableID = "supported"
+	NativeWebhookTableIDNotSupported      NativeWebhookTableID = "not-supported"
+)
+
+func (e NativeWebhookTableID) ToPointer() *NativeWebhookTableID {
+	return &e
+}
+
+// NativeWebhookTableIDValues returns every known NativeWebhookTableID value in schema order.
+func NativeWebhookTableIDValues() []NativeWebhookTableID {
+	return []NativeWebhookTableID{
+		NativeWebhookTableIDSupportedRequired,
+		NativeWebhookTableIDSupported,
+		NativeWebhookTableIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookTableID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookTaskID string
+
+const (
+	NativeWebhookTaskIDSupportedRequired NativeWebhookTaskID = "supported-required"
+	NativeWebhookTaskIDSupported         NativeWebhookTaskID = "supported"
+	NativeWebhookTaskIDNotSupported      NativeWebhookTaskID = "not-supported"
+)
+
+func (e NativeWebhookTaskID) ToPointer() *NativeWebhookTaskID {
+	return &e
+}
+
+// NativeWebhookTaskIDValues returns every known NativeWebhookTaskID value in schema order.
+func NativeWebhookTaskIDValues() []NativeWebhookTaskID {
+	return []NativeWebhookTaskID{
+		NativeWebhookTaskIDSupportedRequired,
+		NativeWebhookTaskIDSupported,
+		NativeWebhookTaskIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookTaskID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookTemplateID string
+
+const (
+	NativeWebhookTemplateIDSupportedRequired NativeWebhookTemplateID = "supported-required"
+	NativeWebhookTemplateIDSupported         NativeWebhookTemplateID = "supported"
+	NativeWebhookTemplateIDNotSupported      NativeWebhookTemplateID = "not-supported"
+)
+
+func (e NativeWebhookTemplateID) ToPointer() *NativeWebhookTemplateID {
+	return &e
+}
+
+// NativeWebhookTemplateIDValues returns every known NativeWebhookTemplateID value in schema order.
+func NativeWebhookTemplateIDValues() []NativeWebhookTemplateID {
+	return []NativeWebhookTemplateID{
+		NativeWebhookTemplateIDSupportedRequired,
+		NativeWebhookTemplateIDSupported,
+		NativeWebhookTemplateIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookTemplateID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookType string
+
+const (
+	NativeWebhookTypeSupportedRequired NativeWebhookType = "supported-required"
+	NativeWebhookTypeSupported         NativeWebhookType = "supported"
+	NativeWebhookTypeNotSupported      NativeWebhookType = "not-supported"
+)
+
+func (e NativeWebhookType) ToPointer() *NativeWebhookType {
+	return &e
+}
+
+// NativeWebhookTypeValues returns every known NativeWebhookType value in schema order.
+func NativeWebhookTypeValues() []NativeWebhookType {
+	return []NativeWebhookType{
+		NativeWebhookTypeSupportedRequired,
+		NativeWebhookTypeSupported,
+		NativeWebhookTypeNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookUpdatedGte string
+
+const (
+	NativeWebhookUpdatedGteSupportedRequired NativeWebhookUpdatedGte = "supported-required"
+	NativeWebhookUpdatedGteSupported         NativeWebhookUpdatedGte = "supported"
+	NativeWebhookUpdatedGteNotSupported      NativeWebhookUpdatedGte = "not-supported"
+)
+
+func (e NativeWebhookUpdatedGte) ToPointer() *NativeWebhookUpdatedGte {
+	return &e
+}
+
+// NativeWebhookUpdatedGteValues returns every known NativeWebhookUpdatedGte value in schema order.
+func NativeWebhookUpdatedGteValues() []NativeWebhookUpdatedGte {
+	return []NativeWebhookUpdatedGte{
+		NativeWebhookUpdatedGteSupportedRequired,
+		NativeWebhookUpdatedGteSupported,
+		NativeWebhookUpdatedGteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookUpdatedGte) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type NativeWebhookVisitorID string
+
+const (
+	NativeWebhookVisitorIDSupportedRequired NativeWebhookVisitorID = "supported-required"
+	NativeWebhookVisitorIDSupported         NativeWebhookVisitorID = "supported"
+	NativeWebhookVisitorIDNotSupported      NativeWebhookVisitorID = "not-supported"
+)
+
+func (e NativeWebhookVisitorID) ToPointer() *NativeWebhookVisitorID {
+	return &e
+}
+
+// NativeWebhookVisitorIDValues returns every known NativeWebhookVisitorID value in schema order.
+func NativeWebhookVisitorIDValues() []NativeWebhookVisitorID {
+	return []NativeWebhookVisitorID{
+		NativeWebhookVisitorIDSupportedRequired,
+		NativeWebhookVisitorIDSupported,
+		NativeWebhookVisitorIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookVisitorID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type SearchDomain string
+
+const (
+	SearchDomainSupportedRequired SearchDomain = "supported-required"
+	SearchDomainSupported         SearchDomain = "supported"
+	SearchDomainNotSupported      SearchDomain = "not-supported"
+)
+
+func (e SearchDomain) ToPointer() *SearchDomain {
+	return &e
+}
+
+// SearchDomainValues returns every known SearchDomain value in schema order.
+func SearchDomainValues() []SearchDomain {
+	return []SearchDomain{
+		SearchDomainSupportedRequired,
+		SearchDomainSupported,
+		SearchDomainNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SearchDomain) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type SearchEmail string
+
+const (
+	SearchEmailSupportedRequired SearchEmail = "supported-required"
+	SearchEmailSupported         SearchEmail = "supported"
+	SearchEmailNotSupported      SearchEmail = "not-supported"
+)
+
+func (e SearchEmail) ToPointer() *SearchEmail {
+	return &e
+}
+
+// SearchEmailValues returns every known SearchEmail value in schema order.
+func SearchEmailValues() []SearchEmail {
+	return []SearchEmail{
+		SearchEmailSupportedRequired,
+		SearchEmailSupported,
+		SearchEmailNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SearchEmail) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type SearchID string
+
+const (
+	SearchIDSupportedRequired SearchID = "supported-required"
+	SearchIDSupported         SearchID = "supported"
+	SearchIDNotSupported      SearchID = "not-supported"
+)
+
+func (e SearchID) ToPointer() *SearchID {
+	return &e
+}
+
+// SearchIDValues returns every known SearchID value in schema order.
+func SearchIDValues() []SearchID {
+	return []SearchID{
+		SearchIDSupportedRequired,
+		SearchIDSupported,
+		SearchIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SearchID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type SearchLinkedinurl string
+
+const (
+	SearchLinkedinurlSupportedRequired SearchLinkedinurl = "supported-required"
+	SearchLinkedinurlSupported         SearchLinkedinurl = "supported"
+	SearchLinkedinurlNotSupported      SearchLinkedinurl = "not-supported"
+)
+
+func (e SearchLinkedinurl) ToPointer() *SearchLinkedinurl {
+	return &e
+}
+
+// SearchLinkedinurlValues returns every known SearchLinkedinurl value in schema order.
+func SearchLinkedinurlValues() []SearchLinkedinurl {
+	return []SearchLinkedinurl{
+		SearchLinkedinurlSupportedRequired,
+		SearchLinkedinurlSupported,
+		SearchLinkedinurlNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SearchLinkedinurl) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type SearchName string
+
+const (
+	SearchNameSupportedRequired SearchName = "supported-required"
+	SearchNameSupported         SearchName = "supported"
+	SearchNameNotSupported      SearchName = "not-supported"
+)
+
+func (e SearchName) ToPointer() *SearchName {
+	return &e
+}
+
+// SearchNameValues returns every known SearchName value in schema order.
+func SearchNameValues() []SearchName {
+	return []SearchName{
+		SearchNameSupportedRequired,
+		SearchNameSupported,
+		SearchNameNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SearchName) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type SearchTwitter string
 
 const (
@@ -2723,159 +3171,173 @@ func (e *VirtualWebhookVisitorID) IsExact() bool {
 }
 
 type IntegrationSupport struct {
-	FromWebhook             *FromWebhook             `json:"from_webhook,omitempty"`
-	InboundFields           map[string]string        `json:"inbound_fields,omitempty"`
-	ListAccountID           *ListAccountID           `json:"list_account_id,omitempty"`
-	ListAdID                *ListAdID                `json:"list_ad_id,omitempty"`
-	ListAgentID             *ListAgentID             `json:"list_agent_id,omitempty"`
-	ListApplicationID       *ListApplicationID       `json:"list_application_id,omitempty"`
-	ListApproverUserID      *ListApproverUserID      `json:"list_approver_user_id,omitempty"`
-	ListAssignedUserID      *ListAssignedUserID      `json:"list_assigned_user_id,omitempty"`
-	ListBankfeedaccountID   *ListBankfeedaccountID   `json:"list_bankfeedaccount_id,omitempty"`
-	ListBenefitID           *ListBenefitID           `json:"list_benefit_id,omitempty"`
-	ListBillID              *ListBillID              `json:"list_bill_id,omitempty"`
-	ListBranchID            *ListBranchID            `json:"list_branch_id,omitempty"`
-	ListBuildingID          *ListBuildingID          `json:"list_building_id,omitempty"`
-	ListCalendarID          *ListCalendarID          `json:"list_calendar_id,omitempty"`
-	ListCallID              *ListCallID              `json:"list_call_id,omitempty"`
-	ListCampaignID          *ListCampaignID          `json:"list_campaign_id,omitempty"`
-	ListCandidateID         *ListCandidateID         `json:"list_candidate_id,omitempty"`
-	ListCarrierID           *ListCarrierID           `json:"list_carrier_id,omitempty"`
-	ListCategoryID          *ListCategoryID          `json:"list_category_id,omitempty"`
-	ListChannelID           *ListChannelID           `json:"list_channel_id,omitempty"`
-	ListClassID             *ListClassID             `json:"list_class_id,omitempty"`
-	ListCollectionID        *ListCollectionID        `json:"list_collection_id,omitempty"`
-	ListCompanyID           *ListCompanyID           `json:"list_company_id,omitempty"`
-	ListContactID           *ListContactID           `json:"list_contact_id,omitempty"`
-	ListContentID           *ListContentID           `json:"list_content_id,omitempty"`
-	ListCourseID            *ListCourseID            `json:"list_course_id,omitempty"`
-	ListCustomerID          *ListCustomerID          `json:"list_customer_id,omitempty"`
-	ListCycleID             *ListCycleID             `json:"list_cycle_id,omitempty"`
-	ListDatabaseID          *ListDatabaseID          `json:"list_database_id,omitempty"`
-	ListDealID              *ListDealID              `json:"list_deal_id,omitempty"`
-	ListDestinationID       *ListDestinationID       `json:"list_destination_id,omitempty"`
-	ListDimension           *ListDimension           `json:"list_dimension,omitempty"`
-	ListDocumentID          *ListDocumentID          `json:"list_document_id,omitempty"`
-	ListEffectiveStatus     *ListEffectiveStatus     `json:"list_effective_status,omitempty"`
-	ListEmail               *ListEmail               `json:"list_email,omitempty"`
-	ListEndLt               *ListEndLt               `json:"list_end_lt,omitempty"`
-	ListEventID             *ListEventID             `json:"list_event_id,omitempty"`
-	ListExpand              *ListExpand              `json:"list_expand,omitempty"`
-	ListFormID              *ListFormID              `json:"list_form_id,omitempty"`
-	ListFulltext            *ListFulltext            `json:"list_fulltext,omitempty"`
-	ListGoal                *ListGoal                `json:"list_goal,omitempty"`
-	ListGroupID             *ListGroupID             `json:"list_group_id,omitempty"`
-	ListGuestID             *ListGuestID             `json:"list_guest_id,omitempty"`
-	ListInstanceID          *ListInstanceID          `json:"list_instance_id,omitempty"`
-	ListInstructorID        *ListInstructorID        `json:"list_instructor_id,omitempty"`
-	ListInterviewID         *ListInterviewID         `json:"list_interview_id,omitempty"`
-	ListInvoiceID           *ListInvoiceID           `json:"list_invoice_id,omitempty"`
-	ListIoID                *ListIoID                `json:"list_io_id,omitempty"`
-	ListIssueID             *ListIssueID             `json:"list_issue_id,omitempty"`
-	ListItemID              *ListItemID              `json:"list_item_id,omitempty"`
-	ListItemVariantID       *ListItemVariantID       `json:"list_item_variant_id,omitempty"`
-	ListJobID               *ListJobID               `json:"list_job_id,omitempty"`
-	ListLabelID             *ListLabelID             `json:"list_label_id,omitempty"`
-	ListLeadID              *ListLeadID              `json:"list_lead_id,omitempty"`
-	ListLeaseID             *ListLeaseID             `json:"list_lease_id,omitempty"`
-	ListLimit               *ListLimit               `json:"list_limit,omitempty"`
-	ListLinkID              *ListLinkID              `json:"list_link_id,omitempty"`
-	ListListID              *ListListID              `json:"list_list_id,omitempty"`
-	ListListingID           *ListListingID           `json:"list_listing_id,omitempty"`
-	ListLocationID          *ListLocationID          `json:"list_location_id,omitempty"`
-	ListMatterID            *ListMatterID            `json:"list_matter_id,omitempty"`
-	ListMedium              *ListMedium              `json:"list_medium,omitempty"`
-	ListMeetingURL          *ListMeetingURL          `json:"list_meeting_url,omitempty"`
-	ListMemberID            *ListMemberID            `json:"list_member_id,omitempty"`
-	ListOffset              *ListOffset              `json:"list_offset,omitempty"`
-	ListOrder               *ListOrder               `json:"list_order,omitempty"`
-	ListOrderID             *ListOrderID             `json:"list_order_id,omitempty"`
-	ListOrgID               *ListOrgID               `json:"list_org_id,omitempty"`
-	ListPackageID           *ListPackageID           `json:"list_package_id,omitempty"`
-	ListPageID              *ListPageID              `json:"list_page_id,omitempty"`
-	ListParentID            *ListParentID            `json:"list_parent_id,omitempty"`
-	ListPartID              *ListPartID              `json:"list_part_id,omitempty"`
-	ListPartnerID           *ListPartnerID           `json:"list_partner_id,omitempty"`
-	ListPatientID           *ListPatientID           `json:"list_patient_id,omitempty"`
-	ListPaymentID           *ListPaymentID           `json:"list_payment_id,omitempty"`
-	ListPayslipID           *ListPayslipID           `json:"list_payslip_id,omitempty"`
-	ListPipelineID          *ListPipelineID          `json:"list_pipeline_id,omitempty"`
-	ListPostID              *ListPostID              `json:"list_post_id,omitempty"`
-	ListPracticeareaID      *ListPracticeareaID      `json:"list_practicearea_id,omitempty"`
-	ListPractitionerID      *ListPractitionerID      `json:"list_practitioner_id,omitempty"`
-	ListProfileID           *ListProfileID           `json:"list_profile_id,omitempty"`
-	ListProgramID           *ListProgramID           `json:"list_program_id,omitempty"`
-	ListProjectID           *ListProjectID           `json:"list_project_id,omitempty"`
-	ListPropertyID          *ListPropertyID          `json:"list_property_id,omitempty"`
-	ListQuery               *ListQuery               `json:"list_query,omitempty"`
-	ListRateplanID          *ListRateplanID          `json:"list_rateplan_id,omitempty"`
-	ListRawFields           *ListRawFields           `json:"list_raw_fields,omitempty"`
-	ListReference           *ListReference           `json:"list_reference,omitempty"`
-	ListRegionID            *ListRegionID            `json:"list_region_id,omitempty"`
-	ListRepoID              *ListRepoID              `json:"list_repo_id,omitempty"`
-	ListReservationID       *ListReservationID       `json:"list_reservation_id,omitempty"`
-	ListResidentID          *ListResidentID          `json:"list_resident_id,omitempty"`
-	ListRoleID              *ListRoleID              `json:"list_role_id,omitempty"`
-	ListRoomID              *ListRoomID              `json:"list_room_id,omitempty"`
-	ListRootID              *ListRootID              `json:"list_root_id,omitempty"`
-	ListSaleschannelID      *ListSaleschannelID      `json:"list_saleschannel_id,omitempty"`
-	ListSegmentID           *ListSegmentID           `json:"list_segment_id,omitempty"`
-	ListServiceID           *ListServiceID           `json:"list_service_id,omitempty"`
-	ListSessionID           *ListSessionID           `json:"list_session_id,omitempty"`
-	ListShipmentID          *ListShipmentID          `json:"list_shipment_id,omitempty"`
-	ListSize                *ListSize                `json:"list_size,omitempty"`
-	ListSortByCreatedAt     *ListSortByCreatedAt     `json:"list_sort_by_created_at,omitempty"`
-	ListSortByName          *ListSortByName          `json:"list_sort_by_name,omitempty"`
-	ListSortByUpdatedAt     *ListSortByUpdatedAt     `json:"list_sort_by_updated_at,omitempty"`
-	ListSource              *ListSource              `json:"list_source,omitempty"`
-	ListSpaceID             *ListSpaceID             `json:"list_space_id,omitempty"`
-	ListStartGte            *ListStartGte            `json:"list_start_gte,omitempty"`
-	ListStatus              *ListStatus              `json:"list_status,omitempty"`
-	ListStudentID           *ListStudentID           `json:"list_student_id,omitempty"`
-	ListTableID             *ListTableID             `json:"list_table_id,omitempty"`
-	ListTaskID              *ListTaskID              `json:"list_task_id,omitempty"`
-	ListTeacherID           *ListTeacherID           `json:"list_teacher_id,omitempty"`
-	ListTemplateID          *ListTemplateID          `json:"list_template_id,omitempty"`
-	ListTicketID            *ListTicketID            `json:"list_ticket_id,omitempty"`
-	ListType                *ListType                `json:"list_type,omitempty"`
-	ListUnitID              *ListUnitID              `json:"list_unit_id,omitempty"`
-	ListUnittypeID          *ListUnittypeID          `json:"list_unittype_id,omitempty"`
-	ListUpdatedGte          *ListUpdatedGte          `json:"list_updated_gte,omitempty"`
-	ListUserID              *ListUserID              `json:"list_user_id,omitempty"`
-	ListUserMentionedID     *ListUserMentionedID     `json:"list_user_mentioned_id,omitempty"`
-	ListVehicleID           *ListVehicleID           `json:"list_vehicle_id,omitempty"`
-	ListVisitorID           *ListVisitorID           `json:"list_visitor_id,omitempty"`
-	Methods                 map[string]bool          `json:"methods,omitempty"`
-	NativeWebhookCalendarID *NativeWebhookCalendarID `json:"native_webhook_calendar_id,omitempty"`
-	NativeWebhookCarrierID  *NativeWebhookCarrierID  `json:"native_webhook_carrier_id,omitempty"`
-	NativeWebhookChannelID  *NativeWebhookChannelID  `json:"native_webhook_channel_id,omitempty"`
-	NativeWebhookCompanyID  *NativeWebhookCompanyID  `json:"native_webhook_company_id,omitempty"`
-	NativeWebhookCourseID   *NativeWebhookCourseID   `json:"native_webhook_course_id,omitempty"`
-	NativeWebhookDatabaseID *NativeWebhookDatabaseID `json:"native_webhook_database_id,omitempty"`
-	NativeWebhookEventID    *NativeWebhookEventID    `json:"native_webhook_event_id,omitempty"`
-	NativeWebhookFormID     *NativeWebhookFormID     `json:"native_webhook_form_id,omitempty"`
-	NativeWebhookIoID       *NativeWebhookIoID       `json:"native_webhook_io_id,omitempty"`
-	NativeWebhookLabelID    *NativeWebhookLabelID    `json:"native_webhook_label_id,omitempty"`
-	NativeWebhookListID     *NativeWebhookListID     `json:"native_webhook_list_id,omitempty"`
-	NativeWebhookMemberID   *NativeWebhookMemberID   `json:"native_webhook_member_id,omitempty"`
-	NativeWebhookOrderID    *NativeWebhookOrderID    `json:"native_webhook_order_id,omitempty"`
-	NativeWebhookParentID   *NativeWebhookParentID   `json:"native_webhook_parent_id,omitempty"`
-	NativeWebhookProjectID  *NativeWebhookProjectID  `json:"native_webhook_project_id,omitempty"`
-	NativeWebhookPropertyID *NativeWebhookPropertyID `json:"native_webhook_property_id,omitempty"`
-	NativeWebhookSessionID  *NativeWebhookSessionID  `json:"native_webhook_session_id,omitempty"`
-	NativeWebhookShipmentID *NativeWebhookShipmentID `json:"native_webhook_shipment_id,omitempty"`
-	NativeWebhookStudentID  *NativeWebhookStudentID  `json:"native_webhook_student_id,omitempty"`
-	NativeWebhookTableID    *NativeWebhookTableID    `json:"native_webhook_table_id,omitempty"`
-	NativeWebhookTaskID     *NativeWebhookTaskID     `json:"native_webhook_task_id,omitempty"`
-	NativeWebhookTemplateID *NativeWebhookTemplateID `json:"native_webhook_template_id,omitempty"`
-	NativeWebhookType       *NativeWebhookType       `json:"native_webhook_type,omitempty"`
-	NativeWebhookUpdatedGte *NativeWebhookUpdatedGte `json:"native_webhook_updated_gte,omitempty"`
-	NativeWebhookVisitorID  *NativeWebhookVisitorID  `json:"native_webhook_visitor_id,omitempty"`
-	OutboundFields          map[string]string        `json:"outbound_fields,omitempty"`
+	FromWebhook               *FromWebhook               `json:"from_webhook,omitempty"`
+	InboundFields             map[string]string          `json:"inbound_fields,omitempty"`
+	ListAccountID             *ListAccountID             `json:"list_account_id,omitempty"`
+	ListAdID                  *ListAdID                  `json:"list_ad_id,omitempty"`
+	ListAgentID               *ListAgentID               `json:"list_agent_id,omitempty"`
+	ListApplicationID         *ListApplicationID         `json:"list_application_id,omitempty"`
+	ListApproverUserID        *ListApproverUserID        `json:"list_approver_user_id,omitempty"`
+	ListAssignedUserID        *ListAssignedUserID        `json:"list_assigned_user_id,omitempty"`
+	ListBankfeedaccountID     *ListBankfeedaccountID     `json:"list_bankfeedaccount_id,omitempty"`
+	ListBenefitID             *ListBenefitID             `json:"list_benefit_id,omitempty"`
+	ListBillID                *ListBillID                `json:"list_bill_id,omitempty"`
+	ListBranchID              *ListBranchID              `json:"list_branch_id,omitempty"`
+	ListBuildingID            *ListBuildingID            `json:"list_building_id,omitempty"`
+	ListCalendarID            *ListCalendarID            `json:"list_calendar_id,omitempty"`
+	ListCallID                *ListCallID                `json:"list_call_id,omitempty"`
+	ListCampaignID            *ListCampaignID            `json:"list_campaign_id,omitempty"`
+	ListCandidateID           *ListCandidateID           `json:"list_candidate_id,omitempty"`
+	ListCarrierID             *ListCarrierID             `json:"list_carrier_id,omitempty"`
+	ListCategoryID            *ListCategoryID            `json:"list_category_id,omitempty"`
+	ListChannelID             *ListChannelID             `json:"list_channel_id,omitempty"`
+	ListClassID               *ListClassID               `json:"list_class_id,omitempty"`
+	ListCollectionID          *ListCollectionID          `json:"list_collection_id,omitempty"`
+	ListCompanyDomain         *ListCompanyDomain         `json:"list_company_domain,omitempty"`
+	ListCompanyID             *ListCompanyID             `json:"list_company_id,omitempty"`
+	ListContactID             *ListContactID             `json:"list_contact_id,omitempty"`
+	ListContentID             *ListContentID             `json:"list_content_id,omitempty"`
+	ListCountry               *ListCountry               `json:"list_country,omitempty"`
+	ListCourseID              *ListCourseID              `json:"list_course_id,omitempty"`
+	ListCustomerID            *ListCustomerID            `json:"list_customer_id,omitempty"`
+	ListCycleID               *ListCycleID               `json:"list_cycle_id,omitempty"`
+	ListDatabaseID            *ListDatabaseID            `json:"list_database_id,omitempty"`
+	ListDealID                *ListDealID                `json:"list_deal_id,omitempty"`
+	ListDestinationID         *ListDestinationID         `json:"list_destination_id,omitempty"`
+	ListDimension             *ListDimension             `json:"list_dimension,omitempty"`
+	ListDocumentID            *ListDocumentID            `json:"list_document_id,omitempty"`
+	ListEffectiveStatus       *ListEffectiveStatus       `json:"list_effective_status,omitempty"`
+	ListEmail                 *ListEmail                 `json:"list_email,omitempty"`
+	ListEmployeesGte          *ListEmployeesGte          `json:"list_employees_gte,omitempty"`
+	ListEmployeesLte          *ListEmployeesLte          `json:"list_employees_lte,omitempty"`
+	ListEndLt                 *ListEndLt                 `json:"list_end_lt,omitempty"`
+	ListEventID               *ListEventID               `json:"list_event_id,omitempty"`
+	ListExpand                *ListExpand                `json:"list_expand,omitempty"`
+	ListFormID                *ListFormID                `json:"list_form_id,omitempty"`
+	ListFulltext              *ListFulltext              `json:"list_fulltext,omitempty"`
+	ListGoal                  *ListGoal                  `json:"list_goal,omitempty"`
+	ListGroupID               *ListGroupID               `json:"list_group_id,omitempty"`
+	ListGuestID               *ListGuestID               `json:"list_guest_id,omitempty"`
+	ListInstanceID            *ListInstanceID            `json:"list_instance_id,omitempty"`
+	ListInstructorID          *ListInstructorID          `json:"list_instructor_id,omitempty"`
+	ListInterviewID           *ListInterviewID           `json:"list_interview_id,omitempty"`
+	ListInvoiceID             *ListInvoiceID             `json:"list_invoice_id,omitempty"`
+	ListIoID                  *ListIoID                  `json:"list_io_id,omitempty"`
+	ListIssueID               *ListIssueID               `json:"list_issue_id,omitempty"`
+	ListItemID                *ListItemID                `json:"list_item_id,omitempty"`
+	ListItemVariantID         *ListItemVariantID         `json:"list_item_variant_id,omitempty"`
+	ListJobID                 *ListJobID                 `json:"list_job_id,omitempty"`
+	ListLabelID               *ListLabelID               `json:"list_label_id,omitempty"`
+	ListLastFundedGte         *ListLastFundedGte         `json:"list_last_funded_gte,omitempty"`
+	ListLastFundedLte         *ListLastFundedLte         `json:"list_last_funded_lte,omitempty"`
+	ListLastFundingAmountGte  *ListLastFundingAmountGte  `json:"list_last_funding_amount_gte,omitempty"`
+	ListLastFundingAmountLte  *ListLastFundingAmountLte  `json:"list_last_funding_amount_lte,omitempty"`
+	ListLastFundingType       *ListLastFundingType       `json:"list_last_funding_type,omitempty"`
+	ListLeadID                *ListLeadID                `json:"list_lead_id,omitempty"`
+	ListLeaseID               *ListLeaseID               `json:"list_lease_id,omitempty"`
+	ListLimit                 *ListLimit                 `json:"list_limit,omitempty"`
+	ListLinkID                *ListLinkID                `json:"list_link_id,omitempty"`
+	ListListID                *ListListID                `json:"list_list_id,omitempty"`
+	ListListingID             *ListListingID             `json:"list_listing_id,omitempty"`
+	ListLocationID            *ListLocationID            `json:"list_location_id,omitempty"`
+	ListMatterID              *ListMatterID              `json:"list_matter_id,omitempty"`
+	ListMedium                *ListMedium                `json:"list_medium,omitempty"`
+	ListMeetingURL            *ListMeetingURL            `json:"list_meeting_url,omitempty"`
+	ListMemberID              *ListMemberID              `json:"list_member_id,omitempty"`
+	ListOffset                *ListOffset                `json:"list_offset,omitempty"`
+	ListOrder                 *ListOrder                 `json:"list_order,omitempty"`
+	ListOrderID               *ListOrderID               `json:"list_order_id,omitempty"`
+	ListOrgID                 *ListOrgID                 `json:"list_org_id,omitempty"`
+	ListPackageID             *ListPackageID             `json:"list_package_id,omitempty"`
+	ListPageID                *ListPageID                `json:"list_page_id,omitempty"`
+	ListParentID              *ListParentID              `json:"list_parent_id,omitempty"`
+	ListPartID                *ListPartID                `json:"list_part_id,omitempty"`
+	ListPartnerID             *ListPartnerID             `json:"list_partner_id,omitempty"`
+	ListPatientID             *ListPatientID             `json:"list_patient_id,omitempty"`
+	ListPaymentID             *ListPaymentID             `json:"list_payment_id,omitempty"`
+	ListPayslipID             *ListPayslipID             `json:"list_payslip_id,omitempty"`
+	ListPipelineID            *ListPipelineID            `json:"list_pipeline_id,omitempty"`
+	ListPostID                *ListPostID                `json:"list_post_id,omitempty"`
+	ListPracticeareaID        *ListPracticeareaID        `json:"list_practicearea_id,omitempty"`
+	ListPractitionerID        *ListPractitionerID        `json:"list_practitioner_id,omitempty"`
+	ListProfileID             *ListProfileID             `json:"list_profile_id,omitempty"`
+	ListProgramID             *ListProgramID             `json:"list_program_id,omitempty"`
+	ListProjectID             *ListProjectID             `json:"list_project_id,omitempty"`
+	ListPropertyID            *ListPropertyID            `json:"list_property_id,omitempty"`
+	ListQuery                 *ListQuery                 `json:"list_query,omitempty"`
+	ListRateplanID            *ListRateplanID            `json:"list_rateplan_id,omitempty"`
+	ListRawFields             *ListRawFields             `json:"list_raw_fields,omitempty"`
+	ListReference             *ListReference             `json:"list_reference,omitempty"`
+	ListRegionID              *ListRegionID              `json:"list_region_id,omitempty"`
+	ListRepoID                *ListRepoID                `json:"list_repo_id,omitempty"`
+	ListReservationID         *ListReservationID         `json:"list_reservation_id,omitempty"`
+	ListResidentID            *ListResidentID            `json:"list_resident_id,omitempty"`
+	ListRoleID                *ListRoleID                `json:"list_role_id,omitempty"`
+	ListRoomID                *ListRoomID                `json:"list_room_id,omitempty"`
+	ListRootID                *ListRootID                `json:"list_root_id,omitempty"`
+	ListSaleschannelID        *ListSaleschannelID        `json:"list_saleschannel_id,omitempty"`
+	ListSegmentID             *ListSegmentID             `json:"list_segment_id,omitempty"`
+	ListServiceID             *ListServiceID             `json:"list_service_id,omitempty"`
+	ListSessionID             *ListSessionID             `json:"list_session_id,omitempty"`
+	ListShipmentID            *ListShipmentID            `json:"list_shipment_id,omitempty"`
+	ListSize                  *ListSize                  `json:"list_size,omitempty"`
+	ListSortByCreatedAt       *ListSortByCreatedAt       `json:"list_sort_by_created_at,omitempty"`
+	ListSortByName            *ListSortByName            `json:"list_sort_by_name,omitempty"`
+	ListSortByUpdatedAt       *ListSortByUpdatedAt       `json:"list_sort_by_updated_at,omitempty"`
+	ListSource                *ListSource                `json:"list_source,omitempty"`
+	ListSpaceID               *ListSpaceID               `json:"list_space_id,omitempty"`
+	ListStartGte              *ListStartGte              `json:"list_start_gte,omitempty"`
+	ListStatus                *ListStatus                `json:"list_status,omitempty"`
+	ListStudentID             *ListStudentID             `json:"list_student_id,omitempty"`
+	ListTableID               *ListTableID               `json:"list_table_id,omitempty"`
+	ListTags                  *ListTags                  `json:"list_tags,omitempty"`
+	ListTaskID                *ListTaskID                `json:"list_task_id,omitempty"`
+	ListTeacherID             *ListTeacherID             `json:"list_teacher_id,omitempty"`
+	ListTemplateID            *ListTemplateID            `json:"list_template_id,omitempty"`
+	ListTicketID              *ListTicketID              `json:"list_ticket_id,omitempty"`
+	ListTitle                 *ListTitle                 `json:"list_title,omitempty"`
+	ListTotalFundingAmountGte *ListTotalFundingAmountGte `json:"list_total_funding_amount_gte,omitempty"`
+	ListTotalFundingAmountLte *ListTotalFundingAmountLte `json:"list_total_funding_amount_lte,omitempty"`
+	ListType                  *ListType                  `json:"list_type,omitempty"`
+	ListUnitID                *ListUnitID                `json:"list_unit_id,omitempty"`
+	ListUnittypeID            *ListUnittypeID            `json:"list_unittype_id,omitempty"`
+	ListUpdatedGte            *ListUpdatedGte            `json:"list_updated_gte,omitempty"`
+	ListUserID                *ListUserID                `json:"list_user_id,omitempty"`
+	ListUserMentionedID       *ListUserMentionedID       `json:"list_user_mentioned_id,omitempty"`
+	ListVehicleID             *ListVehicleID             `json:"list_vehicle_id,omitempty"`
+	ListVisitorID             *ListVisitorID             `json:"list_visitor_id,omitempty"`
+	Methods                   map[string]bool            `json:"methods,omitempty"`
+	NativeWebhookCalendarID   *NativeWebhookCalendarID   `json:"native_webhook_calendar_id,omitempty"`
+	NativeWebhookCarrierID    *NativeWebhookCarrierID    `json:"native_webhook_carrier_id,omitempty"`
+	NativeWebhookChannelID    *NativeWebhookChannelID    `json:"native_webhook_channel_id,omitempty"`
+	NativeWebhookCompanyID    *NativeWebhookCompanyID    `json:"native_webhook_company_id,omitempty"`
+	NativeWebhookCourseID     *NativeWebhookCourseID     `json:"native_webhook_course_id,omitempty"`
+	NativeWebhookDatabaseID   *NativeWebhookDatabaseID   `json:"native_webhook_database_id,omitempty"`
+	NativeWebhookEventID      *NativeWebhookEventID      `json:"native_webhook_event_id,omitempty"`
+	NativeWebhookFormID       *NativeWebhookFormID       `json:"native_webhook_form_id,omitempty"`
+	NativeWebhookIoID         *NativeWebhookIoID         `json:"native_webhook_io_id,omitempty"`
+	NativeWebhookLabelID      *NativeWebhookLabelID      `json:"native_webhook_label_id,omitempty"`
+	NativeWebhookListID       *NativeWebhookListID       `json:"native_webhook_list_id,omitempty"`
+	NativeWebhookMemberID     *NativeWebhookMemberID     `json:"native_webhook_member_id,omitempty"`
+	NativeWebhookOrderID      *NativeWebhookOrderID      `json:"native_webhook_order_id,omitempty"`
+	NativeWebhookParentID     *NativeWebhookParentID     `json:"native_webhook_parent_id,omitempty"`
+	NativeWebhookProjectID    *NativeWebhookProjectID    `json:"native_webhook_project_id,omitempty"`
+	NativeWebhookPropertyID   *NativeWebhookPropertyID   `json:"native_webhook_property_id,omitempty"`
+	NativeWebhookSessionID    *NativeWebhookSessionID    `json:"native_webhook_session_id,omitempty"`
+	NativeWebhookShipmentID   *NativeWebhookShipmentID   `json:"native_webhook_shipment_id,omitempty"`
+	NativeWebhookStudentID    *NativeWebhookStudentID    `json:"native_webhook_student_id,omitempty"`
+	NativeWebhookTableID      *NativeWebhookTableID      `json:"native_webhook_table_id,omitempty"`
+	NativeWebhookTaskID       *NativeWebhookTaskID       `json:"native_webhook_task_id,omitempty"`
+	NativeWebhookTemplateID   *NativeWebhookTemplateID   `json:"native_webhook_template_id,omitempty"`
+	NativeWebhookType         *NativeWebhookType         `json:"native_webhook_type,omitempty"`
+	NativeWebhookUpdatedGte   *NativeWebhookUpdatedGte   `json:"native_webhook_updated_gte,omitempty"`
+	NativeWebhookVisitorID    *NativeWebhookVisitorID    `json:"native_webhook_visitor_id,omitempty"`
+	OutboundFields            map[string]string          `json:"outbound_fields,omitempty"`
 	// objects that we map from in the integration
 	RawObjects                      []string                                 `json:"raw_objects"`
 	SearchDomain                    *SearchDomain                            `json:"search_domain,omitempty"`
 	SearchEmail                     *SearchEmail                             `json:"search_email,omitempty"`
+	SearchID                        *SearchID                                `json:"search_id,omitempty"`
 	SearchLinkedinurl               *SearchLinkedinurl                       `json:"search_linkedinurl,omitempty"`
 	SearchName                      *SearchName                              `json:"search_name,omitempty"`
 	SearchTwitter                   *SearchTwitter                           `json:"search_twitter,omitempty"`
@@ -3121,6 +3583,13 @@ func (i *IntegrationSupport) GetListCollectionID() *ListCollectionID {
 	return i.ListCollectionID
 }
 
+func (i *IntegrationSupport) GetListCompanyDomain() *ListCompanyDomain {
+	if i == nil {
+		return nil
+	}
+	return i.ListCompanyDomain
+}
+
 func (i *IntegrationSupport) GetListCompanyID() *ListCompanyID {
 	if i == nil {
 		return nil
@@ -3140,6 +3609,13 @@ func (i *IntegrationSupport) GetListContentID() *ListContentID {
 		return nil
 	}
 	return i.ListContentID
+}
+
+func (i *IntegrationSupport) GetListCountry() *ListCountry {
+	if i == nil {
+		return nil
+	}
+	return i.ListCountry
 }
 
 func (i *IntegrationSupport) GetListCourseID() *ListCourseID {
@@ -3210,6 +3686,20 @@ func (i *IntegrationSupport) GetListEmail() *ListEmail {
 		return nil
 	}
 	return i.ListEmail
+}
+
+func (i *IntegrationSupport) GetListEmployeesGte() *ListEmployeesGte {
+	if i == nil {
+		return nil
+	}
+	return i.ListEmployeesGte
+}
+
+func (i *IntegrationSupport) GetListEmployeesLte() *ListEmployeesLte {
+	if i == nil {
+		return nil
+	}
+	return i.ListEmployeesLte
 }
 
 func (i *IntegrationSupport) GetListEndLt() *ListEndLt {
@@ -3336,6 +3826,41 @@ func (i *IntegrationSupport) GetListLabelID() *ListLabelID {
 		return nil
 	}
 	return i.ListLabelID
+}
+
+func (i *IntegrationSupport) GetListLastFundedGte() *ListLastFundedGte {
+	if i == nil {
+		return nil
+	}
+	return i.ListLastFundedGte
+}
+
+func (i *IntegrationSupport) GetListLastFundedLte() *ListLastFundedLte {
+	if i == nil {
+		return nil
+	}
+	return i.ListLastFundedLte
+}
+
+func (i *IntegrationSupport) GetListLastFundingAmountGte() *ListLastFundingAmountGte {
+	if i == nil {
+		return nil
+	}
+	return i.ListLastFundingAmountGte
+}
+
+func (i *IntegrationSupport) GetListLastFundingAmountLte() *ListLastFundingAmountLte {
+	if i == nil {
+		return nil
+	}
+	return i.ListLastFundingAmountLte
+}
+
+func (i *IntegrationSupport) GetListLastFundingType() *ListLastFundingType {
+	if i == nil {
+		return nil
+	}
+	return i.ListLastFundingType
 }
 
 func (i *IntegrationSupport) GetListLeadID() *ListLeadID {
@@ -3737,6 +4262,13 @@ func (i *IntegrationSupport) GetListTableID() *ListTableID {
 	return i.ListTableID
 }
 
+func (i *IntegrationSupport) GetListTags() *ListTags {
+	if i == nil {
+		return nil
+	}
+	return i.ListTags
+}
+
 func (i *IntegrationSupport) GetListTaskID() *ListTaskID {
 	if i == nil {
 		return nil
@@ -3763,6 +4295,27 @@ func (i *IntegrationSupport) GetListTicketID() *ListTicketID {
 		return nil
 	}
 	return i.ListTicketID
+}
+
+func (i *IntegrationSupport) GetListTitle() *ListTitle {
+	if i == nil {
+		return nil
+	}
+	return i.ListTitle
+}
+
+func (i *IntegrationSupport) GetListTotalFundingAmountGte() *ListTotalFundingAmountGte {
+	if i == nil {
+		return nil
+	}
+	return i.ListTotalFundingAmountGte
+}
+
+func (i *IntegrationSupport) GetListTotalFundingAmountLte() *ListTotalFundingAmountLte {
+	if i == nil {
+		return nil
+	}
+	return i.ListTotalFundingAmountLte
 }
 
 func (i *IntegrationSupport) GetListType() *ListType {
@@ -4029,6 +4582,13 @@ func (i *IntegrationSupport) GetSearchEmail() *SearchEmail {
 		return nil
 	}
 	return i.SearchEmail
+}
+
+func (i *IntegrationSupport) GetSearchID() *SearchID {
+	if i == nil {
+		return nil
+	}
+	return i.SearchID
 }
 
 func (i *IntegrationSupport) GetSearchLinkedinurl() *SearchLinkedinurl {

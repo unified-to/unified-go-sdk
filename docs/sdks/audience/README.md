@@ -40,7 +40,7 @@ func main() {
     res, err := s.Audience.CreateAdsAudience(ctx, operations.CreateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("bf50701f-7844-44bd-9cd8-5e6ed8725517"),
+            ID: unifiedgosdk.Pointer("5f2f65e1-ef61-4ecc-8dcc-b022e14987c9"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -49,7 +49,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-18T22:45:56.516Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-19T18:13:41.842Z"),
         },
         ConnectionID: "<id>",
     })
@@ -218,7 +218,7 @@ func main() {
     res, err := s.Audience.PatchAdsAudience(ctx, operations.PatchAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("25f085c7-182b-478c-93a1-1a8c2fa28bf7"),
+            ID: unifiedgosdk.Pointer("76983246-c38a-480b-bc04-45849a7930b1"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -227,7 +227,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-18T22:45:56.528Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-19T18:13:41.856Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -343,7 +343,7 @@ func main() {
     res, err := s.Audience.UpdateAdsAudience(ctx, operations.UpdateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("25f085c7-182b-478c-93a1-1a8c2fa28bf7"),
+            ID: unifiedgosdk.Pointer("76983246-c38a-480b-bc04-45849a7930b1"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -352,7 +352,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-18T22:45:56.528Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-19T18:13:41.856Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

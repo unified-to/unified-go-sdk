@@ -66,7 +66,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
+			ID:                  unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -79,7 +79,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -994,6 +994,7 @@ func main() {
 * [RemoveAtsCompany](docs/sdks/company/README.md#removeatscompany) - Remove a company
 * [RemoveCrmCompany](docs/sdks/company/README.md#removecrmcompany) - Remove a company
 * [RemoveHrisCompany](docs/sdks/company/README.md#removehriscompany) - Remove a company
+* [SearchEnrichCompanies](docs/sdks/company/README.md#searchenrichcompanies) - Search for companies
 * [UpdateAtsCompany](docs/sdks/company/README.md#updateatscompany) - Update a company
 * [UpdateCrmCompany](docs/sdks/company/README.md#updatecrmcompany) - Update a company
 * [UpdateHrisCompany](docs/sdks/company/README.md#updatehriscompany) - Update a company
@@ -1412,6 +1413,8 @@ func main() {
 
 * [ListEnrichCompanies](docs/sdks/enrich/README.md#listenrichcompanies) - Retrieve enrichment information for a company
 * [ListEnrichPeople](docs/sdks/enrich/README.md#listenrichpeople) - Retrieve enrichment information for a person
+* [SearchEnrichCompanies](docs/sdks/enrich/README.md#searchenrichcompanies) - Search for companies
+* [SearchEnrichPeople](docs/sdks/enrich/README.md#searchenrichpeople) - Search for people
 
 ### [Environment](docs/sdks/environment/README.md)
 
@@ -2459,6 +2462,7 @@ func main() {
 * [ListEnrichPeople](docs/sdks/person/README.md#listenrichpeople) - Retrieve enrichment information for a person
 * [ListUnifiedPeople](docs/sdks/person/README.md#listunifiedpeople) - Search for persons by email addresses
 * [RemoveUnifiedPerson](docs/sdks/person/README.md#removeunifiedperson) - Erase email addresses from the unified persons
+* [SearchEnrichPeople](docs/sdks/person/README.md#searchenrichpeople) - Search for people
 
 ### [Pipeline](docs/sdks/pipeline/README.md)
 
@@ -3583,7 +3587,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
+			ID:                  unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3596,7 +3600,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3657,7 +3661,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
+			ID:                  unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3670,7 +3674,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3714,7 +3718,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
+			ID:                  unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3727,7 +3731,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3814,7 +3818,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
+			ID:                  unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3827,7 +3831,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3876,7 +3880,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
+			ID:                  unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3889,7 +3893,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
 		},
 		ConnectionID: "<id>",
 	}, operations.WithRetries(
@@ -3952,7 +3956,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("8bb00474-0258-4f02-80aa-833d18d36ec6"),
+			ID:                  unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3965,7 +3969,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-20T02:41:59.834Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
 		},
 		ConnectionID: "<id>",
 	})

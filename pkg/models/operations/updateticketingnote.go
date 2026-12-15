@@ -21,6 +21,7 @@ const (
 	UpdateTicketingNoteQueryParamFieldsUserID      UpdateTicketingNoteQueryParamFields = "user_id"
 	UpdateTicketingNoteQueryParamFieldsMetadata    UpdateTicketingNoteQueryParamFields = "metadata"
 	UpdateTicketingNoteQueryParamFieldsRaw         UpdateTicketingNoteQueryParamFields = "raw"
+	UpdateTicketingNoteQueryParamFieldsIsPrivate   UpdateTicketingNoteQueryParamFields = "is_private"
 )
 
 func (e UpdateTicketingNoteQueryParamFields) ToPointer() *UpdateTicketingNoteQueryParamFields {
@@ -39,6 +40,7 @@ func UpdateTicketingNoteQueryParamFieldsValues() []UpdateTicketingNoteQueryParam
 		UpdateTicketingNoteQueryParamFieldsUserID,
 		UpdateTicketingNoteQueryParamFieldsMetadata,
 		UpdateTicketingNoteQueryParamFieldsRaw,
+		UpdateTicketingNoteQueryParamFieldsIsPrivate,
 	}
 }
 func (e *UpdateTicketingNoteQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *UpdateTicketingNoteQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "is_private":
 		*e = UpdateTicketingNoteQueryParamFields(v)
 		return nil
 	default:

@@ -12,10 +12,12 @@ type TicketingNote struct {
 	CreatedAt  *time.Time `json:"created_at,omitempty"`
 	CustomerID *string    `json:"customer_id,omitempty"`
 	// The note's text
-	Description *string             `json:"description,omitempty"`
-	ID          *string             `json:"id,omitempty"`
-	Metadata    []TicketingMetadata `json:"metadata,omitempty"`
-	Raw         map[string]any      `json:"raw,omitempty"`
+	Description *string `json:"description,omitempty"`
+	ID          *string `json:"id,omitempty"`
+	// Whether the note is internal (visible to agents only) rather than a reply the customer can see. Defaults to true (internal) on create
+	IsPrivate *bool               `json:"is_private,omitempty"`
+	Metadata  []TicketingMetadata `json:"metadata,omitempty"`
+	Raw       map[string]any      `json:"raw,omitempty"`
 	// The ID of the ticket the note is added to (a TicketingTicket ID)
 	TicketID *string `json:"ticket_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -61,6 +63,13 @@ func (t *TicketingNote) GetID() *string {
 		return nil
 	}
 	return t.ID
+}
+
+func (t *TicketingNote) GetIsPrivate() *bool {
+	if t == nil {
+		return nil
+	}
+	return t.IsPrivate
 }
 
 func (t *TicketingNote) GetMetadata() []TicketingMetadata {

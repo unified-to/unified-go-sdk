@@ -8,6 +8,7 @@
 * [ListEnrichPeople](#listenrichpeople) - Retrieve enrichment information for a person
 * [ListUnifiedPeople](#listunifiedpeople) - Search for persons by email addresses
 * [RemoveUnifiedPerson](#removeunifiedperson) - Erase email addresses from the unified persons
+* [SearchEnrichPeople](#searchenrichpeople) - Search for people
 
 ## GetUnifiedPerson
 
@@ -218,6 +219,60 @@ func main() {
 ### Response
 
 **[*operations.RemoveUnifiedPersonResponse](../../pkg/models/operations/removeunifiedpersonresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
+## SearchEnrichPeople
+
+Returns the people matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its id for the rest.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="searchEnrichPeople" method="get" path="/enrich/{connection_id}/person/search" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Person.SearchEnrichPeople(ctx, operations.SearchEnrichPeopleRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.EnrichPersons != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `request`                                                                                        | [operations.SearchEnrichPeopleRequest](../../pkg/models/operations/searchenrichpeoplerequest.md) | :heavy_check_mark:                                                                               | The request object to use for the request.                                                       |
+| `opts`                                                                                           | [][operations.Option](../../pkg/models/operations/option.md)                                     | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.SearchEnrichPeopleResponse](../../pkg/models/operations/searchenrichpeopleresponse.md), error**
 
 ### Errors
 

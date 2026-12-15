@@ -24,3 +24,4 @@ value := operations.ListTicketingNotesQueryParamFieldsID
 | `ListTicketingNotesQueryParamFieldsUserID`      | user_id                                         |
 | `ListTicketingNotesQueryParamFieldsMetadata`    | metadata                                        |
 | `ListTicketingNotesQueryParamFieldsRaw`         | raw                                             |
+| `ListTicketingNotesQueryParamFieldsIsPrivate`   | is_private                                      |

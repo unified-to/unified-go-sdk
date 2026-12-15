@@ -57,7 +57,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("1ab66a9c-a21b-4cd5-9d90-bf3fe753ee42"),
+            ID: unifiedgosdk.Pointer("a2b1407d-6d60-4787-83bc-047bb9f57693"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -65,10 +65,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("ac687e3e-46c7-4e9c-bb3e-67ef35f52931"),
+                    ID: unifiedgosdk.Pointer("ed93c416-8ab7-4e0b-8083-cfe6f2ba94ca"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("5bab91ea-cd38-4505-ba09-8f2d03534c49"),
+                            ID: unifiedgosdk.Pointer("f5b073e8-a1a1-4f36-b70c-d290f6c8b0f6"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -83,10 +83,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("ba1f179f-c4c6-4a40-a99f-d4e882922431"),
+                    ID: unifiedgosdk.Pointer("748e65c6-d000-4bc4-a65d-fd1b5116c206"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("fffe8095-816b-4bd8-9cf2-f4a18af7d297"),
+                            ID: unifiedgosdk.Pointer("c18e4dcd-99da-4611-a8ce-630f3d7111a8"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -104,7 +104,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-03T11:51:57.792Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T21:57:49.610Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -609,7 +609,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("065f6ba1-5d73-4e2f-9142-0260cfda6699"),
+            ID: unifiedgosdk.Pointer("7f77c572-1fc0-4f3c-8e1e-14c9e723029a"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -617,10 +617,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("4e5bfea3-6bd1-4b7c-9a88-2c8e1d66c914"),
+                    ID: unifiedgosdk.Pointer("4be0d62e-d4a2-47ed-abb1-298c253adae8"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("bc05a5c9-ee0d-4232-8520-65e498489c74"),
+                            ID: unifiedgosdk.Pointer("acc52fcc-bafb-4547-9ba0-2b3007bfc499"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -635,10 +635,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("613cbda4-0d70-41b6-9e8e-b6442725c3e1"),
+                    ID: unifiedgosdk.Pointer("bd74c4c1-fe18-4ca3-8b3f-8768263acde8"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("c6aef7f0-c1ce-43cd-ab21-51a3931396e9"),
+                            ID: unifiedgosdk.Pointer("72aebb9a-b437-4ab6-8285-eaee1aed6ab9"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -656,7 +656,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-03T11:51:57.802Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T21:57:49.622Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -750,13 +750,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("afc057d3-17f3-4082-a769-be6d366dff74"),
+            ID: unifiedgosdk.Pointer("dcb44c6f-d181-4099-8e14-f5420f521018"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-25T22:43:09.754Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-28T08:40:00.251Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -936,7 +936,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("065f6ba1-5d73-4e2f-9142-0260cfda6699"),
+            ID: unifiedgosdk.Pointer("7f77c572-1fc0-4f3c-8e1e-14c9e723029a"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -944,10 +944,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("4e5bfea3-6bd1-4b7c-9a88-2c8e1d66c914"),
+                    ID: unifiedgosdk.Pointer("4be0d62e-d4a2-47ed-abb1-298c253adae8"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("bc05a5c9-ee0d-4232-8520-65e498489c74"),
+                            ID: unifiedgosdk.Pointer("acc52fcc-bafb-4547-9ba0-2b3007bfc499"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -962,10 +962,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("613cbda4-0d70-41b6-9e8e-b6442725c3e1"),
+                    ID: unifiedgosdk.Pointer("bd74c4c1-fe18-4ca3-8b3f-8768263acde8"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("c6aef7f0-c1ce-43cd-ab21-51a3931396e9"),
+                            ID: unifiedgosdk.Pointer("72aebb9a-b437-4ab6-8285-eaee1aed6ab9"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -983,7 +983,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-03T11:51:57.802Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T21:57:49.622Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -1077,13 +1077,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("afc057d3-17f3-4082-a769-be6d366dff74"),
+            ID: unifiedgosdk.Pointer("dcb44c6f-d181-4099-8e14-f5420f521018"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-25T22:43:09.754Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-28T08:40:00.251Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

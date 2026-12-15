@@ -48,7 +48,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Urbs tergiversatio admitto summa accusator."),
             HasRedirectURL: unifiedgosdk.Pointer(true),
             HasTargetURL: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("06e2d780-2505-4580-8c80-f9ef936ae04c"),
+            ID: unifiedgosdk.Pointer("103ccbfc-74ce-4c1b-beb1-bb7116c14ec6"),
             InfoURL: unifiedgosdk.Pointer("https://unkempt-habit.net"),
             IntegrationTypes: []string{
                 "tabesco",
@@ -63,7 +63,7 @@ func main() {
                 "eos",
             },
             Type: shared.AssessmentPackageTypeVideoInterview,
-            UpdatedAt: types.MustNewTimeFromString("2023-10-06T15:40:36.141Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-07T06:51:16.868Z"),
         },
         ConnectionID: "<id>",
     })
@@ -347,7 +347,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Urbs tergiversatio admitto summa accusator."),
             HasRedirectURL: unifiedgosdk.Pointer(true),
             HasTargetURL: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("6cc9356f-1523-42a8-ae00-2c7e81b6dd69"),
+            ID: unifiedgosdk.Pointer("0e5c4217-cfbf-42b3-9028-d54fe4838dc7"),
             InfoURL: unifiedgosdk.Pointer("https://unkempt-habit.net"),
             IntegrationTypes: []string{
                 "tabesco",
@@ -362,7 +362,7 @@ func main() {
                 "eos",
             },
             Type: shared.AssessmentPackageTypeVideoInterview,
-            UpdatedAt: types.MustNewTimeFromString("2023-10-06T15:40:36.142Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-07T06:51:16.869Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -484,7 +484,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Urbs tergiversatio admitto summa accusator."),
             HasRedirectURL: unifiedgosdk.Pointer(true),
             HasTargetURL: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("6cc9356f-1523-42a8-ae00-2c7e81b6dd69"),
+            ID: unifiedgosdk.Pointer("0e5c4217-cfbf-42b3-9028-d54fe4838dc7"),
             InfoURL: unifiedgosdk.Pointer("https://unkempt-habit.net"),
             IntegrationTypes: []string{
                 "tabesco",
@@ -499,7 +499,7 @@ func main() {
                 "eos",
             },
             Type: shared.AssessmentPackageTypeVideoInterview,
-            UpdatedAt: types.MustNewTimeFromString("2023-10-06T15:40:36.142Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-07T06:51:16.869Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -14,6 +14,8 @@ type ListEnrichPeopleRequest struct {
 	ConnectionID string `pathParam:"style=simple,explode=false,name=connection_id"`
 	// The email of the person to search
 	Email *string `queryParam:"style=form,explode=true,name=email"`
+	// The integration's id of the person (from a person search)
+	ID *string `queryParam:"style=form,explode=true,name=id"`
 	// The LinkedIn URL of the person to search
 	LinkedinURL *string `queryParam:"style=form,explode=true,name=linkedin_url"`
 	// The name of the person to search
@@ -41,6 +43,13 @@ func (l *ListEnrichPeopleRequest) GetEmail() *string {
 		return nil
 	}
 	return l.Email
+}
+
+func (l *ListEnrichPeopleRequest) GetID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ID
 }
 
 func (l *ListEnrichPeopleRequest) GetLinkedinURL() *string {

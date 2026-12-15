@@ -76,7 +76,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderIntersex.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("be6e6098-f9c0-4de6-821c-376b03342789"),
+            ID: unifiedgosdk.Pointer("fec07afc-8ce5-4a76-ba73-ae42ff6c0e9c"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/85.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -92,7 +92,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("0f95db4a-9778-4e1e-9651-443ebcf34386"),
+                    ID: unifiedgosdk.Pointer("94b15355-b0f4-471c-828f-77a153f3fa7c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -140,7 +140,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](9.0),
             Timezone: unifiedgosdk.Pointer("Europe/Ljubljana"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-24T01:12:04.353Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-25T11:12:43.562Z"),
             Visas: []shared.HrisVisa{
                 shared.HrisVisa{
                     CountryCode: unifiedgosdk.Pointer("GB"),
@@ -356,7 +356,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderIntersex.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("cfe50442-0af7-4f93-a580-3ccb91301fdd"),
+            ID: unifiedgosdk.Pointer("7f3d3542-b56f-46dc-8699-a076f6ac0dd6"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/85.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -372,7 +372,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("663b9ae0-c1f9-4b5b-8fb2-c77b2724b577"),
+                    ID: unifiedgosdk.Pointer("6317dfc9-45dd-4bc6-a0a5-e15b38afdc55"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -420,7 +420,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](9.0),
             Timezone: unifiedgosdk.Pointer("Europe/Ljubljana"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-24T01:12:04.367Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-25T11:12:43.577Z"),
             Visas: []shared.HrisVisa{
                 shared.HrisVisa{
                     CountryCode: unifiedgosdk.Pointer("GB"),
@@ -583,7 +583,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderIntersex.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("cfe50442-0af7-4f93-a580-3ccb91301fdd"),
+            ID: unifiedgosdk.Pointer("7f3d3542-b56f-46dc-8699-a076f6ac0dd6"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/85.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -599,7 +599,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("663b9ae0-c1f9-4b5b-8fb2-c77b2724b577"),
+                    ID: unifiedgosdk.Pointer("6317dfc9-45dd-4bc6-a0a5-e15b38afdc55"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -647,7 +647,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](9.0),
             Timezone: unifiedgosdk.Pointer("Europe/Ljubljana"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-24T01:12:04.367Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-25T11:12:43.577Z"),
             Visas: []shared.HrisVisa{
                 shared.HrisVisa{
                     CountryCode: unifiedgosdk.Pointer("GB"),

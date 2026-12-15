@@ -674,6 +674,38 @@ func (e *ListCollectionID) IsExact() bool {
 	return false
 }
 
+type ListCompanyDomain string
+
+const (
+	ListCompanyDomainSupportedRequired ListCompanyDomain = "supported-required"
+	ListCompanyDomainSupported         ListCompanyDomain = "supported"
+	ListCompanyDomainNotSupported      ListCompanyDomain = "not-supported"
+)
+
+func (e ListCompanyDomain) ToPointer() *ListCompanyDomain {
+	return &e
+}
+
+// ListCompanyDomainValues returns every known ListCompanyDomain value in schema order.
+func ListCompanyDomainValues() []ListCompanyDomain {
+	return []ListCompanyDomain{
+		ListCompanyDomainSupportedRequired,
+		ListCompanyDomainSupported,
+		ListCompanyDomainNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListCompanyDomain) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type ListCompanyID string
 
 const (
@@ -761,6 +793,38 @@ func ListContentIDValues() []ListContentID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListContentID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListCountry string
+
+const (
+	ListCountrySupportedRequired ListCountry = "supported-required"
+	ListCountrySupported         ListCountry = "supported"
+	ListCountryNotSupported      ListCountry = "not-supported"
+)
+
+func (e ListCountry) ToPointer() *ListCountry {
+	return &e
+}
+
+// ListCountryValues returns every known ListCountry value in schema order.
+func ListCountryValues() []ListCountry {
+	return []ListCountry{
+		ListCountrySupportedRequired,
+		ListCountrySupported,
+		ListCountryNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListCountry) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
@@ -1081,6 +1145,70 @@ func ListEmailValues() []ListEmail {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListEmail) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListEmployeesGte string
+
+const (
+	ListEmployeesGteSupportedRequired ListEmployeesGte = "supported-required"
+	ListEmployeesGteSupported         ListEmployeesGte = "supported"
+	ListEmployeesGteNotSupported      ListEmployeesGte = "not-supported"
+)
+
+func (e ListEmployeesGte) ToPointer() *ListEmployeesGte {
+	return &e
+}
+
+// ListEmployeesGteValues returns every known ListEmployeesGte value in schema order.
+func ListEmployeesGteValues() []ListEmployeesGte {
+	return []ListEmployeesGte{
+		ListEmployeesGteSupportedRequired,
+		ListEmployeesGteSupported,
+		ListEmployeesGteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListEmployeesGte) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListEmployeesLte string
+
+const (
+	ListEmployeesLteSupportedRequired ListEmployeesLte = "supported-required"
+	ListEmployeesLteSupported         ListEmployeesLte = "supported"
+	ListEmployeesLteNotSupported      ListEmployeesLte = "not-supported"
+)
+
+func (e ListEmployeesLte) ToPointer() *ListEmployeesLte {
+	return &e
+}
+
+// ListEmployeesLteValues returns every known ListEmployeesLte value in schema order.
+func ListEmployeesLteValues() []ListEmployeesLte {
+	return []ListEmployeesLte{
+		ListEmployeesLteSupportedRequired,
+		ListEmployeesLteSupported,
+		ListEmployeesLteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListEmployeesLte) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
@@ -1657,6 +1785,166 @@ func ListLabelIDValues() []ListLabelID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListLabelID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListLastFundedGte string
+
+const (
+	ListLastFundedGteSupportedRequired ListLastFundedGte = "supported-required"
+	ListLastFundedGteSupported         ListLastFundedGte = "supported"
+	ListLastFundedGteNotSupported      ListLastFundedGte = "not-supported"
+)
+
+func (e ListLastFundedGte) ToPointer() *ListLastFundedGte {
+	return &e
+}
+
+// ListLastFundedGteValues returns every known ListLastFundedGte value in schema order.
+func ListLastFundedGteValues() []ListLastFundedGte {
+	return []ListLastFundedGte{
+		ListLastFundedGteSupportedRequired,
+		ListLastFundedGteSupported,
+		ListLastFundedGteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListLastFundedGte) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListLastFundedLte string
+
+const (
+	ListLastFundedLteSupportedRequired ListLastFundedLte = "supported-required"
+	ListLastFundedLteSupported         ListLastFundedLte = "supported"
+	ListLastFundedLteNotSupported      ListLastFundedLte = "not-supported"
+)
+
+func (e ListLastFundedLte) ToPointer() *ListLastFundedLte {
+	return &e
+}
+
+// ListLastFundedLteValues returns every known ListLastFundedLte value in schema order.
+func ListLastFundedLteValues() []ListLastFundedLte {
+	return []ListLastFundedLte{
+		ListLastFundedLteSupportedRequired,
+		ListLastFundedLteSupported,
+		ListLastFundedLteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListLastFundedLte) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListLastFundingAmountGte string
+
+const (
+	ListLastFundingAmountGteSupportedRequired ListLastFundingAmountGte = "supported-required"
+	ListLastFundingAmountGteSupported         ListLastFundingAmountGte = "supported"
+	ListLastFundingAmountGteNotSupported      ListLastFundingAmountGte = "not-supported"
+)
+
+func (e ListLastFundingAmountGte) ToPointer() *ListLastFundingAmountGte {
+	return &e
+}
+
+// ListLastFundingAmountGteValues returns every known ListLastFundingAmountGte value in schema order.
+func ListLastFundingAmountGteValues() []ListLastFundingAmountGte {
+	return []ListLastFundingAmountGte{
+		ListLastFundingAmountGteSupportedRequired,
+		ListLastFundingAmountGteSupported,
+		ListLastFundingAmountGteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListLastFundingAmountGte) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListLastFundingAmountLte string
+
+const (
+	ListLastFundingAmountLteSupportedRequired ListLastFundingAmountLte = "supported-required"
+	ListLastFundingAmountLteSupported         ListLastFundingAmountLte = "supported"
+	ListLastFundingAmountLteNotSupported      ListLastFundingAmountLte = "not-supported"
+)
+
+func (e ListLastFundingAmountLte) ToPointer() *ListLastFundingAmountLte {
+	return &e
+}
+
+// ListLastFundingAmountLteValues returns every known ListLastFundingAmountLte value in schema order.
+func ListLastFundingAmountLteValues() []ListLastFundingAmountLte {
+	return []ListLastFundingAmountLte{
+		ListLastFundingAmountLteSupportedRequired,
+		ListLastFundingAmountLteSupported,
+		ListLastFundingAmountLteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListLastFundingAmountLte) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListLastFundingType string
+
+const (
+	ListLastFundingTypeSupportedRequired ListLastFundingType = "supported-required"
+	ListLastFundingTypeSupported         ListLastFundingType = "supported"
+	ListLastFundingTypeNotSupported      ListLastFundingType = "not-supported"
+)
+
+func (e ListLastFundingType) ToPointer() *ListLastFundingType {
+	return &e
+}
+
+// ListLastFundingTypeValues returns every known ListLastFundingType value in schema order.
+func ListLastFundingTypeValues() []ListLastFundingType {
+	return []ListLastFundingType{
+		ListLastFundingTypeSupportedRequired,
+		ListLastFundingTypeSupported,
+		ListLastFundingTypeNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListLastFundingType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
@@ -3490,6 +3778,38 @@ func (e *ListTableID) IsExact() bool {
 	return false
 }
 
+type ListTags string
+
+const (
+	ListTagsSupportedRequired ListTags = "supported-required"
+	ListTagsSupported         ListTags = "supported"
+	ListTagsNotSupported      ListTags = "not-supported"
+)
+
+func (e ListTags) ToPointer() *ListTags {
+	return &e
+}
+
+// ListTagsValues returns every known ListTags value in schema order.
+func ListTagsValues() []ListTags {
+	return []ListTags{
+		ListTagsSupportedRequired,
+		ListTagsSupported,
+		ListTagsNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListTags) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type ListTaskID string
 
 const (
@@ -3609,6 +3929,102 @@ func ListTicketIDValues() []ListTicketID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListTicketID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListTitle string
+
+const (
+	ListTitleSupportedRequired ListTitle = "supported-required"
+	ListTitleSupported         ListTitle = "supported"
+	ListTitleNotSupported      ListTitle = "not-supported"
+)
+
+func (e ListTitle) ToPointer() *ListTitle {
+	return &e
+}
+
+// ListTitleValues returns every known ListTitle value in schema order.
+func ListTitleValues() []ListTitle {
+	return []ListTitle{
+		ListTitleSupportedRequired,
+		ListTitleSupported,
+		ListTitleNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListTitle) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListTotalFundingAmountGte string
+
+const (
+	ListTotalFundingAmountGteSupportedRequired ListTotalFundingAmountGte = "supported-required"
+	ListTotalFundingAmountGteSupported         ListTotalFundingAmountGte = "supported"
+	ListTotalFundingAmountGteNotSupported      ListTotalFundingAmountGte = "not-supported"
+)
+
+func (e ListTotalFundingAmountGte) ToPointer() *ListTotalFundingAmountGte {
+	return &e
+}
+
+// ListTotalFundingAmountGteValues returns every known ListTotalFundingAmountGte value in schema order.
+func ListTotalFundingAmountGteValues() []ListTotalFundingAmountGte {
+	return []ListTotalFundingAmountGte{
+		ListTotalFundingAmountGteSupportedRequired,
+		ListTotalFundingAmountGteSupported,
+		ListTotalFundingAmountGteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListTotalFundingAmountGte) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
+type ListTotalFundingAmountLte string
+
+const (
+	ListTotalFundingAmountLteSupportedRequired ListTotalFundingAmountLte = "supported-required"
+	ListTotalFundingAmountLteSupported         ListTotalFundingAmountLte = "supported"
+	ListTotalFundingAmountLteNotSupported      ListTotalFundingAmountLte = "not-supported"
+)
+
+func (e ListTotalFundingAmountLte) ToPointer() *ListTotalFundingAmountLte {
+	return &e
+}
+
+// ListTotalFundingAmountLteValues returns every known ListTotalFundingAmountLte value in schema order.
+func ListTotalFundingAmountLteValues() []ListTotalFundingAmountLte {
+	return []ListTotalFundingAmountLte{
+		ListTotalFundingAmountLteSupportedRequired,
+		ListTotalFundingAmountLteSupported,
+		ListTotalFundingAmountLteNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListTotalFundingAmountLte) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":
@@ -4377,422 +4793,6 @@ func NativeWebhookPropertyIDValues() []NativeWebhookPropertyID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *NativeWebhookPropertyID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookSessionID string
-
-const (
-	NativeWebhookSessionIDSupportedRequired NativeWebhookSessionID = "supported-required"
-	NativeWebhookSessionIDSupported         NativeWebhookSessionID = "supported"
-	NativeWebhookSessionIDNotSupported      NativeWebhookSessionID = "not-supported"
-)
-
-func (e NativeWebhookSessionID) ToPointer() *NativeWebhookSessionID {
-	return &e
-}
-
-// NativeWebhookSessionIDValues returns every known NativeWebhookSessionID value in schema order.
-func NativeWebhookSessionIDValues() []NativeWebhookSessionID {
-	return []NativeWebhookSessionID{
-		NativeWebhookSessionIDSupportedRequired,
-		NativeWebhookSessionIDSupported,
-		NativeWebhookSessionIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookSessionID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookShipmentID string
-
-const (
-	NativeWebhookShipmentIDSupportedRequired NativeWebhookShipmentID = "supported-required"
-	NativeWebhookShipmentIDSupported         NativeWebhookShipmentID = "supported"
-	NativeWebhookShipmentIDNotSupported      NativeWebhookShipmentID = "not-supported"
-)
-
-func (e NativeWebhookShipmentID) ToPointer() *NativeWebhookShipmentID {
-	return &e
-}
-
-// NativeWebhookShipmentIDValues returns every known NativeWebhookShipmentID value in schema order.
-func NativeWebhookShipmentIDValues() []NativeWebhookShipmentID {
-	return []NativeWebhookShipmentID{
-		NativeWebhookShipmentIDSupportedRequired,
-		NativeWebhookShipmentIDSupported,
-		NativeWebhookShipmentIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookShipmentID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookStudentID string
-
-const (
-	NativeWebhookStudentIDSupportedRequired NativeWebhookStudentID = "supported-required"
-	NativeWebhookStudentIDSupported         NativeWebhookStudentID = "supported"
-	NativeWebhookStudentIDNotSupported      NativeWebhookStudentID = "not-supported"
-)
-
-func (e NativeWebhookStudentID) ToPointer() *NativeWebhookStudentID {
-	return &e
-}
-
-// NativeWebhookStudentIDValues returns every known NativeWebhookStudentID value in schema order.
-func NativeWebhookStudentIDValues() []NativeWebhookStudentID {
-	return []NativeWebhookStudentID{
-		NativeWebhookStudentIDSupportedRequired,
-		NativeWebhookStudentIDSupported,
-		NativeWebhookStudentIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookStudentID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookTableID string
-
-const (
-	NativeWebhookTableIDSupportedRequired NativeWebhookTableID = "supported-required"
-	NativeWebhookTableIDSupported         NativeWebhookTableID = "supported"
-	NativeWebhookTableIDNotSupported      NativeWebhookTableID = "not-supported"
-)
-
-func (e NativeWebhookTableID) ToPointer() *NativeWebhookTableID {
-	return &e
-}
-
-// NativeWebhookTableIDValues returns every known NativeWebhookTableID value in schema order.
-func NativeWebhookTableIDValues() []NativeWebhookTableID {
-	return []NativeWebhookTableID{
-		NativeWebhookTableIDSupportedRequired,
-		NativeWebhookTableIDSupported,
-		NativeWebhookTableIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookTableID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookTaskID string
-
-const (
-	NativeWebhookTaskIDSupportedRequired NativeWebhookTaskID = "supported-required"
-	NativeWebhookTaskIDSupported         NativeWebhookTaskID = "supported"
-	NativeWebhookTaskIDNotSupported      NativeWebhookTaskID = "not-supported"
-)
-
-func (e NativeWebhookTaskID) ToPointer() *NativeWebhookTaskID {
-	return &e
-}
-
-// NativeWebhookTaskIDValues returns every known NativeWebhookTaskID value in schema order.
-func NativeWebhookTaskIDValues() []NativeWebhookTaskID {
-	return []NativeWebhookTaskID{
-		NativeWebhookTaskIDSupportedRequired,
-		NativeWebhookTaskIDSupported,
-		NativeWebhookTaskIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookTaskID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookTemplateID string
-
-const (
-	NativeWebhookTemplateIDSupportedRequired NativeWebhookTemplateID = "supported-required"
-	NativeWebhookTemplateIDSupported         NativeWebhookTemplateID = "supported"
-	NativeWebhookTemplateIDNotSupported      NativeWebhookTemplateID = "not-supported"
-)
-
-func (e NativeWebhookTemplateID) ToPointer() *NativeWebhookTemplateID {
-	return &e
-}
-
-// NativeWebhookTemplateIDValues returns every known NativeWebhookTemplateID value in schema order.
-func NativeWebhookTemplateIDValues() []NativeWebhookTemplateID {
-	return []NativeWebhookTemplateID{
-		NativeWebhookTemplateIDSupportedRequired,
-		NativeWebhookTemplateIDSupported,
-		NativeWebhookTemplateIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookTemplateID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookType string
-
-const (
-	NativeWebhookTypeSupportedRequired NativeWebhookType = "supported-required"
-	NativeWebhookTypeSupported         NativeWebhookType = "supported"
-	NativeWebhookTypeNotSupported      NativeWebhookType = "not-supported"
-)
-
-func (e NativeWebhookType) ToPointer() *NativeWebhookType {
-	return &e
-}
-
-// NativeWebhookTypeValues returns every known NativeWebhookType value in schema order.
-func NativeWebhookTypeValues() []NativeWebhookType {
-	return []NativeWebhookType{
-		NativeWebhookTypeSupportedRequired,
-		NativeWebhookTypeSupported,
-		NativeWebhookTypeNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookType) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookUpdatedGte string
-
-const (
-	NativeWebhookUpdatedGteSupportedRequired NativeWebhookUpdatedGte = "supported-required"
-	NativeWebhookUpdatedGteSupported         NativeWebhookUpdatedGte = "supported"
-	NativeWebhookUpdatedGteNotSupported      NativeWebhookUpdatedGte = "not-supported"
-)
-
-func (e NativeWebhookUpdatedGte) ToPointer() *NativeWebhookUpdatedGte {
-	return &e
-}
-
-// NativeWebhookUpdatedGteValues returns every known NativeWebhookUpdatedGte value in schema order.
-func NativeWebhookUpdatedGteValues() []NativeWebhookUpdatedGte {
-	return []NativeWebhookUpdatedGte{
-		NativeWebhookUpdatedGteSupportedRequired,
-		NativeWebhookUpdatedGteSupported,
-		NativeWebhookUpdatedGteNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookUpdatedGte) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookVisitorID string
-
-const (
-	NativeWebhookVisitorIDSupportedRequired NativeWebhookVisitorID = "supported-required"
-	NativeWebhookVisitorIDSupported         NativeWebhookVisitorID = "supported"
-	NativeWebhookVisitorIDNotSupported      NativeWebhookVisitorID = "not-supported"
-)
-
-func (e NativeWebhookVisitorID) ToPointer() *NativeWebhookVisitorID {
-	return &e
-}
-
-// NativeWebhookVisitorIDValues returns every known NativeWebhookVisitorID value in schema order.
-func NativeWebhookVisitorIDValues() []NativeWebhookVisitorID {
-	return []NativeWebhookVisitorID{
-		NativeWebhookVisitorIDSupportedRequired,
-		NativeWebhookVisitorIDSupported,
-		NativeWebhookVisitorIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookVisitorID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type SearchDomain string
-
-const (
-	SearchDomainSupportedRequired SearchDomain = "supported-required"
-	SearchDomainSupported         SearchDomain = "supported"
-	SearchDomainNotSupported      SearchDomain = "not-supported"
-)
-
-func (e SearchDomain) ToPointer() *SearchDomain {
-	return &e
-}
-
-// SearchDomainValues returns every known SearchDomain value in schema order.
-func SearchDomainValues() []SearchDomain {
-	return []SearchDomain{
-		SearchDomainSupportedRequired,
-		SearchDomainSupported,
-		SearchDomainNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SearchDomain) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type SearchEmail string
-
-const (
-	SearchEmailSupportedRequired SearchEmail = "supported-required"
-	SearchEmailSupported         SearchEmail = "supported"
-	SearchEmailNotSupported      SearchEmail = "not-supported"
-)
-
-func (e SearchEmail) ToPointer() *SearchEmail {
-	return &e
-}
-
-// SearchEmailValues returns every known SearchEmail value in schema order.
-func SearchEmailValues() []SearchEmail {
-	return []SearchEmail{
-		SearchEmailSupportedRequired,
-		SearchEmailSupported,
-		SearchEmailNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SearchEmail) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type SearchLinkedinurl string
-
-const (
-	SearchLinkedinurlSupportedRequired SearchLinkedinurl = "supported-required"
-	SearchLinkedinurlSupported         SearchLinkedinurl = "supported"
-	SearchLinkedinurlNotSupported      SearchLinkedinurl = "not-supported"
-)
-
-func (e SearchLinkedinurl) ToPointer() *SearchLinkedinurl {
-	return &e
-}
-
-// SearchLinkedinurlValues returns every known SearchLinkedinurl value in schema order.
-func SearchLinkedinurlValues() []SearchLinkedinurl {
-	return []SearchLinkedinurl{
-		SearchLinkedinurlSupportedRequired,
-		SearchLinkedinurlSupported,
-		SearchLinkedinurlNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SearchLinkedinurl) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type SearchName string
-
-const (
-	SearchNameSupportedRequired SearchName = "supported-required"
-	SearchNameSupported         SearchName = "supported"
-	SearchNameNotSupported      SearchName = "not-supported"
-)
-
-func (e SearchName) ToPointer() *SearchName {
-	return &e
-}
-
-// SearchNameValues returns every known SearchName value in schema order.
-func SearchNameValues() []SearchName {
-	return []SearchName{
-		SearchNameSupportedRequired,
-		SearchNameSupported,
-		SearchNameNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SearchName) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":

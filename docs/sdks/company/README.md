@@ -20,6 +20,7 @@
 * [RemoveAtsCompany](#removeatscompany) - Remove a company
 * [RemoveCrmCompany](#removecrmcompany) - Remove a company
 * [RemoveHrisCompany](#removehriscompany) - Remove a company
+* [SearchEnrichCompanies](#searchenrichcompanies) - Search for companies
 * [UpdateAtsCompany](#updateatscompany) - Update a company
 * [UpdateCrmCompany](#updatecrmcompany) - Update a company
 * [UpdateHrisCompany](#updatehriscompany) - Update a company
@@ -59,10 +60,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("887a2428-0100-4755-8ca5-ffe2b5b837d5"),
+            ID: unifiedgosdk.Pointer("cc29d7bd-5661-4a29-aa65-04fbb08e0173"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-11T04:38:14.520Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-11T18:07:53.173Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -151,7 +152,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("8e680c60-5924-4e81-9c16-a67a2339ccce"),
+            ID: unifiedgosdk.Pointer("4f23c231-6e2e-4e46-8907-c3868335a4bc"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -165,7 +166,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("9093cd68-ca79-4dd1-9b82-89d6fb8a1e55"),
+                    ID: unifiedgosdk.Pointer("ff6ccc06-6a3a-42bc-b33a-88607fb11bef"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -186,7 +187,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-10T22:33:41.640Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.456Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -257,11 +258,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("ddd50e41-669a-4ab2-8ace-1a61cd4441d6"),
+            ID: unifiedgosdk.Pointer("ee81a609-975a-4b74-904d-31553554f301"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-29T07:49:04.451Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.440Z"),
         },
         ConnectionID: "<id>",
     })
@@ -708,10 +709,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("d41798ab-7719-4c33-b783-c23399104332"),
+            ID: unifiedgosdk.Pointer("7715c813-7a5c-4ea6-96d1-7e9acebbb679"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-11T04:38:14.521Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-11T18:07:53.174Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -801,7 +802,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("ea9f8932-f234-4ed4-a0c6-8571bd2eea38"),
+            ID: unifiedgosdk.Pointer("5b510746-9eb6-4487-89fa-269069ba725e"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -815,7 +816,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("fcf450e3-dc63-4941-bcc4-65a61f84720f"),
+                    ID: unifiedgosdk.Pointer("2e2b26b9-c3e9-4779-b258-725b058c7ca4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -836,7 +837,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-10T22:33:41.645Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.463Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -908,11 +909,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("62e6e573-ee22-42b4-b0be-02710e43b59d"),
+            ID: unifiedgosdk.Pointer("00fcf312-ad5d-422c-bc6b-dc43d08ed3d1"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-29T07:49:04.454Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.444Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1109,6 +1110,60 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
 
+## SearchEnrichCompanies
+
+Returns the companies matching the search parameters. Search results may hold fewer fields than a lookup; enrich a result by its domain for the rest.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="searchEnrichCompanies" method="get" path="/enrich/{connection_id}/company/search" -->
+```go
+package main
+
+import(
+	"context"
+	unifiedgosdk "github.com/unified-to/unified-go-sdk"
+	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := unifiedgosdk.New(
+        unifiedgosdk.WithSecurity("<YOUR_API_KEY_HERE>"),
+    )
+
+    res, err := s.Company.SearchEnrichCompanies(ctx, operations.SearchEnrichCompaniesRequest{
+        ConnectionID: "<id>",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.EnrichCompanies != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.SearchEnrichCompaniesRequest](../../pkg/models/operations/searchenrichcompaniesrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../pkg/models/operations/option.md)                                           | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.SearchEnrichCompaniesResponse](../../pkg/models/operations/searchenrichcompaniesresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.SDKError | 4XX, 5XX           | \*/\*              |
+
 ## UpdateAtsCompany
 
 Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
@@ -1144,10 +1199,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("d41798ab-7719-4c33-b783-c23399104332"),
+            ID: unifiedgosdk.Pointer("7715c813-7a5c-4ea6-96d1-7e9acebbb679"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-11T04:38:14.521Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-11T18:07:53.174Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -1237,7 +1292,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("ea9f8932-f234-4ed4-a0c6-8571bd2eea38"),
+            ID: unifiedgosdk.Pointer("5b510746-9eb6-4487-89fa-269069ba725e"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -1251,7 +1306,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("fcf450e3-dc63-4941-bcc4-65a61f84720f"),
+                    ID: unifiedgosdk.Pointer("2e2b26b9-c3e9-4779-b258-725b058c7ca4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1272,7 +1327,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-10T22:33:41.645Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.463Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -1344,11 +1399,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("62e6e573-ee22-42b4-b0be-02710e43b59d"),
+            ID: unifiedgosdk.Pointer("00fcf312-ad5d-422c-bc6b-dc43d08ed3d1"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-29T07:49:04.454Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.444Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

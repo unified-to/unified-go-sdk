@@ -21,6 +21,7 @@ const (
 	PatchTicketingNoteQueryParamFieldsUserID      PatchTicketingNoteQueryParamFields = "user_id"
 	PatchTicketingNoteQueryParamFieldsMetadata    PatchTicketingNoteQueryParamFields = "metadata"
 	PatchTicketingNoteQueryParamFieldsRaw         PatchTicketingNoteQueryParamFields = "raw"
+	PatchTicketingNoteQueryParamFieldsIsPrivate   PatchTicketingNoteQueryParamFields = "is_private"
 )
 
 func (e PatchTicketingNoteQueryParamFields) ToPointer() *PatchTicketingNoteQueryParamFields {
@@ -39,6 +40,7 @@ func PatchTicketingNoteQueryParamFieldsValues() []PatchTicketingNoteQueryParamFi
 		PatchTicketingNoteQueryParamFieldsUserID,
 		PatchTicketingNoteQueryParamFieldsMetadata,
 		PatchTicketingNoteQueryParamFieldsRaw,
+		PatchTicketingNoteQueryParamFieldsIsPrivate,
 	}
 }
 func (e *PatchTicketingNoteQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *PatchTicketingNoteQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "is_private":
 		*e = PatchTicketingNoteQueryParamFields(v)
 		return nil
 	default:

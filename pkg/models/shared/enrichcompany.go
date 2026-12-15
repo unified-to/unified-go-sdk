@@ -7,6 +7,55 @@ import (
 	"time"
 )
 
+// LastFundingType - The type of the company's latest funding round
+type LastFundingType string
+
+const (
+	LastFundingTypePreSeed       LastFundingType = "PRE_SEED"
+	LastFundingTypeSeed          LastFundingType = "SEED"
+	LastFundingTypeSeriesA       LastFundingType = "SERIES_A"
+	LastFundingTypeSeriesB       LastFundingType = "SERIES_B"
+	LastFundingTypeSeriesC       LastFundingType = "SERIES_C"
+	LastFundingTypeSeriesD       LastFundingType = "SERIES_D"
+	LastFundingTypeSeriesEPlus   LastFundingType = "SERIES_E_PLUS"
+	LastFundingTypeDebt          LastFundingType = "DEBT"
+	LastFundingTypeGrant         LastFundingType = "GRANT"
+	LastFundingTypePrivateEquity LastFundingType = "PRIVATE_EQUITY"
+	LastFundingTypeOther         LastFundingType = "OTHER"
+)
+
+func (e LastFundingType) ToPointer() *LastFundingType {
+	return &e
+}
+
+// LastFundingTypeValues returns every known LastFundingType value in schema order.
+func LastFundingTypeValues() []LastFundingType {
+	return []LastFundingType{
+		LastFundingTypePreSeed,
+		LastFundingTypeSeed,
+		LastFundingTypeSeriesA,
+		LastFundingTypeSeriesB,
+		LastFundingTypeSeriesC,
+		LastFundingTypeSeriesD,
+		LastFundingTypeSeriesEPlus,
+		LastFundingTypeDebt,
+		LastFundingTypeGrant,
+		LastFundingTypePrivateEquity,
+		LastFundingTypeOther,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *LastFundingType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "PRE_SEED", "SEED", "SERIES_A", "SERIES_B", "SERIES_C", "SERIES_D", "SERIES_E_PLUS", "DEBT", "GRANT", "PRIVATE_EQUITY", "OTHER":
+			return true
+		}
+	}
+	return false
+}
+
 // EnrichCompany - A company object from an enrichment integration
 type EnrichCompany struct {
 	// The address of the company
@@ -33,6 +82,12 @@ type EnrichCompany struct {
 	Industry *string `json:"industry,omitempty"`
 	// The Crunchbase URL of the company
 	InstagramURL *string `json:"instagram_url,omitempty"`
+	// The amount raised in the company's latest funding round, in USD
+	LastFundingAmount *float64 `json:"last_funding_amount,omitempty"`
+	// When the company's latest funding round was announced (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
+	LastFundingAt *time.Time `json:"last_funding_at,omitempty"`
+	// The type of the company's latest funding round
+	LastFundingType *LastFundingType `json:"last_funding_type,omitempty"`
 	// The LinkedIn URL of the company
 	LinkedinURL *string `json:"linkedin_url,omitempty"`
 	// The URL of the logo of the company
@@ -49,8 +104,12 @@ type EnrichCompany struct {
 	SicCode *float64 `json:"sic_code,omitempty"`
 	// The stock ticker of the company (eg. AMZN)
 	Stock *string `json:"stock,omitempty"`
+	// Keyword tags or categories that the integration gives the company
+	Tags []string `json:"tags,omitempty"`
 	// An array of telephones for this company
 	Telephones []EnrichTelephone `json:"telephones,omitempty"`
+	// The total amount the company has raised across all funding rounds, in USD
+	TotalFundingAmount *float64 `json:"total_funding_amount,omitempty"`
 	// The twitter handle of the company
 	TwitterHandle *string `json:"twitter_handle,omitempty"`
 	// The twitter URL of the company
@@ -160,6 +219,27 @@ func (e *EnrichCompany) GetInstagramURL() *string {
 	return e.InstagramURL
 }
 
+func (e *EnrichCompany) GetLastFundingAmount() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.LastFundingAmount
+}
+
+func (e *EnrichCompany) GetLastFundingAt() *time.Time {
+	if e == nil {
+		return nil
+	}
+	return e.LastFundingAt
+}
+
+func (e *EnrichCompany) GetLastFundingType() *LastFundingType {
+	if e == nil {
+		return nil
+	}
+	return e.LastFundingType
+}
+
 func (e *EnrichCompany) GetLinkedinURL() *string {
 	if e == nil {
 		return nil
@@ -216,11 +296,25 @@ func (e *EnrichCompany) GetStock() *string {
 	return e.Stock
 }
 
+func (e *EnrichCompany) GetTags() []string {
+	if e == nil {
+		return nil
+	}
+	return e.Tags
+}
+
 func (e *EnrichCompany) GetTelephones() []EnrichTelephone {
 	if e == nil {
 		return nil
 	}
 	return e.Telephones
+}
+
+func (e *EnrichCompany) GetTotalFundingAmount() *float64 {
+	if e == nil {
+		return nil
+	}
+	return e.TotalFundingAmount
 }
 
 func (e *EnrichCompany) GetTwitterHandle() *string {
