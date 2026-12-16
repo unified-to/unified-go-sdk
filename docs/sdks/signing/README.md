@@ -50,12 +50,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("0923a7b0-f6e0-4a91-99af-2760ffc68617"),
+            ID: unifiedgosdk.Pointer("cca007a1-b6c4-48fb-9856-7333a119ff59"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T03:04:27.336Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T08:22:19.415Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T11:14:49.747Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T07:05:15.157Z"),
         },
         ConnectionID: "<id>",
     })
@@ -116,12 +116,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("2274fe55-f045-49f1-a2f8-5048c04f71ac"),
+            ID: unifiedgosdk.Pointer("0295d125-095a-4eee-bf69-b1c6c443f51e"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-12T04:55:14.880Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-12T16:29:06.183Z"),
         },
         ConnectionID: "<id>",
     })
@@ -319,7 +319,7 @@ func main() {
 
 ## ListSigningDocuments
 
-Returns a list of SigningDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of SigningDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -373,7 +373,7 @@ func main() {
 
 ## ListSigningSignatories
 
-Returns a list of SigningSignatories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of SigningSignatories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -427,7 +427,7 @@ func main() {
 
 ## ListSigningTemplates
 
-Returns a list of SigningTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of SigningTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -510,12 +510,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("4d297025-830f-4e85-a0df-2d728159696f"),
+            ID: unifiedgosdk.Pointer("04d3955a-5cf8-4dc3-b061-286deee06917"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T03:04:27.337Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T08:22:19.416Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T11:14:49.750Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T07:05:15.161Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -577,12 +577,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("0afb9591-3008-47b6-9ccb-df1823cdcf72"),
+            ID: unifiedgosdk.Pointer("97b0f13a-a8f1-4aea-b9a2-5a46968c7d3d"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-12T04:55:14.881Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-12T16:29:06.186Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -755,12 +755,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("4d297025-830f-4e85-a0df-2d728159696f"),
+            ID: unifiedgosdk.Pointer("04d3955a-5cf8-4dc3-b061-286deee06917"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T03:04:27.337Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T08:22:19.416Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T11:14:49.750Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T07:05:15.161Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -822,12 +822,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("0afb9591-3008-47b6-9ccb-df1823cdcf72"),
+            ID: unifiedgosdk.Pointer("97b0f13a-a8f1-4aea-b9a2-5a46968c7d3d"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-12T04:55:14.881Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-12T16:29:06.186Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

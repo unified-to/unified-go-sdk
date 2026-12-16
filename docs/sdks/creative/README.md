@@ -40,7 +40,7 @@ func main() {
     res, err := s.Creative.CreateAdsCreative(ctx, operations.CreateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("64e8434f-ab51-4eb3-846d-5159d59430dc"),
+            ID: unifiedgosdk.Pointer("b69683f3-cabb-4043-85c7-663738b3a99d"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -49,7 +49,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T22:27:41.390Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T03:33:14.705Z"),
         },
         ConnectionID: "<id>",
     })
@@ -137,7 +137,7 @@ func main() {
 
 ## ListAdsCreatives
 
-Returns a list of AdsCreatives. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsCreatives. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -218,7 +218,7 @@ func main() {
     res, err := s.Creative.PatchAdsCreative(ctx, operations.PatchAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("760576a4-457b-4e08-aa97-33faa63dc709"),
+            ID: unifiedgosdk.Pointer("4f6d0e4a-4ab0-4196-8684-f0edbb03849d"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -227,7 +227,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T22:27:41.393Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T03:33:14.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -343,7 +343,7 @@ func main() {
     res, err := s.Creative.UpdateAdsCreative(ctx, operations.UpdateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("760576a4-457b-4e08-aa97-33faa63dc709"),
+            ID: unifiedgosdk.Pointer("4f6d0e4a-4ab0-4196-8684-f0edbb03849d"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -352,7 +352,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T22:27:41.393Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T03:33:14.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

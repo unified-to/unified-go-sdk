@@ -56,7 +56,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("3740d904-f49b-4716-8308-18f6a3bb2868"),
+            ID: unifiedgosdk.Pointer("1604bbe6-305a-4432-b1b0-3d2306444a45"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -70,7 +70,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-06T08:44:01.284Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T03:10:11.331Z"),
         },
         ConnectionID: "<id>",
     })
@@ -158,7 +158,7 @@ func main() {
 
 ## ListPropertyGuests
 
-Returns a list of PropertyGuests. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyGuests. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -255,7 +255,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("2aa5dc77-5ab0-4b2a-89a0-28b16beebf96"),
+            ID: unifiedgosdk.Pointer("6707a176-70d3-468f-aa37-59dd65930331"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -269,7 +269,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-06T08:44:01.289Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T03:10:11.337Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -401,7 +401,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("2aa5dc77-5ab0-4b2a-89a0-28b16beebf96"),
+            ID: unifiedgosdk.Pointer("6707a176-70d3-468f-aa37-59dd65930331"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -415,7 +415,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-06T08:44:01.289Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T03:10:11.337Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

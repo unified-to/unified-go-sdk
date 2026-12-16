@@ -70,15 +70,15 @@ func main() {
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2022-12-06T21:34:04.293Z"),
-            ID: unifiedgosdk.Pointer("8d280030-6382-4eed-a2dc-e686ad6c3ace"),
+            ID: unifiedgosdk.Pointer("cc3b86c7-f605-4f7f-b0f0-59603a266c0b"),
             Interpretation: shared.InterpretationCriticalHigh.ToPointer(),
-            IssuedAt: types.MustNewTimeFromString("2025-06-14T20:14:00.108Z"),
+            IssuedAt: types.MustNewTimeFromString("2025-06-15T11:54:51.959Z"),
             Metadata: []shared.HealthcareMetadata{},
             Name: unifiedgosdk.Pointer("Blood pressure panel"),
-            ObservedAt: types.MustNewTimeFromString("2025-02-19T06:06:25.435Z"),
+            ObservedAt: types.MustNewTimeFromString("2025-02-19T19:49:11.961Z"),
             Status: shared.HealthcareObservationStatusCorrected.ToPointer(),
             Type: shared.HealthcareObservationTypeVitalSigns.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-09T23:15:19.077Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-10T20:32:25.618Z"),
         },
         ConnectionID: "<id>",
     })
@@ -275,7 +275,7 @@ func main() {
 
 ## ListHealthcareObservations
 
-Returns a list of HealthcareObservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HealthcareObservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 

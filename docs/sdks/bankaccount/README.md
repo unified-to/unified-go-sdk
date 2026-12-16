@@ -46,7 +46,7 @@ func main() {
             CountryCode: unifiedgosdk.Pointer("US"),
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("0c5b0f2c-3ae4-4ad1-ad54-82032244f168"),
+            ID: unifiedgosdk.Pointer("024f3015-6ea3-4b42-94ef-9905cdf2a114"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -54,7 +54,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T19:18:59.881Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T15:36:58.870Z"),
         },
         ConnectionID: "<id>",
     })
@@ -142,7 +142,7 @@ func main() {
 
 ## ListHrisBankaccounts
 
-Returns a list of HrisBankaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisBankaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -229,7 +229,7 @@ func main() {
             CountryCode: unifiedgosdk.Pointer("US"),
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("32fe4b65-98a2-4b12-898b-323caa57e74d"),
+            ID: unifiedgosdk.Pointer("e1dde661-82e6-4583-9565-47b311a5fdd2"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -237,7 +237,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T19:18:59.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T15:36:58.877Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -359,7 +359,7 @@ func main() {
             CountryCode: unifiedgosdk.Pointer("US"),
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("32fe4b65-98a2-4b12-898b-323caa57e74d"),
+            ID: unifiedgosdk.Pointer("e1dde661-82e6-4583-9565-47b311a5fdd2"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -367,7 +367,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T19:18:59.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T15:36:58.877Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

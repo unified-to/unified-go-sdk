@@ -60,16 +60,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-16T11:10:06.814Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-17T11:03:01.531Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("ab4f0664-06de-4451-a54f-8bed887bb60c"),
+            ID: unifiedgosdk.Pointer("889dafe5-0669-4fe0-b820-0c931ac4f22a"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-27T04:13:04.058Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-28T02:30:03.178Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-31T22:21:10.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-01T06:40:22.471Z"),
         },
         ConnectionID: "<id>",
     })
@@ -130,12 +130,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("b069003f-e286-4e5b-8f16-66ccff431b9f"),
+            ID: unifiedgosdk.Pointer("8f2cff51-a021-41ef-aaec-ea43c3a90555"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-08T03:57:02.963Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-09T01:27:24.951Z"),
         },
         ConnectionID: "<id>",
     })
@@ -446,7 +446,7 @@ func main() {
 
 ## ListAdsGroups
 
-Returns a list of AdsGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -500,7 +500,7 @@ func main() {
 
 ## ListClubsGroups
 
-Returns a list of ClubsGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ClubsGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -554,7 +554,7 @@ func main() {
 
 ## ListHrisGroups
 
-Returns a list of HrisGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -695,16 +695,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-16T11:10:06.878Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-17T11:03:01.609Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("90af5c69-f05b-4731-a308-d304a6aed957"),
+            ID: unifiedgosdk.Pointer("eb473516-ffd4-48c3-9cf6-58c54f131506"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-27T04:13:04.118Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-28T02:30:03.252Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-31T22:21:10.555Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-01T06:40:22.498Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -766,12 +766,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("4e849fd0-0565-4b95-95e2-1468b7628847"),
+            ID: unifiedgosdk.Pointer("60b753a5-dcb7-45fe-aa8a-83a8d63158fe"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-08T03:57:02.967Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-09T01:27:24.959Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1062,16 +1062,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-16T11:10:06.878Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-17T11:03:01.609Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("90af5c69-f05b-4731-a308-d304a6aed957"),
+            ID: unifiedgosdk.Pointer("eb473516-ffd4-48c3-9cf6-58c54f131506"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-27T04:13:04.118Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-28T02:30:03.252Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-31T22:21:10.555Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-01T06:40:22.498Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1133,12 +1133,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("4e849fd0-0565-4b95-95e2-1468b7628847"),
+            ID: unifiedgosdk.Pointer("60b753a5-dcb7-45fe-aa8a-83a8d63158fe"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-08T03:57:02.967Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-09T01:27:24.959Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

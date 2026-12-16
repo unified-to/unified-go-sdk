@@ -50,7 +50,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("a2c23714-f737-4d7a-a69b-27aadef7670a"),
+            ID: unifiedgosdk.Pointer("e7851007-4de0-4407-a7cd-d861ddde540e"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -58,7 +58,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:39:05.675Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T23:03:48.400Z"),
         },
         ConnectionID: "<id>",
     })
@@ -146,7 +146,7 @@ func main() {
 
 ## ListPropertyUnits
 
-Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -237,7 +237,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("8e314cb7-c352-4d7c-9d4d-de9cbbe2e546"),
+            ID: unifiedgosdk.Pointer("46065d02-b344-45fb-8297-b61a49855c53"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -245,7 +245,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:39:05.681Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T23:03:48.408Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -371,7 +371,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("8e314cb7-c352-4d7c-9d4d-de9cbbe2e546"),
+            ID: unifiedgosdk.Pointer("46065d02-b344-45fb-8297-b61a49855c53"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -379,7 +379,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:39:05.681Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T23:03:48.408Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

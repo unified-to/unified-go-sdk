@@ -105,7 +105,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("981222dd-84fa-429a-98b9-c38d5f4d1f99"),
+            ID: unifiedgosdk.Pointer("b9340242-7efc-4685-9dc0-7b9c56a32d53"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -114,7 +114,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("a18d2945-a4a1-4f99-9458-2723a7297622"),
+                    ID: unifiedgosdk.Pointer("53d3b271-0915-43d7-9f90-c99e68f350ea"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -128,7 +128,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d19d8d28-21c0-49da-b704-555ad07fef66"),
+                    ID: unifiedgosdk.Pointer("a11ced56-8cd0-4bc7-b112-1dc58b8f8691"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -137,7 +137,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T13:37:41.230Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T15:53:24.759Z"),
         },
         ConnectionID: "<id>",
     })
@@ -280,7 +280,7 @@ func main() {
 
 ## ListAccountingProjects
 
-Returns a list of AccountingProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -334,7 +334,7 @@ func main() {
 
 ## ListTaskProjects
 
-Returns a list of TaskProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TaskProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -475,7 +475,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3bf12005-3b23-4790-af1b-dde32501d88c"),
+            ID: unifiedgosdk.Pointer("aa1b8cc7-8515-45d3-bb44-bea99266c006"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -484,7 +484,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f02a2467-5556-40e0-a035-c87cc861837c"),
+                    ID: unifiedgosdk.Pointer("5589b7f9-2ae9-48d2-a7ca-eb0b5fe63f6a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -498,7 +498,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5ebe8c6d-a0d8-48d4-844a-8ed00f0cb871"),
+                    ID: unifiedgosdk.Pointer("b53fc706-0ead-46f8-8dae-61b2d3951400"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -507,7 +507,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T13:37:41.231Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T15:53:24.759Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -738,7 +738,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3bf12005-3b23-4790-af1b-dde32501d88c"),
+            ID: unifiedgosdk.Pointer("aa1b8cc7-8515-45d3-bb44-bea99266c006"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -747,7 +747,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f02a2467-5556-40e0-a035-c87cc861837c"),
+                    ID: unifiedgosdk.Pointer("5589b7f9-2ae9-48d2-a7ca-eb0b5fe63f6a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -761,7 +761,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5ebe8c6d-a0d8-48d4-844a-8ed00f0cb871"),
+                    ID: unifiedgosdk.Pointer("b53fc706-0ead-46f8-8dae-61b2d3951400"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -770,7 +770,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T13:37:41.231Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T15:53:24.759Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

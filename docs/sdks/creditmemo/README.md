@@ -46,7 +46,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("b83a287c-cf87-4221-b095-3a93d860a759"),
+            ID: unifiedgosdk.Pointer("838c0dab-363d-44e1-9374-09d596d6357f"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -56,7 +56,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T12:06:59.429Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T04:08:50.045Z"),
         },
         ConnectionID: "<id>",
     })
@@ -144,7 +144,7 @@ func main() {
 
 ## ListAccountingCreditmemoes
 
-Returns a list of AccountingCreditmemoes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingCreditmemoes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -231,7 +231,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("17f13c8f-7bb1-406f-8726-1595e33ebd2c"),
+            ID: unifiedgosdk.Pointer("64a0d8ae-3990-4ab6-9cac-fa4426e69249"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -241,7 +241,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T12:06:59.439Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T04:08:50.056Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -363,7 +363,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("17f13c8f-7bb1-406f-8726-1595e33ebd2c"),
+            ID: unifiedgosdk.Pointer("64a0d8ae-3990-4ab6-9cac-fa4426e69249"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -373,7 +373,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T12:06:59.439Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T04:08:50.056Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

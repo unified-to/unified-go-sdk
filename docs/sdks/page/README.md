@@ -42,12 +42,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("0aa42461-84d6-4421-ba81-c7dc982c8b02"),
+            ID: unifiedgosdk.Pointer("615476c2-938f-4086-afc2-39e306a32c20"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-25T10:22:15.337Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-26T07:54:20.491Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -136,7 +136,7 @@ func main() {
 
 ## ListKmsPages
 
-Returns a list of KmsPages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of KmsPages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -219,12 +219,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("e5c2fb5e-7bfa-40cd-ab34-d7c2de5ecde0"),
+            ID: unifiedgosdk.Pointer("131ff278-fb6c-449b-8894-42450d43ab36"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-25T10:22:15.340Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-26T07:54:20.495Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -343,12 +343,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("e5c2fb5e-7bfa-40cd-ab34-d7c2de5ecde0"),
+            ID: unifiedgosdk.Pointer("131ff278-fb6c-449b-8894-42450d43ab36"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-25T10:22:15.340Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-26T07:54:20.495Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",

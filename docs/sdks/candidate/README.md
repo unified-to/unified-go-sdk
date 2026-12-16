@@ -91,7 +91,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
             HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("1b24a61e-b527-4c5b-9b76-4a60c64cf668"),
+            ID: unifiedgosdk.Pointer("855def06-371b-43b6-84ab-40b205bd86fc"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
             IsPrivate: unifiedgosdk.Pointer(true),
             JobIds: []string{},
@@ -107,7 +107,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("720a4fd8-b15a-4680-9f8e-75a897731ae7"),
+                    ID: unifiedgosdk.Pointer("7a0be305-6c95-4f5e-859c-4df8653f39a2"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -136,7 +136,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-08T11:43:26.432Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-08T16:09:59.025Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -225,7 +225,7 @@ func main() {
 
 ## ListAtsCandidates
 
-Returns a list of AtsCandidates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AtsCandidates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -357,7 +357,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
             HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("10ccb290-af00-420a-9b97-67f3ad0159ea"),
+            ID: unifiedgosdk.Pointer("1c6d274d-312d-4d75-b39c-e196cb2d3678"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
             IsPrivate: unifiedgosdk.Pointer(true),
             JobIds: []string{},
@@ -373,7 +373,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("45c0b3fb-ceeb-4933-8837-c468e29d5833"),
+                    ID: unifiedgosdk.Pointer("dc7d2492-e2c5-4938-958e-4ae2a97a8847"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -402,7 +402,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-08T11:43:26.434Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-08T16:09:59.028Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -570,7 +570,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
             HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("10ccb290-af00-420a-9b97-67f3ad0159ea"),
+            ID: unifiedgosdk.Pointer("1c6d274d-312d-4d75-b39c-e196cb2d3678"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
             IsPrivate: unifiedgosdk.Pointer(true),
             JobIds: []string{},
@@ -586,7 +586,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("45c0b3fb-ceeb-4933-8837-c468e29d5833"),
+                    ID: unifiedgosdk.Pointer("dc7d2492-e2c5-4938-958e-4ae2a97a8847"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -615,7 +615,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-08T11:43:26.434Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-08T16:09:59.028Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",

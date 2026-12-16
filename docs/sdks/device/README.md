@@ -47,7 +47,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("fbc9f51c-919a-493d-b2e2-c9702233d718"),
+            ID: unifiedgosdk.Pointer("82fba468-4ec3-47da-af7b-77f8aa970cea"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -55,7 +55,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T16:22:07.315Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-09T06:12:46.346Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -144,7 +144,7 @@ func main() {
 
 ## ListHrisDevices
 
-Returns a list of HrisDevices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisDevices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -232,7 +232,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aa887e6e-bff2-4718-ab34-bec34b1bbaa2"),
+            ID: unifiedgosdk.Pointer("48a646fe-42ba-4fee-ae9b-16193213f93e"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -240,7 +240,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T16:22:07.318Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-09T06:12:46.349Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -364,7 +364,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aa887e6e-bff2-4718-ab34-bec34b1bbaa2"),
+            ID: unifiedgosdk.Pointer("48a646fe-42ba-4fee-ae9b-16193213f93e"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -372,7 +372,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T16:22:07.318Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-09T06:12:46.349Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",

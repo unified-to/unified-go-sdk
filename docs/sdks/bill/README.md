@@ -42,13 +42,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("6876f6d7-39a2-4a87-9d72-fd71a34e7170"),
+                    ID: unifiedgosdk.Pointer("1d674047-e9a6-4029-ae99-c4b2442e9e1f"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("32658062-3e31-447c-bae1-a09b1fc6d356"),
+                    ID: unifiedgosdk.Pointer("edecf695-e548-4f16-b10b-176dfeef1103"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -61,7 +61,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("33301462-3c2c-46bd-a4b9-d485ee60d600"),
+            ID: unifiedgosdk.Pointer("968d0232-7e3a-4b53-98e3-5da862f253a7"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -78,7 +78,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-07T07:40:05.949Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-07T10:26:17.966Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -167,7 +167,7 @@ func main() {
 
 ## ListAccountingBills
 
-Returns a list of AccountingBills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -250,13 +250,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("f8b06bf2-304c-47de-9fa0-32a254b96552"),
+                    ID: unifiedgosdk.Pointer("2336104b-e7cb-44d4-85cf-71792b40f4c4"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("914d419d-6255-4405-86be-ee727e05be45"),
+                    ID: unifiedgosdk.Pointer("f2128fbd-f831-4fee-a67f-42c728105581"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -269,7 +269,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0"),
+            ID: unifiedgosdk.Pointer("d14151ea-aba7-44bd-aa89-81bebcd3d8a6"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -286,7 +286,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-07T07:40:05.951Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-07T10:26:17.968Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -405,13 +405,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("f8b06bf2-304c-47de-9fa0-32a254b96552"),
+                    ID: unifiedgosdk.Pointer("2336104b-e7cb-44d4-85cf-71792b40f4c4"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("914d419d-6255-4405-86be-ee727e05be45"),
+                    ID: unifiedgosdk.Pointer("f2128fbd-f831-4fee-a67f-42c728105581"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -424,7 +424,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0"),
+            ID: unifiedgosdk.Pointer("d14151ea-aba7-44bd-aa89-81bebcd3d8a6"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -441,7 +441,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-07T07:40:05.951Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-07T10:26:17.968Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",

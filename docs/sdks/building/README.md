@@ -56,7 +56,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("14707d14-6ad2-4d45-8764-d242b82b1179"),
+            ID: unifiedgosdk.Pointer("41d1d00e-50f4-4dbf-aa12-6059d5ddfdac"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -74,7 +74,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T00:31:48.531Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T00:06:07.819Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -163,7 +163,7 @@ func main() {
 
 ## ListPropertyBuildings
 
-Returns a list of PropertyBuildings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyBuildings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -260,7 +260,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("cd989e90-eb38-4b55-b2e3-3307c7c89e7f"),
+            ID: unifiedgosdk.Pointer("0f789ea5-d8d2-4c08-96bc-81de39b53948"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -278,7 +278,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T00:31:48.538Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T00:06:07.829Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -411,7 +411,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("cd989e90-eb38-4b55-b2e3-3307c7c89e7f"),
+            ID: unifiedgosdk.Pointer("0f789ea5-d8d2-4c08-96bc-81de39b53948"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -429,7 +429,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T00:31:48.538Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T00:06:07.829Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",

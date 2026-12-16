@@ -43,12 +43,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("bb13e8b0-d427-4afd-9b14-75d7f253343b"),
+            ID: unifiedgosdk.Pointer("e20d60dd-7ab9-48d7-a4e0-a4bc42170aaa"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-19T06:49:31.645Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-19T18:07:29.335Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T04:58:12.436Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T08:19:13.452Z"),
         },
         ConnectionID: "<id>",
     })
@@ -136,7 +136,7 @@ func main() {
 
 ## ListHrisEarnings
 
-Returns a list of HrisEarnings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisEarnings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -220,12 +220,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("8f6a8d7e-06cf-4a33-b955-af24a357aecd"),
+            ID: unifiedgosdk.Pointer("ab15a943-6a09-4f32-89ea-cb74cd6b9a22"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-19T06:49:31.648Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-19T18:07:29.339Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T04:58:12.437Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T08:19:13.454Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -344,12 +344,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("8f6a8d7e-06cf-4a33-b955-af24a357aecd"),
+            ID: unifiedgosdk.Pointer("ab15a943-6a09-4f32-89ea-cb74cd6b9a22"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-19T06:49:31.648Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-19T18:07:29.339Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T04:58:12.437Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T08:19:13.454Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

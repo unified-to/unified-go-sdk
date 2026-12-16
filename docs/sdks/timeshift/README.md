@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeshift.CreateHrisTimeshift(ctx, operations.CreateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-09T22:51:20.288Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-10T09:16:52.654Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -51,13 +51,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-20T10:44:52.447Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-21T11:32:08.701Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("06485a4b-2ab8-4a65-ae74-fedb58d5cc1b"),
+            ID: unifiedgosdk.Pointer("f6045f25-0054-40a0-9c3c-88c817896fc6"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-12T07:12:29.876Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-16T22:43:00.362Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-12T21:00:30.228Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-17T05:34:08.534Z"),
         },
         ConnectionID: "<id>",
     })
@@ -145,7 +145,7 @@ func main() {
 
 ## ListHrisTimeshifts
 
-Returns a list of HrisTimeshifts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisTimeshifts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -225,7 +225,7 @@ func main() {
 
     res, err := s.Timeshift.PatchHrisTimeshift(ctx, operations.PatchHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-09T22:51:20.289Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-10T09:16:52.657Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -237,13 +237,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-20T10:44:52.452Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-21T11:32:08.708Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("f568f395-97fd-410a-8d7e-dd8faa6aaa24"),
+            ID: unifiedgosdk.Pointer("9cb2cc83-afc2-42ba-a069-8c2995ad12b1"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-12T07:12:29.878Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-16T22:43:00.363Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-12T21:00:30.232Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-17T05:34:08.536Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -358,7 +358,7 @@ func main() {
 
     res, err := s.Timeshift.UpdateHrisTimeshift(ctx, operations.UpdateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-09T22:51:20.289Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-10T09:16:52.657Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -370,13 +370,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-20T10:44:52.452Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-21T11:32:08.708Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("f568f395-97fd-410a-8d7e-dd8faa6aaa24"),
+            ID: unifiedgosdk.Pointer("9cb2cc83-afc2-42ba-a069-8c2995ad12b1"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-12T07:12:29.878Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-16T22:43:00.363Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-12T21:00:30.232Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-17T05:34:08.536Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

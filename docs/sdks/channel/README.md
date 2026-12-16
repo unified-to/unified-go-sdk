@@ -42,13 +42,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("056ccee4-17ca-4e38-a799-0b5c2aadb78e"),
+            ID: unifiedgosdk.Pointer("8a317773-8d4a-4379-accf-e450c143228c"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-07T22:28:13.587Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-08T20:03:14.838Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -137,7 +137,7 @@ func main() {
 
 ## ListMessagingChannels
 
-Returns a list of MessagingChannels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of MessagingChannels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -220,13 +220,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("b37c55e3-d1e3-4f64-a551-585b879fd4f2"),
+            ID: unifiedgosdk.Pointer("6bb993e1-95c4-4ecf-bf53-c361288a7e9b"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-07T22:28:13.592Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-08T20:03:14.842Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -345,13 +345,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("b37c55e3-d1e3-4f64-a551-585b879fd4f2"),
+            ID: unifiedgosdk.Pointer("6bb993e1-95c4-4ecf-bf53-c361288a7e9b"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-07T22:28:13.592Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-08T20:03:14.842Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",

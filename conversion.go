@@ -662,7 +662,7 @@ func (s *Conversion) GetAffiliateConversion(ctx context.Context, request operati
 }
 
 // ListAdsConversions - List all conversions
-// Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Conversion) ListAdsConversions(ctx context.Context, request operations.ListAdsConversionsRequest, opts ...operations.Option) (*operations.ListAdsConversionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -870,7 +870,7 @@ func (s *Conversion) ListAdsConversions(ctx context.Context, request operations.
 }
 
 // ListAffiliateConversions - List all conversions
-// Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Conversion) ListAffiliateConversions(ctx context.Context, request operations.ListAffiliateConversionsRequest, opts ...operations.Option) (*operations.ListAffiliateConversionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

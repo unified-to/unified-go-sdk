@@ -40,20 +40,20 @@ func main() {
     res, err := s.Workorder.CreatePropertyWorkorder(ctx, operations.CreatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T04:27:03.887Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-14T11:02:33.439Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("8e0ebc01-1e09-4234-b45a-3fd37330d9db"),
+            ID: unifiedgosdk.Pointer("a4868314-0233-4a94-a9ce-91bae0d3c5d5"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T10:34:12.615Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T13:19:19.774Z"),
         },
         ConnectionID: "<id>",
     })
@@ -141,7 +141,7 @@ func main() {
 
 ## ListPropertyWorkorders
 
-Returns a list of PropertyWorkorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyWorkorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -222,20 +222,20 @@ func main() {
     res, err := s.Workorder.PatchPropertyWorkorder(ctx, operations.PatchPropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T04:27:03.889Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-14T11:02:33.441Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("275ca75e-2411-4998-8aae-35c4184494d4"),
+            ID: unifiedgosdk.Pointer("993a738c-28aa-4251-818a-e5bc19789eea"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T10:34:12.615Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T13:19:19.775Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -351,20 +351,20 @@ func main() {
     res, err := s.Workorder.UpdatePropertyWorkorder(ctx, operations.UpdatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T04:27:03.889Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-14T11:02:33.441Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("275ca75e-2411-4998-8aae-35c4184494d4"),
+            ID: unifiedgosdk.Pointer("993a738c-28aa-4251-818a-e5bc19789eea"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T10:34:12.615Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T13:19:19.775Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -61,7 +61,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("72f841c3-b0e5-490b-a907-959a98cbc078"),
+            ID: unifiedgosdk.Pointer("f200d13d-b8f1-4383-a7f8-1bfdcbe273e5"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -69,7 +69,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-01T06:19:28.623Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-01T20:35:08.766Z"),
         },
         ConnectionID: "<id>",
     })
@@ -135,11 +135,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("edfa4515-6195-4b8e-986e-ef222a5edc7b"),
+            ID: unifiedgosdk.Pointer("29f29146-213d-4a40-9f14-2bbe4c447564"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-06T22:42:38.207Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-06T23:28:40.051Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -148,8 +148,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-04T04:34:02.825Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T15:22:59.444Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-05T05:34:47.190Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T16:23:42.828Z"),
         },
         ConnectionID: "<id>",
     })
@@ -210,11 +210,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("0fd84c60-13f1-430a-99de-0e18583d07b0"),
+            ID: unifiedgosdk.Pointer("9a786391-9f8e-4a09-8dae-fcd9ae8936c2"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-04T16:32:19.422Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T09:50:46.838Z"),
         },
         ConnectionID: "<id>",
     })
@@ -277,13 +277,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("77405399-73e0-4db1-922e-074956a72ea6"),
+            ID: unifiedgosdk.Pointer("e48f24e3-4bfb-4967-8b17-dd5cef9afbd2"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-01T22:14:37.611Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-01T23:05:14.367Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -537,7 +537,7 @@ func main() {
 
 ## ListLegalExpenses
 
-Returns a list of LegalExpenses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LegalExpenses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -591,7 +591,7 @@ func main() {
 
 ## ListLegalMatters
 
-Returns a list of LegalMatters. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LegalMatters. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -645,7 +645,7 @@ func main() {
 
 ## ListLegalPracticeareas
 
-Returns a list of LegalPracticeareas. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LegalPracticeareas. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -699,7 +699,7 @@ func main() {
 
 ## ListLegalTimeentries
 
-Returns a list of LegalTimeentries. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LegalTimeentries. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -783,7 +783,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("f8bc6b8d-59ac-46cf-bed3-39d3d75bab23"),
+            ID: unifiedgosdk.Pointer("b06ccf11-a3a0-4d20-8589-1d15042daae0"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -791,7 +791,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-01T06:19:28.626Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-01T20:35:08.770Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -858,11 +858,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("73ba487f-3bf8-4119-9dbd-29525c2e21fe"),
+            ID: unifiedgosdk.Pointer("418492d2-531d-4e34-a1e5-b4ee1da78fd7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-06T22:42:38.207Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-06T23:28:40.051Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -871,8 +871,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-04T04:34:02.835Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T15:22:59.444Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-05T05:34:47.203Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T16:23:42.828Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -934,11 +934,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("f5e2551c-a458-46c2-bdb5-2c602178a840"),
+            ID: unifiedgosdk.Pointer("ebba009a-6add-4af7-844b-74ba810a4ba7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-04T16:32:19.427Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T09:50:46.842Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1002,13 +1002,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("86794656-e472-47b3-a756-87bf7338588e"),
+            ID: unifiedgosdk.Pointer("8318e201-f0fe-48e4-beef-fc9cbc7212f5"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-01T22:14:37.611Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-01T23:05:14.367Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -1293,7 +1293,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("f8bc6b8d-59ac-46cf-bed3-39d3d75bab23"),
+            ID: unifiedgosdk.Pointer("b06ccf11-a3a0-4d20-8589-1d15042daae0"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -1301,7 +1301,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-01T06:19:28.626Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-01T20:35:08.770Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1368,11 +1368,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("73ba487f-3bf8-4119-9dbd-29525c2e21fe"),
+            ID: unifiedgosdk.Pointer("418492d2-531d-4e34-a1e5-b4ee1da78fd7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-06T22:42:38.207Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-06T23:28:40.051Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -1381,8 +1381,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-04T04:34:02.835Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T15:22:59.444Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-05T05:34:47.203Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T16:23:42.828Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1444,11 +1444,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("f5e2551c-a458-46c2-bdb5-2c602178a840"),
+            ID: unifiedgosdk.Pointer("ebba009a-6add-4af7-844b-74ba810a4ba7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-04T16:32:19.427Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T09:50:46.842Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1512,13 +1512,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("86794656-e472-47b3-a756-87bf7338588e"),
+            ID: unifiedgosdk.Pointer("8318e201-f0fe-48e4-beef-fc9cbc7212f5"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-01T22:14:37.611Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-01T23:05:14.367Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",

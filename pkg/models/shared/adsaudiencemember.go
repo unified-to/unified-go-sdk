@@ -7,6 +7,7 @@ import (
 	"time"
 )
 
+// Action - ADD or REMOVE, for every person in this upload
 type Action string
 
 const (
@@ -100,6 +101,7 @@ func (e *AdUserDataConsent) IsExact() bool {
 }
 
 type AdsAudiencemember struct {
+	// ADD or REMOVE, for every person in this upload
 	Action *Action `json:"action,omitempty"`
 	// Whether the person agreed to personalized advertising (EU DMA consent); unset = not specified
 	AdPersonalizationConsent *AdPersonalizationConsent `json:"ad_personalization_consent,omitempty"`
@@ -120,11 +122,18 @@ type AdsAudiencemember struct {
 	// Advertiser's own IDs for the person (e.g. CRM or loyalty ID); integrations hash them where the platform requires
 	ExternalIdentifiers []string `json:"external_identifiers,omitempty"`
 	FirstName           *string  `json:"first_name,omitempty"`
-	ID                  *string  `json:"id,omitempty"`
+	// The platform's upload / request id for this upload
+	ID *string `json:"id,omitempty"`
+	// emails and telephones are already normalized and SHA-256 hashed (lowercase hex), so they are sent as given
+	IsHashed *bool `json:"is_hashed,omitempty"`
 	// Job title (LinkedIn contact lists)
-	JobTitle *string       `json:"job_title,omitempty"`
-	LastName *string       `json:"last_name,omitempty"`
-	Metadata []AdsMetadata `json:"metadata,omitempty"`
+	JobTitle *string `json:"job_title,omitempty"`
+	LastName *string `json:"last_name,omitempty"`
+	// Number of people sent to the platform in this upload
+	MemberCount *float64 `json:"member_count,omitempty"`
+	// The people in this upload
+	Members  []AdsAudiencememberPerson `json:"members,omitempty"`
+	Metadata []AdsMetadata             `json:"metadata,omitempty"`
 	// Device advertising IDs (IDFA / AAID)
 	MobileIdentifiers []string       `json:"mobile_identifiers,omitempty"`
 	OrganizationID    *string        `json:"organization_id,omitempty"`
@@ -231,6 +240,13 @@ func (a *AdsAudiencemember) GetID() *string {
 	return a.ID
 }
 
+func (a *AdsAudiencemember) GetIsHashed() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.IsHashed
+}
+
 func (a *AdsAudiencemember) GetJobTitle() *string {
 	if a == nil {
 		return nil
@@ -243,6 +259,20 @@ func (a *AdsAudiencemember) GetLastName() *string {
 		return nil
 	}
 	return a.LastName
+}
+
+func (a *AdsAudiencemember) GetMemberCount() *float64 {
+	if a == nil {
+		return nil
+	}
+	return a.MemberCount
+}
+
+func (a *AdsAudiencemember) GetMembers() []AdsAudiencememberPerson {
+	if a == nil {
+		return nil
+	}
+	return a.Members
 }
 
 func (a *AdsAudiencemember) GetMetadata() []AdsMetadata {

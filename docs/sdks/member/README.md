@@ -50,7 +50,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("67bf39b1-373b-46d4-9d92-44ad13d942c7"),
+            ID: unifiedgosdk.Pointer("8f0cdef4-3319-45fe-aaa8-2ee816cee6de"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -59,7 +59,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T02:19:54.272Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-17T20:13:44.712Z"),
         },
         ConnectionID: "<id>",
     })
@@ -202,7 +202,7 @@ func main() {
 
 ## ListClubsMembers
 
-Returns a list of ClubsMembers. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ClubsMembers. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -256,7 +256,7 @@ func main() {
 
 ## ListMartechMembers
 
-Returns a list of MarketingMembers. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of MarketingMembers. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -345,7 +345,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("8521e7a9-3dae-4762-ae9d-49db2dd06ef7"),
+            ID: unifiedgosdk.Pointer("c32ed6ed-a9fd-4283-8c41-9068d93f1e7f"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -354,7 +354,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T02:19:54.275Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-17T20:13:44.716Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -478,7 +478,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("8521e7a9-3dae-4762-ae9d-49db2dd06ef7"),
+            ID: unifiedgosdk.Pointer("c32ed6ed-a9fd-4283-8c41-9068d93f1e7f"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -487,7 +487,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T02:19:54.275Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-17T20:13:44.716Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

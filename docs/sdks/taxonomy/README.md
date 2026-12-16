@@ -47,13 +47,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("8812b495-6bbe-4239-9961-cf143a552e76"),
+            ID: unifiedgosdk.Pointer("db705136-9476-4df9-a3c2-4662f5cf5236"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T02:52:07.094Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-10T08:15:05.082Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -142,7 +142,7 @@ func main() {
 
 ## ListCrmTaxonomies
 
-Returns a list of CrmTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -196,7 +196,7 @@ func main() {
 
 ## ListHrisTaxonomies
 
-Returns a list of HrisTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -283,13 +283,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("6936664c-aa4f-4d43-804d-ab2348683076"),
+            ID: unifiedgosdk.Pointer("6796dd06-85ce-403b-8f65-fddc9d5e5bed"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T02:52:07.095Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-10T08:15:05.083Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -412,13 +412,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("6936664c-aa4f-4d43-804d-ab2348683076"),
+            ID: unifiedgosdk.Pointer("6796dd06-85ce-403b-8f65-fddc9d5e5bed"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T02:52:07.095Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-10T08:15:05.083Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",

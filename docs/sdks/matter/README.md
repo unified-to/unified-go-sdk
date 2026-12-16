@@ -46,11 +46,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("edfa4515-6195-4b8e-986e-ef222a5edc7b"),
+            ID: unifiedgosdk.Pointer("29f29146-213d-4a40-9f14-2bbe4c447564"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-06T22:42:38.207Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-06T23:28:40.051Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -59,8 +59,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-04T04:34:02.825Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T15:22:59.444Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-05T05:34:47.190Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T16:23:42.828Z"),
         },
         ConnectionID: "<id>",
     })
@@ -148,7 +148,7 @@ func main() {
 
 ## ListLegalMatters
 
-Returns a list of LegalMatters. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LegalMatters. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -235,11 +235,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("73ba487f-3bf8-4119-9dbd-29525c2e21fe"),
+            ID: unifiedgosdk.Pointer("418492d2-531d-4e34-a1e5-b4ee1da78fd7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-06T22:42:38.207Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-06T23:28:40.051Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -248,8 +248,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-04T04:34:02.835Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T15:22:59.444Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-05T05:34:47.203Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T16:23:42.828Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -371,11 +371,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("73ba487f-3bf8-4119-9dbd-29525c2e21fe"),
+            ID: unifiedgosdk.Pointer("418492d2-531d-4e34-a1e5-b4ee1da78fd7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-06T22:42:38.207Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-06T23:28:40.051Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -384,8 +384,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-04T04:34:02.835Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T15:22:59.444Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-05T05:34:47.203Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T16:23:42.828Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

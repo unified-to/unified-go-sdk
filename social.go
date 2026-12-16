@@ -1501,7 +1501,7 @@ func (s *Social) GetSocialReview(ctx context.Context, request operations.GetSoci
 }
 
 // ListSocialComments - List all comments
-// Returns a list of SocialComments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of SocialComments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Social) ListSocialComments(ctx context.Context, request operations.ListSocialCommentsRequest, opts ...operations.Option) (*operations.ListSocialCommentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1709,7 +1709,7 @@ func (s *Social) ListSocialComments(ctx context.Context, request operations.List
 }
 
 // ListSocialInsights - List all insights
-// Returns a list of SocialInsights. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of SocialInsights. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Social) ListSocialInsights(ctx context.Context, request operations.ListSocialInsightsRequest, opts ...operations.Option) (*operations.ListSocialInsightsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1917,7 +1917,7 @@ func (s *Social) ListSocialInsights(ctx context.Context, request operations.List
 }
 
 // ListSocialPosts - List all posts
-// Returns a list of SocialPosts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of SocialPosts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Social) ListSocialPosts(ctx context.Context, request operations.ListSocialPostsRequest, opts ...operations.Option) (*operations.ListSocialPostsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2125,7 +2125,7 @@ func (s *Social) ListSocialPosts(ctx context.Context, request operations.ListSoc
 }
 
 // ListSocialProfiles - List all profiles
-// Returns a list of SocialProfiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of SocialProfiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Social) ListSocialProfiles(ctx context.Context, request operations.ListSocialProfilesRequest, opts ...operations.Option) (*operations.ListSocialProfilesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2333,7 +2333,7 @@ func (s *Social) ListSocialProfiles(ctx context.Context, request operations.List
 }
 
 // ListSocialReviews - List all reviews
-// Returns a list of SocialReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of SocialReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Social) ListSocialReviews(ctx context.Context, request operations.ListSocialReviewsRequest, opts ...operations.Option) (*operations.ListSocialReviewsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

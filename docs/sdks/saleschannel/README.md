@@ -42,11 +42,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("d58b2e66-a9c8-4efb-8d94-ca1c2b39c4eb"),
+            ID: unifiedgosdk.Pointer("4fce8b08-7b50-4148-9380-4994df1a6608"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-04T08:35:38.345Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-05T00:42:30.018Z"),
         },
         ConnectionID: "<id>",
     })
@@ -134,7 +134,7 @@ func main() {
 
 ## ListCommerceSaleschannels
 
-Returns a list of CommerceSaleschannels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CommerceSaleschannels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -217,11 +217,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("2d88dcae-e5b1-4844-8fc5-bde9b44223a3"),
+            ID: unifiedgosdk.Pointer("e0a497ad-89fd-4fc3-8cf1-3915cec3ccbb"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-04T08:35:38.348Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-05T00:42:30.023Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -339,11 +339,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("2d88dcae-e5b1-4844-8fc5-bde9b44223a3"),
+            ID: unifiedgosdk.Pointer("e0a497ad-89fd-4fc3-8cf1-3915cec3ccbb"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-04T08:35:38.348Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-05T00:42:30.023Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

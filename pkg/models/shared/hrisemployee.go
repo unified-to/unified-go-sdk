@@ -273,6 +273,8 @@ type HrisEmployee struct {
 	UnifiedPersonIds []string                     `json:"__unified_person_ids,omitempty"`
 	Address          *PropertyHrisEmployeeAddress `json:"address,omitempty"`
 	Bio              *string                      `json:"bio,omitempty"`
+	// the certifications and professional licenses this employee holds
+	Certifications []HrisCertification `json:"certifications,omitempty"`
 	// (reference to HrisCompany)
 	CompanyID    *string            `json:"company_id,omitempty"`
 	Compensation []HrisCompensation `json:"compensation,omitempty"`
@@ -338,7 +340,9 @@ type HrisEmployee struct {
 	// seniority date (YYYY-MM-DD) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	SeniorityStartedAt *time.Time `json:"seniority_started_at,omitempty"`
 	// adjusted service date used for benefits eligibility and vesting (YYYY-MM-DD) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	ServiceStartedAt      *time.Time      `json:"service_started_at,omitempty"`
+	ServiceStartedAt *time.Time `json:"service_started_at,omitempty"`
+	// the skills this employee has
+	Skills                []HrisSkill     `json:"skills,omitempty"`
 	SsnSin                *string         `json:"ssn_sin,omitempty"`
 	StorageQuotaAllocated *float64        `json:"storage_quota_allocated,omitempty"`
 	StorageQuotaAvailable *float64        `json:"storage_quota_available,omitempty"`
@@ -389,6 +393,13 @@ func (h *HrisEmployee) GetBio() *string {
 		return nil
 	}
 	return h.Bio
+}
+
+func (h *HrisEmployee) GetCertifications() []HrisCertification {
+	if h == nil {
+		return nil
+	}
+	return h.Certifications
 }
 
 func (h *HrisEmployee) GetCompanyID() *string {
@@ -669,6 +680,13 @@ func (h *HrisEmployee) GetServiceStartedAt() *time.Time {
 		return nil
 	}
 	return h.ServiceStartedAt
+}
+
+func (h *HrisEmployee) GetSkills() []HrisSkill {
+	if h == nil {
+		return nil
+	}
+	return h.Skills
 }
 
 func (h *HrisEmployee) GetSsnSin() *string {

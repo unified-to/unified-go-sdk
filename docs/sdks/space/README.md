@@ -41,11 +41,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("13d2892d-85f7-40e8-af6c-a83bbcc2c821"),
+            ID: unifiedgosdk.Pointer("b99f3379-050c-4526-8027-63f4e446705d"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-11T16:10:07.612Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-12T12:05:42.202Z"),
         },
         ConnectionID: "<id>",
     })
@@ -133,7 +133,7 @@ func main() {
 
 ## ListKmsSpaces
 
-Returns a list of KmsSpaces. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of KmsSpaces. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -215,11 +215,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("7e8f0400-2335-49b4-9307-c72e373b4796"),
+            ID: unifiedgosdk.Pointer("821d3a5a-d1b0-4862-9eaa-344cb7e4b500"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-11T16:10:07.615Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-12T12:05:42.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -336,11 +336,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("7e8f0400-2335-49b4-9307-c72e373b4796"),
+            ID: unifiedgosdk.Pointer("821d3a5a-d1b0-4862-9eaa-344cb7e4b500"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-11T16:10:07.615Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-12T12:05:42.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

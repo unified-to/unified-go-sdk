@@ -58,7 +58,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("408cf231-3f2c-4643-a790-e13cf8fb6379"),
+            ID: unifiedgosdk.Pointer("8f778a2f-54d4-4881-8c25-c537e83e82a0"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -69,7 +69,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-08T11:00:05.196Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-09T02:44:30.074Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -130,9 +130,9 @@ func main() {
     res, err := s.Qms.CreateQmsAudit(ctx, operations.CreateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-23T22:54:37.962Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-24T21:09:18.629Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bfe40d21-0b5d-46f2-a6bc-a084b4642d77"),
+            ID: unifiedgosdk.Pointer("f2c525c3-a360-44c0-8ea0-4872e1238f4c"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -141,10 +141,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-04T10:40:02.722Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-04T19:04:25.681Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-24T14:18:33.996Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-25T03:15:13.449Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -235,8 +235,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("629f300b-64bb-49f0-8b55-a3251c408294"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T03:55:51.433Z"),
+            ID: unifiedgosdk.Pointer("7fccb8e8-2a76-400e-9b00-05cdbda90351"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T06:59:59.596Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -251,7 +251,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-06T02:33:12.000Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-07T01:35:33.721Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -323,20 +323,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-07T19:48:09.172Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-08T11:40:27.444Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("359378d9-0717-4988-995a-a2b9738333ed"),
+            ID: unifiedgosdk.Pointer("b4ae8fbe-c267-4261-9b94-d714d8a96c4e"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-28T14:26:19.143Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-29T06:18:37.415Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-16T20:02:05.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-16T22:58:30.546Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -590,7 +590,7 @@ func main() {
 
 ## ListQmsActions
 
-Returns a list of QmsActions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsActions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -644,7 +644,7 @@ func main() {
 
 ## ListQmsAudits
 
-Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -698,7 +698,7 @@ func main() {
 
 ## ListQmsInspections
 
-Returns a list of QmsInspections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsInspections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -752,7 +752,7 @@ func main() {
 
 ## ListQmsIssues
 
-Returns a list of QmsIssues. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsIssues. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -837,7 +837,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("c1c6fd92-1462-43e5-96e7-05853751bce0"),
+            ID: unifiedgosdk.Pointer("8985405c-dcc9-4a8e-8531-4a596452f0eb"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -848,7 +848,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-08T11:00:05.201Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-09T02:44:30.092Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -910,9 +910,9 @@ func main() {
     res, err := s.Qms.PatchQmsAudit(ctx, operations.PatchQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-23T22:54:37.967Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-24T21:09:18.636Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("e6aa88e6-95c9-4f14-8498-1ddc576c3a93"),
+            ID: unifiedgosdk.Pointer("b93289a0-991b-4b21-85bf-34a8330e1efa"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -921,10 +921,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-04T10:40:02.723Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-04T19:04:25.684Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-24T14:18:33.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-25T03:15:13.453Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -1016,8 +1016,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("916856e7-6505-4d29-bc49-2d6464661767"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T03:55:51.435Z"),
+            ID: unifiedgosdk.Pointer("1b648974-804b-4046-9a4e-23bf7b7b9ff5"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T06:59:59.598Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -1032,7 +1032,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-06T02:33:12.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-07T01:35:33.733Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -1105,20 +1105,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-07T19:48:09.178Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-08T11:40:27.455Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("792c3eca-62e7-4112-af40-58c250f6ae88"),
+            ID: unifiedgosdk.Pointer("e7973219-ec17-4011-899f-15b21d7b027e"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-28T14:26:19.149Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-29T06:18:37.426Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-16T20:02:05.483Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-16T22:58:30.549Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -1184,7 +1184,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("c1c6fd92-1462-43e5-96e7-05853751bce0"),
+            ID: unifiedgosdk.Pointer("8985405c-dcc9-4a8e-8531-4a596452f0eb"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -1195,7 +1195,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-08T11:00:05.201Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-09T02:44:30.092Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -1257,9 +1257,9 @@ func main() {
     res, err := s.Qms.UpdateQmsAudit(ctx, operations.UpdateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-23T22:54:37.967Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-24T21:09:18.636Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("e6aa88e6-95c9-4f14-8498-1ddc576c3a93"),
+            ID: unifiedgosdk.Pointer("b93289a0-991b-4b21-85bf-34a8330e1efa"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -1268,10 +1268,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-04T10:40:02.723Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-04T19:04:25.684Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-24T14:18:33.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-25T03:15:13.453Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -1363,8 +1363,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("916856e7-6505-4d29-bc49-2d6464661767"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T03:55:51.435Z"),
+            ID: unifiedgosdk.Pointer("1b648974-804b-4046-9a4e-23bf7b7b9ff5"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T06:59:59.598Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -1379,7 +1379,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-06T02:33:12.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-07T01:35:33.733Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -1452,20 +1452,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-07T19:48:09.178Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-08T11:40:27.455Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("792c3eca-62e7-4112-af40-58c250f6ae88"),
+            ID: unifiedgosdk.Pointer("e7973219-ec17-4011-899f-15b21d7b027e"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-28T14:26:19.149Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-29T06:18:37.426Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-16T20:02:05.483Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-16T22:58:30.549Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",

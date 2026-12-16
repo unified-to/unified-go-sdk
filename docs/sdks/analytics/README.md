@@ -53,13 +53,13 @@ func main() {
         AnalyticsEvent: shared.AnalyticsEvent{
             CreatedAt: types.MustNewTimeFromString("2023-06-21T03:13:22.954Z"),
             EventType: shared.EventTypeScreenView.ToPointer(),
-            ID: unifiedgosdk.Pointer("6045b874-0162-40e3-bb8e-98129ba41fc5"),
+            ID: unifiedgosdk.Pointer("333b8093-ddc7-4952-b2c0-015ed8987568"),
             Metadata: map[string]shared.PropertyAnalyticsEventMetadata{
                 "key": shared.PropertyAnalyticsEventMetadata{},
             },
             Name: unifiedgosdk.Pointer("page_view"),
             PageURL: unifiedgosdk.Pointer("https://colossal-intellect.info/"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-28T23:43:13.268Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-29T01:40:57.829Z"),
         },
         ConnectionID: "<id>",
     })
@@ -120,10 +120,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("e24c3923-7e3e-4e21-8db2-78a97e0ea589"),
+            ID: unifiedgosdk.Pointer("b04167f6-1755-4402-97a6-b78912f76b04"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T02:48:47.449Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T02:56:03.260Z"),
         },
         ConnectionID: "<id>",
     })
@@ -185,13 +185,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("ede51f58-4f20-4f5d-9fa2-724691167216"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-20T05:56:05.063Z"),
+            ID: unifiedgosdk.Pointer("62e17b27-dd2a-4586-8486-13e57e542f92"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-21T00:08:06.260Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-12T13:28:28.663Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T09:27:24.113Z"),
         },
         ConnectionID: "<id>",
     })
@@ -444,7 +444,7 @@ func main() {
 
 ## ListAnalyticsEvents
 
-Returns a list of AnalyticsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AnalyticsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -498,7 +498,7 @@ func main() {
 
 ## ListAnalyticsProperties
 
-Returns a list of AnalyticsProperties. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AnalyticsProperties. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -552,7 +552,7 @@ func main() {
 
 ## ListAnalyticsReports
 
-Returns a list of AnalyticsReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AnalyticsReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -606,7 +606,7 @@ func main() {
 
 ## ListAnalyticsSessions
 
-Returns a list of AnalyticsSessions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AnalyticsSessions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -660,7 +660,7 @@ func main() {
 
 ## ListAnalyticsVisitors
 
-Returns a list of AnalyticsVisitors. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AnalyticsVisitors. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -742,10 +742,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("8e902664-b485-41e7-a486-d2fd8efb829f"),
+            ID: unifiedgosdk.Pointer("e53adb71-b7aa-4230-9494-a3f42ae91cc9"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T02:48:47.449Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T02:56:03.260Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -808,13 +808,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("edd1330d-584a-45fd-b03f-0bacbe38c9eb"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-20T05:56:05.066Z"),
+            ID: unifiedgosdk.Pointer("691f958d-5575-4809-8fbc-eadc9243abfd"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-21T00:08:06.266Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-12T13:28:28.666Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T09:27:24.120Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -986,10 +986,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("8e902664-b485-41e7-a486-d2fd8efb829f"),
+            ID: unifiedgosdk.Pointer("e53adb71-b7aa-4230-9494-a3f42ae91cc9"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T02:48:47.449Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T02:56:03.260Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1052,13 +1052,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("edd1330d-584a-45fd-b03f-0bacbe38c9eb"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-20T05:56:05.066Z"),
+            ID: unifiedgosdk.Pointer("691f958d-5575-4809-8fbc-eadc9243abfd"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-21T00:08:06.266Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-12T13:28:28.666Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T09:27:24.120Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

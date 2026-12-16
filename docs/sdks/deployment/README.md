@@ -44,13 +44,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-09T03:57:36.153Z"),
-            ID: unifiedgosdk.Pointer("3461b74b-3924-4af3-9b6e-1ba2101d219d"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-09T22:26:05.936Z"),
+            ID: unifiedgosdk.Pointer("7a166339-4d2d-4533-acdf-7ec097caf148"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-15T23:48:13.007Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-16T16:03:54.006Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-16T13:57:42.713Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-17T11:18:18.748Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -139,7 +139,7 @@ func main() {
 
 ## ListComputeDeployments
 
-Returns a list of ComputeDeployments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ComputeDeployments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -224,13 +224,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-09T03:57:36.156Z"),
-            ID: unifiedgosdk.Pointer("5f420831-9fed-40e4-b168-8463d0e73def"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-09T22:26:05.940Z"),
+            ID: unifiedgosdk.Pointer("0866f2b1-d100-490d-9239-5b3099a01ad6"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-15T23:48:13.010Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-16T16:03:54.010Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-16T13:57:42.717Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-17T11:18:18.753Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -351,13 +351,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-09T03:57:36.156Z"),
-            ID: unifiedgosdk.Pointer("5f420831-9fed-40e4-b168-8463d0e73def"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-09T22:26:05.940Z"),
+            ID: unifiedgosdk.Pointer("0866f2b1-d100-490d-9239-5b3099a01ad6"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-15T23:48:13.010Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-16T16:03:54.010Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-16T13:57:42.717Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-17T11:18:18.753Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",

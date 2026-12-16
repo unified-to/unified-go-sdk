@@ -60,10 +60,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("cc29d7bd-5661-4a29-aa65-04fbb08e0173"),
+            ID: unifiedgosdk.Pointer("718830e5-b31c-43e9-94dc-420bfbac42f4"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-11T18:07:53.173Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-11T22:57:12.596Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -152,7 +152,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("4f23c231-6e2e-4e46-8907-c3868335a4bc"),
+            ID: unifiedgosdk.Pointer("25a010ca-5fc5-4f1d-8ca9-7d1ecd04a3d3"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -166,7 +166,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ff6ccc06-6a3a-42bc-b33a-88607fb11bef"),
+                    ID: unifiedgosdk.Pointer("5915d594-104b-4dae-af96-746c1ad66238"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -187,7 +187,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.456Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T21:28:18.848Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -258,11 +258,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("ee81a609-975a-4b74-904d-31553554f301"),
+            ID: unifiedgosdk.Pointer("611ad369-6519-4c5b-a9eb-a803fa00ae4d"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.440Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-03T06:14:19.375Z"),
         },
         ConnectionID: "<id>",
     })
@@ -460,7 +460,7 @@ func main() {
 
 ## ListAtsCompanies
 
-Returns a list of AtsCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AtsCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -514,7 +514,7 @@ func main() {
 
 ## ListCrmCompanies
 
-Returns a list of CrmCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -622,7 +622,7 @@ func main() {
 
 ## ListHrisCompanies
 
-Returns a list of HrisCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -709,10 +709,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("7715c813-7a5c-4ea6-96d1-7e9acebbb679"),
+            ID: unifiedgosdk.Pointer("a57e0b1b-ce39-4bc2-8796-31afe7acd188"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-11T18:07:53.174Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-11T22:57:12.597Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -802,7 +802,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("5b510746-9eb6-4487-89fa-269069ba725e"),
+            ID: unifiedgosdk.Pointer("b5991585-7a4c-4609-b4ec-9328546288d8"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -816,7 +816,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2e2b26b9-c3e9-4779-b258-725b058c7ca4"),
+                    ID: unifiedgosdk.Pointer("1502965b-29b3-4511-8012-bd68f81158a6"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -837,7 +837,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T21:28:18.856Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -909,11 +909,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("00fcf312-ad5d-422c-bc6b-dc43d08ed3d1"),
+            ID: unifiedgosdk.Pointer("aef5c933-2228-4b5b-91c9-4affff95cbb5"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.444Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-03T06:14:19.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1199,10 +1199,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("7715c813-7a5c-4ea6-96d1-7e9acebbb679"),
+            ID: unifiedgosdk.Pointer("a57e0b1b-ce39-4bc2-8796-31afe7acd188"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-11T18:07:53.174Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-11T22:57:12.597Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -1292,7 +1292,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("5b510746-9eb6-4487-89fa-269069ba725e"),
+            ID: unifiedgosdk.Pointer("b5991585-7a4c-4609-b4ec-9328546288d8"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -1306,7 +1306,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2e2b26b9-c3e9-4779-b258-725b058c7ca4"),
+                    ID: unifiedgosdk.Pointer("1502965b-29b3-4511-8012-bd68f81158a6"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1327,7 +1327,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T21:28:18.856Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -1399,11 +1399,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("00fcf312-ad5d-422c-bc6b-dc43d08ed3d1"),
+            ID: unifiedgosdk.Pointer("aef5c933-2228-4b5b-91c9-4affff95cbb5"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.444Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-03T06:14:19.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

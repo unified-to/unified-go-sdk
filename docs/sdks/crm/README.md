@@ -99,7 +99,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("4f23c231-6e2e-4e46-8907-c3868335a4bc"),
+            ID: unifiedgosdk.Pointer("25a010ca-5fc5-4f1d-8ca9-7d1ecd04a3d3"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -113,7 +113,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ff6ccc06-6a3a-42bc-b33a-88607fb11bef"),
+                    ID: unifiedgosdk.Pointer("5915d594-104b-4dae-af96-746c1ad66238"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -134,7 +134,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.456Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T21:28:18.848Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -214,7 +214,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("31ce5145-333e-47a8-b14c-4f9fa65258d7"),
+            ID: unifiedgosdk.Pointer("dc279ad7-599a-48e6-866b-58c01d9c16d2"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -228,7 +228,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("fc4ebd8d-06f8-4292-aec3-9b2ed2a6e4d2"),
+                    ID: unifiedgosdk.Pointer("1f4a7e98-dafa-4cb1-af2c-7790e47f55a8"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -248,7 +248,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:10:58.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:48:39.674Z"),
         },
         ConnectionID: "<id>",
     })
@@ -308,12 +308,12 @@ func main() {
     res, err := s.Crm.CreateCrmDeal(ctx, operations.CreateCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-21T19:22:15.980Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-06T11:25:27.553Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-22T00:33:37.277Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-07T03:48:31.737Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("aeda9671-2681-46ca-8cd5-6b110fd19131"),
+            ID: unifiedgosdk.Pointer("41c02a48-ad82-4cb8-9657-fd2996598ff0"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -322,7 +322,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("3fa06a32-9976-4b2b-b6a7-9aa7e93cd7eb"),
+                    ID: unifiedgosdk.Pointer("3802f124-be4e-4127-a1cc-48df51f06e16"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -337,7 +337,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-02T02:05:38.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-02T11:45:27.444Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -400,13 +400,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-18T15:22:35.350Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-19T08:58:19.693Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("f9a47f96-1e4c-4182-b0f9-808087a456ae"),
+            ID: unifiedgosdk.Pointer("2e2ff529-2960-4a2f-901e-63782a09ca76"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T04:36:29.251Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T05:31:01.244Z"),
         },
         ConnectionID: "<id>",
     })
@@ -482,7 +482,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("3fcb1fc8-01b0-4df7-a360-62fad451ef36"),
+            ID: unifiedgosdk.Pointer("b9cea298-8045-458e-8622-0650fcbbdc48"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -496,7 +496,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("be38b67a-8ec6-4537-b5e8-a9b1a11a1a4e"),
+                    ID: unifiedgosdk.Pointer("f5bf1a9f-0406-4734-8886-c02856e6ae40"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -522,7 +522,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-22T13:42:59.576Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-22T15:50:45.672Z"),
         },
         ConnectionID: "<id>",
     })
@@ -584,7 +584,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
             DealProbability: unifiedgosdk.Pointer[float64](99.0),
             DisplayOrder: unifiedgosdk.Pointer[float64](8.0),
-            ID: unifiedgosdk.Pointer("d52654c3-98f9-4956-96ad-d51bb4d49ddb"),
+            ID: unifiedgosdk.Pointer("2401b445-dfb3-4968-9ce9-585ebd2188be"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CrmMetadata{},
             Name: unifiedgosdk.Pointer("Bespoke Steel Chicken"),
@@ -594,13 +594,13 @@ func main() {
                     CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
                     DealProbability: unifiedgosdk.Pointer[float64](84.0),
                     DisplayOrder: unifiedgosdk.Pointer[float64](72.0),
-                    ID: unifiedgosdk.Pointer("33029d0b-3e8d-422b-b0ae-b4b57391dfcc"),
+                    ID: unifiedgosdk.Pointer("086c5c52-d5fb-4e96-9580-3d2e9fc66171"),
                     IsClosed: unifiedgosdk.Pointer(true),
                     Name: unifiedgosdk.Pointer("Barba."),
-                    UpdatedAt: types.MustNewTimeFromString("2025-11-19T14:25:38.267Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-11-20T08:41:41.407Z"),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-12-12T04:25:03.939Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-12T23:04:32.080Z"),
         },
         ConnectionID: "<id>",
     })
@@ -963,7 +963,7 @@ func main() {
 
 ## ListCrmCompanies
 
-Returns a list of CrmCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1017,7 +1017,7 @@ func main() {
 
 ## ListCrmContacts
 
-Returns a list of CrmContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1071,7 +1071,7 @@ func main() {
 
 ## ListCrmDeals
 
-Returns a list of CrmDeals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmDeals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1125,7 +1125,7 @@ func main() {
 
 ## ListCrmEvents
 
-Returns a list of CrmEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1179,7 +1179,7 @@ func main() {
 
 ## ListCrmLeads
 
-Returns a list of CrmLeads. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmLeads. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1233,7 +1233,7 @@ func main() {
 
 ## ListCrmPipelines
 
-Returns a list of CrmPipelines. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmPipelines. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1287,7 +1287,7 @@ func main() {
 
 ## ListCrmTaxonomies
 
-Returns a list of CrmTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1396,7 +1396,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("5b510746-9eb6-4487-89fa-269069ba725e"),
+            ID: unifiedgosdk.Pointer("b5991585-7a4c-4609-b4ec-9328546288d8"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -1410,7 +1410,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2e2b26b9-c3e9-4779-b258-725b058c7ca4"),
+                    ID: unifiedgosdk.Pointer("1502965b-29b3-4511-8012-bd68f81158a6"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1431,7 +1431,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T21:28:18.856Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -1512,7 +1512,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("13222808-cbf4-402b-9db1-17747c9d186d"),
+            ID: unifiedgosdk.Pointer("54ce2b59-64f4-43a2-8993-038b177697e0"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -1526,7 +1526,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2b1f2949-48a1-4df9-b0de-1254d72fb469"),
+                    ID: unifiedgosdk.Pointer("8bbd842f-87f9-4cfe-8778-eec55b3ecb89"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1546,7 +1546,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:10:58.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:48:39.674Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1607,12 +1607,12 @@ func main() {
     res, err := s.Crm.PatchCrmDeal(ctx, operations.PatchCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-21T19:22:15.981Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-06T11:25:27.557Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-22T00:33:37.279Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-07T03:48:31.743Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("538cd7c4-1a92-4062-9147-ae3506c8ef13"),
+            ID: unifiedgosdk.Pointer("48498800-366c-4b80-961a-635781804744"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -1621,7 +1621,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8b2cc0ff-e612-41f4-9bae-d6f2b3bdcbb7"),
+                    ID: unifiedgosdk.Pointer("0a0558ea-1ff1-4472-bc66-be3e60673038"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1636,7 +1636,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-02T02:05:38.396Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-02T11:45:27.448Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -1700,13 +1700,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-18T15:22:35.361Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-19T08:58:19.707Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("5d25ca0f-2aed-468d-bf92-212fd92eb99a"),
+            ID: unifiedgosdk.Pointer("0a48f006-6d8d-44ee-a253-9bda575ce5ca"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T04:36:29.266Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T05:31:01.263Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1783,7 +1783,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("1a9b52a9-178e-456a-878b-698acf70aaa5"),
+            ID: unifiedgosdk.Pointer("1e0638a4-a872-47db-8ef5-52b9faaa5ba9"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -1797,7 +1797,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b8c4a206-f423-449f-b047-e329b89278ab"),
+                    ID: unifiedgosdk.Pointer("462f4f5c-ca21-413e-929e-147504d5cf06"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1823,7 +1823,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-22T13:42:59.577Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-22T15:50:45.673Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1886,7 +1886,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
             DealProbability: unifiedgosdk.Pointer[float64](99.0),
             DisplayOrder: unifiedgosdk.Pointer[float64](8.0),
-            ID: unifiedgosdk.Pointer("d1ccf041-2a30-473c-85b9-3e2f9910fc32"),
+            ID: unifiedgosdk.Pointer("62f94a8a-facb-414c-ac78-402d33c0df60"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CrmMetadata{},
             Name: unifiedgosdk.Pointer("Bespoke Steel Chicken"),
@@ -1896,13 +1896,13 @@ func main() {
                     CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
                     DealProbability: unifiedgosdk.Pointer[float64](84.0),
                     DisplayOrder: unifiedgosdk.Pointer[float64](72.0),
-                    ID: unifiedgosdk.Pointer("61b10b56-df59-4394-9f76-45181a53fb8c"),
+                    ID: unifiedgosdk.Pointer("20e76fd4-6658-4d0b-9c3c-54504764fd04"),
                     IsClosed: unifiedgosdk.Pointer(true),
                     Name: unifiedgosdk.Pointer("Barba."),
-                    UpdatedAt: types.MustNewTimeFromString("2025-11-19T14:25:38.270Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-11-20T08:41:41.410Z"),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-12-12T04:25:03.942Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-12T23:04:32.083Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2321,7 +2321,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("5b510746-9eb6-4487-89fa-269069ba725e"),
+            ID: unifiedgosdk.Pointer("b5991585-7a4c-4609-b4ec-9328546288d8"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -2335,7 +2335,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2e2b26b9-c3e9-4779-b258-725b058c7ca4"),
+                    ID: unifiedgosdk.Pointer("1502965b-29b3-4511-8012-bd68f81158a6"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2356,7 +2356,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T02:48:12.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-13T21:28:18.856Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -2437,7 +2437,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("13222808-cbf4-402b-9db1-17747c9d186d"),
+            ID: unifiedgosdk.Pointer("54ce2b59-64f4-43a2-8993-038b177697e0"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -2451,7 +2451,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2b1f2949-48a1-4df9-b0de-1254d72fb469"),
+                    ID: unifiedgosdk.Pointer("8bbd842f-87f9-4cfe-8778-eec55b3ecb89"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2471,7 +2471,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:10:58.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:48:39.674Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2532,12 +2532,12 @@ func main() {
     res, err := s.Crm.UpdateCrmDeal(ctx, operations.UpdateCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-21T19:22:15.981Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-06T11:25:27.557Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-22T00:33:37.279Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-07T03:48:31.743Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("538cd7c4-1a92-4062-9147-ae3506c8ef13"),
+            ID: unifiedgosdk.Pointer("48498800-366c-4b80-961a-635781804744"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -2546,7 +2546,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8b2cc0ff-e612-41f4-9bae-d6f2b3bdcbb7"),
+                    ID: unifiedgosdk.Pointer("0a0558ea-1ff1-4472-bc66-be3e60673038"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2561,7 +2561,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-02T02:05:38.396Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-02T11:45:27.448Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -2625,13 +2625,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-18T15:22:35.361Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-19T08:58:19.707Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("5d25ca0f-2aed-468d-bf92-212fd92eb99a"),
+            ID: unifiedgosdk.Pointer("0a48f006-6d8d-44ee-a253-9bda575ce5ca"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T04:36:29.266Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T05:31:01.263Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2708,7 +2708,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("1a9b52a9-178e-456a-878b-698acf70aaa5"),
+            ID: unifiedgosdk.Pointer("1e0638a4-a872-47db-8ef5-52b9faaa5ba9"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -2722,7 +2722,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b8c4a206-f423-449f-b047-e329b89278ab"),
+                    ID: unifiedgosdk.Pointer("462f4f5c-ca21-413e-929e-147504d5cf06"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2748,7 +2748,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-22T13:42:59.577Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-22T15:50:45.673Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2811,7 +2811,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
             DealProbability: unifiedgosdk.Pointer[float64](99.0),
             DisplayOrder: unifiedgosdk.Pointer[float64](8.0),
-            ID: unifiedgosdk.Pointer("d1ccf041-2a30-473c-85b9-3e2f9910fc32"),
+            ID: unifiedgosdk.Pointer("62f94a8a-facb-414c-ac78-402d33c0df60"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CrmMetadata{},
             Name: unifiedgosdk.Pointer("Bespoke Steel Chicken"),
@@ -2821,13 +2821,13 @@ func main() {
                     CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
                     DealProbability: unifiedgosdk.Pointer[float64](84.0),
                     DisplayOrder: unifiedgosdk.Pointer[float64](72.0),
-                    ID: unifiedgosdk.Pointer("61b10b56-df59-4394-9f76-45181a53fb8c"),
+                    ID: unifiedgosdk.Pointer("20e76fd4-6658-4d0b-9c3c-54504764fd04"),
                     IsClosed: unifiedgosdk.Pointer(true),
                     Name: unifiedgosdk.Pointer("Barba."),
-                    UpdatedAt: types.MustNewTimeFromString("2025-11-19T14:25:38.270Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-11-20T08:41:41.410Z"),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-12-12T04:25:03.942Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-12T23:04:32.083Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

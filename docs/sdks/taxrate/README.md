@@ -50,7 +50,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("54e93314-c38c-4fd6-8b7a-78ebb5450bb4"),
+            ID: unifiedgosdk.Pointer("259aad11-25cf-44ca-8623-d92a65cd552c"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -59,7 +59,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:16:25.769Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:40:28.918Z"),
         },
         ConnectionID: "<id>",
     })
@@ -147,7 +147,7 @@ func main() {
 
 ## ListAccountingTaxrates
 
-Returns a list of AccountingTaxrates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingTaxrates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -238,7 +238,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("843b4f50-f615-459e-880f-ec43fd4c5143"),
+            ID: unifiedgosdk.Pointer("7b299cae-ac70-467b-b0b1-c13ca036bc81"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -247,7 +247,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:16:25.769Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:40:28.918Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -373,7 +373,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("843b4f50-f615-459e-880f-ec43fd4c5143"),
+            ID: unifiedgosdk.Pointer("7b299cae-ac70-467b-b0b1-c13ca036bc81"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -382,7 +382,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:16:25.769Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:40:28.918Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

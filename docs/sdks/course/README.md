@@ -47,7 +47,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("f68c575a-53cc-4855-a39e-0fe6c6851d7f"),
+            ID: unifiedgosdk.Pointer("c73041cb-af7b-44c1-a01b-6ce3d3b20937"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -74,14 +74,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:16:06.664Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:46:58.222Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T11:06:56.202Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T13:15:26.379Z"),
         },
         ConnectionID: "<id>",
     })
@@ -169,7 +169,7 @@ func main() {
 
 ## ListLmsCourses
 
-Returns a list of LmsCourses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsCourses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -257,7 +257,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("8eaad096-31ea-4b65-9ed4-a93b7126cde3"),
+            ID: unifiedgosdk.Pointer("307c6cfe-7948-4068-ba07-00575787c927"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -284,14 +284,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:16:06.665Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:46:58.222Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T11:06:56.202Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T13:15:26.380Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -414,7 +414,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("8eaad096-31ea-4b65-9ed4-a93b7126cde3"),
+            ID: unifiedgosdk.Pointer("307c6cfe-7948-4068-ba07-00575787c927"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -441,14 +441,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:16:06.665Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:46:58.222Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T11:06:56.202Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T13:15:26.380Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

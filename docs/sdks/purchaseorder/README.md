@@ -52,7 +52,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("00893fd2-cd20-4a3f-8139-de3d5b2825c4"),
+            ID: unifiedgosdk.Pointer("3560ecb6-0d10-4d1c-a516-9785b8c4bf77"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -66,7 +66,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-17T11:00:35.380Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-17T13:50:21.920Z"),
         },
         ConnectionID: "<id>",
     })
@@ -154,7 +154,7 @@ func main() {
 
 ## ListAccountingPurchaseorders
 
-Returns a list of AccountingPurchaseorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingPurchaseorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -247,7 +247,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("4484238c-dbdd-47b4-9ba8-c70c89c30514"),
+            ID: unifiedgosdk.Pointer("f99b0c07-2c58-4b79-9fd7-7542a3d4fab5"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -261,7 +261,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-17T11:00:35.382Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-17T13:50:21.925Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -389,7 +389,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("4484238c-dbdd-47b4-9ba8-c70c89c30514"),
+            ID: unifiedgosdk.Pointer("f99b0c07-2c58-4b79-9fd7-7542a3d4fab5"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -403,7 +403,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-17T11:00:35.382Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-17T13:50:21.925Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

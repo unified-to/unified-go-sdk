@@ -1378,6 +1378,39 @@ func (e *ListFulltext) IsExact() bool {
 	return false
 }
 
+// ListFulltextType - How deep query and fulltext search with parent_id: children = direct children only (expand is ignored), subtree = every level below, both = direct children unless expand=true
+type ListFulltextType string
+
+const (
+	ListFulltextTypeChildren ListFulltextType = "children"
+	ListFulltextTypeSubtree  ListFulltextType = "subtree"
+	ListFulltextTypeBoth     ListFulltextType = "both"
+)
+
+func (e ListFulltextType) ToPointer() *ListFulltextType {
+	return &e
+}
+
+// ListFulltextTypeValues returns every known ListFulltextType value in schema order.
+func ListFulltextTypeValues() []ListFulltextType {
+	return []ListFulltextType{
+		ListFulltextTypeChildren,
+		ListFulltextTypeSubtree,
+		ListFulltextTypeBoth,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListFulltextType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "children", "subtree", "both":
+			return true
+		}
+	}
+	return false
+}
+
 type ListGoal string
 
 const (
@@ -4761,38 +4794,6 @@ func NativeWebhookProjectIDValues() []NativeWebhookProjectID {
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *NativeWebhookProjectID) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "supported-required", "supported", "not-supported":
-			return true
-		}
-	}
-	return false
-}
-
-type NativeWebhookPropertyID string
-
-const (
-	NativeWebhookPropertyIDSupportedRequired NativeWebhookPropertyID = "supported-required"
-	NativeWebhookPropertyIDSupported         NativeWebhookPropertyID = "supported"
-	NativeWebhookPropertyIDNotSupported      NativeWebhookPropertyID = "not-supported"
-)
-
-func (e NativeWebhookPropertyID) ToPointer() *NativeWebhookPropertyID {
-	return &e
-}
-
-// NativeWebhookPropertyIDValues returns every known NativeWebhookPropertyID value in schema order.
-func NativeWebhookPropertyIDValues() []NativeWebhookPropertyID {
-	return []NativeWebhookPropertyID{
-		NativeWebhookPropertyIDSupportedRequired,
-		NativeWebhookPropertyIDSupported,
-		NativeWebhookPropertyIDNotSupported,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *NativeWebhookPropertyID) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "supported-required", "supported", "not-supported":

@@ -50,13 +50,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("eb043ef5-1725-4021-ae77-76fda6ee9f5f"),
+            ID: unifiedgosdk.Pointer("ba740f7b-43b7-4bb9-be3b-721dd8d0f740"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-15T19:44:54.406Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T01:11:10.711Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -127,7 +127,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("394ece94-7bf3-4de0-9aca-281a4901567e"),
+            ID: unifiedgosdk.Pointer("9bfd8529-08e2-4eac-bce9-95f7ab8511eb"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -164,7 +164,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T04:31:24.471Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T07:06:30.156Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -308,7 +308,7 @@ func main() {
 
 ## ListCommerceReservations
 
-Returns a list of CommerceReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CommerceReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -362,7 +362,7 @@ func main() {
 
 ## ListPropertyReservations
 
-Returns a list of PropertyReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -447,13 +447,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("96d434c7-3c81-4629-a3df-8f2a92aff329"),
+            ID: unifiedgosdk.Pointer("23486766-6d22-45f6-aca4-5cca1dd5da20"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-15T19:44:54.408Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T01:11:10.713Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -525,7 +525,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("c92d674c-a681-4ab4-a775-738496209105"),
+            ID: unifiedgosdk.Pointer("9262e6f5-d13c-4a5a-8d94-c82390ba188f"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -562,7 +562,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T04:31:24.472Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T07:06:30.157Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -738,13 +738,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("96d434c7-3c81-4629-a3df-8f2a92aff329"),
+            ID: unifiedgosdk.Pointer("23486766-6d22-45f6-aca4-5cca1dd5da20"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-15T19:44:54.408Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T01:11:10.713Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -816,7 +816,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("c92d674c-a681-4ab4-a775-738496209105"),
+            ID: unifiedgosdk.Pointer("9262e6f5-d13c-4a5a-8d94-c82390ba188f"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -853,7 +853,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T04:31:24.472Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T07:06:30.157Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",

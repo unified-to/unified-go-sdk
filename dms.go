@@ -2992,7 +2992,7 @@ func (s *Dms) GetDmsVehiclesale(ctx context.Context, request operations.GetDmsVe
 }
 
 // ListDmsAppointments - List all appointments
-// Returns a list of DmsAppointments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of DmsAppointments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Dms) ListDmsAppointments(ctx context.Context, request operations.ListDmsAppointmentsRequest, opts ...operations.Option) (*operations.ListDmsAppointmentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3200,7 +3200,7 @@ func (s *Dms) ListDmsAppointments(ctx context.Context, request operations.ListDm
 }
 
 // ListDmsOpcodes - List all opcodes
-// Returns a list of DmsOpcodes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of DmsOpcodes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Dms) ListDmsOpcodes(ctx context.Context, request operations.ListDmsOpcodesRequest, opts ...operations.Option) (*operations.ListDmsOpcodesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3408,7 +3408,7 @@ func (s *Dms) ListDmsOpcodes(ctx context.Context, request operations.ListDmsOpco
 }
 
 // ListDmsParts - List all parts
-// Returns a list of DmsParts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of DmsParts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Dms) ListDmsParts(ctx context.Context, request operations.ListDmsPartsRequest, opts ...operations.Option) (*operations.ListDmsPartsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3616,7 +3616,7 @@ func (s *Dms) ListDmsParts(ctx context.Context, request operations.ListDmsPartsR
 }
 
 // ListDmsPartsales - List all partsales
-// Returns a list of DmsPartsales. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of DmsPartsales. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Dms) ListDmsPartsales(ctx context.Context, request operations.ListDmsPartsalesRequest, opts ...operations.Option) (*operations.ListDmsPartsalesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3824,7 +3824,7 @@ func (s *Dms) ListDmsPartsales(ctx context.Context, request operations.ListDmsPa
 }
 
 // ListDmsRepairorders - List all repairorders
-// Returns a list of DmsRepairorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of DmsRepairorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Dms) ListDmsRepairorders(ctx context.Context, request operations.ListDmsRepairordersRequest, opts ...operations.Option) (*operations.ListDmsRepairordersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4032,7 +4032,7 @@ func (s *Dms) ListDmsRepairorders(ctx context.Context, request operations.ListDm
 }
 
 // ListDmsVehicles - List all vehicles
-// Returns a list of DmsVehicles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of DmsVehicles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Dms) ListDmsVehicles(ctx context.Context, request operations.ListDmsVehiclesRequest, opts ...operations.Option) (*operations.ListDmsVehiclesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4240,7 +4240,7 @@ func (s *Dms) ListDmsVehicles(ctx context.Context, request operations.ListDmsVeh
 }
 
 // ListDmsVehiclesales - List all vehiclesales
-// Returns a list of DmsVehiclesales. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of DmsVehiclesales. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Dms) ListDmsVehiclesales(ctx context.Context, request operations.ListDmsVehiclesalesRequest, opts ...operations.Option) (*operations.ListDmsVehiclesalesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

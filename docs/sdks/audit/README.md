@@ -39,9 +39,9 @@ func main() {
     res, err := s.Audit.CreateQmsAudit(ctx, operations.CreateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-23T22:54:37.962Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-24T21:09:18.629Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bfe40d21-0b5d-46f2-a6bc-a084b4642d77"),
+            ID: unifiedgosdk.Pointer("f2c525c3-a360-44c0-8ea0-4872e1238f4c"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -50,10 +50,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-04T10:40:02.722Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-04T19:04:25.681Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-24T14:18:33.996Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-25T03:15:13.449Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -142,7 +142,7 @@ func main() {
 
 ## ListQmsAudits
 
-Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -223,9 +223,9 @@ func main() {
     res, err := s.Audit.PatchQmsAudit(ctx, operations.PatchQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-23T22:54:37.967Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-24T21:09:18.636Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("e6aa88e6-95c9-4f14-8498-1ddc576c3a93"),
+            ID: unifiedgosdk.Pointer("b93289a0-991b-4b21-85bf-34a8330e1efa"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -234,10 +234,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-04T10:40:02.723Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-04T19:04:25.684Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-24T14:18:33.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-25T03:15:13.453Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -299,9 +299,9 @@ func main() {
     res, err := s.Audit.UpdateQmsAudit(ctx, operations.UpdateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-23T22:54:37.967Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-24T21:09:18.636Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("e6aa88e6-95c9-4f14-8498-1ddc576c3a93"),
+            ID: unifiedgosdk.Pointer("b93289a0-991b-4b21-85bf-34a8330e1efa"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -310,10 +310,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-04T10:40:02.723Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-04T19:04:25.684Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-24T14:18:33.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-25T03:15:13.453Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",

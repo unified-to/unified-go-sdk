@@ -40,14 +40,14 @@ func main() {
     res, err := s.Volume.CreateComputeVolume(ctx, operations.CreateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("3541cf9a-4bce-48cf-87c5-1a191232d609"),
+            ID: unifiedgosdk.Pointer("cebe6578-0cfd-44d7-9465-efa902396d0a"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-27T03:57:18.944Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-27T11:49:09.019Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -136,7 +136,7 @@ func main() {
 
 ## ListComputeVolumes
 
-Returns a list of ComputeVolumes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ComputeVolumes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -217,14 +217,14 @@ func main() {
     res, err := s.Volume.PatchComputeVolume(ctx, operations.PatchComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("8d50be1b-4940-45c1-814c-d73a031aa39c"),
+            ID: unifiedgosdk.Pointer("d97959ea-6823-448e-ad73-0a900fc2c5b0"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-27T03:57:18.946Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-27T11:49:09.020Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -341,14 +341,14 @@ func main() {
     res, err := s.Volume.UpdateComputeVolume(ctx, operations.UpdateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("8d50be1b-4940-45c1-814c-d73a031aa39c"),
+            ID: unifiedgosdk.Pointer("d97959ea-6823-448e-ad73-0a900fc2c5b0"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-27T03:57:18.946Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-27T11:49:09.020Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",

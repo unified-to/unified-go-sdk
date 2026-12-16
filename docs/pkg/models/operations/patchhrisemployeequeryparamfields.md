@@ -69,5 +69,7 @@ value := operations.PatchHrisEmployeeQueryParamFieldsID
 | `PatchHrisEmployeeQueryParamFieldsI9VerifiedAt`           | i9_verified_at                                            |
 | `PatchHrisEmployeeQueryParamFieldsVisas`                  | visas                                                     |
 | `PatchHrisEmployeeQueryParamFieldsJobLevel`               | job_level                                                 |
+| `PatchHrisEmployeeQueryParamFieldsSkills`                 | skills                                                    |
+| `PatchHrisEmployeeQueryParamFieldsCertifications`         | certifications                                            |
 | `PatchHrisEmployeeQueryParamFieldsRaw`                    | raw                                                       |
 | `PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds`       | __unified_person_ids                                      |

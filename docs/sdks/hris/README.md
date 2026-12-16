@@ -143,32 +143,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T17:42:58.552Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T18:14:25.942Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-12T02:24:16.844Z"),
-                    ID: unifiedgosdk.Pointer("ee9e5ee2-eaf6-43bc-bee7-41311ff9e8e7"),
+                    EndAt: types.MustNewTimeFromString("2024-03-12T14:30:14.452Z"),
+                    ID: unifiedgosdk.Pointer("f75755d3-745d-4672-925a-f91696597de4"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-22T09:29:29.817Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-22T20:10:20.846Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-21T20:41:11.727Z"),
+            EndAt: types.MustTimeFromString("2024-05-22T09:41:33.427Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("cee702f4-12bd-4288-bd10-b606b8df34ee"),
+            ID: unifiedgosdk.Pointer("84619be9-2833-485f-9e0b-bc807640a3ac"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T16:57:21.321Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T18:10:18.158Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T13:35:04.430Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T15:43:15.998Z"),
         },
         ConnectionID: "<id>",
     })
@@ -234,7 +234,7 @@ func main() {
             CountryCode: unifiedgosdk.Pointer("US"),
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("0c5b0f2c-3ae4-4ad1-ad54-82032244f168"),
+            ID: unifiedgosdk.Pointer("024f3015-6ea3-4b42-94ef-9905cdf2a114"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -242,7 +242,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T19:18:59.881Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T15:36:58.870Z"),
         },
         ConnectionID: "<id>",
     })
@@ -310,13 +310,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("69b750a5-79da-48b4-83ae-f5c227a30782"),
+            ID: unifiedgosdk.Pointer("c738a689-e106-4b88-a201-e6f081185f76"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-07T00:59:35.458Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T20:48:01.000Z"),
         },
         ConnectionID: "<id>",
     })
@@ -384,11 +384,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("ee81a609-975a-4b74-904d-31553554f301"),
+            ID: unifiedgosdk.Pointer("611ad369-6519-4c5b-a9eb-a803fa00ae4d"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.440Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-03T06:14:19.375Z"),
         },
         ConnectionID: "<id>",
     })
@@ -454,15 +454,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("0ae6e98b-65b9-4282-8bf2-73bd6e7b9b92"),
+            ID: unifiedgosdk.Pointer("fde45c83-0b5b-49f2-94fb-76ecbfe62c24"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-26T02:27:59.568Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-26T21:30:34.582Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-25T01:17:49.867Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-25T16:41:05.942Z"),
         },
         ConnectionID: "<id>",
     })
@@ -529,7 +529,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("fbc9f51c-919a-493d-b2e2-c9702233d718"),
+            ID: unifiedgosdk.Pointer("82fba468-4ec3-47da-af7b-77f8aa970cea"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -537,7 +537,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T16:22:07.315Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-09T06:12:46.346Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -600,10 +600,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("3b115306-07d4-422b-8927-33229cd95629"),
+            ID: unifiedgosdk.Pointer("c3d1b0c9-923f-4b11-8fb7-4f8f599687e4"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T08:10:44.256Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T02:45:10.042Z"),
         },
         ConnectionID: "<id>",
     })
@@ -666,12 +666,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("bb13e8b0-d427-4afd-9b14-75d7f253343b"),
+            ID: unifiedgosdk.Pointer("e20d60dd-7ab9-48d7-a4e0-a4bc42170aaa"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-19T06:49:31.645Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-19T18:07:29.335Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T04:58:12.436Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T08:19:13.452Z"),
         },
         ConnectionID: "<id>",
     })
@@ -731,50 +731,50 @@ func main() {
     res, err := s.Hris.CreateHrisEmployee(ctx, operations.CreateHrisEmployeeRequest{
         HrisEmployee: shared.HrisEmployee{
             Address: &shared.PropertyHrisEmployeeAddress{
-                Address1: unifiedgosdk.Pointer("2702 Orlo Lake"),
-                Address2: unifiedgosdk.Pointer("Apt. 163"),
-                City: unifiedgosdk.Pointer("Emardton"),
+                Address1: unifiedgosdk.Pointer("1636 Anissa Circle"),
+                Address2: unifiedgosdk.Pointer("Suite 844"),
+                City: unifiedgosdk.Pointer("North Breanneberg"),
                 CountryCode: unifiedgosdk.Pointer("US"),
-                PostalCode: unifiedgosdk.Pointer("84400-1711"),
-                Region: unifiedgosdk.Pointer("California"),
-                RegionCode: unifiedgosdk.Pointer("AZ"),
+                PostalCode: unifiedgosdk.Pointer("18978"),
+                Region: unifiedgosdk.Pointer("South Dakota"),
+                RegionCode: unifiedgosdk.Pointer("MN"),
             },
-            Bio: unifiedgosdk.Pointer("awareness supporter, grad"),
+            Bio: unifiedgosdk.Pointer("sushi devotee, singer"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
-                    Amount: unifiedgosdk.Pointer[float64](152000.0),
+                    Amount: unifiedgosdk.Pointer[float64](159000.0),
                     Currency: unifiedgosdk.Pointer("USD"),
                     Frequency: shared.HrisCompensationFrequencyYear.ToPointer(),
-                    Notes: unifiedgosdk.Pointer("Tergeo laborum laboriosam tutis."),
+                    Notes: unifiedgosdk.Pointer("Soleo."),
                     StartAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-                    Type: shared.HrisCompensationTypeHourly.ToPointer(),
+                    Type: shared.HrisCompensationTypeCommission.ToPointer(),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            DateOfBirth: types.MustNewTimeFromString("2001-04-22"),
+            DateOfBirth: types.MustNewTimeFromString("1989-02-27"),
             Emails: []shared.HrisEmail{
                 shared.HrisEmail{
                     Email: "milo.padberg@known-petal.com",
                     Type: shared.HrisEmailTypeWork.ToPointer(),
                 },
             },
-            EmployeeNumber: unifiedgosdk.Pointer("Ot169CGuCk"),
+            EmployeeNumber: unifiedgosdk.Pointer("3qaL1eiPnL"),
             EmploymentStatus: shared.EmploymentStatusActive.ToPointer(),
-            EmploymentType: shared.HrisEmployeeEmploymentTypePartTime.ToPointer(),
+            EmploymentType: shared.HrisEmployeeEmploymentTypeIntern.ToPointer(),
             FirstName: unifiedgosdk.Pointer("Milo"),
-            FlsaStatus: shared.FlsaStatusExempt.ToPointer(),
-            Gender: shared.HrisEmployeeGenderIntersex.ToPointer(),
-            HasMfa: unifiedgosdk.Pointer(false),
+            FlsaStatus: shared.FlsaStatusNonExempt.ToPointer(),
+            Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
+            HasMfa: unifiedgosdk.Pointer(true),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("fec07afc-8ce5-4a76-ba73-ae42ff6c0e9c"),
-            ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/85.jpg"),
+            ID: unifiedgosdk.Pointer("4fd04585-4c8e-4b2e-a9ee-2a4b66be279e"),
+            ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
-            LanguageLocale: unifiedgosdk.Pointer("in"),
+            LanguageLocale: unifiedgosdk.Pointer("en"),
             LastName: unifiedgosdk.Pointer("Padberg"),
             Locations: []shared.HrisLocation{},
-            MaritalStatus: shared.HrisEmployeeMaritalStatusMarried.ToPointer(),
+            MaritalStatus: shared.HrisEmployeeMaritalStatusSingle.ToPointer(),
             Metadata: []shared.HrisMetadata{
                 shared.HrisMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateHrisMetadataExtraDataMapOfAny(
@@ -783,66 +783,65 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("94b15355-b0f4-471c-828f-77a153f3fa7c"),
+                    ID: unifiedgosdk.Pointer("a848a1bf-ac65-4f1a-a25f-a8014b59d171"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
-                        "celo",
+                        "teneo",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Milo Padberg"),
-            PayFrequency: shared.PayFrequencyWeek.ToPointer(),
-            Pronouns: unifiedgosdk.Pointer("she/her"),
+            PayFrequency: shared.PayFrequencyBiweekly.ToPointer(),
+            Pronouns: unifiedgosdk.Pointer("he/him"),
             Relationships: []shared.HrisEmployeerelationship{
                 shared.HrisEmployeerelationship{
                     Emails: []shared.HrisEmail{
                         shared.HrisEmail{
-                            Email: "oscar.padberg@gmail.com",
+                            Email: "amanda.padberg@outlook.com",
                         },
                     },
-                    Name: unifiedgosdk.Pointer("Oscar Padberg"),
-                    Type: shared.HrisEmployeerelationshipTypeSibling.ToPointer(),
+                    Name: unifiedgosdk.Pointer("Amanda Padberg"),
+                    Type: shared.HrisEmployeerelationshipTypeChild.ToPointer(),
                 },
                 shared.HrisEmployeerelationship{
                     Emails: []shared.HrisEmail{
                         shared.HrisEmail{
-                            Email: "norene.padberg@outlook.com",
+                            Email: "alex.padberg@hotmail.com",
                         },
                     },
-                    Name: unifiedgosdk.Pointer("Norene Padberg"),
-                    Type: shared.HrisEmployeerelationshipTypeOther.ToPointer(),
+                    Name: unifiedgosdk.Pointer("Alex Padberg"),
+                    Type: shared.HrisEmployeerelationshipTypeEmergency.ToPointer(),
                 },
             },
-            Salutation: unifiedgosdk.Pointer("Mr."),
+            Salutation: unifiedgosdk.Pointer("Miss"),
             SeniorityStartedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
             ServiceStartedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            SsnSin: unifiedgosdk.Pointer("578-43-0805"),
-            StorageQuotaAllocated: unifiedgosdk.Pointer[float64](1590710.0),
-            StorageQuotaAvailable: unifiedgosdk.Pointer[float64](7688906.0),
-            StorageQuotaUsed: unifiedgosdk.Pointer[float64](952356.0),
+            Skills: []shared.HrisSkill{
+                shared.HrisSkill{
+                    Level: unifiedgosdk.Pointer("Advanced"),
+                    Name: unifiedgosdk.Pointer("Customer Service"),
+                },
+            },
+            SsnSin: unifiedgosdk.Pointer("755-85-7843"),
+            StorageQuotaAllocated: unifiedgosdk.Pointer[float64](8366932.0),
+            StorageQuotaAvailable: unifiedgosdk.Pointer[float64](1546194.0),
+            StorageQuotaUsed: unifiedgosdk.Pointer[float64](657657.0),
             Telephones: []shared.HrisTelephone{
                 shared.HrisTelephone{
                     Telephone: "(980) 337-0594",
-                    Type: shared.HrisTelephoneTypeFax.ToPointer(),
+                    Type: shared.HrisTelephoneTypeWork.ToPointer(),
+                },
+                shared.HrisTelephone{
+                    Telephone: "(840) 216-6463",
+                    Type: shared.HrisTelephoneTypeWork.ToPointer(),
                 },
             },
             TimeoffDaysTotal: unifiedgosdk.Pointer[float64](17.0),
-            TimeoffDaysUsed: unifiedgosdk.Pointer[float64](9.0),
-            Timezone: unifiedgosdk.Pointer("Europe/Ljubljana"),
+            TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
+            Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-25T11:12:43.562Z"),
-            Visas: []shared.HrisVisa{
-                shared.HrisVisa{
-                    CountryCode: unifiedgosdk.Pointer("GB"),
-                    ExpiresAt: types.MustNewTimeFromString("2024-12-12"),
-                    IssuedAt: types.MustNewTimeFromString("2019-09-16"),
-                    Number: unifiedgosdk.Pointer("5IAUGV7U7"),
-                    OriginalType: unifiedgosdk.Pointer("L-1"),
-                    Status: shared.HrisVisaStatusActive.ToPointer(),
-                    Type: shared.HrisVisaTypeVisa.ToPointer(),
-                },
-            },
+            UpdatedAt: types.MustNewTimeFromString("2023-11-30T00:38:56.602Z"),
         },
         ConnectionID: "<id>",
     })
@@ -903,12 +902,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("b069003f-e286-4e5b-8f16-66ccff431b9f"),
+            ID: unifiedgosdk.Pointer("8f2cff51-a021-41ef-aaec-ea43c3a90555"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-08T03:57:02.963Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-09T01:27:24.951Z"),
         },
         ConnectionID: "<id>",
     })
@@ -971,11 +970,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("360c9ac6-109c-4c67-89aa-ad172a2a2be0"),
+            ID: unifiedgosdk.Pointer("ebe7e55a-4ed8-4997-8b21-5d0f3c840669"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T22:21:41.414Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-20T07:48:01.978Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1046,7 +1045,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("f3267b50-83c8-4c3e-8551-eec19a5661e7"),
+            ID: unifiedgosdk.Pointer("af342a15-a2ab-402e-9b59-c0249d7d28c0"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -1067,7 +1066,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-11T04:20:49.177Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-11T13:29:53.131Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1133,13 +1132,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("8812b495-6bbe-4239-9961-cf143a552e76"),
+            ID: unifiedgosdk.Pointer("db705136-9476-4df9-a3c2-4662f5cf5236"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T02:52:07.094Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-10T08:15:05.082Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -1206,7 +1205,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("cac0012a-bf43-42c7-a374-b150ea911356"),
+            ID: unifiedgosdk.Pointer("b131f9c9-7219-470b-ae6d-7b0b9560ceac"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -1214,7 +1213,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-25T08:26:11.004Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-26T08:39:02.557Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1273,7 +1272,7 @@ func main() {
 
     res, err := s.Hris.CreateHrisTimeoff(ctx, operations.CreateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T13:04:55.494Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T14:58:47.702Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -1287,16 +1286,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-01T21:07:48.476Z"),
-            ID: unifiedgosdk.Pointer("1b9f789c-8ace-403e-ba1c-d0529e2349d1"),
+            EndAt: types.MustNewTimeFromString("2025-02-02T13:09:16.149Z"),
+            ID: unifiedgosdk.Pointer("a027017f-26b0-4b8b-b083-ee621217d3f6"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-25T15:01:39.799Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-26T00:30:56.168Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T03:26:22.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T07:13:57.113Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -1356,7 +1355,7 @@ func main() {
 
     res, err := s.Hris.CreateHrisTimeshift(ctx, operations.CreateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-09T22:51:20.288Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-10T09:16:52.654Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -1368,13 +1367,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-20T10:44:52.447Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-21T11:32:08.701Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("06485a4b-2ab8-4a65-ae74-fedb58d5cc1b"),
+            ID: unifiedgosdk.Pointer("f6045f25-0054-40a0-9c3c-88c817896fc6"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-12T07:12:29.876Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-16T22:43:00.362Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-12T21:00:30.228Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-17T05:34:08.534Z"),
         },
         ConnectionID: "<id>",
     })
@@ -2452,7 +2451,7 @@ func main() {
 
 ## ListHrisAttendances
 
-Returns a list of HrisAttendances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisAttendances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2506,7 +2505,7 @@ func main() {
 
 ## ListHrisBankaccounts
 
-Returns a list of HrisBankaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisBankaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2560,7 +2559,7 @@ func main() {
 
 ## ListHrisBenefits
 
-Returns a list of HrisBenefits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisBenefits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2614,7 +2613,7 @@ func main() {
 
 ## ListHrisCompanies
 
-Returns a list of HrisCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisCompanies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2668,7 +2667,7 @@ func main() {
 
 ## ListHrisDeductions
 
-Returns a list of HrisDeductions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisDeductions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2722,7 +2721,7 @@ func main() {
 
 ## ListHrisDevices
 
-Returns a list of HrisDevices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisDevices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2776,7 +2775,7 @@ func main() {
 
 ## ListHrisDocuments
 
-Returns a list of HrisDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2830,7 +2829,7 @@ func main() {
 
 ## ListHrisEarnings
 
-Returns a list of HrisEarnings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisEarnings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2884,7 +2883,7 @@ func main() {
 
 ## ListHrisEmployees
 
-Returns a list of HrisEmployees. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisEmployees. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2938,7 +2937,7 @@ func main() {
 
 ## ListHrisGroups
 
-Returns a list of HrisGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2992,7 +2991,7 @@ func main() {
 
 ## ListHrisJobs
 
-Returns a list of HrisJobs. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisJobs. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3046,7 +3045,7 @@ func main() {
 
 ## ListHrisLocations
 
-Returns a list of HrisLocations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisLocations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3100,7 +3099,7 @@ func main() {
 
 ## ListHrisPaycodes
 
-Returns a list of HrisPaycodes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisPaycodes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3154,7 +3153,7 @@ func main() {
 
 ## ListHrisPayrolls
 
-Returns a list of HrisPayrolls. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisPayrolls. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3208,7 +3207,7 @@ func main() {
 
 ## ListHrisPayslips
 
-Returns a list of HrisPayslips. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisPayslips. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3262,7 +3261,7 @@ func main() {
 
 ## ListHrisTaxonomies
 
-Returns a list of HrisTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3316,7 +3315,7 @@ func main() {
 
 ## ListHrisTaxwithholdings
 
-Returns a list of HrisTaxwithholdings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisTaxwithholdings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3370,7 +3369,7 @@ func main() {
 
 ## ListHrisTimeoffs
 
-Returns a list of HrisTimeoffs. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisTimeoffs. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3424,7 +3423,7 @@ func main() {
 
 ## ListHrisTimeshifts
 
-Returns a list of HrisTimeshifts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisTimeshifts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3512,32 +3511,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T17:42:58.552Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T18:14:25.942Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-12T02:24:16.849Z"),
-                    ID: unifiedgosdk.Pointer("e12cd7f1-da72-4fa3-b035-c86654174a30"),
+                    EndAt: types.MustNewTimeFromString("2024-03-12T14:30:14.456Z"),
+                    ID: unifiedgosdk.Pointer("3b6cc735-a17f-455e-a86e-ce4d328016a5"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-22T09:29:29.821Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-22T20:10:20.850Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-21T20:41:11.732Z"),
+            EndAt: types.MustTimeFromString("2024-05-22T09:41:33.432Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("7ff02414-a10d-4bc8-ab93-1b40cfa36241"),
+            ID: unifiedgosdk.Pointer("7a568b15-8b63-4061-b265-67d2919b2f40"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T16:57:21.321Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T18:10:18.158Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T13:35:04.431Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T15:43:15.999Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3604,7 +3603,7 @@ func main() {
             CountryCode: unifiedgosdk.Pointer("US"),
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("32fe4b65-98a2-4b12-898b-323caa57e74d"),
+            ID: unifiedgosdk.Pointer("e1dde661-82e6-4583-9565-47b311a5fdd2"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -3612,7 +3611,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T19:18:59.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T15:36:58.877Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3681,13 +3680,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("624e02d9-d141-4c14-b954-ab03dbcef9ef"),
+            ID: unifiedgosdk.Pointer("c3f091e2-c949-4c16-a808-d370a852b1e1"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-07T00:59:35.464Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T20:48:01.012Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3756,11 +3755,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("00fcf312-ad5d-422c-bc6b-dc43d08ed3d1"),
+            ID: unifiedgosdk.Pointer("aef5c933-2228-4b5b-91c9-4affff95cbb5"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.444Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-03T06:14:19.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3827,15 +3826,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("efd926e2-cb46-4c46-bd12-95a759c7140b"),
+            ID: unifiedgosdk.Pointer("712e8fd9-8775-4632-952e-9118ba1c9010"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-26T02:27:59.572Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-26T21:30:34.587Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-25T01:17:49.870Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-25T16:41:05.946Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3903,7 +3902,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aa887e6e-bff2-4718-ab34-bec34b1bbaa2"),
+            ID: unifiedgosdk.Pointer("48a646fe-42ba-4fee-ae9b-16193213f93e"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -3911,7 +3910,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T16:22:07.318Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-09T06:12:46.349Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -3975,10 +3974,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("cde5b31f-a61a-453f-87af-d9a8b63e04db"),
+            ID: unifiedgosdk.Pointer("5f8783aa-2d0a-49e3-bede-bf77d3ed250b"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T08:10:44.259Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T02:45:10.046Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4042,12 +4041,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("8f6a8d7e-06cf-4a33-b955-af24a357aecd"),
+            ID: unifiedgosdk.Pointer("ab15a943-6a09-4f32-89ea-cb74cd6b9a22"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-19T06:49:31.648Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-19T18:07:29.339Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T04:58:12.437Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T08:19:13.454Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4108,50 +4107,50 @@ func main() {
     res, err := s.Hris.PatchHrisEmployee(ctx, operations.PatchHrisEmployeeRequest{
         HrisEmployee: shared.HrisEmployee{
             Address: &shared.PropertyHrisEmployeeAddress{
-                Address1: unifiedgosdk.Pointer("2702 Orlo Lake"),
-                Address2: unifiedgosdk.Pointer("Apt. 163"),
-                City: unifiedgosdk.Pointer("Emardton"),
+                Address1: unifiedgosdk.Pointer("1636 Anissa Circle"),
+                Address2: unifiedgosdk.Pointer("Suite 844"),
+                City: unifiedgosdk.Pointer("North Breanneberg"),
                 CountryCode: unifiedgosdk.Pointer("US"),
-                PostalCode: unifiedgosdk.Pointer("84400-1711"),
-                Region: unifiedgosdk.Pointer("California"),
-                RegionCode: unifiedgosdk.Pointer("AZ"),
+                PostalCode: unifiedgosdk.Pointer("18978"),
+                Region: unifiedgosdk.Pointer("South Dakota"),
+                RegionCode: unifiedgosdk.Pointer("MN"),
             },
-            Bio: unifiedgosdk.Pointer("awareness supporter, grad"),
+            Bio: unifiedgosdk.Pointer("sushi devotee, singer"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
-                    Amount: unifiedgosdk.Pointer[float64](152000.0),
+                    Amount: unifiedgosdk.Pointer[float64](159000.0),
                     Currency: unifiedgosdk.Pointer("USD"),
                     Frequency: shared.HrisCompensationFrequencyYear.ToPointer(),
-                    Notes: unifiedgosdk.Pointer("Tergeo laborum laboriosam tutis."),
+                    Notes: unifiedgosdk.Pointer("Soleo."),
                     StartAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-                    Type: shared.HrisCompensationTypeHourly.ToPointer(),
+                    Type: shared.HrisCompensationTypeCommission.ToPointer(),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            DateOfBirth: types.MustNewTimeFromString("2001-04-22"),
+            DateOfBirth: types.MustNewTimeFromString("1989-02-27"),
             Emails: []shared.HrisEmail{
                 shared.HrisEmail{
                     Email: "milo.padberg@known-petal.com",
                     Type: shared.HrisEmailTypeWork.ToPointer(),
                 },
             },
-            EmployeeNumber: unifiedgosdk.Pointer("Ot169CGuCk"),
+            EmployeeNumber: unifiedgosdk.Pointer("3qaL1eiPnL"),
             EmploymentStatus: shared.EmploymentStatusActive.ToPointer(),
-            EmploymentType: shared.HrisEmployeeEmploymentTypePartTime.ToPointer(),
+            EmploymentType: shared.HrisEmployeeEmploymentTypeIntern.ToPointer(),
             FirstName: unifiedgosdk.Pointer("Milo"),
-            FlsaStatus: shared.FlsaStatusExempt.ToPointer(),
-            Gender: shared.HrisEmployeeGenderIntersex.ToPointer(),
-            HasMfa: unifiedgosdk.Pointer(false),
+            FlsaStatus: shared.FlsaStatusNonExempt.ToPointer(),
+            Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
+            HasMfa: unifiedgosdk.Pointer(true),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("7f3d3542-b56f-46dc-8699-a076f6ac0dd6"),
-            ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/85.jpg"),
+            ID: unifiedgosdk.Pointer("893cc2fc-66dd-49ea-9343-5dfcf9679921"),
+            ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
-            LanguageLocale: unifiedgosdk.Pointer("in"),
+            LanguageLocale: unifiedgosdk.Pointer("en"),
             LastName: unifiedgosdk.Pointer("Padberg"),
             Locations: []shared.HrisLocation{},
-            MaritalStatus: shared.HrisEmployeeMaritalStatusMarried.ToPointer(),
+            MaritalStatus: shared.HrisEmployeeMaritalStatusSingle.ToPointer(),
             Metadata: []shared.HrisMetadata{
                 shared.HrisMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateHrisMetadataExtraDataMapOfAny(
@@ -4160,66 +4159,65 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("6317dfc9-45dd-4bc6-a0a5-e15b38afdc55"),
+                    ID: unifiedgosdk.Pointer("dc06fbd7-5e42-42f7-94a0-9f16d3571817"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
-                        "celo",
+                        "teneo",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Milo Padberg"),
-            PayFrequency: shared.PayFrequencyWeek.ToPointer(),
-            Pronouns: unifiedgosdk.Pointer("she/her"),
+            PayFrequency: shared.PayFrequencyBiweekly.ToPointer(),
+            Pronouns: unifiedgosdk.Pointer("he/him"),
             Relationships: []shared.HrisEmployeerelationship{
                 shared.HrisEmployeerelationship{
                     Emails: []shared.HrisEmail{
                         shared.HrisEmail{
-                            Email: "oscar.padberg@gmail.com",
+                            Email: "amanda.padberg@outlook.com",
                         },
                     },
-                    Name: unifiedgosdk.Pointer("Oscar Padberg"),
-                    Type: shared.HrisEmployeerelationshipTypeSibling.ToPointer(),
+                    Name: unifiedgosdk.Pointer("Amanda Padberg"),
+                    Type: shared.HrisEmployeerelationshipTypeChild.ToPointer(),
                 },
                 shared.HrisEmployeerelationship{
                     Emails: []shared.HrisEmail{
                         shared.HrisEmail{
-                            Email: "norene.padberg@outlook.com",
+                            Email: "alex.padberg@hotmail.com",
                         },
                     },
-                    Name: unifiedgosdk.Pointer("Norene Padberg"),
-                    Type: shared.HrisEmployeerelationshipTypeOther.ToPointer(),
+                    Name: unifiedgosdk.Pointer("Alex Padberg"),
+                    Type: shared.HrisEmployeerelationshipTypeEmergency.ToPointer(),
                 },
             },
-            Salutation: unifiedgosdk.Pointer("Mr."),
+            Salutation: unifiedgosdk.Pointer("Miss"),
             SeniorityStartedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
             ServiceStartedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            SsnSin: unifiedgosdk.Pointer("578-43-0805"),
-            StorageQuotaAllocated: unifiedgosdk.Pointer[float64](1590710.0),
-            StorageQuotaAvailable: unifiedgosdk.Pointer[float64](7688906.0),
-            StorageQuotaUsed: unifiedgosdk.Pointer[float64](952356.0),
+            Skills: []shared.HrisSkill{
+                shared.HrisSkill{
+                    Level: unifiedgosdk.Pointer("Advanced"),
+                    Name: unifiedgosdk.Pointer("Customer Service"),
+                },
+            },
+            SsnSin: unifiedgosdk.Pointer("755-85-7843"),
+            StorageQuotaAllocated: unifiedgosdk.Pointer[float64](8366932.0),
+            StorageQuotaAvailable: unifiedgosdk.Pointer[float64](1546194.0),
+            StorageQuotaUsed: unifiedgosdk.Pointer[float64](657657.0),
             Telephones: []shared.HrisTelephone{
                 shared.HrisTelephone{
                     Telephone: "(980) 337-0594",
-                    Type: shared.HrisTelephoneTypeFax.ToPointer(),
+                    Type: shared.HrisTelephoneTypeWork.ToPointer(),
+                },
+                shared.HrisTelephone{
+                    Telephone: "(840) 216-6463",
+                    Type: shared.HrisTelephoneTypeWork.ToPointer(),
                 },
             },
             TimeoffDaysTotal: unifiedgosdk.Pointer[float64](17.0),
-            TimeoffDaysUsed: unifiedgosdk.Pointer[float64](9.0),
-            Timezone: unifiedgosdk.Pointer("Europe/Ljubljana"),
+            TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
+            Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-25T11:12:43.577Z"),
-            Visas: []shared.HrisVisa{
-                shared.HrisVisa{
-                    CountryCode: unifiedgosdk.Pointer("GB"),
-                    ExpiresAt: types.MustNewTimeFromString("2024-12-12"),
-                    IssuedAt: types.MustNewTimeFromString("2019-09-16"),
-                    Number: unifiedgosdk.Pointer("5IAUGV7U7"),
-                    OriginalType: unifiedgosdk.Pointer("L-1"),
-                    Status: shared.HrisVisaStatusActive.ToPointer(),
-                    Type: shared.HrisVisaTypeVisa.ToPointer(),
-                },
-            },
+            UpdatedAt: types.MustNewTimeFromString("2023-11-30T00:38:56.629Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4281,12 +4279,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("4e849fd0-0565-4b95-95e2-1468b7628847"),
+            ID: unifiedgosdk.Pointer("60b753a5-dcb7-45fe-aa8a-83a8d63158fe"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-08T03:57:02.967Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-09T01:27:24.959Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4350,11 +4348,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("7cddadcc-c746-41e1-a42b-482e3ff9687b"),
+            ID: unifiedgosdk.Pointer("13fc5606-64ac-48d9-81fa-5479a86394bc"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T22:21:41.431Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-20T07:48:02.001Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4426,7 +4424,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("b4f3e65a-5b44-47fd-a6ec-72aac85806cc"),
+            ID: unifiedgosdk.Pointer("afa30a6b-0367-41c3-b3ff-d17b2fce8a2f"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -4447,7 +4445,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-11T04:20:49.180Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-11T13:29:53.133Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4514,13 +4512,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("6936664c-aa4f-4d43-804d-ab2348683076"),
+            ID: unifiedgosdk.Pointer("6796dd06-85ce-403b-8f65-fddc9d5e5bed"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T02:52:07.095Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-10T08:15:05.083Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -4588,7 +4586,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("6b23e19d-6c83-4c88-ab4f-c2d2b1283542"),
+            ID: unifiedgosdk.Pointer("e7022842-e2cd-4f28-a150-497324e96df7"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -4596,7 +4594,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-25T08:26:11.010Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-26T08:39:02.565Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4656,7 +4654,7 @@ func main() {
 
     res, err := s.Hris.PatchHrisTimeoff(ctx, operations.PatchHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T13:04:55.494Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T14:58:47.703Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -4670,16 +4668,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-01T21:07:48.480Z"),
-            ID: unifiedgosdk.Pointer("e2f18875-706a-4545-85ca-5ac3face01a1"),
+            EndAt: types.MustNewTimeFromString("2025-02-02T13:09:16.154Z"),
+            ID: unifiedgosdk.Pointer("337e0498-a332-4680-ba06-33632a951001"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-25T15:01:39.801Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-26T00:30:56.171Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T03:26:22.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T07:13:57.114Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -4740,7 +4738,7 @@ func main() {
 
     res, err := s.Hris.PatchHrisTimeshift(ctx, operations.PatchHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-09T22:51:20.289Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-10T09:16:52.657Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -4752,13 +4750,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-20T10:44:52.452Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-21T11:32:08.708Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("f568f395-97fd-410a-8d7e-dd8faa6aaa24"),
+            ID: unifiedgosdk.Pointer("9cb2cc83-afc2-42ba-a069-8c2995ad12b1"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-12T07:12:29.878Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-16T22:43:00.363Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-12T21:00:30.232Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-17T05:34:08.536Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5706,32 +5704,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T17:42:58.552Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T18:14:25.942Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-12T02:24:16.849Z"),
-                    ID: unifiedgosdk.Pointer("e12cd7f1-da72-4fa3-b035-c86654174a30"),
+                    EndAt: types.MustNewTimeFromString("2024-03-12T14:30:14.456Z"),
+                    ID: unifiedgosdk.Pointer("3b6cc735-a17f-455e-a86e-ce4d328016a5"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-22T09:29:29.821Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-22T20:10:20.850Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-21T20:41:11.732Z"),
+            EndAt: types.MustTimeFromString("2024-05-22T09:41:33.432Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("7ff02414-a10d-4bc8-ab93-1b40cfa36241"),
+            ID: unifiedgosdk.Pointer("7a568b15-8b63-4061-b265-67d2919b2f40"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T16:57:21.321Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T18:10:18.158Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T13:35:04.431Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T15:43:15.999Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5798,7 +5796,7 @@ func main() {
             CountryCode: unifiedgosdk.Pointer("US"),
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("32fe4b65-98a2-4b12-898b-323caa57e74d"),
+            ID: unifiedgosdk.Pointer("e1dde661-82e6-4583-9565-47b311a5fdd2"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -5806,7 +5804,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T19:18:59.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T15:36:58.877Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5875,13 +5873,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("624e02d9-d141-4c14-b954-ab03dbcef9ef"),
+            ID: unifiedgosdk.Pointer("c3f091e2-c949-4c16-a808-d370a852b1e1"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-07T00:59:35.464Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T20:48:01.012Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5950,11 +5948,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("00fcf312-ad5d-422c-bc6b-dc43d08ed3d1"),
+            ID: unifiedgosdk.Pointer("aef5c933-2228-4b5b-91c9-4affff95cbb5"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-02T05:22:50.444Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-03T06:14:19.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6021,15 +6019,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("efd926e2-cb46-4c46-bd12-95a759c7140b"),
+            ID: unifiedgosdk.Pointer("712e8fd9-8775-4632-952e-9118ba1c9010"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-26T02:27:59.572Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-26T21:30:34.587Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-25T01:17:49.870Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-25T16:41:05.946Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6097,7 +6095,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aa887e6e-bff2-4718-ab34-bec34b1bbaa2"),
+            ID: unifiedgosdk.Pointer("48a646fe-42ba-4fee-ae9b-16193213f93e"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -6105,7 +6103,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-08T16:22:07.318Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-09T06:12:46.349Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -6169,10 +6167,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("cde5b31f-a61a-453f-87af-d9a8b63e04db"),
+            ID: unifiedgosdk.Pointer("5f8783aa-2d0a-49e3-bede-bf77d3ed250b"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T08:10:44.259Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T02:45:10.046Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6236,12 +6234,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("8f6a8d7e-06cf-4a33-b955-af24a357aecd"),
+            ID: unifiedgosdk.Pointer("ab15a943-6a09-4f32-89ea-cb74cd6b9a22"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-19T06:49:31.648Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-19T18:07:29.339Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T04:58:12.437Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T08:19:13.454Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6302,50 +6300,50 @@ func main() {
     res, err := s.Hris.UpdateHrisEmployee(ctx, operations.UpdateHrisEmployeeRequest{
         HrisEmployee: shared.HrisEmployee{
             Address: &shared.PropertyHrisEmployeeAddress{
-                Address1: unifiedgosdk.Pointer("2702 Orlo Lake"),
-                Address2: unifiedgosdk.Pointer("Apt. 163"),
-                City: unifiedgosdk.Pointer("Emardton"),
+                Address1: unifiedgosdk.Pointer("1636 Anissa Circle"),
+                Address2: unifiedgosdk.Pointer("Suite 844"),
+                City: unifiedgosdk.Pointer("North Breanneberg"),
                 CountryCode: unifiedgosdk.Pointer("US"),
-                PostalCode: unifiedgosdk.Pointer("84400-1711"),
-                Region: unifiedgosdk.Pointer("California"),
-                RegionCode: unifiedgosdk.Pointer("AZ"),
+                PostalCode: unifiedgosdk.Pointer("18978"),
+                Region: unifiedgosdk.Pointer("South Dakota"),
+                RegionCode: unifiedgosdk.Pointer("MN"),
             },
-            Bio: unifiedgosdk.Pointer("awareness supporter, grad"),
+            Bio: unifiedgosdk.Pointer("sushi devotee, singer"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
-                    Amount: unifiedgosdk.Pointer[float64](152000.0),
+                    Amount: unifiedgosdk.Pointer[float64](159000.0),
                     Currency: unifiedgosdk.Pointer("USD"),
                     Frequency: shared.HrisCompensationFrequencyYear.ToPointer(),
-                    Notes: unifiedgosdk.Pointer("Tergeo laborum laboriosam tutis."),
+                    Notes: unifiedgosdk.Pointer("Soleo."),
                     StartAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-                    Type: shared.HrisCompensationTypeHourly.ToPointer(),
+                    Type: shared.HrisCompensationTypeCommission.ToPointer(),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            DateOfBirth: types.MustNewTimeFromString("2001-04-22"),
+            DateOfBirth: types.MustNewTimeFromString("1989-02-27"),
             Emails: []shared.HrisEmail{
                 shared.HrisEmail{
                     Email: "milo.padberg@known-petal.com",
                     Type: shared.HrisEmailTypeWork.ToPointer(),
                 },
             },
-            EmployeeNumber: unifiedgosdk.Pointer("Ot169CGuCk"),
+            EmployeeNumber: unifiedgosdk.Pointer("3qaL1eiPnL"),
             EmploymentStatus: shared.EmploymentStatusActive.ToPointer(),
-            EmploymentType: shared.HrisEmployeeEmploymentTypePartTime.ToPointer(),
+            EmploymentType: shared.HrisEmployeeEmploymentTypeIntern.ToPointer(),
             FirstName: unifiedgosdk.Pointer("Milo"),
-            FlsaStatus: shared.FlsaStatusExempt.ToPointer(),
-            Gender: shared.HrisEmployeeGenderIntersex.ToPointer(),
-            HasMfa: unifiedgosdk.Pointer(false),
+            FlsaStatus: shared.FlsaStatusNonExempt.ToPointer(),
+            Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
+            HasMfa: unifiedgosdk.Pointer(true),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("7f3d3542-b56f-46dc-8699-a076f6ac0dd6"),
-            ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/85.jpg"),
+            ID: unifiedgosdk.Pointer("893cc2fc-66dd-49ea-9343-5dfcf9679921"),
+            ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
-            LanguageLocale: unifiedgosdk.Pointer("in"),
+            LanguageLocale: unifiedgosdk.Pointer("en"),
             LastName: unifiedgosdk.Pointer("Padberg"),
             Locations: []shared.HrisLocation{},
-            MaritalStatus: shared.HrisEmployeeMaritalStatusMarried.ToPointer(),
+            MaritalStatus: shared.HrisEmployeeMaritalStatusSingle.ToPointer(),
             Metadata: []shared.HrisMetadata{
                 shared.HrisMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateHrisMetadataExtraDataMapOfAny(
@@ -6354,66 +6352,65 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("6317dfc9-45dd-4bc6-a0a5-e15b38afdc55"),
+                    ID: unifiedgosdk.Pointer("dc06fbd7-5e42-42f7-94a0-9f16d3571817"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
-                        "celo",
+                        "teneo",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Milo Padberg"),
-            PayFrequency: shared.PayFrequencyWeek.ToPointer(),
-            Pronouns: unifiedgosdk.Pointer("she/her"),
+            PayFrequency: shared.PayFrequencyBiweekly.ToPointer(),
+            Pronouns: unifiedgosdk.Pointer("he/him"),
             Relationships: []shared.HrisEmployeerelationship{
                 shared.HrisEmployeerelationship{
                     Emails: []shared.HrisEmail{
                         shared.HrisEmail{
-                            Email: "oscar.padberg@gmail.com",
+                            Email: "amanda.padberg@outlook.com",
                         },
                     },
-                    Name: unifiedgosdk.Pointer("Oscar Padberg"),
-                    Type: shared.HrisEmployeerelationshipTypeSibling.ToPointer(),
+                    Name: unifiedgosdk.Pointer("Amanda Padberg"),
+                    Type: shared.HrisEmployeerelationshipTypeChild.ToPointer(),
                 },
                 shared.HrisEmployeerelationship{
                     Emails: []shared.HrisEmail{
                         shared.HrisEmail{
-                            Email: "norene.padberg@outlook.com",
+                            Email: "alex.padberg@hotmail.com",
                         },
                     },
-                    Name: unifiedgosdk.Pointer("Norene Padberg"),
-                    Type: shared.HrisEmployeerelationshipTypeOther.ToPointer(),
+                    Name: unifiedgosdk.Pointer("Alex Padberg"),
+                    Type: shared.HrisEmployeerelationshipTypeEmergency.ToPointer(),
                 },
             },
-            Salutation: unifiedgosdk.Pointer("Mr."),
+            Salutation: unifiedgosdk.Pointer("Miss"),
             SeniorityStartedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
             ServiceStartedAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            SsnSin: unifiedgosdk.Pointer("578-43-0805"),
-            StorageQuotaAllocated: unifiedgosdk.Pointer[float64](1590710.0),
-            StorageQuotaAvailable: unifiedgosdk.Pointer[float64](7688906.0),
-            StorageQuotaUsed: unifiedgosdk.Pointer[float64](952356.0),
+            Skills: []shared.HrisSkill{
+                shared.HrisSkill{
+                    Level: unifiedgosdk.Pointer("Advanced"),
+                    Name: unifiedgosdk.Pointer("Customer Service"),
+                },
+            },
+            SsnSin: unifiedgosdk.Pointer("755-85-7843"),
+            StorageQuotaAllocated: unifiedgosdk.Pointer[float64](8366932.0),
+            StorageQuotaAvailable: unifiedgosdk.Pointer[float64](1546194.0),
+            StorageQuotaUsed: unifiedgosdk.Pointer[float64](657657.0),
             Telephones: []shared.HrisTelephone{
                 shared.HrisTelephone{
                     Telephone: "(980) 337-0594",
-                    Type: shared.HrisTelephoneTypeFax.ToPointer(),
+                    Type: shared.HrisTelephoneTypeWork.ToPointer(),
+                },
+                shared.HrisTelephone{
+                    Telephone: "(840) 216-6463",
+                    Type: shared.HrisTelephoneTypeWork.ToPointer(),
                 },
             },
             TimeoffDaysTotal: unifiedgosdk.Pointer[float64](17.0),
-            TimeoffDaysUsed: unifiedgosdk.Pointer[float64](9.0),
-            Timezone: unifiedgosdk.Pointer("Europe/Ljubljana"),
+            TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
+            Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-25T11:12:43.577Z"),
-            Visas: []shared.HrisVisa{
-                shared.HrisVisa{
-                    CountryCode: unifiedgosdk.Pointer("GB"),
-                    ExpiresAt: types.MustNewTimeFromString("2024-12-12"),
-                    IssuedAt: types.MustNewTimeFromString("2019-09-16"),
-                    Number: unifiedgosdk.Pointer("5IAUGV7U7"),
-                    OriginalType: unifiedgosdk.Pointer("L-1"),
-                    Status: shared.HrisVisaStatusActive.ToPointer(),
-                    Type: shared.HrisVisaTypeVisa.ToPointer(),
-                },
-            },
+            UpdatedAt: types.MustNewTimeFromString("2023-11-30T00:38:56.629Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6475,12 +6472,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("4e849fd0-0565-4b95-95e2-1468b7628847"),
+            ID: unifiedgosdk.Pointer("60b753a5-dcb7-45fe-aa8a-83a8d63158fe"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-08T03:57:02.967Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-09T01:27:24.959Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6544,11 +6541,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("7cddadcc-c746-41e1-a42b-482e3ff9687b"),
+            ID: unifiedgosdk.Pointer("13fc5606-64ac-48d9-81fa-5479a86394bc"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T22:21:41.431Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-20T07:48:02.001Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6620,7 +6617,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("b4f3e65a-5b44-47fd-a6ec-72aac85806cc"),
+            ID: unifiedgosdk.Pointer("afa30a6b-0367-41c3-b3ff-d17b2fce8a2f"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -6641,7 +6638,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-11T04:20:49.180Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-11T13:29:53.133Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6708,13 +6705,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("6936664c-aa4f-4d43-804d-ab2348683076"),
+            ID: unifiedgosdk.Pointer("6796dd06-85ce-403b-8f65-fddc9d5e5bed"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T02:52:07.095Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-10T08:15:05.083Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -6782,7 +6779,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("6b23e19d-6c83-4c88-ab4f-c2d2b1283542"),
+            ID: unifiedgosdk.Pointer("e7022842-e2cd-4f28-a150-497324e96df7"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -6790,7 +6787,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-25T08:26:11.010Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-26T08:39:02.565Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6850,7 +6847,7 @@ func main() {
 
     res, err := s.Hris.UpdateHrisTimeoff(ctx, operations.UpdateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T13:04:55.494Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T14:58:47.703Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -6864,16 +6861,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-01T21:07:48.480Z"),
-            ID: unifiedgosdk.Pointer("e2f18875-706a-4545-85ca-5ac3face01a1"),
+            EndAt: types.MustNewTimeFromString("2025-02-02T13:09:16.154Z"),
+            ID: unifiedgosdk.Pointer("337e0498-a332-4680-ba06-33632a951001"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-25T15:01:39.801Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-26T00:30:56.171Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T03:26:22.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T07:13:57.114Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -6934,7 +6931,7 @@ func main() {
 
     res, err := s.Hris.UpdateHrisTimeshift(ctx, operations.UpdateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-09T22:51:20.289Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-10T09:16:52.657Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -6946,13 +6943,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-20T10:44:52.452Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-21T11:32:08.708Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("f568f395-97fd-410a-8d7e-dd8faa6aaa24"),
+            ID: unifiedgosdk.Pointer("9cb2cc83-afc2-42ba-a069-8c2995ad12b1"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-12T07:12:29.878Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-16T22:43:00.363Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-12T21:00:30.232Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-17T05:34:08.536Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

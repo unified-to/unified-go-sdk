@@ -43,14 +43,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("e463e0b8-c641-4cf8-9582-ba9c641ee533"),
+            ID: unifiedgosdk.Pointer("9f106646-8998-46a1-8822-34baa4024927"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T04:24:40.015Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-07T09:49:38.946Z"),
         },
         ConnectionID: "<id>",
     })
@@ -138,7 +138,7 @@ func main() {
 
 ## ListPropertyCharges
 
-Returns a list of PropertyCharges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyCharges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -222,14 +222,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("260d1e36-764b-44ed-8a44-41bf05e26edd"),
+            ID: unifiedgosdk.Pointer("c1a79b07-1e46-4fca-8adc-e24da4cebf61"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T04:24:40.016Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-07T09:49:38.947Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -348,14 +348,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("260d1e36-764b-44ed-8a44-41bf05e26edd"),
+            ID: unifiedgosdk.Pointer("c1a79b07-1e46-4fca-8adc-e24da4cebf61"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T04:24:40.016Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-07T09:49:38.947Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

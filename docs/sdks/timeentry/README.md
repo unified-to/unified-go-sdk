@@ -43,13 +43,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("77405399-73e0-4db1-922e-074956a72ea6"),
+            ID: unifiedgosdk.Pointer("e48f24e3-4bfb-4967-8b17-dd5cef9afbd2"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-01T22:14:37.611Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-01T23:05:14.367Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -138,7 +138,7 @@ func main() {
 
 ## ListLegalTimeentries
 
-Returns a list of LegalTimeentries. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LegalTimeentries. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -222,13 +222,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("86794656-e472-47b3-a756-87bf7338588e"),
+            ID: unifiedgosdk.Pointer("8318e201-f0fe-48e4-beef-fc9cbc7212f5"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-01T22:14:37.611Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-01T23:05:14.367Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -348,13 +348,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("86794656-e472-47b3-a756-87bf7338588e"),
+            ID: unifiedgosdk.Pointer("8318e201-f0fe-48e4-beef-fc9cbc7212f5"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-01T22:14:37.611Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-01T23:05:14.367Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",

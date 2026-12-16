@@ -4635,7 +4635,7 @@ func (s *Healthcare) GetHealthcareSlot(ctx context.Context, request operations.G
 }
 
 // ListHealthcareAllergies - List all allergies
-// Returns a list of HealthcareAllergies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareAllergies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareAllergies(ctx context.Context, request operations.ListHealthcareAllergiesRequest, opts ...operations.Option) (*operations.ListHealthcareAllergiesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4843,7 +4843,7 @@ func (s *Healthcare) ListHealthcareAllergies(ctx context.Context, request operat
 }
 
 // ListHealthcareAppointments - List all appointments
-// Returns a list of HealthcareAppointments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareAppointments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareAppointments(ctx context.Context, request operations.ListHealthcareAppointmentsRequest, opts ...operations.Option) (*operations.ListHealthcareAppointmentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5051,7 +5051,7 @@ func (s *Healthcare) ListHealthcareAppointments(ctx context.Context, request ope
 }
 
 // ListHealthcareCareplans - List all careplans
-// Returns a list of HealthcareCareplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareCareplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareCareplans(ctx context.Context, request operations.ListHealthcareCareplansRequest, opts ...operations.Option) (*operations.ListHealthcareCareplansResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5259,7 +5259,7 @@ func (s *Healthcare) ListHealthcareCareplans(ctx context.Context, request operat
 }
 
 // ListHealthcareConditions - List all conditions
-// Returns a list of HealthcareConditions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareConditions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareConditions(ctx context.Context, request operations.ListHealthcareConditionsRequest, opts ...operations.Option) (*operations.ListHealthcareConditionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5467,7 +5467,7 @@ func (s *Healthcare) ListHealthcareConditions(ctx context.Context, request opera
 }
 
 // ListHealthcareCoverages - List all coverages
-// Returns a list of HealthcareCoverages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareCoverages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareCoverages(ctx context.Context, request operations.ListHealthcareCoveragesRequest, opts ...operations.Option) (*operations.ListHealthcareCoveragesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5675,7 +5675,7 @@ func (s *Healthcare) ListHealthcareCoverages(ctx context.Context, request operat
 }
 
 // ListHealthcareDocuments - List all documents
-// Returns a list of HealthcareDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareDocuments(ctx context.Context, request operations.ListHealthcareDocumentsRequest, opts ...operations.Option) (*operations.ListHealthcareDocumentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5883,7 +5883,7 @@ func (s *Healthcare) ListHealthcareDocuments(ctx context.Context, request operat
 }
 
 // ListHealthcareEncounters - List all encounters
-// Returns a list of HealthcareEncounters. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareEncounters. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareEncounters(ctx context.Context, request operations.ListHealthcareEncountersRequest, opts ...operations.Option) (*operations.ListHealthcareEncountersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6091,7 +6091,7 @@ func (s *Healthcare) ListHealthcareEncounters(ctx context.Context, request opera
 }
 
 // ListHealthcareGoals - List all goals
-// Returns a list of HealthcareGoals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareGoals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareGoals(ctx context.Context, request operations.ListHealthcareGoalsRequest, opts ...operations.Option) (*operations.ListHealthcareGoalsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6299,7 +6299,7 @@ func (s *Healthcare) ListHealthcareGoals(ctx context.Context, request operations
 }
 
 // ListHealthcareImmunizations - List all immunizations
-// Returns a list of HealthcareImmunizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareImmunizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareImmunizations(ctx context.Context, request operations.ListHealthcareImmunizationsRequest, opts ...operations.Option) (*operations.ListHealthcareImmunizationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6507,7 +6507,7 @@ func (s *Healthcare) ListHealthcareImmunizations(ctx context.Context, request op
 }
 
 // ListHealthcareLocations - List all locations
-// Returns a list of HealthcareLocations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareLocations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareLocations(ctx context.Context, request operations.ListHealthcareLocationsRequest, opts ...operations.Option) (*operations.ListHealthcareLocationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6715,7 +6715,7 @@ func (s *Healthcare) ListHealthcareLocations(ctx context.Context, request operat
 }
 
 // ListHealthcareMedications - List all medications
-// Returns a list of HealthcareMedications. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareMedications. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareMedications(ctx context.Context, request operations.ListHealthcareMedicationsRequest, opts ...operations.Option) (*operations.ListHealthcareMedicationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6923,7 +6923,7 @@ func (s *Healthcare) ListHealthcareMedications(ctx context.Context, request oper
 }
 
 // ListHealthcareObservations - List all observations
-// Returns a list of HealthcareObservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareObservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareObservations(ctx context.Context, request operations.ListHealthcareObservationsRequest, opts ...operations.Option) (*operations.ListHealthcareObservationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7131,7 +7131,7 @@ func (s *Healthcare) ListHealthcareObservations(ctx context.Context, request ope
 }
 
 // ListHealthcarePatients - List all patients
-// Returns a list of HealthcarePatients. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcarePatients. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcarePatients(ctx context.Context, request operations.ListHealthcarePatientsRequest, opts ...operations.Option) (*operations.ListHealthcarePatientsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7339,7 +7339,7 @@ func (s *Healthcare) ListHealthcarePatients(ctx context.Context, request operati
 }
 
 // ListHealthcarePractitioners - List all practitioners
-// Returns a list of HealthcarePractitioners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcarePractitioners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcarePractitioners(ctx context.Context, request operations.ListHealthcarePractitionersRequest, opts ...operations.Option) (*operations.ListHealthcarePractitionersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7547,7 +7547,7 @@ func (s *Healthcare) ListHealthcarePractitioners(ctx context.Context, request op
 }
 
 // ListHealthcareProcedures - List all procedures
-// Returns a list of HealthcareProcedures. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareProcedures. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareProcedures(ctx context.Context, request operations.ListHealthcareProceduresRequest, opts ...operations.Option) (*operations.ListHealthcareProceduresResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7755,7 +7755,7 @@ func (s *Healthcare) ListHealthcareProcedures(ctx context.Context, request opera
 }
 
 // ListHealthcareReports - List all reports
-// Returns a list of HealthcareReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareReports(ctx context.Context, request operations.ListHealthcareReportsRequest, opts ...operations.Option) (*operations.ListHealthcareReportsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7963,7 +7963,7 @@ func (s *Healthcare) ListHealthcareReports(ctx context.Context, request operatio
 }
 
 // ListHealthcareSlots - List all slots
-// Returns a list of HealthcareSlots. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HealthcareSlots. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Healthcare) ListHealthcareSlots(ctx context.Context, request operations.ListHealthcareSlotsRequest, opts ...operations.Option) (*operations.ListHealthcareSlotsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

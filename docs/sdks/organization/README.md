@@ -56,13 +56,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("53b6364f-320e-4942-9788-a8a71fd15391"),
+            ID: unifiedgosdk.Pointer("3dee8fb9-e4d5-47b8-b1e3-b6577056e342"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-18T01:16:33.474Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-19T00:01:47.825Z"),
         },
         ConnectionID: "<id>",
     })
@@ -123,10 +123,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("ace35c32-cdd7-4d05-96e8-f42b72608f54"),
+            ID: unifiedgosdk.Pointer("be1f74ae-fdc7-40fe-8835-dc4a2fbaec23"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-16T01:33:29.805Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-16T10:57:24.533Z"),
         },
         ConnectionID: "<id>",
     })
@@ -188,10 +188,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("5e864e96-de10-41c6-b1aa-83a408fe18b8"),
+            ID: unifiedgosdk.Pointer("fd5254dc-dd2f-48f3-a968-a356ab553e5e"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T00:16:53.573Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-05T06:50:09.219Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -445,7 +445,7 @@ func main() {
 
 ## ListAccountingOrganizations
 
-Returns a list of AccountingOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -499,7 +499,7 @@ func main() {
 
 ## ListAdsOrganizations
 
-Returns a list of AdsOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -553,7 +553,7 @@ func main() {
 
 ## ListGenaiOrganizations
 
-Returns a list of GenaiOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -607,7 +607,7 @@ func main() {
 
 ## ListRepoOrganizations
 
-Returns a list of RepoOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of RepoOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -690,13 +690,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28b05963-0ea6-4c44-b9dd-42fd197e3f65"),
+            ID: unifiedgosdk.Pointer("7bec0010-1c0d-4159-a8af-a2f25ce18dac"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-18T01:16:33.478Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-19T00:01:47.830Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -758,10 +758,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("effeebff-d927-4b77-8752-accc3d5b1e41"),
+            ID: unifiedgosdk.Pointer("c12da732-82bf-445e-843e-4dcf4315fe56"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-16T01:33:29.806Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-16T10:57:24.534Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -824,10 +824,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("3abe1994-99ae-466b-baa4-1cdae3317c0a"),
+            ID: unifiedgosdk.Pointer("509dc151-aa8b-4bf6-8a1f-c390cde2cb02"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T00:16:53.574Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-05T06:50:09.220Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1056,13 +1056,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28b05963-0ea6-4c44-b9dd-42fd197e3f65"),
+            ID: unifiedgosdk.Pointer("7bec0010-1c0d-4159-a8af-a2f25ce18dac"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-18T01:16:33.478Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-19T00:01:47.830Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1124,10 +1124,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("effeebff-d927-4b77-8752-accc3d5b1e41"),
+            ID: unifiedgosdk.Pointer("c12da732-82bf-445e-843e-4dcf4315fe56"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-16T01:33:29.806Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-16T10:57:24.534Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1190,10 +1190,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("3abe1994-99ae-466b-baa4-1cdae3317c0a"),
+            ID: unifiedgosdk.Pointer("509dc151-aa8b-4bf6-8a1f-c390cde2cb02"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T00:16:53.574Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-05T06:50:09.220Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",

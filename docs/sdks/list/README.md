@@ -49,7 +49,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("0b55d1ad-0897-40f5-972e-db11112951dd"),
+            ID: unifiedgosdk.Pointer("b991995f-5c64-47a2-aafe-f4dc2fb4a191"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -59,7 +59,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-06T13:09:11.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-06T23:41:34.573Z"),
         },
         ConnectionID: "<id>",
     })
@@ -147,7 +147,7 @@ func main() {
 
 ## ListMartechLists
 
-Returns a list of MarketingLists. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of MarketingLists. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -237,7 +237,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("40c0e28f-61a3-4820-bd75-ddcd827444a3"),
+            ID: unifiedgosdk.Pointer("68a856d5-2e09-4022-ae79-5bb2084e1e2a"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -247,7 +247,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-06T13:09:11.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-06T23:41:34.578Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -372,7 +372,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("40c0e28f-61a3-4820-bd75-ddcd827444a3"),
+            ID: unifiedgosdk.Pointer("68a856d5-2e09-4022-ae79-5bb2084e1e2a"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -382,7 +382,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-06T13:09:11.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-06T23:41:34.578Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

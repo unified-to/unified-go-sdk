@@ -109,11 +109,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("2aed8cf3-cdfb-4563-9f77-1e2003d1c0bf"),
+            ID: unifiedgosdk.Pointer("d1c81d08-5831-4e65-be3b-aa465ed42db4"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-10T22:48:20.828Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-11T09:00:22.679Z"),
         },
         ConnectionID: "<id>",
     })
@@ -178,13 +178,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("2a8160ae-e472-4104-bcd4-cba658e04287"),
+            ID: unifiedgosdk.Pointer("8a0ca6e0-2f92-4630-9437-8a42c7819509"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T08:49:38.952Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T09:54:12.475Z"),
         },
         ConnectionID: "<id>",
     })
@@ -244,7 +244,7 @@ func main() {
     res, err := s.Ads.CreateAdsAudience(ctx, operations.CreateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("5f2f65e1-ef61-4ecc-8dcc-b022e14987c9"),
+            ID: unifiedgosdk.Pointer("7eff9747-e6a3-4f41-8c3f-a43fca925d3f"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -253,7 +253,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-19T18:13:41.842Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-20T01:10:59.549Z"),
         },
         ConnectionID: "<id>",
     })
@@ -313,21 +313,62 @@ func main() {
     res, err := s.Ads.CreateAdsAudiencemember(ctx, operations.CreateAdsAudiencememberRequest{
         AdsAudiencemember: shared.AdsAudiencemember{
             Action: shared.ActionAdd.ToPointer(),
-            AdPersonalizationConsent: shared.AdPersonalizationConsentGranted.ToPointer(),
-            AdUserDataConsent: shared.AdUserDataConsentGranted.ToPointer(),
-            CompanyName: unifiedgosdk.Pointer("Crist, Moen and Shanahan"),
-            Country: unifiedgosdk.Pointer("US"),
             CreatedAt: types.MustNewTimeFromString("2021-05-06T13:32:24.653Z"),
-            Emails: []string{
-                "Dolly.Johnson30@gmail.com",
+            ID: unifiedgosdk.Pointer("1e715a0a-a073-4639-927d-4bc70755dd59"),
+            IsHashed: unifiedgosdk.Pointer(false),
+            MemberCount: unifiedgosdk.Pointer[float64](4.0),
+            Members: []shared.AdsAudiencememberPerson{
+                shared.AdsAudiencememberPerson{
+                    AdPersonalizationConsent: shared.AdsAudiencememberPersonAdPersonalizationConsentGranted.ToPointer(),
+                    AdUserDataConsent: shared.AdsAudiencememberPersonAdUserDataConsentGranted.ToPointer(),
+                    CompanyName: unifiedgosdk.Pointer("Crist, Moen and Shanahan"),
+                    Country: unifiedgosdk.Pointer("US"),
+                    Emails: []string{
+                        "Dolly.Johnson30@gmail.com",
+                    },
+                    FirstName: unifiedgosdk.Pointer("Amber"),
+                    JobTitle: unifiedgosdk.Pointer("Chief Assurance Administrator"),
+                    LastName: unifiedgosdk.Pointer("O'Reilly"),
+                    PostalCode: unifiedgosdk.Pointer("92677"),
+                },
+                shared.AdsAudiencememberPerson{
+                    AdPersonalizationConsent: shared.AdsAudiencememberPersonAdPersonalizationConsentGranted.ToPointer(),
+                    AdUserDataConsent: shared.AdsAudiencememberPersonAdUserDataConsentGranted.ToPointer(),
+                    Country: unifiedgosdk.Pointer("US"),
+                    Emails: []string{
+                        "Isabell.Rowe@gmail.com",
+                    },
+                    FirstName: unifiedgosdk.Pointer("Antoinette"),
+                    JobTitle: unifiedgosdk.Pointer("Senior Mobility Officer"),
+                    LastName: unifiedgosdk.Pointer("Grady"),
+                    PostalCode: unifiedgosdk.Pointer("59733"),
+                },
+                shared.AdsAudiencememberPerson{
+                    AdPersonalizationConsent: shared.AdsAudiencememberPersonAdPersonalizationConsentGranted.ToPointer(),
+                    AdUserDataConsent: shared.AdsAudiencememberPersonAdUserDataConsentGranted.ToPointer(),
+                    CompanyName: unifiedgosdk.Pointer("Considine, Hyatt and D'Amore"),
+                    Country: unifiedgosdk.Pointer("US"),
+                    Emails: []string{
+                        "Fannie_Veum@hotmail.com",
+                    },
+                    FirstName: unifiedgosdk.Pointer("Nayeli"),
+                    LastName: unifiedgosdk.Pointer("Hoeger"),
+                    PostalCode: unifiedgosdk.Pointer("86782"),
+                },
+                shared.AdsAudiencememberPerson{
+                    AdPersonalizationConsent: shared.AdsAudiencememberPersonAdPersonalizationConsentGranted.ToPointer(),
+                    AdUserDataConsent: shared.AdsAudiencememberPersonAdUserDataConsentGranted.ToPointer(),
+                    Country: unifiedgosdk.Pointer("US"),
+                    Emails: []string{
+                        "Zelma_Wunsch@gmail.com",
+                    },
+                    FirstName: unifiedgosdk.Pointer("Gloria"),
+                    LastName: unifiedgosdk.Pointer("Bins"),
+                    PostalCode: unifiedgosdk.Pointer("23737"),
+                },
             },
-            FirstName: unifiedgosdk.Pointer("Amber"),
-            ID: unifiedgosdk.Pointer("cd41fcb0-5b47-4bd2-a2f7-7115db70cc27"),
-            JobTitle: unifiedgosdk.Pointer("Chief Assurance Administrator"),
-            LastName: unifiedgosdk.Pointer("O'Reilly"),
             Metadata: []shared.AdsMetadata{},
-            PostalCode: unifiedgosdk.Pointer("92677"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-08T11:36:01.561Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-04T00:40:24.902Z"),
         },
         ConnectionID: "<id>",
     })
@@ -392,18 +433,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-08T14:46:31.357Z"),
-            ID: unifiedgosdk.Pointer("cf8f4d5f-00c3-49e6-bfca-b8d40a61f019"),
+            EndAt: types.MustNewTimeFromString("2025-07-09T07:55:43.084Z"),
+            ID: unifiedgosdk.Pointer("81b1a4ce-d176-41a5-a1e8-9768cced1cd5"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T12:41:51.621Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T13:38:40.178Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-15T12:34:25.895Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-16T09:03:13.380Z"),
         },
         ConnectionID: "<id>",
     })
@@ -467,14 +508,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("35913009-fa8c-45f3-bbec-e5fb7d364bde"),
+            ID: unifiedgosdk.Pointer("95c696ca-bfd3-45f2-b183-942ba3302bed"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-20T20:28:26.710Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-21T20:31:35.928Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -549,7 +590,7 @@ func main() {
                 "Giuseppe71@gmail.com",
             },
             EventIdentifier: unifiedgosdk.Pointer("43af85e4-db0e-4351-968f-8df92f480f7e"),
-            ID: unifiedgosdk.Pointer("82d2b58a-4455-4060-bef9-c0fd8aba1719"),
+            ID: unifiedgosdk.Pointer("d743f5ca-697d-4e03-80de-746fd8b7fefc"),
             Items: []shared.AdsConversioneventItem{
                 shared.AdsConversioneventItem{
                     Identifier: "uVc1e9Ay",
@@ -563,7 +604,7 @@ func main() {
             Source: shared.SourceWebsite.ToPointer(),
             SourceURL: unifiedgosdk.Pointer("https://circular-mixture.name/"),
             Type: shared.AdsConversioneventTypeConversion.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-14T15:38:04.159Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-15T03:32:54.883Z"),
             UserAgent: unifiedgosdk.Pointer("Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)"),
             ValueAmount: unifiedgosdk.Pointer[float64](23.588218060322106),
         },
@@ -625,7 +666,7 @@ func main() {
     res, err := s.Ads.CreateAdsCreative(ctx, operations.CreateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("64e8434f-ab51-4eb3-846d-5159d59430dc"),
+            ID: unifiedgosdk.Pointer("b69683f3-cabb-4043-85c7-663738b3a99d"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -634,7 +675,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T22:27:41.390Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T03:33:14.705Z"),
         },
         ConnectionID: "<id>",
     })
@@ -700,16 +741,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-16T11:10:06.814Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-17T11:03:01.531Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("ab4f0664-06de-4451-a54f-8bed887bb60c"),
+            ID: unifiedgosdk.Pointer("889dafe5-0669-4fe0-b820-0c931ac4f22a"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-27T04:13:04.058Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-28T02:30:03.178Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-31T22:21:10.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-01T06:40:22.471Z"),
         },
         ConnectionID: "<id>",
     })
@@ -769,11 +810,11 @@ func main() {
     res, err := s.Ads.CreateAdsInsertionorder(ctx, operations.CreateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("babf2f96-34bb-493b-adc1-9480358c1728"),
+            ID: unifiedgosdk.Pointer("ad977163-75fd-4d03-bd26-40164e2e938e"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:52:43.072Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:06:29.402Z"),
         },
         ConnectionID: "<id>",
     })
@@ -836,14 +877,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("a9efc94b-f225-42e0-a580-047add8b888c"),
+            ID: unifiedgosdk.Pointer("d521e6ee-e380-41f4-8cd8-4347bb43f77c"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T03:46:40.423Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-16T09:40:38.435Z"),
         },
         ConnectionID: "<id>",
     })
@@ -905,13 +946,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("53b6364f-320e-4942-9788-a8a71fd15391"),
+            ID: unifiedgosdk.Pointer("3dee8fb9-e4d5-47b8-b1e3-b6577056e342"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-18T01:16:33.474Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-19T00:01:47.825Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1659,7 +1700,7 @@ func main() {
 
 ## ListAdsAds
 
-Returns a list of AdsAds. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsAds. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1713,7 +1754,7 @@ func main() {
 
 ## ListAdsAssets
 
-Returns a list of AdsAssets. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsAssets. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1767,7 +1808,7 @@ func main() {
 
 ## ListAdsAudiences
 
-Returns a list of AdsAudiences. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsAudiences. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1821,7 +1862,7 @@ func main() {
 
 ## ListAdsCampaigns
 
-Returns a list of AdsCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1875,7 +1916,7 @@ func main() {
 
 ## ListAdsConversions
 
-Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1929,7 +1970,7 @@ func main() {
 
 ## ListAdsCreatives
 
-Returns a list of AdsCreatives. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsCreatives. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1983,7 +2024,7 @@ func main() {
 
 ## ListAdsGroups
 
-Returns a list of AdsGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsGroups. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2037,7 +2078,7 @@ func main() {
 
 ## ListAdsInsertionorders
 
-Returns a list of AdsInsertionorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsInsertionorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2091,7 +2132,7 @@ func main() {
 
 ## ListAdsInventories
 
-Returns a list of AdsInventories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsInventories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2145,7 +2186,7 @@ func main() {
 
 ## ListAdsKeywords
 
-Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2199,7 +2240,7 @@ func main() {
 
 ## ListAdsOrganizations
 
-Returns a list of AdsOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2253,7 +2294,7 @@ func main() {
 
 ## ListAdsPromoteds
 
-Returns a list of AdsPromoteds. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsPromoteds. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2307,7 +2348,7 @@ func main() {
 
 ## ListAdsReports
 
-Returns a list of AdsReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2361,7 +2402,7 @@ func main() {
 
 ## ListAdsTargets
 
-Returns a list of AdsTargets. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsTargets. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -2449,11 +2490,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("f6b5e344-7321-4305-9032-b2b9428deed9"),
+            ID: unifiedgosdk.Pointer("f6db747e-c581-4f53-9fcd-32035fef0c31"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-10T22:48:20.833Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-11T09:00:22.686Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2519,13 +2560,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("26337e18-fd9f-451c-9c26-43c4fe6fb291"),
+            ID: unifiedgosdk.Pointer("53b59b26-7164-46ce-9b1d-ecdce64b9757"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T08:49:38.953Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T09:54:12.476Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2586,7 +2627,7 @@ func main() {
     res, err := s.Ads.PatchAdsAudience(ctx, operations.PatchAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("76983246-c38a-480b-bc04-45849a7930b1"),
+            ID: unifiedgosdk.Pointer("e41ab0be-84bc-4dd1-9bcd-d396cf13274f"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -2595,7 +2636,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-19T18:13:41.856Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-20T01:10:59.566Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2661,18 +2702,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-08T14:46:31.398Z"),
-            ID: unifiedgosdk.Pointer("4137a532-8f29-4936-bf70-6b6d4a911102"),
+            EndAt: types.MustNewTimeFromString("2025-07-09T07:55:43.134Z"),
+            ID: unifiedgosdk.Pointer("58c1a0b0-515f-46c2-b000-c5a77fe53ee2"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T12:41:51.623Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T13:38:40.181Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-15T12:34:25.945Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-16T09:03:13.439Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2737,14 +2778,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("ebf074dd-c6b5-4b4a-83b9-15bae5127c81"),
+            ID: unifiedgosdk.Pointer("259622b2-5bdf-46b8-8df7-f23071963113"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-20T20:28:26.715Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-21T20:31:35.936Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -2811,7 +2852,7 @@ func main() {
     res, err := s.Ads.PatchAdsCreative(ctx, operations.PatchAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("760576a4-457b-4e08-aa97-33faa63dc709"),
+            ID: unifiedgosdk.Pointer("4f6d0e4a-4ab0-4196-8684-f0edbb03849d"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -2820,7 +2861,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T22:27:41.393Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T03:33:14.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2887,16 +2928,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-16T11:10:06.878Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-17T11:03:01.609Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("90af5c69-f05b-4731-a308-d304a6aed957"),
+            ID: unifiedgosdk.Pointer("eb473516-ffd4-48c3-9cf6-58c54f131506"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-27T04:13:04.118Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-28T02:30:03.252Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-31T22:21:10.555Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-01T06:40:22.498Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2957,11 +2998,11 @@ func main() {
     res, err := s.Ads.PatchAdsInsertionorder(ctx, operations.PatchAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("5dd505a8-f293-4c74-b13f-1cd9ef0e4bfe"),
+            ID: unifiedgosdk.Pointer("7621c6ae-0bfb-4589-87cc-0ba8b165cd49"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:52:43.072Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:06:29.402Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3025,14 +3066,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("80f0f3d2-63e9-4dc9-ac15-499443959a27"),
+            ID: unifiedgosdk.Pointer("5d0fe93d-2d5d-42b5-8023-c121e3b44ec9"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordPatchMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordPatchStatusPaused.ToPointer(),
             Text: unifiedgosdk.Pointer("trail running shoes"),
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T03:46:40.425Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-16T09:40:38.437Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3095,13 +3136,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28b05963-0ea6-4c44-b9dd-42fd197e3f65"),
+            ID: unifiedgosdk.Pointer("7bec0010-1c0d-4159-a8af-a2f25ce18dac"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-18T01:16:33.478Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-19T00:01:47.830Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3664,11 +3705,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("f6b5e344-7321-4305-9032-b2b9428deed9"),
+            ID: unifiedgosdk.Pointer("f6db747e-c581-4f53-9fcd-32035fef0c31"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-10T22:48:20.833Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-11T09:00:22.686Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3734,13 +3775,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("26337e18-fd9f-451c-9c26-43c4fe6fb291"),
+            ID: unifiedgosdk.Pointer("53b59b26-7164-46ce-9b1d-ecdce64b9757"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T08:49:38.953Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T09:54:12.476Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3801,7 +3842,7 @@ func main() {
     res, err := s.Ads.UpdateAdsAudience(ctx, operations.UpdateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("76983246-c38a-480b-bc04-45849a7930b1"),
+            ID: unifiedgosdk.Pointer("e41ab0be-84bc-4dd1-9bcd-d396cf13274f"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -3810,7 +3851,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-19T18:13:41.856Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-20T01:10:59.566Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3876,18 +3917,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-08T14:46:31.398Z"),
-            ID: unifiedgosdk.Pointer("4137a532-8f29-4936-bf70-6b6d4a911102"),
+            EndAt: types.MustNewTimeFromString("2025-07-09T07:55:43.134Z"),
+            ID: unifiedgosdk.Pointer("58c1a0b0-515f-46c2-b000-c5a77fe53ee2"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T12:41:51.623Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T13:38:40.181Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-15T12:34:25.945Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-16T09:03:13.439Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3952,14 +3993,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("ebf074dd-c6b5-4b4a-83b9-15bae5127c81"),
+            ID: unifiedgosdk.Pointer("259622b2-5bdf-46b8-8df7-f23071963113"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-20T20:28:26.715Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-21T20:31:35.936Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -4026,7 +4067,7 @@ func main() {
     res, err := s.Ads.UpdateAdsCreative(ctx, operations.UpdateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("760576a4-457b-4e08-aa97-33faa63dc709"),
+            ID: unifiedgosdk.Pointer("4f6d0e4a-4ab0-4196-8684-f0edbb03849d"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -4035,7 +4076,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-08T22:27:41.393Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T03:33:14.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4102,16 +4143,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-16T11:10:06.878Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-17T11:03:01.609Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("90af5c69-f05b-4731-a308-d304a6aed957"),
+            ID: unifiedgosdk.Pointer("eb473516-ffd4-48c3-9cf6-58c54f131506"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-02-27T04:13:04.118Z"),
+            StartAt: types.MustNewTimeFromString("2026-02-28T02:30:03.252Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-01-31T22:21:10.555Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-01T06:40:22.498Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4172,11 +4213,11 @@ func main() {
     res, err := s.Ads.UpdateAdsInsertionorder(ctx, operations.UpdateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("5dd505a8-f293-4c74-b13f-1cd9ef0e4bfe"),
+            ID: unifiedgosdk.Pointer("7621c6ae-0bfb-4589-87cc-0ba8b165cd49"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T07:52:43.072Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:06:29.402Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4240,14 +4281,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("500ca5db-ad82-4a65-b697-5dda237887a7"),
+            ID: unifiedgosdk.Pointer("1311a018-a33f-42af-bf72-8c747986452f"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T03:46:40.424Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-16T09:40:38.436Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4310,13 +4351,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28b05963-0ea6-4c44-b9dd-42fd197e3f65"),
+            ID: unifiedgosdk.Pointer("7bec0010-1c0d-4159-a8af-a2f25ce18dac"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-18T01:16:33.478Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-19T00:01:47.830Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

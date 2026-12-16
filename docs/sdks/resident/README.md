@@ -49,7 +49,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("93b3f4a4-1f80-4460-bb3b-31e23de238d8"),
+            ID: unifiedgosdk.Pointer("fa51e138-7c6c-4a4a-a8a8-b46b139cc3f2"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -63,7 +63,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-30T19:29:50.369Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-31T01:14:30.738Z"),
         },
         ConnectionID: "<id>",
     })
@@ -151,7 +151,7 @@ func main() {
 
 ## ListPropertyResidents
 
-Returns a list of PropertyResidents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyResidents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -241,7 +241,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("99db0d87-6baf-4590-be85-368a20d39e61"),
+            ID: unifiedgosdk.Pointer("91a6e0cd-55a3-49f9-ba5b-51c99b6578ad"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -255,7 +255,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-30T19:29:50.371Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-31T01:14:30.740Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -380,7 +380,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("99db0d87-6baf-4590-be85-368a20d39e61"),
+            ID: unifiedgosdk.Pointer("91a6e0cd-55a3-49f9-ba5b-51c99b6578ad"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -394,7 +394,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-30T19:29:50.371Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-31T01:14:30.740Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

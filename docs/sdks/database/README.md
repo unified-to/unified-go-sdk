@@ -41,13 +41,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("1cc81679-b03e-4b3e-a010-a3bf750b35fa"),
+            ID: unifiedgosdk.Pointer("b5ec4960-b065-47fd-9448-fac2a2ca1153"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-31T21:49:53.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-01T11:59:54.787Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -136,7 +136,7 @@ func main() {
 
 ## ListDatastoreDatabases
 
-Returns a list of DatastoreDatabases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of DatastoreDatabases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -218,13 +218,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("3f2a9940-2136-44d3-a7aa-9494297101b2"),
+            ID: unifiedgosdk.Pointer("4b83127c-ffee-44c6-94fc-c1ae5fafc46b"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-31T21:49:53.292Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-01T11:59:54.792Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -342,13 +342,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("3f2a9940-2136-44d3-a7aa-9494297101b2"),
+            ID: unifiedgosdk.Pointer("4b83127c-ffee-44c6-94fc-c1ae5fafc46b"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-31T21:49:53.292Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-01T11:59:54.792Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",

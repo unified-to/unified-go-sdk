@@ -1508,7 +1508,7 @@ func (s *Analytics) GetAnalyticsVisitor(ctx context.Context, request operations.
 }
 
 // ListAnalyticsEvents - List all events
-// Returns a list of AnalyticsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AnalyticsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Analytics) ListAnalyticsEvents(ctx context.Context, request operations.ListAnalyticsEventsRequest, opts ...operations.Option) (*operations.ListAnalyticsEventsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1716,7 +1716,7 @@ func (s *Analytics) ListAnalyticsEvents(ctx context.Context, request operations.
 }
 
 // ListAnalyticsProperties - List all properties
-// Returns a list of AnalyticsProperties. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AnalyticsProperties. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Analytics) ListAnalyticsProperties(ctx context.Context, request operations.ListAnalyticsPropertiesRequest, opts ...operations.Option) (*operations.ListAnalyticsPropertiesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1924,7 +1924,7 @@ func (s *Analytics) ListAnalyticsProperties(ctx context.Context, request operati
 }
 
 // ListAnalyticsReports - List all reports
-// Returns a list of AnalyticsReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AnalyticsReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Analytics) ListAnalyticsReports(ctx context.Context, request operations.ListAnalyticsReportsRequest, opts ...operations.Option) (*operations.ListAnalyticsReportsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2132,7 +2132,7 @@ func (s *Analytics) ListAnalyticsReports(ctx context.Context, request operations
 }
 
 // ListAnalyticsSessions - List all sessions
-// Returns a list of AnalyticsSessions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AnalyticsSessions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Analytics) ListAnalyticsSessions(ctx context.Context, request operations.ListAnalyticsSessionsRequest, opts ...operations.Option) (*operations.ListAnalyticsSessionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2340,7 +2340,7 @@ func (s *Analytics) ListAnalyticsSessions(ctx context.Context, request operation
 }
 
 // ListAnalyticsVisitors - List all visitors
-// Returns a list of AnalyticsVisitors. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AnalyticsVisitors. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Analytics) ListAnalyticsVisitors(ctx context.Context, request operations.ListAnalyticsVisitorsRequest, opts ...operations.Option) (*operations.ListAnalyticsVisitorsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

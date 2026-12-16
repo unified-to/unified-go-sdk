@@ -4254,7 +4254,7 @@ func (s *Compute) GetComputeVolume(ctx context.Context, request operations.GetCo
 }
 
 // ListComputeDeployments - List all deployments
-// Returns a list of ComputeDeployments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeDeployments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeDeployments(ctx context.Context, request operations.ListComputeDeploymentsRequest, opts ...operations.Option) (*operations.ListComputeDeploymentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4462,7 +4462,7 @@ func (s *Compute) ListComputeDeployments(ctx context.Context, request operations
 }
 
 // ListComputeDomains - List all domains
-// Returns a list of ComputeDomains. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeDomains. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeDomains(ctx context.Context, request operations.ListComputeDomainsRequest, opts ...operations.Option) (*operations.ListComputeDomainsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4670,7 +4670,7 @@ func (s *Compute) ListComputeDomains(ctx context.Context, request operations.Lis
 }
 
 // ListComputeEnvvars - List all envvars
-// Returns a list of ComputeEnvvars. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeEnvvars. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeEnvvars(ctx context.Context, request operations.ListComputeEnvvarsRequest, opts ...operations.Option) (*operations.ListComputeEnvvarsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4878,7 +4878,7 @@ func (s *Compute) ListComputeEnvvars(ctx context.Context, request operations.Lis
 }
 
 // ListComputeGputypes - List all gputypes
-// Returns a list of ComputeGputypes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeGputypes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeGputypes(ctx context.Context, request operations.ListComputeGputypesRequest, opts ...operations.Option) (*operations.ListComputeGputypesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5086,7 +5086,7 @@ func (s *Compute) ListComputeGputypes(ctx context.Context, request operations.Li
 }
 
 // ListComputeInstances - List all instances
-// Returns a list of ComputeInstances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeInstances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeInstances(ctx context.Context, request operations.ListComputeInstancesRequest, opts ...operations.Option) (*operations.ListComputeInstancesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5294,7 +5294,7 @@ func (s *Compute) ListComputeInstances(ctx context.Context, request operations.L
 }
 
 // ListComputeKeys - List all keys
-// Returns a list of ComputeKeys. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeKeys. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeKeys(ctx context.Context, request operations.ListComputeKeysRequest, opts ...operations.Option) (*operations.ListComputeKeysResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5502,7 +5502,7 @@ func (s *Compute) ListComputeKeys(ctx context.Context, request operations.ListCo
 }
 
 // ListComputeRegions - List all regions
-// Returns a list of ComputeRegions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeRegions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeRegions(ctx context.Context, request operations.ListComputeRegionsRequest, opts ...operations.Option) (*operations.ListComputeRegionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5710,7 +5710,7 @@ func (s *Compute) ListComputeRegions(ctx context.Context, request operations.Lis
 }
 
 // ListComputeServices - List all services
-// Returns a list of ComputeServices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeServices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeServices(ctx context.Context, request operations.ListComputeServicesRequest, opts ...operations.Option) (*operations.ListComputeServicesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5918,7 +5918,7 @@ func (s *Compute) ListComputeServices(ctx context.Context, request operations.Li
 }
 
 // ListComputeSnapshots - List all snapshots
-// Returns a list of ComputeSnapshots. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeSnapshots. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeSnapshots(ctx context.Context, request operations.ListComputeSnapshotsRequest, opts ...operations.Option) (*operations.ListComputeSnapshotsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6126,7 +6126,7 @@ func (s *Compute) ListComputeSnapshots(ctx context.Context, request operations.L
 }
 
 // ListComputeTemplates - List all templates
-// Returns a list of ComputeTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeTemplates(ctx context.Context, request operations.ListComputeTemplatesRequest, opts ...operations.Option) (*operations.ListComputeTemplatesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6334,7 +6334,7 @@ func (s *Compute) ListComputeTemplates(ctx context.Context, request operations.L
 }
 
 // ListComputeUsages - List all usages
-// Returns a list of ComputeUsages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeUsages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeUsages(ctx context.Context, request operations.ListComputeUsagesRequest, opts ...operations.Option) (*operations.ListComputeUsagesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6542,7 +6542,7 @@ func (s *Compute) ListComputeUsages(ctx context.Context, request operations.List
 }
 
 // ListComputeVolumes - List all volumes
-// Returns a list of ComputeVolumes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of ComputeVolumes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Compute) ListComputeVolumes(ctx context.Context, request operations.ListComputeVolumesRequest, opts ...operations.Option) (*operations.ListComputeVolumesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -69,8 +69,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("629f300b-64bb-49f0-8b55-a3251c408294"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T03:55:51.433Z"),
+            ID: unifiedgosdk.Pointer("7fccb8e8-2a76-400e-9b00-05cdbda90351"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T06:59:59.596Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -85,7 +85,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-06T02:33:12.000Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-07T01:35:33.721Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -174,7 +174,7 @@ func main() {
 
 ## ListQmsInspections
 
-Returns a list of QmsInspections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsInspections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -285,8 +285,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("916856e7-6505-4d29-bc49-2d6464661767"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T03:55:51.435Z"),
+            ID: unifiedgosdk.Pointer("1b648974-804b-4046-9a4e-23bf7b7b9ff5"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T06:59:59.598Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -301,7 +301,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-06T02:33:12.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-07T01:35:33.733Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -393,8 +393,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("916856e7-6505-4d29-bc49-2d6464661767"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T03:55:51.435Z"),
+            ID: unifiedgosdk.Pointer("1b648974-804b-4046-9a4e-23bf7b7b9ff5"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T06:59:59.598Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -409,7 +409,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-06T02:33:12.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-07T01:35:33.733Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",

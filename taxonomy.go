@@ -454,7 +454,7 @@ func (s *Taxonomy) GetHrisTaxonomy(ctx context.Context, request operations.GetHr
 }
 
 // ListCrmTaxonomies - List all taxonomies
-// Returns a list of CrmTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CrmTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Taxonomy) ListCrmTaxonomies(ctx context.Context, request operations.ListCrmTaxonomiesRequest, opts ...operations.Option) (*operations.ListCrmTaxonomiesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Taxonomy) ListCrmTaxonomies(ctx context.Context, request operations.Lis
 }
 
 // ListHrisTaxonomies - List all taxonomies
-// Returns a list of HrisTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of HrisTaxonomies. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Taxonomy) ListHrisTaxonomies(ctx context.Context, request operations.ListHrisTaxonomiesRequest, opts ...operations.Option) (*operations.ListHrisTaxonomiesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -43,7 +43,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3a6dc6e6-36cb-4425-ab37-4b3805ce7951"),
+            ID: unifiedgosdk.Pointer("971a6be8-c2b5-4699-bec7-8c786f077c7c"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -51,7 +51,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T08:15:52.913Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T11:34:46.712Z"),
         },
         ConnectionID: "<id>",
     })
@@ -139,7 +139,7 @@ func main() {
 
 ## ListAccountingVendorcredits
 
-Returns a list of AccountingVendorcredits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingVendorcredits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -223,7 +223,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28d4f65a-b434-4808-a4f7-bd5bc08e01cb"),
+            ID: unifiedgosdk.Pointer("9e439437-f6bd-484a-8c46-9bbd82fa6e30"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -231,7 +231,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T08:15:52.914Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T11:34:46.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -350,7 +350,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28d4f65a-b434-4808-a4f7-bd5bc08e01cb"),
+            ID: unifiedgosdk.Pointer("9e439437-f6bd-484a-8c46-9bbd82fa6e30"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -358,7 +358,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T08:15:52.914Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T11:34:46.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

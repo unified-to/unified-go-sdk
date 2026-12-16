@@ -50,13 +50,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.627Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.948Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("65bdbc9c-0624-4722-a9f0-22677aaa1dd8"),
+            ID: unifiedgosdk.Pointer("f0658ba0-00c3-4d30-a181-10ba21e33586"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -79,7 +79,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.627Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.948Z"),
         },
         ConnectionID: "<id>",
     })
@@ -167,7 +167,7 @@ func main() {
 
 ## ListAccountingSalesorders
 
-Returns a list of AccountingSalesorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingSalesorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -258,13 +258,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("d080d2f0-afc2-4017-9f77-2f2f3e4af970"),
+            ID: unifiedgosdk.Pointer("92c1d1d0-16a1-47ac-b39f-389514c45a37"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -287,7 +287,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -413,13 +413,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("d080d2f0-afc2-4017-9f77-2f2f3e4af970"),
+            ID: unifiedgosdk.Pointer("92c1d1d0-16a1-47ac-b39f-389514c45a37"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -442,7 +442,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

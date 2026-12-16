@@ -43,7 +43,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("408cf231-3f2c-4643-a790-e13cf8fb6379"),
+            ID: unifiedgosdk.Pointer("8f778a2f-54d4-4881-8c25-c537e83e82a0"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -54,7 +54,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-08T11:00:05.196Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-09T02:44:30.074Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -143,7 +143,7 @@ func main() {
 
 ## ListQmsActions
 
-Returns a list of QmsActions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of QmsActions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -228,7 +228,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("c1c6fd92-1462-43e5-96e7-05853751bce0"),
+            ID: unifiedgosdk.Pointer("8985405c-dcc9-4a8e-8531-4a596452f0eb"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -239,7 +239,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-08T11:00:05.201Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-09T02:44:30.092Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -305,7 +305,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("c1c6fd92-1462-43e5-96e7-05853751bce0"),
+            ID: unifiedgosdk.Pointer("8985405c-dcc9-4a8e-8531-4a596452f0eb"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -316,7 +316,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-08T11:00:05.201Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-09T02:44:30.092Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",

@@ -176,7 +176,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
+            ID: unifiedgosdk.Pointer("6476382c-7701-47f0-bb3d-da13f79eaae1"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -189,7 +189,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T02:51:02.071Z"),
         },
         ConnectionID: "<id>",
     })
@@ -256,12 +256,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("9c22e1b7-27e3-45c9-9350-ae1374bed166"),
+            ID: unifiedgosdk.Pointer("eace3ae1-923c-43a4-badf-b41adaabeb93"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-14T06:28:28.669Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-14T15:47:23.925Z"),
         },
         ConnectionID: "<id>",
     })
@@ -326,15 +326,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("293b77e0-222b-45dd-b4c4-6d88d4c7b89c"),
+            ID: unifiedgosdk.Pointer("1db3d2b9-aeac-4627-8e6b-e0ccf00647f7"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-21T12:17:04.376Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-22T05:00:06.993Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T12:33:08.734Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T14:27:31.340Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T01:53:35.165Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T02:48:26.850Z"),
         },
         ConnectionID: "<id>",
     })
@@ -396,13 +396,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("6876f6d7-39a2-4a87-9d72-fd71a34e7170"),
+                    ID: unifiedgosdk.Pointer("1d674047-e9a6-4029-ae99-c4b2442e9e1f"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("32658062-3e31-447c-bae1-a09b1fc6d356"),
+                    ID: unifiedgosdk.Pointer("edecf695-e548-4f16-b10b-176dfeef1103"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -415,7 +415,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("33301462-3c2c-46bd-a4b9-d485ee60d600"),
+            ID: unifiedgosdk.Pointer("968d0232-7e3a-4b53-98e3-5da862f253a7"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -432,7 +432,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-07T07:40:05.949Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-07T10:26:17.966Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -494,11 +494,11 @@ func main() {
         AccountingCategory: shared.AccountingCategory{
             CreatedAt: types.MustNewTimeFromString("2023-05-30T12:29:04.257Z"),
             Description: unifiedgosdk.Pointer("Labore basium corrumpo crinis ars subito pecto."),
-            ID: unifiedgosdk.Pointer("c1538ad4-6f27-4570-8c8d-53c572f05806"),
+            ID: unifiedgosdk.Pointer("de84c0ac-4f4f-4d40-8f8b-e2bc528f2bfb"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Automotive"),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T11:28:46.048Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T04:19:45.657Z"),
         },
         ConnectionID: "<id>",
     })
@@ -581,7 +581,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("4927825f-c20a-4b86-b135-645c23c06284"),
+            ID: unifiedgosdk.Pointer("9704fd12-d53c-448a-87d1-550cd94c0bb7"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -592,7 +592,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("200ba473-186b-4207-8bad-278b1e951859"),
+                    ID: unifiedgosdk.Pointer("4a833223-1731-497a-ac54-38cd60d81691"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -615,7 +615,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-13T16:49:01.217Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-14T04:08:03.739Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -682,7 +682,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("b83a287c-cf87-4221-b095-3a93d860a759"),
+            ID: unifiedgosdk.Pointer("838c0dab-363d-44e1-9374-09d596d6357f"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -692,7 +692,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T12:06:59.429Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T04:08:50.045Z"),
         },
         ConnectionID: "<id>",
     })
@@ -754,13 +754,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("5bc3dd6d-9006-442e-8245-406d56771daa"),
+                    ID: unifiedgosdk.Pointer("21eff2da-93d9-4b0e-b0b9-872a7c7b8648"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("0873359d-b5eb-4058-8571-c2d391e3bd92"),
+                    ID: unifiedgosdk.Pointer("b3528403-8be5-4c0a-810c-e0ea2752a140"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -769,10 +769,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("966ec377-40c4-46c4-a384-2bec1c5975f7"),
+            ID: unifiedgosdk.Pointer("21c7d703-2365-446d-a5cb-78692c135e8f"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("94254aee-c93a-4bc7-8b01-5287292c4117"),
+                    ID: unifiedgosdk.Pointer("64b6ecc0-f980-40d0-8368-f8d740902887"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -780,7 +780,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("20ed59b7-f5a6-4433-8d1c-793673a16bb1"),
+                    ID: unifiedgosdk.Pointer("b65139c8-b814-417c-a86f-2bdb9425f88b"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -788,7 +788,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("9766b3e2-20ee-4da4-a216-525f87f0e3ac"),
+                    ID: unifiedgosdk.Pointer("8acc2416-d220-4938-925f-cb31f2d47ecc"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -797,7 +797,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("db6f74a1-90d5-44fb-93ce-5805238df91c"),
+                    ID: unifiedgosdk.Pointer("55570d5d-5630-4a5a-b7a5-ef8f1a444979"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -805,7 +805,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("a3301b76-5bf5-415d-a236-6e1f074ab82f"),
+                    ID: unifiedgosdk.Pointer("fc2ec290-a4e4-4b85-b860-33f507cab908"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -821,7 +821,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T06:26:08.639Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T07:19:51.964Z"),
         },
         ConnectionID: "<id>",
     })
@@ -880,16 +880,16 @@ func main() {
 
     res, err := s.Accounting.CreateAccountingExpensereport(ctx, operations.CreateAccountingExpensereportRequest{
         AccountingExpensereport: shared.AccountingExpensereport{
-            ApprovedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.495Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.651Z"),
             Attachments: []shared.AccountingAttachment{},
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("ER-31240"),
-            ID: unifiedgosdk.Pointer("8fca1bd8-196b-4988-af08-c0d529aa4f20"),
+            ID: unifiedgosdk.Pointer("152f600b-8d4e-4bb6-9e9f-c5d25fe6da9f"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("7e8131a0-445d-4b9d-ae5a-96fb2dee7d72"),
+                    ID: unifiedgosdk.Pointer("2d859708-1176-43b5-a299-3eea4f442a5d"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](39.9),
@@ -897,7 +897,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("61cf6f75-a5ae-4712-90ef-2c5b15c76c11"),
+                    ID: unifiedgosdk.Pointer("2456b16a-e5f6-4928-8e1f-dccd85e551b7"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     Notes: unifiedgosdk.Pointer("Aliquam soluta omnis dolor."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -906,7 +906,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("cc70b82c-f8ae-4bbe-acce-0e495fad81cf"),
+                    ID: unifiedgosdk.Pointer("4f1d5135-3ba7-4acd-a68d-3ee214b9cd07"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     Notes: unifiedgosdk.Pointer("Altus caveo capio."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -915,7 +915,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("92d53c25-4198-4e1c-bd2b-c19d98f1f20e"),
+                    ID: unifiedgosdk.Pointer("ddfe390f-ad3c-4e4e-8509-e0a15da30b83"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](445.27),
@@ -927,11 +927,11 @@ func main() {
             Name: unifiedgosdk.Pointer("Jamil Christiansen - October expenses"),
             PostedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             ReimbursedAmount: unifiedgosdk.Pointer[float64](908.46),
-            ReimbursedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.495Z"),
+            ReimbursedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.651Z"),
             Status: shared.AccountingExpensereportStatusPaid.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](908.46),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.495Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.651Z"),
         },
         ConnectionID: "<id>",
     })
@@ -993,13 +993,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("1cc4c6ef-6aa1-42fe-9138-3e489ce313a7"),
+                    ID: unifiedgosdk.Pointer("13544d8a-112d-40be-90b5-68527b1468d6"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("60f711da-5927-4c07-8d29-4ab0a915eda4"),
+                    ID: unifiedgosdk.Pointer("3bc3d32b-2b8f-4979-9944-9c1cabb8730f"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -1011,7 +1011,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("df65066c-df35-4d9d-9bc6-8df2d7b789c8"),
+            ID: unifiedgosdk.Pointer("c50e968b-8a22-4cd4-8712-32e2b9cbc400"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -1030,7 +1030,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-10T13:31:08.276Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-11T11:24:15.458Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -1095,16 +1095,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("9a4ca356-3e4a-4199-b18e-5e74b516ba0e"),
+            ID: unifiedgosdk.Pointer("838e122d-a7da-4d62-986d-4fde8b3db2d6"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-06T23:42:18.486Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-07T13:37:31.308Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-26T09:08:30.107Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-26T16:13:59.281Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1175,7 +1175,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
-            ID: unifiedgosdk.Pointer("e1024906-a784-42d9-a7b9-8be15e7f4b3c"),
+            ID: unifiedgosdk.Pointer("67a20c45-f4a1-457d-a57c-409901d8421d"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
@@ -1190,7 +1190,7 @@ func main() {
             Status: shared.AccountingOrderStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingOrderTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-19T14:38:59.803Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-19T19:48:09.518Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1258,12 +1258,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("ef8d3c22-3ac5-48e4-b5fa-06a883af5e22"),
+            ID: unifiedgosdk.Pointer("1ad675b1-11d3-4d57-ab64-68e971c69f22"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-24T00:49:40.692Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-24T22:03:05.945Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1391,7 +1391,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("00893fd2-cd20-4a3f-8139-de3d5b2825c4"),
+            ID: unifiedgosdk.Pointer("3560ecb6-0d10-4d1c-a516-9785b8c4bf77"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -1405,7 +1405,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-17T11:00:35.380Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-17T13:50:21.920Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1531,13 +1531,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.627Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.948Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("65bdbc9c-0624-4722-a9f0-22677aaa1dd8"),
+            ID: unifiedgosdk.Pointer("f0658ba0-00c3-4d30-a181-10ba21e33586"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -1560,7 +1560,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.627Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.948Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1630,7 +1630,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("54e93314-c38c-4fd6-8b7a-78ebb5450bb4"),
+            ID: unifiedgosdk.Pointer("259aad11-25cf-44ca-8623-d92a65cd552c"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -1639,7 +1639,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:16:25.769Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:40:28.918Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1699,12 +1699,12 @@ func main() {
     res, err := s.Accounting.CreateAccountingTransaction(ctx, operations.CreateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("108c3f54-fac1-466a-b8f2-b13eb2b9aee1"),
+            ID: unifiedgosdk.Pointer("cc7c80b1-e08c-4ad7-9d72-7f30f77aeedf"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("f7fc7f42-e27b-4674-868c-a8d8b1385674"),
+                    ID: unifiedgosdk.Pointer("a8128f50-3f9a-423f-83bf-7772c9d29a5b"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -1717,7 +1717,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T15:42:50.823Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T15:53:45.251Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1780,7 +1780,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3a6dc6e6-36cb-4425-ab37-4b3805ce7951"),
+            ID: unifiedgosdk.Pointer("971a6be8-c2b5-4699-bec7-8c786f077c7c"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -1788,7 +1788,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T08:15:52.913Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T11:34:46.712Z"),
         },
         ConnectionID: "<id>",
     })
@@ -3418,7 +3418,7 @@ func main() {
 
 ## ListAccountingAccounts
 
-Returns a list of AccountingAccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingAccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3472,7 +3472,7 @@ func main() {
 
 ## ListAccountingAgedpayables
 
-Returns a list of AccountingAgedpayables. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingAgedpayables. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3526,7 +3526,7 @@ func main() {
 
 ## ListAccountingAgedreceivables
 
-Returns a list of AccountingAgedreceivables. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingAgedreceivables. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3580,7 +3580,7 @@ func main() {
 
 ## ListAccountingBalancesheets
 
-Returns a list of AccountingBalancesheets. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBalancesheets. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3634,7 +3634,7 @@ func main() {
 
 ## ListAccountingBankfeedaccounts
 
-Returns a list of AccountingBankfeedaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBankfeedaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3688,7 +3688,7 @@ func main() {
 
 ## ListAccountingBankfeedtransactions
 
-Returns a list of AccountingBankfeedtransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBankfeedtransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3742,7 +3742,7 @@ func main() {
 
 ## ListAccountingBills
 
-Returns a list of AccountingBills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBills. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3796,7 +3796,7 @@ func main() {
 
 ## ListAccountingCashflows
 
-Returns a list of AccountingCashflows. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingCashflows. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3850,7 +3850,7 @@ func main() {
 
 ## ListAccountingCategories
 
-Returns a list of AccountingCategories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingCategories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3904,7 +3904,7 @@ func main() {
 
 ## ListAccountingContacts
 
-Returns a list of AccountingContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -3958,7 +3958,7 @@ func main() {
 
 ## ListAccountingCreditmemoes
 
-Returns a list of AccountingCreditmemoes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingCreditmemoes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4012,7 +4012,7 @@ func main() {
 
 ## ListAccountingExpensereports
 
-Returns a list of AccountingExpensereports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingExpensereports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4066,7 +4066,7 @@ func main() {
 
 ## ListAccountingExpenses
 
-Returns a list of AccountingExpenses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingExpenses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4120,7 +4120,7 @@ func main() {
 
 ## ListAccountingInvoices
 
-Returns a list of AccountingInvoices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingInvoices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4174,7 +4174,7 @@ func main() {
 
 ## ListAccountingJournals
 
-Returns a list of AccountingJournals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingJournals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4228,7 +4228,7 @@ func main() {
 
 ## ~~ListAccountingOrders~~
 
-Returns a list of AccountingOrders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingOrders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 > :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
@@ -4284,7 +4284,7 @@ func main() {
 
 ## ListAccountingOrganizations
 
-Returns a list of AccountingOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingOrganizations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4338,7 +4338,7 @@ func main() {
 
 ## ListAccountingPaymentterms
 
-Returns a list of AccountingPaymentterms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingPaymentterms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4392,7 +4392,7 @@ func main() {
 
 ## ListAccountingProfitlosses
 
-Returns a list of AccountingProfitlosses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingProfitlosses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4446,7 +4446,7 @@ func main() {
 
 ## ListAccountingProjects
 
-Returns a list of AccountingProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4500,7 +4500,7 @@ func main() {
 
 ## ListAccountingPurchaseorders
 
-Returns a list of AccountingPurchaseorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingPurchaseorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4554,7 +4554,7 @@ func main() {
 
 ## ListAccountingPurchasereceipts
 
-Returns a list of AccountingPurchasereceipts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingPurchasereceipts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4608,7 +4608,7 @@ func main() {
 
 ## ListAccountingQuotes
 
-Returns a list of AccountingQuotes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingQuotes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4662,7 +4662,7 @@ func main() {
 
 ## ListAccountingSalesorders
 
-Returns a list of AccountingSalesorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingSalesorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4716,7 +4716,7 @@ func main() {
 
 ## ListAccountingSalesreceipts
 
-Returns a list of AccountingSalesreceipts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingSalesreceipts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4770,7 +4770,7 @@ func main() {
 
 ## ListAccountingTaxrates
 
-Returns a list of AccountingTaxrates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingTaxrates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4824,7 +4824,7 @@ func main() {
 
 ## ListAccountingTransactions
 
-Returns a list of AccountingTransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingTransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4878,7 +4878,7 @@ func main() {
 
 ## ListAccountingTrialbalances
 
-Returns a list of AccountingTrialbalances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingTrialbalances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -4932,7 +4932,7 @@ func main() {
 
 ## ListAccountingVendorcredits
 
-Returns a list of AccountingVendorcredits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingVendorcredits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -5017,7 +5017,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("1b66ba7a-0287-4765-86a7-c98f2872cb31"),
+            ID: unifiedgosdk.Pointer("699416e1-53c7-44c7-bd7a-9f1747a61f6c"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -5030,7 +5030,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.894Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T02:51:02.072Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5098,12 +5098,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("31d97e3a-4712-4153-a844-cb77e36db67f"),
+            ID: unifiedgosdk.Pointer("6321da1c-184f-4201-8011-2a94d854aec8"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-14T06:28:28.670Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-14T15:47:23.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5169,15 +5169,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("e2e41a97-9a44-4f8a-a5dc-398041dae638"),
+            ID: unifiedgosdk.Pointer("62b1074b-cf67-45c0-8f18-08cf81252767"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-21T12:17:04.381Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-22T05:00:06.997Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T12:33:08.735Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T14:27:31.341Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T01:53:35.165Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T02:48:26.850Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5240,13 +5240,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("f8b06bf2-304c-47de-9fa0-32a254b96552"),
+                    ID: unifiedgosdk.Pointer("2336104b-e7cb-44d4-85cf-71792b40f4c4"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("914d419d-6255-4405-86be-ee727e05be45"),
+                    ID: unifiedgosdk.Pointer("f2128fbd-f831-4fee-a67f-42c728105581"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -5259,7 +5259,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0"),
+            ID: unifiedgosdk.Pointer("d14151ea-aba7-44bd-aa89-81bebcd3d8a6"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -5276,7 +5276,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-07T07:40:05.951Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-07T10:26:17.968Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -5339,11 +5339,11 @@ func main() {
         AccountingCategory: shared.AccountingCategory{
             CreatedAt: types.MustNewTimeFromString("2023-05-30T12:29:04.257Z"),
             Description: unifiedgosdk.Pointer("Labore basium corrumpo crinis ars subito pecto."),
-            ID: unifiedgosdk.Pointer("20bccf09-5e0e-419e-8cf8-87fa078645f2"),
+            ID: unifiedgosdk.Pointer("4e49a6bf-7964-471e-bf2a-3d8d7aeeb176"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Automotive"),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T11:28:46.052Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T04:19:45.660Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5427,7 +5427,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("669f94a9-6c77-4253-b859-c743b18a01ba"),
+            ID: unifiedgosdk.Pointer("130c5f64-f0a0-41bc-9dfa-a01d4396b253"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -5438,7 +5438,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("ed4d1068-0e3e-4921-ac41-f3ff9a8e97ab"),
+                    ID: unifiedgosdk.Pointer("e46e75af-7549-4348-9e0d-d241ce5450a0"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -5461,7 +5461,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-13T16:49:01.226Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-14T04:08:03.746Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -5529,7 +5529,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("17f13c8f-7bb1-406f-8726-1595e33ebd2c"),
+            ID: unifiedgosdk.Pointer("64a0d8ae-3990-4ab6-9cac-fa4426e69249"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -5539,7 +5539,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T12:06:59.439Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T04:08:50.056Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5602,13 +5602,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("c3eba925-a9fb-4128-95a6-2d5edc519962"),
+                    ID: unifiedgosdk.Pointer("250f5754-a1e4-4b57-8bb5-b9132123ed4b"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("b04ffff4-45e6-4af1-8670-fbf3578db6ba"),
+                    ID: unifiedgosdk.Pointer("c84acd2b-c4d9-4d41-a579-a1467db5e737"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -5617,10 +5617,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("2366a73a-8c34-471e-847a-599cbb0fcf11"),
+            ID: unifiedgosdk.Pointer("4dae02e8-6dd4-4064-ae89-27baa82a2606"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("cad3da04-d881-4b90-9eb0-0f0b8c0f95d5"),
+                    ID: unifiedgosdk.Pointer("41a62d4c-8464-42d6-9b1c-977b42315732"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -5628,7 +5628,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("25c65a85-9d8c-4b92-aa15-e30278eb9eb1"),
+                    ID: unifiedgosdk.Pointer("ed967796-9878-48f8-b1a0-16e162067746"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -5636,7 +5636,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("bd7f6601-95c4-46e5-a25b-94dca3da0a2a"),
+                    ID: unifiedgosdk.Pointer("664545b4-46db-48b7-8882-dc595f728769"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -5645,7 +5645,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("49af93e4-97dc-4fb3-8e06-0caae400a1f2"),
+                    ID: unifiedgosdk.Pointer("6a753568-50e5-423f-8107-7df30806fc5f"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -5653,7 +5653,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("c364912e-7326-4922-8d0a-3c5e94e4e8cf"),
+                    ID: unifiedgosdk.Pointer("cd436ea7-9200-4045-b941-262884fbed85"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -5669,7 +5669,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T06:26:08.639Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T07:19:51.965Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5729,16 +5729,16 @@ func main() {
 
     res, err := s.Accounting.PatchAccountingExpensereport(ctx, operations.PatchAccountingExpensereportRequest{
         AccountingExpensereport: shared.AccountingExpensereport{
-            ApprovedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.497Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.653Z"),
             Attachments: []shared.AccountingAttachment{},
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("ER-31240"),
-            ID: unifiedgosdk.Pointer("4cf2f71d-cc55-4634-9f21-038db6489950"),
+            ID: unifiedgosdk.Pointer("5daafe8c-e783-4bea-8069-a7bf4812d3ed"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("f8449be7-0498-46e3-9907-30d2daf8f009"),
+                    ID: unifiedgosdk.Pointer("ac5c6f57-011d-4b50-bf44-bc91014a89fc"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](39.9),
@@ -5746,7 +5746,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("28b34e87-4cf1-438f-b2e0-284c0fdca1b7"),
+                    ID: unifiedgosdk.Pointer("d1c7a9a8-d294-4499-a7d2-44dd58d40a84"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     Notes: unifiedgosdk.Pointer("Aliquam soluta omnis dolor."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -5755,7 +5755,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("d5e3873d-786a-4c1b-8e02-e4f8f078fd36"),
+                    ID: unifiedgosdk.Pointer("5a6e8aba-08c2-444f-81bc-d5fc4493ae76"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     Notes: unifiedgosdk.Pointer("Altus caveo capio."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -5764,7 +5764,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("d9603e30-6997-4ba5-9333-0cc65e1bac2f"),
+                    ID: unifiedgosdk.Pointer("9fec436c-c6b3-4c43-9350-a0d5b681565c"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](445.27),
@@ -5776,11 +5776,11 @@ func main() {
             Name: unifiedgosdk.Pointer("Jamil Christiansen - October expenses"),
             PostedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             ReimbursedAmount: unifiedgosdk.Pointer[float64](908.46),
-            ReimbursedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.497Z"),
+            ReimbursedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.653Z"),
             Status: shared.AccountingExpensereportStatusPaid.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](908.46),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.497Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.653Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5843,13 +5843,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("c3135667-1240-4c3f-9721-fd22210421c1"),
+                    ID: unifiedgosdk.Pointer("3ced96d6-043e-47bd-affe-bd83f74725b6"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("38b2b74b-864c-4398-883a-b3fef7afd369"),
+                    ID: unifiedgosdk.Pointer("10a6bc6a-2a77-4b41-aeff-ef014fe8f6f9"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -5861,7 +5861,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("252013a1-ecd6-4d70-b252-2f87da2d57aa"),
+            ID: unifiedgosdk.Pointer("c8c34978-9f5d-4075-8e0c-b269a2dcef93"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -5880,7 +5880,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-10T13:31:08.298Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-11T11:24:15.479Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -5946,16 +5946,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("6d5bb487-0882-4065-ab47-9bf85025aedd"),
+            ID: unifiedgosdk.Pointer("098f8883-726c-4055-a353-cae5756733e2"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-06T23:42:18.492Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-07T13:37:31.315Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-26T09:08:30.110Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-26T16:13:59.284Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6027,7 +6027,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
-            ID: unifiedgosdk.Pointer("26018e35-2a3d-4733-b479-8c26c56e574a"),
+            ID: unifiedgosdk.Pointer("4473fba0-37cc-4614-8062-8b8ca8c8d1db"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
@@ -6042,7 +6042,7 @@ func main() {
             Status: shared.AccountingOrderStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingOrderTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-19T14:38:59.806Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-19T19:48:09.522Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6111,12 +6111,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("2e7f4696-4822-44f2-8136-c463d6bcbf72"),
+            ID: unifiedgosdk.Pointer("a5f559e5-5de2-4eb0-8551-f28f9efcb7bd"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-24T00:49:40.695Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-24T22:03:05.950Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6246,7 +6246,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("4484238c-dbdd-47b4-9ba8-c70c89c30514"),
+            ID: unifiedgosdk.Pointer("f99b0c07-2c58-4b79-9fd7-7542a3d4fab5"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -6260,7 +6260,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-17T11:00:35.382Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-17T13:50:21.925Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6388,13 +6388,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("d080d2f0-afc2-4017-9f77-2f2f3e4af970"),
+            ID: unifiedgosdk.Pointer("92c1d1d0-16a1-47ac-b39f-389514c45a37"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -6417,7 +6417,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6488,7 +6488,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("843b4f50-f615-459e-880f-ec43fd4c5143"),
+            ID: unifiedgosdk.Pointer("7b299cae-ac70-467b-b0b1-c13ca036bc81"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -6497,7 +6497,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:16:25.769Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:40:28.918Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6558,12 +6558,12 @@ func main() {
     res, err := s.Accounting.PatchAccountingTransaction(ctx, operations.PatchAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("9ae77985-b55d-4b3e-ad99-b1f0de9077e2"),
+            ID: unifiedgosdk.Pointer("7dfcffcd-98ef-47fe-9903-4338d0c8c415"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("aa9403b0-0430-42d7-8cc7-192301fa7c0d"),
+                    ID: unifiedgosdk.Pointer("16c03ed8-afc6-40db-bf17-231eef6e34f9"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -6576,7 +6576,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T15:42:50.823Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T15:53:45.251Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6640,7 +6640,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28d4f65a-b434-4808-a4f7-bd5bc08e01cb"),
+            ID: unifiedgosdk.Pointer("9e439437-f6bd-484a-8c46-9bbd82fa6e30"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -6648,7 +6648,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T08:15:52.914Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T11:34:46.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -7815,7 +7815,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("1b66ba7a-0287-4765-86a7-c98f2872cb31"),
+            ID: unifiedgosdk.Pointer("699416e1-53c7-44c7-bd7a-9f1747a61f6c"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -7828,7 +7828,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.894Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T02:51:02.072Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -7896,12 +7896,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("31d97e3a-4712-4153-a844-cb77e36db67f"),
+            ID: unifiedgosdk.Pointer("6321da1c-184f-4201-8011-2a94d854aec8"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-14T06:28:28.670Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-14T15:47:23.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -7967,15 +7967,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("e2e41a97-9a44-4f8a-a5dc-398041dae638"),
+            ID: unifiedgosdk.Pointer("62b1074b-cf67-45c0-8f18-08cf81252767"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-21T12:17:04.381Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-22T05:00:06.997Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T12:33:08.735Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T14:27:31.341Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T01:53:35.165Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T02:48:26.850Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -8038,13 +8038,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("f8b06bf2-304c-47de-9fa0-32a254b96552"),
+                    ID: unifiedgosdk.Pointer("2336104b-e7cb-44d4-85cf-71792b40f4c4"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("914d419d-6255-4405-86be-ee727e05be45"),
+                    ID: unifiedgosdk.Pointer("f2128fbd-f831-4fee-a67f-42c728105581"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -8057,7 +8057,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("ebdc1f76-75fc-49d5-80d2-d9a6471f8fc0"),
+            ID: unifiedgosdk.Pointer("d14151ea-aba7-44bd-aa89-81bebcd3d8a6"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -8074,7 +8074,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-07T07:40:05.951Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-07T10:26:17.968Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -8137,11 +8137,11 @@ func main() {
         AccountingCategory: shared.AccountingCategory{
             CreatedAt: types.MustNewTimeFromString("2023-05-30T12:29:04.257Z"),
             Description: unifiedgosdk.Pointer("Labore basium corrumpo crinis ars subito pecto."),
-            ID: unifiedgosdk.Pointer("20bccf09-5e0e-419e-8cf8-87fa078645f2"),
+            ID: unifiedgosdk.Pointer("4e49a6bf-7964-471e-bf2a-3d8d7aeeb176"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Automotive"),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T11:28:46.052Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T04:19:45.660Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -8225,7 +8225,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("669f94a9-6c77-4253-b859-c743b18a01ba"),
+            ID: unifiedgosdk.Pointer("130c5f64-f0a0-41bc-9dfa-a01d4396b253"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -8236,7 +8236,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("ed4d1068-0e3e-4921-ac41-f3ff9a8e97ab"),
+                    ID: unifiedgosdk.Pointer("e46e75af-7549-4348-9e0d-d241ce5450a0"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -8259,7 +8259,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-13T16:49:01.226Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-14T04:08:03.746Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -8327,7 +8327,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("17f13c8f-7bb1-406f-8726-1595e33ebd2c"),
+            ID: unifiedgosdk.Pointer("64a0d8ae-3990-4ab6-9cac-fa4426e69249"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -8337,7 +8337,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T12:06:59.439Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T04:08:50.056Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -8400,13 +8400,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("c3eba925-a9fb-4128-95a6-2d5edc519962"),
+                    ID: unifiedgosdk.Pointer("250f5754-a1e4-4b57-8bb5-b9132123ed4b"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("b04ffff4-45e6-4af1-8670-fbf3578db6ba"),
+                    ID: unifiedgosdk.Pointer("c84acd2b-c4d9-4d41-a579-a1467db5e737"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -8415,10 +8415,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("2366a73a-8c34-471e-847a-599cbb0fcf11"),
+            ID: unifiedgosdk.Pointer("4dae02e8-6dd4-4064-ae89-27baa82a2606"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("cad3da04-d881-4b90-9eb0-0f0b8c0f95d5"),
+                    ID: unifiedgosdk.Pointer("41a62d4c-8464-42d6-9b1c-977b42315732"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -8426,7 +8426,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("25c65a85-9d8c-4b92-aa15-e30278eb9eb1"),
+                    ID: unifiedgosdk.Pointer("ed967796-9878-48f8-b1a0-16e162067746"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -8434,7 +8434,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("bd7f6601-95c4-46e5-a25b-94dca3da0a2a"),
+                    ID: unifiedgosdk.Pointer("664545b4-46db-48b7-8882-dc595f728769"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -8443,7 +8443,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("49af93e4-97dc-4fb3-8e06-0caae400a1f2"),
+                    ID: unifiedgosdk.Pointer("6a753568-50e5-423f-8107-7df30806fc5f"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -8451,7 +8451,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("c364912e-7326-4922-8d0a-3c5e94e4e8cf"),
+                    ID: unifiedgosdk.Pointer("cd436ea7-9200-4045-b941-262884fbed85"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -8467,7 +8467,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T06:26:08.639Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T07:19:51.965Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -8527,16 +8527,16 @@ func main() {
 
     res, err := s.Accounting.UpdateAccountingExpensereport(ctx, operations.UpdateAccountingExpensereportRequest{
         AccountingExpensereport: shared.AccountingExpensereport{
-            ApprovedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.497Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.653Z"),
             Attachments: []shared.AccountingAttachment{},
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("ER-31240"),
-            ID: unifiedgosdk.Pointer("4cf2f71d-cc55-4634-9f21-038db6489950"),
+            ID: unifiedgosdk.Pointer("5daafe8c-e783-4bea-8069-a7bf4812d3ed"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("f8449be7-0498-46e3-9907-30d2daf8f009"),
+                    ID: unifiedgosdk.Pointer("ac5c6f57-011d-4b50-bf44-bc91014a89fc"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](39.9),
@@ -8544,7 +8544,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("28b34e87-4cf1-438f-b2e0-284c0fdca1b7"),
+                    ID: unifiedgosdk.Pointer("d1c7a9a8-d294-4499-a7d2-44dd58d40a84"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     Notes: unifiedgosdk.Pointer("Aliquam soluta omnis dolor."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -8553,7 +8553,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("d5e3873d-786a-4c1b-8e02-e4f8f078fd36"),
+                    ID: unifiedgosdk.Pointer("5a6e8aba-08c2-444f-81bc-d5fc4493ae76"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     Notes: unifiedgosdk.Pointer("Altus caveo capio."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -8562,7 +8562,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("d9603e30-6997-4ba5-9333-0cc65e1bac2f"),
+                    ID: unifiedgosdk.Pointer("9fec436c-c6b3-4c43-9350-a0d5b681565c"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](445.27),
@@ -8574,11 +8574,11 @@ func main() {
             Name: unifiedgosdk.Pointer("Jamil Christiansen - October expenses"),
             PostedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             ReimbursedAmount: unifiedgosdk.Pointer[float64](908.46),
-            ReimbursedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.497Z"),
+            ReimbursedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.653Z"),
             Status: shared.AccountingExpensereportStatusPaid.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](908.46),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-27T02:57:41.497Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-27T06:26:44.653Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -8641,13 +8641,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("c3135667-1240-4c3f-9721-fd22210421c1"),
+                    ID: unifiedgosdk.Pointer("3ced96d6-043e-47bd-affe-bd83f74725b6"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("38b2b74b-864c-4398-883a-b3fef7afd369"),
+                    ID: unifiedgosdk.Pointer("10a6bc6a-2a77-4b41-aeff-ef014fe8f6f9"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -8659,7 +8659,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("252013a1-ecd6-4d70-b252-2f87da2d57aa"),
+            ID: unifiedgosdk.Pointer("c8c34978-9f5d-4075-8e0c-b269a2dcef93"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -8678,7 +8678,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-10T13:31:08.298Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-11T11:24:15.479Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -8744,16 +8744,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("6d5bb487-0882-4065-ab47-9bf85025aedd"),
+            ID: unifiedgosdk.Pointer("098f8883-726c-4055-a353-cae5756733e2"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-06T23:42:18.492Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-07T13:37:31.315Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-26T09:08:30.110Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-26T16:13:59.284Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -8825,7 +8825,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
-            ID: unifiedgosdk.Pointer("26018e35-2a3d-4733-b479-8c26c56e574a"),
+            ID: unifiedgosdk.Pointer("4473fba0-37cc-4614-8062-8b8ca8c8d1db"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
@@ -8840,7 +8840,7 @@ func main() {
             Status: shared.AccountingOrderStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingOrderTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-19T14:38:59.806Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-19T19:48:09.522Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -8909,12 +8909,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("2e7f4696-4822-44f2-8136-c463d6bcbf72"),
+            ID: unifiedgosdk.Pointer("a5f559e5-5de2-4eb0-8551-f28f9efcb7bd"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-24T00:49:40.695Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-24T22:03:05.950Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -9044,7 +9044,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("4484238c-dbdd-47b4-9ba8-c70c89c30514"),
+            ID: unifiedgosdk.Pointer("f99b0c07-2c58-4b79-9fd7-7542a3d4fab5"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -9058,7 +9058,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-17T11:00:35.382Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-17T13:50:21.925Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -9186,13 +9186,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("d080d2f0-afc2-4017-9f77-2f2f3e4af970"),
+            ID: unifiedgosdk.Pointer("92c1d1d0-16a1-47ac-b39f-389514c45a37"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -9215,7 +9215,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T04:22:02.633Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-08T10:35:05.955Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -9286,7 +9286,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("843b4f50-f615-459e-880f-ec43fd4c5143"),
+            ID: unifiedgosdk.Pointer("7b299cae-ac70-467b-b0b1-c13ca036bc81"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -9295,7 +9295,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:16:25.769Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T02:40:28.918Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -9356,12 +9356,12 @@ func main() {
     res, err := s.Accounting.UpdateAccountingTransaction(ctx, operations.UpdateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("9ae77985-b55d-4b3e-ad99-b1f0de9077e2"),
+            ID: unifiedgosdk.Pointer("7dfcffcd-98ef-47fe-9903-4338d0c8c415"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("aa9403b0-0430-42d7-8cc7-192301fa7c0d"),
+                    ID: unifiedgosdk.Pointer("16c03ed8-afc6-40db-bf17-231eef6e34f9"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -9374,7 +9374,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T15:42:50.823Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T15:53:45.251Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -9438,7 +9438,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("28d4f65a-b434-4808-a4f7-bd5bc08e01cb"),
+            ID: unifiedgosdk.Pointer("9e439437-f6bd-484a-8c46-9bbd82fa6e30"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -9446,7 +9446,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T08:15:52.914Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T11:34:46.714Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

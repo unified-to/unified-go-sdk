@@ -46,15 +46,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("0ae6e98b-65b9-4282-8bf2-73bd6e7b9b92"),
+            ID: unifiedgosdk.Pointer("fde45c83-0b5b-49f2-94fb-76ecbfe62c24"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-26T02:27:59.568Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-26T21:30:34.582Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-25T01:17:49.867Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-25T16:41:05.942Z"),
         },
         ConnectionID: "<id>",
     })
@@ -142,7 +142,7 @@ func main() {
 
 ## ListHrisDeductions
 
-Returns a list of HrisDeductions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisDeductions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -229,15 +229,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("efd926e2-cb46-4c46-bd12-95a759c7140b"),
+            ID: unifiedgosdk.Pointer("712e8fd9-8775-4632-952e-9118ba1c9010"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-26T02:27:59.572Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-26T21:30:34.587Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-25T01:17:49.870Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-25T16:41:05.946Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -359,15 +359,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("efd926e2-cb46-4c46-bd12-95a759c7140b"),
+            ID: unifiedgosdk.Pointer("712e8fd9-8775-4632-952e-9118ba1c9010"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-26T02:27:59.572Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-26T21:30:34.587Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-25T01:17:49.870Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-25T16:41:05.946Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

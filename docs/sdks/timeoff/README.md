@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeoff.CreateHrisTimeoff(ctx, operations.CreateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T13:04:55.494Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T14:58:47.702Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -53,16 +53,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-01T21:07:48.476Z"),
-            ID: unifiedgosdk.Pointer("1b9f789c-8ace-403e-ba1c-d0529e2349d1"),
+            EndAt: types.MustNewTimeFromString("2025-02-02T13:09:16.149Z"),
+            ID: unifiedgosdk.Pointer("a027017f-26b0-4b8b-b083-ee621217d3f6"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-25T15:01:39.799Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-26T00:30:56.168Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T03:26:22.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T07:13:57.113Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -151,7 +151,7 @@ func main() {
 
 ## ListHrisTimeoffs
 
-Returns a list of HrisTimeoffs. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisTimeoffs. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -231,7 +231,7 @@ func main() {
 
     res, err := s.Timeoff.PatchHrisTimeoff(ctx, operations.PatchHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T13:04:55.494Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T14:58:47.703Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -245,16 +245,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-01T21:07:48.480Z"),
-            ID: unifiedgosdk.Pointer("e2f18875-706a-4545-85ca-5ac3face01a1"),
+            EndAt: types.MustNewTimeFromString("2025-02-02T13:09:16.154Z"),
+            ID: unifiedgosdk.Pointer("337e0498-a332-4680-ba06-33632a951001"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-25T15:01:39.801Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-26T00:30:56.171Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T03:26:22.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T07:13:57.114Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -370,7 +370,7 @@ func main() {
 
     res, err := s.Timeoff.UpdateHrisTimeoff(ctx, operations.UpdateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T13:04:55.494Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T14:58:47.703Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -384,16 +384,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-01T21:07:48.480Z"),
-            ID: unifiedgosdk.Pointer("e2f18875-706a-4545-85ca-5ac3face01a1"),
+            EndAt: types.MustNewTimeFromString("2025-02-02T13:09:16.154Z"),
+            ID: unifiedgosdk.Pointer("337e0498-a332-4680-ba06-33632a951001"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-25T15:01:39.801Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-26T00:30:56.171Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T03:26:22.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T07:13:57.114Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",

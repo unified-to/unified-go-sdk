@@ -52,7 +52,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("d0c6569f-73df-4ccd-9dd7-c839e9f0eb35"),
+            ID: unifiedgosdk.Pointer("a4abd745-5cd3-4cf8-9e93-f93ee888ccb5"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -75,7 +75,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-08-30T13:50:44.948Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-08-31T06:11:14.936Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -138,9 +138,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-03-27T02:33:17.280Z"),
+            EndAt: types.MustNewTimeFromString("2025-03-27T18:29:24.575Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("213d1d9a-a2e7-44e1-9701-c99bdb8f9eaf"),
+            ID: unifiedgosdk.Pointer("6056eae6-e967-436c-a991-d993ceb92383"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -155,10 +155,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-08T06:06:12.147Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-08T22:02:19.442Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-26T08:29:49.223Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-27T07:31:22.388Z"),
         },
         ConnectionID: "<id>",
     })
@@ -356,7 +356,7 @@ func main() {
 
 ## ListAffiliateConversions
 
-Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -410,7 +410,7 @@ func main() {
 
 ## ListAffiliatePartners
 
-Returns a list of AffiliatePartners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliatePartners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -464,7 +464,7 @@ func main() {
 
 ## ListAffiliatePrograms
 
-Returns a list of AffiliatePrograms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliatePrograms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -518,7 +518,7 @@ func main() {
 
 ## ListAffiliateReports
 
-Returns a list of AffiliateReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AffiliateReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -602,7 +602,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("e849b272-d76a-4b7c-bff0-e64ccaab97db"),
+            ID: unifiedgosdk.Pointer("af5c711b-ba76-4ee4-a982-cd805c79bcf0"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -625,7 +625,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-08-30T13:50:44.951Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-08-31T06:11:14.940Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -689,9 +689,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-03-27T02:33:17.283Z"),
+            EndAt: types.MustNewTimeFromString("2025-03-27T18:29:24.581Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("8e33a9ce-b17a-4477-a933-6e90884ba01b"),
+            ID: unifiedgosdk.Pointer("9c45eb36-f915-48d6-9319-4473ad9df0f2"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -706,10 +706,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-08T06:06:12.150Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-08T22:02:19.448Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-26T08:29:49.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-27T07:31:22.397Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -883,7 +883,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("e849b272-d76a-4b7c-bff0-e64ccaab97db"),
+            ID: unifiedgosdk.Pointer("af5c711b-ba76-4ee4-a982-cd805c79bcf0"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -906,7 +906,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-08-30T13:50:44.951Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-08-31T06:11:14.940Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -970,9 +970,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-03-27T02:33:17.283Z"),
+            EndAt: types.MustNewTimeFromString("2025-03-27T18:29:24.581Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("8e33a9ce-b17a-4477-a933-6e90884ba01b"),
+            ID: unifiedgosdk.Pointer("9c45eb36-f915-48d6-9319-4473ad9df0f2"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -987,10 +987,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-08T06:06:12.150Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-08T22:02:19.448Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-26T08:29:49.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-27T07:31:22.397Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

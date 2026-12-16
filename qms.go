@@ -1723,7 +1723,7 @@ func (s *Qms) GetQmsIssue(ctx context.Context, request operations.GetQmsIssueReq
 }
 
 // ListQmsActions - List all actions
-// Returns a list of QmsActions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of QmsActions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Qms) ListQmsActions(ctx context.Context, request operations.ListQmsActionsRequest, opts ...operations.Option) (*operations.ListQmsActionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1931,7 +1931,7 @@ func (s *Qms) ListQmsActions(ctx context.Context, request operations.ListQmsActi
 }
 
 // ListQmsAudits - List all audits
-// Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of QmsAudits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Qms) ListQmsAudits(ctx context.Context, request operations.ListQmsAuditsRequest, opts ...operations.Option) (*operations.ListQmsAuditsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2139,7 +2139,7 @@ func (s *Qms) ListQmsAudits(ctx context.Context, request operations.ListQmsAudit
 }
 
 // ListQmsInspections - List all inspections
-// Returns a list of QmsInspections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of QmsInspections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Qms) ListQmsInspections(ctx context.Context, request operations.ListQmsInspectionsRequest, opts ...operations.Option) (*operations.ListQmsInspectionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2347,7 +2347,7 @@ func (s *Qms) ListQmsInspections(ctx context.Context, request operations.ListQms
 }
 
 // ListQmsIssues - List all issues
-// Returns a list of QmsIssues. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of QmsIssues. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Qms) ListQmsIssues(ctx context.Context, request operations.ListQmsIssuesRequest, opts ...operations.Option) (*operations.ListQmsIssuesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

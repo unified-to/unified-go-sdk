@@ -44,16 +44,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("9a4ca356-3e4a-4199-b18e-5e74b516ba0e"),
+            ID: unifiedgosdk.Pointer("838e122d-a7da-4d62-986d-4fde8b3db2d6"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-06T23:42:18.486Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-07T13:37:31.308Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-26T09:08:30.107Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-26T16:13:59.281Z"),
         },
         ConnectionID: "<id>",
     })
@@ -141,7 +141,7 @@ func main() {
 
 ## ListAccountingJournals
 
-Returns a list of AccountingJournals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingJournals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -226,16 +226,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("6d5bb487-0882-4065-ab47-9bf85025aedd"),
+            ID: unifiedgosdk.Pointer("098f8883-726c-4055-a353-cae5756733e2"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-06T23:42:18.492Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-07T13:37:31.315Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-26T09:08:30.110Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-26T16:13:59.284Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -355,16 +355,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("6d5bb487-0882-4065-ab47-9bf85025aedd"),
+            ID: unifiedgosdk.Pointer("098f8883-726c-4055-a353-cae5756733e2"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-06T23:42:18.492Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-07T13:37:31.315Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-26T09:08:30.110Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-26T16:13:59.284Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

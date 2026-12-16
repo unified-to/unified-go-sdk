@@ -44,7 +44,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("67b19629-ac2b-4e79-b2fc-5c4ed0832ca9"),
+            ID: unifiedgosdk.Pointer("6476382c-7701-47f0-bb3d-da13f79eaae1"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -57,7 +57,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.892Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T02:51:02.071Z"),
         },
         ConnectionID: "<id>",
     })
@@ -145,7 +145,7 @@ func main() {
 
 ## ListAccountingAccounts
 
-Returns a list of AccountingAccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingAccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -230,7 +230,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("1b66ba7a-0287-4765-86a7-c98f2872cb31"),
+            ID: unifiedgosdk.Pointer("699416e1-53c7-44c7-bd7a-9f1747a61f6c"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -243,7 +243,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.894Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T02:51:02.072Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -363,7 +363,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("1b66ba7a-0287-4765-86a7-c98f2872cb31"),
+            ID: unifiedgosdk.Pointer("699416e1-53c7-44c7-bd7a-9f1747a61f6c"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -376,7 +376,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-20T20:29:32.894Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T02:51:02.072Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

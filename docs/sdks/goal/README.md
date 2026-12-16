@@ -45,14 +45,14 @@ func main() {
         PerformanceGoal: shared.PerformanceGoal{
             CreatedAt: types.MustNewTimeFromString("2020-01-09T20:43:07.380Z"),
             Description: unifiedgosdk.Pointer("Vel facere valeo vallum degero vado thymum patruus."),
-            DueAt: types.MustNewTimeFromString("2026-09-20T19:15:31.216Z"),
-            ID: unifiedgosdk.Pointer("3f61cbc2-0cad-4f23-a956-d73a7ce70494"),
+            DueAt: types.MustNewTimeFromString("2026-09-21T19:25:49.296Z"),
+            ID: unifiedgosdk.Pointer("43e9be61-f951-42d1-a7b5-00b8c37a0dd0"),
             Metadata: []shared.PerformanceMetadata{},
             Milestones: []shared.PerformanceGoalMilestone{
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](10.0),
-                    DueAt: types.MustNewTimeFromString("2026-07-25T16:13:40.851Z"),
-                    ID: unifiedgosdk.Pointer("a5f15917-f2fd-4d03-b14c-79c4aef8f621"),
+                    DueAt: types.MustNewTimeFromString("2026-07-26T15:50:06.575Z"),
+                    ID: unifiedgosdk.Pointer("bb041e4c-eda6-4914-8b45-da4ae463277e"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Balanced system-worthy collaboration",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -61,8 +61,8 @@ func main() {
                 },
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](0.0),
-                    DueAt: types.MustNewTimeFromString("2026-09-30T17:15:58.025Z"),
-                    ID: unifiedgosdk.Pointer("0517f5f4-080a-4a2f-9caf-99d20075af67"),
+                    DueAt: types.MustNewTimeFromString("2026-10-01T17:32:08.916Z"),
+                    ID: unifiedgosdk.Pointer("67993634-35f4-4f35-9a9b-36e0c4e081a1"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Persevering zero tolerance forecast",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -71,8 +71,8 @@ func main() {
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](31.0),
                     Description: unifiedgosdk.Pointer("Adiuvo ullus magnam eos cohors."),
-                    DueAt: types.MustNewTimeFromString("2026-12-04T01:35:05.722Z"),
-                    ID: unifiedgosdk.Pointer("219f560f-5552-4bf4-864c-6c848bb0b89b"),
+                    DueAt: types.MustNewTimeFromString("2026-12-05T02:29:25.844Z"),
+                    ID: unifiedgosdk.Pointer("d0014eb1-d3de-425f-8d30-45707a993e7b"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Networked logistical toolset",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -81,10 +81,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("User-centric radical parallelism"),
             Progress: unifiedgosdk.Pointer[float64](3.0),
-            StartAt: types.MustNewTimeFromString("2025-09-06T04:29:43.679Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-07T00:54:56.361Z"),
             Status: shared.PerformanceGoalStatusClosed.ToPointer(),
             Type: shared.PerformanceGoalSchemasTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-04T17:16:52.716Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-05T03:09:08.595Z"),
             Weight: unifiedgosdk.Pointer[float64](5.0),
         },
         ConnectionID: "<id>",
@@ -337,7 +337,7 @@ func main() {
 
 ## ListHealthcareGoals
 
-Returns a list of HealthcareGoals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HealthcareGoals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -391,7 +391,7 @@ func main() {
 
 ## ListPerformanceGoals
 
-Returns a list of PerformanceGoals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PerformanceGoals. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -473,14 +473,14 @@ func main() {
         PerformanceGoal: shared.PerformanceGoal{
             CreatedAt: types.MustNewTimeFromString("2020-01-09T20:43:07.380Z"),
             Description: unifiedgosdk.Pointer("Vel facere valeo vallum degero vado thymum patruus."),
-            DueAt: types.MustNewTimeFromString("2026-09-20T19:15:31.224Z"),
-            ID: unifiedgosdk.Pointer("a949ff8a-6be0-4885-92b5-e6087545f059"),
+            DueAt: types.MustNewTimeFromString("2026-09-21T19:25:49.309Z"),
+            ID: unifiedgosdk.Pointer("2aaf67ed-79b4-49fc-bebc-c6eb34a9d723"),
             Metadata: []shared.PerformanceMetadata{},
             Milestones: []shared.PerformanceGoalMilestone{
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](10.0),
-                    DueAt: types.MustNewTimeFromString("2026-07-25T16:13:40.859Z"),
-                    ID: unifiedgosdk.Pointer("272fa9ad-b07f-4d4b-8b68-8cfc97a90b3e"),
+                    DueAt: types.MustNewTimeFromString("2026-07-26T15:50:06.588Z"),
+                    ID: unifiedgosdk.Pointer("79e49596-f2d6-4ddf-b9d3-7844af57249d"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Balanced system-worthy collaboration",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -489,8 +489,8 @@ func main() {
                 },
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](0.0),
-                    DueAt: types.MustNewTimeFromString("2026-09-30T17:15:58.032Z"),
-                    ID: unifiedgosdk.Pointer("3c6b73c7-a1c4-48b9-adfb-9cd60abb22f7"),
+                    DueAt: types.MustNewTimeFromString("2026-10-01T17:32:08.929Z"),
+                    ID: unifiedgosdk.Pointer("88b2b6ae-1b96-4686-9d7c-9bc8aaa58f98"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Persevering zero tolerance forecast",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -499,8 +499,8 @@ func main() {
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](31.0),
                     Description: unifiedgosdk.Pointer("Adiuvo ullus magnam eos cohors."),
-                    DueAt: types.MustNewTimeFromString("2026-12-04T01:35:05.730Z"),
-                    ID: unifiedgosdk.Pointer("c85fb2fb-b28b-4f4e-be65-187f05242209"),
+                    DueAt: types.MustNewTimeFromString("2026-12-05T02:29:25.858Z"),
+                    ID: unifiedgosdk.Pointer("ad541054-aeec-4030-bae1-d3d97b46632d"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Networked logistical toolset",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -509,10 +509,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("User-centric radical parallelism"),
             Progress: unifiedgosdk.Pointer[float64](3.0),
-            StartAt: types.MustNewTimeFromString("2025-09-06T04:29:43.685Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-07T00:54:56.372Z"),
             Status: shared.PerformanceGoalStatusClosed.ToPointer(),
             Type: shared.PerformanceGoalSchemasTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-04T17:16:52.719Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-05T03:09:08.600Z"),
             Weight: unifiedgosdk.Pointer[float64](5.0),
         },
         ConnectionID: "<id>",
@@ -630,14 +630,14 @@ func main() {
         PerformanceGoal: shared.PerformanceGoal{
             CreatedAt: types.MustNewTimeFromString("2020-01-09T20:43:07.380Z"),
             Description: unifiedgosdk.Pointer("Vel facere valeo vallum degero vado thymum patruus."),
-            DueAt: types.MustNewTimeFromString("2026-09-20T19:15:31.224Z"),
-            ID: unifiedgosdk.Pointer("a949ff8a-6be0-4885-92b5-e6087545f059"),
+            DueAt: types.MustNewTimeFromString("2026-09-21T19:25:49.309Z"),
+            ID: unifiedgosdk.Pointer("2aaf67ed-79b4-49fc-bebc-c6eb34a9d723"),
             Metadata: []shared.PerformanceMetadata{},
             Milestones: []shared.PerformanceGoalMilestone{
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](10.0),
-                    DueAt: types.MustNewTimeFromString("2026-07-25T16:13:40.859Z"),
-                    ID: unifiedgosdk.Pointer("272fa9ad-b07f-4d4b-8b68-8cfc97a90b3e"),
+                    DueAt: types.MustNewTimeFromString("2026-07-26T15:50:06.588Z"),
+                    ID: unifiedgosdk.Pointer("79e49596-f2d6-4ddf-b9d3-7844af57249d"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Balanced system-worthy collaboration",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -646,8 +646,8 @@ func main() {
                 },
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](0.0),
-                    DueAt: types.MustNewTimeFromString("2026-09-30T17:15:58.032Z"),
-                    ID: unifiedgosdk.Pointer("3c6b73c7-a1c4-48b9-adfb-9cd60abb22f7"),
+                    DueAt: types.MustNewTimeFromString("2026-10-01T17:32:08.929Z"),
+                    ID: unifiedgosdk.Pointer("88b2b6ae-1b96-4686-9d7c-9bc8aaa58f98"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Persevering zero tolerance forecast",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -656,8 +656,8 @@ func main() {
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](31.0),
                     Description: unifiedgosdk.Pointer("Adiuvo ullus magnam eos cohors."),
-                    DueAt: types.MustNewTimeFromString("2026-12-04T01:35:05.730Z"),
-                    ID: unifiedgosdk.Pointer("c85fb2fb-b28b-4f4e-be65-187f05242209"),
+                    DueAt: types.MustNewTimeFromString("2026-12-05T02:29:25.858Z"),
+                    ID: unifiedgosdk.Pointer("ad541054-aeec-4030-bae1-d3d97b46632d"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Networked logistical toolset",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -666,10 +666,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("User-centric radical parallelism"),
             Progress: unifiedgosdk.Pointer[float64](3.0),
-            StartAt: types.MustNewTimeFromString("2025-09-06T04:29:43.685Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-07T00:54:56.372Z"),
             Status: shared.PerformanceGoalStatusClosed.ToPointer(),
             Type: shared.PerformanceGoalSchemasTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-04T17:16:52.719Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-05T03:09:08.600Z"),
             Weight: unifiedgosdk.Pointer[float64](5.0),
         },
         ConnectionID: "<id>",

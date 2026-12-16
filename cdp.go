@@ -2569,7 +2569,7 @@ func (s *Cdp) GetCdpSource(ctx context.Context, request operations.GetCdpSourceR
 }
 
 // ListCdpActivations - List all activations
-// Returns a list of CdpActivations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CdpActivations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Cdp) ListCdpActivations(ctx context.Context, request operations.ListCdpActivationsRequest, opts ...operations.Option) (*operations.ListCdpActivationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2777,7 +2777,7 @@ func (s *Cdp) ListCdpActivations(ctx context.Context, request operations.ListCdp
 }
 
 // ListCdpDestinations - List all destinations
-// Returns a list of CdpDestinations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CdpDestinations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Cdp) ListCdpDestinations(ctx context.Context, request operations.ListCdpDestinationsRequest, opts ...operations.Option) (*operations.ListCdpDestinationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2985,7 +2985,7 @@ func (s *Cdp) ListCdpDestinations(ctx context.Context, request operations.ListCd
 }
 
 // ListCdpEvents - List all events
-// Returns a list of CdpEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CdpEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Cdp) ListCdpEvents(ctx context.Context, request operations.ListCdpEventsRequest, opts ...operations.Option) (*operations.ListCdpEventsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3193,7 +3193,7 @@ func (s *Cdp) ListCdpEvents(ctx context.Context, request operations.ListCdpEvent
 }
 
 // ListCdpProfiles - List all profiles
-// Returns a list of CdpProfiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CdpProfiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Cdp) ListCdpProfiles(ctx context.Context, request operations.ListCdpProfilesRequest, opts ...operations.Option) (*operations.ListCdpProfilesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3401,7 +3401,7 @@ func (s *Cdp) ListCdpProfiles(ctx context.Context, request operations.ListCdpPro
 }
 
 // ListCdpSegments - List all segments
-// Returns a list of CdpSegments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CdpSegments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Cdp) ListCdpSegments(ctx context.Context, request operations.ListCdpSegmentsRequest, opts ...operations.Option) (*operations.ListCdpSegmentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3609,7 +3609,7 @@ func (s *Cdp) ListCdpSegments(ctx context.Context, request operations.ListCdpSeg
 }
 
 // ListCdpSources - List all sources
-// Returns a list of CdpSources. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CdpSources. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Cdp) ListCdpSources(ctx context.Context, request operations.ListCdpSourcesRequest, opts ...operations.Option) (*operations.ListCdpSourcesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

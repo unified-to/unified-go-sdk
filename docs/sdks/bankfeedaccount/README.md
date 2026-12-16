@@ -47,12 +47,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("9c22e1b7-27e3-45c9-9350-ae1374bed166"),
+            ID: unifiedgosdk.Pointer("eace3ae1-923c-43a4-badf-b41adaabeb93"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-14T06:28:28.669Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-14T15:47:23.925Z"),
         },
         ConnectionID: "<id>",
     })
@@ -140,7 +140,7 @@ func main() {
 
 ## ListAccountingBankfeedaccounts
 
-Returns a list of AccountingBankfeedaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBankfeedaccounts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -228,12 +228,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("31d97e3a-4712-4153-a844-cb77e36db67f"),
+            ID: unifiedgosdk.Pointer("6321da1c-184f-4201-8011-2a94d854aec8"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-14T06:28:28.670Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-14T15:47:23.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -356,12 +356,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("31d97e3a-4712-4153-a844-cb77e36db67f"),
+            ID: unifiedgosdk.Pointer("6321da1c-184f-4201-8011-2a94d854aec8"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-14T06:28:28.670Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-14T15:47:23.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

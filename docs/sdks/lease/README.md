@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("42deeeca-b38d-41f1-989c-ccf4539a18be"),
+            ID: unifiedgosdk.Pointer("449fd695-a46c-4be9-a698-52674d44a6c7"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -51,7 +51,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-25T22:32:47.345Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T02:53:08.365Z"),
         },
         ConnectionID: "<id>",
     })
@@ -139,7 +139,7 @@ func main() {
 
 ## ListPropertyLeases
 
-Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -223,7 +223,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("59d8baf8-0a04-41a2-857d-5eb4dc652722"),
+            ID: unifiedgosdk.Pointer("0749aaa3-db50-41da-b09b-104fd04e8d52"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -231,7 +231,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-25T22:32:47.346Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T02:53:08.367Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -350,7 +350,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("59d8baf8-0a04-41a2-857d-5eb4dc652722"),
+            ID: unifiedgosdk.Pointer("0749aaa3-db50-41da-b09b-104fd04e8d52"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -358,7 +358,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-25T22:32:47.346Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T02:53:08.367Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

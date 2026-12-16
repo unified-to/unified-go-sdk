@@ -47,11 +47,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("2aed8cf3-cdfb-4563-9f77-1e2003d1c0bf"),
+            ID: unifiedgosdk.Pointer("d1c81d08-5831-4e65-be3b-aa465ed42db4"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-10T22:48:20.828Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-11T09:00:22.679Z"),
         },
         ConnectionID: "<id>",
     })
@@ -139,7 +139,7 @@ func main() {
 
 ## ListAdsAds
 
-Returns a list of AdsAds. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsAds. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -227,11 +227,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("f6b5e344-7321-4305-9032-b2b9428deed9"),
+            ID: unifiedgosdk.Pointer("f6db747e-c581-4f53-9fcd-32035fef0c31"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-10T22:48:20.833Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-11T09:00:22.686Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -354,11 +354,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("f6b5e344-7321-4305-9032-b2b9428deed9"),
+            ID: unifiedgosdk.Pointer("f6db747e-c581-4f53-9fcd-32035fef0c31"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-10T22:48:20.833Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-11T09:00:22.686Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

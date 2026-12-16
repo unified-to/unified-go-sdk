@@ -45,15 +45,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("293b77e0-222b-45dd-b4c4-6d88d4c7b89c"),
+            ID: unifiedgosdk.Pointer("1db3d2b9-aeac-4627-8e6b-e0ccf00647f7"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-21T12:17:04.376Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-22T05:00:06.993Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T12:33:08.734Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T14:27:31.340Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T01:53:35.165Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T02:48:26.850Z"),
         },
         ConnectionID: "<id>",
     })
@@ -141,7 +141,7 @@ func main() {
 
 ## ListAccountingBankfeedtransactions
 
-Returns a list of AccountingBankfeedtransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingBankfeedtransactions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -227,15 +227,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("e2e41a97-9a44-4f8a-a5dc-398041dae638"),
+            ID: unifiedgosdk.Pointer("62b1074b-cf67-45c0-8f18-08cf81252767"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-21T12:17:04.381Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-22T05:00:06.997Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T12:33:08.735Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T14:27:31.341Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T01:53:35.165Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T02:48:26.850Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -356,15 +356,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("e2e41a97-9a44-4f8a-a5dc-398041dae638"),
+            ID: unifiedgosdk.Pointer("62b1074b-cf67-45c0-8f18-08cf81252767"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-21T12:17:04.381Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-22T05:00:06.997Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T12:33:08.735Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T14:27:31.341Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T01:53:35.165Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T02:48:26.850Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

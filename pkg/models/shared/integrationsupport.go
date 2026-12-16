@@ -2,6 +2,38 @@
 
 package shared
 
+type NativeWebhookPropertyID string
+
+const (
+	NativeWebhookPropertyIDSupportedRequired NativeWebhookPropertyID = "supported-required"
+	NativeWebhookPropertyIDSupported         NativeWebhookPropertyID = "supported"
+	NativeWebhookPropertyIDNotSupported      NativeWebhookPropertyID = "not-supported"
+)
+
+func (e NativeWebhookPropertyID) ToPointer() *NativeWebhookPropertyID {
+	return &e
+}
+
+// NativeWebhookPropertyIDValues returns every known NativeWebhookPropertyID value in schema order.
+func NativeWebhookPropertyIDValues() []NativeWebhookPropertyID {
+	return []NativeWebhookPropertyID{
+		NativeWebhookPropertyIDSupportedRequired,
+		NativeWebhookPropertyIDSupported,
+		NativeWebhookPropertyIDNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *NativeWebhookPropertyID) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type NativeWebhookSessionID string
 
 const (
@@ -3171,50 +3203,52 @@ func (e *VirtualWebhookVisitorID) IsExact() bool {
 }
 
 type IntegrationSupport struct {
-	FromWebhook               *FromWebhook               `json:"from_webhook,omitempty"`
-	InboundFields             map[string]string          `json:"inbound_fields,omitempty"`
-	ListAccountID             *ListAccountID             `json:"list_account_id,omitempty"`
-	ListAdID                  *ListAdID                  `json:"list_ad_id,omitempty"`
-	ListAgentID               *ListAgentID               `json:"list_agent_id,omitempty"`
-	ListApplicationID         *ListApplicationID         `json:"list_application_id,omitempty"`
-	ListApproverUserID        *ListApproverUserID        `json:"list_approver_user_id,omitempty"`
-	ListAssignedUserID        *ListAssignedUserID        `json:"list_assigned_user_id,omitempty"`
-	ListBankfeedaccountID     *ListBankfeedaccountID     `json:"list_bankfeedaccount_id,omitempty"`
-	ListBenefitID             *ListBenefitID             `json:"list_benefit_id,omitempty"`
-	ListBillID                *ListBillID                `json:"list_bill_id,omitempty"`
-	ListBranchID              *ListBranchID              `json:"list_branch_id,omitempty"`
-	ListBuildingID            *ListBuildingID            `json:"list_building_id,omitempty"`
-	ListCalendarID            *ListCalendarID            `json:"list_calendar_id,omitempty"`
-	ListCallID                *ListCallID                `json:"list_call_id,omitempty"`
-	ListCampaignID            *ListCampaignID            `json:"list_campaign_id,omitempty"`
-	ListCandidateID           *ListCandidateID           `json:"list_candidate_id,omitempty"`
-	ListCarrierID             *ListCarrierID             `json:"list_carrier_id,omitempty"`
-	ListCategoryID            *ListCategoryID            `json:"list_category_id,omitempty"`
-	ListChannelID             *ListChannelID             `json:"list_channel_id,omitempty"`
-	ListClassID               *ListClassID               `json:"list_class_id,omitempty"`
-	ListCollectionID          *ListCollectionID          `json:"list_collection_id,omitempty"`
-	ListCompanyDomain         *ListCompanyDomain         `json:"list_company_domain,omitempty"`
-	ListCompanyID             *ListCompanyID             `json:"list_company_id,omitempty"`
-	ListContactID             *ListContactID             `json:"list_contact_id,omitempty"`
-	ListContentID             *ListContentID             `json:"list_content_id,omitempty"`
-	ListCountry               *ListCountry               `json:"list_country,omitempty"`
-	ListCourseID              *ListCourseID              `json:"list_course_id,omitempty"`
-	ListCustomerID            *ListCustomerID            `json:"list_customer_id,omitempty"`
-	ListCycleID               *ListCycleID               `json:"list_cycle_id,omitempty"`
-	ListDatabaseID            *ListDatabaseID            `json:"list_database_id,omitempty"`
-	ListDealID                *ListDealID                `json:"list_deal_id,omitempty"`
-	ListDestinationID         *ListDestinationID         `json:"list_destination_id,omitempty"`
-	ListDimension             *ListDimension             `json:"list_dimension,omitempty"`
-	ListDocumentID            *ListDocumentID            `json:"list_document_id,omitempty"`
-	ListEffectiveStatus       *ListEffectiveStatus       `json:"list_effective_status,omitempty"`
-	ListEmail                 *ListEmail                 `json:"list_email,omitempty"`
-	ListEmployeesGte          *ListEmployeesGte          `json:"list_employees_gte,omitempty"`
-	ListEmployeesLte          *ListEmployeesLte          `json:"list_employees_lte,omitempty"`
-	ListEndLt                 *ListEndLt                 `json:"list_end_lt,omitempty"`
-	ListEventID               *ListEventID               `json:"list_event_id,omitempty"`
-	ListExpand                *ListExpand                `json:"list_expand,omitempty"`
-	ListFormID                *ListFormID                `json:"list_form_id,omitempty"`
-	ListFulltext              *ListFulltext              `json:"list_fulltext,omitempty"`
+	FromWebhook           *FromWebhook           `json:"from_webhook,omitempty"`
+	InboundFields         map[string]string      `json:"inbound_fields,omitempty"`
+	ListAccountID         *ListAccountID         `json:"list_account_id,omitempty"`
+	ListAdID              *ListAdID              `json:"list_ad_id,omitempty"`
+	ListAgentID           *ListAgentID           `json:"list_agent_id,omitempty"`
+	ListApplicationID     *ListApplicationID     `json:"list_application_id,omitempty"`
+	ListApproverUserID    *ListApproverUserID    `json:"list_approver_user_id,omitempty"`
+	ListAssignedUserID    *ListAssignedUserID    `json:"list_assigned_user_id,omitempty"`
+	ListBankfeedaccountID *ListBankfeedaccountID `json:"list_bankfeedaccount_id,omitempty"`
+	ListBenefitID         *ListBenefitID         `json:"list_benefit_id,omitempty"`
+	ListBillID            *ListBillID            `json:"list_bill_id,omitempty"`
+	ListBranchID          *ListBranchID          `json:"list_branch_id,omitempty"`
+	ListBuildingID        *ListBuildingID        `json:"list_building_id,omitempty"`
+	ListCalendarID        *ListCalendarID        `json:"list_calendar_id,omitempty"`
+	ListCallID            *ListCallID            `json:"list_call_id,omitempty"`
+	ListCampaignID        *ListCampaignID        `json:"list_campaign_id,omitempty"`
+	ListCandidateID       *ListCandidateID       `json:"list_candidate_id,omitempty"`
+	ListCarrierID         *ListCarrierID         `json:"list_carrier_id,omitempty"`
+	ListCategoryID        *ListCategoryID        `json:"list_category_id,omitempty"`
+	ListChannelID         *ListChannelID         `json:"list_channel_id,omitempty"`
+	ListClassID           *ListClassID           `json:"list_class_id,omitempty"`
+	ListCollectionID      *ListCollectionID      `json:"list_collection_id,omitempty"`
+	ListCompanyDomain     *ListCompanyDomain     `json:"list_company_domain,omitempty"`
+	ListCompanyID         *ListCompanyID         `json:"list_company_id,omitempty"`
+	ListContactID         *ListContactID         `json:"list_contact_id,omitempty"`
+	ListContentID         *ListContentID         `json:"list_content_id,omitempty"`
+	ListCountry           *ListCountry           `json:"list_country,omitempty"`
+	ListCourseID          *ListCourseID          `json:"list_course_id,omitempty"`
+	ListCustomerID        *ListCustomerID        `json:"list_customer_id,omitempty"`
+	ListCycleID           *ListCycleID           `json:"list_cycle_id,omitempty"`
+	ListDatabaseID        *ListDatabaseID        `json:"list_database_id,omitempty"`
+	ListDealID            *ListDealID            `json:"list_deal_id,omitempty"`
+	ListDestinationID     *ListDestinationID     `json:"list_destination_id,omitempty"`
+	ListDimension         *ListDimension         `json:"list_dimension,omitempty"`
+	ListDocumentID        *ListDocumentID        `json:"list_document_id,omitempty"`
+	ListEffectiveStatus   *ListEffectiveStatus   `json:"list_effective_status,omitempty"`
+	ListEmail             *ListEmail             `json:"list_email,omitempty"`
+	ListEmployeesGte      *ListEmployeesGte      `json:"list_employees_gte,omitempty"`
+	ListEmployeesLte      *ListEmployeesLte      `json:"list_employees_lte,omitempty"`
+	ListEndLt             *ListEndLt             `json:"list_end_lt,omitempty"`
+	ListEventID           *ListEventID           `json:"list_event_id,omitempty"`
+	ListExpand            *ListExpand            `json:"list_expand,omitempty"`
+	ListFormID            *ListFormID            `json:"list_form_id,omitempty"`
+	ListFulltext          *ListFulltext          `json:"list_fulltext,omitempty"`
+	// How deep query and fulltext search with parent_id: children = direct children only (expand is ignored), subtree = every level below, both = direct children unless expand=true
+	ListFulltextType          *ListFulltextType          `json:"list_fulltext_type,omitempty"`
 	ListGoal                  *ListGoal                  `json:"list_goal,omitempty"`
 	ListGroupID               *ListGroupID               `json:"list_group_id,omitempty"`
 	ListGuestID               *ListGuestID               `json:"list_guest_id,omitempty"`
@@ -3735,6 +3769,13 @@ func (i *IntegrationSupport) GetListFulltext() *ListFulltext {
 		return nil
 	}
 	return i.ListFulltext
+}
+
+func (i *IntegrationSupport) GetListFulltextType() *ListFulltextType {
+	if i == nil {
+		return nil
+	}
+	return i.ListFulltextType
 }
 
 func (i *IntegrationSupport) GetListGoal() *ListGoal {

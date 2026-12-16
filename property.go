@@ -6369,7 +6369,7 @@ func (s *Property) GetPropertyWorkorder(ctx context.Context, request operations.
 }
 
 // ListAnalyticsProperties - List all properties
-// Returns a list of AnalyticsProperties. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AnalyticsProperties. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListAnalyticsProperties(ctx context.Context, request operations.ListAnalyticsPropertiesRequest, opts ...operations.Option) (*operations.ListAnalyticsPropertiesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6577,7 +6577,7 @@ func (s *Property) ListAnalyticsProperties(ctx context.Context, request operatio
 }
 
 // ListPropertyAvailabilities - List all availabilities
-// Returns a list of PropertyAvailabilities. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyAvailabilities. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyAvailabilities(ctx context.Context, request operations.ListPropertyAvailabilitiesRequest, opts ...operations.Option) (*operations.ListPropertyAvailabilitiesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6785,7 +6785,7 @@ func (s *Property) ListPropertyAvailabilities(ctx context.Context, request opera
 }
 
 // ListPropertyBuildings - List all buildings
-// Returns a list of PropertyBuildings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyBuildings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyBuildings(ctx context.Context, request operations.ListPropertyBuildingsRequest, opts ...operations.Option) (*operations.ListPropertyBuildingsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6993,7 +6993,7 @@ func (s *Property) ListPropertyBuildings(ctx context.Context, request operations
 }
 
 // ListPropertyCharges - List all charges
-// Returns a list of PropertyCharges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyCharges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyCharges(ctx context.Context, request operations.ListPropertyChargesRequest, opts ...operations.Option) (*operations.ListPropertyChargesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7201,7 +7201,7 @@ func (s *Property) ListPropertyCharges(ctx context.Context, request operations.L
 }
 
 // ListPropertyConversations - List all conversations
-// Returns a list of PropertyConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyConversations(ctx context.Context, request operations.ListPropertyConversationsRequest, opts ...operations.Option) (*operations.ListPropertyConversationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7409,7 +7409,7 @@ func (s *Property) ListPropertyConversations(ctx context.Context, request operat
 }
 
 // ListPropertyGuests - List all guests
-// Returns a list of PropertyGuests. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyGuests. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyGuests(ctx context.Context, request operations.ListPropertyGuestsRequest, opts ...operations.Option) (*operations.ListPropertyGuestsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7617,7 +7617,7 @@ func (s *Property) ListPropertyGuests(ctx context.Context, request operations.Li
 }
 
 // ListPropertyLeases - List all leases
-// Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyLeases. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyLeases(ctx context.Context, request operations.ListPropertyLeasesRequest, opts ...operations.Option) (*operations.ListPropertyLeasesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7825,7 +7825,7 @@ func (s *Property) ListPropertyLeases(ctx context.Context, request operations.Li
 }
 
 // ListPropertyListings - List all listings
-// Returns a list of PropertyListings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyListings. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyListings(ctx context.Context, request operations.ListPropertyListingsRequest, opts ...operations.Option) (*operations.ListPropertyListingsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8033,7 +8033,7 @@ func (s *Property) ListPropertyListings(ctx context.Context, request operations.
 }
 
 // ListPropertyPayments - List all payments
-// Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyPayments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyPayments(ctx context.Context, request operations.ListPropertyPaymentsRequest, opts ...operations.Option) (*operations.ListPropertyPaymentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8241,7 +8241,7 @@ func (s *Property) ListPropertyPayments(ctx context.Context, request operations.
 }
 
 // ListPropertyProspects - List all prospects
-// Returns a list of PropertyProspects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyProspects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyProspects(ctx context.Context, request operations.ListPropertyProspectsRequest, opts ...operations.Option) (*operations.ListPropertyProspectsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8449,7 +8449,7 @@ func (s *Property) ListPropertyProspects(ctx context.Context, request operations
 }
 
 // ListPropertyRateplans - List all rateplans
-// Returns a list of PropertyRateplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyRateplans. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyRateplans(ctx context.Context, request operations.ListPropertyRateplansRequest, opts ...operations.Option) (*operations.ListPropertyRateplansResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8657,7 +8657,7 @@ func (s *Property) ListPropertyRateplans(ctx context.Context, request operations
 }
 
 // ListPropertyReservations - List all reservations
-// Returns a list of PropertyReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyReservations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyReservations(ctx context.Context, request operations.ListPropertyReservationsRequest, opts ...operations.Option) (*operations.ListPropertyReservationsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8865,7 +8865,7 @@ func (s *Property) ListPropertyReservations(ctx context.Context, request operati
 }
 
 // ListPropertyResidents - List all residents
-// Returns a list of PropertyResidents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyResidents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyResidents(ctx context.Context, request operations.ListPropertyResidentsRequest, opts ...operations.Option) (*operations.ListPropertyResidentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9073,7 +9073,7 @@ func (s *Property) ListPropertyResidents(ctx context.Context, request operations
 }
 
 // ListPropertyReviews - List all reviews
-// Returns a list of PropertyReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyReviews(ctx context.Context, request operations.ListPropertyReviewsRequest, opts ...operations.Option) (*operations.ListPropertyReviewsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9281,7 +9281,7 @@ func (s *Property) ListPropertyReviews(ctx context.Context, request operations.L
 }
 
 // ListPropertyUnits - List all units
-// Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyUnits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyUnits(ctx context.Context, request operations.ListPropertyUnitsRequest, opts ...operations.Option) (*operations.ListPropertyUnitsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9489,7 +9489,7 @@ func (s *Property) ListPropertyUnits(ctx context.Context, request operations.Lis
 }
 
 // ListPropertyUnittypes - List all unittypes
-// Returns a list of PropertyUnittypes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyUnittypes. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyUnittypes(ctx context.Context, request operations.ListPropertyUnittypesRequest, opts ...operations.Option) (*operations.ListPropertyUnittypesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9697,7 +9697,7 @@ func (s *Property) ListPropertyUnittypes(ctx context.Context, request operations
 }
 
 // ListPropertyWorkorders - List all workorders
-// Returns a list of PropertyWorkorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyWorkorders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Property) ListPropertyWorkorders(ctx context.Context, request operations.ListPropertyWorkordersRequest, opts ...operations.Option) (*operations.ListPropertyWorkordersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -42,7 +42,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("ac1d42eb-e82e-43db-8005-b462a05f12ae"),
+            ID: unifiedgosdk.Pointer("2e30cc5b-3c2e-4ffc-8532-b3f4d2472ba8"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -53,7 +53,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-01T17:46:25.866Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-02T06:06:12.988Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -142,7 +142,7 @@ func main() {
 
 ## ListComputeServices
 
-Returns a list of ComputeServices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ComputeServices. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -225,7 +225,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("1d09f9be-a9f2-417a-a57a-fd9841078f8f"),
+            ID: unifiedgosdk.Pointer("2a249539-1bb6-4b4b-93d2-a410e624d34b"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -236,7 +236,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-01T17:46:25.869Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-02T06:06:12.991Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -355,7 +355,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("1d09f9be-a9f2-417a-a57a-fd9841078f8f"),
+            ID: unifiedgosdk.Pointer("2a249539-1bb6-4b4b-93d2-a410e624d34b"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -366,7 +366,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-01T17:46:25.869Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-02T06:06:12.991Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",

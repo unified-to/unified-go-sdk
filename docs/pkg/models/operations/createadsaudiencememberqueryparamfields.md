@@ -21,6 +21,9 @@ value := operations.CreateAdsAudiencememberQueryParamFieldsID
 | `CreateAdsAudiencememberQueryParamFieldsOrganizationID`           | organization_id                                                   |
 | `CreateAdsAudiencememberQueryParamFieldsAudienceID`               | audience_id                                                       |
 | `CreateAdsAudiencememberQueryParamFieldsAction`                   | action                                                            |
+| `CreateAdsAudiencememberQueryParamFieldsMembers`                  | members                                                           |
+| `CreateAdsAudiencememberQueryParamFieldsIsHashed`                 | is_hashed                                                         |
+| `CreateAdsAudiencememberQueryParamFieldsMemberCount`              | member_count                                                      |
 | `CreateAdsAudiencememberQueryParamFieldsEmails`                   | emails                                                            |
 | `CreateAdsAudiencememberQueryParamFieldsTelephones`               | telephones                                                        |
 | `CreateAdsAudiencememberQueryParamFieldsFirstName`                | first_name                                                        |

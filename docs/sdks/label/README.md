@@ -40,17 +40,17 @@ func main() {
     res, err := s.Label.CreateShippingLabel(ctx, operations.CreateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("603b275d-5b98-4fb2-9972-c5a96223fd72"),
+            ID: unifiedgosdk.Pointer("f559c3f3-a84a-4e84-a291-abb708441f0e"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/603b275d-5b98-4fb2-9972-c5a96223fd72.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/f559c3f3-a84a-4e84-a291-abb708441f0e.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-19T02:42:58.060Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-19T11:55:22.644Z"),
         },
         ConnectionID: "<id>",
     })
@@ -138,7 +138,7 @@ func main() {
 
 ## ListShippingLabels
 
-Returns a list of ShippingLabels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ShippingLabels. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -219,17 +219,17 @@ func main() {
     res, err := s.Label.PatchShippingLabel(ctx, operations.PatchShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("0bfe3ff1-b4c1-4c27-b07c-cb22a8023106"),
+            ID: unifiedgosdk.Pointer("815fd8d3-2c17-4b56-b35b-805d025a76b6"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/0bfe3ff1-b4c1-4c27-b07c-cb22a8023106.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/815fd8d3-2c17-4b56-b35b-805d025a76b6.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-19T02:42:58.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-19T11:55:22.646Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -345,17 +345,17 @@ func main() {
     res, err := s.Label.UpdateShippingLabel(ctx, operations.UpdateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("0bfe3ff1-b4c1-4c27-b07c-cb22a8023106"),
+            ID: unifiedgosdk.Pointer("815fd8d3-2c17-4b56-b35b-805d025a76b6"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/0bfe3ff1-b4c1-4c27-b07c-cb22a8023106.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/815fd8d3-2c17-4b56-b35b-805d025a76b6.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-19T02:42:58.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-19T11:55:22.646Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -43,14 +43,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("a9efc94b-f225-42e0-a580-047add8b888c"),
+            ID: unifiedgosdk.Pointer("d521e6ee-e380-41f4-8cd8-4347bb43f77c"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T03:46:40.423Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-16T09:40:38.435Z"),
         },
         ConnectionID: "<id>",
     })
@@ -138,7 +138,7 @@ func main() {
 
 ## ListAdsKeywords
 
-Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsKeywords. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -222,14 +222,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("80f0f3d2-63e9-4dc9-ac15-499443959a27"),
+            ID: unifiedgosdk.Pointer("5d0fe93d-2d5d-42b5-8023-c121e3b44ec9"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordPatchMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordPatchStatusPaused.ToPointer(),
             Text: unifiedgosdk.Pointer("trail running shoes"),
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T03:46:40.425Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-16T09:40:38.437Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -348,14 +348,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("500ca5db-ad82-4a65-b697-5dda237887a7"),
+            ID: unifiedgosdk.Pointer("1311a018-a33f-42af-bf72-8c747986452f"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T03:46:40.424Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-16T09:40:38.436Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

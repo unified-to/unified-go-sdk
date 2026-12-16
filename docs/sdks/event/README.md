@@ -60,13 +60,13 @@ func main() {
         AnalyticsEvent: shared.AnalyticsEvent{
             CreatedAt: types.MustNewTimeFromString("2023-06-21T03:13:22.954Z"),
             EventType: shared.EventTypeScreenView.ToPointer(),
-            ID: unifiedgosdk.Pointer("6045b874-0162-40e3-bb8e-98129ba41fc5"),
+            ID: unifiedgosdk.Pointer("333b8093-ddc7-4952-b2c0-015ed8987568"),
             Metadata: map[string]shared.PropertyAnalyticsEventMetadata{
                 "key": shared.PropertyAnalyticsEventMetadata{},
             },
             Name: unifiedgosdk.Pointer("page_view"),
             PageURL: unifiedgosdk.Pointer("https://colossal-intellect.info/"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-28T23:43:13.268Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-29T01:40:57.829Z"),
         },
         ConnectionID: "<id>",
     })
@@ -128,9 +128,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-30T09:51:12.284Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-30T12:38:30.560Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("f81dc209-8892-4037-8ec5-d6cf739d4085"),
+            ID: unifiedgosdk.Pointer("dbf39869-8cc4-4f82-991f-7628ee3701ad"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -140,15 +140,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-06T13:08:51.316Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-07T08:41:50.242Z"),
                     ExcludedDates: []string{
-                        "2024-03-08T00:17:58.144Z",
+                        "2024-03-08T15:54:02.426Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-05T21:39:16.270Z",
-                        "2025-03-06T13:15:47.551Z",
-                        "2024-05-07T10:49:37.180Z",
+                        "2023-08-06T11:15:18.054Z",
+                        "2025-03-07T08:14:44.186Z",
+                        "2024-05-08T02:59:25.119Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -485,11 +485,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-30T00:26:03.072Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-30T03:13:08.207Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T02:41:43.143Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T05:50:03.779Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -608,13 +608,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-18T15:22:35.350Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-19T08:58:19.693Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("f9a47f96-1e4c-4182-b0f9-808087a456ae"),
+            ID: unifiedgosdk.Pointer("2e2ff529-2960-4a2f-901e-63782a09ca76"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T04:36:29.251Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T05:31:01.244Z"),
         },
         ConnectionID: "<id>",
     })
@@ -922,7 +922,7 @@ func main() {
 
 ## ListAnalyticsEvents
 
-Returns a list of AnalyticsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AnalyticsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -976,7 +976,7 @@ func main() {
 
 ## ListCalendarEvents
 
-Returns a list of CalendarEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CalendarEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1030,7 +1030,7 @@ func main() {
 
 ## ListCdpEvents
 
-Returns a list of CdpEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CdpEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1084,7 +1084,7 @@ func main() {
 
 ## ListClubsEvents
 
-Returns a list of ClubsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ClubsEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1138,7 +1138,7 @@ func main() {
 
 ## ListCrmEvents
 
-Returns a list of CrmEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmEvents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1221,9 +1221,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-30T09:51:12.286Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-30T12:38:30.562Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("ff0a10c8-827e-4b94-a5a2-f4ef5ce6e4e3"),
+            ID: unifiedgosdk.Pointer("a8428aa8-ce9a-4f15-9bd5-c62b6fe1d0ec"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -1233,15 +1233,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-06T13:08:51.326Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-07T08:41:50.253Z"),
                     ExcludedDates: []string{
-                        "2024-03-08T00:17:58.152Z",
+                        "2024-03-08T15:54:02.435Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-05T21:39:16.277Z",
-                        "2025-03-06T13:15:47.561Z",
-                        "2024-05-07T10:49:37.188Z",
+                        "2023-08-06T11:15:18.062Z",
+                        "2025-03-07T08:14:44.197Z",
+                        "2024-05-08T02:59:25.128Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -1578,11 +1578,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-30T00:26:03.074Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-30T03:13:08.209Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T02:41:43.144Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T05:50:03.781Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -1703,13 +1703,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-18T15:22:35.361Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-19T08:58:19.707Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("5d25ca0f-2aed-468d-bf92-212fd92eb99a"),
+            ID: unifiedgosdk.Pointer("0a48f006-6d8d-44ee-a253-9bda575ce5ca"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T04:36:29.266Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T05:31:01.263Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1774,7 +1774,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("56b40dd0-837e-4b0c-8c37-61d22c09130e"),
+            ID: unifiedgosdk.Pointer("eb81fee7-ef47-4689-b1d1-1a42cb720462"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -2005,9 +2005,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-30T09:51:12.286Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-30T12:38:30.562Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("ff0a10c8-827e-4b94-a5a2-f4ef5ce6e4e3"),
+            ID: unifiedgosdk.Pointer("a8428aa8-ce9a-4f15-9bd5-c62b6fe1d0ec"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -2017,15 +2017,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-06T13:08:51.326Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-07T08:41:50.253Z"),
                     ExcludedDates: []string{
-                        "2024-03-08T00:17:58.152Z",
+                        "2024-03-08T15:54:02.435Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-05T21:39:16.277Z",
-                        "2025-03-06T13:15:47.561Z",
-                        "2024-05-07T10:49:37.188Z",
+                        "2023-08-06T11:15:18.062Z",
+                        "2025-03-07T08:14:44.197Z",
+                        "2024-05-08T02:59:25.128Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -2362,11 +2362,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-30T00:26:03.074Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-30T03:13:08.209Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T02:41:43.144Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T05:50:03.781Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -2487,13 +2487,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-18T15:22:35.361Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-19T08:58:19.707Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("5d25ca0f-2aed-468d-bf92-212fd92eb99a"),
+            ID: unifiedgosdk.Pointer("0a48f006-6d8d-44ee-a253-9bda575ce5ca"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T04:36:29.266Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T05:31:01.263Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2558,7 +2558,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("56b40dd0-837e-4b0c-8c37-61d22c09130e"),
+            ID: unifiedgosdk.Pointer("eb81fee7-ef47-4689-b1d1-1a42cb720462"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),

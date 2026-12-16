@@ -51,18 +51,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-08T14:46:31.357Z"),
-            ID: unifiedgosdk.Pointer("cf8f4d5f-00c3-49e6-bfca-b8d40a61f019"),
+            EndAt: types.MustNewTimeFromString("2025-07-09T07:55:43.084Z"),
+            ID: unifiedgosdk.Pointer("81b1a4ce-d176-41a5-a1e8-9768cced1cd5"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T12:41:51.621Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T13:38:40.178Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-15T12:34:25.895Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-16T09:03:13.380Z"),
         },
         ConnectionID: "<id>",
     })
@@ -124,7 +124,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("7671e1f0-51de-4925-a3a5-ebd4e5e6c655"),
+            ID: unifiedgosdk.Pointer("da4bd61a-d02e-46f0-be56-ad71f5c954ba"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -133,7 +133,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-14T23:33:49.909Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-15T09:59:03.042Z"),
         },
         ConnectionID: "<id>",
     })
@@ -276,7 +276,7 @@ func main() {
 
 ## ListAdsCampaigns
 
-Returns a list of AdsCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AdsCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -330,7 +330,7 @@ func main() {
 
 ## ListMartechCampaigns
 
-Returns a list of MarketingCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of MarketingCampaigns. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -416,18 +416,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-08T14:46:31.398Z"),
-            ID: unifiedgosdk.Pointer("4137a532-8f29-4936-bf70-6b6d4a911102"),
+            EndAt: types.MustNewTimeFromString("2025-07-09T07:55:43.134Z"),
+            ID: unifiedgosdk.Pointer("58c1a0b0-515f-46c2-b000-c5a77fe53ee2"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T12:41:51.623Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T13:38:40.181Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-15T12:34:25.945Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-16T09:03:13.439Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -490,7 +490,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("f9d9fbf8-7ce7-41c0-ac76-c756cce19348"),
+            ID: unifiedgosdk.Pointer("1e4272cc-be1e-40c4-82cc-fdefdccddda3"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -499,7 +499,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-14T23:33:49.911Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-15T09:59:03.044Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -675,18 +675,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-08T14:46:31.398Z"),
-            ID: unifiedgosdk.Pointer("4137a532-8f29-4936-bf70-6b6d4a911102"),
+            EndAt: types.MustNewTimeFromString("2025-07-09T07:55:43.134Z"),
+            ID: unifiedgosdk.Pointer("58c1a0b0-515f-46c2-b000-c5a77fe53ee2"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T12:41:51.623Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T13:38:40.181Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-15T12:34:25.945Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-16T09:03:13.439Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -749,7 +749,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("f9d9fbf8-7ce7-41c0-ac76-c756cce19348"),
+            ID: unifiedgosdk.Pointer("1e4272cc-be1e-40c4-82cc-fdefdccddda3"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -758,7 +758,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-14T23:33:49.911Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-15T09:59:03.044Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

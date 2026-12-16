@@ -41,11 +41,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("0fd84c60-13f1-430a-99de-0e18583d07b0"),
+            ID: unifiedgosdk.Pointer("9a786391-9f8e-4a09-8dae-fcd9ae8936c2"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-04T16:32:19.422Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T09:50:46.838Z"),
         },
         ConnectionID: "<id>",
     })
@@ -133,7 +133,7 @@ func main() {
 
 ## ListLegalPracticeareas
 
-Returns a list of LegalPracticeareas. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LegalPracticeareas. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -215,11 +215,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("f5e2551c-a458-46c2-bdb5-2c602178a840"),
+            ID: unifiedgosdk.Pointer("ebba009a-6add-4af7-844b-74ba810a4ba7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-04T16:32:19.427Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T09:50:46.842Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -336,11 +336,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("f5e2551c-a458-46c2-bdb5-2c602178a840"),
+            ID: unifiedgosdk.Pointer("ebba009a-6add-4af7-844b-74ba810a4ba7"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-04T16:32:19.427Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-05T09:50:46.842Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

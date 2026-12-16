@@ -1078,7 +1078,7 @@ func (s *Review) GetSocialReview(ctx context.Context, request operations.GetSoci
 }
 
 // ListCommerceReviews - List all reviews
-// Returns a list of CommerceReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of CommerceReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Review) ListCommerceReviews(ctx context.Context, request operations.ListCommerceReviewsRequest, opts ...operations.Option) (*operations.ListCommerceReviewsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1286,7 +1286,7 @@ func (s *Review) ListCommerceReviews(ctx context.Context, request operations.Lis
 }
 
 // ListPerformanceReviews - List all reviews
-// Returns a list of PerformanceReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PerformanceReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Review) ListPerformanceReviews(ctx context.Context, request operations.ListPerformanceReviewsRequest, opts ...operations.Option) (*operations.ListPerformanceReviewsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1494,7 +1494,7 @@ func (s *Review) ListPerformanceReviews(ctx context.Context, request operations.
 }
 
 // ListPropertyReviews - List all reviews
-// Returns a list of PropertyReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PropertyReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Review) ListPropertyReviews(ctx context.Context, request operations.ListPropertyReviewsRequest, opts ...operations.Option) (*operations.ListPropertyReviewsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1702,7 +1702,7 @@ func (s *Review) ListPropertyReviews(ctx context.Context, request operations.Lis
 }
 
 // ListSocialReviews - List all reviews
-// Returns a list of SocialReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of SocialReviews. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Review) ListSocialReviews(ctx context.Context, request operations.ListSocialReviewsRequest, opts ...operations.Option) (*operations.ListSocialReviewsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

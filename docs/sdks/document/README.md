@@ -62,10 +62,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("c2089361-e6a7-4865-ba5e-68196f3a1968"),
+            ID: unifiedgosdk.Pointer("b989e692-0456-4ff5-bb52-8fa4f6df691a"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-20T23:38:43.936Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-21T05:55:28.413Z"),
         },
         ConnectionID: "<id>",
     })
@@ -135,7 +135,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-07-16T04:00:25.853Z"),
             DocumentURL: unifiedgosdk.Pointer("https://noxious-abacus.biz/"),
             Filename: unifiedgosdk.Pointer("quip.eot"),
-            ID: unifiedgosdk.Pointer("de4704dc-3481-4b47-8e16-20d8588b8f54"),
+            ID: unifiedgosdk.Pointer("9270534d-b959-4717-a8c5-0c716dbd7086"),
             IsAiGenerated: unifiedgosdk.Pointer(false),
             IsDraft: unifiedgosdk.Pointer(false),
             Metadata: []shared.HealthcareMetadata{},
@@ -143,7 +143,7 @@ func main() {
             Name: unifiedgosdk.Pointer("History and physical"),
             Status: shared.HealthcareDocumentStatusSuperseded.ToPointer(),
             Type: shared.HealthcareDocumentTypeConsultationNote.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-20T03:18:18.730Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-20T14:24:37.918Z"),
         },
         ConnectionID: "<id>",
     })
@@ -205,10 +205,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("3b115306-07d4-422b-8927-33229cd95629"),
+            ID: unifiedgosdk.Pointer("c3d1b0c9-923f-4b11-8fb7-4f8f599687e4"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T08:10:44.256Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T02:45:10.042Z"),
         },
         ConnectionID: "<id>",
     })
@@ -269,9 +269,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("47c5e0cd-2db7-48b0-aa10-d110e13b878e"),
+            ID: unifiedgosdk.Pointer("fd20b7be-e063-43ec-bf2c-ef908e403897"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("ef7d4ea5-0c0b-4955-8968-2f0441bc72d7"),
+            MasterIdentifier: unifiedgosdk.Pointer("4e014d84-7dd0-4b6a-9dce-49f37538f6e4"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -279,7 +279,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T02:13:37.604Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T02:29:10.826Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -342,12 +342,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("0923a7b0-f6e0-4a91-99af-2760ffc68617"),
+            ID: unifiedgosdk.Pointer("cca007a1-b6c4-48fb-9856-7333a119ff59"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T03:04:27.336Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T08:22:19.415Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T11:14:49.747Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T07:05:15.157Z"),
         },
         ConnectionID: "<id>",
     })
@@ -655,7 +655,7 @@ func main() {
 
 ## ListAtsDocuments
 
-Returns a list of AtsDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AtsDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -709,7 +709,7 @@ func main() {
 
 ## ListHealthcareDocuments
 
-Returns a list of HealthcareDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HealthcareDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -763,7 +763,7 @@ func main() {
 
 ## ListHrisDocuments
 
-Returns a list of HrisDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -817,7 +817,7 @@ func main() {
 
 ## ListPlmDocuments
 
-Returns a list of PlmDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PlmDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -871,7 +871,7 @@ func main() {
 
 ## ListSigningDocuments
 
-Returns a list of SigningDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of SigningDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -954,10 +954,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("9ef67483-5e48-430b-a299-85058f7dc7c3"),
+            ID: unifiedgosdk.Pointer("b7cda608-7ab3-415e-b31a-adcd5cd167c0"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-20T23:38:43.937Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-21T05:55:28.414Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1020,10 +1020,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("cde5b31f-a61a-453f-87af-d9a8b63e04db"),
+            ID: unifiedgosdk.Pointer("5f8783aa-2d0a-49e3-bede-bf77d3ed250b"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T08:10:44.259Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T02:45:10.046Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1085,9 +1085,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bedf12d7-a85e-4761-bd82-81ab5926608b"),
+            ID: unifiedgosdk.Pointer("1df65d09-7ace-4411-bedf-c6593718593d"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("5d9c3434-37f1-469c-ab1d-6a2868bfab97"),
+            MasterIdentifier: unifiedgosdk.Pointer("10b77de7-d2fb-435a-bfa1-f8a850ce4cd0"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1095,7 +1095,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T02:13:37.609Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T02:29:10.837Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1159,12 +1159,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("4d297025-830f-4e85-a0df-2d728159696f"),
+            ID: unifiedgosdk.Pointer("04d3955a-5cf8-4dc3-b061-286deee06917"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T03:04:27.337Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T08:22:19.416Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T11:14:49.750Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T07:05:15.161Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1392,10 +1392,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("9ef67483-5e48-430b-a299-85058f7dc7c3"),
+            ID: unifiedgosdk.Pointer("b7cda608-7ab3-415e-b31a-adcd5cd167c0"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-20T23:38:43.937Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-21T05:55:28.414Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1458,10 +1458,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("cde5b31f-a61a-453f-87af-d9a8b63e04db"),
+            ID: unifiedgosdk.Pointer("5f8783aa-2d0a-49e3-bede-bf77d3ed250b"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T08:10:44.259Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T02:45:10.046Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1523,9 +1523,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bedf12d7-a85e-4761-bd82-81ab5926608b"),
+            ID: unifiedgosdk.Pointer("1df65d09-7ace-4411-bedf-c6593718593d"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("5d9c3434-37f1-469c-ab1d-6a2868bfab97"),
+            MasterIdentifier: unifiedgosdk.Pointer("10b77de7-d2fb-435a-bfa1-f8a850ce4cd0"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1533,7 +1533,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T02:13:37.609Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T02:29:10.837Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1597,12 +1597,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("4d297025-830f-4e85-a0df-2d728159696f"),
+            ID: unifiedgosdk.Pointer("04d3955a-5cf8-4dc3-b061-286deee06917"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T03:04:27.337Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T08:22:19.416Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-16T11:14:49.750Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-17T07:05:15.161Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

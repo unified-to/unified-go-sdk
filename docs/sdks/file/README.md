@@ -45,7 +45,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-22T04:25:39.825Z"),
             Dpi: unifiedgosdk.Pointer[float64](300.0),
             Height: unifiedgosdk.Pointer[float64](5400.0),
-            ID: unifiedgosdk.Pointer("6082515e-7846-4db9-99cc-f8c5dfb3653d"),
+            ID: unifiedgosdk.Pointer("f2a6e3a0-6968-4c76-9571-90784e1ba0ae"),
             Metadata: []shared.PrintingMetadata{},
             MimeType: unifiedgosdk.Pointer("image/jpeg"),
             Name: unifiedgosdk.Pointer("blond-ecliptic.jpg"),
@@ -117,7 +117,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("b59d0a8e-aaea-4641-8e84-cd8a1f68c480"),
+            ID: unifiedgosdk.Pointer("30712fd7-3ad7-4813-ac69-587a24ba51ac"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -126,7 +126,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-20T13:54:47.972Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-20T20:46:01.324Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },
@@ -271,7 +271,7 @@ func main() {
 
 ## ListPrintingFiles
 
-Returns a list of PrintingFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PrintingFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -325,7 +325,7 @@ func main() {
 
 ## ListStorageFiles
 
-Returns a list of StorageFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of StorageFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -409,7 +409,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("ef10dbbe-6821-4bdd-9183-776911262272"),
+            ID: unifiedgosdk.Pointer("45004da9-213e-4486-aeb0-d504a9b2c84c"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -418,7 +418,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-20T13:54:47.974Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-20T20:46:01.327Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },
@@ -539,7 +539,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("ef10dbbe-6821-4bdd-9183-776911262272"),
+            ID: unifiedgosdk.Pointer("45004da9-213e-4486-aeb0-d504a9b2c84c"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -548,7 +548,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-20T13:54:47.974Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-20T20:46:01.327Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },

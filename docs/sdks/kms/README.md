@@ -54,10 +54,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("4787ded5-88c6-43b2-97e6-bbb962be128e"),
+            ID: unifiedgosdk.Pointer("d16f0fd5-6ce0-40e8-89b4-80504b32e322"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-12T19:27:21.672Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-13T02:59:19.323Z"),
         },
         ConnectionID: "<id>",
     })
@@ -119,12 +119,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("0aa42461-84d6-4421-ba81-c7dc982c8b02"),
+            ID: unifiedgosdk.Pointer("615476c2-938f-4086-afc2-39e306a32c20"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-25T10:22:15.337Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-26T07:54:20.491Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -186,11 +186,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("13d2892d-85f7-40e8-af6c-a83bbcc2c821"),
+            ID: unifiedgosdk.Pointer("b99f3379-050c-4526-8027-63f4e446705d"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-11T16:10:07.612Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-12T12:05:42.202Z"),
         },
         ConnectionID: "<id>",
     })
@@ -388,7 +388,7 @@ func main() {
 
 ## ListKmsComments
 
-Returns a list of KmsComments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of KmsComments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -442,7 +442,7 @@ func main() {
 
 ## ListKmsPages
 
-Returns a list of KmsPages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of KmsPages. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -496,7 +496,7 @@ func main() {
 
 ## ListKmsSpaces
 
-Returns a list of KmsSpaces. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of KmsSpaces. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -579,10 +579,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("9efe1a40-4619-46a7-8591-d17b4b99a76d"),
+            ID: unifiedgosdk.Pointer("cdccb736-602a-4e9b-8ab6-15d9b95a995f"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-12T19:27:21.674Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-13T02:59:19.325Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -645,12 +645,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("e5c2fb5e-7bfa-40cd-ab34-d7c2de5ecde0"),
+            ID: unifiedgosdk.Pointer("131ff278-fb6c-449b-8894-42450d43ab36"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-25T10:22:15.340Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-26T07:54:20.495Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -713,11 +713,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("7e8f0400-2335-49b4-9307-c72e373b4796"),
+            ID: unifiedgosdk.Pointer("821d3a5a-d1b0-4862-9eaa-344cb7e4b500"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-11T16:10:07.615Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-12T12:05:42.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -945,10 +945,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("9efe1a40-4619-46a7-8591-d17b4b99a76d"),
+            ID: unifiedgosdk.Pointer("cdccb736-602a-4e9b-8ab6-15d9b95a995f"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-12T19:27:21.674Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-13T02:59:19.325Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1011,12 +1011,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("e5c2fb5e-7bfa-40cd-ab34-d7c2de5ecde0"),
+            ID: unifiedgosdk.Pointer("131ff278-fb6c-449b-8894-42450d43ab36"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-25T10:22:15.340Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-26T07:54:20.495Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -1079,11 +1079,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("7e8f0400-2335-49b4-9307-c72e373b4796"),
+            ID: unifiedgosdk.Pointer("821d3a5a-d1b0-4862-9eaa-344cb7e4b500"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-11T16:10:07.615Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-12T12:05:42.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

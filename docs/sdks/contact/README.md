@@ -75,7 +75,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("4927825f-c20a-4b86-b135-645c23c06284"),
+            ID: unifiedgosdk.Pointer("9704fd12-d53c-448a-87d1-550cd94c0bb7"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -86,7 +86,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("200ba473-186b-4207-8bad-278b1e951859"),
+                    ID: unifiedgosdk.Pointer("4a833223-1731-497a-ac54-38cd60d81691"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -109,7 +109,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-13T16:49:01.217Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-14T04:08:03.739Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -187,7 +187,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("31ce5145-333e-47a8-b14c-4f9fa65258d7"),
+            ID: unifiedgosdk.Pointer("dc279ad7-599a-48e6-866b-58c01d9c16d2"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -201,7 +201,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("fc4ebd8d-06f8-4292-aec3-9b2ed2a6e4d2"),
+                    ID: unifiedgosdk.Pointer("1f4a7e98-dafa-4cb1-af2c-7790e47f55a8"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -221,7 +221,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:10:58.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:48:39.674Z"),
         },
         ConnectionID: "<id>",
     })
@@ -289,7 +289,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("81439f3d-cee6-452b-bc4c-2bc97661a35e"),
+            ID: unifiedgosdk.Pointer("960ed414-089a-4c6c-8a33-dda99f6927ab"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -308,7 +308,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-09T17:01:06.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-10T07:45:10.870Z"),
         },
         ConnectionID: "<id>",
     })
@@ -506,7 +506,7 @@ func main() {
 
 ## ListAccountingContacts
 
-Returns a list of AccountingContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -560,7 +560,7 @@ func main() {
 
 ## ListCrmContacts
 
-Returns a list of CrmContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of CrmContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -614,7 +614,7 @@ func main() {
 
 ## ListUcContacts
 
-Returns a list of UcContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of UcContacts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -718,7 +718,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("669f94a9-6c77-4253-b859-c743b18a01ba"),
+            ID: unifiedgosdk.Pointer("130c5f64-f0a0-41bc-9dfa-a01d4396b253"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -729,7 +729,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("ed4d1068-0e3e-4921-ac41-f3ff9a8e97ab"),
+                    ID: unifiedgosdk.Pointer("e46e75af-7549-4348-9e0d-d241ce5450a0"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -752,7 +752,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-13T16:49:01.226Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-14T04:08:03.746Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -831,7 +831,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("13222808-cbf4-402b-9db1-17747c9d186d"),
+            ID: unifiedgosdk.Pointer("54ce2b59-64f4-43a2-8993-038b177697e0"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -845,7 +845,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2b1f2949-48a1-4df9-b0de-1254d72fb469"),
+                    ID: unifiedgosdk.Pointer("8bbd842f-87f9-4cfe-8778-eec55b3ecb89"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -865,7 +865,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:10:58.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:48:39.674Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -934,7 +934,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("e04ee34c-deec-430d-a04e-07dfbe363463"),
+            ID: unifiedgosdk.Pointer("6bfff5d4-7fe1-46d7-874b-752af0a67978"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -953,7 +953,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-09T17:01:06.485Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-10T07:45:10.876Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1202,7 +1202,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("669f94a9-6c77-4253-b859-c743b18a01ba"),
+            ID: unifiedgosdk.Pointer("130c5f64-f0a0-41bc-9dfa-a01d4396b253"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -1213,7 +1213,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("ed4d1068-0e3e-4921-ac41-f3ff9a8e97ab"),
+                    ID: unifiedgosdk.Pointer("e46e75af-7549-4348-9e0d-d241ce5450a0"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -1236,7 +1236,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-13T16:49:01.226Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-14T04:08:03.746Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -1315,7 +1315,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("13222808-cbf4-402b-9db1-17747c9d186d"),
+            ID: unifiedgosdk.Pointer("54ce2b59-64f4-43a2-8993-038b177697e0"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -1329,7 +1329,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2b1f2949-48a1-4df9-b0de-1254d72fb469"),
+                    ID: unifiedgosdk.Pointer("8bbd842f-87f9-4cfe-8778-eec55b3ecb89"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1349,7 +1349,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:10:58.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T14:48:39.674Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1418,7 +1418,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("e04ee34c-deec-430d-a04e-07dfbe363463"),
+            ID: unifiedgosdk.Pointer("6bfff5d4-7fe1-46d7-874b-752af0a67978"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -1437,7 +1437,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-09T17:01:06.485Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-10T07:45:10.876Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

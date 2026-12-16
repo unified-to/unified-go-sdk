@@ -1085,7 +1085,7 @@ func (s *Affiliate) GetAffiliateProgram(ctx context.Context, request operations.
 }
 
 // ListAffiliateConversions - List all conversions
-// Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AffiliateConversions. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Affiliate) ListAffiliateConversions(ctx context.Context, request operations.ListAffiliateConversionsRequest, opts ...operations.Option) (*operations.ListAffiliateConversionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *Affiliate) ListAffiliateConversions(ctx context.Context, request operat
 }
 
 // ListAffiliatePartners - List all partners
-// Returns a list of AffiliatePartners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AffiliatePartners. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Affiliate) ListAffiliatePartners(ctx context.Context, request operations.ListAffiliatePartnersRequest, opts ...operations.Option) (*operations.ListAffiliatePartnersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1501,7 +1501,7 @@ func (s *Affiliate) ListAffiliatePartners(ctx context.Context, request operation
 }
 
 // ListAffiliatePrograms - List all programs
-// Returns a list of AffiliatePrograms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AffiliatePrograms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Affiliate) ListAffiliatePrograms(ctx context.Context, request operations.ListAffiliateProgramsRequest, opts ...operations.Option) (*operations.ListAffiliateProgramsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1709,7 +1709,7 @@ func (s *Affiliate) ListAffiliatePrograms(ctx context.Context, request operation
 }
 
 // ListAffiliateReports - List all reports
-// Returns a list of AffiliateReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of AffiliateReports. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Affiliate) ListAffiliateReports(ctx context.Context, request operations.ListAffiliateReportsRequest, opts ...operations.Option) (*operations.ListAffiliateReportsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

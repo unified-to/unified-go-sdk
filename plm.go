@@ -1931,7 +1931,7 @@ func (s *Plm) GetPlmPart(ctx context.Context, request operations.GetPlmPartReque
 }
 
 // ListPlmBomlines - List all bomlines
-// Returns a list of PlmBomlines. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PlmBomlines. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Plm) ListPlmBomlines(ctx context.Context, request operations.ListPlmBomlinesRequest, opts ...operations.Option) (*operations.ListPlmBomlinesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2139,7 +2139,7 @@ func (s *Plm) ListPlmBomlines(ctx context.Context, request operations.ListPlmBom
 }
 
 // ListPlmCategories - List all categories
-// Returns a list of PlmCategories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PlmCategories. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Plm) ListPlmCategories(ctx context.Context, request operations.ListPlmCategoriesRequest, opts ...operations.Option) (*operations.ListPlmCategoriesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2347,7 +2347,7 @@ func (s *Plm) ListPlmCategories(ctx context.Context, request operations.ListPlmC
 }
 
 // ListPlmChanges - List all changes
-// Returns a list of PlmChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PlmChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Plm) ListPlmChanges(ctx context.Context, request operations.ListPlmChangesRequest, opts ...operations.Option) (*operations.ListPlmChangesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2555,7 +2555,7 @@ func (s *Plm) ListPlmChanges(ctx context.Context, request operations.ListPlmChan
 }
 
 // ListPlmDocuments - List all documents
-// Returns a list of PlmDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PlmDocuments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Plm) ListPlmDocuments(ctx context.Context, request operations.ListPlmDocumentsRequest, opts ...operations.Option) (*operations.ListPlmDocumentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2763,7 +2763,7 @@ func (s *Plm) ListPlmDocuments(ctx context.Context, request operations.ListPlmDo
 }
 
 // ListPlmParts - List all parts
-// Returns a list of PlmParts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PlmParts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Plm) ListPlmParts(ctx context.Context, request operations.ListPlmPartsRequest, opts ...operations.Option) (*operations.ListPlmPartsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

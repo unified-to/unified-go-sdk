@@ -43,14 +43,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("656de225-5c8c-4eb1-b2d4-10bcb337e5a6"),
+            ID: unifiedgosdk.Pointer("a4cc2981-eb25-4a6b-9835-a80c9b4843f2"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-27T12:50:14.329Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-28T13:13:59.186Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -194,7 +194,7 @@ func main() {
 
 ## ListPlmChanges
 
-Returns a list of PlmChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PlmChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -248,7 +248,7 @@ func main() {
 
 ## ListTaskChanges
 
-Returns a list of TaskChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TaskChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -331,14 +331,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("ee68ecbd-fd64-4b42-84f0-05d42f7670ea"),
+            ID: unifiedgosdk.Pointer("d52bfa3f-907c-477b-bc4e-cdcd4c70e2f9"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-27T12:50:14.335Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-28T13:13:59.193Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -402,14 +402,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("ee68ecbd-fd64-4b42-84f0-05d42f7670ea"),
+            ID: unifiedgosdk.Pointer("d52bfa3f-907c-477b-bc4e-cdcd4c70e2f9"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-27T12:50:14.335Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-28T13:13:59.193Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",

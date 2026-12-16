@@ -76,15 +76,15 @@ func main() {
     res, err := s.Lms.CreateLmsActivity(ctx, operations.CreateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-03T14:42:56.554Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-04T03:45:45.793Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("d2ad1938-02e8-4c73-8a7b-61fc6423d24d"),
+            ID: unifiedgosdk.Pointer("4fc333c4-6761-4a9d-9ee2-7ab8b51a9e65"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-29T22:28:48.697Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-11T18:16:45.736Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T00:38:48.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-11T23:38:44.971Z"),
         },
         ConnectionID: "<id>",
     })
@@ -145,7 +145,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("cd3f1a60-b95d-4870-b07f-3c27feecdad6"),
+            ID: unifiedgosdk.Pointer("e1299d18-3e52-4a44-9284-d2a164ee7cb3"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -167,7 +167,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-17T18:53:28.765Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-18T15:21:03.610Z"),
         },
         ConnectionID: "<id>",
     })
@@ -228,7 +228,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("0327701e-a708-4f17-8db5-edf880c162ed"),
+            ID: unifiedgosdk.Pointer("c8900d88-99f8-4c58-8ded-94794669bc27"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -245,7 +245,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-21T10:36:53.881Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-22T10:50:15.455Z"),
         },
         ConnectionID: "<id>",
     })
@@ -311,7 +311,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("a2210600-61c1-46b9-b067-cf4fea21af5a"),
+            ID: unifiedgosdk.Pointer("c083ab6a-4332-46b7-9472-a938274dedff"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -371,7 +371,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-20T07:38:57.107Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-20T15:25:21.548Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -386,7 +386,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-22T00:31:48.051Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-22T08:39:24.682Z"),
         },
         ConnectionID: "<id>",
     })
@@ -453,7 +453,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("f68c575a-53cc-4855-a39e-0fe6c6851d7f"),
+            ID: unifiedgosdk.Pointer("c73041cb-af7b-44c1-a01b-6ce3d3b20937"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -480,14 +480,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:16:06.664Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:46:58.222Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T11:06:56.202Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T13:15:26.379Z"),
         },
         ConnectionID: "<id>",
     })
@@ -551,7 +551,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("75310b62-0897-492b-b961-62957e0c11c7"),
+            ID: unifiedgosdk.Pointer("bc9a19d4-a82b-49db-9e9e-fb119a751c54"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -567,7 +567,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-03T17:46:02.422Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-04T12:35:41.851Z"),
         },
         ConnectionID: "<id>",
     })
@@ -639,7 +639,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("17e3ea06-34e9-4603-ae7a-9f7724c15cfa"),
+            ID: unifiedgosdk.Pointer("93a515c2-86cb-4368-a257-bb4d785a8031"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -658,7 +658,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-19T22:15:53.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-20T06:54:06.606Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1076,7 +1076,7 @@ func main() {
 
 ## ListLmsActivities
 
-Returns a list of LmsActivities. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsActivities. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1130,7 +1130,7 @@ func main() {
 
 ## ListLmsClasses
 
-Returns a list of LmsClasses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsClasses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1184,7 +1184,7 @@ func main() {
 
 ## ListLmsCollections
 
-Returns a list of LmsCollections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsCollections. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1238,7 +1238,7 @@ func main() {
 
 ## ListLmsContents
 
-Returns a list of LmsContents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsContents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1292,7 +1292,7 @@ func main() {
 
 ## ListLmsCourses
 
-Returns a list of LmsCourses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsCourses. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1346,7 +1346,7 @@ func main() {
 
 ## ListLmsInstructors
 
-Returns a list of LmsInstructors. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsInstructors. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1400,7 +1400,7 @@ func main() {
 
 ## ListLmsStudents
 
-Returns a list of LmsStudents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsStudents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -1481,15 +1481,15 @@ func main() {
     res, err := s.Lms.PatchLmsActivity(ctx, operations.PatchLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-03T14:42:56.557Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-04T03:45:45.794Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("01689216-a51e-4f5b-9dc1-75fe3ac408ef"),
+            ID: unifiedgosdk.Pointer("ca43d975-ca03-4709-a182-5f402dd24d13"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-29T22:28:48.697Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-11T18:16:45.738Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T00:38:48.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-11T23:38:44.971Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1551,7 +1551,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("b82be349-7f9f-4968-9f8e-ad1c97d73aca"),
+            ID: unifiedgosdk.Pointer("fd83e66c-b7e3-4d42-8b2b-5213bb2243a8"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -1573,7 +1573,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-17T18:53:28.770Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-18T15:21:03.619Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1635,7 +1635,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("a85edc71-b829-4d9a-afa1-7f39fe061bcd"),
+            ID: unifiedgosdk.Pointer("91e4b720-36cc-4ba5-afe8-1e7d4233147f"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -1652,7 +1652,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-21T10:36:53.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-22T10:50:15.465Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1719,7 +1719,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("e3c7b2f8-af90-4923-8957-938e4b19b447"),
+            ID: unifiedgosdk.Pointer("ff97ed76-244d-4ff8-aa65-2180f248941d"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -1779,7 +1779,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-20T07:38:57.109Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-20T15:25:21.551Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -1794,7 +1794,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-22T00:31:48.053Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-22T08:39:24.686Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1862,7 +1862,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("8eaad096-31ea-4b65-9ed4-a93b7126cde3"),
+            ID: unifiedgosdk.Pointer("307c6cfe-7948-4068-ba07-00575787c927"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -1889,14 +1889,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:16:06.665Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:46:58.222Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T11:06:56.202Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T13:15:26.380Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1961,7 +1961,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("69459b93-c843-476b-81ea-d9d047c8b4bf"),
+            ID: unifiedgosdk.Pointer("a909a004-efa8-41bc-b93c-33314a59d8ee"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -1977,7 +1977,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-03T17:46:02.425Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-04T12:35:41.857Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2050,7 +2050,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("560f4aa0-dbe7-4f79-8c2f-6ed878839a3c"),
+            ID: unifiedgosdk.Pointer("ec852b53-0e86-40a3-bd6f-50c19f20da63"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -2069,7 +2069,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-19T22:15:53.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-20T06:54:06.609Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2515,15 +2515,15 @@ func main() {
     res, err := s.Lms.UpdateLmsActivity(ctx, operations.UpdateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-03T14:42:56.557Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-04T03:45:45.794Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("01689216-a51e-4f5b-9dc1-75fe3ac408ef"),
+            ID: unifiedgosdk.Pointer("ca43d975-ca03-4709-a182-5f402dd24d13"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-29T22:28:48.697Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-11T18:16:45.738Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T00:38:48.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-11T23:38:44.971Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2585,7 +2585,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("b82be349-7f9f-4968-9f8e-ad1c97d73aca"),
+            ID: unifiedgosdk.Pointer("fd83e66c-b7e3-4d42-8b2b-5213bb2243a8"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -2607,7 +2607,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-17T18:53:28.770Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-18T15:21:03.619Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2669,7 +2669,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("a85edc71-b829-4d9a-afa1-7f39fe061bcd"),
+            ID: unifiedgosdk.Pointer("91e4b720-36cc-4ba5-afe8-1e7d4233147f"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -2686,7 +2686,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-21T10:36:53.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-22T10:50:15.465Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2753,7 +2753,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("e3c7b2f8-af90-4923-8957-938e4b19b447"),
+            ID: unifiedgosdk.Pointer("ff97ed76-244d-4ff8-aa65-2180f248941d"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -2813,7 +2813,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-20T07:38:57.109Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-20T15:25:21.551Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -2828,7 +2828,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-22T00:31:48.053Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-22T08:39:24.686Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2896,7 +2896,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("8eaad096-31ea-4b65-9ed4-a93b7126cde3"),
+            ID: unifiedgosdk.Pointer("307c6cfe-7948-4068-ba07-00575787c927"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -2923,14 +2923,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:16:06.665Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T21:46:58.222Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T11:06:56.202Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T13:15:26.380Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2995,7 +2995,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("69459b93-c843-476b-81ea-d9d047c8b4bf"),
+            ID: unifiedgosdk.Pointer("a909a004-efa8-41bc-b93c-33314a59d8ee"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -3011,7 +3011,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-03T17:46:02.425Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-04T12:35:41.857Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3084,7 +3084,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("560f4aa0-dbe7-4f79-8c2f-6ed878839a3c"),
+            ID: unifiedgosdk.Pointer("ec852b53-0e86-40a3-bd6f-50c19f20da63"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -3103,7 +3103,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-19T22:15:53.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-20T06:54:06.609Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

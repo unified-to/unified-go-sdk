@@ -1508,7 +1508,7 @@ func (s *Printing) GetPrintingTemplate(ctx context.Context, request operations.G
 }
 
 // ListPrintingFiles - List all files
-// Returns a list of PrintingFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PrintingFiles. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Printing) ListPrintingFiles(ctx context.Context, request operations.ListPrintingFilesRequest, opts ...operations.Option) (*operations.ListPrintingFilesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1716,7 +1716,7 @@ func (s *Printing) ListPrintingFiles(ctx context.Context, request operations.Lis
 }
 
 // ListPrintingOrders - List all orders
-// Returns a list of PrintingOrders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PrintingOrders. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Printing) ListPrintingOrders(ctx context.Context, request operations.ListPrintingOrdersRequest, opts ...operations.Option) (*operations.ListPrintingOrdersResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1924,7 +1924,7 @@ func (s *Printing) ListPrintingOrders(ctx context.Context, request operations.Li
 }
 
 // ListPrintingProducts - List all products
-// Returns a list of PrintingProducts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PrintingProducts. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Printing) ListPrintingProducts(ctx context.Context, request operations.ListPrintingProductsRequest, opts ...operations.Option) (*operations.ListPrintingProductsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2132,7 +2132,7 @@ func (s *Printing) ListPrintingProducts(ctx context.Context, request operations.
 }
 
 // ListPrintingTemplates - List all templates
-// Returns a list of PrintingTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+// Returns a list of PrintingTemplates. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 func (s *Printing) ListPrintingTemplates(ctx context.Context, request operations.ListPrintingTemplatesRequest, opts ...operations.Option) (*operations.ListPrintingTemplatesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

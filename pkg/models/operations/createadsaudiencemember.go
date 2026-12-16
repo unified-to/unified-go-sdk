@@ -18,6 +18,9 @@ const (
 	CreateAdsAudiencememberQueryParamFieldsOrganizationID           CreateAdsAudiencememberQueryParamFields = "organization_id"
 	CreateAdsAudiencememberQueryParamFieldsAudienceID               CreateAdsAudiencememberQueryParamFields = "audience_id"
 	CreateAdsAudiencememberQueryParamFieldsAction                   CreateAdsAudiencememberQueryParamFields = "action"
+	CreateAdsAudiencememberQueryParamFieldsMembers                  CreateAdsAudiencememberQueryParamFields = "members"
+	CreateAdsAudiencememberQueryParamFieldsIsHashed                 CreateAdsAudiencememberQueryParamFields = "is_hashed"
+	CreateAdsAudiencememberQueryParamFieldsMemberCount              CreateAdsAudiencememberQueryParamFields = "member_count"
 	CreateAdsAudiencememberQueryParamFieldsEmails                   CreateAdsAudiencememberQueryParamFields = "emails"
 	CreateAdsAudiencememberQueryParamFieldsTelephones               CreateAdsAudiencememberQueryParamFields = "telephones"
 	CreateAdsAudiencememberQueryParamFieldsFirstName                CreateAdsAudiencememberQueryParamFields = "first_name"
@@ -48,6 +51,9 @@ func CreateAdsAudiencememberQueryParamFieldsValues() []CreateAdsAudiencememberQu
 		CreateAdsAudiencememberQueryParamFieldsOrganizationID,
 		CreateAdsAudiencememberQueryParamFieldsAudienceID,
 		CreateAdsAudiencememberQueryParamFieldsAction,
+		CreateAdsAudiencememberQueryParamFieldsMembers,
+		CreateAdsAudiencememberQueryParamFieldsIsHashed,
+		CreateAdsAudiencememberQueryParamFieldsMemberCount,
 		CreateAdsAudiencememberQueryParamFieldsEmails,
 		CreateAdsAudiencememberQueryParamFieldsTelephones,
 		CreateAdsAudiencememberQueryParamFieldsFirstName,
@@ -82,6 +88,12 @@ func (e *CreateAdsAudiencememberQueryParamFields) UnmarshalJSON(data []byte) err
 	case "audience_id":
 		fallthrough
 	case "action":
+		fallthrough
+	case "members":
+		fallthrough
+	case "is_hashed":
+		fallthrough
+	case "member_count":
 		fallthrough
 	case "emails":
 		fallthrough

@@ -38,13 +38,13 @@ func main() {
         PropertyConversation: shared.PropertyConversation{
             CreatedAt: types.MustNewTimeFromString("2022-06-20T00:02:46.530Z"),
             GuestName: unifiedgosdk.Pointer("Maida Funk"),
-            ID: unifiedgosdk.Pointer("7fc07efe-d51c-457c-be0e-faf69e078846"),
+            ID: unifiedgosdk.Pointer("fff33214-bcb4-4169-ad47-574df33c018e"),
             IsUnread: unifiedgosdk.Pointer(false),
             Messages: []shared.PropertyMessage{
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2025-05-22T06:32:37.988Z"),
-                    ID: unifiedgosdk.Pointer("39b8bea1-e352-4480-81fc-1b23e5720751"),
+                    CreatedAt: types.MustNewTimeFromString("2025-05-22T22:49:57.293Z"),
+                    ID: unifiedgosdk.Pointer("a261a03e-27fd-4379-a608-7cf14740b540"),
                     IsAutomatic: unifiedgosdk.Pointer(false),
                     Message: unifiedgosdk.Pointer("Sophismata admitto colo."),
                     SenderName: unifiedgosdk.Pointer("Maida Funk"),
@@ -52,8 +52,8 @@ func main() {
                 },
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2026-06-15T10:20:26.006Z"),
-                    ID: unifiedgosdk.Pointer("731e2d6a-1e0b-490a-9416-191b4dc1b2fd"),
+                    CreatedAt: types.MustNewTimeFromString("2026-06-16T08:34:06.921Z"),
+                    ID: unifiedgosdk.Pointer("e0786a99-8776-497d-8bd3-22920ad984c2"),
                     Message: unifiedgosdk.Pointer("Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor."),
                     SenderName: unifiedgosdk.Pointer("Alysson Sanford"),
                     SenderType: shared.SenderTypeHost.ToPointer(),
@@ -61,7 +61,7 @@ func main() {
             },
             Metadata: []shared.PropertyMetadata{},
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-15T10:20:26.006Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-16T08:34:06.921Z"),
         },
         ConnectionID: "<id>",
     })
@@ -149,7 +149,7 @@ func main() {
 
 ## ListPropertyConversations
 
-Returns a list of PropertyConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of PropertyConversations. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 

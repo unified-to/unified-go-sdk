@@ -59,10 +59,10 @@ func main() {
 
     res, err := s.Task.CreateGenaiTask(ctx, operations.CreateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-15T12:00:17.089Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-16T08:36:55.480Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("b88b3cd0-57ce-4708-a723-d73abbebed51"),
+            ID: unifiedgosdk.Pointer("256b2426-c754-4de9-9f5d-5ac16395606a"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -77,12 +77,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-23T03:53:24.593Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-23T18:48:17.637Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-19T17:26:44.727Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-20T03:12:37.340Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -144,10 +144,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("4a992a34-5979-4100-a4a4-c3a01e6f97a3"),
+            ID: unifiedgosdk.Pointer("4cd52217-262f-4db3-957c-ea4ad7ef9dab"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-18T18:26:54.046Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T01:29:00.101Z"),
         },
         ConnectionID: "<id>",
     })
@@ -210,7 +210,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("981222dd-84fa-429a-98b9-c38d5f4d1f99"),
+            ID: unifiedgosdk.Pointer("b9340242-7efc-4685-9dc0-7b9c56a32d53"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -219,7 +219,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("a18d2945-a4a1-4f99-9458-2723a7297622"),
+                    ID: unifiedgosdk.Pointer("53d3b271-0915-43d7-9f90-c99e68f350ea"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -233,7 +233,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d19d8d28-21c0-49da-b704-555ad07fef66"),
+                    ID: unifiedgosdk.Pointer("a11ced56-8cd0-4bc7-b112-1dc58b8f8691"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -242,7 +242,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T13:37:41.230Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T15:53:24.759Z"),
         },
         ConnectionID: "<id>",
     })
@@ -303,16 +303,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-10-28T05:08:45.026Z"),
+            DueAt: types.MustNewTimeFromString("2025-10-29T02:19:12.736Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("fd38d7a3-9521-4258-bdc9-864f238894fa"),
+            ID: unifiedgosdk.Pointer("fbb64088-8633-4eac-8887-9ba90c9df5f7"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-09-29T19:17:16.064Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-30T16:27:43.774Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -322,7 +322,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-29T16:52:18.767Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-04-30T03:10:38.393Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",
@@ -631,7 +631,7 @@ func main() {
 
 ## ListGenaiTasks
 
-Returns a list of GenaiTasks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of GenaiTasks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -685,7 +685,7 @@ func main() {
 
 ## ListTaskChanges
 
-Returns a list of TaskChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TaskChanges. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -739,7 +739,7 @@ func main() {
 
 ## ListTaskComments
 
-Returns a list of TaskComments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TaskComments. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -793,7 +793,7 @@ func main() {
 
 ## ListTaskProjects
 
-Returns a list of TaskProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TaskProjects. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -847,7 +847,7 @@ func main() {
 
 ## ListTaskTasks
 
-Returns a list of TaskTasks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of TaskTasks. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -927,10 +927,10 @@ func main() {
 
     res, err := s.Task.PatchGenaiTask(ctx, operations.PatchGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-15T12:00:17.096Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-16T08:36:55.485Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("bf0cdec8-9557-45e1-9258-11b8b5b58ba0"),
+            ID: unifiedgosdk.Pointer("ef9bf8a7-b8f5-467c-89c2-31c40ee63129"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -945,12 +945,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-23T03:53:24.597Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-23T18:48:17.640Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-19T17:26:44.730Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-20T03:12:37.343Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1013,10 +1013,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("c04a2ee9-00e4-40f5-8385-f67c49d4e1fb"),
+            ID: unifiedgosdk.Pointer("fa3a3cc7-2420-47a4-b066-63f36144d419"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-18T18:26:54.046Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T01:29:00.102Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1080,7 +1080,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3bf12005-3b23-4790-af1b-dde32501d88c"),
+            ID: unifiedgosdk.Pointer("aa1b8cc7-8515-45d3-bb44-bea99266c006"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -1089,7 +1089,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f02a2467-5556-40e0-a035-c87cc861837c"),
+                    ID: unifiedgosdk.Pointer("5589b7f9-2ae9-48d2-a7ca-eb0b5fe63f6a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1103,7 +1103,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5ebe8c6d-a0d8-48d4-844a-8ed00f0cb871"),
+                    ID: unifiedgosdk.Pointer("b53fc706-0ead-46f8-8dae-61b2d3951400"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1112,7 +1112,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T13:37:41.231Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T15:53:24.759Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1174,16 +1174,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-10-28T05:08:45.032Z"),
+            DueAt: types.MustNewTimeFromString("2025-10-29T02:19:12.746Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("8cfb23b7-5342-4086-b6b5-60d52bf65a33"),
+            ID: unifiedgosdk.Pointer("725cb3f7-c86a-4423-87bc-f028e60c6941"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-09-29T19:17:16.070Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-30T16:27:43.784Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -1193,7 +1193,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-29T16:52:18.770Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-04-30T03:10:38.398Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",
@@ -1474,10 +1474,10 @@ func main() {
 
     res, err := s.Task.UpdateGenaiTask(ctx, operations.UpdateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-15T12:00:17.096Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-16T08:36:55.485Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("bf0cdec8-9557-45e1-9258-11b8b5b58ba0"),
+            ID: unifiedgosdk.Pointer("ef9bf8a7-b8f5-467c-89c2-31c40ee63129"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -1492,12 +1492,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-23T03:53:24.597Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-23T18:48:17.640Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-19T17:26:44.730Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-20T03:12:37.343Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1560,10 +1560,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("c04a2ee9-00e4-40f5-8385-f67c49d4e1fb"),
+            ID: unifiedgosdk.Pointer("fa3a3cc7-2420-47a4-b066-63f36144d419"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-18T18:26:54.046Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T01:29:00.102Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1627,7 +1627,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3bf12005-3b23-4790-af1b-dde32501d88c"),
+            ID: unifiedgosdk.Pointer("aa1b8cc7-8515-45d3-bb44-bea99266c006"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -1636,7 +1636,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f02a2467-5556-40e0-a035-c87cc861837c"),
+                    ID: unifiedgosdk.Pointer("5589b7f9-2ae9-48d2-a7ca-eb0b5fe63f6a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1650,7 +1650,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5ebe8c6d-a0d8-48d4-844a-8ed00f0cb871"),
+                    ID: unifiedgosdk.Pointer("b53fc706-0ead-46f8-8dae-61b2d3951400"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1659,7 +1659,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T13:37:41.231Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T15:53:24.759Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1721,16 +1721,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-10-28T05:08:45.032Z"),
+            DueAt: types.MustNewTimeFromString("2025-10-29T02:19:12.746Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("8cfb23b7-5342-4086-b6b5-60d52bf65a33"),
+            ID: unifiedgosdk.Pointer("725cb3f7-c86a-4423-87bc-f028e60c6941"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-09-29T19:17:16.070Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-30T16:27:43.784Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -1740,7 +1740,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-29T16:52:18.770Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-04-30T03:10:38.398Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",

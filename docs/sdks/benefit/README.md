@@ -48,13 +48,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("69b750a5-79da-48b4-83ae-f5c227a30782"),
+            ID: unifiedgosdk.Pointer("c738a689-e106-4b88-a201-e6f081185f76"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-07T00:59:35.458Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T20:48:01.000Z"),
         },
         ConnectionID: "<id>",
     })
@@ -142,7 +142,7 @@ func main() {
 
 ## ListHrisBenefits
 
-Returns a list of HrisBenefits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of HrisBenefits. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -231,13 +231,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("624e02d9-d141-4c14-b954-ab03dbcef9ef"),
+            ID: unifiedgosdk.Pointer("c3f091e2-c949-4c16-a808-d370a852b1e1"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-07T00:59:35.464Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T20:48:01.012Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -361,13 +361,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("624e02d9-d141-4c14-b954-ab03dbcef9ef"),
+            ID: unifiedgosdk.Pointer("c3f091e2-c949-4c16-a808-d370a852b1e1"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-07T00:59:35.464Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-07T20:48:01.012Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

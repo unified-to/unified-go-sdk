@@ -57,7 +57,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("ae910ec5-8911-46a4-a403-32ab72e16967"),
+            ID: unifiedgosdk.Pointer("dade6aef-e127-4c96-bcec-811fce830476"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -72,11 +72,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-26T09:50:42.074Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-27T01:05:07.867Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-22T18:38:00.445Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-23T11:18:10.415Z"),
         },
         ConnectionID: "<id>",
     })
@@ -164,7 +164,7 @@ func main() {
 
 ## ListComputeInstances
 
-Returns a list of ComputeInstances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of ComputeInstances. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -262,7 +262,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("2c82e58d-13a6-400c-b0f7-71c1412f7476"),
+            ID: unifiedgosdk.Pointer("74aad929-1643-495d-9d40-0310f0a84f43"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -277,11 +277,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-26T09:50:42.080Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-27T01:05:07.878Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-22T18:38:00.452Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-23T11:18:10.427Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -414,7 +414,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("2c82e58d-13a6-400c-b0f7-71c1412f7476"),
+            ID: unifiedgosdk.Pointer("74aad929-1643-495d-9d40-0310f0a84f43"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -429,11 +429,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-26T09:50:42.080Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-27T01:05:07.878Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-22T18:38:00.452Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-23T11:18:10.427Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

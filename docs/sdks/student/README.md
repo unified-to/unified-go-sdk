@@ -52,7 +52,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("17e3ea06-34e9-4603-ae7a-9f7724c15cfa"),
+            ID: unifiedgosdk.Pointer("93a515c2-86cb-4368-a257-bb4d785a8031"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -71,7 +71,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-19T22:15:53.039Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-20T06:54:06.606Z"),
         },
         ConnectionID: "<id>",
     })
@@ -159,7 +159,7 @@ func main() {
 
 ## ListLmsStudents
 
-Returns a list of LmsStudents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of LmsStudents. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -252,7 +252,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("560f4aa0-dbe7-4f79-8c2f-6ed878839a3c"),
+            ID: unifiedgosdk.Pointer("ec852b53-0e86-40a3-bd6f-50c19f20da63"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -271,7 +271,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-19T22:15:53.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-20T06:54:06.609Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -399,7 +399,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("560f4aa0-dbe7-4f79-8c2f-6ed878839a3c"),
+            ID: unifiedgosdk.Pointer("ec852b53-0e86-40a3-bd6f-50c19f20da63"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -418,7 +418,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-19T22:15:53.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-20T06:54:06.609Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

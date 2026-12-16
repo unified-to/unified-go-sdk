@@ -48,12 +48,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("ef8d3c22-3ac5-48e4-b5fa-06a883af5e22"),
+            ID: unifiedgosdk.Pointer("1ad675b1-11d3-4d57-ab64-68e971c69f22"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-24T00:49:40.692Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-24T22:03:05.945Z"),
         },
         ConnectionID: "<id>",
     })
@@ -141,7 +141,7 @@ func main() {
 
 ## ListAccountingPaymentterms
 
-Returns a list of AccountingPaymentterms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
+Returns a list of AccountingPaymentterms. Narrow the results with the query parameters before paging, then page through them with `limit` and `offset` (the default and maximum page size depend on the integration). Use `fields` to return only the fields you need and reduce the response size. When the integration supports a total count, it is returned in the `X-Total-Count` response header. Some integrations name filters they could not apply in the `X-Unified-Ignored-Filters` response header. Use each item's `id` to retrieve, update, or delete it where those operations are supported.
 
 ### Example Usage
 
@@ -230,12 +230,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("2e7f4696-4822-44f2-8136-c463d6bcbf72"),
+            ID: unifiedgosdk.Pointer("a5f559e5-5de2-4eb0-8551-f28f9efcb7bd"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-24T00:49:40.695Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-24T22:03:05.950Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -359,12 +359,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("2e7f4696-4822-44f2-8136-c463d6bcbf72"),
+            ID: unifiedgosdk.Pointer("a5f559e5-5de2-4eb0-8551-f28f9efcb7bd"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-24T00:49:40.695Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-24T22:03:05.950Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
