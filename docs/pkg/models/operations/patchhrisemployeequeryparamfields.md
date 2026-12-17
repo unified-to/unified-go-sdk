@@ -71,5 +71,6 @@ value := operations.PatchHrisEmployeeQueryParamFieldsID
 | `PatchHrisEmployeeQueryParamFieldsJobLevel`               | job_level                                                 |
 | `PatchHrisEmployeeQueryParamFieldsSkills`                 | skills                                                    |
 | `PatchHrisEmployeeQueryParamFieldsCertifications`         | certifications                                            |
+| `PatchHrisEmployeeQueryParamFieldsEthnicity`              | ethnicity                                                 |
 | `PatchHrisEmployeeQueryParamFieldsRaw`                    | raw                                                       |
 | `PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds`       | __unified_person_ids                                      |

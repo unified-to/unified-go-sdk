@@ -40,14 +40,14 @@ func main() {
     res, err := s.Commit.CreateRepoCommit(ctx, operations.CreateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("afca2622-0310-43ae-90b6-6bb4d4b1acc9"),
+            ID: unifiedgosdk.Pointer("28fcb0e1-f6b5-4a5c-9b25-d098843c626f"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-25T23:25:02.779Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-26T10:53:33.728Z"),
         },
         ConnectionID: "<id>",
     })
@@ -216,14 +216,14 @@ func main() {
     res, err := s.Commit.PatchRepoCommit(ctx, operations.PatchRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("9b3abefd-f56c-4957-96b9-dd8ccb302176"),
+            ID: unifiedgosdk.Pointer("6aed9521-5dfc-4cc1-aab1-cdf4390eda44"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-25T23:25:02.781Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-26T10:53:33.729Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -339,14 +339,14 @@ func main() {
     res, err := s.Commit.UpdateRepoCommit(ctx, operations.UpdateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("9b3abefd-f56c-4957-96b9-dd8ccb302176"),
+            ID: unifiedgosdk.Pointer("6aed9521-5dfc-4cc1-aab1-cdf4390eda44"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-25T23:25:02.781Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-26T10:53:33.729Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

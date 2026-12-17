@@ -35,4 +35,5 @@ value := operations.PatchCrmCompanyQueryParamFieldsID
 | `PatchCrmCompanyQueryParamFieldsUserID`      | user_id                                      |
 | `PatchCrmCompanyQueryParamFieldsMetadata`    | metadata                                     |
 | `PatchCrmCompanyQueryParamFieldsDomains`     | domains                                      |
+| `PatchCrmCompanyQueryParamFieldsLogoURL`     | logo_url                                     |
 | `PatchCrmCompanyQueryParamFieldsRaw`         | raw                                          |

@@ -37,6 +37,10 @@ func (e *PropertyAdsAudienceTargetingOptimizationMode) IsExact() bool {
 type PropertyAdsAudienceTargetingOptimization struct {
 	AdvantageAudience   *bool `json:"advantage_audience,omitempty"`
 	AdvantagePlacements *bool `json:"advantage_placements,omitempty"`
+	// Platform may deliver beyond the custom audiences (Meta targeting_relaxation_types.custom_audience)
+	HasCustomAudienceExpansion *bool `json:"has_custom_audience_expansion,omitempty"`
+	// Platform may deliver beyond the lookalike audiences (Meta targeting_relaxation_types.lookalike)
+	HasLookalikeExpansion *bool `json:"has_lookalike_expansion,omitempty"`
 	// Google: bid_only falsetrue
 	Mode                              *PropertyAdsAudienceTargetingOptimizationMode `json:"mode,omitempty"`
 	TargetingOptimizationExpansionAll *bool                                         `json:"targeting_optimization_expansion_all,omitempty"`
@@ -54,6 +58,20 @@ func (p *PropertyAdsAudienceTargetingOptimization) GetAdvantagePlacements() *boo
 		return nil
 	}
 	return p.AdvantagePlacements
+}
+
+func (p *PropertyAdsAudienceTargetingOptimization) GetHasCustomAudienceExpansion() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.HasCustomAudienceExpansion
+}
+
+func (p *PropertyAdsAudienceTargetingOptimization) GetHasLookalikeExpansion() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.HasLookalikeExpansion
 }
 
 func (p *PropertyAdsAudienceTargetingOptimization) GetMode() *PropertyAdsAudienceTargetingOptimizationMode {

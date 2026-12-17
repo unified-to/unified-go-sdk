@@ -31,6 +31,7 @@ const (
 	UpdateHrisBankaccountQueryParamFieldsSplitType          UpdateHrisBankaccountQueryParamFields = "split_type"
 	UpdateHrisBankaccountQueryParamFieldsSplitAmount        UpdateHrisBankaccountQueryParamFields = "split_amount"
 	UpdateHrisBankaccountQueryParamFieldsPriority           UpdateHrisBankaccountQueryParamFields = "priority"
+	UpdateHrisBankaccountQueryParamFieldsHolderName         UpdateHrisBankaccountQueryParamFields = "holder_name"
 	UpdateHrisBankaccountQueryParamFieldsMetadata           UpdateHrisBankaccountQueryParamFields = "metadata"
 	UpdateHrisBankaccountQueryParamFieldsRaw                UpdateHrisBankaccountQueryParamFields = "raw"
 )
@@ -61,6 +62,7 @@ func UpdateHrisBankaccountQueryParamFieldsValues() []UpdateHrisBankaccountQueryP
 		UpdateHrisBankaccountQueryParamFieldsSplitType,
 		UpdateHrisBankaccountQueryParamFieldsSplitAmount,
 		UpdateHrisBankaccountQueryParamFieldsPriority,
+		UpdateHrisBankaccountQueryParamFieldsHolderName,
 		UpdateHrisBankaccountQueryParamFieldsMetadata,
 		UpdateHrisBankaccountQueryParamFieldsRaw,
 	}
@@ -108,6 +110,8 @@ func (e *UpdateHrisBankaccountQueryParamFields) UnmarshalJSON(data []byte) error
 	case "split_amount":
 		fallthrough
 	case "priority":
+		fallthrough
+	case "holder_name":
 		fallthrough
 	case "metadata":
 		fallthrough

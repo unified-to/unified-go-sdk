@@ -26,4 +26,5 @@ value := operations.UpdateAtsCompanyQueryParamFieldsID
 | `UpdateAtsCompanyQueryParamFieldsRecruiterIds` | recruiter_ids                                  |
 | `UpdateAtsCompanyQueryParamFieldsMetadata`     | metadata                                       |
 | `UpdateAtsCompanyQueryParamFieldsFees`         | fees                                           |
+| `UpdateAtsCompanyQueryParamFieldsLogoURL`      | logo_url                                       |
 | `UpdateAtsCompanyQueryParamFieldsRaw`          | raw                                            |

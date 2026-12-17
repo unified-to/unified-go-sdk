@@ -26,4 +26,5 @@ value := operations.PatchAtsCompanyQueryParamFieldsID
 | `PatchAtsCompanyQueryParamFieldsRecruiterIds` | recruiter_ids                                 |
 | `PatchAtsCompanyQueryParamFieldsMetadata`     | metadata                                      |
 | `PatchAtsCompanyQueryParamFieldsFees`         | fees                                          |
+| `PatchAtsCompanyQueryParamFieldsLogoURL`      | logo_url                                      |
 | `PatchAtsCompanyQueryParamFieldsRaw`          | raw                                           |

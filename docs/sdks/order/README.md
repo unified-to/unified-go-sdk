@@ -61,7 +61,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
-            ID: unifiedgosdk.Pointer("67a20c45-f4a1-457d-a57c-409901d8421d"),
+            ID: unifiedgosdk.Pointer("59444fff-3ad8-47b1-bec8-15df5e8ecac0"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
@@ -76,7 +76,7 @@ func main() {
             Status: shared.AccountingOrderStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingOrderTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-19T19:48:09.518Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-20T00:56:54.886Z"),
         },
         ConnectionID: "<id>",
     })
@@ -137,7 +137,7 @@ func main() {
         AssessmentOrder: shared.AssessmentOrder{
             ConnectionID: "",
             CreatedAt: types.MustNewTimeFromString("2021-09-18T10:33:57.803Z"),
-            ID: unifiedgosdk.Pointer("b18fbf70-a6f5-4bc3-bc04-e1656af153d2"),
+            ID: unifiedgosdk.Pointer("5bbc9b0e-4c3c-42be-8240-6c5aa543520b"),
             Metadata: []shared.AssessmentMetadata{},
             Parameters: []shared.AssessmentParameterInput{},
             ProfileAddresses: []shared.AssessmentAddress{},
@@ -164,7 +164,7 @@ func main() {
             ResponseURL: unifiedgosdk.Pointer("https://nervous-daughter.info/"),
             Status: shared.AssessmentOrderStatusRejected.ToPointer(),
             TargetURL: unifiedgosdk.Pointer("https://idolized-suv.info"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-09T17:36:59.584Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-10T00:15:41.955Z"),
             WorkspaceID: "<id>",
         },
         ConnectionID: "<id>",
@@ -227,7 +227,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("f3d58a11-c204-451e-86ce-9c8efe7ad811"),
+            ID: unifiedgosdk.Pointer("51d97d04-1aec-48df-a906-b16737af9573"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -277,7 +277,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-02-04T04:11:11.169Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-02-04T19:23:35.246Z"),
         },
         ConnectionID: "<id>",
     })
@@ -625,7 +625,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
-            ID: unifiedgosdk.Pointer("4473fba0-37cc-4614-8062-8b8ca8c8d1db"),
+            ID: unifiedgosdk.Pointer("0bcfe566-4aa7-4da3-9480-14dff0d00dd6"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
@@ -640,7 +640,7 @@ func main() {
             Status: shared.AccountingOrderStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingOrderTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-19T19:48:09.522Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-20T00:56:54.890Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -702,7 +702,7 @@ func main() {
         AssessmentOrder: shared.AssessmentOrder{
             ConnectionID: "",
             CreatedAt: types.MustNewTimeFromString("2021-09-18T10:33:57.803Z"),
-            ID: unifiedgosdk.Pointer("6f8ee73d-4ecd-409d-b6fa-1d955814cadb"),
+            ID: unifiedgosdk.Pointer("d6ad123a-c374-4190-b6bf-f30484065ad2"),
             Metadata: []shared.AssessmentMetadata{},
             Parameters: []shared.AssessmentParameterInput{},
             ProfileAddresses: []shared.AssessmentAddress{},
@@ -729,7 +729,7 @@ func main() {
             ResponseURL: unifiedgosdk.Pointer("https://nervous-daughter.info/"),
             Status: shared.AssessmentOrderStatusRejected.ToPointer(),
             TargetURL: unifiedgosdk.Pointer("https://idolized-suv.info"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-09T17:36:59.588Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-10T00:15:41.959Z"),
             WorkspaceID: "<id>",
         },
         ConnectionID: "<id>",
@@ -793,7 +793,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("4d5741af-a3e4-4b16-bc34-f5a7bfde939a"),
+            ID: unifiedgosdk.Pointer("7f920ebd-c2f1-487a-a058-f810a4cbf9b6"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -843,7 +843,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-02-04T04:11:11.179Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-02-04T19:23:35.254Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1027,7 +1027,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
-            ID: unifiedgosdk.Pointer("4473fba0-37cc-4614-8062-8b8ca8c8d1db"),
+            ID: unifiedgosdk.Pointer("0bcfe566-4aa7-4da3-9480-14dff0d00dd6"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-11-20T03:46:49.837Z"),
@@ -1042,7 +1042,7 @@ func main() {
             Status: shared.AccountingOrderStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingOrderTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-19T19:48:09.522Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-20T00:56:54.890Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1104,7 +1104,7 @@ func main() {
         AssessmentOrder: shared.AssessmentOrder{
             ConnectionID: "",
             CreatedAt: types.MustNewTimeFromString("2021-09-18T10:33:57.803Z"),
-            ID: unifiedgosdk.Pointer("6f8ee73d-4ecd-409d-b6fa-1d955814cadb"),
+            ID: unifiedgosdk.Pointer("d6ad123a-c374-4190-b6bf-f30484065ad2"),
             Metadata: []shared.AssessmentMetadata{},
             Parameters: []shared.AssessmentParameterInput{},
             ProfileAddresses: []shared.AssessmentAddress{},
@@ -1131,7 +1131,7 @@ func main() {
             ResponseURL: unifiedgosdk.Pointer("https://nervous-daughter.info/"),
             Status: shared.AssessmentOrderStatusRejected.ToPointer(),
             TargetURL: unifiedgosdk.Pointer("https://idolized-suv.info"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-09T17:36:59.588Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-10T00:15:41.959Z"),
             WorkspaceID: "<id>",
         },
         ConnectionID: "<id>",
@@ -1195,7 +1195,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("4d5741af-a3e4-4b16-bc34-f5a7bfde939a"),
+            ID: unifiedgosdk.Pointer("7f920ebd-c2f1-487a-a058-f810a4cbf9b6"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -1245,7 +1245,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-02-04T04:11:11.179Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-02-04T19:23:35.254Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

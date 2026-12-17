@@ -66,11 +66,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("77fc55dd-9d79-4df1-8b87-9510113a85c2"),
+            ID: unifiedgosdk.Pointer("ea4a17a4-1e6e-43ab-acba-b19e37c3fd86"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-30T15:45:37.799Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-01T12:24:01.012Z"),
         },
         ConnectionID: "<id>",
     })
@@ -136,7 +136,7 @@ func main() {
             Dimension: unifiedgosdk.Pointer[float64](423.0),
             Embeddings: unifiedgosdk.Pointer("Venia tutis cernuus viscus officiis utilis porro utique."),
             EncodingFormat: shared.EncodingFormatFloat.ToPointer(),
-            ID: unifiedgosdk.Pointer("02ad9c47-d07b-4557-8951-b4ba2c209be4"),
+            ID: unifiedgosdk.Pointer("d59a1702-5193-4028-a920-83d62cd30c42"),
             MaxTokens: unifiedgosdk.Pointer[float64](223.0),
             TokensUsed: unifiedgosdk.Pointer[float64](836.0),
             Type: unifiedgosdk.Pointer("classification"),
@@ -200,7 +200,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("100a2571-eec1-4f62-94f0-8644f0b7307a"),
+            ID: unifiedgosdk.Pointer("729fb0fc-0ca9-4dfc-8efc-9766246f8cfe"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -219,7 +219,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-12T18:31:44.432Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-13T02:04:03.509Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -281,10 +281,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("be1f74ae-fdc7-40fe-8835-dc4a2fbaec23"),
+            ID: unifiedgosdk.Pointer("2e0fd099-570f-4b4d-9e7a-19061210cd76"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-16T10:57:24.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-16T20:20:34.763Z"),
         },
         ConnectionID: "<id>",
     })
@@ -474,10 +474,10 @@ func main() {
 
     res, err := s.Genai.CreateGenaiTask(ctx, operations.CreateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-16T08:36:55.480Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-17T05:11:56.289Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("256b2426-c754-4de9-9f5d-5ac16395606a"),
+            ID: unifiedgosdk.Pointer("30d4f260-b460-46f7-a8d8-9a80f8a03ee9"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -492,12 +492,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-23T18:48:17.637Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-24T09:42:00.066Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T03:12:37.340Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-20T12:57:43.722Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1213,11 +1213,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("4b07eaff-c3c0-439a-8679-4a7c8a8593f3"),
+            ID: unifiedgosdk.Pointer("1cf03614-8c50-4d0d-825e-baa2f7511be0"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-30T15:45:37.801Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-01T12:24:01.014Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1279,7 +1279,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("5ec4c719-bf6d-4d9e-b057-4401cf95c4fd"),
+            ID: unifiedgosdk.Pointer("990aebc5-9be1-4947-9ab2-a4979f5c65b4"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -1298,7 +1298,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-12T18:31:44.433Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-13T02:04:03.511Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -1361,10 +1361,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("c12da732-82bf-445e-843e-4dcf4315fe56"),
+            ID: unifiedgosdk.Pointer("375498e0-49c0-4d1c-a49e-e40310c5f458"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-16T10:57:24.534Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-16T20:20:34.764Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1424,10 +1424,10 @@ func main() {
 
     res, err := s.Genai.PatchGenaiTask(ctx, operations.PatchGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-16T08:36:55.485Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-17T05:11:56.296Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("ef9bf8a7-b8f5-467c-89c2-31c40ee63129"),
+            ID: unifiedgosdk.Pointer("8a4c185a-c72b-46d7-b162-3dae24b88ab1"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -1442,12 +1442,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-23T18:48:17.640Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-24T09:42:00.071Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T03:12:37.343Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-20T12:57:43.725Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1785,11 +1785,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("4b07eaff-c3c0-439a-8679-4a7c8a8593f3"),
+            ID: unifiedgosdk.Pointer("1cf03614-8c50-4d0d-825e-baa2f7511be0"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-30T15:45:37.801Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-01T12:24:01.014Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1851,7 +1851,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("5ec4c719-bf6d-4d9e-b057-4401cf95c4fd"),
+            ID: unifiedgosdk.Pointer("990aebc5-9be1-4947-9ab2-a4979f5c65b4"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -1870,7 +1870,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-12T18:31:44.433Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-13T02:04:03.511Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -1933,10 +1933,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("c12da732-82bf-445e-843e-4dcf4315fe56"),
+            ID: unifiedgosdk.Pointer("375498e0-49c0-4d1c-a49e-e40310c5f458"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-16T10:57:24.534Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-16T20:20:34.764Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1996,10 +1996,10 @@ func main() {
 
     res, err := s.Genai.UpdateGenaiTask(ctx, operations.UpdateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-16T08:36:55.485Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-17T05:11:56.296Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("ef9bf8a7-b8f5-467c-89c2-31c40ee63129"),
+            ID: unifiedgosdk.Pointer("8a4c185a-c72b-46d7-b162-3dae24b88ab1"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -2014,12 +2014,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-23T18:48:17.640Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-24T09:42:00.071Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T03:12:37.343Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-20T12:57:43.725Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",

@@ -34,5 +34,6 @@ value := operations.PatchHrisBankaccountQueryParamFieldsID
 | `PatchHrisBankaccountQueryParamFieldsSplitType`          | split_type                                               |
 | `PatchHrisBankaccountQueryParamFieldsSplitAmount`        | split_amount                                             |
 | `PatchHrisBankaccountQueryParamFieldsPriority`           | priority                                                 |
+| `PatchHrisBankaccountQueryParamFieldsHolderName`         | holder_name                                              |
 | `PatchHrisBankaccountQueryParamFieldsMetadata`           | metadata                                                 |
 | `PatchHrisBankaccountQueryParamFieldsRaw`                | raw                                                      |

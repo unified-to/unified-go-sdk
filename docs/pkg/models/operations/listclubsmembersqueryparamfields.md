@@ -27,3 +27,8 @@ value := operations.ListClubsMembersQueryParamFieldsID
 | `ListClubsMembersQueryParamFieldsMembershipStatus` | membership_status                                  |
 | `ListClubsMembersQueryParamFieldsMetadata`         | metadata                                           |
 | `ListClubsMembersQueryParamFieldsRaw`              | raw                                                |
+| `ListClubsMembersQueryParamFieldsEmails`           | emails                                             |
+| `ListClubsMembersQueryParamFieldsTelephones`       | telephones                                         |
+| `ListClubsMembersQueryParamFieldsAddress`          | address                                            |
+| `ListClubsMembersQueryParamFieldsDateOfBirth`      | date_of_birth                                      |
+| `ListClubsMembersQueryParamFieldsGender`           | gender                                             |

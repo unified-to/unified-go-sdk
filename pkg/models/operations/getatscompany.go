@@ -23,6 +23,7 @@ const (
 	GetAtsCompanyQueryParamFieldsRecruiterIds GetAtsCompanyQueryParamFields = "recruiter_ids"
 	GetAtsCompanyQueryParamFieldsMetadata     GetAtsCompanyQueryParamFields = "metadata"
 	GetAtsCompanyQueryParamFieldsFees         GetAtsCompanyQueryParamFields = "fees"
+	GetAtsCompanyQueryParamFieldsLogoURL      GetAtsCompanyQueryParamFields = "logo_url"
 	GetAtsCompanyQueryParamFieldsRaw          GetAtsCompanyQueryParamFields = "raw"
 )
 
@@ -44,6 +45,7 @@ func GetAtsCompanyQueryParamFieldsValues() []GetAtsCompanyQueryParamFields {
 		GetAtsCompanyQueryParamFieldsRecruiterIds,
 		GetAtsCompanyQueryParamFieldsMetadata,
 		GetAtsCompanyQueryParamFieldsFees,
+		GetAtsCompanyQueryParamFieldsLogoURL,
 		GetAtsCompanyQueryParamFieldsRaw,
 	}
 }
@@ -74,6 +76,8 @@ func (e *GetAtsCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "fees":
+		fallthrough
+	case "logo_url":
 		fallthrough
 	case "raw":
 		*e = GetAtsCompanyQueryParamFields(v)

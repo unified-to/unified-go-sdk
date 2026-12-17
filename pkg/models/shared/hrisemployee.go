@@ -292,6 +292,8 @@ type HrisEmployee struct {
 	// why the employee is not actively working (eg. LEAVE, TERMINATED, RETIRED)
 	EmploymentStatusReason *EmploymentStatusReason     `json:"employment_status_reason,omitempty"`
 	EmploymentType         *HrisEmployeeEmploymentType `json:"employment_type,omitempty"`
+	// the employee's race or ethnicity, as the integration names it (eg. a US EEO-1 category or a South African population group)
+	Ethnicity *string `json:"ethnicity,omitempty"`
 	// The employee's first (given) name
 	FirstName *string `json:"first_name,omitempty"`
 	// US Fair Labor Standards Act classification
@@ -477,6 +479,13 @@ func (h *HrisEmployee) GetEmploymentType() *HrisEmployeeEmploymentType {
 		return nil
 	}
 	return h.EmploymentType
+}
+
+func (h *HrisEmployee) GetEthnicity() *string {
+	if h == nil {
+		return nil
+	}
+	return h.Ethnicity
 }
 
 func (h *HrisEmployee) GetFirstName() *string {

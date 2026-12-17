@@ -23,6 +23,7 @@ const (
 	UpdateAtsCompanyQueryParamFieldsRecruiterIds UpdateAtsCompanyQueryParamFields = "recruiter_ids"
 	UpdateAtsCompanyQueryParamFieldsMetadata     UpdateAtsCompanyQueryParamFields = "metadata"
 	UpdateAtsCompanyQueryParamFieldsFees         UpdateAtsCompanyQueryParamFields = "fees"
+	UpdateAtsCompanyQueryParamFieldsLogoURL      UpdateAtsCompanyQueryParamFields = "logo_url"
 	UpdateAtsCompanyQueryParamFieldsRaw          UpdateAtsCompanyQueryParamFields = "raw"
 )
 
@@ -44,6 +45,7 @@ func UpdateAtsCompanyQueryParamFieldsValues() []UpdateAtsCompanyQueryParamFields
 		UpdateAtsCompanyQueryParamFieldsRecruiterIds,
 		UpdateAtsCompanyQueryParamFieldsMetadata,
 		UpdateAtsCompanyQueryParamFieldsFees,
+		UpdateAtsCompanyQueryParamFieldsLogoURL,
 		UpdateAtsCompanyQueryParamFieldsRaw,
 	}
 }
@@ -74,6 +76,8 @@ func (e *UpdateAtsCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "fees":
+		fallthrough
+	case "logo_url":
 		fallthrough
 	case "raw":
 		*e = UpdateAtsCompanyQueryParamFields(v)

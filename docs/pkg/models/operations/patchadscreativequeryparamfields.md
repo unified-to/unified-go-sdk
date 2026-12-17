@@ -49,3 +49,5 @@ value := operations.PatchAdsCreativeQueryParamFieldsID
 | `PatchAdsCreativeQueryParamFieldsRaw`                        | raw                                                          |
 | `PatchAdsCreativeQueryParamFieldsHeadlines`                  | headlines                                                    |
 | `PatchAdsCreativeQueryParamFieldsDescriptions`               | descriptions                                                 |
+| `PatchAdsCreativeQueryParamFieldsHasEndCard`                 | has_end_card                                                 |
+| `PatchAdsCreativeQueryParamFieldsIsCardOrderOptimized`       | is_card_order_optimized                                      |

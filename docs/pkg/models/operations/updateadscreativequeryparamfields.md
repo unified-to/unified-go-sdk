@@ -49,3 +49,5 @@ value := operations.UpdateAdsCreativeQueryParamFieldsID
 | `UpdateAdsCreativeQueryParamFieldsRaw`                        | raw                                                           |
 | `UpdateAdsCreativeQueryParamFieldsHeadlines`                  | headlines                                                     |
 | `UpdateAdsCreativeQueryParamFieldsDescriptions`               | descriptions                                                  |
+| `UpdateAdsCreativeQueryParamFieldsHasEndCard`                 | has_end_card                                                  |
+| `UpdateAdsCreativeQueryParamFieldsIsCardOrderOptimized`       | is_card_order_optimized                                       |

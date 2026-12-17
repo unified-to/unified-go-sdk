@@ -46,3 +46,4 @@ value := operations.UpdateAtsCandidateQueryParamFieldsID
 | `UpdateAtsCandidateQueryParamFieldsIsPrivate`          | is_private                                             |
 | `UpdateAtsCandidateQueryParamFieldsHasDoNotContact`    | has_do_not_contact                                     |
 | `UpdateAtsCandidateQueryParamFieldsRaw`                | raw                                                    |
+| `UpdateAtsCandidateQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                   |

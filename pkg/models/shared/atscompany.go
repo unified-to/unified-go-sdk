@@ -12,8 +12,10 @@ type AtsCompany struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// The client's default placement fee agreement
-	Fees     []AtsFee      `json:"fees,omitempty"`
-	ID       *string       `json:"id,omitempty"`
+	Fees []AtsFee `json:"fees,omitempty"`
+	ID   *string  `json:"id,omitempty"`
+	// The URL of the company's logo
+	LogoURL  *string       `json:"logo_url,omitempty"`
 	Metadata []AtsMetadata `json:"metadata,omitempty"`
 	// The company's name
 	Name         *string        `json:"name,omitempty"`
@@ -63,6 +65,13 @@ func (a *AtsCompany) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AtsCompany) GetLogoURL() *string {
+	if a == nil {
+		return nil
+	}
+	return a.LogoURL
 }
 
 func (a *AtsCompany) GetMetadata() []AtsMetadata {

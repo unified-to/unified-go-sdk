@@ -154,11 +154,15 @@ type AdsCreative struct {
 	ExternalPlacementReference *string     `json:"external_placement_reference,omitempty"`
 	// (reference to AdsGroup)
 	GroupID *string `json:"group_id,omitempty"`
+	// Carousel: the platform adds a closing card after the last one (Meta multi_share_end_card)
+	HasEndCard *bool `json:"has_end_card,omitempty"`
 	// Text options the platform rotates (Meta asset_feed_spec titles); same shape as AdsAd headlines
 	Headlines     []AdsAdText    `json:"headlines,omitempty"`
 	Height        *float64       `json:"height,omitempty"`
 	HostingSource *HostingSource `json:"hosting_source,omitempty"`
 	ID            *string        `json:"id,omitempty"`
+	// Carousel: the platform picks and orders the cards by performance instead of the order given (Meta multi_share_optimized)
+	IsCardOrderOptimized *bool `json:"is_card_order_optimized,omitempty"`
 	// references Commerce Item ID (reference to CommerceItem)
 	ItemID *string  `json:"item_id,omitempty"`
 	Labels []string `json:"labels,omitempty"`
@@ -287,6 +291,13 @@ func (a *AdsCreative) GetGroupID() *string {
 	return a.GroupID
 }
 
+func (a *AdsCreative) GetHasEndCard() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.HasEndCard
+}
+
 func (a *AdsCreative) GetHeadlines() []AdsAdText {
 	if a == nil {
 		return nil
@@ -313,6 +324,13 @@ func (a *AdsCreative) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AdsCreative) GetIsCardOrderOptimized() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.IsCardOrderOptimized
 }
 
 func (a *AdsCreative) GetItemID() *string {

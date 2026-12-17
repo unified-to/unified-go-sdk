@@ -35,4 +35,5 @@ value := operations.UpdateCrmCompanyQueryParamFieldsID
 | `UpdateCrmCompanyQueryParamFieldsUserID`      | user_id                                       |
 | `UpdateCrmCompanyQueryParamFieldsMetadata`    | metadata                                      |
 | `UpdateCrmCompanyQueryParamFieldsDomains`     | domains                                       |
+| `UpdateCrmCompanyQueryParamFieldsLogoURL`     | logo_url                                      |
 | `UpdateCrmCompanyQueryParamFieldsRaw`         | raw                                           |

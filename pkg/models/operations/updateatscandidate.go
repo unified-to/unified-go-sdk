@@ -43,6 +43,7 @@ const (
 	UpdateAtsCandidateQueryParamFieldsIsPrivate          UpdateAtsCandidateQueryParamFields = "is_private"
 	UpdateAtsCandidateQueryParamFieldsHasDoNotContact    UpdateAtsCandidateQueryParamFields = "has_do_not_contact"
 	UpdateAtsCandidateQueryParamFieldsRaw                UpdateAtsCandidateQueryParamFields = "raw"
+	UpdateAtsCandidateQueryParamFieldsUnifiedPersonIds   UpdateAtsCandidateQueryParamFields = "__unified_person_ids"
 )
 
 func (e UpdateAtsCandidateQueryParamFields) ToPointer() *UpdateAtsCandidateQueryParamFields {
@@ -83,6 +84,7 @@ func UpdateAtsCandidateQueryParamFieldsValues() []UpdateAtsCandidateQueryParamFi
 		UpdateAtsCandidateQueryParamFieldsIsPrivate,
 		UpdateAtsCandidateQueryParamFieldsHasDoNotContact,
 		UpdateAtsCandidateQueryParamFieldsRaw,
+		UpdateAtsCandidateQueryParamFieldsUnifiedPersonIds,
 	}
 }
 func (e *UpdateAtsCandidateQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -152,6 +154,8 @@ func (e *UpdateAtsCandidateQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "has_do_not_contact":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "__unified_person_ids":
 		*e = UpdateAtsCandidateQueryParamFields(v)
 		return nil
 	default:

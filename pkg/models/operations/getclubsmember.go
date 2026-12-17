@@ -24,6 +24,11 @@ const (
 	GetClubsMemberQueryParamFieldsMembershipStatus GetClubsMemberQueryParamFields = "membership_status"
 	GetClubsMemberQueryParamFieldsMetadata         GetClubsMemberQueryParamFields = "metadata"
 	GetClubsMemberQueryParamFieldsRaw              GetClubsMemberQueryParamFields = "raw"
+	GetClubsMemberQueryParamFieldsEmails           GetClubsMemberQueryParamFields = "emails"
+	GetClubsMemberQueryParamFieldsTelephones       GetClubsMemberQueryParamFields = "telephones"
+	GetClubsMemberQueryParamFieldsAddress          GetClubsMemberQueryParamFields = "address"
+	GetClubsMemberQueryParamFieldsDateOfBirth      GetClubsMemberQueryParamFields = "date_of_birth"
+	GetClubsMemberQueryParamFieldsGender           GetClubsMemberQueryParamFields = "gender"
 )
 
 func (e GetClubsMemberQueryParamFields) ToPointer() *GetClubsMemberQueryParamFields {
@@ -45,6 +50,11 @@ func GetClubsMemberQueryParamFieldsValues() []GetClubsMemberQueryParamFields {
 		GetClubsMemberQueryParamFieldsMembershipStatus,
 		GetClubsMemberQueryParamFieldsMetadata,
 		GetClubsMemberQueryParamFieldsRaw,
+		GetClubsMemberQueryParamFieldsEmails,
+		GetClubsMemberQueryParamFieldsTelephones,
+		GetClubsMemberQueryParamFieldsAddress,
+		GetClubsMemberQueryParamFieldsDateOfBirth,
+		GetClubsMemberQueryParamFieldsGender,
 	}
 }
 func (e *GetClubsMemberQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +86,16 @@ func (e *GetClubsMemberQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "emails":
+		fallthrough
+	case "telephones":
+		fallthrough
+	case "address":
+		fallthrough
+	case "date_of_birth":
+		fallthrough
+	case "gender":
 		*e = GetClubsMemberQueryParamFields(v)
 		return nil
 	default:

@@ -7,6 +7,43 @@ import (
 	"time"
 )
 
+// ClubsMemberGender - The member's gender
+type ClubsMemberGender string
+
+const (
+	ClubsMemberGenderMale      ClubsMemberGender = "MALE"
+	ClubsMemberGenderFemale    ClubsMemberGender = "FEMALE"
+	ClubsMemberGenderIntersex  ClubsMemberGender = "INTERSEX"
+	ClubsMemberGenderTrans     ClubsMemberGender = "TRANS"
+	ClubsMemberGenderNonBinary ClubsMemberGender = "NON_BINARY"
+)
+
+func (e ClubsMemberGender) ToPointer() *ClubsMemberGender {
+	return &e
+}
+
+// ClubsMemberGenderValues returns every known ClubsMemberGender value in schema order.
+func ClubsMemberGenderValues() []ClubsMemberGender {
+	return []ClubsMemberGender{
+		ClubsMemberGenderMale,
+		ClubsMemberGenderFemale,
+		ClubsMemberGenderIntersex,
+		ClubsMemberGenderTrans,
+		ClubsMemberGenderNonBinary,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ClubsMemberGender) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "MALE", "FEMALE", "INTERSEX", "TRANS", "NON_BINARY":
+			return true
+		}
+	}
+	return false
+}
+
 // ClubsMemberMembershipStatus - The member's membership status
 type ClubsMemberMembershipStatus string
 
@@ -42,10 +79,18 @@ func (e *ClubsMemberMembershipStatus) IsExact() bool {
 
 // ClubsMember - `lastname` is only a single initial. We do not synthesize an id, so `id` is typically absent.
 type ClubsMember struct {
+	// The member's home address
+	Address *PropertyClubsMemberAddress `json:"address,omitempty"`
 	// The date that this member was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
+	// YYYY-MM-DD
+	DateOfBirth *time.Time `json:"date_of_birth,omitempty"`
+	// The member's email addresses
+	Emails []ClubsEmail `json:"emails,omitempty"`
 	// The member's first name
 	FirstName *string `json:"first_name,omitempty"`
+	// The member's gender
+	Gender *ClubsMemberGender `json:"gender,omitempty"`
 	// The group this member belongs to (reference to HrisGroup)
 	GroupID *string `json:"group_id,omitempty"`
 	// Unique identifier for this member (not provided by Strava)
@@ -63,6 +108,8 @@ type ClubsMember struct {
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this member
 	Raw map[string]any `json:"raw,omitempty"`
+	// The member's telephone numbers
+	Telephones []ClubsTelephone `json:"telephones,omitempty"`
 	// The last date that this member was updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -78,6 +125,13 @@ func (c *ClubsMember) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (c *ClubsMember) GetAddress() *PropertyClubsMemberAddress {
+	if c == nil {
+		return nil
+	}
+	return c.Address
+}
+
 func (c *ClubsMember) GetCreatedAt() *time.Time {
 	if c == nil {
 		return nil
@@ -85,11 +139,32 @@ func (c *ClubsMember) GetCreatedAt() *time.Time {
 	return c.CreatedAt
 }
 
+func (c *ClubsMember) GetDateOfBirth() *time.Time {
+	if c == nil {
+		return nil
+	}
+	return c.DateOfBirth
+}
+
+func (c *ClubsMember) GetEmails() []ClubsEmail {
+	if c == nil {
+		return nil
+	}
+	return c.Emails
+}
+
 func (c *ClubsMember) GetFirstName() *string {
 	if c == nil {
 		return nil
 	}
 	return c.FirstName
+}
+
+func (c *ClubsMember) GetGender() *ClubsMemberGender {
+	if c == nil {
+		return nil
+	}
+	return c.Gender
 }
 
 func (c *ClubsMember) GetGroupID() *string {
@@ -153,6 +228,13 @@ func (c *ClubsMember) GetRaw() map[string]any {
 		return nil
 	}
 	return c.Raw
+}
+
+func (c *ClubsMember) GetTelephones() []ClubsTelephone {
+	if c == nil {
+		return nil
+	}
+	return c.Telephones
 }
 
 func (c *ClubsMember) GetUpdatedAt() *time.Time {

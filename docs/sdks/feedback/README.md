@@ -37,7 +37,7 @@ func main() {
     res, err := s.Feedback.CreatePerformanceFeedback(ctx, operations.CreatePerformanceFeedbackRequest{
         PerformanceFeedback: shared.PerformanceFeedback{
             CreatedAt: types.MustNewTimeFromString("2023-04-11T16:21:53.862Z"),
-            ID: unifiedgosdk.Pointer("7037bb77-dd1b-44ce-94f8-e1e587d25ad8"),
+            ID: unifiedgosdk.Pointer("107cd3e0-aed4-447e-a337-7e3f8d318e9e"),
             IsVisible: unifiedgosdk.Pointer(true),
             Message: unifiedgosdk.Pointer("Aestus viscus curo iure cernuus contigo damno decor carpo succedo est tergiversatio."),
             Metadata: []shared.PerformanceMetadata{},
@@ -46,7 +46,7 @@ func main() {
                 "mathematics",
             },
             Type: shared.PerformanceFeedbackTypePraise.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-12T03:30:05.704Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-12T20:29:41.105Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",

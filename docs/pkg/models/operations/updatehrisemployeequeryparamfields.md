@@ -71,5 +71,6 @@ value := operations.UpdateHrisEmployeeQueryParamFieldsID
 | `UpdateHrisEmployeeQueryParamFieldsJobLevel`               | job_level                                                  |
 | `UpdateHrisEmployeeQueryParamFieldsSkills`                 | skills                                                     |
 | `UpdateHrisEmployeeQueryParamFieldsCertifications`         | certifications                                             |
+| `UpdateHrisEmployeeQueryParamFieldsEthnicity`              | ethnicity                                                  |
 | `UpdateHrisEmployeeQueryParamFieldsRaw`                    | raw                                                        |
 | `UpdateHrisEmployeeQueryParamFieldsUnifiedPersonIds`       | __unified_person_ids                                       |

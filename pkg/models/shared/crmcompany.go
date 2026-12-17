@@ -25,7 +25,9 @@ type CrmCompany struct {
 	Industry *string `json:"industry,omitempty"`
 	IsActive *bool   `json:"is_active,omitempty"`
 	// Additional URLs associated with the contact e.g., LinkedIn, website, etc
-	LinkUrls []string      `json:"link_urls,omitempty"`
+	LinkUrls []string `json:"link_urls,omitempty"`
+	// The URL of the company's logo
+	LogoURL  *string       `json:"logo_url,omitempty"`
 	Metadata []CrmMetadata `json:"metadata,omitempty"`
 	// The name of the company
 	Name *string `json:"name,omitempty"`
@@ -134,6 +136,13 @@ func (c *CrmCompany) GetLinkUrls() []string {
 		return nil
 	}
 	return c.LinkUrls
+}
+
+func (c *CrmCompany) GetLogoURL() *string {
+	if c == nil {
+		return nil
+	}
+	return c.LogoURL
 }
 
 func (c *CrmCompany) GetMetadata() []CrmMetadata {

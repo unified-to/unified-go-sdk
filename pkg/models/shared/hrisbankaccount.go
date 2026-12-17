@@ -85,6 +85,8 @@ type HrisBankaccount struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
+	// name of the person or entity the bank account belongs to, as registered with the bank
+	HolderName *string `json:"holder_name,omitempty"`
 	// International Bank Account Number (non-US accounts)
 	Iban *string `json:"iban,omitempty"`
 	ID   *string `json:"id,omitempty"`
@@ -180,6 +182,13 @@ func (h *HrisBankaccount) GetCurrency() *string {
 		return nil
 	}
 	return h.Currency
+}
+
+func (h *HrisBankaccount) GetHolderName() *string {
+	if h == nil {
+		return nil
+	}
+	return h.HolderName
 }
 
 func (h *HrisBankaccount) GetIban() *string {

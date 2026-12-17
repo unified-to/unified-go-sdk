@@ -32,6 +32,7 @@ const (
 	CreateCrmCompanyQueryParamFieldsUserID      CreateCrmCompanyQueryParamFields = "user_id"
 	CreateCrmCompanyQueryParamFieldsMetadata    CreateCrmCompanyQueryParamFields = "metadata"
 	CreateCrmCompanyQueryParamFieldsDomains     CreateCrmCompanyQueryParamFields = "domains"
+	CreateCrmCompanyQueryParamFieldsLogoURL     CreateCrmCompanyQueryParamFields = "logo_url"
 	CreateCrmCompanyQueryParamFieldsRaw         CreateCrmCompanyQueryParamFields = "raw"
 )
 
@@ -62,6 +63,7 @@ func CreateCrmCompanyQueryParamFieldsValues() []CreateCrmCompanyQueryParamFields
 		CreateCrmCompanyQueryParamFieldsUserID,
 		CreateCrmCompanyQueryParamFieldsMetadata,
 		CreateCrmCompanyQueryParamFieldsDomains,
+		CreateCrmCompanyQueryParamFieldsLogoURL,
 		CreateCrmCompanyQueryParamFieldsRaw,
 	}
 }
@@ -110,6 +112,8 @@ func (e *CreateCrmCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "domains":
+		fallthrough
+	case "logo_url":
 		fallthrough
 	case "raw":
 		*e = CreateCrmCompanyQueryParamFields(v)

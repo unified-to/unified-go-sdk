@@ -46,7 +46,9 @@ func (e *Origin) IsExact() bool {
 }
 
 type AtsCandidate struct {
-	Address *PropertyAtsCandidateAddress `json:"address,omitempty"`
+	// Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
+	UnifiedPersonIds []string                     `json:"__unified_person_ids,omitempty"`
+	Address          *PropertyAtsCandidateAddress `json:"address,omitempty"`
 	// (reference to AtsCompany)
 	CompanyID *string `json:"company_id,omitempty"`
 	// Name of company where candidate currently works
@@ -101,6 +103,13 @@ func (a *AtsCandidate) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AtsCandidate) GetUnifiedPersonIds() []string {
+	if a == nil {
+		return nil
+	}
+	return a.UnifiedPersonIds
 }
 
 func (a *AtsCandidate) GetAddress() *PropertyAtsCandidateAddress {

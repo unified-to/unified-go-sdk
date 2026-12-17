@@ -35,4 +35,5 @@ value := operations.GetCrmCompanyQueryParamFieldsID
 | `GetCrmCompanyQueryParamFieldsUserID`      | user_id                                    |
 | `GetCrmCompanyQueryParamFieldsMetadata`    | metadata                                   |
 | `GetCrmCompanyQueryParamFieldsDomains`     | domains                                    |
+| `GetCrmCompanyQueryParamFieldsLogoURL`     | logo_url                                   |
 | `GetCrmCompanyQueryParamFieldsRaw`         | raw                                        |

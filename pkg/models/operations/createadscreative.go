@@ -46,6 +46,8 @@ const (
 	CreateAdsCreativeQueryParamFieldsRaw                        CreateAdsCreativeQueryParamFields = "raw"
 	CreateAdsCreativeQueryParamFieldsHeadlines                  CreateAdsCreativeQueryParamFields = "headlines"
 	CreateAdsCreativeQueryParamFieldsDescriptions               CreateAdsCreativeQueryParamFields = "descriptions"
+	CreateAdsCreativeQueryParamFieldsHasEndCard                 CreateAdsCreativeQueryParamFields = "has_end_card"
+	CreateAdsCreativeQueryParamFieldsIsCardOrderOptimized       CreateAdsCreativeQueryParamFields = "is_card_order_optimized"
 )
 
 func (e CreateAdsCreativeQueryParamFields) ToPointer() *CreateAdsCreativeQueryParamFields {
@@ -89,6 +91,8 @@ func CreateAdsCreativeQueryParamFieldsValues() []CreateAdsCreativeQueryParamFiel
 		CreateAdsCreativeQueryParamFieldsRaw,
 		CreateAdsCreativeQueryParamFieldsHeadlines,
 		CreateAdsCreativeQueryParamFieldsDescriptions,
+		CreateAdsCreativeQueryParamFieldsHasEndCard,
+		CreateAdsCreativeQueryParamFieldsIsCardOrderOptimized,
 	}
 }
 func (e *CreateAdsCreativeQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -164,6 +168,10 @@ func (e *CreateAdsCreativeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "headlines":
 		fallthrough
 	case "descriptions":
+		fallthrough
+	case "has_end_card":
+		fallthrough
+	case "is_card_order_optimized":
 		*e = CreateAdsCreativeQueryParamFields(v)
 		return nil
 	default:

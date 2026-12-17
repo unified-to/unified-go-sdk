@@ -32,6 +32,7 @@ const (
 	PatchCrmCompanyQueryParamFieldsUserID      PatchCrmCompanyQueryParamFields = "user_id"
 	PatchCrmCompanyQueryParamFieldsMetadata    PatchCrmCompanyQueryParamFields = "metadata"
 	PatchCrmCompanyQueryParamFieldsDomains     PatchCrmCompanyQueryParamFields = "domains"
+	PatchCrmCompanyQueryParamFieldsLogoURL     PatchCrmCompanyQueryParamFields = "logo_url"
 	PatchCrmCompanyQueryParamFieldsRaw         PatchCrmCompanyQueryParamFields = "raw"
 )
 
@@ -62,6 +63,7 @@ func PatchCrmCompanyQueryParamFieldsValues() []PatchCrmCompanyQueryParamFields {
 		PatchCrmCompanyQueryParamFieldsUserID,
 		PatchCrmCompanyQueryParamFieldsMetadata,
 		PatchCrmCompanyQueryParamFieldsDomains,
+		PatchCrmCompanyQueryParamFieldsLogoURL,
 		PatchCrmCompanyQueryParamFieldsRaw,
 	}
 }
@@ -110,6 +112,8 @@ func (e *PatchCrmCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "domains":
+		fallthrough
+	case "logo_url":
 		fallthrough
 	case "raw":
 		*e = PatchCrmCompanyQueryParamFields(v)

@@ -34,5 +34,6 @@ value := operations.CreateHrisBankaccountQueryParamFieldsID
 | `CreateHrisBankaccountQueryParamFieldsSplitType`          | split_type                                                |
 | `CreateHrisBankaccountQueryParamFieldsSplitAmount`        | split_amount                                              |
 | `CreateHrisBankaccountQueryParamFieldsPriority`           | priority                                                  |
+| `CreateHrisBankaccountQueryParamFieldsHolderName`         | holder_name                                               |
 | `CreateHrisBankaccountQueryParamFieldsMetadata`           | metadata                                                  |
 | `CreateHrisBankaccountQueryParamFieldsRaw`                | raw                                                       |

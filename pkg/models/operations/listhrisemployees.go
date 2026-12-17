@@ -68,6 +68,7 @@ const (
 	ListHrisEmployeesQueryParamFieldsJobLevel               ListHrisEmployeesQueryParamFields = "job_level"
 	ListHrisEmployeesQueryParamFieldsSkills                 ListHrisEmployeesQueryParamFields = "skills"
 	ListHrisEmployeesQueryParamFieldsCertifications         ListHrisEmployeesQueryParamFields = "certifications"
+	ListHrisEmployeesQueryParamFieldsEthnicity              ListHrisEmployeesQueryParamFields = "ethnicity"
 	ListHrisEmployeesQueryParamFieldsRaw                    ListHrisEmployeesQueryParamFields = "raw"
 	ListHrisEmployeesQueryParamFieldsUnifiedPersonIds       ListHrisEmployeesQueryParamFields = "__unified_person_ids"
 )
@@ -135,6 +136,7 @@ func ListHrisEmployeesQueryParamFieldsValues() []ListHrisEmployeesQueryParamFiel
 		ListHrisEmployeesQueryParamFieldsJobLevel,
 		ListHrisEmployeesQueryParamFieldsSkills,
 		ListHrisEmployeesQueryParamFieldsCertifications,
+		ListHrisEmployeesQueryParamFieldsEthnicity,
 		ListHrisEmployeesQueryParamFieldsRaw,
 		ListHrisEmployeesQueryParamFieldsUnifiedPersonIds,
 	}
@@ -256,6 +258,8 @@ func (e *ListHrisEmployeesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "skills":
 		fallthrough
 	case "certifications":
+		fallthrough
+	case "ethnicity":
 		fallthrough
 	case "raw":
 		fallthrough
