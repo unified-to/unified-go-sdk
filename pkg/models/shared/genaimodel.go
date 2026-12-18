@@ -4,7 +4,7 @@ package shared
 
 type GenaiModel struct {
 	Description *string `json:"description,omitempty"`
-	// Whether the model is a decision model (such as TypeSafe Jev or Cloudflare Clef) that answers the typed questions of a prompt with answers instead of generating text responses.
+	// Whether the model is a decision model (such as TypeSafe Jev or Cloudflare Clef) that answers the typed questions of a genai_decision with answers instead of generating text responses (genai_prompt).
 	HasQuestions *bool `json:"has_questions,omitempty"`
 	// Controls randomness of responses. A lower temperature leads to more predictable outputs while a higher temperature results in more varies and sometimes more creative outputs. 0-1
 	HasTemperature *bool `json:"has_temperature,omitempty"`

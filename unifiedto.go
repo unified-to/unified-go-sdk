@@ -2,7 +2,7 @@
 
 package unifiedgosdk
 
-// Generated from OpenAPI doc version 1.0 and generator version 2.973.3
+// Generated from OpenAPI doc version 1.0 and generator version 2.973.6
 
 import (
 	"context"
@@ -202,6 +202,7 @@ type UnifiedTo struct {
 	Submission           *Submission
 	Genai                *Genai
 	Agent                *Agent
+	Decision             *Decision
 	Embedding            *Embedding
 	Memory               *Memory
 	Model                *Model
@@ -393,11 +394,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.47",
+		SDKVersion: "0.39.48",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.47 2.973.3 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.47",
-			GenVersion:        "2.973.3",
+			UserAgent:         "speakeasy-sdk/go 0.39.48 2.973.6 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.48",
+			GenVersion:        "2.973.6",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
 		},
@@ -564,6 +565,7 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Submission = newSubmission(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Genai = newGenai(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Agent = newAgent(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Decision = newDecision(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Embedding = newEmbedding(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Memory = newMemory(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Model = newModel(sdk, sdk.sdkConfiguration, sdk.hooks)

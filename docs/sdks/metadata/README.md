@@ -42,7 +42,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("9298a106-9907-4534-843c-8ab630da635f"),
+            ID: unifiedgosdk.Pointer("1ee6f806-89cd-499d-b758-be82053ea519"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -52,7 +52,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-01T18:09:01.426Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-02T11:20:42.269Z"),
         },
         ConnectionID: "<id>",
     })
@@ -276,7 +276,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("cc527d49-6de3-4432-b886-276b3d014f1d"),
+            ID: unifiedgosdk.Pointer("ed7cda2a-d65b-44d9-9d8f-a71eae566814"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -286,7 +286,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-01T18:09:01.429Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-02T11:20:42.272Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -403,7 +403,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("cc527d49-6de3-4432-b886-276b3d014f1d"),
+            ID: unifiedgosdk.Pointer("ed7cda2a-d65b-44d9-9d8f-a71eae566814"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -413,7 +413,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-01T18:09:01.429Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-02T11:20:42.272Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

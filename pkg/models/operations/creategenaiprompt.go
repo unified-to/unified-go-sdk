@@ -21,8 +21,6 @@ const (
 	CreateGenaiPromptQueryParamFieldsMcpURL                CreateGenaiPromptQueryParamFields = "mcp_url"
 	CreateGenaiPromptQueryParamFieldsMcpDeferredTools      CreateGenaiPromptQueryParamFields = "mcp_deferred_tools"
 	CreateGenaiPromptQueryParamFieldsMcpAuthorizationToken CreateGenaiPromptQueryParamFields = "mcp_authorization_token"
-	CreateGenaiPromptQueryParamFieldsQuestions             CreateGenaiPromptQueryParamFields = "questions"
-	CreateGenaiPromptQueryParamFieldsAnswers               CreateGenaiPromptQueryParamFields = "answers"
 	CreateGenaiPromptQueryParamFieldsSkillIds              CreateGenaiPromptQueryParamFields = "skill_ids"
 	CreateGenaiPromptQueryParamFieldsID                    CreateGenaiPromptQueryParamFields = "id"
 	CreateGenaiPromptQueryParamFieldsParentID              CreateGenaiPromptQueryParamFields = "parent_id"
@@ -46,8 +44,6 @@ func CreateGenaiPromptQueryParamFieldsValues() []CreateGenaiPromptQueryParamFiel
 		CreateGenaiPromptQueryParamFieldsMcpURL,
 		CreateGenaiPromptQueryParamFieldsMcpDeferredTools,
 		CreateGenaiPromptQueryParamFieldsMcpAuthorizationToken,
-		CreateGenaiPromptQueryParamFieldsQuestions,
-		CreateGenaiPromptQueryParamFieldsAnswers,
 		CreateGenaiPromptQueryParamFieldsSkillIds,
 		CreateGenaiPromptQueryParamFieldsID,
 		CreateGenaiPromptQueryParamFieldsParentID,
@@ -78,10 +74,6 @@ func (e *CreateGenaiPromptQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "mcp_deferred_tools":
 		fallthrough
 	case "mcp_authorization_token":
-		fallthrough
-	case "questions":
-		fallthrough
-	case "answers":
 		fallthrough
 	case "skill_ids":
 		fallthrough

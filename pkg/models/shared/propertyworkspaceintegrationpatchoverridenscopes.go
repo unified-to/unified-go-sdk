@@ -239,6 +239,7 @@ type PropertyWorkspaceIntegrationPatchOverridenScopes struct {
 	DmsVehiclesaleRead                 *string `json:"dms_vehiclesale_read,omitempty"`
 	DmsVehiclesaleWrite                *string `json:"dms_vehiclesale_write,omitempty"`
 	EnrichCompanyRead                  *string `json:"enrich_company_read,omitempty"`
+	EnrichLocationRead                 *string `json:"enrich_location_read,omitempty"`
 	EnrichPersonRead                   *string `json:"enrich_person_read,omitempty"`
 	FormsFormRead                      *string `json:"forms_form_read,omitempty"`
 	FormsFormWrite                     *string `json:"forms_form_write,omitempty"`
@@ -246,6 +247,8 @@ type PropertyWorkspaceIntegrationPatchOverridenScopes struct {
 	FormsSubmissionWrite               *string `json:"forms_submission_write,omitempty"`
 	GenaiAgentRead                     *string `json:"genai_agent_read,omitempty"`
 	GenaiAgentWrite                    *string `json:"genai_agent_write,omitempty"`
+	GenaiDecisionRead                  *string `json:"genai_decision_read,omitempty"`
+	GenaiDecisionWrite                 *string `json:"genai_decision_write,omitempty"`
 	GenaiEmbeddingRead                 *string `json:"genai_embedding_read,omitempty"`
 	GenaiEmbeddingWrite                *string `json:"genai_embedding_write,omitempty"`
 	GenaiMemoryRead                    *string `json:"genai_memory_read,omitempty"`
@@ -2173,6 +2176,13 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetEnrichCompanyRead(
 	return p.EnrichCompanyRead
 }
 
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetEnrichLocationRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.EnrichLocationRead
+}
+
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetEnrichPersonRead() *string {
 	if p == nil {
 		return nil
@@ -2220,6 +2230,20 @@ func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetGenaiAgentWrite() 
 		return nil
 	}
 	return p.GenaiAgentWrite
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetGenaiDecisionRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.GenaiDecisionRead
+}
+
+func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetGenaiDecisionWrite() *string {
+	if p == nil {
+		return nil
+	}
+	return p.GenaiDecisionWrite
 }
 
 func (p *PropertyWorkspaceIntegrationPatchOverridenScopes) GetGenaiEmbeddingRead() *string {

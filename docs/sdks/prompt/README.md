@@ -33,27 +33,8 @@ func main() {
 
     res, err := s.Prompt.CreateGenaiPrompt(ctx, operations.CreateGenaiPromptRequest{
         GenaiPrompt: shared.GenaiPrompt{
-            Answers: []shared.GenaiAnswer{
-                shared.GenaiAnswer{
-                    Confidence: unifiedgosdk.Pointer[float64](0.5384309098590165),
-                    ID: "DiYHdUlr",
-                    Probabilities: []shared.GenaiAnswerProbability{
-                        shared.GenaiAnswerProbability{
-                            Option: "ulterius",
-                            Probability: 0.05683182482607663,
-                        },
-                        shared.GenaiAnswerProbability{
-                            Option: "spiculum",
-                            Probability: 0.1404057613108307,
-                        },
-                    },
-                    Score: unifiedgosdk.Pointer[float64](0.05974147981032729),
-                    Type: shared.GenaiAnswerTypeChoice,
-                    Value: unifiedgosdk.Pointer("vilicus"),
-                },
-            },
-            HasThread: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("lGiOgAB6MLc1sMVUZnBJtXQG"),
+            HasThread: unifiedgosdk.Pointer(true),
+            ID: unifiedgosdk.Pointer("9SIZCOoV6IURtvsgsUyLAAaM"),
             MaxTokens: unifiedgosdk.Pointer[float64](0.4677782787475735),
             McpAuthorizationToken: unifiedgosdk.Pointer("45c837a2-ed2d-458f-b4bc-782f4a6b065b"),
             McpDeferredTools: []string{},
@@ -68,38 +49,6 @@ func main() {
                     Content: "Circumvenio una demitto ventito chirographum culpo vos cohibeo complectus speciosus.",
                     Images: []string{},
                     Role: shared.RoleSystem.ToPointer(),
-                },
-            },
-            Questions: []shared.GenaiQuestion{
-                shared.GenaiQuestion{
-                    ID: "9SIZCOoV",
-                    Instructions: "Supellex verbera universe.",
-                    Options: []string{
-                        "dens",
-                        "doloribus",
-                        "degusto",
-                    },
-                    Type: shared.GenaiQuestionTypeBoolean,
-                },
-                shared.GenaiQuestion{
-                    ID: "gsUyLAAa",
-                    Instructions: "Amplexus abundans caelestis patrocinor vulgivagus condico adduco tego apostolus.",
-                    Options: []string{
-                        "decretum",
-                        "vesica",
-                        "amet",
-                    },
-                    Type: shared.GenaiQuestionTypeChoice,
-                },
-                shared.GenaiQuestion{
-                    ID: "Dwh6TeZp",
-                    Instructions: "Capio somnus pauper summisse veniam comes.",
-                    Options: []string{
-                        "depulso",
-                        "deficio",
-                        "sustineo",
-                    },
-                    Type: shared.GenaiQuestionTypeBoolean,
                 },
             },
             Responses: []string{

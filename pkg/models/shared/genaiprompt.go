@@ -3,8 +3,6 @@
 package shared
 
 type GenaiPrompt struct {
-	// One answer per question, matched by id.
-	Answers []GenaiAnswer `json:"answers,omitempty"`
 	// Ask the LLM API to keep this conversation so that a later prompt can continue it with parent_id (eg. Anthropic message threads, which are kept for about 5 minutes).
 	HasThread *bool `json:"has_thread,omitempty"`
 	// The id of this prompt, returned by the LLM API. Send it as parent_id on the next prompt to continue the conversation.
@@ -21,23 +19,14 @@ type GenaiPrompt struct {
 	// The ID of the model to use (a GenaiModel ID)
 	ModelID *string `json:"model_id,omitempty"`
 	// The id of the previous prompt (genai_prompt) that this prompt continues. When set, messages holds only the new messages; the LLM API keeps the earlier ones (eg. Anthropic message threads, OpenAI previous_response_id). If the LLM API no longer has that prompt, send the full conversation again without parent_id.
-	ParentID *string `json:"parent_id,omitempty"`
-	// Typed questions to evaluate against the messages (for decision models such as TypeSafe Jev).
-	Questions []GenaiQuestion `json:"questions,omitempty"`
-	Raw       map[string]any  `json:"raw,omitempty"`
-	Responses []string        `json:"responses,omitempty"`
+	ParentID  *string        `json:"parent_id,omitempty"`
+	Raw       map[string]any `json:"raw,omitempty"`
+	Responses []string       `json:"responses,omitempty"`
 	// ids of the genai_skill objects (Agent Skills) to make available to the LLM while it answers.
 	SkillIds []string `json:"skill_ids,omitempty"`
 	// 0-1
 	Temperature *float64 `json:"temperature,omitempty"`
 	TokensUsed  *float64 `json:"tokens_used,omitempty"`
-}
-
-func (g *GenaiPrompt) GetAnswers() []GenaiAnswer {
-	if g == nil {
-		return nil
-	}
-	return g.Answers
 }
 
 func (g *GenaiPrompt) GetHasThread() *bool {
@@ -101,13 +90,6 @@ func (g *GenaiPrompt) GetParentID() *string {
 		return nil
 	}
 	return g.ParentID
-}
-
-func (g *GenaiPrompt) GetQuestions() []GenaiQuestion {
-	if g == nil {
-		return nil
-	}
-	return g.Questions
 }
 
 func (g *GenaiPrompt) GetRaw() map[string]any {

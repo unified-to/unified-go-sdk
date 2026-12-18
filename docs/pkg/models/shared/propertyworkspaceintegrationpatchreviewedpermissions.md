@@ -218,6 +218,8 @@ custom := shared.PropertyWorkspaceIntegrationPatchReviewedPermissions("custom_va
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiModelRead`                     | genai_model_read                                                                         |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiPromptRead`                    | genai_prompt_read                                                                        |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiPromptWrite`                   | genai_prompt_write                                                                       |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiDecisionRead`                  | genai_decision_read                                                                      |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiDecisionWrite`                 | genai_decision_write                                                                     |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiEmbeddingRead`                 | genai_embedding_read                                                                     |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiEmbeddingWrite`                | genai_embedding_write                                                                    |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsGenaiTaskRead`                      | genai_task_read                                                                          |
@@ -297,6 +299,7 @@ custom := shared.PropertyWorkspaceIntegrationPatchReviewedPermissions("custom_va
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsCalendarLocationRead`               | calendar_location_read                                                                   |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsEnrichPersonRead`                   | enrich_person_read                                                                       |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsEnrichCompanyRead`                  | enrich_company_read                                                                      |
+| `PropertyWorkspaceIntegrationPatchReviewedPermissionsEnrichLocationRead`                 | enrich_location_read                                                                     |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsAdsAdRead`                          | ads_ad_read                                                                              |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsAdsAdWrite`                         | ads_ad_write                                                                             |
 | `PropertyWorkspaceIntegrationPatchReviewedPermissionsAdsCampaignRead`                    | ads_campaign_read                                                                        |

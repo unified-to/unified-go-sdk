@@ -218,6 +218,8 @@ custom := shared.PropertyConnectionPermissions("custom_value")
 | `PropertyConnectionPermissionsGenaiModelRead`                     | genai_model_read                                                  |
 | `PropertyConnectionPermissionsGenaiPromptRead`                    | genai_prompt_read                                                 |
 | `PropertyConnectionPermissionsGenaiPromptWrite`                   | genai_prompt_write                                                |
+| `PropertyConnectionPermissionsGenaiDecisionRead`                  | genai_decision_read                                               |
+| `PropertyConnectionPermissionsGenaiDecisionWrite`                 | genai_decision_write                                              |
 | `PropertyConnectionPermissionsGenaiEmbeddingRead`                 | genai_embedding_read                                              |
 | `PropertyConnectionPermissionsGenaiEmbeddingWrite`                | genai_embedding_write                                             |
 | `PropertyConnectionPermissionsGenaiTaskRead`                      | genai_task_read                                                   |
@@ -297,6 +299,7 @@ custom := shared.PropertyConnectionPermissions("custom_value")
 | `PropertyConnectionPermissionsCalendarLocationRead`               | calendar_location_read                                            |
 | `PropertyConnectionPermissionsEnrichPersonRead`                   | enrich_person_read                                                |
 | `PropertyConnectionPermissionsEnrichCompanyRead`                  | enrich_company_read                                               |
+| `PropertyConnectionPermissionsEnrichLocationRead`                 | enrich_location_read                                              |
 | `PropertyConnectionPermissionsAdsAdRead`                          | ads_ad_read                                                       |
 | `PropertyConnectionPermissionsAdsAdWrite`                         | ads_ad_write                                                      |
 | `PropertyConnectionPermissionsAdsCampaignRead`                    | ads_campaign_read                                                 |

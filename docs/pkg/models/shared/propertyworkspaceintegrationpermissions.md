@@ -218,6 +218,8 @@ custom := shared.PropertyWorkspaceIntegrationPermissions("custom_value")
 | `PropertyWorkspaceIntegrationPermissionsGenaiModelRead`                     | genai_model_read                                                            |
 | `PropertyWorkspaceIntegrationPermissionsGenaiPromptRead`                    | genai_prompt_read                                                           |
 | `PropertyWorkspaceIntegrationPermissionsGenaiPromptWrite`                   | genai_prompt_write                                                          |
+| `PropertyWorkspaceIntegrationPermissionsGenaiDecisionRead`                  | genai_decision_read                                                         |
+| `PropertyWorkspaceIntegrationPermissionsGenaiDecisionWrite`                 | genai_decision_write                                                        |
 | `PropertyWorkspaceIntegrationPermissionsGenaiEmbeddingRead`                 | genai_embedding_read                                                        |
 | `PropertyWorkspaceIntegrationPermissionsGenaiEmbeddingWrite`                | genai_embedding_write                                                       |
 | `PropertyWorkspaceIntegrationPermissionsGenaiTaskRead`                      | genai_task_read                                                             |
@@ -297,6 +299,7 @@ custom := shared.PropertyWorkspaceIntegrationPermissions("custom_value")
 | `PropertyWorkspaceIntegrationPermissionsCalendarLocationRead`               | calendar_location_read                                                      |
 | `PropertyWorkspaceIntegrationPermissionsEnrichPersonRead`                   | enrich_person_read                                                          |
 | `PropertyWorkspaceIntegrationPermissionsEnrichCompanyRead`                  | enrich_company_read                                                         |
+| `PropertyWorkspaceIntegrationPermissionsEnrichLocationRead`                 | enrich_location_read                                                        |
 | `PropertyWorkspaceIntegrationPermissionsAdsAdRead`                          | ads_ad_read                                                                 |
 | `PropertyWorkspaceIntegrationPermissionsAdsAdWrite`                         | ads_ad_write                                                                |
 | `PropertyWorkspaceIntegrationPermissionsAdsCampaignRead`                    | ads_campaign_read                                                           |

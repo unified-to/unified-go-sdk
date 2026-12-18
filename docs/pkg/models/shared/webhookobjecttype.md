@@ -126,9 +126,11 @@ custom := shared.WebhookObjectType("custom_value")
 | `WebhookObjectTypeUcScorecardtemplate`           | uc_scorecardtemplate                             |
 | `WebhookObjectTypeEnrichPerson`                  | enrich_person                                    |
 | `WebhookObjectTypeEnrichCompany`                 | enrich_company                                   |
+| `WebhookObjectTypeEnrichLocation`                | enrich_location                                  |
 | `WebhookObjectTypeStorageFile`                   | storage_file                                     |
 | `WebhookObjectTypeGenaiModel`                    | genai_model                                      |
 | `WebhookObjectTypeGenaiPrompt`                   | genai_prompt                                     |
+| `WebhookObjectTypeGenaiDecision`                 | genai_decision                                   |
 | `WebhookObjectTypeGenaiEmbedding`                | genai_embedding                                  |
 | `WebhookObjectTypeGenaiTask`                     | genai_task                                       |
 | `WebhookObjectTypeGenaiAgent`                    | genai_agent                                      |

@@ -37,7 +37,7 @@ func (e *GenaiAnswerType) IsExact() bool {
 type GenaiAnswer struct {
 	// 0-1: how certain the model is of the answer.
 	Confidence *float64 `json:"confidence,omitempty"`
-	// The id of the genai_prompt question that this answers.
+	// The id of the genai_decision question that this answers.
 	ID string `json:"id"`
 	// CHOICE/SCORE: the probability of every option or level.
 	Probabilities []GenaiAnswerProbability `json:"probabilities,omitempty"`

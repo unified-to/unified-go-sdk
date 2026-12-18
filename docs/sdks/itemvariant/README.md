@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("4f8aae9f-d589-4ade-a732-56687fbeeab1"),
+            ID: unifiedgosdk.Pointer("4337fc1c-f6c2-4a55-9660-ac9abd36593b"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -52,10 +52,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("a1bba876-55ac-4f14-941f-1808b9fbf5ab"),
+                    ID: unifiedgosdk.Pointer("832075de-04f5-4ef3-ab25-5ac7461afdce"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("f82fba62-404f-4881-a2d8-4da8afc1f128"),
+                            ID: unifiedgosdk.Pointer("7f47d74b-4650-41e9-8631-b68f46ec0bd4"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -76,7 +76,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("3597cb60-7106-49b2-9669-e3e76f7cfb73"),
+                    ID: unifiedgosdk.Pointer("b8000251-858f-4529-a3cc-513619f3f7e0"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -87,7 +87,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("d9c6cb7e-342d-429c-a9b5-f886a6071f6b"),
+                    ID: unifiedgosdk.Pointer("c803e35a-1283-44d3-ad18-841b62c00f35"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -95,7 +95,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("6bbd3e80-98bb-4d62-b29c-db6c8e81e1c4"),
+                    ID: unifiedgosdk.Pointer("bbbabe16-01b6-45b7-896f-a7c5b9ba3c6e"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -118,7 +118,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-28T05:51:30.869Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-29T02:45:05.148Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -293,7 +293,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("6c3229b6-caef-428a-9772-8cdd6b12ad05"),
+            ID: unifiedgosdk.Pointer("3cb70851-59b8-4bd6-9456-be1eb000966c"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -302,10 +302,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("5e04ac7b-5e0c-446e-9ab6-d6dc2ac17fa4"),
+                    ID: unifiedgosdk.Pointer("ceb634bf-5612-4384-be0c-925cab251893"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("727bdca9-0ea1-4501-b661-e83a8d61ccd4"),
+                            ID: unifiedgosdk.Pointer("79a55cea-adc9-42cb-85da-c62ea6f2c6d8"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -326,7 +326,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("98dc62d6-2235-4f4d-b188-a4d6f05ab24e"),
+                    ID: unifiedgosdk.Pointer("dd7bd0af-9117-4635-8ecd-4662323012b4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -337,7 +337,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("061aa105-c37f-40fe-ae23-c8ea32d89a22"),
+                    ID: unifiedgosdk.Pointer("ecf10f10-035f-4dca-9a80-737738944353"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -345,7 +345,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("8ab5c8d9-9a52-4c96-8617-950dbd96ff45"),
+                    ID: unifiedgosdk.Pointer("9c75a0c1-b239-4cc5-90bb-2064a6ed7916"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -368,7 +368,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-28T05:51:30.881Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-29T02:45:05.162Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -490,7 +490,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("6c3229b6-caef-428a-9772-8cdd6b12ad05"),
+            ID: unifiedgosdk.Pointer("3cb70851-59b8-4bd6-9456-be1eb000966c"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -499,10 +499,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("5e04ac7b-5e0c-446e-9ab6-d6dc2ac17fa4"),
+                    ID: unifiedgosdk.Pointer("ceb634bf-5612-4384-be0c-925cab251893"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("727bdca9-0ea1-4501-b661-e83a8d61ccd4"),
+                            ID: unifiedgosdk.Pointer("79a55cea-adc9-42cb-85da-c62ea6f2c6d8"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -523,7 +523,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("98dc62d6-2235-4f4d-b188-a4d6f05ab24e"),
+                    ID: unifiedgosdk.Pointer("dd7bd0af-9117-4635-8ecd-4662323012b4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -534,7 +534,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("061aa105-c37f-40fe-ae23-c8ea32d89a22"),
+                    ID: unifiedgosdk.Pointer("ecf10f10-035f-4dca-9a80-737738944353"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -542,7 +542,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("8ab5c8d9-9a52-4c96-8617-950dbd96ff45"),
+                    ID: unifiedgosdk.Pointer("9c75a0c1-b239-4cc5-90bb-2064a6ed7916"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -565,7 +565,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-28T05:51:30.881Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-29T02:45:05.162Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
