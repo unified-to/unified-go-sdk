@@ -31,7 +31,7 @@ func newPost(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreateSocialPost - Create a post
-// Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Returns the created SocialPost.
+// Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialPost.
 func (s *Post) CreateSocialPost(ctx context.Context, request operations.CreateSocialPostRequest, opts ...operations.Option) (*operations.CreateSocialPostResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Post) ListSocialPosts(ctx context.Context, request operations.ListSocia
 }
 
 // PatchSocialPost - Update a post
-// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Post) PatchSocialPost(ctx context.Context, request operations.PatchSocialPostRequest, opts ...operations.Option) (*operations.PatchSocialPostResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Post) RemoveSocialPost(ctx context.Context, request operations.RemoveSo
 }
 
 // UpdateSocialPost - Update a post
-// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Post) UpdateSocialPost(ctx context.Context, request operations.UpdateSocialPostRequest, opts ...operations.Option) (*operations.UpdateSocialPostResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

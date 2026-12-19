@@ -13,7 +13,7 @@
 
 ## CreateAccountingJournal
 
-Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Returns the created AccountingJournal.
+Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingJournal.
 
 ### Example Usage
 
@@ -44,16 +44,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("f2d00eba-edaa-48e8-8043-28d8d04a2569"),
+            ID: unifiedgosdk.Pointer("997cc0c9-b7a1-4496-9ede-2544db09b1f0"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-08T16:53:27.383Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-09T06:23:42.982Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-27T06:07:23.319Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-27T13:00:09.756Z"),
         },
         ConnectionID: "<id>",
     })
@@ -195,7 +195,7 @@ func main() {
 
 ## PatchAccountingJournal
 
-Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -226,16 +226,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("f7eb8b1b-8200-4fa8-8149-e49fa931bfd7"),
+            ID: unifiedgosdk.Pointer("20a36a17-b037-4576-bb51-f191eca474ae"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-08T16:53:27.390Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-09T06:23:42.989Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-27T06:07:23.322Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-27T13:00:09.760Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -324,7 +324,7 @@ func main() {
 
 ## UpdateAccountingJournal
 
-Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -355,16 +355,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("f7eb8b1b-8200-4fa8-8149-e49fa931bfd7"),
+            ID: unifiedgosdk.Pointer("20a36a17-b037-4576-bb51-f191eca474ae"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-08T16:53:27.390Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-09T06:23:42.989Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-27T06:07:23.322Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-27T13:00:09.760Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

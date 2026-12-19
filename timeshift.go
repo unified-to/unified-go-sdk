@@ -31,7 +31,7 @@ func newTimeshift(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // CreateHrisTimeshift - Create a timeshift
-// Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+// Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
 func (s *Timeshift) CreateHrisTimeshift(ctx context.Context, request operations.CreateHrisTimeshiftRequest, opts ...operations.Option) (*operations.CreateHrisTimeshiftResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Timeshift) ListHrisTimeshifts(ctx context.Context, request operations.L
 }
 
 // PatchHrisTimeshift - Update a timeshift
-// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Timeshift) PatchHrisTimeshift(ctx context.Context, request operations.PatchHrisTimeshiftRequest, opts ...operations.Option) (*operations.PatchHrisTimeshiftResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Timeshift) RemoveHrisTimeshift(ctx context.Context, request operations.
 }
 
 // UpdateHrisTimeshift - Update a timeshift
-// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Timeshift) UpdateHrisTimeshift(ctx context.Context, request operations.UpdateHrisTimeshiftRequest, opts ...operations.Option) (*operations.UpdateHrisTimeshiftResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

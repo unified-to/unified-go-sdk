@@ -31,7 +31,7 @@ func newKms(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateKmsComment - Create a comment
-// Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Returns the created KmsComment.
+// Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsComment.
 func (s *Kms) CreateKmsComment(ctx context.Context, request operations.CreateKmsCommentRequest, opts ...operations.Option) (*operations.CreateKmsCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Kms) CreateKmsComment(ctx context.Context, request operations.CreateKms
 }
 
 // CreateKmsPage - Create a page
-// Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Returns the created KmsPage.
+// Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsPage.
 func (s *Kms) CreateKmsPage(ctx context.Context, request operations.CreateKmsPageRequest, opts ...operations.Option) (*operations.CreateKmsPageResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Kms) CreateKmsPage(ctx context.Context, request operations.CreateKmsPag
 }
 
 // CreateKmsSpace - Create a space
-// Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Returns the created KmsSpace.
+// Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsSpace.
 func (s *Kms) CreateKmsSpace(ctx context.Context, request operations.CreateKmsSpaceRequest, opts ...operations.Option) (*operations.CreateKmsSpaceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1924,7 +1924,7 @@ func (s *Kms) ListKmsSpaces(ctx context.Context, request operations.ListKmsSpace
 }
 
 // PatchKmsComment - Update a comment
-// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Kms) PatchKmsComment(ctx context.Context, request operations.PatchKmsCommentRequest, opts ...operations.Option) (*operations.PatchKmsCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2139,7 +2139,7 @@ func (s *Kms) PatchKmsComment(ctx context.Context, request operations.PatchKmsCo
 }
 
 // PatchKmsPage - Update a page
-// Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+// Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Kms) PatchKmsPage(ctx context.Context, request operations.PatchKmsPageRequest, opts ...operations.Option) (*operations.PatchKmsPageResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2354,7 +2354,7 @@ func (s *Kms) PatchKmsPage(ctx context.Context, request operations.PatchKmsPageR
 }
 
 // PatchKmsSpace - Update a space
-// Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+// Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Kms) PatchKmsSpace(ctx context.Context, request operations.PatchKmsSpaceRequest, opts ...operations.Option) (*operations.PatchKmsSpaceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3130,7 +3130,7 @@ func (s *Kms) RemoveKmsSpace(ctx context.Context, request operations.RemoveKmsSp
 }
 
 // UpdateKmsComment - Update a comment
-// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Kms) UpdateKmsComment(ctx context.Context, request operations.UpdateKmsCommentRequest, opts ...operations.Option) (*operations.UpdateKmsCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3345,7 +3345,7 @@ func (s *Kms) UpdateKmsComment(ctx context.Context, request operations.UpdateKms
 }
 
 // UpdateKmsPage - Update a page
-// Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+// Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Kms) UpdateKmsPage(ctx context.Context, request operations.UpdateKmsPageRequest, opts ...operations.Option) (*operations.UpdateKmsPageResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3560,7 +3560,7 @@ func (s *Kms) UpdateKmsPage(ctx context.Context, request operations.UpdateKmsPag
 }
 
 // UpdateKmsSpace - Update a space
-// Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+// Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Kms) UpdateKmsSpace(ctx context.Context, request operations.UpdateKmsSpaceRequest, opts ...operations.Option) (*operations.UpdateKmsSpaceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

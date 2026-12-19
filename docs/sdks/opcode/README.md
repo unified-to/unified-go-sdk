@@ -12,7 +12,7 @@
 
 ## CreateDmsOpcode
 
-Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Returns the created DmsOpcode.
+Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsOpcode.
 
 ### Example Usage
 
@@ -45,7 +45,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Oil and filter change"),
             EstimatedHours: unifiedgosdk.Pointer[float64](3.2),
             FlatRateHours: unifiedgosdk.Pointer[float64](3.5),
-            ID: unifiedgosdk.Pointer("ac09728b-9327-44e9-810c-395cbb9ff69e"),
+            ID: unifiedgosdk.Pointer("4270a98b-e460-4d00-be8c-8679479e5069"),
             IsActive: unifiedgosdk.Pointer(true),
             LaborRateAmount: unifiedgosdk.Pointer[float64](216.0),
             Metadata: []shared.DmsMetadata{},
@@ -54,7 +54,7 @@ func main() {
             PayType: shared.DmsOpcodePayTypeCustomer.ToPointer(),
             SkillCode: unifiedgosdk.Pointer("A"),
             Type: shared.DmsOpcodeTypeLabor.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-11-06T12:56:52.157Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-11-06T16:17:04.616Z"),
         },
         ConnectionID: "<id>",
     })
@@ -196,7 +196,7 @@ func main() {
 
 ## PatchDmsOpcode
 
-Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -229,7 +229,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Oil and filter change"),
             EstimatedHours: unifiedgosdk.Pointer[float64](3.2),
             FlatRateHours: unifiedgosdk.Pointer[float64](3.5),
-            ID: unifiedgosdk.Pointer("d6df43e2-10e3-4b27-bc97-e034522ffa67"),
+            ID: unifiedgosdk.Pointer("5e20f17a-1434-40be-9187-cd02f63dbbd5"),
             IsActive: unifiedgosdk.Pointer(true),
             LaborRateAmount: unifiedgosdk.Pointer[float64](216.0),
             Metadata: []shared.DmsMetadata{},
@@ -238,7 +238,7 @@ func main() {
             PayType: shared.DmsOpcodePayTypeCustomer.ToPointer(),
             SkillCode: unifiedgosdk.Pointer("A"),
             Type: shared.DmsOpcodeTypeLabor.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-11-06T12:56:52.158Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-11-06T16:17:04.617Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -272,7 +272,7 @@ func main() {
 
 ## UpdateDmsOpcode
 
-Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -305,7 +305,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Oil and filter change"),
             EstimatedHours: unifiedgosdk.Pointer[float64](3.2),
             FlatRateHours: unifiedgosdk.Pointer[float64](3.5),
-            ID: unifiedgosdk.Pointer("d6df43e2-10e3-4b27-bc97-e034522ffa67"),
+            ID: unifiedgosdk.Pointer("5e20f17a-1434-40be-9187-cd02f63dbbd5"),
             IsActive: unifiedgosdk.Pointer(true),
             LaborRateAmount: unifiedgosdk.Pointer[float64](216.0),
             Metadata: []shared.DmsMetadata{},
@@ -314,7 +314,7 @@ func main() {
             PayType: shared.DmsOpcodePayTypeCustomer.ToPointer(),
             SkillCode: unifiedgosdk.Pointer("A"),
             Type: shared.DmsOpcodeTypeLabor.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-11-06T12:56:52.158Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-11-06T16:17:04.617Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

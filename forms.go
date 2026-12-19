@@ -31,7 +31,7 @@ func newForms(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateFormsForm - Create a form
-// Creates a FormsForm. Provide the unified FormsForm fields in the request body; they are mapped to the provider's API. Returns the created FormsForm.
+// Creates a FormsForm. Provide the unified FormsForm fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created FormsForm.
 func (s *Forms) CreateFormsForm(ctx context.Context, request operations.CreateFormsFormRequest, opts ...operations.Option) (*operations.CreateFormsFormResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1078,7 +1078,7 @@ func (s *Forms) ListFormsSubmissions(ctx context.Context, request operations.Lis
 }
 
 // PatchFormsForm - Update a form
-// Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body.
+// Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Forms) PatchFormsForm(ctx context.Context, request operations.PatchFormsFormRequest, opts ...operations.Option) (*operations.PatchFormsFormResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1480,7 +1480,7 @@ func (s *Forms) RemoveFormsForm(ctx context.Context, request operations.RemoveFo
 }
 
 // UpdateFormsForm - Update a form
-// Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body.
+// Updates the FormsForm identified by `id`. Provide the unified FormsForm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Forms) UpdateFormsForm(ctx context.Context, request operations.UpdateFormsFormRequest, opts ...operations.Option) (*operations.UpdateFormsFormResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

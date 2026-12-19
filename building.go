@@ -31,7 +31,7 @@ func newBuilding(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreatePropertyBuilding - Create a building
-// Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+// Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyBuilding.
 func (s *Building) CreatePropertyBuilding(ctx context.Context, request operations.CreatePropertyBuildingRequest, opts ...operations.Option) (*operations.CreatePropertyBuildingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Building) ListPropertyBuildings(ctx context.Context, request operations
 }
 
 // PatchPropertyBuilding - Update a building
-// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Building) PatchPropertyBuilding(ctx context.Context, request operations.PatchPropertyBuildingRequest, opts ...operations.Option) (*operations.PatchPropertyBuildingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Building) RemovePropertyBuilding(ctx context.Context, request operation
 }
 
 // UpdatePropertyBuilding - Update a building
-// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Building) UpdatePropertyBuilding(ctx context.Context, request operations.UpdatePropertyBuildingRequest, opts ...operations.Option) (*operations.UpdatePropertyBuildingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

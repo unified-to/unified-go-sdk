@@ -31,7 +31,7 @@ func newEarning(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateHrisEarning - Create an earning
-// Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+// Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
 func (s *Earning) CreateHrisEarning(ctx context.Context, request operations.CreateHrisEarningRequest, opts ...operations.Option) (*operations.CreateHrisEarningResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Earning) ListHrisEarnings(ctx context.Context, request operations.ListH
 }
 
 // PatchHrisEarning - Update an earning
-// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Earning) PatchHrisEarning(ctx context.Context, request operations.PatchHrisEarningRequest, opts ...operations.Option) (*operations.PatchHrisEarningResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Earning) RemoveHrisEarning(ctx context.Context, request operations.Remo
 }
 
 // UpdateHrisEarning - Update an earning
-// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Earning) UpdateHrisEarning(ctx context.Context, request operations.UpdateHrisEarningRequest, opts ...operations.Option) (*operations.UpdateHrisEarningResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

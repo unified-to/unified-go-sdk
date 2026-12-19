@@ -31,7 +31,7 @@ func newTicketing(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // CreateTicketingCategory - Create a category
-// Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Returns the created TicketingCategory.
+// Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCategory.
 func (s *Ticketing) CreateTicketingCategory(ctx context.Context, request operations.CreateTicketingCategoryRequest, opts ...operations.Option) (*operations.CreateTicketingCategoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Ticketing) CreateTicketingCategory(ctx context.Context, request operati
 }
 
 // CreateTicketingCustomer - Create a customer
-// Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Returns the created TicketingCustomer.
+// Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCustomer.
 func (s *Ticketing) CreateTicketingCustomer(ctx context.Context, request operations.CreateTicketingCustomerRequest, opts ...operations.Option) (*operations.CreateTicketingCustomerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Ticketing) CreateTicketingCustomer(ctx context.Context, request operati
 }
 
 // CreateTicketingNote - Create a note
-// Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Returns the created TicketingNote.
+// Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingNote.
 func (s *Ticketing) CreateTicketingNote(ctx context.Context, request operations.CreateTicketingNoteRequest, opts ...operations.Option) (*operations.CreateTicketingNoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Ticketing) CreateTicketingNote(ctx context.Context, request operations.
 }
 
 // CreateTicketingTicket - Create a ticket
-// Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Returns the created TicketingTicket.
+// Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingTicket.
 func (s *Ticketing) CreateTicketingTicket(ctx context.Context, request operations.CreateTicketingTicketRequest, opts ...operations.Option) (*operations.CreateTicketingTicketResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2555,7 +2555,7 @@ func (s *Ticketing) ListTicketingTickets(ctx context.Context, request operations
 }
 
 // PatchTicketingCategory - Update a category
-// Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+// Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) PatchTicketingCategory(ctx context.Context, request operations.PatchTicketingCategoryRequest, opts ...operations.Option) (*operations.PatchTicketingCategoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2770,7 +2770,7 @@ func (s *Ticketing) PatchTicketingCategory(ctx context.Context, request operatio
 }
 
 // PatchTicketingCustomer - Update a customer
-// Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+// Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) PatchTicketingCustomer(ctx context.Context, request operations.PatchTicketingCustomerRequest, opts ...operations.Option) (*operations.PatchTicketingCustomerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2985,7 +2985,7 @@ func (s *Ticketing) PatchTicketingCustomer(ctx context.Context, request operatio
 }
 
 // PatchTicketingNote - Update a note
-// Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+// Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) PatchTicketingNote(ctx context.Context, request operations.PatchTicketingNoteRequest, opts ...operations.Option) (*operations.PatchTicketingNoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3200,7 +3200,7 @@ func (s *Ticketing) PatchTicketingNote(ctx context.Context, request operations.P
 }
 
 // PatchTicketingTicket - Update a ticket
-// Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+// Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) PatchTicketingTicket(ctx context.Context, request operations.PatchTicketingTicketRequest, opts ...operations.Option) (*operations.PatchTicketingTicketResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4163,7 +4163,7 @@ func (s *Ticketing) RemoveTicketingTicket(ctx context.Context, request operation
 }
 
 // UpdateTicketingCategory - Update a category
-// Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+// Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) UpdateTicketingCategory(ctx context.Context, request operations.UpdateTicketingCategoryRequest, opts ...operations.Option) (*operations.UpdateTicketingCategoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4378,7 +4378,7 @@ func (s *Ticketing) UpdateTicketingCategory(ctx context.Context, request operati
 }
 
 // UpdateTicketingCustomer - Update a customer
-// Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+// Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) UpdateTicketingCustomer(ctx context.Context, request operations.UpdateTicketingCustomerRequest, opts ...operations.Option) (*operations.UpdateTicketingCustomerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4593,7 +4593,7 @@ func (s *Ticketing) UpdateTicketingCustomer(ctx context.Context, request operati
 }
 
 // UpdateTicketingNote - Update a note
-// Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+// Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) UpdateTicketingNote(ctx context.Context, request operations.UpdateTicketingNoteRequest, opts ...operations.Option) (*operations.UpdateTicketingNoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4808,7 +4808,7 @@ func (s *Ticketing) UpdateTicketingNote(ctx context.Context, request operations.
 }
 
 // UpdateTicketingTicket - Update a ticket
-// Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+// Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ticketing) UpdateTicketingTicket(ctx context.Context, request operations.UpdateTicketingTicketRequest, opts ...operations.Option) (*operations.UpdateTicketingTicketResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

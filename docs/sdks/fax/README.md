@@ -11,7 +11,7 @@
 
 ## CreateUcFax
 
-Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Returns the created UcFax.
+Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcFax.
 
 ### Example Usage
 
@@ -41,14 +41,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-25T13:37:51.431Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             FromTelephone: unifiedgosdk.Pointer("+15108540908"),
-            ID: unifiedgosdk.Pointer("83592aec-34b9-40e3-b832-207ed763f547"),
+            ID: unifiedgosdk.Pointer("72ee6a08-0eed-435c-a482-b0aecd5cff1d"),
             MediaURL: unifiedgosdk.Pointer("https://pitiful-stranger.net/"),
             Metadata: []shared.UcMetadata{},
             Pages: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.UcFaxStatusDelivered.ToPointer(),
             ToTelephone: unifiedgosdk.Pointer("+13999866972"),
             Type: shared.UcFaxTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-20T13:38:23.850Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-20T16:28:33.724Z"),
         },
         ConnectionID: "<id>",
     })

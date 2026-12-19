@@ -31,7 +31,7 @@ func newPrinting(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreatePrintingFile - Create a file
-// Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Returns the created PrintingFile.
+// Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingFile.
 func (s *Printing) CreatePrintingFile(ctx context.Context, request operations.CreatePrintingFileRequest, opts ...operations.Option) (*operations.CreatePrintingFileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Printing) CreatePrintingFile(ctx context.Context, request operations.Cr
 }
 
 // CreatePrintingOrder - Create an order
-// Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Returns the created PrintingOrder.
+// Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingOrder.
 func (s *Printing) CreatePrintingOrder(ctx context.Context, request operations.CreatePrintingOrderRequest, opts ...operations.Option) (*operations.CreatePrintingOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Printing) CreatePrintingOrder(ctx context.Context, request operations.C
 }
 
 // CreatePrintingQuote - Create a quote
-// Creates a PrintingQuote. Provide the unified PrintingQuote fields in the request body; they are mapped to the provider's API. Returns the created PrintingQuote.
+// Creates a PrintingQuote. Provide the unified PrintingQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingQuote.
 func (s *Printing) CreatePrintingQuote(ctx context.Context, request operations.CreatePrintingQuoteRequest, opts ...operations.Option) (*operations.CreatePrintingQuoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2340,7 +2340,7 @@ func (s *Printing) ListPrintingTemplates(ctx context.Context, request operations
 }
 
 // PatchPrintingOrder - Update an order
-// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Printing) PatchPrintingOrder(ctx context.Context, request operations.PatchPrintingOrderRequest, opts ...operations.Option) (*operations.PatchPrintingOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2742,7 +2742,7 @@ func (s *Printing) RemovePrintingOrder(ctx context.Context, request operations.R
 }
 
 // UpdatePrintingOrder - Update an order
-// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Printing) UpdatePrintingOrder(ctx context.Context, request operations.UpdatePrintingOrderRequest, opts ...operations.Option) (*operations.UpdatePrintingOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

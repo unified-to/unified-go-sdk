@@ -12,7 +12,7 @@
 
 ## CreateHealthcareObservation
 
-Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Returns the created HealthcareObservation.
+Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareObservation.
 
 ### Example Usage
 
@@ -70,15 +70,15 @@ func main() {
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2022-12-06T21:34:04.293Z"),
-            ID: unifiedgosdk.Pointer("07dc430c-6933-4981-b1dd-632eed7750cd"),
+            ID: unifiedgosdk.Pointer("4189e92c-37f0-436f-a984-524fcfd032d2"),
             Interpretation: shared.InterpretationCriticalHigh.ToPointer(),
-            IssuedAt: types.MustNewTimeFromString("2025-06-16T18:37:43.939Z"),
+            IssuedAt: types.MustNewTimeFromString("2025-06-17T09:50:28.290Z"),
             Metadata: []shared.HealthcareMetadata{},
             Name: unifiedgosdk.Pointer("Blood pressure panel"),
-            ObservedAt: types.MustNewTimeFromString("2025-02-20T22:40:45.948Z"),
+            ObservedAt: types.MustNewTimeFromString("2025-02-21T11:58:56.774Z"),
             Status: shared.HealthcareObservationStatusCorrected.ToPointer(),
             Type: shared.HealthcareObservationTypeVitalSigns.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-12T14:13:53.668Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-13T10:52:49.633Z"),
         },
         ConnectionID: "<id>",
     })

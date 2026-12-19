@@ -13,7 +13,7 @@
 
 ## CreateAccountingBankfeedaccount
 
-Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedaccount.
+Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedaccount.
 
 ### Example Usage
 
@@ -47,12 +47,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("0d78bab7-f72b-4928-98c5-6069c08acc67"),
+            ID: unifiedgosdk.Pointer("3752c9ec-9bd9-4b84-9de9-849b6574e83a"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-15T10:02:09.427Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-15T19:04:22.645Z"),
         },
         ConnectionID: "<id>",
     })
@@ -194,7 +194,7 @@ func main() {
 
 ## PatchAccountingBankfeedaccount
 
-Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -228,12 +228,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("c62d90ab-570b-4089-a8b4-a99caad1e19b"),
+            ID: unifiedgosdk.Pointer("619dccb9-7d0b-49bd-a75c-7686c377c335"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-15T10:02:09.430Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-15T19:04:22.647Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -322,7 +322,7 @@ func main() {
 
 ## UpdateAccountingBankfeedaccount
 
-Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -356,12 +356,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("c62d90ab-570b-4089-a8b4-a99caad1e19b"),
+            ID: unifiedgosdk.Pointer("619dccb9-7d0b-49bd-a75c-7686c377c335"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-15T10:02:09.430Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-15T19:04:22.647Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

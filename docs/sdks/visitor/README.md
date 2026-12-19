@@ -13,7 +13,7 @@
 
 ## CreateAnalyticsVisitor
 
-Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsVisitor.
+Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsVisitor.
 
 ### Example Usage
 
@@ -42,13 +42,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("8153fcb0-ca1e-4720-97c9-a4120fd48043"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-22T11:47:02.406Z"),
+            ID: unifiedgosdk.Pointer("a0b14b9d-11e4-4ed4-9773-ea6d15ae3f81"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-23T05:26:25.182Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-15T00:35:43.836Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T19:58:49.144Z"),
         },
         ConnectionID: "<id>",
     })
@@ -190,7 +190,7 @@ func main() {
 
 ## PatchAnalyticsVisitor
 
-Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -219,13 +219,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("41c13775-e324-4368-90ac-e0d3018483a1"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-22T11:47:02.413Z"),
+            ID: unifiedgosdk.Pointer("e3308552-9b64-4d81-b6b4-43e5da1fe540"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-23T05:26:25.188Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-15T00:35:43.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T19:58:49.151Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -314,7 +314,7 @@ func main() {
 
 ## UpdateAnalyticsVisitor
 
-Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -343,13 +343,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("41c13775-e324-4368-90ac-e0d3018483a1"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-22T11:47:02.413Z"),
+            ID: unifiedgosdk.Pointer("e3308552-9b64-4d81-b6b4-43e5da1fe540"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-23T05:26:25.188Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-15T00:35:43.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T19:58:49.151Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

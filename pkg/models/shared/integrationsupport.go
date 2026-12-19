@@ -322,6 +322,38 @@ func (e *NativeWebhookVisitorID) IsExact() bool {
 	return false
 }
 
+type SearchCountry string
+
+const (
+	SearchCountrySupportedRequired SearchCountry = "supported-required"
+	SearchCountrySupported         SearchCountry = "supported"
+	SearchCountryNotSupported      SearchCountry = "not-supported"
+)
+
+func (e SearchCountry) ToPointer() *SearchCountry {
+	return &e
+}
+
+// SearchCountryValues returns every known SearchCountry value in schema order.
+func SearchCountryValues() []SearchCountry {
+	return []SearchCountry{
+		SearchCountrySupportedRequired,
+		SearchCountrySupported,
+		SearchCountryNotSupported,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SearchCountry) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "supported-required", "supported", "not-supported":
+			return true
+		}
+	}
+	return false
+}
+
 type SearchDomain string
 
 const (
@@ -3369,6 +3401,7 @@ type IntegrationSupport struct {
 	OutboundFields            map[string]string          `json:"outbound_fields,omitempty"`
 	// objects that we map from in the integration
 	RawObjects                      []string                                 `json:"raw_objects"`
+	SearchCountry                   *SearchCountry                           `json:"search_country,omitempty"`
 	SearchDomain                    *SearchDomain                            `json:"search_domain,omitempty"`
 	SearchEmail                     *SearchEmail                             `json:"search_email,omitempty"`
 	SearchID                        *SearchID                                `json:"search_id,omitempty"`
@@ -4609,6 +4642,13 @@ func (i *IntegrationSupport) GetRawObjects() []string {
 		return []string{}
 	}
 	return i.RawObjects
+}
+
+func (i *IntegrationSupport) GetSearchCountry() *SearchCountry {
+	if i == nil {
+		return nil
+	}
+	return i.SearchCountry
 }
 
 func (i *IntegrationSupport) GetSearchDomain() *SearchDomain {

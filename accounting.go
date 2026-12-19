@@ -31,7 +31,7 @@ func newAccounting(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateAccountingAccount - Create an account
-// Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingAccount.
+// Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingAccount.
 func (s *Accounting) CreateAccountingAccount(ctx context.Context, request operations.CreateAccountingAccountRequest, opts ...operations.Option) (*operations.CreateAccountingAccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Accounting) CreateAccountingAccount(ctx context.Context, request operat
 }
 
 // CreateAccountingBankfeedaccount - Create a bankfeedaccount
-// Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedaccount.
+// Creates a AccountingBankfeedaccount. Provide the unified AccountingBankfeedaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedaccount.
 func (s *Accounting) CreateAccountingBankfeedaccount(ctx context.Context, request operations.CreateAccountingBankfeedaccountRequest, opts ...operations.Option) (*operations.CreateAccountingBankfeedaccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Accounting) CreateAccountingBankfeedaccount(ctx context.Context, reques
 }
 
 // CreateAccountingBankfeedtransaction - Create a bankfeedtransaction
-// Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedtransaction.
+// Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedtransaction.
 func (s *Accounting) CreateAccountingBankfeedtransaction(ctx context.Context, request operations.CreateAccountingBankfeedtransactionRequest, opts ...operations.Option) (*operations.CreateAccountingBankfeedtransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Accounting) CreateAccountingBankfeedtransaction(ctx context.Context, re
 }
 
 // CreateAccountingBill - Create a bill
-// Creates a AccountingBill. Provide the unified AccountingBill fields in the request body; they are mapped to the provider's API. Returns the created AccountingBill.
+// Creates a AccountingBill. Provide the unified AccountingBill fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBill.
 func (s *Accounting) CreateAccountingBill(ctx context.Context, request operations.CreateAccountingBillRequest, opts ...operations.Option) (*operations.CreateAccountingBillResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Accounting) CreateAccountingBill(ctx context.Context, request operation
 }
 
 // CreateAccountingCategory - Create a category
-// Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Returns the created AccountingCategory.
+// Creates a AccountingCategory. Provide the unified AccountingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCategory.
 func (s *Accounting) CreateAccountingCategory(ctx context.Context, request operations.CreateAccountingCategoryRequest, opts ...operations.Option) (*operations.CreateAccountingCategoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Accounting) CreateAccountingCategory(ctx context.Context, request opera
 }
 
 // CreateAccountingContact - Create a contact
-// Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Returns the created AccountingContact.
+// Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingContact.
 func (s *Accounting) CreateAccountingContact(ctx context.Context, request operations.CreateAccountingContactRequest, opts ...operations.Option) (*operations.CreateAccountingContactResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Accounting) CreateAccountingContact(ctx context.Context, request operat
 }
 
 // CreateAccountingCreditmemo - Create a creditmemo
-// Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Returns the created AccountingCreditmemo.
+// Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCreditmemo.
 func (s *Accounting) CreateAccountingCreditmemo(ctx context.Context, request operations.CreateAccountingCreditmemoRequest, opts ...operations.Option) (*operations.CreateAccountingCreditmemoResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1536,7 +1536,7 @@ func (s *Accounting) CreateAccountingCreditmemo(ctx context.Context, request ope
 }
 
 // CreateAccountingExpense - Create an expense
-// Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpense.
+// Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpense.
 func (s *Accounting) CreateAccountingExpense(ctx context.Context, request operations.CreateAccountingExpenseRequest, opts ...operations.Option) (*operations.CreateAccountingExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1751,7 +1751,7 @@ func (s *Accounting) CreateAccountingExpense(ctx context.Context, request operat
 }
 
 // CreateAccountingExpensereport - Create an expensereport
-// Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpensereport.
+// Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpensereport.
 func (s *Accounting) CreateAccountingExpensereport(ctx context.Context, request operations.CreateAccountingExpensereportRequest, opts ...operations.Option) (*operations.CreateAccountingExpensereportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1966,7 +1966,7 @@ func (s *Accounting) CreateAccountingExpensereport(ctx context.Context, request 
 }
 
 // CreateAccountingInvoice - Create an invoice
-// Creates a AccountingInvoice. Provide the unified AccountingInvoice fields in the request body; they are mapped to the provider's API. Returns the created AccountingInvoice.
+// Creates a AccountingInvoice. Provide the unified AccountingInvoice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingInvoice.
 func (s *Accounting) CreateAccountingInvoice(ctx context.Context, request operations.CreateAccountingInvoiceRequest, opts ...operations.Option) (*operations.CreateAccountingInvoiceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2181,7 +2181,7 @@ func (s *Accounting) CreateAccountingInvoice(ctx context.Context, request operat
 }
 
 // CreateAccountingJournal - Create a journal
-// Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Returns the created AccountingJournal.
+// Creates a AccountingJournal. Provide the unified AccountingJournal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingJournal.
 func (s *Accounting) CreateAccountingJournal(ctx context.Context, request operations.CreateAccountingJournalRequest, opts ...operations.Option) (*operations.CreateAccountingJournalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2396,7 +2396,7 @@ func (s *Accounting) CreateAccountingJournal(ctx context.Context, request operat
 }
 
 // CreateAccountingOrder - Create an order
-// Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Returns the created AccountingOrder.
+// Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingOrder.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Accounting) CreateAccountingOrder(ctx context.Context, request operations.CreateAccountingOrderRequest, opts ...operations.Option) (*operations.CreateAccountingOrderResponse, error) {
@@ -2613,7 +2613,7 @@ func (s *Accounting) CreateAccountingOrder(ctx context.Context, request operatio
 }
 
 // CreateAccountingPaymentterm - Create a paymentterm
-// Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Returns the created AccountingPaymentterm.
+// Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingPaymentterm.
 func (s *Accounting) CreateAccountingPaymentterm(ctx context.Context, request operations.CreateAccountingPaymenttermRequest, opts ...operations.Option) (*operations.CreateAccountingPaymenttermResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2828,7 +2828,7 @@ func (s *Accounting) CreateAccountingPaymentterm(ctx context.Context, request op
 }
 
 // CreateAccountingProject - Create a project
-// Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Returns the created AccountingProject.
+// Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingProject.
 func (s *Accounting) CreateAccountingProject(ctx context.Context, request operations.CreateAccountingProjectRequest, opts ...operations.Option) (*operations.CreateAccountingProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3043,7 +3043,7 @@ func (s *Accounting) CreateAccountingProject(ctx context.Context, request operat
 }
 
 // CreateAccountingPurchaseorder - Create a purchaseorder
-// Creates a AccountingPurchaseorder. Provide the unified AccountingPurchaseorder fields in the request body; they are mapped to the provider's API. Returns the created AccountingPurchaseorder.
+// Creates a AccountingPurchaseorder. Provide the unified AccountingPurchaseorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingPurchaseorder.
 func (s *Accounting) CreateAccountingPurchaseorder(ctx context.Context, request operations.CreateAccountingPurchaseorderRequest, opts ...operations.Option) (*operations.CreateAccountingPurchaseorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3258,7 +3258,7 @@ func (s *Accounting) CreateAccountingPurchaseorder(ctx context.Context, request 
 }
 
 // CreateAccountingQuote - Create a quote
-// Creates a AccountingQuote. Provide the unified AccountingQuote fields in the request body; they are mapped to the provider's API. Returns the created AccountingQuote.
+// Creates a AccountingQuote. Provide the unified AccountingQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingQuote.
 func (s *Accounting) CreateAccountingQuote(ctx context.Context, request operations.CreateAccountingQuoteRequest, opts ...operations.Option) (*operations.CreateAccountingQuoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3473,7 +3473,7 @@ func (s *Accounting) CreateAccountingQuote(ctx context.Context, request operatio
 }
 
 // CreateAccountingSalesorder - Create a salesorder
-// Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Returns the created AccountingSalesorder.
+// Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingSalesorder.
 func (s *Accounting) CreateAccountingSalesorder(ctx context.Context, request operations.CreateAccountingSalesorderRequest, opts ...operations.Option) (*operations.CreateAccountingSalesorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3688,7 +3688,7 @@ func (s *Accounting) CreateAccountingSalesorder(ctx context.Context, request ope
 }
 
 // CreateAccountingTaxrate - Create a taxrate
-// Creates a AccountingTaxrate. Provide the unified AccountingTaxrate fields in the request body; they are mapped to the provider's API. Returns the created AccountingTaxrate.
+// Creates a AccountingTaxrate. Provide the unified AccountingTaxrate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTaxrate.
 func (s *Accounting) CreateAccountingTaxrate(ctx context.Context, request operations.CreateAccountingTaxrateRequest, opts ...operations.Option) (*operations.CreateAccountingTaxrateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3903,7 +3903,7 @@ func (s *Accounting) CreateAccountingTaxrate(ctx context.Context, request operat
 }
 
 // CreateAccountingTransaction - Create a transaction
-// Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingTransaction.
+// Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTransaction.
 func (s *Accounting) CreateAccountingTransaction(ctx context.Context, request operations.CreateAccountingTransactionRequest, opts ...operations.Option) (*operations.CreateAccountingTransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4118,7 +4118,7 @@ func (s *Accounting) CreateAccountingTransaction(ctx context.Context, request op
 }
 
 // CreateAccountingVendorcredit - Create a vendorcredit
-// Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Returns the created AccountingVendorcredit.
+// Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingVendorcredit.
 func (s *Accounting) CreateAccountingVendorcredit(ctx context.Context, request operations.CreateAccountingVendorcreditRequest, opts ...operations.Option) (*operations.CreateAccountingVendorcreditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16401,7 +16401,7 @@ func (s *Accounting) ListAccountingVendorcredits(ctx context.Context, request op
 }
 
 // PatchAccountingAccount - Update an account
-// Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+// Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingAccount(ctx context.Context, request operations.PatchAccountingAccountRequest, opts ...operations.Option) (*operations.PatchAccountingAccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16616,7 +16616,7 @@ func (s *Accounting) PatchAccountingAccount(ctx context.Context, request operati
 }
 
 // PatchAccountingBankfeedaccount - Update a bankfeedaccount
-// Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+// Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingBankfeedaccount(ctx context.Context, request operations.PatchAccountingBankfeedaccountRequest, opts ...operations.Option) (*operations.PatchAccountingBankfeedaccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16831,7 +16831,7 @@ func (s *Accounting) PatchAccountingBankfeedaccount(ctx context.Context, request
 }
 
 // PatchAccountingBankfeedtransaction - Update a bankfeedtransaction
-// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingBankfeedtransaction(ctx context.Context, request operations.PatchAccountingBankfeedtransactionRequest, opts ...operations.Option) (*operations.PatchAccountingBankfeedtransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17046,7 +17046,7 @@ func (s *Accounting) PatchAccountingBankfeedtransaction(ctx context.Context, req
 }
 
 // PatchAccountingBill - Update a bill
-// Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body.
+// Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingBill(ctx context.Context, request operations.PatchAccountingBillRequest, opts ...operations.Option) (*operations.PatchAccountingBillResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17261,7 +17261,7 @@ func (s *Accounting) PatchAccountingBill(ctx context.Context, request operations
 }
 
 // PatchAccountingCategory - Update a category
-// Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body.
+// Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingCategory(ctx context.Context, request operations.PatchAccountingCategoryRequest, opts ...operations.Option) (*operations.PatchAccountingCategoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17476,7 +17476,7 @@ func (s *Accounting) PatchAccountingCategory(ctx context.Context, request operat
 }
 
 // PatchAccountingContact - Update a contact
-// Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+// Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingContact(ctx context.Context, request operations.PatchAccountingContactRequest, opts ...operations.Option) (*operations.PatchAccountingContactResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17691,7 +17691,7 @@ func (s *Accounting) PatchAccountingContact(ctx context.Context, request operati
 }
 
 // PatchAccountingCreditmemo - Update a creditmemo
-// Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+// Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingCreditmemo(ctx context.Context, request operations.PatchAccountingCreditmemoRequest, opts ...operations.Option) (*operations.PatchAccountingCreditmemoResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17906,7 +17906,7 @@ func (s *Accounting) PatchAccountingCreditmemo(ctx context.Context, request oper
 }
 
 // PatchAccountingExpense - Update an expense
-// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingExpense(ctx context.Context, request operations.PatchAccountingExpenseRequest, opts ...operations.Option) (*operations.PatchAccountingExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18121,7 +18121,7 @@ func (s *Accounting) PatchAccountingExpense(ctx context.Context, request operati
 }
 
 // PatchAccountingExpensereport - Update an expensereport
-// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingExpensereport(ctx context.Context, request operations.PatchAccountingExpensereportRequest, opts ...operations.Option) (*operations.PatchAccountingExpensereportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18336,7 +18336,7 @@ func (s *Accounting) PatchAccountingExpensereport(ctx context.Context, request o
 }
 
 // PatchAccountingInvoice - Update an invoice
-// Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body.
+// Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingInvoice(ctx context.Context, request operations.PatchAccountingInvoiceRequest, opts ...operations.Option) (*operations.PatchAccountingInvoiceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18551,7 +18551,7 @@ func (s *Accounting) PatchAccountingInvoice(ctx context.Context, request operati
 }
 
 // PatchAccountingJournal - Update a journal
-// Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+// Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingJournal(ctx context.Context, request operations.PatchAccountingJournalRequest, opts ...operations.Option) (*operations.PatchAccountingJournalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18766,7 +18766,7 @@ func (s *Accounting) PatchAccountingJournal(ctx context.Context, request operati
 }
 
 // PatchAccountingOrder - Update an order
-// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Accounting) PatchAccountingOrder(ctx context.Context, request operations.PatchAccountingOrderRequest, opts ...operations.Option) (*operations.PatchAccountingOrderResponse, error) {
@@ -18983,7 +18983,7 @@ func (s *Accounting) PatchAccountingOrder(ctx context.Context, request operation
 }
 
 // PatchAccountingPaymentterm - Update a paymentterm
-// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingPaymentterm(ctx context.Context, request operations.PatchAccountingPaymenttermRequest, opts ...operations.Option) (*operations.PatchAccountingPaymenttermResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19198,7 +19198,7 @@ func (s *Accounting) PatchAccountingPaymentterm(ctx context.Context, request ope
 }
 
 // PatchAccountingProject - Update a project
-// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingProject(ctx context.Context, request operations.PatchAccountingProjectRequest, opts ...operations.Option) (*operations.PatchAccountingProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19413,7 +19413,7 @@ func (s *Accounting) PatchAccountingProject(ctx context.Context, request operati
 }
 
 // PatchAccountingPurchaseorder - Update a purchaseorder
-// Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body.
+// Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingPurchaseorder(ctx context.Context, request operations.PatchAccountingPurchaseorderRequest, opts ...operations.Option) (*operations.PatchAccountingPurchaseorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19628,7 +19628,7 @@ func (s *Accounting) PatchAccountingPurchaseorder(ctx context.Context, request o
 }
 
 // PatchAccountingQuote - Update a quote
-// Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body.
+// Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingQuote(ctx context.Context, request operations.PatchAccountingQuoteRequest, opts ...operations.Option) (*operations.PatchAccountingQuoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19843,7 +19843,7 @@ func (s *Accounting) PatchAccountingQuote(ctx context.Context, request operation
 }
 
 // PatchAccountingSalesorder - Update a salesorder
-// Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+// Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingSalesorder(ctx context.Context, request operations.PatchAccountingSalesorderRequest, opts ...operations.Option) (*operations.PatchAccountingSalesorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -20058,7 +20058,7 @@ func (s *Accounting) PatchAccountingSalesorder(ctx context.Context, request oper
 }
 
 // PatchAccountingTaxrate - Update a taxrate
-// Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body.
+// Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingTaxrate(ctx context.Context, request operations.PatchAccountingTaxrateRequest, opts ...operations.Option) (*operations.PatchAccountingTaxrateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -20273,7 +20273,7 @@ func (s *Accounting) PatchAccountingTaxrate(ctx context.Context, request operati
 }
 
 // PatchAccountingTransaction - Update a transaction
-// Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+// Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingTransaction(ctx context.Context, request operations.PatchAccountingTransactionRequest, opts ...operations.Option) (*operations.PatchAccountingTransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -20488,7 +20488,7 @@ func (s *Accounting) PatchAccountingTransaction(ctx context.Context, request ope
 }
 
 // PatchAccountingVendorcredit - Update a vendorcredit
-// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) PatchAccountingVendorcredit(ctx context.Context, request operations.PatchAccountingVendorcreditRequest, opts ...operations.Option) (*operations.PatchAccountingVendorcreditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -24445,7 +24445,7 @@ func (s *Accounting) RemoveAccountingVendorcredit(ctx context.Context, request o
 }
 
 // UpdateAccountingAccount - Update an account
-// Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+// Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingAccount(ctx context.Context, request operations.UpdateAccountingAccountRequest, opts ...operations.Option) (*operations.UpdateAccountingAccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -24660,7 +24660,7 @@ func (s *Accounting) UpdateAccountingAccount(ctx context.Context, request operat
 }
 
 // UpdateAccountingBankfeedaccount - Update a bankfeedaccount
-// Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body.
+// Updates the AccountingBankfeedaccount identified by `id`. Provide the unified AccountingBankfeedaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingBankfeedaccount(ctx context.Context, request operations.UpdateAccountingBankfeedaccountRequest, opts ...operations.Option) (*operations.UpdateAccountingBankfeedaccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -24875,7 +24875,7 @@ func (s *Accounting) UpdateAccountingBankfeedaccount(ctx context.Context, reques
 }
 
 // UpdateAccountingBankfeedtransaction - Update a bankfeedtransaction
-// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingBankfeedtransaction(ctx context.Context, request operations.UpdateAccountingBankfeedtransactionRequest, opts ...operations.Option) (*operations.UpdateAccountingBankfeedtransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -25090,7 +25090,7 @@ func (s *Accounting) UpdateAccountingBankfeedtransaction(ctx context.Context, re
 }
 
 // UpdateAccountingBill - Update a bill
-// Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body.
+// Updates the AccountingBill identified by `id`. Provide the unified AccountingBill fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingBill(ctx context.Context, request operations.UpdateAccountingBillRequest, opts ...operations.Option) (*operations.UpdateAccountingBillResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -25305,7 +25305,7 @@ func (s *Accounting) UpdateAccountingBill(ctx context.Context, request operation
 }
 
 // UpdateAccountingCategory - Update a category
-// Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body.
+// Updates the AccountingCategory identified by `id`. Provide the unified AccountingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingCategory(ctx context.Context, request operations.UpdateAccountingCategoryRequest, opts ...operations.Option) (*operations.UpdateAccountingCategoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -25520,7 +25520,7 @@ func (s *Accounting) UpdateAccountingCategory(ctx context.Context, request opera
 }
 
 // UpdateAccountingContact - Update a contact
-// Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+// Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingContact(ctx context.Context, request operations.UpdateAccountingContactRequest, opts ...operations.Option) (*operations.UpdateAccountingContactResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -25735,7 +25735,7 @@ func (s *Accounting) UpdateAccountingContact(ctx context.Context, request operat
 }
 
 // UpdateAccountingCreditmemo - Update a creditmemo
-// Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+// Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingCreditmemo(ctx context.Context, request operations.UpdateAccountingCreditmemoRequest, opts ...operations.Option) (*operations.UpdateAccountingCreditmemoResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -25950,7 +25950,7 @@ func (s *Accounting) UpdateAccountingCreditmemo(ctx context.Context, request ope
 }
 
 // UpdateAccountingExpense - Update an expense
-// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingExpense(ctx context.Context, request operations.UpdateAccountingExpenseRequest, opts ...operations.Option) (*operations.UpdateAccountingExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -26165,7 +26165,7 @@ func (s *Accounting) UpdateAccountingExpense(ctx context.Context, request operat
 }
 
 // UpdateAccountingExpensereport - Update an expensereport
-// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingExpensereport(ctx context.Context, request operations.UpdateAccountingExpensereportRequest, opts ...operations.Option) (*operations.UpdateAccountingExpensereportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -26380,7 +26380,7 @@ func (s *Accounting) UpdateAccountingExpensereport(ctx context.Context, request 
 }
 
 // UpdateAccountingInvoice - Update an invoice
-// Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body.
+// Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingInvoice(ctx context.Context, request operations.UpdateAccountingInvoiceRequest, opts ...operations.Option) (*operations.UpdateAccountingInvoiceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -26595,7 +26595,7 @@ func (s *Accounting) UpdateAccountingInvoice(ctx context.Context, request operat
 }
 
 // UpdateAccountingJournal - Update a journal
-// Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body.
+// Updates the AccountingJournal identified by `id`. Provide the unified AccountingJournal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingJournal(ctx context.Context, request operations.UpdateAccountingJournalRequest, opts ...operations.Option) (*operations.UpdateAccountingJournalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -26810,7 +26810,7 @@ func (s *Accounting) UpdateAccountingJournal(ctx context.Context, request operat
 }
 
 // UpdateAccountingOrder - Update an order
-// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Accounting) UpdateAccountingOrder(ctx context.Context, request operations.UpdateAccountingOrderRequest, opts ...operations.Option) (*operations.UpdateAccountingOrderResponse, error) {
@@ -27027,7 +27027,7 @@ func (s *Accounting) UpdateAccountingOrder(ctx context.Context, request operatio
 }
 
 // UpdateAccountingPaymentterm - Update a paymentterm
-// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingPaymentterm(ctx context.Context, request operations.UpdateAccountingPaymenttermRequest, opts ...operations.Option) (*operations.UpdateAccountingPaymenttermResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -27242,7 +27242,7 @@ func (s *Accounting) UpdateAccountingPaymentterm(ctx context.Context, request op
 }
 
 // UpdateAccountingProject - Update a project
-// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingProject(ctx context.Context, request operations.UpdateAccountingProjectRequest, opts ...operations.Option) (*operations.UpdateAccountingProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -27457,7 +27457,7 @@ func (s *Accounting) UpdateAccountingProject(ctx context.Context, request operat
 }
 
 // UpdateAccountingPurchaseorder - Update a purchaseorder
-// Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body.
+// Updates the AccountingPurchaseorder identified by `id`. Provide the unified AccountingPurchaseorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingPurchaseorder(ctx context.Context, request operations.UpdateAccountingPurchaseorderRequest, opts ...operations.Option) (*operations.UpdateAccountingPurchaseorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -27672,7 +27672,7 @@ func (s *Accounting) UpdateAccountingPurchaseorder(ctx context.Context, request 
 }
 
 // UpdateAccountingQuote - Update a quote
-// Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body.
+// Updates the AccountingQuote identified by `id`. Provide the unified AccountingQuote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingQuote(ctx context.Context, request operations.UpdateAccountingQuoteRequest, opts ...operations.Option) (*operations.UpdateAccountingQuoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -27887,7 +27887,7 @@ func (s *Accounting) UpdateAccountingQuote(ctx context.Context, request operatio
 }
 
 // UpdateAccountingSalesorder - Update a salesorder
-// Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+// Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingSalesorder(ctx context.Context, request operations.UpdateAccountingSalesorderRequest, opts ...operations.Option) (*operations.UpdateAccountingSalesorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -28102,7 +28102,7 @@ func (s *Accounting) UpdateAccountingSalesorder(ctx context.Context, request ope
 }
 
 // UpdateAccountingTaxrate - Update a taxrate
-// Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body.
+// Updates the AccountingTaxrate identified by `id`. Provide the unified AccountingTaxrate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingTaxrate(ctx context.Context, request operations.UpdateAccountingTaxrateRequest, opts ...operations.Option) (*operations.UpdateAccountingTaxrateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -28317,7 +28317,7 @@ func (s *Accounting) UpdateAccountingTaxrate(ctx context.Context, request operat
 }
 
 // UpdateAccountingTransaction - Update a transaction
-// Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+// Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingTransaction(ctx context.Context, request operations.UpdateAccountingTransactionRequest, opts ...operations.Option) (*operations.UpdateAccountingTransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -28532,7 +28532,7 @@ func (s *Accounting) UpdateAccountingTransaction(ctx context.Context, request op
 }
 
 // UpdateAccountingVendorcredit - Update a vendorcredit
-// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Accounting) UpdateAccountingVendorcredit(ctx context.Context, request operations.UpdateAccountingVendorcreditRequest, opts ...operations.Option) (*operations.UpdateAccountingVendorcreditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

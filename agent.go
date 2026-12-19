@@ -31,7 +31,7 @@ func newAgent(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateGenaiAgent - Create an agent
-// Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Returns the created GenaiAgent.
+// Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiAgent.
 func (s *Agent) CreateGenaiAgent(ctx context.Context, request operations.CreateGenaiAgentRequest, opts ...operations.Option) (*operations.CreateGenaiAgentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Agent) ListGenaiAgents(ctx context.Context, request operations.ListGena
 }
 
 // PatchGenaiAgent - Update an agent
-// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Agent) PatchGenaiAgent(ctx context.Context, request operations.PatchGenaiAgentRequest, opts ...operations.Option) (*operations.PatchGenaiAgentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Agent) RemoveGenaiAgent(ctx context.Context, request operations.RemoveG
 }
 
 // UpdateGenaiAgent - Update an agent
-// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Agent) UpdateGenaiAgent(ctx context.Context, request operations.UpdateGenaiAgentRequest, opts ...operations.Option) (*operations.UpdateGenaiAgentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

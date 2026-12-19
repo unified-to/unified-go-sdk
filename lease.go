@@ -31,7 +31,7 @@ func newLease(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreatePropertyLease - Create a lease
-// Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+// Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
 func (s *Lease) CreatePropertyLease(ctx context.Context, request operations.CreatePropertyLeaseRequest, opts ...operations.Option) (*operations.CreatePropertyLeaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Lease) ListPropertyLeases(ctx context.Context, request operations.ListP
 }
 
 // PatchPropertyLease - Update a lease
-// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lease) PatchPropertyLease(ctx context.Context, request operations.PatchPropertyLeaseRequest, opts ...operations.Option) (*operations.PatchPropertyLeaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Lease) RemovePropertyLease(ctx context.Context, request operations.Remo
 }
 
 // UpdatePropertyLease - Update a lease
-// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lease) UpdatePropertyLease(ctx context.Context, request operations.UpdatePropertyLeaseRequest, opts ...operations.Option) (*operations.UpdatePropertyLeaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

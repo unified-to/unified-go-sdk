@@ -31,7 +31,7 @@ func newAts(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateAtsActivity - Create an activity
-// Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Returns the created AtsActivity.
+// Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsActivity.
 func (s *Ats) CreateAtsActivity(ctx context.Context, request operations.CreateAtsActivityRequest, opts ...operations.Option) (*operations.CreateAtsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Ats) CreateAtsActivity(ctx context.Context, request operations.CreateAt
 }
 
 // CreateAtsApplication - Create an application
-// Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Returns the created AtsApplication.
+// Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsApplication.
 func (s *Ats) CreateAtsApplication(ctx context.Context, request operations.CreateAtsApplicationRequest, opts ...operations.Option) (*operations.CreateAtsApplicationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Ats) CreateAtsApplication(ctx context.Context, request operations.Creat
 }
 
 // CreateAtsCandidate - Create a candidate
-// Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Returns the created AtsCandidate.
+// Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCandidate.
 func (s *Ats) CreateAtsCandidate(ctx context.Context, request operations.CreateAtsCandidateRequest, opts ...operations.Option) (*operations.CreateAtsCandidateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Ats) CreateAtsCandidate(ctx context.Context, request operations.CreateA
 }
 
 // CreateAtsCompany - Create a company
-// Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Returns the created AtsCompany.
+// Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCompany.
 func (s *Ats) CreateAtsCompany(ctx context.Context, request operations.CreateAtsCompanyRequest, opts ...operations.Option) (*operations.CreateAtsCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Ats) CreateAtsCompany(ctx context.Context, request operations.CreateAts
 }
 
 // CreateAtsDocument - Create a document
-// Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Returns the created AtsDocument.
+// Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsDocument.
 func (s *Ats) CreateAtsDocument(ctx context.Context, request operations.CreateAtsDocumentRequest, opts ...operations.Option) (*operations.CreateAtsDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Ats) CreateAtsDocument(ctx context.Context, request operations.CreateAt
 }
 
 // CreateAtsInterview - Create an interview
-// Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Returns the created AtsInterview.
+// Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsInterview.
 func (s *Ats) CreateAtsInterview(ctx context.Context, request operations.CreateAtsInterviewRequest, opts ...operations.Option) (*operations.CreateAtsInterviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Ats) CreateAtsInterview(ctx context.Context, request operations.CreateA
 }
 
 // CreateAtsJob - Create a job
-// Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Returns the created AtsJob.
+// Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsJob.
 func (s *Ats) CreateAtsJob(ctx context.Context, request operations.CreateAtsJobRequest, opts ...operations.Option) (*operations.CreateAtsJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1536,7 +1536,7 @@ func (s *Ats) CreateAtsJob(ctx context.Context, request operations.CreateAtsJobR
 }
 
 // CreateAtsScorecard - Create a scorecard
-// Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Returns the created AtsScorecard.
+// Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsScorecard.
 func (s *Ats) CreateAtsScorecard(ctx context.Context, request operations.CreateAtsScorecardRequest, opts ...operations.Option) (*operations.CreateAtsScorecardResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5495,7 +5495,7 @@ func (s *Ats) ListAtsScorecards(ctx context.Context, request operations.ListAtsS
 }
 
 // PatchAtsActivity - Update an activity
-// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsActivity(ctx context.Context, request operations.PatchAtsActivityRequest, opts ...operations.Option) (*operations.PatchAtsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5710,7 +5710,7 @@ func (s *Ats) PatchAtsActivity(ctx context.Context, request operations.PatchAtsA
 }
 
 // PatchAtsApplication - Update an application
-// Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+// Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsApplication(ctx context.Context, request operations.PatchAtsApplicationRequest, opts ...operations.Option) (*operations.PatchAtsApplicationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5925,7 +5925,7 @@ func (s *Ats) PatchAtsApplication(ctx context.Context, request operations.PatchA
 }
 
 // PatchAtsCandidate - Update a candidate
-// Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+// Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsCandidate(ctx context.Context, request operations.PatchAtsCandidateRequest, opts ...operations.Option) (*operations.PatchAtsCandidateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6140,7 +6140,7 @@ func (s *Ats) PatchAtsCandidate(ctx context.Context, request operations.PatchAts
 }
 
 // PatchAtsCompany - Update a company
-// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsCompany(ctx context.Context, request operations.PatchAtsCompanyRequest, opts ...operations.Option) (*operations.PatchAtsCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6355,7 +6355,7 @@ func (s *Ats) PatchAtsCompany(ctx context.Context, request operations.PatchAtsCo
 }
 
 // PatchAtsDocument - Update a document
-// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsDocument(ctx context.Context, request operations.PatchAtsDocumentRequest, opts ...operations.Option) (*operations.PatchAtsDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6570,7 +6570,7 @@ func (s *Ats) PatchAtsDocument(ctx context.Context, request operations.PatchAtsD
 }
 
 // PatchAtsInterview - Update an interview
-// Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+// Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsInterview(ctx context.Context, request operations.PatchAtsInterviewRequest, opts ...operations.Option) (*operations.PatchAtsInterviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6785,7 +6785,7 @@ func (s *Ats) PatchAtsInterview(ctx context.Context, request operations.PatchAts
 }
 
 // PatchAtsJob - Update a job
-// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsJob(ctx context.Context, request operations.PatchAtsJobRequest, opts ...operations.Option) (*operations.PatchAtsJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7000,7 +7000,7 @@ func (s *Ats) PatchAtsJob(ctx context.Context, request operations.PatchAtsJobReq
 }
 
 // PatchAtsScorecard - Update a scorecard
-// Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+// Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) PatchAtsScorecard(ctx context.Context, request operations.PatchAtsScorecardRequest, opts ...operations.Option) (*operations.PatchAtsScorecardResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8711,7 +8711,7 @@ func (s *Ats) RemoveAtsScorecard(ctx context.Context, request operations.RemoveA
 }
 
 // UpdateAtsActivity - Update an activity
-// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsActivity(ctx context.Context, request operations.UpdateAtsActivityRequest, opts ...operations.Option) (*operations.UpdateAtsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8926,7 +8926,7 @@ func (s *Ats) UpdateAtsActivity(ctx context.Context, request operations.UpdateAt
 }
 
 // UpdateAtsApplication - Update an application
-// Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+// Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsApplication(ctx context.Context, request operations.UpdateAtsApplicationRequest, opts ...operations.Option) (*operations.UpdateAtsApplicationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9141,7 +9141,7 @@ func (s *Ats) UpdateAtsApplication(ctx context.Context, request operations.Updat
 }
 
 // UpdateAtsCandidate - Update a candidate
-// Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+// Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsCandidate(ctx context.Context, request operations.UpdateAtsCandidateRequest, opts ...operations.Option) (*operations.UpdateAtsCandidateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9356,7 +9356,7 @@ func (s *Ats) UpdateAtsCandidate(ctx context.Context, request operations.UpdateA
 }
 
 // UpdateAtsCompany - Update a company
-// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsCompany(ctx context.Context, request operations.UpdateAtsCompanyRequest, opts ...operations.Option) (*operations.UpdateAtsCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9571,7 +9571,7 @@ func (s *Ats) UpdateAtsCompany(ctx context.Context, request operations.UpdateAts
 }
 
 // UpdateAtsDocument - Update a document
-// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsDocument(ctx context.Context, request operations.UpdateAtsDocumentRequest, opts ...operations.Option) (*operations.UpdateAtsDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9786,7 +9786,7 @@ func (s *Ats) UpdateAtsDocument(ctx context.Context, request operations.UpdateAt
 }
 
 // UpdateAtsInterview - Update an interview
-// Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+// Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsInterview(ctx context.Context, request operations.UpdateAtsInterviewRequest, opts ...operations.Option) (*operations.UpdateAtsInterviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10001,7 +10001,7 @@ func (s *Ats) UpdateAtsInterview(ctx context.Context, request operations.UpdateA
 }
 
 // UpdateAtsJob - Update a job
-// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsJob(ctx context.Context, request operations.UpdateAtsJobRequest, opts ...operations.Option) (*operations.UpdateAtsJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10216,7 +10216,7 @@ func (s *Ats) UpdateAtsJob(ctx context.Context, request operations.UpdateAtsJobR
 }
 
 // UpdateAtsScorecard - Update a scorecard
-// Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+// Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ats) UpdateAtsScorecard(ctx context.Context, request operations.UpdateAtsScorecardRequest, opts ...operations.Option) (*operations.UpdateAtsScorecardResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

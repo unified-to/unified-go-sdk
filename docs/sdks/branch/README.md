@@ -13,7 +13,7 @@
 
 ## CreateRepoBranch
 
-Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Returns the created RepoBranch.
+Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoBranch.
 
 ### Example Usage
 
@@ -40,11 +40,11 @@ func main() {
     res, err := s.Branch.CreateRepoBranch(ctx, operations.CreateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("a5bc77f9-3452-4a0e-a9e1-3454c155ea29"),
+            ID: unifiedgosdk.Pointer("90d831c1-471d-4214-9b9a-bb82bead210f"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-13T21:45:36.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T00:30:40.133Z"),
         },
         ConnectionID: "<id>",
     })
@@ -186,7 +186,7 @@ func main() {
 
 ## PatchRepoBranch
 
-Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -213,11 +213,11 @@ func main() {
     res, err := s.Branch.PatchRepoBranch(ctx, operations.PatchRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("1ce9929c-4456-4aea-926b-4916ec2c0339"),
+            ID: unifiedgosdk.Pointer("5626a9a0-4056-49a9-9158-77644cba25b8"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-13T21:45:36.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T00:30:40.133Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -306,7 +306,7 @@ func main() {
 
 ## UpdateRepoBranch
 
-Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -333,11 +333,11 @@ func main() {
     res, err := s.Branch.UpdateRepoBranch(ctx, operations.UpdateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("1ce9929c-4456-4aea-926b-4916ec2c0339"),
+            ID: unifiedgosdk.Pointer("5626a9a0-4056-49a9-9158-77644cba25b8"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-13T21:45:36.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T00:30:40.133Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

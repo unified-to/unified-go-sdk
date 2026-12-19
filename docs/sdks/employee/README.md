@@ -13,7 +13,7 @@
 
 ## CreateHrisEmployee
 
-Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Returns the created HrisEmployee.
+Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEmployee.
 
 ### Example Usage
 
@@ -77,7 +77,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("8b7e6e30-47cb-49b5-af19-d4fc740082b3"),
+            ID: unifiedgosdk.Pointer("0cf3d9e3-96a6-408e-a471-882d5d0afd9c"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -93,7 +93,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("03f038d2-64bb-4302-939e-8b3689e7ce49"),
+                    ID: unifiedgosdk.Pointer("2e6e1127-f39b-42bb-a01e-b9a81d619d7e"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -132,7 +132,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-01T05:03:48.846Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-01T19:08:13.166Z"),
         },
         ConnectionID: "<id>",
     })
@@ -274,7 +274,7 @@ func main() {
 
 ## PatchHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -338,7 +338,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("ec82d50d-4fed-483e-a8e4-419a042bd980"),
+            ID: unifiedgosdk.Pointer("ab52ad38-a8a3-4161-a630-37fb347e86f1"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -354,7 +354,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84"),
+                    ID: unifiedgosdk.Pointer("ea93c0c2-1bc0-4282-a354-b00e9778b461"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -393,7 +393,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-01T05:03:48.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-01T19:08:13.191Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -482,7 +482,7 @@ func main() {
 
 ## UpdateHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -546,7 +546,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("ec82d50d-4fed-483e-a8e4-419a042bd980"),
+            ID: unifiedgosdk.Pointer("ab52ad38-a8a3-4161-a630-37fb347e86f1"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -562,7 +562,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84"),
+                    ID: unifiedgosdk.Pointer("ea93c0c2-1bc0-4282-a354-b00e9778b461"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -601,7 +601,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-01T05:03:48.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-01T19:08:13.191Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

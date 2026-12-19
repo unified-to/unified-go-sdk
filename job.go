@@ -31,7 +31,7 @@ func newJob(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateAtsJob - Create a job
-// Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Returns the created AtsJob.
+// Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsJob.
 func (s *Job) CreateAtsJob(ctx context.Context, request operations.CreateAtsJobRequest, opts ...operations.Option) (*operations.CreateAtsJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Job) CreateAtsJob(ctx context.Context, request operations.CreateAtsJobR
 }
 
 // CreateHrisJob - Create a job
-// Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Returns the created HrisJob.
+// Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisJob.
 func (s *Job) CreateHrisJob(ctx context.Context, request operations.CreateHrisJobRequest, opts ...operations.Option) (*operations.CreateHrisJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *Job) ListHrisJobs(ctx context.Context, request operations.ListHrisJobsR
 }
 
 // PatchAtsJob - Update a job
-// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Job) PatchAtsJob(ctx context.Context, request operations.PatchAtsJobRequest, opts ...operations.Option) (*operations.PatchAtsJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1508,7 +1508,7 @@ func (s *Job) PatchAtsJob(ctx context.Context, request operations.PatchAtsJobReq
 }
 
 // PatchHrisJob - Update a job
-// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Job) PatchHrisJob(ctx context.Context, request operations.PatchHrisJobRequest, opts ...operations.Option) (*operations.PatchHrisJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2097,7 +2097,7 @@ func (s *Job) RemoveHrisJob(ctx context.Context, request operations.RemoveHrisJo
 }
 
 // UpdateAtsJob - Update a job
-// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+// Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Job) UpdateAtsJob(ctx context.Context, request operations.UpdateAtsJobRequest, opts ...operations.Option) (*operations.UpdateAtsJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2312,7 +2312,7 @@ func (s *Job) UpdateAtsJob(ctx context.Context, request operations.UpdateAtsJobR
 }
 
 // UpdateHrisJob - Update a job
-// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Job) UpdateHrisJob(ctx context.Context, request operations.UpdateHrisJobRequest, opts ...operations.Option) (*operations.UpdateHrisJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

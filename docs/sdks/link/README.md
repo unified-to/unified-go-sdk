@@ -19,7 +19,7 @@
 
 ## CreateCalendarLink
 
-Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Returns the created CalendarLink.
+Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarLink.
 
 ### Example Usage
 
@@ -47,13 +47,13 @@ func main() {
             CreatedAt: unifiedgosdk.Pointer("2023-03-07T13:34:11.959Z"),
             Description: unifiedgosdk.Pointer("Vito confero utilis."),
             Duration: unifiedgosdk.Pointer[float64](74.0),
-            ID: unifiedgosdk.Pointer("320c35c6-b5ac-4f9f-bc83-493d632b1a99"),
+            ID: unifiedgosdk.Pointer("2c20769c-ab90-47bf-88dc-75f11a556c5d"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CalendarMetadata{},
             Name: unifiedgosdk.Pointer("Animus anser."),
             PriceAmount: unifiedgosdk.Pointer[float64](44.0),
             PriceCurrency: unifiedgosdk.Pointer("USD"),
-            UpdatedAt: unifiedgosdk.Pointer("2024-03-31T22:08:23.525Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-04-01T04:59:48.166Z"),
             URL: "https://whirlwind-entry.name",
         },
         ConnectionID: "<id>",
@@ -87,7 +87,7 @@ func main() {
 
 ## CreatePaymentLink
 
-Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Returns the created PaymentLink.
+Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentLink.
 
 ### Example Usage
 
@@ -120,13 +120,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("2f9c11bc-4d1b-444a-a90c-46ef9c5952b0"),
+            ID: unifiedgosdk.Pointer("b2528322-ff7f-4525-bc61-69ec8b8f6885"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("aa2e7651-92e7-4b39-85ee-5d6eed71493c"),
+                    ID: unifiedgosdk.Pointer("c58c8bfb-d3b9-48e0-b013-eda901d4f4ca"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -138,7 +138,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("8c56d64b-e325-4980-8242-936650d8d011"),
+                    ID: unifiedgosdk.Pointer("8564e58a-8d38-4fa0-8702-055676b8c608"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -150,7 +150,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("0bdde9c9-f8d6-49d1-910b-584e9a653c5c"),
+                    ID: unifiedgosdk.Pointer("f425a1cb-1def-4ce2-8967-90e5973e5686"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -163,8 +163,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-28T03:06:02.810Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/2f9c11bc-4d1b-444a-a90c-46ef9c5952b0"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-28T09:16:05.188Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/b2528322-ff7f-4525-bc61-69ec8b8f6885"),
         },
         ConnectionID: "<id>",
     })
@@ -415,7 +415,7 @@ func main() {
 
 ## PatchCalendarLink
 
-Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -443,13 +443,13 @@ func main() {
             CreatedAt: unifiedgosdk.Pointer("2023-03-07T13:34:11.959Z"),
             Description: unifiedgosdk.Pointer("Vito confero utilis."),
             Duration: unifiedgosdk.Pointer[float64](74.0),
-            ID: unifiedgosdk.Pointer("8f3603d9-6c05-44cf-a690-f95c79ded536"),
+            ID: unifiedgosdk.Pointer("44a42f97-0bbd-4f26-a769-a4c4612d5380"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CalendarMetadata{},
             Name: unifiedgosdk.Pointer("Animus anser."),
             PriceAmount: unifiedgosdk.Pointer[float64](44.0),
             PriceCurrency: unifiedgosdk.Pointer("USD"),
-            UpdatedAt: unifiedgosdk.Pointer("2024-03-31T22:08:23.527Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-04-01T04:59:48.168Z"),
             URL: "https://whirlwind-entry.name",
         },
         ConnectionID: "<id>",
@@ -484,7 +484,7 @@ func main() {
 
 ## PatchPaymentLink
 
-Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -517,13 +517,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            ID: unifiedgosdk.Pointer("14183744-d6f3-4249-8f15-ff8802c51e64"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("a1f6598c-7ad9-4bb0-a1fc-a16dc2bc34a1"),
+                    ID: unifiedgosdk.Pointer("e3e99e4e-eed2-4737-88e8-ea8c16ce95c6"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -535,7 +535,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("275b48dc-2513-4ffe-ae01-5447cd250875"),
+                    ID: unifiedgosdk.Pointer("0f8bab76-0653-4220-b6ea-21fdc820fc2d"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -547,7 +547,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("0659a165-b602-4720-8068-13570cc91751"),
+                    ID: unifiedgosdk.Pointer("acf7e3f3-b846-445c-a6f7-40024a531fca"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -560,8 +560,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-28T03:06:02.813Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-28T09:16:05.190Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/14183744-d6f3-4249-8f15-ff8802c51e64"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -705,7 +705,7 @@ func main() {
 
 ## UpdateCalendarLink
 
-Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -733,13 +733,13 @@ func main() {
             CreatedAt: unifiedgosdk.Pointer("2023-03-07T13:34:11.959Z"),
             Description: unifiedgosdk.Pointer("Vito confero utilis."),
             Duration: unifiedgosdk.Pointer[float64](74.0),
-            ID: unifiedgosdk.Pointer("8f3603d9-6c05-44cf-a690-f95c79ded536"),
+            ID: unifiedgosdk.Pointer("44a42f97-0bbd-4f26-a769-a4c4612d5380"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CalendarMetadata{},
             Name: unifiedgosdk.Pointer("Animus anser."),
             PriceAmount: unifiedgosdk.Pointer[float64](44.0),
             PriceCurrency: unifiedgosdk.Pointer("USD"),
-            UpdatedAt: unifiedgosdk.Pointer("2024-03-31T22:08:23.527Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-04-01T04:59:48.168Z"),
             URL: "https://whirlwind-entry.name",
         },
         ConnectionID: "<id>",
@@ -774,7 +774,7 @@ func main() {
 
 ## UpdatePaymentLink
 
-Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -807,13 +807,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            ID: unifiedgosdk.Pointer("14183744-d6f3-4249-8f15-ff8802c51e64"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("a1f6598c-7ad9-4bb0-a1fc-a16dc2bc34a1"),
+                    ID: unifiedgosdk.Pointer("e3e99e4e-eed2-4737-88e8-ea8c16ce95c6"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -825,7 +825,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("275b48dc-2513-4ffe-ae01-5447cd250875"),
+                    ID: unifiedgosdk.Pointer("0f8bab76-0653-4220-b6ea-21fdc820fc2d"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -837,7 +837,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("0659a165-b602-4720-8068-13570cc91751"),
+                    ID: unifiedgosdk.Pointer("acf7e3f3-b846-445c-a6f7-40024a531fca"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -850,8 +850,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-28T03:06:02.813Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-28T09:16:05.190Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/14183744-d6f3-4249-8f15-ff8802c51e64"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

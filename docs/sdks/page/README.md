@@ -13,7 +13,7 @@
 
 ## CreateKmsPage
 
-Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Returns the created KmsPage.
+Creates a KmsPage. Provide the unified KmsPage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsPage.
 
 ### Example Usage
 
@@ -42,12 +42,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("2800d46c-bcc6-4b3a-8b77-0ae96a510317"),
+            ID: unifiedgosdk.Pointer("86d816ff-f77f-4570-b6d9-dc1d410348a9"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-28T02:05:09.027Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-28T22:58:37.551Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -190,7 +190,7 @@ func main() {
 
 ## PatchKmsPage
 
-Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -219,12 +219,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("9571a19c-a34c-4f81-9fd6-c4566401cbaf"),
+            ID: unifiedgosdk.Pointer("26fb7322-d827-46fd-951b-61bbe63ba245"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-28T02:05:09.032Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-28T22:58:37.559Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -314,7 +314,7 @@ func main() {
 
 ## UpdateKmsPage
 
-Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body.
+Updates the KmsPage identified by `id`. Provide the unified KmsPage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -343,12 +343,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("9571a19c-a34c-4f81-9fd6-c4566401cbaf"),
+            ID: unifiedgosdk.Pointer("26fb7322-d827-46fd-951b-61bbe63ba245"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-11-28T02:05:09.032Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-28T22:58:37.559Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",

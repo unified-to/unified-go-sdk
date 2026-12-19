@@ -21,7 +21,7 @@
 
 ## CreateMessagingChannel
 
-Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Returns the created MessagingChannel.
+Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingChannel.
 
 ### Example Usage
 
@@ -50,13 +50,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("14f7b76d-af17-45e5-91f0-4ec41680cb76"),
+            ID: unifiedgosdk.Pointer("11d52c5e-ad29-42bb-82c5-3449897bf3f1"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T14:19:48.701Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T11:16:08.993Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -90,7 +90,7 @@ func main() {
 
 ## CreateMessagingMessage
 
-Creates a MessagingMessage. Provide the unified MessagingMessage fields in the request body; they are mapped to the provider's API. Returns the created MessagingMessage.
+Creates a MessagingMessage. Provide the unified MessagingMessage fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingMessage.
 
 ### Example Usage
 
@@ -118,17 +118,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("84590226-0721-46b1-98e5-9cac018b5384"),
+                    ContentIdentifier: unifiedgosdk.Pointer("edebd314-4e7f-465d-9a86-d8774152a24d"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("827291dd-e2a7-4d58-8cc8-c44e726c2632"),
+                    MessageID: unifiedgosdk.Pointer("4804bf37-54c7-4b3c-8fcd-9b4bee60139f"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "fca03cce-ce9b-4918-8984-506f1a871e78",
+                    ID: "59e7e766-2cf7-4fd1-ae0d-7545ba7f4e06",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -136,7 +136,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("827291dd-e2a7-4d58-8cc8-c44e726c2632"),
+            ID: unifiedgosdk.Pointer("4804bf37-54c7-4b3c-8fcd-9b4bee60139f"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -145,7 +145,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-05T20:52:17.812Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T04:58:52.551Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",
@@ -397,7 +397,7 @@ func main() {
 
 ## PatchMessagingChannel
 
-Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -426,13 +426,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("23d159fa-c5f8-4226-8530-b84933a3f3e5"),
+            ID: unifiedgosdk.Pointer("8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T14:19:48.710Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T11:16:08.997Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -467,7 +467,7 @@ func main() {
 
 ## PatchMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -498,7 +498,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("d6b5b1b8-25ca-4524-a0dd-40a388fd3af1"),
+            ID: unifiedgosdk.Pointer("5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -535,7 +535,7 @@ func main() {
 
 ## PatchMessagingMessage
 
-Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body.
+Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -563,17 +563,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("27c6016b-b50a-494c-b39f-174f0f8ac80e"),
+                    ContentIdentifier: unifiedgosdk.Pointer("dbd2d1dd-d924-4607-bd42-79ea740976ba"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("823ce4e1-9deb-417f-85f6-02aa36fa62c3"),
+                    MessageID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "64d089ae-3360-48af-8595-401eb9482366",
+                    ID: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -581,7 +581,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("823ce4e1-9deb-417f-85f6-02aa36fa62c3"),
+            ID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -590,7 +590,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-05T20:52:17.821Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T04:58:52.555Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",
@@ -735,7 +735,7 @@ func main() {
 
 ## UpdateMessagingChannel
 
-Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -764,13 +764,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("23d159fa-c5f8-4226-8530-b84933a3f3e5"),
+            ID: unifiedgosdk.Pointer("8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T14:19:48.710Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T11:16:08.997Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -805,7 +805,7 @@ func main() {
 
 ## UpdateMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -836,7 +836,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("d6b5b1b8-25ca-4524-a0dd-40a388fd3af1"),
+            ID: unifiedgosdk.Pointer("5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -873,7 +873,7 @@ func main() {
 
 ## UpdateMessagingMessage
 
-Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body.
+Updates the MessagingMessage identified by `id`. Provide the unified MessagingMessage fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -901,17 +901,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("27c6016b-b50a-494c-b39f-174f0f8ac80e"),
+                    ContentIdentifier: unifiedgosdk.Pointer("dbd2d1dd-d924-4607-bd42-79ea740976ba"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("823ce4e1-9deb-417f-85f6-02aa36fa62c3"),
+                    MessageID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "64d089ae-3360-48af-8595-401eb9482366",
+                    ID: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -919,7 +919,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("823ce4e1-9deb-417f-85f6-02aa36fa62c3"),
+            ID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -928,7 +928,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-05T20:52:17.821Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T04:58:52.555Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",

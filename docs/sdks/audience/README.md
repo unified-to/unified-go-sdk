@@ -13,7 +13,7 @@
 
 ## CreateAdsAudience
 
-Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudience.
 
 ### Example Usage
 
@@ -40,7 +40,7 @@ func main() {
     res, err := s.Audience.CreateAdsAudience(ctx, operations.CreateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("53a1d11b-3b5a-4040-b030-15cf8118cdb9"),
+            ID: unifiedgosdk.Pointer("25f1f7f4-a7f9-4a2f-99fc-7de2f82d1819"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -49,7 +49,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-20T14:48:20.879Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-20T21:33:10.351Z"),
         },
         ConnectionID: "<id>",
     })
@@ -191,7 +191,7 @@ func main() {
 
 ## PatchAdsAudience
 
-Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -218,7 +218,7 @@ func main() {
     res, err := s.Audience.PatchAdsAudience(ctx, operations.PatchAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("d6c44bdd-c947-48ce-a39a-e82b8371cd69"),
+            ID: unifiedgosdk.Pointer("8656bfc3-d904-48a8-9dcd-f9ad552cd391"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -227,7 +227,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-20T14:48:20.913Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-20T21:33:10.369Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -316,7 +316,7 @@ func main() {
 
 ## UpdateAdsAudience
 
-Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -343,7 +343,7 @@ func main() {
     res, err := s.Audience.UpdateAdsAudience(ctx, operations.UpdateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("d6c44bdd-c947-48ce-a39a-e82b8371cd69"),
+            ID: unifiedgosdk.Pointer("8656bfc3-d904-48a8-9dcd-f9ad552cd391"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -352,7 +352,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-20T14:48:20.913Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-20T21:33:10.369Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

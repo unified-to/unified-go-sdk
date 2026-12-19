@@ -31,7 +31,7 @@ func newCompany(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateAtsCompany - Create a company
-// Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Returns the created AtsCompany.
+// Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCompany.
 func (s *Company) CreateAtsCompany(ctx context.Context, request operations.CreateAtsCompanyRequest, opts ...operations.Option) (*operations.CreateAtsCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Company) CreateAtsCompany(ctx context.Context, request operations.Creat
 }
 
 // CreateCrmCompany - Create a company
-// Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Returns the created CrmCompany.
+// Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmCompany.
 func (s *Company) CreateCrmCompany(ctx context.Context, request operations.CreateCrmCompanyRequest, opts ...operations.Option) (*operations.CreateCrmCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Company) CreateCrmCompany(ctx context.Context, request operations.Creat
 }
 
 // CreateHrisCompany - Create a company
-// Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+// Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
 func (s *Company) CreateHrisCompany(ctx context.Context, request operations.CreateHrisCompanyRequest, opts ...operations.Option) (*operations.CreateHrisCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2131,7 +2131,7 @@ func (s *Company) ListHrisCompanies(ctx context.Context, request operations.List
 }
 
 // PatchAtsCompany - Update a company
-// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Company) PatchAtsCompany(ctx context.Context, request operations.PatchAtsCompanyRequest, opts ...operations.Option) (*operations.PatchAtsCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2346,7 +2346,7 @@ func (s *Company) PatchAtsCompany(ctx context.Context, request operations.PatchA
 }
 
 // PatchCrmCompany - Update a company
-// Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+// Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Company) PatchCrmCompany(ctx context.Context, request operations.PatchCrmCompanyRequest, opts ...operations.Option) (*operations.PatchCrmCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2561,7 +2561,7 @@ func (s *Company) PatchCrmCompany(ctx context.Context, request operations.PatchC
 }
 
 // PatchHrisCompany - Update a company
-// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Company) PatchHrisCompany(ctx context.Context, request operations.PatchHrisCompanyRequest, opts ...operations.Option) (*operations.PatchHrisCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3545,7 +3545,7 @@ func (s *Company) SearchEnrichCompanies(ctx context.Context, request operations.
 }
 
 // UpdateAtsCompany - Update a company
-// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+// Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Company) UpdateAtsCompany(ctx context.Context, request operations.UpdateAtsCompanyRequest, opts ...operations.Option) (*operations.UpdateAtsCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3760,7 +3760,7 @@ func (s *Company) UpdateAtsCompany(ctx context.Context, request operations.Updat
 }
 
 // UpdateCrmCompany - Update a company
-// Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+// Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Company) UpdateCrmCompany(ctx context.Context, request operations.UpdateCrmCompanyRequest, opts ...operations.Option) (*operations.UpdateCrmCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3975,7 +3975,7 @@ func (s *Company) UpdateCrmCompany(ctx context.Context, request operations.Updat
 }
 
 // UpdateHrisCompany - Update a company
-// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Company) UpdateHrisCompany(ctx context.Context, request operations.UpdateHrisCompanyRequest, opts ...operations.Option) (*operations.UpdateHrisCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

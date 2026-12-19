@@ -25,7 +25,7 @@
 
 ## CreateAnalyticsEvent
 
-Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsEvent.
+Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsEvent.
 
 ### Example Usage
 
@@ -53,13 +53,13 @@ func main() {
         AnalyticsEvent: shared.AnalyticsEvent{
             CreatedAt: types.MustNewTimeFromString("2023-06-21T03:13:22.954Z"),
             EventType: shared.EventTypeScreenView.ToPointer(),
-            ID: unifiedgosdk.Pointer("a470cadb-a284-49c7-82af-140248cf59a9"),
+            ID: unifiedgosdk.Pointer("705e72a9-01fb-4143-a8ec-1eea886ef849"),
             Metadata: map[string]shared.PropertyAnalyticsEventMetadata{
                 "key": shared.PropertyAnalyticsEventMetadata{},
             },
             Name: unifiedgosdk.Pointer("page_view"),
             PageURL: unifiedgosdk.Pointer("https://colossal-intellect.info/"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-29T05:31:35.161Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-29T07:25:48.563Z"),
         },
         ConnectionID: "<id>",
     })
@@ -92,7 +92,7 @@ func main() {
 
 ## CreateAnalyticsProperty
 
-Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsProperty.
+Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsProperty.
 
 ### Example Usage
 
@@ -120,10 +120,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("a29e3a93-3b97-45ce-912d-5e9f2e35aab7"),
+            ID: unifiedgosdk.Pointer("735c2063-c98c-4970-8534-712c1550cbb5"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:10:16.880Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:17:19.664Z"),
         },
         ConnectionID: "<id>",
     })
@@ -156,7 +156,7 @@ func main() {
 
 ## CreateAnalyticsVisitor
 
-Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsVisitor.
+Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsVisitor.
 
 ### Example Usage
 
@@ -185,13 +185,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("8153fcb0-ca1e-4720-97c9-a4120fd48043"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-22T11:47:02.406Z"),
+            ID: unifiedgosdk.Pointer("a0b14b9d-11e4-4ed4-9773-ea6d15ae3f81"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-23T05:26:25.182Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-15T00:35:43.836Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T19:58:49.144Z"),
         },
         ConnectionID: "<id>",
     })
@@ -714,7 +714,7 @@ func main() {
 
 ## PatchAnalyticsProperty
 
-Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -742,10 +742,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("2dfc38c0-da96-44d9-8ac5-ec4d6e963473"),
+            ID: unifiedgosdk.Pointer("04b8e555-1778-4475-b8bb-66398c3b6b71"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:10:16.880Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:17:19.664Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -779,7 +779,7 @@ func main() {
 
 ## PatchAnalyticsVisitor
 
-Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -808,13 +808,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("41c13775-e324-4368-90ac-e0d3018483a1"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-22T11:47:02.413Z"),
+            ID: unifiedgosdk.Pointer("e3308552-9b64-4d81-b6b4-43e5da1fe540"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-23T05:26:25.188Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-15T00:35:43.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T19:58:49.151Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -958,7 +958,7 @@ func main() {
 
 ## UpdateAnalyticsProperty
 
-Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -986,10 +986,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("2dfc38c0-da96-44d9-8ac5-ec4d6e963473"),
+            ID: unifiedgosdk.Pointer("04b8e555-1778-4475-b8bb-66398c3b6b71"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:10:16.880Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:17:19.664Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1023,7 +1023,7 @@ func main() {
 
 ## UpdateAnalyticsVisitor
 
-Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1052,13 +1052,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("41c13775-e324-4368-90ac-e0d3018483a1"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-22T11:47:02.413Z"),
+            ID: unifiedgosdk.Pointer("e3308552-9b64-4d81-b6b4-43e5da1fe540"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-23T05:26:25.188Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-15T00:35:43.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-15T19:58:49.151Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -31,7 +31,7 @@ func newAsset(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateAdsAsset - Create an asset
-// Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Returns the created AdsAsset.
+// Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAsset.
 func (s *Asset) CreateAdsAsset(ctx context.Context, request operations.CreateAdsAssetRequest, opts ...operations.Option) (*operations.CreateAdsAssetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Asset) ListAdsAssets(ctx context.Context, request operations.ListAdsAss
 }
 
 // PatchAdsAsset - Update an asset
-// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Asset) PatchAdsAsset(ctx context.Context, request operations.PatchAdsAssetRequest, opts ...operations.Option) (*operations.PatchAdsAssetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Asset) PatchAdsAsset(ctx context.Context, request operations.PatchAdsAs
 }
 
 // UpdateAdsAsset - Update an asset
-// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Asset) UpdateAdsAsset(ctx context.Context, request operations.UpdateAdsAssetRequest, opts ...operations.Option) (*operations.UpdateAdsAssetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -13,7 +13,7 @@
 
 ## CreateLegalTimeentry
 
-Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Returns the created LegalTimeentry.
+Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalTimeentry.
 
 ### Example Usage
 
@@ -43,13 +43,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("816962bd-4c5a-43ed-86a4-00fb2dab9979"),
+            ID: unifiedgosdk.Pointer("85010be1-9def-4593-9540-59f2034771cf"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T00:44:22.448Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T01:33:28.432Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -192,7 +192,7 @@ func main() {
 
 ## PatchLegalTimeentry
 
-Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -222,13 +222,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("7b0c9d21-d29b-4e77-af65-535da4301819"),
+            ID: unifiedgosdk.Pointer("b4643cea-4723-46a3-9eb2-dbc75755b360"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T00:44:22.448Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T01:33:28.432Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -318,7 +318,7 @@ func main() {
 
 ## UpdateLegalTimeentry
 
-Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -348,13 +348,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("7b0c9d21-d29b-4e77-af65-535da4301819"),
+            ID: unifiedgosdk.Pointer("b4643cea-4723-46a3-9eb2-dbc75755b360"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T00:44:22.448Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T01:33:28.432Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",

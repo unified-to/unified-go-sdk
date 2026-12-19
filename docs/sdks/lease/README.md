@@ -13,7 +13,7 @@
 
 ## CreatePropertyLease
 
-Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
 
 ### Example Usage
 
@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("b363925d-72a5-4258-9e64-1912716369c1"),
+            ID: unifiedgosdk.Pointer("b2365acc-5ab7-445e-902a-0c1de14b50a5"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -51,7 +51,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-26T11:23:05.181Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T15:35:39.221Z"),
         },
         ConnectionID: "<id>",
     })
@@ -193,7 +193,7 @@ func main() {
 
 ## PatchPropertyLease
 
-Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -223,7 +223,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("31401b09-d7bb-444d-aa58-ae4e776e8f73"),
+            ID: unifiedgosdk.Pointer("080e1667-c165-43eb-85c8-1b1d682928ca"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -231,7 +231,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-26T11:23:05.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T15:35:39.223Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -320,7 +320,7 @@ func main() {
 
 ## UpdatePropertyLease
 
-Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -350,7 +350,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("31401b09-d7bb-444d-aa58-ae4e776e8f73"),
+            ID: unifiedgosdk.Pointer("080e1667-c165-43eb-85c8-1b1d682928ca"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -358,7 +358,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-26T11:23:05.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T15:35:39.223Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

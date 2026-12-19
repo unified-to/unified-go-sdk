@@ -16,7 +16,7 @@
 
 ## CreatePrintingFile
 
-Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Returns the created PrintingFile.
+Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingFile.
 
 ### Example Usage
 
@@ -45,7 +45,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-22T04:25:39.825Z"),
             Dpi: unifiedgosdk.Pointer[float64](300.0),
             Height: unifiedgosdk.Pointer[float64](5400.0),
-            ID: unifiedgosdk.Pointer("ed4d516f-5603-42f0-b9c2-b005bb7b2f20"),
+            ID: unifiedgosdk.Pointer("da34305d-fe32-427e-8c90-fca3bfe610ec"),
             Metadata: []shared.PrintingMetadata{},
             MimeType: unifiedgosdk.Pointer("image/jpeg"),
             Name: unifiedgosdk.Pointer("blond-ecliptic.jpg"),
@@ -87,7 +87,7 @@ func main() {
 
 ## CreateStorageFile
 
-Creates a StorageFile. Provide the unified StorageFile fields in the request body; they are mapped to the provider's API. Returns the created StorageFile.
+Creates a StorageFile. Provide the unified StorageFile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created StorageFile.
 
 ### Example Usage
 
@@ -117,7 +117,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("f9686a52-2c70-4141-8980-8b3d4a1cff7b"),
+            ID: unifiedgosdk.Pointer("55f3dfbb-95f1-40b5-a198-ebd71d0cab7a"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -126,7 +126,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-21T10:11:29.021Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-21T16:50:25.123Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },
@@ -379,7 +379,7 @@ func main() {
 
 ## PatchStorageFile
 
-Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body.
+Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -409,7 +409,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("affe70fa-db1a-445f-94c7-fba654bb1a4c"),
+            ID: unifiedgosdk.Pointer("be394cd1-6a03-4589-9791-c889d6ae7617"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -418,7 +418,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-21T10:11:29.025Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-21T16:50:25.125Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },
@@ -509,7 +509,7 @@ func main() {
 
 ## UpdateStorageFile
 
-Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body.
+Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -539,7 +539,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("affe70fa-db1a-445f-94c7-fba654bb1a4c"),
+            ID: unifiedgosdk.Pointer("be394cd1-6a03-4589-9791-c889d6ae7617"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -548,7 +548,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-21T10:11:29.025Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-21T16:50:25.125Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },

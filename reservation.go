@@ -31,7 +31,7 @@ func newReservation(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks
 }
 
 // CreateCommerceReservation - Create a reservation
-// Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Returns the created CommerceReservation.
+// Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReservation.
 func (s *Reservation) CreateCommerceReservation(ctx context.Context, request operations.CreateCommerceReservationRequest, opts ...operations.Option) (*operations.CreateCommerceReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Reservation) CreateCommerceReservation(ctx context.Context, request ope
 }
 
 // CreatePropertyReservation - Create a reservation
-// Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Returns the created PropertyReservation.
+// Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyReservation.
 func (s *Reservation) CreatePropertyReservation(ctx context.Context, request operations.CreatePropertyReservationRequest, opts ...operations.Option) (*operations.CreatePropertyReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *Reservation) ListPropertyReservations(ctx context.Context, request oper
 }
 
 // PatchCommerceReservation - Update a reservation
-// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Reservation) PatchCommerceReservation(ctx context.Context, request operations.PatchCommerceReservationRequest, opts ...operations.Option) (*operations.PatchCommerceReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1508,7 +1508,7 @@ func (s *Reservation) PatchCommerceReservation(ctx context.Context, request oper
 }
 
 // PatchPropertyReservation - Update a reservation
-// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Reservation) PatchPropertyReservation(ctx context.Context, request operations.PatchPropertyReservationRequest, opts ...operations.Option) (*operations.PatchPropertyReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2097,7 +2097,7 @@ func (s *Reservation) RemovePropertyReservation(ctx context.Context, request ope
 }
 
 // UpdateCommerceReservation - Update a reservation
-// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Reservation) UpdateCommerceReservation(ctx context.Context, request operations.UpdateCommerceReservationRequest, opts ...operations.Option) (*operations.UpdateCommerceReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2312,7 +2312,7 @@ func (s *Reservation) UpdateCommerceReservation(ctx context.Context, request ope
 }
 
 // UpdatePropertyReservation - Update a reservation
-// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Reservation) UpdatePropertyReservation(ctx context.Context, request operations.UpdatePropertyReservationRequest, opts ...operations.Option) (*operations.UpdatePropertyReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

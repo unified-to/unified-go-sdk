@@ -31,7 +31,7 @@ func newSubscription(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hook
 }
 
 // CreatePaymentSubscription - Create a subscription
-// Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Returns the created PaymentSubscription.
+// Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentSubscription.
 func (s *Subscription) CreatePaymentSubscription(ctx context.Context, request operations.CreatePaymentSubscriptionRequest, opts ...operations.Option) (*operations.CreatePaymentSubscriptionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Subscription) ListPaymentSubscriptions(ctx context.Context, request ope
 }
 
 // PatchPaymentSubscription - Update a subscription
-// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Subscription) PatchPaymentSubscription(ctx context.Context, request operations.PatchPaymentSubscriptionRequest, opts ...operations.Option) (*operations.PatchPaymentSubscriptionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Subscription) RemovePaymentSubscription(ctx context.Context, request op
 }
 
 // UpdatePaymentSubscription - Update a subscription
-// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Subscription) UpdatePaymentSubscription(ctx context.Context, request operations.UpdatePaymentSubscriptionRequest, opts ...operations.Option) (*operations.UpdatePaymentSubscriptionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

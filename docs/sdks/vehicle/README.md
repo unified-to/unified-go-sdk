@@ -12,7 +12,7 @@
 
 ## CreateDmsVehicle
 
-Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Returns the created DmsVehicle.
+Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehicle.
 
 ### Example Usage
 
@@ -46,7 +46,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeElectric.ToPointer(),
-            ID: unifiedgosdk.Pointer("0faf0f6f-fd1d-4913-9d4a-66390c716183"),
+            ID: unifiedgosdk.Pointer("ec83168a-fdd3-4ec1-a30d-c5b581e7df02"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/tOUr5K/1358/1877",
             },
@@ -86,7 +86,7 @@ func main() {
             Transmission: unifiedgosdk.Pointer("Manual"),
             Trim: unifiedgosdk.Pointer("Base"),
             Type: shared.DmsVehicleTypeSuv.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-11-13T11:26:26.088Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-11-13T22:54:31.778Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             WarrantyExpiresAt: types.MustNewTimeFromString("2022-03-28T09:10:09.889Z"),
             Year: unifiedgosdk.Pointer[float64](2023.0),
@@ -231,7 +231,7 @@ func main() {
 
 ## PatchDmsVehicle
 
-Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -265,7 +265,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeElectric.ToPointer(),
-            ID: unifiedgosdk.Pointer("40b7983d-fada-42cb-a0e3-eee711611848"),
+            ID: unifiedgosdk.Pointer("e7e2ffbd-6587-4e02-91c3-b104f5510c33"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/tOUr5K/1358/1877",
             },
@@ -305,7 +305,7 @@ func main() {
             Transmission: unifiedgosdk.Pointer("Manual"),
             Trim: unifiedgosdk.Pointer("Base"),
             Type: shared.DmsVehicleTypeSuv.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-11-13T11:26:26.097Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-11-13T22:54:31.786Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             WarrantyExpiresAt: types.MustNewTimeFromString("2022-03-28T09:10:09.889Z"),
             Year: unifiedgosdk.Pointer[float64](2023.0),
@@ -342,7 +342,7 @@ func main() {
 
 ## UpdateDmsVehicle
 
-Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -376,7 +376,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeElectric.ToPointer(),
-            ID: unifiedgosdk.Pointer("40b7983d-fada-42cb-a0e3-eee711611848"),
+            ID: unifiedgosdk.Pointer("e7e2ffbd-6587-4e02-91c3-b104f5510c33"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/tOUr5K/1358/1877",
             },
@@ -416,7 +416,7 @@ func main() {
             Transmission: unifiedgosdk.Pointer("Manual"),
             Trim: unifiedgosdk.Pointer("Base"),
             Type: shared.DmsVehicleTypeSuv.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-11-13T11:26:26.097Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-11-13T22:54:31.786Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             WarrantyExpiresAt: types.MustNewTimeFromString("2022-03-28T09:10:09.889Z"),
             Year: unifiedgosdk.Pointer[float64](2023.0),

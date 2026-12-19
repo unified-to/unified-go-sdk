@@ -32,7 +32,7 @@
 
 ## CreateAnalyticsEvent
 
-Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsEvent.
+Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsEvent.
 
 ### Example Usage
 
@@ -60,13 +60,13 @@ func main() {
         AnalyticsEvent: shared.AnalyticsEvent{
             CreatedAt: types.MustNewTimeFromString("2023-06-21T03:13:22.954Z"),
             EventType: shared.EventTypeScreenView.ToPointer(),
-            ID: unifiedgosdk.Pointer("a470cadb-a284-49c7-82af-140248cf59a9"),
+            ID: unifiedgosdk.Pointer("705e72a9-01fb-4143-a8ec-1eea886ef849"),
             Metadata: map[string]shared.PropertyAnalyticsEventMetadata{
                 "key": shared.PropertyAnalyticsEventMetadata{},
             },
             Name: unifiedgosdk.Pointer("page_view"),
             PageURL: unifiedgosdk.Pointer("https://colossal-intellect.info/"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-29T05:31:35.161Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-29T07:25:48.563Z"),
         },
         ConnectionID: "<id>",
     })
@@ -99,7 +99,7 @@ func main() {
 
 ## CreateCalendarEvent
 
-Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Returns the created CalendarEvent.
+Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarEvent.
 
 ### Example Usage
 
@@ -128,9 +128,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-30T18:06:12.532Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-30T20:48:30.842Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("47b1e5c8-410c-4108-9f4b-2f9279ce049b"),
+            ID: unifiedgosdk.Pointer("80577976-5790-48cf-8753-4c2945c756b9"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -140,15 +140,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-08T22:59:21.451Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-09T17:57:17.294Z"),
                     ExcludedDates: []string{
-                        "2024-03-09T22:27:31.412Z",
+                        "2024-03-10T13:35:37.378Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-07T13:53:39.507Z",
-                        "2025-03-08T21:25:35.159Z",
-                        "2024-05-09T10:38:57.841Z",
+                        "2023-08-08T03:05:18.202Z",
+                        "2025-03-09T15:50:29.740Z",
+                        "2024-05-10T02:19:46.992Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -485,11 +485,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-30T08:40:24.440Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-30T11:22:30.001Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T11:58:58.338Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T15:01:41.286Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -523,7 +523,7 @@ func main() {
 
 ## CreateCdpEvent
 
-Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Returns the created CdpEvent.
+Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpEvent.
 
 ### Example Usage
 
@@ -579,7 +579,7 @@ func main() {
 
 ## CreateCrmEvent
 
-Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Returns the created CrmEvent.
+Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmEvent.
 
 ### Example Usage
 
@@ -608,13 +608,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-20T19:26:12.618Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-21T12:30:24.783Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("438a3cf7-4193-4014-8bff-87b93aaf5d52"),
+            ID: unifiedgosdk.Pointer("91957d92-2cdd-4d44-8b99-81737aaf43a9"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-08T06:18:22.285Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-09T06:28:15.658Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1192,7 +1192,7 @@ func main() {
 
 ## PatchCalendarEvent
 
-Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1221,9 +1221,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-30T18:06:12.534Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-30T20:48:30.844Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3c8420f6-e429-4a42-8c34-9357bc9fbbe2"),
+            ID: unifiedgosdk.Pointer("2928ed59-115b-4e04-8ef4-402bf2b6f929"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -1233,15 +1233,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-08T22:59:21.469Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-09T17:57:17.309Z"),
                     ExcludedDates: []string{
-                        "2024-03-09T22:27:31.426Z",
+                        "2024-03-10T13:35:37.390Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-07T13:53:39.519Z",
-                        "2025-03-08T21:25:35.176Z",
-                        "2024-05-09T10:38:57.856Z",
+                        "2023-08-08T03:05:18.212Z",
+                        "2025-03-09T15:50:29.754Z",
+                        "2024-05-10T02:19:47.005Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -1578,11 +1578,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-30T08:40:24.442Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-30T11:22:30.003Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T11:58:58.341Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T15:01:41.288Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -1617,7 +1617,7 @@ func main() {
 
 ## PatchCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1674,7 +1674,7 @@ func main() {
 
 ## PatchCrmEvent
 
-Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1703,13 +1703,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-20T19:26:12.632Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-21T12:30:24.795Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb"),
+            ID: unifiedgosdk.Pointer("95f8240b-cc16-4b5a-9157-3f15b1c62ef6"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-08T06:18:22.305Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-09T06:28:15.675Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1743,7 +1743,7 @@ func main() {
 
 ## PatchMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1774,7 +1774,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("d6b5b1b8-25ca-4524-a0dd-40a388fd3af1"),
+            ID: unifiedgosdk.Pointer("5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -1976,7 +1976,7 @@ func main() {
 
 ## UpdateCalendarEvent
 
-Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2005,9 +2005,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-30T18:06:12.534Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-30T20:48:30.844Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3c8420f6-e429-4a42-8c34-9357bc9fbbe2"),
+            ID: unifiedgosdk.Pointer("2928ed59-115b-4e04-8ef4-402bf2b6f929"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -2017,15 +2017,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-08T22:59:21.469Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-09T17:57:17.309Z"),
                     ExcludedDates: []string{
-                        "2024-03-09T22:27:31.426Z",
+                        "2024-03-10T13:35:37.390Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-07T13:53:39.519Z",
-                        "2025-03-08T21:25:35.176Z",
-                        "2024-05-09T10:38:57.856Z",
+                        "2023-08-08T03:05:18.212Z",
+                        "2025-03-09T15:50:29.754Z",
+                        "2024-05-10T02:19:47.005Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -2362,11 +2362,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-30T08:40:24.442Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-30T11:22:30.003Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T11:58:58.341Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-07T15:01:41.288Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -2401,7 +2401,7 @@ func main() {
 
 ## UpdateCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2458,7 +2458,7 @@ func main() {
 
 ## UpdateCrmEvent
 
-Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2487,13 +2487,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-20T19:26:12.632Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-21T12:30:24.795Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb"),
+            ID: unifiedgosdk.Pointer("95f8240b-cc16-4b5a-9157-3f15b1c62ef6"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-08T06:18:22.305Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-09T06:28:15.675Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2527,7 +2527,7 @@ func main() {
 
 ## UpdateMessagingEvent
 
-Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2558,7 +2558,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("d6b5b1b8-25ca-4524-a0dd-40a388fd3af1"),
+            ID: unifiedgosdk.Pointer("5785c6b1-b95d-4c2d-a8b6-f7fbd3eaebf0"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),

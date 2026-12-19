@@ -13,7 +13,7 @@
 
 ## CreateAdsInsertionorder
 
-Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Returns the created AdsInsertionorder.
+Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsInsertionorder.
 
 ### Example Usage
 
@@ -40,11 +40,11 @@ func main() {
     res, err := s.Insertionorder.CreateAdsInsertionorder(ctx, operations.CreateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("fe7fa046-5b5d-4912-8562-1e249682b992"),
+            ID: unifiedgosdk.Pointer("37b7bbb9-0a7a-4d78-882b-069dc8b5e59d"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:33:27.933Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:46:49.568Z"),
         },
         ConnectionID: "<id>",
     })
@@ -186,7 +186,7 @@ func main() {
 
 ## PatchAdsInsertionorder
 
-Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -213,11 +213,11 @@ func main() {
     res, err := s.Insertionorder.PatchAdsInsertionorder(ctx, operations.PatchAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("ce14625a-9977-4a44-9f4d-00cdefe33b8a"),
+            ID: unifiedgosdk.Pointer("c5b7b66f-32a4-4799-8ee1-f89d24a09f9a"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:33:27.934Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:46:49.568Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -306,7 +306,7 @@ func main() {
 
 ## UpdateAdsInsertionorder
 
-Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -333,11 +333,11 @@ func main() {
     res, err := s.Insertionorder.UpdateAdsInsertionorder(ctx, operations.UpdateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("ce14625a-9977-4a44-9f4d-00cdefe33b8a"),
+            ID: unifiedgosdk.Pointer("c5b7b66f-32a4-4799-8ee1-f89d24a09f9a"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:33:27.934Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T08:46:49.568Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

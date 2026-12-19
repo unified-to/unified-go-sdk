@@ -14,7 +14,7 @@
 
 ## CreateMetadataMetadata
 
-Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Returns the created MetadataMetadata.
+Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MetadataMetadata.
 
 ### Example Usage
 
@@ -42,7 +42,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("1ee6f806-89cd-499d-b758-be82053ea519"),
+            ID: unifiedgosdk.Pointer("98b1abc8-43c6-41b2-a01e-ee0a057bdd67"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -52,7 +52,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-02T11:20:42.269Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T04:43:14.083Z"),
         },
         ConnectionID: "<id>",
     })
@@ -248,7 +248,7 @@ func main() {
 
 ## PatchMetadataMetadata
 
-Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -276,7 +276,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("ed7cda2a-d65b-44d9-9d8f-a71eae566814"),
+            ID: unifiedgosdk.Pointer("c7e16697-93f1-4952-b62d-b1d793d19a33"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -286,7 +286,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-02T11:20:42.272Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T04:43:14.086Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -375,7 +375,7 @@ func main() {
 
 ## UpdateMetadataMetadata
 
-Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -403,7 +403,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("ed7cda2a-d65b-44d9-9d8f-a71eae566814"),
+            ID: unifiedgosdk.Pointer("c7e16697-93f1-4952-b62d-b1d793d19a33"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -413,7 +413,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-02T11:20:42.272Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T04:43:14.086Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

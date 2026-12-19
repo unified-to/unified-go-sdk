@@ -31,7 +31,7 @@ func newMetadata(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateMetadataMetadata - Create a metadata
-// Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Returns the created MetadataMetadata.
+// Creates a MetadataMetadata. Provide the unified MetadataMetadata fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MetadataMetadata.
 func (s *Metadata) CreateMetadataMetadata(ctx context.Context, request operations.CreateMetadataMetadataRequest, opts ...operations.Option) (*operations.CreateMetadataMetadataResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -866,7 +866,7 @@ func (s *Metadata) ListMetadataMetadatas(ctx context.Context, request operations
 }
 
 // PatchMetadataMetadata - Update a metadata
-// Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+// Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Metadata) PatchMetadataMetadata(ctx context.Context, request operations.PatchMetadataMetadataRequest, opts ...operations.Option) (*operations.PatchMetadataMetadataResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1268,7 +1268,7 @@ func (s *Metadata) RemoveMetadataMetadata(ctx context.Context, request operation
 }
 
 // UpdateMetadataMetadata - Update a metadata
-// Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body.
+// Updates the MetadataMetadata identified by `id`. Provide the unified MetadataMetadata fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Metadata) UpdateMetadataMetadata(ctx context.Context, request operations.UpdateMetadataMetadataRequest, opts ...operations.Option) (*operations.UpdateMetadataMetadataResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

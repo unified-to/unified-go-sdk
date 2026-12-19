@@ -8,7 +8,7 @@
 
 ## CreateGenaiEmbedding
 
-Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Returns the created GenaiEmbedding.
+Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiEmbedding.
 
 ### Example Usage
 
@@ -41,7 +41,7 @@ func main() {
             Dimension: unifiedgosdk.Pointer[float64](423.0),
             Embeddings: unifiedgosdk.Pointer("Venia tutis cernuus viscus officiis utilis porro utique."),
             EncodingFormat: shared.EncodingFormatFloat.ToPointer(),
-            ID: unifiedgosdk.Pointer("86cef2b5-2e3a-4378-8ecb-98826f13ae96"),
+            ID: unifiedgosdk.Pointer("c547d38e-42c9-4f32-a8ef-00ee24d9e9df"),
             MaxTokens: unifiedgosdk.Pointer[float64](223.0),
             TokensUsed: unifiedgosdk.Pointer[float64](836.0),
             Type: unifiedgosdk.Pointer("classification"),

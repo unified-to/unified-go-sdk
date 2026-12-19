@@ -13,7 +13,7 @@
 
 ## CreatePropertyUnit
 
-Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
 
 ### Example Usage
 
@@ -50,7 +50,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("08e94d97-83c9-4261-a00d-7e38d103fc8c"),
+            ID: unifiedgosdk.Pointer("e00836f0-2399-456a-8a56-d96b138aa30a"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -58,7 +58,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-22T17:00:09.964Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-23T13:46:28.368Z"),
         },
         ConnectionID: "<id>",
     })
@@ -200,7 +200,7 @@ func main() {
 
 ## PatchPropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -237,7 +237,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("b5cd2e81-74d7-46bb-a769-cdcef4418221"),
+            ID: unifiedgosdk.Pointer("a4d466bd-74d2-418e-a5f3-e99d0eddf637"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -245,7 +245,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-22T17:00:09.973Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-23T13:46:28.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -334,7 +334,7 @@ func main() {
 
 ## UpdatePropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -371,7 +371,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("b5cd2e81-74d7-46bb-a769-cdcef4418221"),
+            ID: unifiedgosdk.Pointer("a4d466bd-74d2-418e-a5f3-e99d0eddf637"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -379,7 +379,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-22T17:00:09.973Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-23T13:46:28.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

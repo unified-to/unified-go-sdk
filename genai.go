@@ -31,7 +31,7 @@ func newGenai(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateGenaiAgent - Create an agent
-// Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Returns the created GenaiAgent.
+// Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiAgent.
 func (s *Genai) CreateGenaiAgent(ctx context.Context, request operations.CreateGenaiAgentRequest, opts ...operations.Option) (*operations.CreateGenaiAgentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Genai) CreateGenaiAgent(ctx context.Context, request operations.CreateG
 }
 
 // CreateGenaiDecision - Create a decision
-// Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Returns the created GenaiDecision.
+// Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiDecision.
 func (s *Genai) CreateGenaiDecision(ctx context.Context, request operations.CreateGenaiDecisionRequest, opts ...operations.Option) (*operations.CreateGenaiDecisionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Genai) CreateGenaiDecision(ctx context.Context, request operations.Crea
 }
 
 // CreateGenaiEmbedding - Create an embedding
-// Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Returns the created GenaiEmbedding.
+// Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiEmbedding.
 func (s *Genai) CreateGenaiEmbedding(ctx context.Context, request operations.CreateGenaiEmbeddingRequest, opts ...operations.Option) (*operations.CreateGenaiEmbeddingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Genai) CreateGenaiEmbedding(ctx context.Context, request operations.Cre
 }
 
 // CreateGenaiMemory - Create a memory
-// Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Returns the created GenaiMemory.
+// Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiMemory.
 func (s *Genai) CreateGenaiMemory(ctx context.Context, request operations.CreateGenaiMemoryRequest, opts ...operations.Option) (*operations.CreateGenaiMemoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Genai) CreateGenaiMemory(ctx context.Context, request operations.Create
 }
 
 // CreateGenaiOrganization - Create an organization
-// Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Returns the created GenaiOrganization.
+// Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiOrganization.
 func (s *Genai) CreateGenaiOrganization(ctx context.Context, request operations.CreateGenaiOrganizationRequest, opts ...operations.Option) (*operations.CreateGenaiOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Genai) CreateGenaiOrganization(ctx context.Context, request operations.
 }
 
 // CreateGenaiPrompt - Create a prompt
-// Creates a GenaiPrompt. Provide the unified GenaiPrompt fields in the request body; they are mapped to the provider's API. Returns the created GenaiPrompt.
+// Creates a GenaiPrompt. Provide the unified GenaiPrompt fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiPrompt.
 func (s *Genai) CreateGenaiPrompt(ctx context.Context, request operations.CreateGenaiPromptRequest, opts ...operations.Option) (*operations.CreateGenaiPromptResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Genai) CreateGenaiPrompt(ctx context.Context, request operations.Create
 }
 
 // CreateGenaiTask - Create a task
-// Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Returns the created GenaiTask.
+// Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiTask.
 func (s *Genai) CreateGenaiTask(ctx context.Context, request operations.CreateGenaiTaskRequest, opts ...operations.Option) (*operations.CreateGenaiTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4032,7 +4032,7 @@ func (s *Genai) ListGenaiTasks(ctx context.Context, request operations.ListGenai
 }
 
 // PatchGenaiAgent - Update an agent
-// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) PatchGenaiAgent(ctx context.Context, request operations.PatchGenaiAgentRequest, opts ...operations.Option) (*operations.PatchGenaiAgentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4247,7 +4247,7 @@ func (s *Genai) PatchGenaiAgent(ctx context.Context, request operations.PatchGen
 }
 
 // PatchGenaiMemory - Update a memory
-// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) PatchGenaiMemory(ctx context.Context, request operations.PatchGenaiMemoryRequest, opts ...operations.Option) (*operations.PatchGenaiMemoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4462,7 +4462,7 @@ func (s *Genai) PatchGenaiMemory(ctx context.Context, request operations.PatchGe
 }
 
 // PatchGenaiOrganization - Update an organization
-// Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+// Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) PatchGenaiOrganization(ctx context.Context, request operations.PatchGenaiOrganizationRequest, opts ...operations.Option) (*operations.PatchGenaiOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4677,7 +4677,7 @@ func (s *Genai) PatchGenaiOrganization(ctx context.Context, request operations.P
 }
 
 // PatchGenaiTask - Update a task
-// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) PatchGenaiTask(ctx context.Context, request operations.PatchGenaiTaskRequest, opts ...operations.Option) (*operations.PatchGenaiTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5827,7 +5827,7 @@ func (s *Genai) RemoveGenaiTask(ctx context.Context, request operations.RemoveGe
 }
 
 // UpdateGenaiAgent - Update an agent
-// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+// Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) UpdateGenaiAgent(ctx context.Context, request operations.UpdateGenaiAgentRequest, opts ...operations.Option) (*operations.UpdateGenaiAgentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6042,7 +6042,7 @@ func (s *Genai) UpdateGenaiAgent(ctx context.Context, request operations.UpdateG
 }
 
 // UpdateGenaiMemory - Update a memory
-// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) UpdateGenaiMemory(ctx context.Context, request operations.UpdateGenaiMemoryRequest, opts ...operations.Option) (*operations.UpdateGenaiMemoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6257,7 +6257,7 @@ func (s *Genai) UpdateGenaiMemory(ctx context.Context, request operations.Update
 }
 
 // UpdateGenaiOrganization - Update an organization
-// Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+// Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) UpdateGenaiOrganization(ctx context.Context, request operations.UpdateGenaiOrganizationRequest, opts ...operations.Option) (*operations.UpdateGenaiOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6472,7 +6472,7 @@ func (s *Genai) UpdateGenaiOrganization(ctx context.Context, request operations.
 }
 
 // UpdateGenaiTask - Update a task
-// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Genai) UpdateGenaiTask(ctx context.Context, request operations.UpdateGenaiTaskRequest, opts ...operations.Option) (*operations.UpdateGenaiTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -13,7 +13,7 @@
 
 ## CreateHrisEarning
 
-Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
 
 ### Example Usage
 
@@ -43,12 +43,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("b875b177-d291-4036-abde-7e33bf45a67e"),
+            ID: unifiedgosdk.Pointer("8f6f59a0-0fd2-4e46-83dd-fe8b50d76c4a"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-20T16:15:24.819Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-21T03:13:07.211Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T14:52:57.392Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T18:07:58.070Z"),
         },
         ConnectionID: "<id>",
     })
@@ -190,7 +190,7 @@ func main() {
 
 ## PatchHrisEarning
 
-Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -220,12 +220,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("23e62679-4b0d-4f1d-9f98-93df8fbf4a0e"),
+            ID: unifiedgosdk.Pointer("4c22e959-efed-4a0d-b06b-ae36e032e64c"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-20T16:15:24.824Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-21T03:13:07.214Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T14:52:57.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T18:07:58.071Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -314,7 +314,7 @@ func main() {
 
 ## UpdateHrisEarning
 
-Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -344,12 +344,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("23e62679-4b0d-4f1d-9f98-93df8fbf4a0e"),
+            ID: unifiedgosdk.Pointer("4c22e959-efed-4a0d-b06b-ae36e032e64c"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-20T16:15:24.824Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-21T03:13:07.214Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T14:52:57.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T18:07:58.071Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

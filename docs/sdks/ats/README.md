@@ -57,7 +57,7 @@
 
 ## CreateAtsActivity
 
-Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Returns the created AtsActivity.
+Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsActivity.
 
 ### Example Usage
 
@@ -85,7 +85,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("95e4838f-f9a7-4efd-8423-e544843c97c3"),
+            ID: unifiedgosdk.Pointer("ff61e7ff-8e6b-4bea-ade7-2f2c349c0d3b"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -95,7 +95,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("6d457b4f-59da-4510-a3ef-f9c1ba179443"),
+                    ID: unifiedgosdk.Pointer("6c70b033-5d77-49b3-9249-4a18017cf621"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -106,7 +106,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-24T16:51:51.865Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-25T13:58:26.811Z"),
         },
         ConnectionID: "<id>",
     })
@@ -139,7 +139,7 @@ func main() {
 
 ## CreateAtsApplication
 
-Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Returns the created AtsApplication.
+Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsApplication.
 
 ### Example Usage
 
@@ -166,10 +166,10 @@ func main() {
     res, err := s.Ats.CreateAtsApplication(ctx, operations.CreateAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-06T09:15:10.777Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.916Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-01T05:41:11.158Z"),
-            ID: unifiedgosdk.Pointer("ec847cf2-dba4-4d82-bdaa-3be2e634d032"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.672Z"),
+            ID: unifiedgosdk.Pointer("bb5b7fa0-69fd-4c2b-9c63-c2c11d6d8a2c"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -178,7 +178,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("cdbf7ffc-ade7-43b1-b007-87ba3de8fe1b"),
+                    ID: unifiedgosdk.Pointer("40b6fa24-1f41-4b0b-92a7-160be6cac201"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -189,12 +189,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-08T00:17:36.467Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.335Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-15T05:11:17.381Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.846Z"),
         },
         ConnectionID: "<id>",
     })
@@ -227,7 +227,7 @@ func main() {
 
 ## CreateAtsCandidate
 
-Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Returns the created AtsCandidate.
+Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCandidate.
 
 ### Example Usage
 
@@ -266,18 +266,18 @@ func main() {
             DateOfBirth: types.MustNewTimeFromString("1994-07-05T19:48:57.631Z"),
             Education: []shared.AtsCandidateEducation{
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("wilt powerfully"),
+                    Degree: unifiedgosdk.Pointer("decide wise"),
                     EndAt: types.MustNewTimeFromString("1978-04-14T07:58:36.326Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("totam"),
-                    Institution: unifiedgosdk.Pointer("Wunsch - Grimes-Heller"),
+                    FieldOfStudy: unifiedgosdk.Pointer("cui"),
+                    Institution: unifiedgosdk.Pointer("Kutch, Flatley and Schumm"),
                     Level: unifiedgosdk.Pointer("phd"),
                     StartAt: types.MustNewTimeFromString("1994-06-09T13:31:39.059Z"),
                 },
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("substantial yum"),
+                    Degree: unifiedgosdk.Pointer("ironclad where"),
                     EndAt: types.MustNewTimeFromString("1989-09-06T03:32:39.901Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("commodi"),
-                    Institution: unifiedgosdk.Pointer("Franecki and Sons"),
+                    FieldOfStudy: unifiedgosdk.Pointer("admiratio"),
+                    Institution: unifiedgosdk.Pointer("Hand Inc"),
                     Level: unifiedgosdk.Pointer("highschool"),
                     StartAt: types.MustNewTimeFromString("1992-11-28T20:23:20.311Z"),
                 },
@@ -292,22 +292,26 @@ func main() {
             Experiences: []shared.AtsCandidateExperience{
                 shared.AtsCandidateExperience{
                     CompanyName: unifiedgosdk.Pointer("Mayert - Rohan"),
+                    Description: unifiedgosdk.Pointer("Demonstro surgo sperno ustulo usitas curtus tactus consequuntur carpo."),
                     EndAt: types.MustNewTimeFromString("1974-03-01T17:02:58.824Z"),
+                    IsCurrent: unifiedgosdk.Pointer(false),
                     StartAt: types.MustNewTimeFromString("1999-09-21T22:12:51.663Z"),
                     Title: unifiedgosdk.Pointer("Central Response Designer"),
                 },
                 shared.AtsCandidateExperience{
-                    CompanyName: unifiedgosdk.Pointer("Padberg, Keeling and Franey"),
+                    CompanyName: unifiedgosdk.Pointer("Buckridge and Sons"),
+                    Description: unifiedgosdk.Pointer("Conscendo ipsa ara avaritia amplus."),
                     EndAt: types.MustNewTimeFromString("2004-10-14T14:01:00.717Z"),
+                    IsCurrent: unifiedgosdk.Pointer(true),
                     StartAt: types.MustNewTimeFromString("1996-12-15T04:12:04.582Z"),
-                    Title: unifiedgosdk.Pointer("Central Communications Producer"),
+                    Title: unifiedgosdk.Pointer("Principal Brand Strategist"),
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
-            HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("8e4e481b-9a30-4be6-87d1-623ce7e4ef10"),
+            HasDoNotContact: unifiedgosdk.Pointer(true),
+            ID: unifiedgosdk.Pointer("fd04c1f7-40bd-4b92-a59f-22324117286f"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
-            IsPrivate: unifiedgosdk.Pointer(true),
+            IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
             LastName: unifiedgosdk.Pointer("Rempel"),
             LinkUrls: []string{
@@ -321,25 +325,25 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("32b4d6d7-4d58-41e7-a903-1b304df1c8f9"),
+                    ID: unifiedgosdk.Pointer("2f0949b6-36e9-4878-844d-97c3ee3add4a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
-                        "chirographum",
+                        "sperno",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Alyce Rempel"),
             Origin: shared.OriginAgency.ToPointer(),
             Skills: []string{
-                "curvo",
-                "voveo",
+                "vobis",
+                "acquiro",
             },
             Sources: []string{
                 "tripudio",
                 "volup",
             },
-            Summary: unifiedgosdk.Pointer("Spero nostrum damnatio averto pecus cervus aspicio. Stabilis thesis admiratio. Acquiro sperno voluptate laboriosam comitatus teres doloribus canonicus considero tersus."),
+            Summary: unifiedgosdk.Pointer("Laboriosam comitatus teres doloribus canonicus considero tersus adsuesco toties clam. Vulgo vesco venio absorbeo attonbitus complectus amor admitto occaecati. Curo deorsum conspergo ultio considero."),
             Tags: []string{
                 "alo",
             },
@@ -350,7 +354,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-09T00:52:03.773Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-09T05:10:38.615Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -384,7 +388,7 @@ func main() {
 
 ## CreateAtsCompany
 
-Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Returns the created AtsCompany.
+Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCompany.
 
 ### Example Usage
 
@@ -417,10 +421,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("2f939906-ba6a-41c2-918d-a9d2104d2236"),
+            ID: unifiedgosdk.Pointer("449858d3-6315-465a-8fdc-38cfe9d44d91"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-12T08:23:54.548Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-12T13:04:35.377Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -454,7 +458,7 @@ func main() {
 
 ## CreateAtsDocument
 
-Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Returns the created AtsDocument.
+Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsDocument.
 
 ### Example Usage
 
@@ -483,10 +487,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("7748ed94-9e12-4b95-8363-c30119c9e442"),
+            ID: unifiedgosdk.Pointer("96827015-0d11-4bb1-adfa-cc40fbd272d6"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-21T18:13:23.869Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-22T00:18:53.067Z"),
         },
         ConnectionID: "<id>",
     })
@@ -519,7 +523,7 @@ func main() {
 
 ## CreateAtsInterview
 
-Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Returns the created AtsInterview.
+Creates a AtsInterview. Provide the unified AtsInterview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsInterview.
 
 ### Example Usage
 
@@ -547,13 +551,13 @@ func main() {
         AtsInterview: shared.AtsInterview{
             CreatedAt: types.MustNewTimeFromString("2021-11-28T03:14:47.774Z"),
             EndAt: types.MustNewTimeFromString("2021-12-08T06:33:19.583Z"),
-            ID: unifiedgosdk.Pointer("890ed075-ff05-40a3-a649-def1ecb7a381"),
+            ID: unifiedgosdk.Pointer("a5f779bb-31c3-4be1-881c-66543ea7f6d8"),
             Location: unifiedgosdk.Pointer("9604 S Pine Street"),
             MeetingURL: unifiedgosdk.Pointer("https://gummy-battle.name/"),
             Metadata: []shared.AtsMetadata{},
             StartAt: types.MustNewTimeFromString("2021-12-08T06:03:19.583Z"),
             Status: shared.AtsInterviewStatusScheduled.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-15T05:44:32.891Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-15T14:45:42.971Z"),
         },
         ConnectionID: "<id>",
     })
@@ -586,7 +590,7 @@ func main() {
 
 ## CreateAtsJob
 
-Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Returns the created AtsJob.
+Creates a AtsJob. Provide the unified AtsJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsJob.
 
 ### Example Usage
 
@@ -649,7 +653,7 @@ func main() {
                 },
             },
             HiringManagers: []shared.AtsReference{},
-            ID: unifiedgosdk.Pointer("37aef6b4-ca26-425f-baba-3df943b95e13"),
+            ID: unifiedgosdk.Pointer("52a5ed31-b308-4f0c-8d9e-1c8448240ba6"),
             Industry: unifiedgosdk.Pointer("Refined Ceramic Keyboard"),
             LanguageLocale: unifiedgosdk.Pointer("en"),
             Metadata: []shared.AtsMetadata{
@@ -660,7 +664,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8602a864-61c2-49c2-b194-7c17e94e628b"),
+                    ID: unifiedgosdk.Pointer("6e808829-687a-4021-94d3-3c28fcfdfede"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -675,7 +679,7 @@ func main() {
             Openings: []shared.AtsJobOpening{
                 shared.AtsJobOpening{
                     CloseReason: unifiedgosdk.Pointer("Tolero aequus tamquam inflammatio asporto canis vinitor utrum."),
-                    OpenedAt: types.MustNewTimeFromString("2026-07-29T10:51:16.476Z"),
+                    OpenedAt: types.MustNewTimeFromString("2026-07-30T08:26:16.830Z"),
                     Status: shared.AtsJobOpeningStatusOpen.ToPointer(),
                 },
             },
@@ -689,14 +693,14 @@ func main() {
                         Region: unifiedgosdk.Pointer("Utah"),
                         RegionCode: unifiedgosdk.Pointer("NE"),
                     },
-                    CreatedAt: types.MustNewTimeFromString("2026-09-25T04:36:29.429Z"),
+                    CreatedAt: types.MustNewTimeFromString("2026-09-26T03:17:08.965Z"),
                     Description: unifiedgosdk.Pointer("Sublime."),
-                    ID: unifiedgosdk.Pointer("245f81b4-1909-4421-967a-bc45bd8a1f59"),
+                    ID: unifiedgosdk.Pointer("4f16654c-20fa-40c8-ab6b-731983de6ed3"),
                     IsActive: unifiedgosdk.Pointer(false),
                     Location: unifiedgosdk.Pointer("5699 Purdy Motorway"),
                     Name: unifiedgosdk.Pointer("Legacy Implementation Orchestrator"),
                     PostingURL: unifiedgosdk.Pointer("https://elementary-privilege.com/"),
-                    UpdatedAt: types.MustNewTimeFromString("2026-10-22T17:55:43.588Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2026-10-23T17:07:43.012Z"),
                 },
             },
             PublicJobUrls: []string{
@@ -706,7 +710,7 @@ func main() {
             Questions: []shared.AtsJobQuestion{
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Capitulus."),
-                    ID: unifiedgosdk.Pointer("52c2cb53-ad03-4dd1-935d-61b33e7d836a"),
+                    ID: unifiedgosdk.Pointer("c84bf65f-26fc-4bac-85bf-43b88a2c718b"),
                     MaxLength: unifiedgosdk.Pointer[float64](214.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -719,7 +723,7 @@ func main() {
                     Type: shared.AtsJobQuestionTypeText,
                 },
                 shared.AtsJobQuestion{
-                    ID: unifiedgosdk.Pointer("c8de2c7c-a04a-4490-b139-796e517c8b1c"),
+                    ID: unifiedgosdk.Pointer("99904416-7fc8-45e9-9081-dbeff756de2a"),
                     MaxLength: unifiedgosdk.Pointer[float64](309.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -732,7 +736,7 @@ func main() {
                 },
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Confero trepide."),
-                    ID: unifiedgosdk.Pointer("5c2f1fa0-92c1-43d0-8aec-25244941b041"),
+                    ID: unifiedgosdk.Pointer("b5f47e8d-ac02-4220-bba8-c21f2cdcbe0f"),
                     MaxLength: unifiedgosdk.Pointer[float64](428.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -750,7 +754,7 @@ func main() {
             },
             Status: shared.AtsJobStatusArchived.ToPointer(),
             Summary: unifiedgosdk.Pointer("Contra damno desolo suadeo utrimque cresco aetas turpis."),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-15T04:49:22.291Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-16T00:24:42.078Z"),
         },
         ConnectionID: "<id>",
     })
@@ -783,7 +787,7 @@ func main() {
 
 ## CreateAtsScorecard
 
-Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Returns the created AtsScorecard.
+Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsScorecard.
 
 ### Example Usage
 
@@ -811,7 +815,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("f9778ce0-4c29-4f60-a2c3-2fdbdd1438fd"),
+            ID: unifiedgosdk.Pointer("0ecf2401-a9a1-421d-811e-6b377365922c"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -825,7 +829,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-21T13:24:47.255Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-21T20:06:24.135Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1839,7 +1843,7 @@ func main() {
 
 ## PatchAtsActivity
 
-Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1867,7 +1871,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("c68d6af0-8e48-40c5-bece-f2d854d745fc"),
+            ID: unifiedgosdk.Pointer("d9c4613e-5127-42a1-a7ac-6829721fb613"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -1877,7 +1881,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("86e04d60-7fff-4ba4-aeb8-1f6e8a9e3c32"),
+                    ID: unifiedgosdk.Pointer("c0233cd8-0845-4451-9119-dd9d3b85ecf6"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -1888,7 +1892,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-24T16:51:51.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-25T13:58:26.820Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1922,7 +1926,7 @@ func main() {
 
 ## PatchAtsApplication
 
-Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1949,10 +1953,10 @@ func main() {
     res, err := s.Ats.PatchAtsApplication(ctx, operations.PatchAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-06T09:15:10.785Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.923Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-01T05:41:11.169Z"),
-            ID: unifiedgosdk.Pointer("6340f219-1ff1-417b-b04c-138921f6fd3e"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.682Z"),
+            ID: unifiedgosdk.Pointer("3800ded8-adc6-4ec1-8aa6-750f1993dea1"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -1961,7 +1965,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("994eb94e-1888-4c89-a716-86e00ffb27af"),
+                    ID: unifiedgosdk.Pointer("5121b5ef-98ea-4ea5-b881-5d7052372f23"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -1972,12 +1976,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-08T00:17:36.480Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.346Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-15T05:11:17.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.857Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2011,7 +2015,7 @@ func main() {
 
 ## PatchAtsCandidate
 
-Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2050,18 +2054,18 @@ func main() {
             DateOfBirth: types.MustNewTimeFromString("1994-07-05T19:48:57.631Z"),
             Education: []shared.AtsCandidateEducation{
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("wilt powerfully"),
+                    Degree: unifiedgosdk.Pointer("decide wise"),
                     EndAt: types.MustNewTimeFromString("1978-04-14T07:58:36.326Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("totam"),
-                    Institution: unifiedgosdk.Pointer("Wunsch - Grimes-Heller"),
+                    FieldOfStudy: unifiedgosdk.Pointer("cui"),
+                    Institution: unifiedgosdk.Pointer("Kutch, Flatley and Schumm"),
                     Level: unifiedgosdk.Pointer("phd"),
                     StartAt: types.MustNewTimeFromString("1994-06-09T13:31:39.059Z"),
                 },
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("substantial yum"),
+                    Degree: unifiedgosdk.Pointer("ironclad where"),
                     EndAt: types.MustNewTimeFromString("1989-09-06T03:32:39.901Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("commodi"),
-                    Institution: unifiedgosdk.Pointer("Franecki and Sons"),
+                    FieldOfStudy: unifiedgosdk.Pointer("admiratio"),
+                    Institution: unifiedgosdk.Pointer("Hand Inc"),
                     Level: unifiedgosdk.Pointer("highschool"),
                     StartAt: types.MustNewTimeFromString("1992-11-28T20:23:20.311Z"),
                 },
@@ -2076,22 +2080,26 @@ func main() {
             Experiences: []shared.AtsCandidateExperience{
                 shared.AtsCandidateExperience{
                     CompanyName: unifiedgosdk.Pointer("Mayert - Rohan"),
+                    Description: unifiedgosdk.Pointer("Demonstro surgo sperno ustulo usitas curtus tactus consequuntur carpo."),
                     EndAt: types.MustNewTimeFromString("1974-03-01T17:02:58.824Z"),
+                    IsCurrent: unifiedgosdk.Pointer(false),
                     StartAt: types.MustNewTimeFromString("1999-09-21T22:12:51.663Z"),
                     Title: unifiedgosdk.Pointer("Central Response Designer"),
                 },
                 shared.AtsCandidateExperience{
-                    CompanyName: unifiedgosdk.Pointer("Padberg, Keeling and Franey"),
+                    CompanyName: unifiedgosdk.Pointer("Buckridge and Sons"),
+                    Description: unifiedgosdk.Pointer("Conscendo ipsa ara avaritia amplus."),
                     EndAt: types.MustNewTimeFromString("2004-10-14T14:01:00.717Z"),
+                    IsCurrent: unifiedgosdk.Pointer(true),
                     StartAt: types.MustNewTimeFromString("1996-12-15T04:12:04.582Z"),
-                    Title: unifiedgosdk.Pointer("Central Communications Producer"),
+                    Title: unifiedgosdk.Pointer("Principal Brand Strategist"),
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
-            HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("00940937-e116-4eca-aec2-b85eb2f3a0c3"),
+            HasDoNotContact: unifiedgosdk.Pointer(true),
+            ID: unifiedgosdk.Pointer("82c8335a-e630-44a1-a225-c82fc201f1fb"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
-            IsPrivate: unifiedgosdk.Pointer(true),
+            IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
             LastName: unifiedgosdk.Pointer("Rempel"),
             LinkUrls: []string{
@@ -2105,25 +2113,25 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8cb3b40a-331b-47db-9e6b-2e53bb7e6729"),
+                    ID: unifiedgosdk.Pointer("da37287a-77e6-4e63-b355-c932cd3e16e2"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
-                        "chirographum",
+                        "sperno",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Alyce Rempel"),
             Origin: shared.OriginAgency.ToPointer(),
             Skills: []string{
-                "curvo",
-                "voveo",
+                "vobis",
+                "acquiro",
             },
             Sources: []string{
                 "tripudio",
                 "volup",
             },
-            Summary: unifiedgosdk.Pointer("Spero nostrum damnatio averto pecus cervus aspicio. Stabilis thesis admiratio. Acquiro sperno voluptate laboriosam comitatus teres doloribus canonicus considero tersus."),
+            Summary: unifiedgosdk.Pointer("Laboriosam comitatus teres doloribus canonicus considero tersus adsuesco toties clam. Vulgo vesco venio absorbeo attonbitus complectus amor admitto occaecati. Curo deorsum conspergo ultio considero."),
             Tags: []string{
                 "alo",
             },
@@ -2134,7 +2142,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-09T00:52:03.776Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-09T05:10:38.619Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -2169,7 +2177,7 @@ func main() {
 
 ## PatchAtsCompany
 
-Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2202,10 +2210,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("5879f7f5-edb2-41da-95fb-b9b7980e236c"),
+            ID: unifiedgosdk.Pointer("ac67e0a0-acf3-4276-ab75-b207490746ed"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-12T08:23:54.550Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-12T13:04:35.379Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -2240,7 +2248,7 @@ func main() {
 
 ## PatchAtsDocument
 
-Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2269,10 +2277,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("203067a2-fd2a-45c9-a493-c2bed6f1e3ac"),
+            ID: unifiedgosdk.Pointer("516fa5a5-35e4-4e52-9822-f71cf417511e"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-21T18:13:23.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-22T00:18:53.069Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2306,7 +2314,7 @@ func main() {
 
 ## PatchAtsInterview
 
-Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2334,13 +2342,13 @@ func main() {
         AtsInterview: shared.AtsInterview{
             CreatedAt: types.MustNewTimeFromString("2021-11-28T03:14:47.774Z"),
             EndAt: types.MustNewTimeFromString("2021-12-08T06:33:19.583Z"),
-            ID: unifiedgosdk.Pointer("2b9deed9-2eb1-4f02-868b-00c727f39ac2"),
+            ID: unifiedgosdk.Pointer("c4f7110f-10f7-43a5-b3f2-41156f9f92ab"),
             Location: unifiedgosdk.Pointer("9604 S Pine Street"),
             MeetingURL: unifiedgosdk.Pointer("https://gummy-battle.name/"),
             Metadata: []shared.AtsMetadata{},
             StartAt: types.MustNewTimeFromString("2021-12-08T06:03:19.583Z"),
             Status: shared.AtsInterviewStatusScheduled.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-15T05:44:32.893Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-15T14:45:42.972Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2374,7 +2382,7 @@ func main() {
 
 ## PatchAtsJob
 
-Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2437,7 +2445,7 @@ func main() {
                 },
             },
             HiringManagers: []shared.AtsReference{},
-            ID: unifiedgosdk.Pointer("6a981b9c-2bf4-4d82-980e-233f2689045a"),
+            ID: unifiedgosdk.Pointer("e1cf31b2-ad34-482d-a3ea-c87c72095c80"),
             Industry: unifiedgosdk.Pointer("Refined Ceramic Keyboard"),
             LanguageLocale: unifiedgosdk.Pointer("en"),
             Metadata: []shared.AtsMetadata{
@@ -2448,7 +2456,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("661750a1-c349-4ba9-9a7c-efa290ea2451"),
+                    ID: unifiedgosdk.Pointer("2e471ab5-0a02-4a6a-9d9a-383bd8ed8b5d"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -2463,7 +2471,7 @@ func main() {
             Openings: []shared.AtsJobOpening{
                 shared.AtsJobOpening{
                     CloseReason: unifiedgosdk.Pointer("Tolero aequus tamquam inflammatio asporto canis vinitor utrum."),
-                    OpenedAt: types.MustNewTimeFromString("2026-07-29T10:51:16.499Z"),
+                    OpenedAt: types.MustNewTimeFromString("2026-07-30T08:26:16.852Z"),
                     Status: shared.AtsJobOpeningStatusOpen.ToPointer(),
                 },
             },
@@ -2477,14 +2485,14 @@ func main() {
                         Region: unifiedgosdk.Pointer("Utah"),
                         RegionCode: unifiedgosdk.Pointer("NE"),
                     },
-                    CreatedAt: types.MustNewTimeFromString("2026-09-25T04:36:29.454Z"),
+                    CreatedAt: types.MustNewTimeFromString("2026-09-26T03:17:08.987Z"),
                     Description: unifiedgosdk.Pointer("Sublime."),
-                    ID: unifiedgosdk.Pointer("3dc43061-e1f6-4a16-9ad4-1b2302075aa8"),
+                    ID: unifiedgosdk.Pointer("3c8c0079-f24b-4301-b188-3f07aa508018"),
                     IsActive: unifiedgosdk.Pointer(false),
                     Location: unifiedgosdk.Pointer("5699 Purdy Motorway"),
                     Name: unifiedgosdk.Pointer("Legacy Implementation Orchestrator"),
                     PostingURL: unifiedgosdk.Pointer("https://elementary-privilege.com/"),
-                    UpdatedAt: types.MustNewTimeFromString("2026-10-22T17:55:43.614Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2026-10-23T17:07:43.035Z"),
                 },
             },
             PublicJobUrls: []string{
@@ -2494,7 +2502,7 @@ func main() {
             Questions: []shared.AtsJobQuestion{
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Capitulus."),
-                    ID: unifiedgosdk.Pointer("5bc74f1f-c876-4b39-97c6-4cf9a6717c94"),
+                    ID: unifiedgosdk.Pointer("ec8a25ee-9e63-4b28-98ed-6afd66a9441f"),
                     MaxLength: unifiedgosdk.Pointer[float64](214.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -2507,7 +2515,7 @@ func main() {
                     Type: shared.AtsJobQuestionTypeText,
                 },
                 shared.AtsJobQuestion{
-                    ID: unifiedgosdk.Pointer("527e965d-5169-4a12-8fb4-7158885619c2"),
+                    ID: unifiedgosdk.Pointer("7e6c9f78-8b6f-4b77-9b19-c200421ee848"),
                     MaxLength: unifiedgosdk.Pointer[float64](309.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -2520,7 +2528,7 @@ func main() {
                 },
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Confero trepide."),
-                    ID: unifiedgosdk.Pointer("6aec90e8-4470-4462-8e5b-f2df00ac9d7b"),
+                    ID: unifiedgosdk.Pointer("16547e42-e938-4b75-9ecb-fa34876f197c"),
                     MaxLength: unifiedgosdk.Pointer[float64](428.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -2538,7 +2546,7 @@ func main() {
             },
             Status: shared.AtsJobStatusArchived.ToPointer(),
             Summary: unifiedgosdk.Pointer("Contra damno desolo suadeo utrimque cresco aetas turpis."),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-15T04:49:22.311Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-16T00:24:42.097Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2572,7 +2580,7 @@ func main() {
 
 ## PatchAtsScorecard
 
-Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2600,7 +2608,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("4f6417e2-4296-450f-a606-6e34ab2cedc7"),
+            ID: unifiedgosdk.Pointer("84afd93c-7cc7-44e7-a363-64194b2a19bb"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -2614,7 +2622,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-21T13:24:47.258Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-21T20:06:24.137Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3088,7 +3096,7 @@ func main() {
 
 ## UpdateAtsActivity
 
-Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3116,7 +3124,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("c68d6af0-8e48-40c5-bece-f2d854d745fc"),
+            ID: unifiedgosdk.Pointer("d9c4613e-5127-42a1-a7ac-6829721fb613"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -3126,7 +3134,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("86e04d60-7fff-4ba4-aeb8-1f6e8a9e3c32"),
+                    ID: unifiedgosdk.Pointer("c0233cd8-0845-4451-9119-dd9d3b85ecf6"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -3137,7 +3145,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-24T16:51:51.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-25T13:58:26.820Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3171,7 +3179,7 @@ func main() {
 
 ## UpdateAtsApplication
 
-Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3198,10 +3206,10 @@ func main() {
     res, err := s.Ats.UpdateAtsApplication(ctx, operations.UpdateAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-06T09:15:10.785Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.923Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-01T05:41:11.169Z"),
-            ID: unifiedgosdk.Pointer("6340f219-1ff1-417b-b04c-138921f6fd3e"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.682Z"),
+            ID: unifiedgosdk.Pointer("3800ded8-adc6-4ec1-8aa6-750f1993dea1"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -3210,7 +3218,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("994eb94e-1888-4c89-a716-86e00ffb27af"),
+                    ID: unifiedgosdk.Pointer("5121b5ef-98ea-4ea5-b881-5d7052372f23"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -3221,12 +3229,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-08T00:17:36.480Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.346Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-15T05:11:17.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.857Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3260,7 +3268,7 @@ func main() {
 
 ## UpdateAtsCandidate
 
-Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3299,18 +3307,18 @@ func main() {
             DateOfBirth: types.MustNewTimeFromString("1994-07-05T19:48:57.631Z"),
             Education: []shared.AtsCandidateEducation{
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("wilt powerfully"),
+                    Degree: unifiedgosdk.Pointer("decide wise"),
                     EndAt: types.MustNewTimeFromString("1978-04-14T07:58:36.326Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("totam"),
-                    Institution: unifiedgosdk.Pointer("Wunsch - Grimes-Heller"),
+                    FieldOfStudy: unifiedgosdk.Pointer("cui"),
+                    Institution: unifiedgosdk.Pointer("Kutch, Flatley and Schumm"),
                     Level: unifiedgosdk.Pointer("phd"),
                     StartAt: types.MustNewTimeFromString("1994-06-09T13:31:39.059Z"),
                 },
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("substantial yum"),
+                    Degree: unifiedgosdk.Pointer("ironclad where"),
                     EndAt: types.MustNewTimeFromString("1989-09-06T03:32:39.901Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("commodi"),
-                    Institution: unifiedgosdk.Pointer("Franecki and Sons"),
+                    FieldOfStudy: unifiedgosdk.Pointer("admiratio"),
+                    Institution: unifiedgosdk.Pointer("Hand Inc"),
                     Level: unifiedgosdk.Pointer("highschool"),
                     StartAt: types.MustNewTimeFromString("1992-11-28T20:23:20.311Z"),
                 },
@@ -3325,22 +3333,26 @@ func main() {
             Experiences: []shared.AtsCandidateExperience{
                 shared.AtsCandidateExperience{
                     CompanyName: unifiedgosdk.Pointer("Mayert - Rohan"),
+                    Description: unifiedgosdk.Pointer("Demonstro surgo sperno ustulo usitas curtus tactus consequuntur carpo."),
                     EndAt: types.MustNewTimeFromString("1974-03-01T17:02:58.824Z"),
+                    IsCurrent: unifiedgosdk.Pointer(false),
                     StartAt: types.MustNewTimeFromString("1999-09-21T22:12:51.663Z"),
                     Title: unifiedgosdk.Pointer("Central Response Designer"),
                 },
                 shared.AtsCandidateExperience{
-                    CompanyName: unifiedgosdk.Pointer("Padberg, Keeling and Franey"),
+                    CompanyName: unifiedgosdk.Pointer("Buckridge and Sons"),
+                    Description: unifiedgosdk.Pointer("Conscendo ipsa ara avaritia amplus."),
                     EndAt: types.MustNewTimeFromString("2004-10-14T14:01:00.717Z"),
+                    IsCurrent: unifiedgosdk.Pointer(true),
                     StartAt: types.MustNewTimeFromString("1996-12-15T04:12:04.582Z"),
-                    Title: unifiedgosdk.Pointer("Central Communications Producer"),
+                    Title: unifiedgosdk.Pointer("Principal Brand Strategist"),
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
-            HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("00940937-e116-4eca-aec2-b85eb2f3a0c3"),
+            HasDoNotContact: unifiedgosdk.Pointer(true),
+            ID: unifiedgosdk.Pointer("82c8335a-e630-44a1-a225-c82fc201f1fb"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
-            IsPrivate: unifiedgosdk.Pointer(true),
+            IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
             LastName: unifiedgosdk.Pointer("Rempel"),
             LinkUrls: []string{
@@ -3354,25 +3366,25 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8cb3b40a-331b-47db-9e6b-2e53bb7e6729"),
+                    ID: unifiedgosdk.Pointer("da37287a-77e6-4e63-b355-c932cd3e16e2"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
-                        "chirographum",
+                        "sperno",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Alyce Rempel"),
             Origin: shared.OriginAgency.ToPointer(),
             Skills: []string{
-                "curvo",
-                "voveo",
+                "vobis",
+                "acquiro",
             },
             Sources: []string{
                 "tripudio",
                 "volup",
             },
-            Summary: unifiedgosdk.Pointer("Spero nostrum damnatio averto pecus cervus aspicio. Stabilis thesis admiratio. Acquiro sperno voluptate laboriosam comitatus teres doloribus canonicus considero tersus."),
+            Summary: unifiedgosdk.Pointer("Laboriosam comitatus teres doloribus canonicus considero tersus adsuesco toties clam. Vulgo vesco venio absorbeo attonbitus complectus amor admitto occaecati. Curo deorsum conspergo ultio considero."),
             Tags: []string{
                 "alo",
             },
@@ -3383,7 +3395,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-09T00:52:03.776Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-09T05:10:38.619Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -3418,7 +3430,7 @@ func main() {
 
 ## UpdateAtsCompany
 
-Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3451,10 +3463,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("5879f7f5-edb2-41da-95fb-b9b7980e236c"),
+            ID: unifiedgosdk.Pointer("ac67e0a0-acf3-4276-ab75-b207490746ed"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-12T08:23:54.550Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-12T13:04:35.379Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -3489,7 +3501,7 @@ func main() {
 
 ## UpdateAtsDocument
 
-Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3518,10 +3530,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("203067a2-fd2a-45c9-a493-c2bed6f1e3ac"),
+            ID: unifiedgosdk.Pointer("516fa5a5-35e4-4e52-9822-f71cf417511e"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-21T18:13:23.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-22T00:18:53.069Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3555,7 +3567,7 @@ func main() {
 
 ## UpdateAtsInterview
 
-Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body.
+Updates the AtsInterview identified by `id`. Provide the unified AtsInterview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3583,13 +3595,13 @@ func main() {
         AtsInterview: shared.AtsInterview{
             CreatedAt: types.MustNewTimeFromString("2021-11-28T03:14:47.774Z"),
             EndAt: types.MustNewTimeFromString("2021-12-08T06:33:19.583Z"),
-            ID: unifiedgosdk.Pointer("2b9deed9-2eb1-4f02-868b-00c727f39ac2"),
+            ID: unifiedgosdk.Pointer("c4f7110f-10f7-43a5-b3f2-41156f9f92ab"),
             Location: unifiedgosdk.Pointer("9604 S Pine Street"),
             MeetingURL: unifiedgosdk.Pointer("https://gummy-battle.name/"),
             Metadata: []shared.AtsMetadata{},
             StartAt: types.MustNewTimeFromString("2021-12-08T06:03:19.583Z"),
             Status: shared.AtsInterviewStatusScheduled.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-15T05:44:32.893Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-15T14:45:42.972Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3623,7 +3635,7 @@ func main() {
 
 ## UpdateAtsJob
 
-Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body.
+Updates the AtsJob identified by `id`. Provide the unified AtsJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3686,7 +3698,7 @@ func main() {
                 },
             },
             HiringManagers: []shared.AtsReference{},
-            ID: unifiedgosdk.Pointer("6a981b9c-2bf4-4d82-980e-233f2689045a"),
+            ID: unifiedgosdk.Pointer("e1cf31b2-ad34-482d-a3ea-c87c72095c80"),
             Industry: unifiedgosdk.Pointer("Refined Ceramic Keyboard"),
             LanguageLocale: unifiedgosdk.Pointer("en"),
             Metadata: []shared.AtsMetadata{
@@ -3697,7 +3709,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("661750a1-c349-4ba9-9a7c-efa290ea2451"),
+                    ID: unifiedgosdk.Pointer("2e471ab5-0a02-4a6a-9d9a-383bd8ed8b5d"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -3712,7 +3724,7 @@ func main() {
             Openings: []shared.AtsJobOpening{
                 shared.AtsJobOpening{
                     CloseReason: unifiedgosdk.Pointer("Tolero aequus tamquam inflammatio asporto canis vinitor utrum."),
-                    OpenedAt: types.MustNewTimeFromString("2026-07-29T10:51:16.499Z"),
+                    OpenedAt: types.MustNewTimeFromString("2026-07-30T08:26:16.852Z"),
                     Status: shared.AtsJobOpeningStatusOpen.ToPointer(),
                 },
             },
@@ -3726,14 +3738,14 @@ func main() {
                         Region: unifiedgosdk.Pointer("Utah"),
                         RegionCode: unifiedgosdk.Pointer("NE"),
                     },
-                    CreatedAt: types.MustNewTimeFromString("2026-09-25T04:36:29.454Z"),
+                    CreatedAt: types.MustNewTimeFromString("2026-09-26T03:17:08.987Z"),
                     Description: unifiedgosdk.Pointer("Sublime."),
-                    ID: unifiedgosdk.Pointer("3dc43061-e1f6-4a16-9ad4-1b2302075aa8"),
+                    ID: unifiedgosdk.Pointer("3c8c0079-f24b-4301-b188-3f07aa508018"),
                     IsActive: unifiedgosdk.Pointer(false),
                     Location: unifiedgosdk.Pointer("5699 Purdy Motorway"),
                     Name: unifiedgosdk.Pointer("Legacy Implementation Orchestrator"),
                     PostingURL: unifiedgosdk.Pointer("https://elementary-privilege.com/"),
-                    UpdatedAt: types.MustNewTimeFromString("2026-10-22T17:55:43.614Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2026-10-23T17:07:43.035Z"),
                 },
             },
             PublicJobUrls: []string{
@@ -3743,7 +3755,7 @@ func main() {
             Questions: []shared.AtsJobQuestion{
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Capitulus."),
-                    ID: unifiedgosdk.Pointer("5bc74f1f-c876-4b39-97c6-4cf9a6717c94"),
+                    ID: unifiedgosdk.Pointer("ec8a25ee-9e63-4b28-98ed-6afd66a9441f"),
                     MaxLength: unifiedgosdk.Pointer[float64](214.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -3756,7 +3768,7 @@ func main() {
                     Type: shared.AtsJobQuestionTypeText,
                 },
                 shared.AtsJobQuestion{
-                    ID: unifiedgosdk.Pointer("527e965d-5169-4a12-8fb4-7158885619c2"),
+                    ID: unifiedgosdk.Pointer("7e6c9f78-8b6f-4b77-9b19-c200421ee848"),
                     MaxLength: unifiedgosdk.Pointer[float64](309.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -3769,7 +3781,7 @@ func main() {
                 },
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Confero trepide."),
-                    ID: unifiedgosdk.Pointer("6aec90e8-4470-4462-8e5b-f2df00ac9d7b"),
+                    ID: unifiedgosdk.Pointer("16547e42-e938-4b75-9ecb-fa34876f197c"),
                     MaxLength: unifiedgosdk.Pointer[float64](428.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -3787,7 +3799,7 @@ func main() {
             },
             Status: shared.AtsJobStatusArchived.ToPointer(),
             Summary: unifiedgosdk.Pointer("Contra damno desolo suadeo utrimque cresco aetas turpis."),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-15T04:49:22.311Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-16T00:24:42.097Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3821,7 +3833,7 @@ func main() {
 
 ## UpdateAtsScorecard
 
-Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3849,7 +3861,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("4f6417e2-4296-450f-a606-6e34ab2cedc7"),
+            ID: unifiedgosdk.Pointer("84afd93c-7cc7-44e7-a363-64194b2a19bb"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -3863,7 +3875,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-21T13:24:47.258Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-21T20:06:24.137Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

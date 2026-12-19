@@ -19,7 +19,7 @@
 
 ## CreateCommerceCollection
 
-Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Returns the created CommerceCollection.
+Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceCollection.
 
 ### Example Usage
 
@@ -47,7 +47,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("fb42e89f-7b6f-47ff-978c-2132bd8aede3"),
+            ID: unifiedgosdk.Pointer("c3c3f3a2-3565-4838-93f8-a8e6467a2823"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -56,10 +56,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("3f834380-cae5-428e-be91-8d75def6b253"),
+                    ID: unifiedgosdk.Pointer("ce68625c-0cad-4cbd-92d8-3f14818325cf"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("7a91202c-c32b-49e7-bcb4-9d8344a73449"),
+                            ID: unifiedgosdk.Pointer("aa4765b1-0a62-403d-a106-3bd282b63bad"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -74,7 +74,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("cba8e929-d235-4e57-9298-28de1c92874d"),
+                    ID: unifiedgosdk.Pointer("2028535d-b60e-44af-a309-2266bfcc4531"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -90,7 +90,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T15:28:11.903Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T03:51:25.731Z"),
         },
         ConnectionID: "<id>",
     })
@@ -123,7 +123,7 @@ func main() {
 
 ## CreateLmsCollection
 
-Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Returns the created LmsCollection.
+Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsCollection.
 
 ### Example Usage
 
@@ -151,7 +151,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("49a09795-32bc-4114-b66a-abfb8890aa0c"),
+            ID: unifiedgosdk.Pointer("2461d7a6-5d5f-4efc-ae5f-1b9df56fc60d"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -168,7 +168,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-24T10:16:57.065Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-25T09:46:52.440Z"),
         },
         ConnectionID: "<id>",
     })
@@ -419,7 +419,7 @@ func main() {
 
 ## PatchCommerceCollection
 
-Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -447,7 +447,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("6d1aca02-640e-40dc-81fc-3fdc242af81f"),
+            ID: unifiedgosdk.Pointer("e514cf4a-f2e5-43c0-b5ec-25956e0b2889"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -456,10 +456,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("b46038db-bb6e-43d2-95ce-cf28627633c2"),
+                    ID: unifiedgosdk.Pointer("29a25bd0-0a39-4b01-bca4-c8e416353358"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("e7610bd9-7323-4351-83ca-fe1cde7414da"),
+                            ID: unifiedgosdk.Pointer("84ecb9fd-d7c7-4031-8690-07baf220241c"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -474,7 +474,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("b05f2ca2-377e-4794-8003-d18c34424fd7"),
+                    ID: unifiedgosdk.Pointer("2df7a9cb-1ad2-4c32-987b-dbda05b5d09d"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -490,7 +490,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T15:28:11.911Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T03:51:25.738Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -524,7 +524,7 @@ func main() {
 
 ## PatchLmsCollection
 
-Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -552,7 +552,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("2c055126-a936-4f57-9b16-d05a9df9f480"),
+            ID: unifiedgosdk.Pointer("a1d413d7-5ec1-4dff-bcca-da4e6d6faa56"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -569,7 +569,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-24T10:16:57.075Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-25T09:46:52.449Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -713,7 +713,7 @@ func main() {
 
 ## UpdateCommerceCollection
 
-Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -741,7 +741,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("6d1aca02-640e-40dc-81fc-3fdc242af81f"),
+            ID: unifiedgosdk.Pointer("e514cf4a-f2e5-43c0-b5ec-25956e0b2889"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -750,10 +750,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("b46038db-bb6e-43d2-95ce-cf28627633c2"),
+                    ID: unifiedgosdk.Pointer("29a25bd0-0a39-4b01-bca4-c8e416353358"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("e7610bd9-7323-4351-83ca-fe1cde7414da"),
+                            ID: unifiedgosdk.Pointer("84ecb9fd-d7c7-4031-8690-07baf220241c"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -768,7 +768,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("b05f2ca2-377e-4794-8003-d18c34424fd7"),
+                    ID: unifiedgosdk.Pointer("2df7a9cb-1ad2-4c32-987b-dbda05b5d09d"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -784,7 +784,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T15:28:11.911Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T03:51:25.738Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -818,7 +818,7 @@ func main() {
 
 ## UpdateLmsCollection
 
-Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -846,7 +846,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("2c055126-a936-4f57-9b16-d05a9df9f480"),
+            ID: unifiedgosdk.Pointer("a1d413d7-5ec1-4dff-bcca-da4e6d6faa56"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -863,7 +863,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-24T10:16:57.075Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-09-25T09:46:52.449Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

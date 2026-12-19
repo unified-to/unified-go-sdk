@@ -31,7 +31,7 @@ func newUc(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.H
 }
 
 // CreateUcCall - Create a call
-// Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Returns the created UcCall.
+// Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcCall.
 func (s *Uc) CreateUcCall(ctx context.Context, request operations.CreateUcCallRequest, opts ...operations.Option) (*operations.CreateUcCallResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Uc) CreateUcCall(ctx context.Context, request operations.CreateUcCallRe
 }
 
 // CreateUcComment - Create a comment
-// Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Returns the created UcComment.
+// Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcComment.
 func (s *Uc) CreateUcComment(ctx context.Context, request operations.CreateUcCommentRequest, opts ...operations.Option) (*operations.CreateUcCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Uc) CreateUcComment(ctx context.Context, request operations.CreateUcCom
 }
 
 // CreateUcContact - Create a contact
-// Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Returns the created UcContact.
+// Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcContact.
 func (s *Uc) CreateUcContact(ctx context.Context, request operations.CreateUcContactRequest, opts ...operations.Option) (*operations.CreateUcContactResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Uc) CreateUcContact(ctx context.Context, request operations.CreateUcCon
 }
 
 // CreateUcFax - Create a fax
-// Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Returns the created UcFax.
+// Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcFax.
 func (s *Uc) CreateUcFax(ctx context.Context, request operations.CreateUcFaxRequest, opts ...operations.Option) (*operations.CreateUcFaxResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Uc) CreateUcFax(ctx context.Context, request operations.CreateUcFaxRequ
 }
 
 // CreateUcRecording - Create a recording
-// Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Returns the created UcRecording.
+// Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcRecording.
 func (s *Uc) CreateUcRecording(ctx context.Context, request operations.CreateUcRecordingRequest, opts ...operations.Option) (*operations.CreateUcRecordingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4018,7 +4018,7 @@ func (s *Uc) ListUcScorecardtemplates(ctx context.Context, request operations.Li
 }
 
 // PatchUcCall - Update a call
-// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) PatchUcCall(ctx context.Context, request operations.PatchUcCallRequest, opts ...operations.Option) (*operations.PatchUcCallResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4233,7 +4233,7 @@ func (s *Uc) PatchUcCall(ctx context.Context, request operations.PatchUcCallRequ
 }
 
 // PatchUcComment - Update a comment
-// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) PatchUcComment(ctx context.Context, request operations.PatchUcCommentRequest, opts ...operations.Option) (*operations.PatchUcCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4448,7 +4448,7 @@ func (s *Uc) PatchUcComment(ctx context.Context, request operations.PatchUcComme
 }
 
 // PatchUcContact - Update a contact
-// Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+// Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) PatchUcContact(ctx context.Context, request operations.PatchUcContactRequest, opts ...operations.Option) (*operations.PatchUcContactResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4663,7 +4663,7 @@ func (s *Uc) PatchUcContact(ctx context.Context, request operations.PatchUcConta
 }
 
 // PatchUcRecording - Update a recording
-// Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+// Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) PatchUcRecording(ctx context.Context, request operations.PatchUcRecordingRequest, opts ...operations.Option) (*operations.PatchUcRecordingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5626,7 +5626,7 @@ func (s *Uc) RemoveUcRecording(ctx context.Context, request operations.RemoveUcR
 }
 
 // UpdateUcCall - Update a call
-// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) UpdateUcCall(ctx context.Context, request operations.UpdateUcCallRequest, opts ...operations.Option) (*operations.UpdateUcCallResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5841,7 +5841,7 @@ func (s *Uc) UpdateUcCall(ctx context.Context, request operations.UpdateUcCallRe
 }
 
 // UpdateUcComment - Update a comment
-// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) UpdateUcComment(ctx context.Context, request operations.UpdateUcCommentRequest, opts ...operations.Option) (*operations.UpdateUcCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6056,7 +6056,7 @@ func (s *Uc) UpdateUcComment(ctx context.Context, request operations.UpdateUcCom
 }
 
 // UpdateUcContact - Update a contact
-// Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+// Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) UpdateUcContact(ctx context.Context, request operations.UpdateUcContactRequest, opts ...operations.Option) (*operations.UpdateUcContactResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6271,7 +6271,7 @@ func (s *Uc) UpdateUcContact(ctx context.Context, request operations.UpdateUcCon
 }
 
 // UpdateUcRecording - Update a recording
-// Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+// Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Uc) UpdateUcRecording(ctx context.Context, request operations.UpdateUcRecordingRequest, opts ...operations.Option) (*operations.UpdateUcRecordingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

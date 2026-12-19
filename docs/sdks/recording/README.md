@@ -15,7 +15,7 @@
 
 ## CreateUcRecording
 
-Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Returns the created UcRecording.
+Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcRecording.
 
 ### Example Usage
 
@@ -42,36 +42,36 @@ func main() {
     res, err := s.Recording.CreateUcRecording(ctx, operations.CreateUcRecordingRequest{
         UcRecording: shared.UcRecording{
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("ae8b6091-6a76-4131-b9ae-63460132499e"),
+            ConversationIdentifier: unifiedgosdk.Pointer("c94d7af6-ceea-4db8-9aff-92bafa70d49a"),
             CreatedAt: types.MustNewTimeFromString("2022-09-17T19:41:46.956Z"),
-            EndAt: types.MustNewTimeFromString("2024-05-28T02:03:29.736Z"),
-            ExpiresAt: types.MustNewTimeFromString("2026-06-16T20:36:12.064Z"),
-            ID: unifiedgosdk.Pointer("ae8b6091-6a76-4131-b9ae-63460132499e"),
+            EndAt: types.MustNewTimeFromString("2024-05-28T11:43:25.667Z"),
+            ExpiresAt: types.MustNewTimeFromString("2026-06-17T17:59:25.170Z"),
+            ID: unifiedgosdk.Pointer("c94d7af6-ceea-4db8-9aff-92bafa70d49a"),
             Media: []shared.UcRecordingMedia{
                 shared.UcRecordingMedia{
-                    EndAt: types.MustNewTimeFromString("2024-04-23T14:50:03.971Z"),
+                    EndAt: types.MustNewTimeFromString("2024-04-23T23:57:40.064Z"),
                     Language: unifiedgosdk.Pointer("en"),
                     RecordingDownloadURL: unifiedgosdk.Pointer("https://parched-wasabi.com/"),
-                    StartAt: types.MustNewTimeFromString("2026-07-06T06:03:00.793Z"),
+                    StartAt: types.MustNewTimeFromString("2026-07-07T03:44:25.372Z"),
                     TranscriptDownloadURL: unifiedgosdk.Pointer("https://colossal-cuckoo.name"),
                     Transcripts: []shared.UcRecordingTranscript{
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2026-04-14T05:23:34.910Z"),
-                            StartAt: types.MustNewTimeFromString("2024-06-26T10:30:28.894Z"),
+                            EndAt: types.MustNewTimeFromString("2026-04-15T01:47:06.712Z"),
+                            StartAt: types.MustNewTimeFromString("2024-06-26T20:37:56.759Z"),
                             Text: "Turpis maiores ducimus tero speculum.",
                         },
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2024-11-10T20:49:05.950Z"),
-                            StartAt: types.MustNewTimeFromString("2026-09-26T18:35:28.976Z"),
+                            EndAt: types.MustNewTimeFromString("2024-11-11T09:05:28.347Z"),
+                            StartAt: types.MustNewTimeFromString("2026-09-27T17:34:17.920Z"),
                             Text: "Magnam consuasor uxor tergiversatio subseco.",
                         },
                     },
                 },
             },
             Metadata: []shared.UcMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-05-06T08:41:52.468Z"),
+            StartAt: types.MustNewTimeFromString("2023-05-06T12:18:07.347Z"),
             Type: shared.UcRecordingTypeOutbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-20T18:58:38.681Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-21T09:45:57.833Z"),
             UserPhone: unifiedgosdk.Pointer("(327) 242-9509"),
             WebURL: unifiedgosdk.Pointer("https://ignorant-tuba.biz"),
         },
@@ -324,7 +324,7 @@ func main() {
 
 ## PatchUcRecording
 
-Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -351,36 +351,36 @@ func main() {
     res, err := s.Recording.PatchUcRecording(ctx, operations.PatchUcRecordingRequest{
         UcRecording: shared.UcRecording{
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            ConversationIdentifier: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             CreatedAt: types.MustNewTimeFromString("2022-09-17T19:41:46.956Z"),
-            EndAt: types.MustNewTimeFromString("2024-05-28T02:03:29.741Z"),
-            ExpiresAt: types.MustNewTimeFromString("2026-06-16T20:36:12.076Z"),
-            ID: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            EndAt: types.MustNewTimeFromString("2024-05-28T11:43:25.673Z"),
+            ExpiresAt: types.MustNewTimeFromString("2026-06-17T17:59:25.183Z"),
+            ID: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             Media: []shared.UcRecordingMedia{
                 shared.UcRecordingMedia{
-                    EndAt: types.MustNewTimeFromString("2024-04-23T14:50:03.976Z"),
+                    EndAt: types.MustNewTimeFromString("2024-04-23T23:57:40.070Z"),
                     Language: unifiedgosdk.Pointer("en"),
                     RecordingDownloadURL: unifiedgosdk.Pointer("https://parched-wasabi.com/"),
-                    StartAt: types.MustNewTimeFromString("2026-07-06T06:03:00.806Z"),
+                    StartAt: types.MustNewTimeFromString("2026-07-07T03:44:25.385Z"),
                     TranscriptDownloadURL: unifiedgosdk.Pointer("https://colossal-cuckoo.name"),
                     Transcripts: []shared.UcRecordingTranscript{
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2026-04-14T05:23:34.922Z"),
-                            StartAt: types.MustNewTimeFromString("2024-06-26T10:30:28.900Z"),
+                            EndAt: types.MustNewTimeFromString("2026-04-15T01:47:06.724Z"),
+                            StartAt: types.MustNewTimeFromString("2024-06-26T20:37:56.766Z"),
                             Text: "Turpis maiores ducimus tero speculum.",
                         },
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2024-11-10T20:49:05.958Z"),
-                            StartAt: types.MustNewTimeFromString("2026-09-26T18:35:28.990Z"),
+                            EndAt: types.MustNewTimeFromString("2024-11-11T09:05:28.354Z"),
+                            StartAt: types.MustNewTimeFromString("2026-09-27T17:34:17.934Z"),
                             Text: "Magnam consuasor uxor tergiversatio subseco.",
                         },
                     },
                 },
             },
             Metadata: []shared.UcMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-05-06T08:41:52.471Z"),
+            StartAt: types.MustNewTimeFromString("2023-05-06T12:18:07.349Z"),
             Type: shared.UcRecordingTypeOutbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-20T18:58:38.689Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-21T09:45:57.842Z"),
             UserPhone: unifiedgosdk.Pointer("(327) 242-9509"),
             WebURL: unifiedgosdk.Pointer("https://ignorant-tuba.biz"),
         },
@@ -471,7 +471,7 @@ func main() {
 
 ## UpdateUcRecording
 
-Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -498,36 +498,36 @@ func main() {
     res, err := s.Recording.UpdateUcRecording(ctx, operations.UpdateUcRecordingRequest{
         UcRecording: shared.UcRecording{
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            ConversationIdentifier: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             CreatedAt: types.MustNewTimeFromString("2022-09-17T19:41:46.956Z"),
-            EndAt: types.MustNewTimeFromString("2024-05-28T02:03:29.741Z"),
-            ExpiresAt: types.MustNewTimeFromString("2026-06-16T20:36:12.076Z"),
-            ID: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            EndAt: types.MustNewTimeFromString("2024-05-28T11:43:25.673Z"),
+            ExpiresAt: types.MustNewTimeFromString("2026-06-17T17:59:25.183Z"),
+            ID: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             Media: []shared.UcRecordingMedia{
                 shared.UcRecordingMedia{
-                    EndAt: types.MustNewTimeFromString("2024-04-23T14:50:03.976Z"),
+                    EndAt: types.MustNewTimeFromString("2024-04-23T23:57:40.070Z"),
                     Language: unifiedgosdk.Pointer("en"),
                     RecordingDownloadURL: unifiedgosdk.Pointer("https://parched-wasabi.com/"),
-                    StartAt: types.MustNewTimeFromString("2026-07-06T06:03:00.806Z"),
+                    StartAt: types.MustNewTimeFromString("2026-07-07T03:44:25.385Z"),
                     TranscriptDownloadURL: unifiedgosdk.Pointer("https://colossal-cuckoo.name"),
                     Transcripts: []shared.UcRecordingTranscript{
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2026-04-14T05:23:34.922Z"),
-                            StartAt: types.MustNewTimeFromString("2024-06-26T10:30:28.900Z"),
+                            EndAt: types.MustNewTimeFromString("2026-04-15T01:47:06.724Z"),
+                            StartAt: types.MustNewTimeFromString("2024-06-26T20:37:56.766Z"),
                             Text: "Turpis maiores ducimus tero speculum.",
                         },
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2024-11-10T20:49:05.958Z"),
-                            StartAt: types.MustNewTimeFromString("2026-09-26T18:35:28.990Z"),
+                            EndAt: types.MustNewTimeFromString("2024-11-11T09:05:28.354Z"),
+                            StartAt: types.MustNewTimeFromString("2026-09-27T17:34:17.934Z"),
                             Text: "Magnam consuasor uxor tergiversatio subseco.",
                         },
                     },
                 },
             },
             Metadata: []shared.UcMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-05-06T08:41:52.471Z"),
+            StartAt: types.MustNewTimeFromString("2023-05-06T12:18:07.349Z"),
             Type: shared.UcRecordingTypeOutbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-20T18:58:38.689Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-21T09:45:57.842Z"),
             UserPhone: unifiedgosdk.Pointer("(327) 242-9509"),
             WebURL: unifiedgosdk.Pointer("https://ignorant-tuba.biz"),
         },

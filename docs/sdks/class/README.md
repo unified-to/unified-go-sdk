@@ -13,7 +13,7 @@
 
 ## CreateLmsClass
 
-Creates a LmsClass. Provide the unified LmsClass fields in the request body; they are mapped to the provider's API. Returns the created LmsClass.
+Creates a LmsClass. Provide the unified LmsClass fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsClass.
 
 ### Example Usage
 
@@ -41,7 +41,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("0a5c5377-3876-4d97-9ecf-638b61c388c3"),
+            ID: unifiedgosdk.Pointer("77f9f84e-e032-459e-be3c-b38cb94bdc31"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -63,7 +63,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-20T07:25:31.267Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-21T03:16:24.798Z"),
         },
         ConnectionID: "<id>",
     })
@@ -205,7 +205,7 @@ func main() {
 
 ## PatchLmsClass
 
-Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body.
+Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -233,7 +233,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("d78bbab5-e920-41ed-9290-81c2d75a4c69"),
+            ID: unifiedgosdk.Pointer("72b9c9e8-8dfa-4646-8fd4-ee14b144042f"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -255,7 +255,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-20T07:25:31.277Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-21T03:16:24.804Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -344,7 +344,7 @@ func main() {
 
 ## UpdateLmsClass
 
-Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body.
+Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -372,7 +372,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("d78bbab5-e920-41ed-9290-81c2d75a4c69"),
+            ID: unifiedgosdk.Pointer("72b9c9e8-8dfa-4646-8fd4-ee14b144042f"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -394,7 +394,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-20T07:25:31.277Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-21T03:16:24.804Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

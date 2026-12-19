@@ -31,7 +31,7 @@ func newUnit(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreatePropertyUnit - Create an unit
-// Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+// Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
 func (s *Unit) CreatePropertyUnit(ctx context.Context, request operations.CreatePropertyUnitRequest, opts ...operations.Option) (*operations.CreatePropertyUnitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Unit) ListPropertyUnits(ctx context.Context, request operations.ListPro
 }
 
 // PatchPropertyUnit - Update an unit
-// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Unit) PatchPropertyUnit(ctx context.Context, request operations.PatchPropertyUnitRequest, opts ...operations.Option) (*operations.PatchPropertyUnitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Unit) RemovePropertyUnit(ctx context.Context, request operations.Remove
 }
 
 // UpdatePropertyUnit - Update an unit
-// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Unit) UpdatePropertyUnit(ctx context.Context, request operations.UpdatePropertyUnitRequest, opts ...operations.Option) (*operations.UpdatePropertyUnitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

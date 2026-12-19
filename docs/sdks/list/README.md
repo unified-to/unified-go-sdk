@@ -13,7 +13,7 @@
 
 ## CreateMartechList
 
-Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Returns the created MarketingList.
+Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingList.
 
 ### Example Usage
 
@@ -49,7 +49,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("d00d1e62-e44a-4c80-93ba-20092221bd55"),
+            ID: unifiedgosdk.Pointer("6f22e448-df40-4fad-81bd-3ec149fa3f0f"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -59,7 +59,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-07T20:20:13.205Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T06:33:42.523Z"),
         },
         ConnectionID: "<id>",
     })
@@ -201,7 +201,7 @@ func main() {
 
 ## PatchMartechList
 
-Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -237,7 +237,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("e9c75db1-aa7b-41a9-b0fe-0e5955d853ac"),
+            ID: unifiedgosdk.Pointer("4287deeb-e04a-4788-907a-1172d0990dbf"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -247,7 +247,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-07T20:20:13.209Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T06:33:42.526Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -336,7 +336,7 @@ func main() {
 
 ## UpdateMartechList
 
-Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -372,7 +372,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("e9c75db1-aa7b-41a9-b0fe-0e5955d853ac"),
+            ID: unifiedgosdk.Pointer("4287deeb-e04a-4788-907a-1172d0990dbf"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -382,7 +382,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-07T20:20:13.209Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T06:33:42.526Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

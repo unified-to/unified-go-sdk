@@ -13,7 +13,7 @@
 
 ## CreateVerificationRequest
 
-Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Returns the created VerificationRequest.
+Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created VerificationRequest.
 
 ### Example Usage
 
@@ -40,7 +40,7 @@ func main() {
     res, err := s.Request.CreateVerificationRequest(ctx, operations.CreateVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("dbe1964c-f892-4e40-8b35-eebf72a2ce4f"),
+            ID: unifiedgosdk.Pointer("f585dfc6-9cf7-466f-8326-7e908b77427c"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -50,7 +50,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T07:15:01.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T08:05:30.533Z"),
         },
         ConnectionID: "<id>",
     })
@@ -192,7 +192,7 @@ func main() {
 
 ## PatchVerificationRequest
 
-Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -219,7 +219,7 @@ func main() {
     res, err := s.Request.PatchVerificationRequest(ctx, operations.PatchVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("ffe52d6d-27fc-4e9a-b33e-cfe6dd002c61"),
+            ID: unifiedgosdk.Pointer("41429484-64c9-4833-9775-a4ea27e7c3bd"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -229,7 +229,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T07:15:01.887Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T08:05:30.533Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -318,7 +318,7 @@ func main() {
 
 ## UpdateVerificationRequest
 
-Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -345,7 +345,7 @@ func main() {
     res, err := s.Request.UpdateVerificationRequest(ctx, operations.UpdateVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("ffe52d6d-27fc-4e9a-b33e-cfe6dd002c61"),
+            ID: unifiedgosdk.Pointer("41429484-64c9-4833-9775-a4ea27e7c3bd"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -355,7 +355,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T07:15:01.887Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T08:05:30.533Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

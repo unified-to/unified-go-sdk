@@ -31,7 +31,7 @@ func newProfile(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateCdpProfile - Create a profile
-// Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Returns the created CdpProfile.
+// Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpProfile.
 func (s *Profile) CreateCdpProfile(ctx context.Context, request operations.CreateCdpProfileRequest, opts ...operations.Option) (*operations.CreateCdpProfileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1078,7 +1078,7 @@ func (s *Profile) ListSocialProfiles(ctx context.Context, request operations.Lis
 }
 
 // PatchCdpProfile - Update a profile
-// Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+// Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Profile) PatchCdpProfile(ctx context.Context, request operations.PatchCdpProfileRequest, opts ...operations.Option) (*operations.PatchCdpProfileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1480,7 +1480,7 @@ func (s *Profile) RemoveCdpProfile(ctx context.Context, request operations.Remov
 }
 
 // UpdateCdpProfile - Update a profile
-// Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+// Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Profile) UpdateCdpProfile(ctx context.Context, request operations.UpdateCdpProfileRequest, opts ...operations.Option) (*operations.UpdateCdpProfileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -31,7 +31,7 @@ func newPerformance(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks
 }
 
 // CreatePerformanceFeedback - Create a feedback
-// Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Returns the created PerformanceFeedback.
+// Creates a PerformanceFeedback. Provide the unified PerformanceFeedback fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceFeedback.
 func (s *Performance) CreatePerformanceFeedback(ctx context.Context, request operations.CreatePerformanceFeedbackRequest, opts ...operations.Option) (*operations.CreatePerformanceFeedbackResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Performance) CreatePerformanceFeedback(ctx context.Context, request ope
 }
 
 // CreatePerformanceGoal - Create a goal
-// Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Returns the created PerformanceGoal.
+// Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceGoal.
 func (s *Performance) CreatePerformanceGoal(ctx context.Context, request operations.CreatePerformanceGoalRequest, opts ...operations.Option) (*operations.CreatePerformanceGoalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2125,7 +2125,7 @@ func (s *Performance) ListPerformanceReviews(ctx context.Context, request operat
 }
 
 // PatchPerformanceGoal - Update a goal
-// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Performance) PatchPerformanceGoal(ctx context.Context, request operations.PatchPerformanceGoalRequest, opts ...operations.Option) (*operations.PatchPerformanceGoalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2527,7 +2527,7 @@ func (s *Performance) RemovePerformanceGoal(ctx context.Context, request operati
 }
 
 // UpdatePerformanceGoal - Update a goal
-// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Performance) UpdatePerformanceGoal(ctx context.Context, request operations.UpdatePerformanceGoalRequest, opts ...operations.Option) (*operations.UpdatePerformanceGoalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

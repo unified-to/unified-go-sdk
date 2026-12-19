@@ -31,7 +31,7 @@ func newExpensereport(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hoo
 }
 
 // CreateAccountingExpensereport - Create an expensereport
-// Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpensereport.
+// Creates a AccountingExpensereport. Provide the unified AccountingExpensereport fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpensereport.
 func (s *Expensereport) CreateAccountingExpensereport(ctx context.Context, request operations.CreateAccountingExpensereportRequest, opts ...operations.Option) (*operations.CreateAccountingExpensereportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Expensereport) ListAccountingExpensereports(ctx context.Context, reques
 }
 
 // PatchAccountingExpensereport - Update an expensereport
-// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Expensereport) PatchAccountingExpensereport(ctx context.Context, request operations.PatchAccountingExpensereportRequest, opts ...operations.Option) (*operations.PatchAccountingExpensereportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Expensereport) RemoveAccountingExpensereport(ctx context.Context, reque
 }
 
 // UpdateAccountingExpensereport - Update an expensereport
-// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body.
+// Updates the AccountingExpensereport identified by `id`. Provide the unified AccountingExpensereport fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Expensereport) UpdateAccountingExpensereport(ctx context.Context, request operations.UpdateAccountingExpensereportRequest, opts ...operations.Option) (*operations.UpdateAccountingExpensereportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

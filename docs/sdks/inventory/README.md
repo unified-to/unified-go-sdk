@@ -15,7 +15,7 @@
 
 ## CreateCommerceInventory
 
-Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Returns the created CommerceInventory.
+Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceInventory.
 
 ### Example Usage
 
@@ -42,9 +42,9 @@ func main() {
     res, err := s.Inventory.CreateCommerceInventory(ctx, operations.CreateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("cd60d93e-d6c8-464d-832e-f99b9114301a"),
+            ID: unifiedgosdk.Pointer("ec2cfb0c-b8df-40d2-814c-56e172fedfcb"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-06T02:41:16.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-06T22:14:20.866Z"),
         },
         ConnectionID: "<id>",
     })
@@ -295,7 +295,7 @@ func main() {
 
 ## PatchCommerceInventory
 
-Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -322,9 +322,9 @@ func main() {
     res, err := s.Inventory.PatchCommerceInventory(ctx, operations.PatchCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("7434d6d0-81f1-416d-9254-710d9c889087"),
+            ID: unifiedgosdk.Pointer("5281cd26-46c8-4149-810b-50c4150ba08b"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-06T02:41:16.849Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-06T22:14:20.870Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -413,7 +413,7 @@ func main() {
 
 ## UpdateCommerceInventory
 
-Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -440,9 +440,9 @@ func main() {
     res, err := s.Inventory.UpdateCommerceInventory(ctx, operations.UpdateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("7434d6d0-81f1-416d-9254-710d9c889087"),
+            ID: unifiedgosdk.Pointer("5281cd26-46c8-4149-810b-50c4150ba08b"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-06T02:41:16.849Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-06T22:14:20.870Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -12,7 +12,7 @@
 
 ## CreateQmsAction
 
-Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Returns the created QmsAction.
+Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAction.
 
 ### Example Usage
 
@@ -43,7 +43,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("f6a561c7-eecc-42c1-9d8d-e2a13babcff2"),
+            ID: unifiedgosdk.Pointer("e7d79ce4-9ef9-4768-9518-7805424615bc"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -54,7 +54,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T09:34:19.241Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-11T00:50:30.101Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -197,7 +197,7 @@ func main() {
 
 ## PatchQmsAction
 
-Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -228,7 +228,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("5315589b-3f4d-4adc-971b-5d1b3a468ab2"),
+            ID: unifiedgosdk.Pointer("a614b8f0-8fab-4fcd-8685-41fcb3d2d98c"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -239,7 +239,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T09:34:19.248Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-11T00:50:30.107Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -274,7 +274,7 @@ func main() {
 
 ## UpdateQmsAction
 
-Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -305,7 +305,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("5315589b-3f4d-4adc-971b-5d1b3a468ab2"),
+            ID: unifiedgosdk.Pointer("a614b8f0-8fab-4fcd-8685-41fcb3d2d98c"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -316,7 +316,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T09:34:19.248Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-11T00:50:30.107Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",

@@ -26,7 +26,7 @@
 
 ## CreateMartechCampaign
 
-Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Returns the created MarketingCampaign.
+Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingCampaign.
 
 ### Example Usage
 
@@ -55,7 +55,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("76f0c5db-6fb3-43e5-9543-32ce9db7bc57"),
+            ID: unifiedgosdk.Pointer("fad858b1-f574-4aa6-95bc-7cb4cae2da64"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -64,7 +64,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-16T06:23:40.218Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-16T16:30:12.767Z"),
         },
         ConnectionID: "<id>",
     })
@@ -97,7 +97,7 @@ func main() {
 
 ## CreateMartechList
 
-Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Returns the created MarketingList.
+Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingList.
 
 ### Example Usage
 
@@ -133,7 +133,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("d00d1e62-e44a-4c80-93ba-20092221bd55"),
+            ID: unifiedgosdk.Pointer("6f22e448-df40-4fad-81bd-3ec149fa3f0f"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -143,7 +143,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-07T20:20:13.205Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T06:33:42.523Z"),
         },
         ConnectionID: "<id>",
     })
@@ -176,7 +176,7 @@ func main() {
 
 ## CreateMartechMember
 
-Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Returns the created MarketingMember.
+Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingMember.
 
 ### Example Usage
 
@@ -211,7 +211,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("720e3ec0-739b-49ad-87ff-8df0733ab38f"),
+            ID: unifiedgosdk.Pointer("20e9157a-c129-408e-a5cb-a58713d45ded"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -220,7 +220,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-19T07:17:04.965Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-20T00:38:50.757Z"),
         },
         ConnectionID: "<id>",
     })
@@ -634,7 +634,7 @@ func main() {
 
 ## PatchMartechCampaign
 
-Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -663,7 +663,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("b19a725d-1df1-439d-8cbd-ccce0a06a419"),
+            ID: unifiedgosdk.Pointer("9d03324d-c94c-48ed-944b-825fcd218c8a"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -672,7 +672,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-16T06:23:40.221Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-16T16:30:12.769Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -706,7 +706,7 @@ func main() {
 
 ## PatchMartechList
 
-Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -742,7 +742,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("e9c75db1-aa7b-41a9-b0fe-0e5955d853ac"),
+            ID: unifiedgosdk.Pointer("4287deeb-e04a-4788-907a-1172d0990dbf"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -752,7 +752,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-07T20:20:13.209Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T06:33:42.526Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -786,7 +786,7 @@ func main() {
 
 ## PatchMartechMember
 
-Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -821,7 +821,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("c489ce30-7a9c-47af-ba11-4c0d38919a8a"),
+            ID: unifiedgosdk.Pointer("62f5d558-de6a-42ef-87b1-eeeea97cca7d"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -830,7 +830,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-19T07:17:04.971Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-20T00:38:50.762Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1029,7 +1029,7 @@ func main() {
 
 ## UpdateMartechCampaign
 
-Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1058,7 +1058,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("b19a725d-1df1-439d-8cbd-ccce0a06a419"),
+            ID: unifiedgosdk.Pointer("9d03324d-c94c-48ed-944b-825fcd218c8a"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -1067,7 +1067,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-16T06:23:40.221Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-16T16:30:12.769Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1101,7 +1101,7 @@ func main() {
 
 ## UpdateMartechList
 
-Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1137,7 +1137,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("e9c75db1-aa7b-41a9-b0fe-0e5955d853ac"),
+            ID: unifiedgosdk.Pointer("4287deeb-e04a-4788-907a-1172d0990dbf"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -1147,7 +1147,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-07T20:20:13.209Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T06:33:42.526Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1181,7 +1181,7 @@ func main() {
 
 ## UpdateMartechMember
 
-Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1216,7 +1216,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("c489ce30-7a9c-47af-ba11-4c0d38919a8a"),
+            ID: unifiedgosdk.Pointer("62f5d558-de6a-42ef-87b1-eeeea97cca7d"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -1225,7 +1225,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-19T07:17:04.971Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-20T00:38:50.762Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

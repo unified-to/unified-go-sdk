@@ -31,7 +31,7 @@ func newAnalytics(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // CreateAnalyticsEvent - Create an event
-// Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsEvent.
+// Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsEvent.
 func (s *Analytics) CreateAnalyticsEvent(ctx context.Context, request operations.CreateAnalyticsEventRequest, opts ...operations.Option) (*operations.CreateAnalyticsEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Analytics) CreateAnalyticsEvent(ctx context.Context, request operations
 }
 
 // CreateAnalyticsProperty - Create a property
-// Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsProperty.
+// Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsProperty.
 func (s *Analytics) CreateAnalyticsProperty(ctx context.Context, request operations.CreateAnalyticsPropertyRequest, opts ...operations.Option) (*operations.CreateAnalyticsPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Analytics) CreateAnalyticsProperty(ctx context.Context, request operati
 }
 
 // CreateAnalyticsVisitor - Create a visitor
-// Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsVisitor.
+// Creates a AnalyticsVisitor. Provide the unified AnalyticsVisitor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsVisitor.
 func (s *Analytics) CreateAnalyticsVisitor(ctx context.Context, request operations.CreateAnalyticsVisitorRequest, opts ...operations.Option) (*operations.CreateAnalyticsVisitorResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2548,7 +2548,7 @@ func (s *Analytics) ListAnalyticsVisitors(ctx context.Context, request operation
 }
 
 // PatchAnalyticsProperty - Update a property
-// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Analytics) PatchAnalyticsProperty(ctx context.Context, request operations.PatchAnalyticsPropertyRequest, opts ...operations.Option) (*operations.PatchAnalyticsPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2763,7 +2763,7 @@ func (s *Analytics) PatchAnalyticsProperty(ctx context.Context, request operatio
 }
 
 // PatchAnalyticsVisitor - Update a visitor
-// Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+// Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Analytics) PatchAnalyticsVisitor(ctx context.Context, request operations.PatchAnalyticsVisitorRequest, opts ...operations.Option) (*operations.PatchAnalyticsVisitorResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3352,7 +3352,7 @@ func (s *Analytics) RemoveAnalyticsVisitor(ctx context.Context, request operatio
 }
 
 // UpdateAnalyticsProperty - Update a property
-// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Analytics) UpdateAnalyticsProperty(ctx context.Context, request operations.UpdateAnalyticsPropertyRequest, opts ...operations.Option) (*operations.UpdateAnalyticsPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3567,7 +3567,7 @@ func (s *Analytics) UpdateAnalyticsProperty(ctx context.Context, request operati
 }
 
 // UpdateAnalyticsVisitor - Update a visitor
-// Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body.
+// Updates the AnalyticsVisitor identified by `id`. Provide the unified AnalyticsVisitor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Analytics) UpdateAnalyticsVisitor(ctx context.Context, request operations.UpdateAnalyticsVisitorRequest, opts ...operations.Option) (*operations.UpdateAnalyticsVisitorResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

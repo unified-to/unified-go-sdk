@@ -13,7 +13,7 @@
 
 ## CreateTicketingTicket
 
-Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Returns the created TicketingTicket.
+Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingTicket.
 
 ### Example Usage
 
@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("b8603dd6-f06d-4444-b162-ba6aa936edd9"),
+            ID: unifiedgosdk.Pointer("91877b3a-e126-427b-b6cc-94461de52669"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -53,7 +53,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:11:04.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:17:02.115Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",
@@ -196,7 +196,7 @@ func main() {
 
 ## PatchTicketingTicket
 
-Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -226,7 +226,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("5c71482c-42fc-473b-b141-f03c1060e904"),
+            ID: unifiedgosdk.Pointer("b9235cb8-ed12-4869-94ae-45c5b2dba255"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -236,7 +236,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:11:04.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:17:02.115Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",
@@ -326,7 +326,7 @@ func main() {
 
 ## UpdateTicketingTicket
 
-Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -356,7 +356,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("5c71482c-42fc-473b-b141-f03c1060e904"),
+            ID: unifiedgosdk.Pointer("b9235cb8-ed12-4869-94ae-45c5b2dba255"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -366,7 +366,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:11:04.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:17:02.115Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",

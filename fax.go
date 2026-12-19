@@ -31,7 +31,7 @@ func newFax(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateUcFax - Create a fax
-// Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Returns the created UcFax.
+// Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcFax.
 func (s *Fax) CreateUcFax(ctx context.Context, request operations.CreateUcFaxRequest, opts ...operations.Option) (*operations.CreateUcFaxResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -31,7 +31,7 @@ func newPlm(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreatePlmBomline - Create a bomline
-// Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Returns the created PlmBomline.
+// Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmBomline.
 func (s *Plm) CreatePlmBomline(ctx context.Context, request operations.CreatePlmBomlineRequest, opts ...operations.Option) (*operations.CreatePlmBomlineResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Plm) CreatePlmBomline(ctx context.Context, request operations.CreatePlm
 }
 
 // CreatePlmChange - Create a change
-// Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Returns the created PlmChange.
+// Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmChange.
 func (s *Plm) CreatePlmChange(ctx context.Context, request operations.CreatePlmChangeRequest, opts ...operations.Option) (*operations.CreatePlmChangeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Plm) CreatePlmChange(ctx context.Context, request operations.CreatePlmC
 }
 
 // CreatePlmDocument - Create a document
-// Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Returns the created PlmDocument.
+// Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmDocument.
 func (s *Plm) CreatePlmDocument(ctx context.Context, request operations.CreatePlmDocumentRequest, opts ...operations.Option) (*operations.CreatePlmDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Plm) CreatePlmDocument(ctx context.Context, request operations.CreatePl
 }
 
 // CreatePlmPart - Create a part
-// Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Returns the created PlmPart.
+// Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmPart.
 func (s *Plm) CreatePlmPart(ctx context.Context, request operations.CreatePlmPartRequest, opts ...operations.Option) (*operations.CreatePlmPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2971,7 +2971,7 @@ func (s *Plm) ListPlmParts(ctx context.Context, request operations.ListPlmPartsR
 }
 
 // PatchPlmBomline - Update a bomline
-// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) PatchPlmBomline(ctx context.Context, request operations.PatchPlmBomlineRequest, opts ...operations.Option) (*operations.PatchPlmBomlineResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3186,7 +3186,7 @@ func (s *Plm) PatchPlmBomline(ctx context.Context, request operations.PatchPlmBo
 }
 
 // PatchPlmChange - Update a change
-// Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+// Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) PatchPlmChange(ctx context.Context, request operations.PatchPlmChangeRequest, opts ...operations.Option) (*operations.PatchPlmChangeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3401,7 +3401,7 @@ func (s *Plm) PatchPlmChange(ctx context.Context, request operations.PatchPlmCha
 }
 
 // PatchPlmDocument - Update a document
-// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) PatchPlmDocument(ctx context.Context, request operations.PatchPlmDocumentRequest, opts ...operations.Option) (*operations.PatchPlmDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3616,7 +3616,7 @@ func (s *Plm) PatchPlmDocument(ctx context.Context, request operations.PatchPlmD
 }
 
 // PatchPlmPart - Update a part
-// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) PatchPlmPart(ctx context.Context, request operations.PatchPlmPartRequest, opts ...operations.Option) (*operations.PatchPlmPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4205,7 +4205,7 @@ func (s *Plm) RemovePlmPart(ctx context.Context, request operations.RemovePlmPar
 }
 
 // UpdatePlmBomline - Update a bomline
-// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) UpdatePlmBomline(ctx context.Context, request operations.UpdatePlmBomlineRequest, opts ...operations.Option) (*operations.UpdatePlmBomlineResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4420,7 +4420,7 @@ func (s *Plm) UpdatePlmBomline(ctx context.Context, request operations.UpdatePlm
 }
 
 // UpdatePlmChange - Update a change
-// Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+// Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) UpdatePlmChange(ctx context.Context, request operations.UpdatePlmChangeRequest, opts ...operations.Option) (*operations.UpdatePlmChangeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4635,7 +4635,7 @@ func (s *Plm) UpdatePlmChange(ctx context.Context, request operations.UpdatePlmC
 }
 
 // UpdatePlmDocument - Update a document
-// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) UpdatePlmDocument(ctx context.Context, request operations.UpdatePlmDocumentRequest, opts ...operations.Option) (*operations.UpdatePlmDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4850,7 +4850,7 @@ func (s *Plm) UpdatePlmDocument(ctx context.Context, request operations.UpdatePl
 }
 
 // UpdatePlmPart - Update a part
-// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Plm) UpdatePlmPart(ctx context.Context, request operations.UpdatePlmPartRequest, opts ...operations.Option) (*operations.UpdatePlmPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

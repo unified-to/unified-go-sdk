@@ -13,7 +13,7 @@
 
 ## CreateSigningSignatory
 
-Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Returns the created SigningSignatory.
+Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningSignatory.
 
 ### Example Usage
 
@@ -41,12 +41,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("d17ab6d6-6a41-4a8e-9e33-c3bfffb84dc0"),
+            ID: unifiedgosdk.Pointer("c921180b-a6e6-43ff-9138-61ce6687eaca"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-13T15:08:09.358Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-14T02:21:16.349Z"),
         },
         ConnectionID: "<id>",
     })
@@ -188,7 +188,7 @@ func main() {
 
 ## PatchSigningSignatory
 
-Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -216,12 +216,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("712bc491-db0a-4c5e-a521-6d8edc0720a5"),
+            ID: unifiedgosdk.Pointer("5f5f6fbb-a291-4dfa-9065-c0b78738cdf4"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-13T15:08:09.361Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-14T02:21:16.351Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -310,7 +310,7 @@ func main() {
 
 ## UpdateSigningSignatory
 
-Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -338,12 +338,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("712bc491-db0a-4c5e-a521-6d8edc0720a5"),
+            ID: unifiedgosdk.Pointer("5f5f6fbb-a291-4dfa-9065-c0b78738cdf4"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-13T15:08:09.361Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-14T02:21:16.351Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

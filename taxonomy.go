@@ -31,7 +31,7 @@ func newTaxonomy(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateHrisTaxonomy - Create a taxonomy
-// Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxonomy.
+// Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxonomy.
 func (s *Taxonomy) CreateHrisTaxonomy(ctx context.Context, request operations.CreateHrisTaxonomyRequest, opts ...operations.Option) (*operations.CreateHrisTaxonomyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -870,7 +870,7 @@ func (s *Taxonomy) ListHrisTaxonomies(ctx context.Context, request operations.Li
 }
 
 // PatchHrisTaxonomy - Update a taxonomy
-// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Taxonomy) PatchHrisTaxonomy(ctx context.Context, request operations.PatchHrisTaxonomyRequest, opts ...operations.Option) (*operations.PatchHrisTaxonomyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1272,7 +1272,7 @@ func (s *Taxonomy) RemoveHrisTaxonomy(ctx context.Context, request operations.Re
 }
 
 // UpdateHrisTaxonomy - Update a taxonomy
-// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Taxonomy) UpdateHrisTaxonomy(ctx context.Context, request operations.UpdateHrisTaxonomyRequest, opts ...operations.Option) (*operations.UpdateHrisTaxonomyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

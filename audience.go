@@ -31,7 +31,7 @@ func newAudience(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateAdsAudience - Create an audience
-// Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+// Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudience.
 func (s *Audience) CreateAdsAudience(ctx context.Context, request operations.CreateAdsAudienceRequest, opts ...operations.Option) (*operations.CreateAdsAudienceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Audience) ListAdsAudiences(ctx context.Context, request operations.List
 }
 
 // PatchAdsAudience - Update an audience
-// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Audience) PatchAdsAudience(ctx context.Context, request operations.PatchAdsAudienceRequest, opts ...operations.Option) (*operations.PatchAdsAudienceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Audience) RemoveAdsAudience(ctx context.Context, request operations.Rem
 }
 
 // UpdateAdsAudience - Update an audience
-// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Audience) UpdateAdsAudience(ctx context.Context, request operations.UpdateAdsAudienceRequest, opts ...operations.Option) (*operations.UpdateAdsAudienceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

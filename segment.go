@@ -31,7 +31,7 @@ func newSegment(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateCdpSegment - Create a segment
-// Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Returns the created CdpSegment.
+// Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSegment.
 func (s *Segment) CreateCdpSegment(ctx context.Context, request operations.CreateCdpSegmentRequest, opts ...operations.Option) (*operations.CreateCdpSegmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Segment) ListCdpSegments(ctx context.Context, request operations.ListCd
 }
 
 // PatchCdpSegment - Update a segment
-// Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+// Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Segment) PatchCdpSegment(ctx context.Context, request operations.PatchCdpSegmentRequest, opts ...operations.Option) (*operations.PatchCdpSegmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Segment) RemoveCdpSegment(ctx context.Context, request operations.Remov
 }
 
 // UpdateCdpSegment - Update a segment
-// Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+// Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Segment) UpdateCdpSegment(ctx context.Context, request operations.UpdateCdpSegmentRequest, opts ...operations.Option) (*operations.UpdateCdpSegmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

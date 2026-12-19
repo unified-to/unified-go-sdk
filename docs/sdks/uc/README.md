@@ -38,7 +38,7 @@
 
 ## CreateUcCall
 
-Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Returns the created UcCall.
+Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcCall.
 
 ### Example Usage
 
@@ -64,16 +64,16 @@ func main() {
 
     res, err := s.Uc.CreateUcCall(ctx, operations.CreateUcCallRequest{
         UcCall: shared.UcCall{
-            AnswerAt: types.MustNewTimeFromString("2025-06-16T18:15:11.353Z"),
+            AnswerAt: types.MustNewTimeFromString("2025-06-17T08:32:13.885Z"),
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("36d08299-9d76-4cf5-ab65-ce033bed2f0d"),
+            ConversationIdentifier: unifiedgosdk.Pointer("251b2d01-24c5-457e-ace7-b3be84e7421f"),
             CostAmount: unifiedgosdk.Pointer[float64](2.7016),
             CreatedAt: types.MustNewTimeFromString("2023-04-22T19:05:34.882Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Disposition: unifiedgosdk.Pointer("CALLBACK"),
             DurationSeconds: unifiedgosdk.Pointer[float64](2132.0),
-            EndAt: types.MustNewTimeFromString("2024-06-17T08:49:27.277Z"),
-            ID: unifiedgosdk.Pointer("36d08299-9d76-4cf5-ab65-ce033bed2f0d"),
+            EndAt: types.MustNewTimeFromString("2024-06-17T16:29:09.048Z"),
+            ID: unifiedgosdk.Pointer("251b2d01-24c5-457e-ace7-b3be84e7421f"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.UcMetadata{
                 shared.UcMetadata{
@@ -83,7 +83,7 @@ func main() {
                         },
                     )),
                     Format: shared.UcMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("32cfcf8a-3c25-4d59-8cd1-e9fdb98a4049"),
+                    ID: unifiedgosdk.Pointer("e3766429-1150-4b0b-b144-ce4f3a214d06"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateUcMetadataValueStr(
@@ -93,7 +93,7 @@ func main() {
             },
             Notes: unifiedgosdk.Pointer("Torrens est arbor audentia laboriosam."),
             QueueIdentifier: unifiedgosdk.Pointer("YvIYeD8s"),
-            StartAt: types.MustNewTimeFromString("2023-12-28T05:55:57.623Z"),
+            StartAt: types.MustNewTimeFromString("2023-12-28T10:27:58.242Z"),
             Status: shared.UcCallStatusInProgress.ToPointer(),
             Tags: []string{
                 "ratione",
@@ -103,7 +103,7 @@ func main() {
                 Type: shared.PropertyUcCallTelephoneTypeMobile.ToPointer(),
             },
             Type: shared.UcCallTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-08T00:17:15.961Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T02:14:10.702Z"),
             UserPhone: unifiedgosdk.Pointer("1-894-431-7163 x39343"),
         },
         ConnectionID: "<id>",
@@ -137,7 +137,7 @@ func main() {
 
 ## CreateUcComment
 
-Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Returns the created UcComment.
+Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcComment.
 
 ### Example Usage
 
@@ -164,9 +164,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("069c3d50-ded4-47a7-92e6-70620197c3f4"),
+            ID: unifiedgosdk.Pointer("e85d8790-35a1-4b46-a891-0793fcf09631"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T17:58:53.538Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T23:49:59.692Z"),
         },
         ConnectionID: "<id>",
     })
@@ -199,7 +199,7 @@ func main() {
 
 ## CreateUcContact
 
-Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Returns the created UcContact.
+Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcContact.
 
 ### Example Usage
 
@@ -234,7 +234,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("0a76808f-d02d-4b9a-aec7-4ce92e230429"),
+            ID: unifiedgosdk.Pointer("5194410c-01af-45f7-9ade-2602483440c3"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -253,7 +253,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-11T12:36:49.192Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-12T02:54:29.022Z"),
         },
         ConnectionID: "<id>",
     })
@@ -286,7 +286,7 @@ func main() {
 
 ## CreateUcFax
 
-Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Returns the created UcFax.
+Creates a UcFax. Provide the unified UcFax fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcFax.
 
 ### Example Usage
 
@@ -316,14 +316,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-25T13:37:51.431Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             FromTelephone: unifiedgosdk.Pointer("+15108540908"),
-            ID: unifiedgosdk.Pointer("83592aec-34b9-40e3-b832-207ed763f547"),
+            ID: unifiedgosdk.Pointer("72ee6a08-0eed-435c-a482-b0aecd5cff1d"),
             MediaURL: unifiedgosdk.Pointer("https://pitiful-stranger.net/"),
             Metadata: []shared.UcMetadata{},
             Pages: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.UcFaxStatusDelivered.ToPointer(),
             ToTelephone: unifiedgosdk.Pointer("+13999866972"),
             Type: shared.UcFaxTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-20T13:38:23.850Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-20T16:28:33.724Z"),
         },
         ConnectionID: "<id>",
     })
@@ -356,7 +356,7 @@ func main() {
 
 ## CreateUcRecording
 
-Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Returns the created UcRecording.
+Creates a UcRecording. Provide the unified UcRecording fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcRecording.
 
 ### Example Usage
 
@@ -383,36 +383,36 @@ func main() {
     res, err := s.Uc.CreateUcRecording(ctx, operations.CreateUcRecordingRequest{
         UcRecording: shared.UcRecording{
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("ae8b6091-6a76-4131-b9ae-63460132499e"),
+            ConversationIdentifier: unifiedgosdk.Pointer("c94d7af6-ceea-4db8-9aff-92bafa70d49a"),
             CreatedAt: types.MustNewTimeFromString("2022-09-17T19:41:46.956Z"),
-            EndAt: types.MustNewTimeFromString("2024-05-28T02:03:29.736Z"),
-            ExpiresAt: types.MustNewTimeFromString("2026-06-16T20:36:12.064Z"),
-            ID: unifiedgosdk.Pointer("ae8b6091-6a76-4131-b9ae-63460132499e"),
+            EndAt: types.MustNewTimeFromString("2024-05-28T11:43:25.667Z"),
+            ExpiresAt: types.MustNewTimeFromString("2026-06-17T17:59:25.170Z"),
+            ID: unifiedgosdk.Pointer("c94d7af6-ceea-4db8-9aff-92bafa70d49a"),
             Media: []shared.UcRecordingMedia{
                 shared.UcRecordingMedia{
-                    EndAt: types.MustNewTimeFromString("2024-04-23T14:50:03.971Z"),
+                    EndAt: types.MustNewTimeFromString("2024-04-23T23:57:40.064Z"),
                     Language: unifiedgosdk.Pointer("en"),
                     RecordingDownloadURL: unifiedgosdk.Pointer("https://parched-wasabi.com/"),
-                    StartAt: types.MustNewTimeFromString("2026-07-06T06:03:00.793Z"),
+                    StartAt: types.MustNewTimeFromString("2026-07-07T03:44:25.372Z"),
                     TranscriptDownloadURL: unifiedgosdk.Pointer("https://colossal-cuckoo.name"),
                     Transcripts: []shared.UcRecordingTranscript{
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2026-04-14T05:23:34.910Z"),
-                            StartAt: types.MustNewTimeFromString("2024-06-26T10:30:28.894Z"),
+                            EndAt: types.MustNewTimeFromString("2026-04-15T01:47:06.712Z"),
+                            StartAt: types.MustNewTimeFromString("2024-06-26T20:37:56.759Z"),
                             Text: "Turpis maiores ducimus tero speculum.",
                         },
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2024-11-10T20:49:05.950Z"),
-                            StartAt: types.MustNewTimeFromString("2026-09-26T18:35:28.976Z"),
+                            EndAt: types.MustNewTimeFromString("2024-11-11T09:05:28.347Z"),
+                            StartAt: types.MustNewTimeFromString("2026-09-27T17:34:17.920Z"),
                             Text: "Magnam consuasor uxor tergiversatio subseco.",
                         },
                     },
                 },
             },
             Metadata: []shared.UcMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-05-06T08:41:52.468Z"),
+            StartAt: types.MustNewTimeFromString("2023-05-06T12:18:07.347Z"),
             Type: shared.UcRecordingTypeOutbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-20T18:58:38.681Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-21T09:45:57.833Z"),
             UserPhone: unifiedgosdk.Pointer("(327) 242-9509"),
             WebURL: unifiedgosdk.Pointer("https://ignorant-tuba.biz"),
         },
@@ -1210,7 +1210,7 @@ func main() {
 
 ## PatchUcCall
 
-Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1236,16 +1236,16 @@ func main() {
 
     res, err := s.Uc.PatchUcCall(ctx, operations.PatchUcCallRequest{
         UcCall: shared.UcCall{
-            AnswerAt: types.MustNewTimeFromString("2025-06-16T18:15:11.366Z"),
+            AnswerAt: types.MustNewTimeFromString("2025-06-17T08:32:13.894Z"),
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("f7336158-504d-4665-b5a1-e70106ebe4da"),
+            ConversationIdentifier: unifiedgosdk.Pointer("68b435fa-cecc-4781-b2cb-4abb8c7fe6a3"),
             CostAmount: unifiedgosdk.Pointer[float64](2.7016),
             CreatedAt: types.MustNewTimeFromString("2023-04-22T19:05:34.882Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Disposition: unifiedgosdk.Pointer("CALLBACK"),
             DurationSeconds: unifiedgosdk.Pointer[float64](2132.0),
-            EndAt: types.MustNewTimeFromString("2024-06-17T08:49:27.284Z"),
-            ID: unifiedgosdk.Pointer("f7336158-504d-4665-b5a1-e70106ebe4da"),
+            EndAt: types.MustNewTimeFromString("2024-06-17T16:29:09.053Z"),
+            ID: unifiedgosdk.Pointer("68b435fa-cecc-4781-b2cb-4abb8c7fe6a3"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.UcMetadata{
                 shared.UcMetadata{
@@ -1255,7 +1255,7 @@ func main() {
                         },
                     )),
                     Format: shared.UcMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2aabeecc-4440-435c-ad86-5da034cd742d"),
+                    ID: unifiedgosdk.Pointer("428ee12e-bd0a-44be-b722-a5672911a343"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateUcMetadataValueStr(
@@ -1265,7 +1265,7 @@ func main() {
             },
             Notes: unifiedgosdk.Pointer("Torrens est arbor audentia laboriosam."),
             QueueIdentifier: unifiedgosdk.Pointer("YvIYeD8s"),
-            StartAt: types.MustNewTimeFromString("2023-12-28T05:55:57.627Z"),
+            StartAt: types.MustNewTimeFromString("2023-12-28T10:27:58.245Z"),
             Status: shared.UcCallStatusInProgress.ToPointer(),
             Tags: []string{
                 "ratione",
@@ -1275,7 +1275,7 @@ func main() {
                 Type: shared.PropertyUcCallTelephoneTypeMobile.ToPointer(),
             },
             Type: shared.UcCallTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-08T00:17:15.963Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T02:14:10.704Z"),
             UserPhone: unifiedgosdk.Pointer("1-894-431-7163 x39343"),
         },
         ConnectionID: "<id>",
@@ -1310,7 +1310,7 @@ func main() {
 
 ## PatchUcComment
 
-Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1337,9 +1337,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("f4d7a9a4-3197-4541-a6e7-6ae84d2dc441"),
+            ID: unifiedgosdk.Pointer("13269627-0e04-46ce-9528-479903a7aeb3"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T17:58:53.539Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T23:49:59.693Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1373,7 +1373,7 @@ func main() {
 
 ## PatchUcContact
 
-Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1408,7 +1408,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("13c4e1b2-dd28-4749-91a8-426bbbeda5ed"),
+            ID: unifiedgosdk.Pointer("e2db485d-0694-4f5e-b1ad-491dcd236eba"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -1427,7 +1427,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-11T12:36:49.196Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-12T02:54:29.026Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1461,7 +1461,7 @@ func main() {
 
 ## PatchUcRecording
 
-Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1488,36 +1488,36 @@ func main() {
     res, err := s.Uc.PatchUcRecording(ctx, operations.PatchUcRecordingRequest{
         UcRecording: shared.UcRecording{
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            ConversationIdentifier: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             CreatedAt: types.MustNewTimeFromString("2022-09-17T19:41:46.956Z"),
-            EndAt: types.MustNewTimeFromString("2024-05-28T02:03:29.741Z"),
-            ExpiresAt: types.MustNewTimeFromString("2026-06-16T20:36:12.076Z"),
-            ID: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            EndAt: types.MustNewTimeFromString("2024-05-28T11:43:25.673Z"),
+            ExpiresAt: types.MustNewTimeFromString("2026-06-17T17:59:25.183Z"),
+            ID: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             Media: []shared.UcRecordingMedia{
                 shared.UcRecordingMedia{
-                    EndAt: types.MustNewTimeFromString("2024-04-23T14:50:03.976Z"),
+                    EndAt: types.MustNewTimeFromString("2024-04-23T23:57:40.070Z"),
                     Language: unifiedgosdk.Pointer("en"),
                     RecordingDownloadURL: unifiedgosdk.Pointer("https://parched-wasabi.com/"),
-                    StartAt: types.MustNewTimeFromString("2026-07-06T06:03:00.806Z"),
+                    StartAt: types.MustNewTimeFromString("2026-07-07T03:44:25.385Z"),
                     TranscriptDownloadURL: unifiedgosdk.Pointer("https://colossal-cuckoo.name"),
                     Transcripts: []shared.UcRecordingTranscript{
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2026-04-14T05:23:34.922Z"),
-                            StartAt: types.MustNewTimeFromString("2024-06-26T10:30:28.900Z"),
+                            EndAt: types.MustNewTimeFromString("2026-04-15T01:47:06.724Z"),
+                            StartAt: types.MustNewTimeFromString("2024-06-26T20:37:56.766Z"),
                             Text: "Turpis maiores ducimus tero speculum.",
                         },
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2024-11-10T20:49:05.958Z"),
-                            StartAt: types.MustNewTimeFromString("2026-09-26T18:35:28.990Z"),
+                            EndAt: types.MustNewTimeFromString("2024-11-11T09:05:28.354Z"),
+                            StartAt: types.MustNewTimeFromString("2026-09-27T17:34:17.934Z"),
                             Text: "Magnam consuasor uxor tergiversatio subseco.",
                         },
                     },
                 },
             },
             Metadata: []shared.UcMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-05-06T08:41:52.471Z"),
+            StartAt: types.MustNewTimeFromString("2023-05-06T12:18:07.349Z"),
             Type: shared.UcRecordingTypeOutbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-20T18:58:38.689Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-21T09:45:57.842Z"),
             UserPhone: unifiedgosdk.Pointer("(327) 242-9509"),
             WebURL: unifiedgosdk.Pointer("https://ignorant-tuba.biz"),
         },
@@ -1773,7 +1773,7 @@ func main() {
 
 ## UpdateUcCall
 
-Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1799,16 +1799,16 @@ func main() {
 
     res, err := s.Uc.UpdateUcCall(ctx, operations.UpdateUcCallRequest{
         UcCall: shared.UcCall{
-            AnswerAt: types.MustNewTimeFromString("2025-06-16T18:15:11.366Z"),
+            AnswerAt: types.MustNewTimeFromString("2025-06-17T08:32:13.894Z"),
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("f7336158-504d-4665-b5a1-e70106ebe4da"),
+            ConversationIdentifier: unifiedgosdk.Pointer("68b435fa-cecc-4781-b2cb-4abb8c7fe6a3"),
             CostAmount: unifiedgosdk.Pointer[float64](2.7016),
             CreatedAt: types.MustNewTimeFromString("2023-04-22T19:05:34.882Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Disposition: unifiedgosdk.Pointer("CALLBACK"),
             DurationSeconds: unifiedgosdk.Pointer[float64](2132.0),
-            EndAt: types.MustNewTimeFromString("2024-06-17T08:49:27.284Z"),
-            ID: unifiedgosdk.Pointer("f7336158-504d-4665-b5a1-e70106ebe4da"),
+            EndAt: types.MustNewTimeFromString("2024-06-17T16:29:09.053Z"),
+            ID: unifiedgosdk.Pointer("68b435fa-cecc-4781-b2cb-4abb8c7fe6a3"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.UcMetadata{
                 shared.UcMetadata{
@@ -1818,7 +1818,7 @@ func main() {
                         },
                     )),
                     Format: shared.UcMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2aabeecc-4440-435c-ad86-5da034cd742d"),
+                    ID: unifiedgosdk.Pointer("428ee12e-bd0a-44be-b722-a5672911a343"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateUcMetadataValueStr(
@@ -1828,7 +1828,7 @@ func main() {
             },
             Notes: unifiedgosdk.Pointer("Torrens est arbor audentia laboriosam."),
             QueueIdentifier: unifiedgosdk.Pointer("YvIYeD8s"),
-            StartAt: types.MustNewTimeFromString("2023-12-28T05:55:57.627Z"),
+            StartAt: types.MustNewTimeFromString("2023-12-28T10:27:58.245Z"),
             Status: shared.UcCallStatusInProgress.ToPointer(),
             Tags: []string{
                 "ratione",
@@ -1838,7 +1838,7 @@ func main() {
                 Type: shared.PropertyUcCallTelephoneTypeMobile.ToPointer(),
             },
             Type: shared.UcCallTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-08T00:17:15.963Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T02:14:10.704Z"),
             UserPhone: unifiedgosdk.Pointer("1-894-431-7163 x39343"),
         },
         ConnectionID: "<id>",
@@ -1873,7 +1873,7 @@ func main() {
 
 ## UpdateUcComment
 
-Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1900,9 +1900,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("f4d7a9a4-3197-4541-a6e7-6ae84d2dc441"),
+            ID: unifiedgosdk.Pointer("13269627-0e04-46ce-9528-479903a7aeb3"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T17:58:53.539Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T23:49:59.693Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1936,7 +1936,7 @@ func main() {
 
 ## UpdateUcContact
 
-Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1971,7 +1971,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("13c4e1b2-dd28-4749-91a8-426bbbeda5ed"),
+            ID: unifiedgosdk.Pointer("e2db485d-0694-4f5e-b1ad-491dcd236eba"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -1990,7 +1990,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-11T12:36:49.196Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-12T02:54:29.026Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2024,7 +2024,7 @@ func main() {
 
 ## UpdateUcRecording
 
-Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body.
+Updates the UcRecording identified by `id`. Provide the unified UcRecording fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2051,36 +2051,36 @@ func main() {
     res, err := s.Uc.UpdateUcRecording(ctx, operations.UpdateUcRecordingRequest{
         UcRecording: shared.UcRecording{
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            ConversationIdentifier: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             CreatedAt: types.MustNewTimeFromString("2022-09-17T19:41:46.956Z"),
-            EndAt: types.MustNewTimeFromString("2024-05-28T02:03:29.741Z"),
-            ExpiresAt: types.MustNewTimeFromString("2026-06-16T20:36:12.076Z"),
-            ID: unifiedgosdk.Pointer("08337e5c-e750-4852-8d18-ef115a078af9"),
+            EndAt: types.MustNewTimeFromString("2024-05-28T11:43:25.673Z"),
+            ExpiresAt: types.MustNewTimeFromString("2026-06-17T17:59:25.183Z"),
+            ID: unifiedgosdk.Pointer("2de59c9b-f30e-4a8e-ba9b-a09717876af3"),
             Media: []shared.UcRecordingMedia{
                 shared.UcRecordingMedia{
-                    EndAt: types.MustNewTimeFromString("2024-04-23T14:50:03.976Z"),
+                    EndAt: types.MustNewTimeFromString("2024-04-23T23:57:40.070Z"),
                     Language: unifiedgosdk.Pointer("en"),
                     RecordingDownloadURL: unifiedgosdk.Pointer("https://parched-wasabi.com/"),
-                    StartAt: types.MustNewTimeFromString("2026-07-06T06:03:00.806Z"),
+                    StartAt: types.MustNewTimeFromString("2026-07-07T03:44:25.385Z"),
                     TranscriptDownloadURL: unifiedgosdk.Pointer("https://colossal-cuckoo.name"),
                     Transcripts: []shared.UcRecordingTranscript{
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2026-04-14T05:23:34.922Z"),
-                            StartAt: types.MustNewTimeFromString("2024-06-26T10:30:28.900Z"),
+                            EndAt: types.MustNewTimeFromString("2026-04-15T01:47:06.724Z"),
+                            StartAt: types.MustNewTimeFromString("2024-06-26T20:37:56.766Z"),
                             Text: "Turpis maiores ducimus tero speculum.",
                         },
                         shared.UcRecordingTranscript{
-                            EndAt: types.MustNewTimeFromString("2024-11-10T20:49:05.958Z"),
-                            StartAt: types.MustNewTimeFromString("2026-09-26T18:35:28.990Z"),
+                            EndAt: types.MustNewTimeFromString("2024-11-11T09:05:28.354Z"),
+                            StartAt: types.MustNewTimeFromString("2026-09-27T17:34:17.934Z"),
                             Text: "Magnam consuasor uxor tergiversatio subseco.",
                         },
                     },
                 },
             },
             Metadata: []shared.UcMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-05-06T08:41:52.471Z"),
+            StartAt: types.MustNewTimeFromString("2023-05-06T12:18:07.349Z"),
             Type: shared.UcRecordingTypeOutbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-20T18:58:38.689Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-21T09:45:57.842Z"),
             UserPhone: unifiedgosdk.Pointer("(327) 242-9509"),
             WebURL: unifiedgosdk.Pointer("https://ignorant-tuba.biz"),
         },

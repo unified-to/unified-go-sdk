@@ -31,7 +31,7 @@ func newConversion(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateAdsConversion - Create a conversion
-// Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+// Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversion.
 func (s *Conversion) CreateAdsConversion(ctx context.Context, request operations.CreateAdsConversionRequest, opts ...operations.Option) (*operations.CreateAdsConversionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1078,7 +1078,7 @@ func (s *Conversion) ListAffiliateConversions(ctx context.Context, request opera
 }
 
 // PatchAdsConversion - Update a conversion
-// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Conversion) PatchAdsConversion(ctx context.Context, request operations.PatchAdsConversionRequest, opts ...operations.Option) (*operations.PatchAdsConversionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1480,7 +1480,7 @@ func (s *Conversion) RemoveAdsConversion(ctx context.Context, request operations
 }
 
 // UpdateAdsConversion - Update a conversion
-// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Conversion) UpdateAdsConversion(ctx context.Context, request operations.UpdateAdsConversionRequest, opts ...operations.Option) (*operations.UpdateAdsConversionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

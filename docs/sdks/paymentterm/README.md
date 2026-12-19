@@ -13,7 +13,7 @@
 
 ## CreateAccountingPaymentterm
 
-Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Returns the created AccountingPaymentterm.
+Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingPaymentterm.
 
 ### Example Usage
 
@@ -48,12 +48,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("7cece15a-d113-48d5-b5ac-291c71c921a5"),
+            ID: unifiedgosdk.Pointer("302a195b-aafb-4dbf-b4ea-0b9c8d7c32fd"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-26T15:37:21.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-27T12:12:43.483Z"),
         },
         ConnectionID: "<id>",
     })
@@ -195,7 +195,7 @@ func main() {
 
 ## PatchAccountingPaymentterm
 
-Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -230,12 +230,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("1c8c01f2-f975-49b1-8922-5857b0c1b229"),
+            ID: unifiedgosdk.Pointer("aace5e8f-44b6-4a37-8e28-c94363020d72"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-26T15:37:21.068Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-27T12:12:43.488Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -324,7 +324,7 @@ func main() {
 
 ## UpdateAccountingPaymentterm
 
-Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -359,12 +359,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("1c8c01f2-f975-49b1-8922-5857b0c1b229"),
+            ID: unifiedgosdk.Pointer("aace5e8f-44b6-4a37-8e28-c94363020d72"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-26T15:37:21.068Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-27T12:12:43.488Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

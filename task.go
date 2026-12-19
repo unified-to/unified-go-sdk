@@ -31,7 +31,7 @@ func newTask(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreateGenaiTask - Create a task
-// Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Returns the created GenaiTask.
+// Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiTask.
 func (s *Task) CreateGenaiTask(ctx context.Context, request operations.CreateGenaiTaskRequest, opts ...operations.Option) (*operations.CreateGenaiTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Task) CreateGenaiTask(ctx context.Context, request operations.CreateGen
 }
 
 // CreateTaskComment - Create a comment
-// Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+// Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
 func (s *Task) CreateTaskComment(ctx context.Context, request operations.CreateTaskCommentRequest, opts ...operations.Option) (*operations.CreateTaskCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Task) CreateTaskComment(ctx context.Context, request operations.CreateT
 }
 
 // CreateTaskProject - Create a project
-// Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Returns the created TaskProject.
+// Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskProject.
 func (s *Task) CreateTaskProject(ctx context.Context, request operations.CreateTaskProjectRequest, opts ...operations.Option) (*operations.CreateTaskProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Task) CreateTaskProject(ctx context.Context, request operations.CreateT
 }
 
 // CreateTaskTask - Create a task
-// Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Returns the created TaskTask.
+// Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskTask.
 func (s *Task) CreateTaskTask(ctx context.Context, request operations.CreateTaskTaskRequest, opts ...operations.Option) (*operations.CreateTaskTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2971,7 +2971,7 @@ func (s *Task) ListTaskTasks(ctx context.Context, request operations.ListTaskTas
 }
 
 // PatchGenaiTask - Update a task
-// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) PatchGenaiTask(ctx context.Context, request operations.PatchGenaiTaskRequest, opts ...operations.Option) (*operations.PatchGenaiTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3186,7 +3186,7 @@ func (s *Task) PatchGenaiTask(ctx context.Context, request operations.PatchGenai
 }
 
 // PatchTaskComment - Update a comment
-// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) PatchTaskComment(ctx context.Context, request operations.PatchTaskCommentRequest, opts ...operations.Option) (*operations.PatchTaskCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3401,7 +3401,7 @@ func (s *Task) PatchTaskComment(ctx context.Context, request operations.PatchTas
 }
 
 // PatchTaskProject - Update a project
-// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) PatchTaskProject(ctx context.Context, request operations.PatchTaskProjectRequest, opts ...operations.Option) (*operations.PatchTaskProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3616,7 +3616,7 @@ func (s *Task) PatchTaskProject(ctx context.Context, request operations.PatchTas
 }
 
 // PatchTaskTask - Update a task
-// Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+// Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) PatchTaskTask(ctx context.Context, request operations.PatchTaskTaskRequest, opts ...operations.Option) (*operations.PatchTaskTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4579,7 +4579,7 @@ func (s *Task) RemoveTaskTask(ctx context.Context, request operations.RemoveTask
 }
 
 // UpdateGenaiTask - Update a task
-// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+// Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) UpdateGenaiTask(ctx context.Context, request operations.UpdateGenaiTaskRequest, opts ...operations.Option) (*operations.UpdateGenaiTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4794,7 +4794,7 @@ func (s *Task) UpdateGenaiTask(ctx context.Context, request operations.UpdateGen
 }
 
 // UpdateTaskComment - Update a comment
-// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) UpdateTaskComment(ctx context.Context, request operations.UpdateTaskCommentRequest, opts ...operations.Option) (*operations.UpdateTaskCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5009,7 +5009,7 @@ func (s *Task) UpdateTaskComment(ctx context.Context, request operations.UpdateT
 }
 
 // UpdateTaskProject - Update a project
-// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) UpdateTaskProject(ctx context.Context, request operations.UpdateTaskProjectRequest, opts ...operations.Option) (*operations.UpdateTaskProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5224,7 +5224,7 @@ func (s *Task) UpdateTaskProject(ctx context.Context, request operations.UpdateT
 }
 
 // UpdateTaskTask - Update a task
-// Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+// Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Task) UpdateTaskTask(ctx context.Context, request operations.UpdateTaskTaskRequest, opts ...operations.Option) (*operations.UpdateTaskTaskResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

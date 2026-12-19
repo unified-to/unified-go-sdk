@@ -13,7 +13,7 @@
 
 ## CreateAccountingCreditmemo
 
-Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Returns the created AccountingCreditmemo.
+Creates a AccountingCreditmemo. Provide the unified AccountingCreditmemo fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingCreditmemo.
 
 ### Example Usage
 
@@ -46,7 +46,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("5fd63f66-ac8f-4f74-b56f-b39459cff407"),
+            ID: unifiedgosdk.Pointer("10cd44c0-8904-4948-a56e-c5ce3c1da54d"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -56,7 +56,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T11:32:47.943Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T03:05:54.306Z"),
         },
         ConnectionID: "<id>",
     })
@@ -198,7 +198,7 @@ func main() {
 
 ## PatchAccountingCreditmemo
 
-Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -231,7 +231,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("a4e81f67-5adc-4452-969c-0c248453f4db"),
+            ID: unifiedgosdk.Pointer("d2fa2b8c-a693-48ff-a246-a3096dd19335"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -241,7 +241,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T11:32:47.958Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T03:05:54.316Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -330,7 +330,7 @@ func main() {
 
 ## UpdateAccountingCreditmemo
 
-Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body.
+Updates the AccountingCreditmemo identified by `id`. Provide the unified AccountingCreditmemo fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -363,7 +363,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("a4e81f67-5adc-4452-969c-0c248453f4db"),
+            ID: unifiedgosdk.Pointer("d2fa2b8c-a693-48ff-a246-a3096dd19335"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -373,7 +373,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T11:32:47.958Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T03:05:54.316Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

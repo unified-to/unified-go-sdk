@@ -31,7 +31,7 @@ func newLms(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateLmsActivity - Create an activity
-// Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Returns the created LmsActivity.
+// Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsActivity.
 func (s *Lms) CreateLmsActivity(ctx context.Context, request operations.CreateLmsActivityRequest, opts ...operations.Option) (*operations.CreateLmsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Lms) CreateLmsActivity(ctx context.Context, request operations.CreateLm
 }
 
 // CreateLmsClass - Create a class
-// Creates a LmsClass. Provide the unified LmsClass fields in the request body; they are mapped to the provider's API. Returns the created LmsClass.
+// Creates a LmsClass. Provide the unified LmsClass fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsClass.
 func (s *Lms) CreateLmsClass(ctx context.Context, request operations.CreateLmsClassRequest, opts ...operations.Option) (*operations.CreateLmsClassResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Lms) CreateLmsClass(ctx context.Context, request operations.CreateLmsCl
 }
 
 // CreateLmsCollection - Create a collection
-// Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Returns the created LmsCollection.
+// Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsCollection.
 func (s *Lms) CreateLmsCollection(ctx context.Context, request operations.CreateLmsCollectionRequest, opts ...operations.Option) (*operations.CreateLmsCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Lms) CreateLmsCollection(ctx context.Context, request operations.Create
 }
 
 // CreateLmsContent - Create a content
-// Creates a LmsContent. Provide the unified LmsContent fields in the request body; they are mapped to the provider's API. Returns the created LmsContent.
+// Creates a LmsContent. Provide the unified LmsContent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsContent.
 func (s *Lms) CreateLmsContent(ctx context.Context, request operations.CreateLmsContentRequest, opts ...operations.Option) (*operations.CreateLmsContentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Lms) CreateLmsContent(ctx context.Context, request operations.CreateLms
 }
 
 // CreateLmsCourse - Create a course
-// Creates a LmsCourse. Provide the unified LmsCourse fields in the request body; they are mapped to the provider's API. Returns the created LmsCourse.
+// Creates a LmsCourse. Provide the unified LmsCourse fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsCourse.
 func (s *Lms) CreateLmsCourse(ctx context.Context, request operations.CreateLmsCourseRequest, opts ...operations.Option) (*operations.CreateLmsCourseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Lms) CreateLmsCourse(ctx context.Context, request operations.CreateLmsC
 }
 
 // CreateLmsInstructor - Create an instructor
-// Creates a LmsInstructor. Provide the unified LmsInstructor fields in the request body; they are mapped to the provider's API. Returns the created LmsInstructor.
+// Creates a LmsInstructor. Provide the unified LmsInstructor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsInstructor.
 func (s *Lms) CreateLmsInstructor(ctx context.Context, request operations.CreateLmsInstructorRequest, opts ...operations.Option) (*operations.CreateLmsInstructorResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Lms) CreateLmsInstructor(ctx context.Context, request operations.Create
 }
 
 // CreateLmsStudent - Create a student
-// Creates a LmsStudent. Provide the unified LmsStudent fields in the request body; they are mapped to the provider's API. Returns the created LmsStudent.
+// Creates a LmsStudent. Provide the unified LmsStudent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsStudent.
 func (s *Lms) CreateLmsStudent(ctx context.Context, request operations.CreateLmsStudentRequest, opts ...operations.Option) (*operations.CreateLmsStudentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4448,7 +4448,7 @@ func (s *Lms) ListLmsStudents(ctx context.Context, request operations.ListLmsStu
 }
 
 // PatchLmsActivity - Update an activity
-// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) PatchLmsActivity(ctx context.Context, request operations.PatchLmsActivityRequest, opts ...operations.Option) (*operations.PatchLmsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4663,7 +4663,7 @@ func (s *Lms) PatchLmsActivity(ctx context.Context, request operations.PatchLmsA
 }
 
 // PatchLmsClass - Update a class
-// Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body.
+// Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) PatchLmsClass(ctx context.Context, request operations.PatchLmsClassRequest, opts ...operations.Option) (*operations.PatchLmsClassResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4878,7 +4878,7 @@ func (s *Lms) PatchLmsClass(ctx context.Context, request operations.PatchLmsClas
 }
 
 // PatchLmsCollection - Update a collection
-// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) PatchLmsCollection(ctx context.Context, request operations.PatchLmsCollectionRequest, opts ...operations.Option) (*operations.PatchLmsCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5093,7 +5093,7 @@ func (s *Lms) PatchLmsCollection(ctx context.Context, request operations.PatchLm
 }
 
 // PatchLmsContent - Update a content
-// Updates the LmsContent identified by `id`. Provide the unified LmsContent fields to change in the request body.
+// Updates the LmsContent identified by `id`. Provide the unified LmsContent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) PatchLmsContent(ctx context.Context, request operations.PatchLmsContentRequest, opts ...operations.Option) (*operations.PatchLmsContentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5308,7 +5308,7 @@ func (s *Lms) PatchLmsContent(ctx context.Context, request operations.PatchLmsCo
 }
 
 // PatchLmsCourse - Update a course
-// Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body.
+// Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) PatchLmsCourse(ctx context.Context, request operations.PatchLmsCourseRequest, opts ...operations.Option) (*operations.PatchLmsCourseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5523,7 +5523,7 @@ func (s *Lms) PatchLmsCourse(ctx context.Context, request operations.PatchLmsCou
 }
 
 // PatchLmsInstructor - Update an instructor
-// Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body.
+// Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) PatchLmsInstructor(ctx context.Context, request operations.PatchLmsInstructorRequest, opts ...operations.Option) (*operations.PatchLmsInstructorResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5738,7 +5738,7 @@ func (s *Lms) PatchLmsInstructor(ctx context.Context, request operations.PatchLm
 }
 
 // PatchLmsStudent - Update a student
-// Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body.
+// Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) PatchLmsStudent(ctx context.Context, request operations.PatchLmsStudentRequest, opts ...operations.Option) (*operations.PatchLmsStudentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7262,7 +7262,7 @@ func (s *Lms) RemoveLmsStudent(ctx context.Context, request operations.RemoveLms
 }
 
 // UpdateLmsActivity - Update an activity
-// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) UpdateLmsActivity(ctx context.Context, request operations.UpdateLmsActivityRequest, opts ...operations.Option) (*operations.UpdateLmsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7477,7 +7477,7 @@ func (s *Lms) UpdateLmsActivity(ctx context.Context, request operations.UpdateLm
 }
 
 // UpdateLmsClass - Update a class
-// Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body.
+// Updates the LmsClass identified by `id`. Provide the unified LmsClass fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) UpdateLmsClass(ctx context.Context, request operations.UpdateLmsClassRequest, opts ...operations.Option) (*operations.UpdateLmsClassResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7692,7 +7692,7 @@ func (s *Lms) UpdateLmsClass(ctx context.Context, request operations.UpdateLmsCl
 }
 
 // UpdateLmsCollection - Update a collection
-// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) UpdateLmsCollection(ctx context.Context, request operations.UpdateLmsCollectionRequest, opts ...operations.Option) (*operations.UpdateLmsCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7907,7 +7907,7 @@ func (s *Lms) UpdateLmsCollection(ctx context.Context, request operations.Update
 }
 
 // UpdateLmsContent - Update a content
-// Updates the LmsContent identified by `id`. Provide the unified LmsContent fields to change in the request body.
+// Updates the LmsContent identified by `id`. Provide the unified LmsContent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) UpdateLmsContent(ctx context.Context, request operations.UpdateLmsContentRequest, opts ...operations.Option) (*operations.UpdateLmsContentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8122,7 +8122,7 @@ func (s *Lms) UpdateLmsContent(ctx context.Context, request operations.UpdateLms
 }
 
 // UpdateLmsCourse - Update a course
-// Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body.
+// Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) UpdateLmsCourse(ctx context.Context, request operations.UpdateLmsCourseRequest, opts ...operations.Option) (*operations.UpdateLmsCourseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8337,7 +8337,7 @@ func (s *Lms) UpdateLmsCourse(ctx context.Context, request operations.UpdateLmsC
 }
 
 // UpdateLmsInstructor - Update an instructor
-// Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body.
+// Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) UpdateLmsInstructor(ctx context.Context, request operations.UpdateLmsInstructorRequest, opts ...operations.Option) (*operations.UpdateLmsInstructorResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8552,7 +8552,7 @@ func (s *Lms) UpdateLmsInstructor(ctx context.Context, request operations.Update
 }
 
 // UpdateLmsStudent - Update a student
-// Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body.
+// Updates the LmsStudent identified by `id`. Provide the unified LmsStudent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Lms) UpdateLmsStudent(ctx context.Context, request operations.UpdateLmsStudentRequest, opts ...operations.Option) (*operations.UpdateLmsStudentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

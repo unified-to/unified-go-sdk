@@ -13,7 +13,7 @@
 
 ## CreateAccountingTransaction
 
-Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingTransaction.
+Creates a AccountingTransaction. Provide the unified AccountingTransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingTransaction.
 
 ### Example Usage
 
@@ -40,12 +40,12 @@ func main() {
     res, err := s.Transaction.CreateAccountingTransaction(ctx, operations.CreateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("f13c4853-2c7b-4288-9216-03d4eed161ce"),
+            ID: unifiedgosdk.Pointer("937bce07-a6fb-47ab-8e5f-f4a4600b401b"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("effb8ee0-cec8-43a8-b205-8d7116d9e656"),
+                    ID: unifiedgosdk.Pointer("e173091d-2921-485b-aa27-6c5a96467d2e"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -58,7 +58,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T16:15:07.078Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T16:25:41.953Z"),
         },
         ConnectionID: "<id>",
     })
@@ -200,7 +200,7 @@ func main() {
 
 ## PatchAccountingTransaction
 
-Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -227,12 +227,12 @@ func main() {
     res, err := s.Transaction.PatchAccountingTransaction(ctx, operations.PatchAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("faedcb6b-75b8-4cf4-80f0-b0778abebc8f"),
+            ID: unifiedgosdk.Pointer("a92046cd-ddd2-4ba0-895f-a354fd643024"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("b4b883b1-a1da-4ce8-9e23-f5b18766436f"),
+                    ID: unifiedgosdk.Pointer("212ff512-32e3-4d6d-abf5-512d92459d6b"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -245,7 +245,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T16:15:07.079Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T16:25:41.953Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -334,7 +334,7 @@ func main() {
 
 ## UpdateAccountingTransaction
 
-Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body.
+Updates the AccountingTransaction identified by `id`. Provide the unified AccountingTransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -361,12 +361,12 @@ func main() {
     res, err := s.Transaction.UpdateAccountingTransaction(ctx, operations.UpdateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("faedcb6b-75b8-4cf4-80f0-b0778abebc8f"),
+            ID: unifiedgosdk.Pointer("a92046cd-ddd2-4ba0-895f-a354fd643024"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("b4b883b1-a1da-4ce8-9e23-f5b18766436f"),
+                    ID: unifiedgosdk.Pointer("212ff512-32e3-4d6d-abf5-512d92459d6b"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -379,7 +379,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T16:15:07.079Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T16:25:41.953Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

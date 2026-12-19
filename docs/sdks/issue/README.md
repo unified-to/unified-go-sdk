@@ -14,7 +14,7 @@
 
 ## CreateQmsIssue
 
-Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Returns the created QmsIssue.
+Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsIssue.
 
 ### Example Usage
 
@@ -52,20 +52,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-09T18:45:43.866Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-10T10:09:33.981Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("b15b7430-5ea7-4575-b7dc-35784cde21c3"),
+            ID: unifiedgosdk.Pointer("24a94a59-9be6-4f71-b30c-dd5310ca19ec"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-30T13:23:53.837Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-31T04:47:43.952Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T04:44:03.456Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-17T07:35:12.078Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -314,7 +314,7 @@ func main() {
 
 ## PatchQmsIssue
 
-Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -352,20 +352,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-09T18:45:43.875Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-10T10:09:33.987Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("03ff17b1-75d6-432a-9015-005f58063fd8"),
+            ID: unifiedgosdk.Pointer("8e0a3069-c4a3-4245-a9c4-c786af2b6be2"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-30T13:23:53.846Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-31T04:47:43.958Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T04:44:03.457Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-17T07:35:12.080Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -400,7 +400,7 @@ func main() {
 
 ## UpdateQmsIssue
 
-Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -438,20 +438,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-09T18:45:43.875Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-10T10:09:33.987Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("03ff17b1-75d6-432a-9015-005f58063fd8"),
+            ID: unifiedgosdk.Pointer("8e0a3069-c4a3-4245-a9c4-c786af2b6be2"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-30T13:23:53.846Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-31T04:47:43.958Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T04:44:03.457Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-17T07:35:12.080Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",

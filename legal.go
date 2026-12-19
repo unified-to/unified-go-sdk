@@ -31,7 +31,7 @@ func newLegal(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateLegalExpense - Create an expense
-// Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Returns the created LegalExpense.
+// Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalExpense.
 func (s *Legal) CreateLegalExpense(ctx context.Context, request operations.CreateLegalExpenseRequest, opts ...operations.Option) (*operations.CreateLegalExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Legal) CreateLegalExpense(ctx context.Context, request operations.Creat
 }
 
 // CreateLegalMatter - Create a matter
-// Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Returns the created LegalMatter.
+// Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalMatter.
 func (s *Legal) CreateLegalMatter(ctx context.Context, request operations.CreateLegalMatterRequest, opts ...operations.Option) (*operations.CreateLegalMatterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Legal) CreateLegalMatter(ctx context.Context, request operations.Create
 }
 
 // CreateLegalPracticearea - Create a practicearea
-// Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Returns the created LegalPracticearea.
+// Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalPracticearea.
 func (s *Legal) CreateLegalPracticearea(ctx context.Context, request operations.CreateLegalPracticeareaRequest, opts ...operations.Option) (*operations.CreateLegalPracticeareaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Legal) CreateLegalPracticearea(ctx context.Context, request operations.
 }
 
 // CreateLegalTimeentry - Create a timeentry
-// Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Returns the created LegalTimeentry.
+// Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalTimeentry.
 func (s *Legal) CreateLegalTimeentry(ctx context.Context, request operations.CreateLegalTimeentryRequest, opts ...operations.Option) (*operations.CreateLegalTimeentryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2555,7 +2555,7 @@ func (s *Legal) ListLegalTimeentries(ctx context.Context, request operations.Lis
 }
 
 // PatchLegalExpense - Update an expense
-// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) PatchLegalExpense(ctx context.Context, request operations.PatchLegalExpenseRequest, opts ...operations.Option) (*operations.PatchLegalExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2770,7 +2770,7 @@ func (s *Legal) PatchLegalExpense(ctx context.Context, request operations.PatchL
 }
 
 // PatchLegalMatter - Update a matter
-// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) PatchLegalMatter(ctx context.Context, request operations.PatchLegalMatterRequest, opts ...operations.Option) (*operations.PatchLegalMatterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2985,7 +2985,7 @@ func (s *Legal) PatchLegalMatter(ctx context.Context, request operations.PatchLe
 }
 
 // PatchLegalPracticearea - Update a practicearea
-// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) PatchLegalPracticearea(ctx context.Context, request operations.PatchLegalPracticeareaRequest, opts ...operations.Option) (*operations.PatchLegalPracticeareaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3200,7 +3200,7 @@ func (s *Legal) PatchLegalPracticearea(ctx context.Context, request operations.P
 }
 
 // PatchLegalTimeentry - Update a timeentry
-// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) PatchLegalTimeentry(ctx context.Context, request operations.PatchLegalTimeentryRequest, opts ...operations.Option) (*operations.PatchLegalTimeentryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4163,7 +4163,7 @@ func (s *Legal) RemoveLegalTimeentry(ctx context.Context, request operations.Rem
 }
 
 // UpdateLegalExpense - Update an expense
-// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) UpdateLegalExpense(ctx context.Context, request operations.UpdateLegalExpenseRequest, opts ...operations.Option) (*operations.UpdateLegalExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4378,7 +4378,7 @@ func (s *Legal) UpdateLegalExpense(ctx context.Context, request operations.Updat
 }
 
 // UpdateLegalMatter - Update a matter
-// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) UpdateLegalMatter(ctx context.Context, request operations.UpdateLegalMatterRequest, opts ...operations.Option) (*operations.UpdateLegalMatterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4593,7 +4593,7 @@ func (s *Legal) UpdateLegalMatter(ctx context.Context, request operations.Update
 }
 
 // UpdateLegalPracticearea - Update a practicearea
-// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) UpdateLegalPracticearea(ctx context.Context, request operations.UpdateLegalPracticeareaRequest, opts ...operations.Option) (*operations.UpdateLegalPracticeareaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4808,7 +4808,7 @@ func (s *Legal) UpdateLegalPracticearea(ctx context.Context, request operations.
 }
 
 // UpdateLegalTimeentry - Update a timeentry
-// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Legal) UpdateLegalTimeentry(ctx context.Context, request operations.UpdateLegalTimeentryRequest, opts ...operations.Option) (*operations.UpdateLegalTimeentryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -13,7 +13,7 @@
 
 ## CreateHrisDeduction
 
-Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Returns the created HrisDeduction.
+Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDeduction.
 
 ### Example Usage
 
@@ -46,15 +46,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("1125001c-df42-4c0f-8d44-e43703df019a"),
+            ID: unifiedgosdk.Pointer("1bdf3773-9d31-44fa-aacb-f9c2baa18b1c"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-28T10:48:33.426Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-29T05:17:00.235Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-26T22:49:30.346Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-27T13:45:11.363Z"),
         },
         ConnectionID: "<id>",
     })
@@ -196,7 +196,7 @@ func main() {
 
 ## PatchHrisDeduction
 
-Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -229,15 +229,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc"),
+            ID: unifiedgosdk.Pointer("21ecb9e5-968b-48f1-8a7d-b120dae09511"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-28T10:48:33.432Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-29T05:17:00.241Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-26T22:49:30.351Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-27T13:45:11.368Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -326,7 +326,7 @@ func main() {
 
 ## UpdateHrisDeduction
 
-Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -359,15 +359,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc"),
+            ID: unifiedgosdk.Pointer("21ecb9e5-968b-48f1-8a7d-b120dae09511"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-28T10:48:33.432Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-29T05:17:00.241Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-26T22:49:30.351Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-27T13:45:11.368Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -31,7 +31,7 @@ func newResident(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreatePropertyResident - Create a resident
-// Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+// Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyResident.
 func (s *Resident) CreatePropertyResident(ctx context.Context, request operations.CreatePropertyResidentRequest, opts ...operations.Option) (*operations.CreatePropertyResidentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Resident) ListPropertyResidents(ctx context.Context, request operations
 }
 
 // PatchPropertyResident - Update a resident
-// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Resident) PatchPropertyResident(ctx context.Context, request operations.PatchPropertyResidentRequest, opts ...operations.Option) (*operations.PatchPropertyResidentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Resident) RemovePropertyResident(ctx context.Context, request operation
 }
 
 // UpdatePropertyResident - Update a resident
-// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Resident) UpdatePropertyResident(ctx context.Context, request operations.UpdatePropertyResidentRequest, opts ...operations.Option) (*operations.UpdatePropertyResidentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

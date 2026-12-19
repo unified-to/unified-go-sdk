@@ -109,7 +109,7 @@
 
 ## CreateHrisAttendance
 
-Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
 
 ### Example Usage
 
@@ -143,32 +143,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:16:02.778Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:46:33.780Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-13T14:12:10.833Z"),
-                    ID: unifiedgosdk.Pointer("dedf0c9e-e287-47ea-832a-a0afee739028"),
+                    EndAt: types.MustNewTimeFromString("2024-03-14T01:56:27.090Z"),
+                    ID: unifiedgosdk.Pointer("3d8c2d8c-da4f-4d66-8551-55e2acb3bc14"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-23T17:05:34.960Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-24T03:27:17.206Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-23T11:10:03.194Z"),
+            EndAt: types.MustTimeFromString("2024-05-23T23:47:06.024Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("60f0f110-f30a-4498-80f8-9beb70a7e233"),
+            ID: unifiedgosdk.Pointer("9a93865c-ee7d-4be4-9d3d-ab0c557db47d"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T20:33:11.078Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T21:43:57.151Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T19:54:21.490Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T21:58:43.260Z"),
         },
         ConnectionID: "<id>",
     })
@@ -201,7 +201,7 @@ func main() {
 
 ## CreateHrisBankaccount
 
-Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Returns the created HrisBankaccount.
+Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBankaccount.
 
 ### Example Usage
 
@@ -235,7 +235,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("1864ba1d-3611-4f91-b3f3-e13052c3fefb"),
+            ID: unifiedgosdk.Pointer("bd2753e2-7c11-448c-952f-32e5b0fdce52"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -243,7 +243,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T07:22:38.828Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-18T03:04:14.446Z"),
         },
         ConnectionID: "<id>",
     })
@@ -276,7 +276,7 @@ func main() {
 
 ## CreateHrisBenefit
 
-Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Returns the created HrisBenefit.
+Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBenefit.
 
 ### Example Usage
 
@@ -311,13 +311,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("338f0113-c262-4f3b-9689-6e717a847c53"),
+            ID: unifiedgosdk.Pointer("bfe7c8b2-10fc-437d-8ff5-01c1e71169c1"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-09T11:35:47.324Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-10T06:48:42.496Z"),
         },
         ConnectionID: "<id>",
     })
@@ -350,7 +350,7 @@ func main() {
 
 ## CreateHrisCompany
 
-Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
 
 ### Example Usage
 
@@ -385,11 +385,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("14e1ebbd-0b11-429c-bc8c-9a27841947b1"),
+            ID: unifiedgosdk.Pointer("689f9f3d-0143-4cb1-bdbf-7389e7dca6dc"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T06:55:41.575Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T07:02:37.070Z"),
         },
         ConnectionID: "<id>",
     })
@@ -422,7 +422,7 @@ func main() {
 
 ## CreateHrisDeduction
 
-Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Returns the created HrisDeduction.
+Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDeduction.
 
 ### Example Usage
 
@@ -455,15 +455,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("1125001c-df42-4c0f-8d44-e43703df019a"),
+            ID: unifiedgosdk.Pointer("1bdf3773-9d31-44fa-aacb-f9c2baa18b1c"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-28T10:48:33.426Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-29T05:17:00.235Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-26T22:49:30.346Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-27T13:45:11.363Z"),
         },
         ConnectionID: "<id>",
     })
@@ -496,7 +496,7 @@ func main() {
 
 ## CreateHrisDevice
 
-Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Returns the created HrisDevice.
+Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDevice.
 
 ### Example Usage
 
@@ -530,7 +530,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("e33a164d-0f1e-45bd-8d96-91241d7740c9"),
+            ID: unifiedgosdk.Pointer("0079be99-1e1f-421b-b4f5-39ba75dfea74"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -538,7 +538,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-10T09:19:46.168Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-10T22:45:36.190Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -572,7 +572,7 @@ func main() {
 
 ## CreateHrisDocument
 
-Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Returns the created HrisDocument.
+Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDocument.
 
 ### Example Usage
 
@@ -601,10 +601,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("c75fda68-6a5d-48ca-aec5-cf8a6aa8e391"),
+            ID: unifiedgosdk.Pointer("2e33258f-2f69-4bf9-a61e-3cebf81871ae"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-23T15:08:00.181Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-24T09:09:08.224Z"),
         },
         ConnectionID: "<id>",
     })
@@ -637,7 +637,7 @@ func main() {
 
 ## CreateHrisEarning
 
-Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
 
 ### Example Usage
 
@@ -667,12 +667,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("b875b177-d291-4036-abde-7e33bf45a67e"),
+            ID: unifiedgosdk.Pointer("8f6f59a0-0fd2-4e46-83dd-fe8b50d76c4a"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-20T16:15:24.819Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-21T03:13:07.211Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T14:52:57.392Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T18:07:58.070Z"),
         },
         ConnectionID: "<id>",
     })
@@ -705,7 +705,7 @@ func main() {
 
 ## CreateHrisEmployee
 
-Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Returns the created HrisEmployee.
+Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEmployee.
 
 ### Example Usage
 
@@ -769,7 +769,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("8b7e6e30-47cb-49b5-af19-d4fc740082b3"),
+            ID: unifiedgosdk.Pointer("0cf3d9e3-96a6-408e-a471-882d5d0afd9c"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -785,7 +785,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("03f038d2-64bb-4302-939e-8b3689e7ce49"),
+                    ID: unifiedgosdk.Pointer("2e6e1127-f39b-42bb-a01e-b9a81d619d7e"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -824,7 +824,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-01T05:03:48.846Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-01T19:08:13.166Z"),
         },
         ConnectionID: "<id>",
     })
@@ -857,7 +857,7 @@ func main() {
 
 ## CreateHrisGroup
 
-Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
 
 ### Example Usage
 
@@ -885,12 +885,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("d0b5ff03-ffbc-4720-bd3c-83a986a72de6"),
+            ID: unifiedgosdk.Pointer("2ad1f055-a9ac-4161-8923-166332cff1a1"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T19:34:51.589Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T16:26:40.619Z"),
         },
         ConnectionID: "<id>",
     })
@@ -923,7 +923,7 @@ func main() {
 
 ## CreateHrisJob
 
-Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Returns the created HrisJob.
+Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisJob.
 
 ### Example Usage
 
@@ -953,11 +953,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("4977de8d-47dd-4f31-b508-0f06c4f1c7e6"),
+            ID: unifiedgosdk.Pointer("40b0fb32-2cd9-4f96-ad04-8baf6191cbf9"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-21T02:17:19.785Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-21T11:26:45.182Z"),
         },
         ConnectionID: "<id>",
     })
@@ -990,7 +990,7 @@ func main() {
 
 ## CreateHrisLocation
 
-Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Returns the created HrisLocation.
+Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisLocation.
 
 ### Example Usage
 
@@ -1028,7 +1028,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("152a1955-c77c-43d7-9c18-fea7317eb3c5"),
+            ID: unifiedgosdk.Pointer("77a30c04-b87c-4858-ab2a-9f3cb276c966"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -1049,7 +1049,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-12T07:25:20.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-12T16:18:00.298Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1082,7 +1082,7 @@ func main() {
 
 ## CreateHrisTaxonomy
 
-Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxonomy.
+Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxonomy.
 
 ### Example Usage
 
@@ -1115,13 +1115,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("b56d1d56-31ee-43d9-a3f2-373165f298ab"),
+            ID: unifiedgosdk.Pointer("610ce0f1-c8d3-4e4f-882e-96d5b5cd67f2"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T18:47:40.784Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-11T00:00:59.817Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -1155,7 +1155,7 @@ func main() {
 
 ## CreateHrisTaxwithholding
 
-Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxwithholding.
+Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxwithholding.
 
 ### Example Usage
 
@@ -1188,7 +1188,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("47a67444-34f9-48c4-a442-5f68f05ee4f0"),
+            ID: unifiedgosdk.Pointer("577420f9-59f8-4f9c-b01e-e8900e243cb1"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -1196,7 +1196,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T08:04:45.647Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T07:34:12.783Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1229,7 +1229,7 @@ func main() {
 
 ## CreateHrisTimeoff
 
-Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeoff.
+Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeoff.
 
 ### Example Usage
 
@@ -1255,7 +1255,7 @@ func main() {
 
     res, err := s.Hris.CreateHrisTimeoff(ctx, operations.CreateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T18:41:49.961Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T20:32:18.053Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -1269,16 +1269,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-03T20:32:29.103Z"),
-            ID: unifiedgosdk.Pointer("8b7c315e-db1d-4ef3-933b-f0a83a171662"),
+            EndAt: types.MustNewTimeFromString("2025-02-04T12:05:13.323Z"),
+            ID: unifiedgosdk.Pointer("00588d04-62fc-49a2-b25f-da7f0d303f2b"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-26T19:05:58.313Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-27T04:18:14.241Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T14:39:43.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T18:20:30.453Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -1312,7 +1312,7 @@ func main() {
 
 ## CreateHrisTimeshift
 
-Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
 
 ### Example Usage
 
@@ -1338,7 +1338,7 @@ func main() {
 
     res, err := s.Hris.CreateHrisTimeshift(ctx, operations.CreateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-11T05:42:07.387Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-11T15:48:58.420Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -1350,13 +1350,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-23T12:05:15.955Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-24T12:08:06.144Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("050531ba-a45a-484c-86fe-24c0654b1ae5"),
+            ID: unifiedgosdk.Pointer("e8a010e3-7bce-4a24-896f-b7d1e28d9099"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-14T00:02:19.248Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-17T18:59:26.140Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-14T13:25:35.327Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T01:38:17.314Z"),
         },
         ConnectionID: "<id>",
     })
@@ -3460,7 +3460,7 @@ func main() {
 
 ## PatchHrisAttendance
 
-Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3494,32 +3494,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:16:02.778Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:46:33.780Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-13T14:12:10.841Z"),
-                    ID: unifiedgosdk.Pointer("7fc0cf68-e06a-48e7-bb8a-7931f08f0e95"),
+                    EndAt: types.MustNewTimeFromString("2024-03-14T01:56:27.095Z"),
+                    ID: unifiedgosdk.Pointer("90753278-6630-4382-8843-170009a1bf33"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-23T17:05:34.967Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-24T03:27:17.210Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-23T11:10:03.202Z"),
+            EndAt: types.MustTimeFromString("2024-05-23T23:47:06.029Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("e134c1fb-8d0d-482b-a1ce-50e6e3ee556b"),
+            ID: unifiedgosdk.Pointer("a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T20:33:11.079Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T21:43:57.151Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T19:54:21.491Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T21:58:43.261Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3553,7 +3553,7 @@ func main() {
 
 ## PatchHrisBankaccount
 
-Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3587,7 +3587,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("17b2efd7-6a83-488a-b1ef-5ac95406ec8d"),
+            ID: unifiedgosdk.Pointer("9ae07963-4561-4448-9ca6-6a3b1b87171a"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -3595,7 +3595,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T07:22:38.836Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-18T03:04:14.452Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3629,7 +3629,7 @@ func main() {
 
 ## PatchHrisBenefit
 
-Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3664,13 +3664,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("b261174a-8220-44b8-b39d-9d900b746aa8"),
+            ID: unifiedgosdk.Pointer("d08b0686-8c29-4f18-8bec-337e2c8d798f"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-09T11:35:47.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-10T06:48:42.504Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3704,7 +3704,7 @@ func main() {
 
 ## PatchHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3739,11 +3739,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("8378b910-3448-4301-b4b8-377162c98016"),
+            ID: unifiedgosdk.Pointer("0b77830c-6279-4579-949e-c940ef9bd8aa"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T06:55:41.583Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T07:02:37.076Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3777,7 +3777,7 @@ func main() {
 
 ## PatchHrisDeduction
 
-Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3810,15 +3810,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc"),
+            ID: unifiedgosdk.Pointer("21ecb9e5-968b-48f1-8a7d-b120dae09511"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-28T10:48:33.432Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-29T05:17:00.241Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-26T22:49:30.351Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-27T13:45:11.368Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3852,7 +3852,7 @@ func main() {
 
 ## PatchHrisDevice
 
-Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3886,7 +3886,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2"),
+            ID: unifiedgosdk.Pointer("da81da7a-db4b-4a2d-b561-9b43fc261d12"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -3894,7 +3894,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-10T09:19:46.174Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-10T22:45:36.193Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -3929,7 +3929,7 @@ func main() {
 
 ## PatchHrisDocument
 
-Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3958,10 +3958,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("7d1671e2-9858-47b7-b639-60eff64176d2"),
+            ID: unifiedgosdk.Pointer("cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-23T15:08:00.185Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-24T09:09:08.230Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3995,7 +3995,7 @@ func main() {
 
 ## PatchHrisEarning
 
-Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4025,12 +4025,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("23e62679-4b0d-4f1d-9f98-93df8fbf4a0e"),
+            ID: unifiedgosdk.Pointer("4c22e959-efed-4a0d-b06b-ae36e032e64c"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-20T16:15:24.824Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-21T03:13:07.214Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T14:52:57.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T18:07:58.071Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4064,7 +4064,7 @@ func main() {
 
 ## PatchHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4128,7 +4128,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("ec82d50d-4fed-483e-a8e4-419a042bd980"),
+            ID: unifiedgosdk.Pointer("ab52ad38-a8a3-4161-a630-37fb347e86f1"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -4144,7 +4144,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84"),
+                    ID: unifiedgosdk.Pointer("ea93c0c2-1bc0-4282-a354-b00e9778b461"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -4183,7 +4183,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-01T05:03:48.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-01T19:08:13.191Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4217,7 +4217,7 @@ func main() {
 
 ## PatchHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4245,12 +4245,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("a422a3bf-d8a5-4394-913c-c27757981d5d"),
+            ID: unifiedgosdk.Pointer("65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T19:34:51.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T16:26:40.624Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4284,7 +4284,7 @@ func main() {
 
 ## PatchHrisJob
 
-Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4314,11 +4314,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("207e6cdf-832d-497a-8bdb-0ba4d78f72a7"),
+            ID: unifiedgosdk.Pointer("83c73224-148f-41e9-b20b-86c06db8bc3e"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-21T02:17:19.813Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-21T11:26:45.205Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4352,7 +4352,7 @@ func main() {
 
 ## PatchHrisLocation
 
-Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4390,7 +4390,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("d21656a5-4a4c-4112-87cf-f959a4fece9e"),
+            ID: unifiedgosdk.Pointer("32599b6a-4890-48ef-b955-0cf473e6c361"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -4411,7 +4411,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-12T07:25:20.537Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-12T16:18:00.301Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4445,7 +4445,7 @@ func main() {
 
 ## PatchHrisTaxonomy
 
-Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4478,13 +4478,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("c3a3061f-d494-4408-b083-87b0aa23e2e8"),
+            ID: unifiedgosdk.Pointer("73b03c00-e3a4-4f56-b242-ace3106e8434"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T18:47:40.786Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-11T00:00:59.819Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -4519,7 +4519,7 @@ func main() {
 
 ## PatchHrisTaxwithholding
 
-Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4552,7 +4552,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("0069798f-59ea-44a3-a3e7-34e21776686d"),
+            ID: unifiedgosdk.Pointer("6db1b33a-eaec-451c-aec0-fa9e383cbdc4"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -4560,7 +4560,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T08:04:45.658Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T07:34:12.792Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4594,7 +4594,7 @@ func main() {
 
 ## PatchHrisTimeoff
 
-Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4620,7 +4620,7 @@ func main() {
 
     res, err := s.Hris.PatchHrisTimeoff(ctx, operations.PatchHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T18:41:49.962Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T20:32:18.054Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -4634,16 +4634,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-03T20:32:29.108Z"),
-            ID: unifiedgosdk.Pointer("b3652438-4bfd-42db-b964-ddedfbfad79e"),
+            EndAt: types.MustNewTimeFromString("2025-02-04T12:05:13.327Z"),
+            ID: unifiedgosdk.Pointer("f53e6e79-5d61-4e02-b631-aa58f143c43e"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-26T19:05:58.316Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-27T04:18:14.243Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T14:39:43.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T18:20:30.454Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -4678,7 +4678,7 @@ func main() {
 
 ## PatchHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4704,7 +4704,7 @@ func main() {
 
     res, err := s.Hris.PatchHrisTimeshift(ctx, operations.PatchHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-11T05:42:07.391Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-11T15:48:58.424Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -4716,13 +4716,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-23T12:05:15.962Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-24T12:08:06.153Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("c5ef60b2-383d-4750-8203-fadecaac0378"),
+            ID: unifiedgosdk.Pointer("f46bd5e4-1aeb-46f8-bf81-487821e2d303"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-14T00:02:19.253Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-17T18:59:26.142Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-14T13:25:35.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T01:38:17.316Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5636,7 +5636,7 @@ func main() {
 
 ## UpdateHrisAttendance
 
-Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5670,32 +5670,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:16:02.778Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:46:33.780Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-13T14:12:10.841Z"),
-                    ID: unifiedgosdk.Pointer("7fc0cf68-e06a-48e7-bb8a-7931f08f0e95"),
+                    EndAt: types.MustNewTimeFromString("2024-03-14T01:56:27.095Z"),
+                    ID: unifiedgosdk.Pointer("90753278-6630-4382-8843-170009a1bf33"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-23T17:05:34.967Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-24T03:27:17.210Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-23T11:10:03.202Z"),
+            EndAt: types.MustTimeFromString("2024-05-23T23:47:06.029Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("e134c1fb-8d0d-482b-a1ce-50e6e3ee556b"),
+            ID: unifiedgosdk.Pointer("a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T20:33:11.079Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T21:43:57.151Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T19:54:21.491Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T21:58:43.261Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5729,7 +5729,7 @@ func main() {
 
 ## UpdateHrisBankaccount
 
-Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5763,7 +5763,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("17b2efd7-6a83-488a-b1ef-5ac95406ec8d"),
+            ID: unifiedgosdk.Pointer("9ae07963-4561-4448-9ca6-6a3b1b87171a"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -5771,7 +5771,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T07:22:38.836Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-18T03:04:14.452Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5805,7 +5805,7 @@ func main() {
 
 ## UpdateHrisBenefit
 
-Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5840,13 +5840,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("b261174a-8220-44b8-b39d-9d900b746aa8"),
+            ID: unifiedgosdk.Pointer("d08b0686-8c29-4f18-8bec-337e2c8d798f"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-09T11:35:47.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-10T06:48:42.504Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5880,7 +5880,7 @@ func main() {
 
 ## UpdateHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5915,11 +5915,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("8378b910-3448-4301-b4b8-377162c98016"),
+            ID: unifiedgosdk.Pointer("0b77830c-6279-4579-949e-c940ef9bd8aa"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T06:55:41.583Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T07:02:37.076Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5953,7 +5953,7 @@ func main() {
 
 ## UpdateHrisDeduction
 
-Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5986,15 +5986,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("e7d1a4b4-9ed0-4097-8384-1f286f3bcdcc"),
+            ID: unifiedgosdk.Pointer("21ecb9e5-968b-48f1-8a7d-b120dae09511"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-04-28T10:48:33.432Z"),
+            StartAt: types.MustNewTimeFromString("2025-04-29T05:17:00.241Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-26T22:49:30.351Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-27T13:45:11.368Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6028,7 +6028,7 @@ func main() {
 
 ## UpdateHrisDevice
 
-Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6062,7 +6062,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2"),
+            ID: unifiedgosdk.Pointer("da81da7a-db4b-4a2d-b561-9b43fc261d12"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -6070,7 +6070,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-10T09:19:46.174Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-10T22:45:36.193Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -6105,7 +6105,7 @@ func main() {
 
 ## UpdateHrisDocument
 
-Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6134,10 +6134,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("7d1671e2-9858-47b7-b639-60eff64176d2"),
+            ID: unifiedgosdk.Pointer("cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-23T15:08:00.185Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-24T09:09:08.230Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6171,7 +6171,7 @@ func main() {
 
 ## UpdateHrisEarning
 
-Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6201,12 +6201,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("23e62679-4b0d-4f1d-9f98-93df8fbf4a0e"),
+            ID: unifiedgosdk.Pointer("4c22e959-efed-4a0d-b06b-ae36e032e64c"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-20T16:15:24.824Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-21T03:13:07.214Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-16T14:52:57.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-16T18:07:58.071Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6240,7 +6240,7 @@ func main() {
 
 ## UpdateHrisEmployee
 
-Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6304,7 +6304,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("ec82d50d-4fed-483e-a8e4-419a042bd980"),
+            ID: unifiedgosdk.Pointer("ab52ad38-a8a3-4161-a630-37fb347e86f1"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -6320,7 +6320,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("cb18a81d-4e0b-4f7d-b3f0-c039f1fc1d84"),
+                    ID: unifiedgosdk.Pointer("ea93c0c2-1bc0-4282-a354-b00e9778b461"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -6359,7 +6359,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-01T05:03:48.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-01T19:08:13.191Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6393,7 +6393,7 @@ func main() {
 
 ## UpdateHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6421,12 +6421,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("a422a3bf-d8a5-4394-913c-c27757981d5d"),
+            ID: unifiedgosdk.Pointer("65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T19:34:51.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T16:26:40.624Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6460,7 +6460,7 @@ func main() {
 
 ## UpdateHrisJob
 
-Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6490,11 +6490,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("207e6cdf-832d-497a-8bdb-0ba4d78f72a7"),
+            ID: unifiedgosdk.Pointer("83c73224-148f-41e9-b20b-86c06db8bc3e"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-21T02:17:19.813Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-21T11:26:45.205Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6528,7 +6528,7 @@ func main() {
 
 ## UpdateHrisLocation
 
-Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6566,7 +6566,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("d21656a5-4a4c-4112-87cf-f959a4fece9e"),
+            ID: unifiedgosdk.Pointer("32599b6a-4890-48ef-b955-0cf473e6c361"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -6587,7 +6587,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-12T07:25:20.537Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-12T16:18:00.301Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6621,7 +6621,7 @@ func main() {
 
 ## UpdateHrisTaxonomy
 
-Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6654,13 +6654,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("c3a3061f-d494-4408-b083-87b0aa23e2e8"),
+            ID: unifiedgosdk.Pointer("73b03c00-e3a4-4f56-b242-ace3106e8434"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-10T18:47:40.786Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-11T00:00:59.819Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -6695,7 +6695,7 @@ func main() {
 
 ## UpdateHrisTaxwithholding
 
-Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6728,7 +6728,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("0069798f-59ea-44a3-a3e7-34e21776686d"),
+            ID: unifiedgosdk.Pointer("6db1b33a-eaec-451c-aec0-fa9e383cbdc4"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -6736,7 +6736,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T08:04:45.658Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T07:34:12.792Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -6770,7 +6770,7 @@ func main() {
 
 ## UpdateHrisTimeoff
 
-Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6796,7 +6796,7 @@ func main() {
 
     res, err := s.Hris.UpdateHrisTimeoff(ctx, operations.UpdateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T18:41:49.962Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T20:32:18.054Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -6810,16 +6810,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-03T20:32:29.108Z"),
-            ID: unifiedgosdk.Pointer("b3652438-4bfd-42db-b964-ddedfbfad79e"),
+            EndAt: types.MustNewTimeFromString("2025-02-04T12:05:13.327Z"),
+            ID: unifiedgosdk.Pointer("f53e6e79-5d61-4e02-b631-aa58f143c43e"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-26T19:05:58.316Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-27T04:18:14.243Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T14:39:43.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T18:20:30.454Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -6854,7 +6854,7 @@ func main() {
 
 ## UpdateHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -6880,7 +6880,7 @@ func main() {
 
     res, err := s.Hris.UpdateHrisTimeshift(ctx, operations.UpdateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-11T05:42:07.391Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-11T15:48:58.424Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -6892,13 +6892,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-23T12:05:15.962Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-24T12:08:06.153Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("c5ef60b2-383d-4750-8203-fadecaac0378"),
+            ID: unifiedgosdk.Pointer("f46bd5e4-1aeb-46f8-bf81-487821e2d303"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-14T00:02:19.253Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-17T18:59:26.142Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-14T13:25:35.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T01:38:17.316Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

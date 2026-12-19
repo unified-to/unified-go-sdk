@@ -13,7 +13,7 @@
 
 ## CreateRepoRepository
 
-Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Returns the created RepoRepository.
+Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoRepository.
 
 ### Example Usage
 
@@ -41,11 +41,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("75bf7507-cf34-424b-9240-1bf9cc941d43"),
+            ID: unifiedgosdk.Pointer("360e674a-9677-4ded-bb8c-bfcbec96996b"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-13T12:00:14.226Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-13T17:12:01.601Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -188,7 +188,7 @@ func main() {
 
 ## PatchRepoRepository
 
-Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -216,11 +216,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("eff52e9a-1242-42f0-a2fe-27f44a174a8e"),
+            ID: unifiedgosdk.Pointer("4e0b7bcb-01d2-4912-8324-17047c57ccca"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-13T12:00:14.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-13T17:12:01.602Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -310,7 +310,7 @@ func main() {
 
 ## UpdateRepoRepository
 
-Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -338,11 +338,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("eff52e9a-1242-42f0-a2fe-27f44a174a8e"),
+            ID: unifiedgosdk.Pointer("4e0b7bcb-01d2-4912-8324-17047c57ccca"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-13T12:00:14.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-13T17:12:01.602Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",

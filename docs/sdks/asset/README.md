@@ -12,7 +12,7 @@
 
 ## CreateAdsAsset
 
-Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Returns the created AdsAsset.
+Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAsset.
 
 ### Example Usage
 
@@ -44,13 +44,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("650bd986-2247-47ac-b69f-9f724109cffc"),
+            ID: unifiedgosdk.Pointer("d8d21e64-8dbe-489e-a6ed-fd77217a1c08"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T12:00:39.540Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T13:03:17.307Z"),
         },
         ConnectionID: "<id>",
     })
@@ -192,7 +192,7 @@ func main() {
 
 ## PatchAdsAsset
 
-Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -224,13 +224,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("2ac2578d-b8ac-49b5-9432-22134e27c5e2"),
+            ID: unifiedgosdk.Pointer("1a2c5bb3-09b8-4f18-bc7a-5d7df29209dd"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T12:00:39.541Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T13:03:17.308Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -264,7 +264,7 @@ func main() {
 
 ## UpdateAdsAsset
 
-Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -296,13 +296,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("2ac2578d-b8ac-49b5-9432-22134e27c5e2"),
+            ID: unifiedgosdk.Pointer("1a2c5bb3-09b8-4f18-bc7a-5d7df29209dd"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T12:00:39.541Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T13:03:17.308Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

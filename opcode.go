@@ -31,7 +31,7 @@ func newOpcode(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateDmsOpcode - Create an opcode
-// Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Returns the created DmsOpcode.
+// Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsOpcode.
 func (s *Opcode) CreateDmsOpcode(ctx context.Context, request operations.CreateDmsOpcodeRequest, opts ...operations.Option) (*operations.CreateDmsOpcodeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Opcode) ListDmsOpcodes(ctx context.Context, request operations.ListDmsO
 }
 
 // PatchDmsOpcode - Update an opcode
-// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Opcode) PatchDmsOpcode(ctx context.Context, request operations.PatchDmsOpcodeRequest, opts ...operations.Option) (*operations.PatchDmsOpcodeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Opcode) PatchDmsOpcode(ctx context.Context, request operations.PatchDms
 }
 
 // UpdateDmsOpcode - Update an opcode
-// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Opcode) UpdateDmsOpcode(ctx context.Context, request operations.UpdateDmsOpcodeRequest, opts ...operations.Option) (*operations.UpdateDmsOpcodeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

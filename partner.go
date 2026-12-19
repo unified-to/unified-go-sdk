@@ -31,7 +31,7 @@ func newPartner(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateAffiliatePartner - Create a partner
-// Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Returns the created AffiliatePartner.
+// Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliatePartner.
 func (s *Partner) CreateAffiliatePartner(ctx context.Context, request operations.CreateAffiliatePartnerRequest, opts ...operations.Option) (*operations.CreateAffiliatePartnerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Partner) ListAffiliatePartners(ctx context.Context, request operations.
 }
 
 // PatchAffiliatePartner - Update a partner
-// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Partner) PatchAffiliatePartner(ctx context.Context, request operations.PatchAffiliatePartnerRequest, opts ...operations.Option) (*operations.PatchAffiliatePartnerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Partner) RemoveAffiliatePartner(ctx context.Context, request operations
 }
 
 // UpdateAffiliatePartner - Update a partner
-// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Partner) UpdateAffiliatePartner(ctx context.Context, request operations.UpdateAffiliatePartnerRequest, opts ...operations.Option) (*operations.UpdateAffiliatePartnerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

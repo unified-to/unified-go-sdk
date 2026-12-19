@@ -13,7 +13,7 @@
 
 ## CreatePaymentSubscription
 
-Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Returns the created PaymentSubscription.
+Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentSubscription.
 
 ### Example Usage
 
@@ -45,7 +45,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("b30a3638-c196-4193-b6e8-164711c46d85"),
+            ID: unifiedgosdk.Pointer("50b4a76a-2596-4426-914b-092107ec6421"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -54,7 +54,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T09:18:24.278Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T12:10:29.143Z"),
         },
         ConnectionID: "<id>",
     })
@@ -196,7 +196,7 @@ func main() {
 
 ## PatchPaymentSubscription
 
-Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -228,7 +228,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("a351f041-9ead-4317-86fd-e2733db7a14c"),
+            ID: unifiedgosdk.Pointer("b4f95440-c36f-402b-b963-147fa3f31be4"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -237,7 +237,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T09:18:24.279Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T12:10:29.144Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -326,7 +326,7 @@ func main() {
 
 ## UpdatePaymentSubscription
 
-Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -358,7 +358,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("a351f041-9ead-4317-86fd-e2733db7a14c"),
+            ID: unifiedgosdk.Pointer("b4f95440-c36f-402b-b963-147fa3f31be4"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -367,7 +367,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T09:18:24.279Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T12:10:29.144Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

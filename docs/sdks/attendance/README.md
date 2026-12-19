@@ -13,7 +13,7 @@
 
 ## CreateHrisAttendance
 
-Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
 
 ### Example Usage
 
@@ -47,32 +47,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:16:02.778Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:46:33.780Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-13T14:12:10.833Z"),
-                    ID: unifiedgosdk.Pointer("dedf0c9e-e287-47ea-832a-a0afee739028"),
+                    EndAt: types.MustNewTimeFromString("2024-03-14T01:56:27.090Z"),
+                    ID: unifiedgosdk.Pointer("3d8c2d8c-da4f-4d66-8551-55e2acb3bc14"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-23T17:05:34.960Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-24T03:27:17.206Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-23T11:10:03.194Z"),
+            EndAt: types.MustTimeFromString("2024-05-23T23:47:06.024Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("60f0f110-f30a-4498-80f8-9beb70a7e233"),
+            ID: unifiedgosdk.Pointer("9a93865c-ee7d-4be4-9d3d-ab0c557db47d"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T20:33:11.078Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T21:43:57.151Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T19:54:21.490Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T21:58:43.260Z"),
         },
         ConnectionID: "<id>",
     })
@@ -214,7 +214,7 @@ func main() {
 
 ## PatchHrisAttendance
 
-Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -248,32 +248,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:16:02.778Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:46:33.780Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-13T14:12:10.841Z"),
-                    ID: unifiedgosdk.Pointer("7fc0cf68-e06a-48e7-bb8a-7931f08f0e95"),
+                    EndAt: types.MustNewTimeFromString("2024-03-14T01:56:27.095Z"),
+                    ID: unifiedgosdk.Pointer("90753278-6630-4382-8843-170009a1bf33"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-23T17:05:34.967Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-24T03:27:17.210Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-23T11:10:03.202Z"),
+            EndAt: types.MustTimeFromString("2024-05-23T23:47:06.029Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("e134c1fb-8d0d-482b-a1ce-50e6e3ee556b"),
+            ID: unifiedgosdk.Pointer("a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T20:33:11.079Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T21:43:57.151Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T19:54:21.491Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T21:58:43.261Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -362,7 +362,7 @@ func main() {
 
 ## UpdateHrisAttendance
 
-Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -396,32 +396,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:16:02.778Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T19:46:33.780Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-13T14:12:10.841Z"),
-                    ID: unifiedgosdk.Pointer("7fc0cf68-e06a-48e7-bb8a-7931f08f0e95"),
+                    EndAt: types.MustNewTimeFromString("2024-03-14T01:56:27.095Z"),
+                    ID: unifiedgosdk.Pointer("90753278-6630-4382-8843-170009a1bf33"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-23T17:05:34.967Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-24T03:27:17.210Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-23T11:10:03.202Z"),
+            EndAt: types.MustTimeFromString("2024-05-23T23:47:06.029Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("e134c1fb-8d0d-482b-a1ce-50e6e3ee556b"),
+            ID: unifiedgosdk.Pointer("a1f8de9d-f5f4-4718-8fe1-bf2524bebbe0"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-13T20:33:11.079Z"),
+            StartAt: types.MustTimeFromString("2021-11-13T21:43:57.151Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-24T19:54:21.491Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-24T21:58:43.261Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

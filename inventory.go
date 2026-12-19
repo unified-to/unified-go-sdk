@@ -31,7 +31,7 @@ func newInventory(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // CreateCommerceInventory - Create an inventory
-// Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Returns the created CommerceInventory.
+// Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceInventory.
 func (s *Inventory) CreateCommerceInventory(ctx context.Context, request operations.CreateCommerceInventoryRequest, opts ...operations.Option) (*operations.CreateCommerceInventoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1078,7 +1078,7 @@ func (s *Inventory) ListCommerceInventories(ctx context.Context, request operati
 }
 
 // PatchCommerceInventory - Update an inventory
-// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Inventory) PatchCommerceInventory(ctx context.Context, request operations.PatchCommerceInventoryRequest, opts ...operations.Option) (*operations.PatchCommerceInventoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1480,7 +1480,7 @@ func (s *Inventory) RemoveCommerceInventory(ctx context.Context, request operati
 }
 
 // UpdateCommerceInventory - Update an inventory
-// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Inventory) UpdateCommerceInventory(ctx context.Context, request operations.UpdateCommerceInventoryRequest, opts ...operations.Option) (*operations.UpdateCommerceInventoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

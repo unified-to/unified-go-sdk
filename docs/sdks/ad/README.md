@@ -13,7 +13,7 @@
 
 ## CreateAdsAd
 
-Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Returns the created AdsAd.
+Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAd.
 
 ### Example Usage
 
@@ -47,11 +47,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("d41e503d-fe15-4b5f-a46c-b95a1cb45ec6"),
+            ID: unifiedgosdk.Pointer("468ebf4f-6890-4d1e-b580-c3cd152494e2"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-12T04:59:09.728Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-12T14:52:54.098Z"),
         },
         ConnectionID: "<id>",
     })
@@ -193,7 +193,7 @@ func main() {
 
 ## PatchAdsAd
 
-Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -227,11 +227,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("b80d45ea-79e7-4219-bc91-55243dac6533"),
+            ID: unifiedgosdk.Pointer("781fcda0-0ac8-4cf6-9b15-145e5f4546ca"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-12T04:59:09.735Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-12T14:52:54.105Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -320,7 +320,7 @@ func main() {
 
 ## UpdateAdsAd
 
-Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -354,11 +354,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("b80d45ea-79e7-4219-bc91-55243dac6533"),
+            ID: unifiedgosdk.Pointer("781fcda0-0ac8-4cf6-9b15-145e5f4546ca"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-12T04:59:09.735Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-12T14:52:54.105Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

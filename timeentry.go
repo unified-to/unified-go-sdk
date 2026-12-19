@@ -31,7 +31,7 @@ func newTimeentry(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // CreateLegalTimeentry - Create a timeentry
-// Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Returns the created LegalTimeentry.
+// Creates a LegalTimeentry. Provide the unified LegalTimeentry fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalTimeentry.
 func (s *Timeentry) CreateLegalTimeentry(ctx context.Context, request operations.CreateLegalTimeentryRequest, opts ...operations.Option) (*operations.CreateLegalTimeentryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Timeentry) ListLegalTimeentries(ctx context.Context, request operations
 }
 
 // PatchLegalTimeentry - Update a timeentry
-// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Timeentry) PatchLegalTimeentry(ctx context.Context, request operations.PatchLegalTimeentryRequest, opts ...operations.Option) (*operations.PatchLegalTimeentryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Timeentry) RemoveLegalTimeentry(ctx context.Context, request operations
 }
 
 // UpdateLegalTimeentry - Update a timeentry
-// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body.
+// Updates the LegalTimeentry identified by `id`. Provide the unified LegalTimeentry fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Timeentry) UpdateLegalTimeentry(ctx context.Context, request operations.UpdateLegalTimeentryRequest, opts ...operations.Option) (*operations.UpdateLegalTimeentryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -60,7 +60,7 @@
 
 ## CreateCommerceCollection
 
-Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Returns the created CommerceCollection.
+Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceCollection.
 
 ### Example Usage
 
@@ -88,7 +88,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("fb42e89f-7b6f-47ff-978c-2132bd8aede3"),
+            ID: unifiedgosdk.Pointer("c3c3f3a2-3565-4838-93f8-a8e6467a2823"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -97,10 +97,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("3f834380-cae5-428e-be91-8d75def6b253"),
+                    ID: unifiedgosdk.Pointer("ce68625c-0cad-4cbd-92d8-3f14818325cf"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("7a91202c-c32b-49e7-bcb4-9d8344a73449"),
+                            ID: unifiedgosdk.Pointer("aa4765b1-0a62-403d-a106-3bd282b63bad"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -115,7 +115,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("cba8e929-d235-4e57-9298-28de1c92874d"),
+                    ID: unifiedgosdk.Pointer("2028535d-b60e-44af-a309-2266bfcc4531"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -131,7 +131,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T15:28:11.903Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T03:51:25.731Z"),
         },
         ConnectionID: "<id>",
     })
@@ -164,7 +164,7 @@ func main() {
 
 ## CreateCommerceInventory
 
-Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Returns the created CommerceInventory.
+Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceInventory.
 
 ### Example Usage
 
@@ -191,9 +191,9 @@ func main() {
     res, err := s.Commerce.CreateCommerceInventory(ctx, operations.CreateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("cd60d93e-d6c8-464d-832e-f99b9114301a"),
+            ID: unifiedgosdk.Pointer("ec2cfb0c-b8df-40d2-814c-56e172fedfcb"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-06T02:41:16.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-06T22:14:20.866Z"),
         },
         ConnectionID: "<id>",
     })
@@ -226,7 +226,7 @@ func main() {
 
 ## CreateCommerceItem
 
-Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Returns the created CommerceItem.
+Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItem.
 
 ### Example Usage
 
@@ -257,7 +257,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Abeo surculus custodia ventus solio."),
             Duration: unifiedgosdk.Pointer[float64](104.0),
             GlobalCode: unifiedgosdk.Pointer("978-0-85270-680-0"),
-            ID: unifiedgosdk.Pointer("51606d59-7283-4e11-84c4-d12dcb991357"),
+            ID: unifiedgosdk.Pointer("b9e02c83-3123-4e15-b315-974f3106d621"),
             IsActive: unifiedgosdk.Pointer(false),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsTaxable: unifiedgosdk.Pointer(true),
@@ -266,10 +266,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Eveniet acies."),
                     Height: unifiedgosdk.Pointer[float64](876.0),
-                    ID: unifiedgosdk.Pointer("bdf1e7c6-4f38-4219-8a59-7a7bdca247e1"),
+                    ID: unifiedgosdk.Pointer("ef023fb2-28bc-4d2b-8a4f-42a31d9e42a1"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("6aaf2c46-bd77-4727-aebe-30050c1cc164"),
+                            ID: unifiedgosdk.Pointer("01c961c8-ba08-4193-a31c-d7f6be887db2"),
                             Slug: unifiedgosdk.Pointer("candidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "doloremque",
@@ -284,10 +284,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Comedo."),
                     Height: unifiedgosdk.Pointer[float64](651.0),
-                    ID: unifiedgosdk.Pointer("71c55c0d-38ed-42d1-aacf-c957595970e0"),
+                    ID: unifiedgosdk.Pointer("87713d84-ec7a-45af-b92f-d56f711bf732"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("e86955c5-46a1-492a-b7b1-4813f5e1c3c8"),
+                            ID: unifiedgosdk.Pointer("f0b3b016-d96e-4673-bf6a-46403288f808"),
                             Slug: unifiedgosdk.Pointer("bis"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "somniculosus",
@@ -308,7 +308,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d9bda2d1-8f90-4379-9e52-7cfae530b73c"),
+                    ID: unifiedgosdk.Pointer("ff22763c-c22c-4659-bcc4-a5743b47022e"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -333,7 +333,7 @@ func main() {
             },
             TotalStock: unifiedgosdk.Pointer[float64](682.0),
             Type: unifiedgosdk.Pointer("SERVICE"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-11T20:25:19.404Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-12T05:46:41.710Z"),
             VendorName: unifiedgosdk.Pointer("Rohan - Pouros"),
             Weight: unifiedgosdk.Pointer[float64](37.0),
             WeightUnit: shared.WeightUnitOz.ToPointer(),
@@ -369,7 +369,7 @@ func main() {
 
 ## CreateCommerceItemvariant
 
-Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Returns the created CommerceItemvariant.
+Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItemvariant.
 
 ### Example Usage
 
@@ -399,7 +399,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("4337fc1c-f6c2-4a55-9660-ac9abd36593b"),
+            ID: unifiedgosdk.Pointer("ca1ef382-1b27-4217-9110-940dc86d9c8b"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -408,10 +408,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("832075de-04f5-4ef3-ab25-5ac7461afdce"),
+                    ID: unifiedgosdk.Pointer("c3147dfe-aed9-4400-959d-cce76cd7c3d7"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("7f47d74b-4650-41e9-8631-b68f46ec0bd4"),
+                            ID: unifiedgosdk.Pointer("a29ba2d1-66fa-4233-a575-7aeb598ab411"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -432,7 +432,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b8000251-858f-4529-a3cc-513619f3f7e0"),
+                    ID: unifiedgosdk.Pointer("a4297cff-460e-43f0-909c-b6a80a0da83a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -443,7 +443,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("c803e35a-1283-44d3-ad18-841b62c00f35"),
+                    ID: unifiedgosdk.Pointer("2ccd8b15-f78a-4c9d-8073-be5695f78970"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -451,7 +451,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("bbbabe16-01b6-45b7-896f-a7c5b9ba3c6e"),
+                    ID: unifiedgosdk.Pointer("c1598e4f-2fd7-45de-aec9-f391c946d191"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -474,7 +474,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-29T02:45:05.148Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-29T23:51:50.986Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -510,7 +510,7 @@ func main() {
 
 ## CreateCommerceLocation
 
-Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Returns the created CommerceLocation.
+Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceLocation.
 
 ### Example Usage
 
@@ -548,7 +548,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("3a177dff-36fa-4216-a821-47c0dde50aba"),
+            ID: unifiedgosdk.Pointer("fb6e8a15-28e1-4e5d-9fee-2523a5bbc197"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -559,10 +559,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("cb67d9cb-4154-465c-a118-851b6ade2393"),
+                    ID: unifiedgosdk.Pointer("631f301a-d8aa-4406-9404-8c4d7ed41f64"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("2a10ca21-13e3-446a-a51f-65e582f10667"),
+                            ID: unifiedgosdk.Pointer("eb890206-d7f2-40f1-ae4b-fc3d9f4f0256"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -590,7 +590,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-10T16:16:46.785Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-11T00:37:23.035Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -624,7 +624,7 @@ func main() {
 
 ## CreateCommerceReservation
 
-Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Returns the created CommerceReservation.
+Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReservation.
 
 ### Example Usage
 
@@ -655,13 +655,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("b01fce8f-ca66-4f72-a93c-c075592b8cc0"),
+            ID: unifiedgosdk.Pointer("ae50c740-cca2-464a-91bc-dc039bc858af"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-16T11:50:14.822Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T17:06:46.158Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -695,7 +695,7 @@ func main() {
 
 ## CreateCommerceReview
 
-Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Returns the created CommerceReview.
+Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReview.
 
 ### Example Usage
 
@@ -729,7 +729,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("a72a2faa-b125-41ed-b94c-9a56a5bbe753"),
+            ID: unifiedgosdk.Pointer("5138c49a-8981-46a9-b96b-2ae7efdeb5e2"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -737,10 +737,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("1021e7b6-de5f-4fa9-b60a-0dce403e16d6"),
+                    ID: unifiedgosdk.Pointer("0922fba6-9ace-4137-8388-55d188143d14"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("4c1387cf-8c35-4e91-8ace-06217c99947e"),
+                            ID: unifiedgosdk.Pointer("eca99328-9bef-48b8-baf7-5374a54057ca"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -755,10 +755,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("11ec40d6-3e64-4d3a-9aa3-9d5843cf475e"),
+                    ID: unifiedgosdk.Pointer("8c41e455-9272-4d63-b9cd-469ef36058da"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("5e2aed44-c17b-4ebb-90ba-8d908592cc91"),
+                            ID: unifiedgosdk.Pointer("941134bc-08df-4e77-a4e3-58f5f397cf17"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -776,7 +776,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-08T11:23:22.613Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-09T07:31:49.198Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -811,7 +811,7 @@ func main() {
 
 ## CreateCommerceSaleschannel
 
-Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Returns the created CommerceSaleschannel.
+Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceSaleschannel.
 
 ### Example Usage
 
@@ -840,11 +840,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("c484ba09-8799-4f26-87d6-1eebeadd244b"),
+            ID: unifiedgosdk.Pointer("1369bc0c-3127-40d4-8333-65ed744bbfe3"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-06T08:16:17.494Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-06T23:54:15.689Z"),
         },
         ConnectionID: "<id>",
     })
@@ -2021,7 +2021,7 @@ func main() {
 
 ## PatchCommerceCollection
 
-Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2049,7 +2049,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("6d1aca02-640e-40dc-81fc-3fdc242af81f"),
+            ID: unifiedgosdk.Pointer("e514cf4a-f2e5-43c0-b5ec-25956e0b2889"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -2058,10 +2058,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("b46038db-bb6e-43d2-95ce-cf28627633c2"),
+                    ID: unifiedgosdk.Pointer("29a25bd0-0a39-4b01-bca4-c8e416353358"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("e7610bd9-7323-4351-83ca-fe1cde7414da"),
+                            ID: unifiedgosdk.Pointer("84ecb9fd-d7c7-4031-8690-07baf220241c"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -2076,7 +2076,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("b05f2ca2-377e-4794-8003-d18c34424fd7"),
+                    ID: unifiedgosdk.Pointer("2df7a9cb-1ad2-4c32-987b-dbda05b5d09d"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -2092,7 +2092,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T15:28:11.911Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T03:51:25.738Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2126,7 +2126,7 @@ func main() {
 
 ## PatchCommerceInventory
 
-Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2153,9 +2153,9 @@ func main() {
     res, err := s.Commerce.PatchCommerceInventory(ctx, operations.PatchCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("7434d6d0-81f1-416d-9254-710d9c889087"),
+            ID: unifiedgosdk.Pointer("5281cd26-46c8-4149-810b-50c4150ba08b"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-06T02:41:16.849Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-06T22:14:20.870Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2189,7 +2189,7 @@ func main() {
 
 ## PatchCommerceItem
 
-Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2220,7 +2220,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Abeo surculus custodia ventus solio."),
             Duration: unifiedgosdk.Pointer[float64](104.0),
             GlobalCode: unifiedgosdk.Pointer("978-0-85270-680-0"),
-            ID: unifiedgosdk.Pointer("9f653327-502b-45cd-aeb8-2acbf57237d2"),
+            ID: unifiedgosdk.Pointer("d2da04a8-93e7-42a4-9825-64cbcd9e4099"),
             IsActive: unifiedgosdk.Pointer(false),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsTaxable: unifiedgosdk.Pointer(true),
@@ -2229,10 +2229,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Eveniet acies."),
                     Height: unifiedgosdk.Pointer[float64](876.0),
-                    ID: unifiedgosdk.Pointer("b5dc4c51-ee01-4842-8b2c-6edbc79bdfe6"),
+                    ID: unifiedgosdk.Pointer("169e1bfe-ef2c-4b9e-bd9b-d7046a39f702"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("febb809f-d4cf-48a0-b950-0a90631ad5bb"),
+                            ID: unifiedgosdk.Pointer("4e9f7f2d-8945-40c1-b773-c6c87cd78dbf"),
                             Slug: unifiedgosdk.Pointer("candidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "doloremque",
@@ -2247,10 +2247,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Comedo."),
                     Height: unifiedgosdk.Pointer[float64](651.0),
-                    ID: unifiedgosdk.Pointer("193514d7-e61a-43b4-8a67-9cc770408b08"),
+                    ID: unifiedgosdk.Pointer("c2256c97-a226-4bed-a769-34a736213107"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("0cb8ca17-5868-474d-b982-c7d810df3cda"),
+                            ID: unifiedgosdk.Pointer("86b1bcc4-67b5-4a31-b118-45e5e7ab2a7e"),
                             Slug: unifiedgosdk.Pointer("bis"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "somniculosus",
@@ -2271,7 +2271,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("6cfee55e-7a9e-476d-a606-a2d43d194465"),
+                    ID: unifiedgosdk.Pointer("2bf177b1-83ec-4c64-affa-479fcca8beff"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -2296,7 +2296,7 @@ func main() {
             },
             TotalStock: unifiedgosdk.Pointer[float64](682.0),
             Type: unifiedgosdk.Pointer("SERVICE"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-11T20:25:19.410Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-12T05:46:41.715Z"),
             VendorName: unifiedgosdk.Pointer("Rohan - Pouros"),
             Weight: unifiedgosdk.Pointer[float64](37.0),
             WeightUnit: shared.WeightUnitOz.ToPointer(),
@@ -2333,7 +2333,7 @@ func main() {
 
 ## PatchCommerceItemvariant
 
-Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2363,7 +2363,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("3cb70851-59b8-4bd6-9456-be1eb000966c"),
+            ID: unifiedgosdk.Pointer("55f1d99e-ceb0-4ac7-b974-70d24234a918"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -2372,10 +2372,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("ceb634bf-5612-4384-be0c-925cab251893"),
+                    ID: unifiedgosdk.Pointer("5307797d-1f08-4ae3-a048-f15acee7238d"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("79a55cea-adc9-42cb-85da-c62ea6f2c6d8"),
+                            ID: unifiedgosdk.Pointer("3a701aac-d2b9-4e64-a3cf-e3ec95be9297"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -2396,7 +2396,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("dd7bd0af-9117-4635-8ecd-4662323012b4"),
+                    ID: unifiedgosdk.Pointer("0978f611-20e7-49bd-aad9-7c60dbea11c4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -2407,7 +2407,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("ecf10f10-035f-4dca-9a80-737738944353"),
+                    ID: unifiedgosdk.Pointer("3cabd1df-ce6b-4417-84f4-65fa304a2073"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -2415,7 +2415,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("9c75a0c1-b239-4cc5-90bb-2064a6ed7916"),
+                    ID: unifiedgosdk.Pointer("91892e5f-e247-49c3-bec5-b34bf58774a3"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -2438,7 +2438,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-29T02:45:05.162Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-29T23:51:50.999Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -2475,7 +2475,7 @@ func main() {
 
 ## PatchCommerceLocation
 
-Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2513,7 +2513,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("5fafb233-1043-4e28-ae63-a02ab9a79b6c"),
+            ID: unifiedgosdk.Pointer("e040e1f0-82bc-4fd6-b663-1719c2ad6793"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -2524,10 +2524,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("d6eddc1b-56a4-475d-9fa0-d9a83a759c69"),
+                    ID: unifiedgosdk.Pointer("8c688a31-5e91-4a6e-88df-a1bd440a22fe"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("8dcff103-41fb-4d8e-8db1-ef1c38f4b2dd"),
+                            ID: unifiedgosdk.Pointer("c939aa0a-86cd-43e5-8022-b7efa768cbcb"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -2555,7 +2555,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-10T16:16:46.791Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-11T00:37:23.040Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -2590,7 +2590,7 @@ func main() {
 
 ## PatchCommerceReservation
 
-Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2621,13 +2621,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("767f3b42-67c5-4dbc-bf29-478203be7c7d"),
+            ID: unifiedgosdk.Pointer("c82e33bb-c92c-48f1-a2d5-cce965c8b5f6"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-16T11:50:14.824Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T17:06:46.159Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -2662,7 +2662,7 @@ func main() {
 
 ## PatchCommerceReview
 
-Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2696,7 +2696,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("c5a1f438-ebef-432c-9088-a58785144009"),
+            ID: unifiedgosdk.Pointer("30df3d4a-ef59-49dd-b0b4-2069355e0401"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -2704,10 +2704,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("92910cf1-e993-4291-ae6f-55e167f06d14"),
+                    ID: unifiedgosdk.Pointer("57833813-3d76-4664-a00a-176a886d6aaf"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("c0977a33-e93f-46e1-84be-98b29c0503b4"),
+                            ID: unifiedgosdk.Pointer("ec56c8f9-2891-4f83-8294-7c58e989c742"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -2722,10 +2722,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("9c31a427-647b-47df-a304-e74b652776bb"),
+                    ID: unifiedgosdk.Pointer("812c39d9-4e1e-45c4-bab3-46dfcde0dcfb"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("3f0d5c6b-71b1-4086-b4b0-23aaed5690dc"),
+                            ID: unifiedgosdk.Pointer("4c590c66-5a6e-47ef-bd1f-2a25a726f1e1"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -2743,7 +2743,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-08T11:23:22.631Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-09T07:31:49.214Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -2779,7 +2779,7 @@ func main() {
 
 ## PatchCommerceSaleschannel
 
-Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2808,11 +2808,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("a8d4ceca-ddc3-4fae-95be-928508722faf"),
+            ID: unifiedgosdk.Pointer("814f6007-1d60-4c7b-a176-0359a30fbd1e"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-06T08:16:17.498Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-06T23:54:15.692Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3286,7 +3286,7 @@ func main() {
 
 ## UpdateCommerceCollection
 
-Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3314,7 +3314,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("6d1aca02-640e-40dc-81fc-3fdc242af81f"),
+            ID: unifiedgosdk.Pointer("e514cf4a-f2e5-43c0-b5ec-25956e0b2889"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -3323,10 +3323,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("b46038db-bb6e-43d2-95ce-cf28627633c2"),
+                    ID: unifiedgosdk.Pointer("29a25bd0-0a39-4b01-bca4-c8e416353358"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("e7610bd9-7323-4351-83ca-fe1cde7414da"),
+                            ID: unifiedgosdk.Pointer("84ecb9fd-d7c7-4031-8690-07baf220241c"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -3341,7 +3341,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("b05f2ca2-377e-4794-8003-d18c34424fd7"),
+                    ID: unifiedgosdk.Pointer("2df7a9cb-1ad2-4c32-987b-dbda05b5d09d"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -3357,7 +3357,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T15:28:11.911Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T03:51:25.738Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3391,7 +3391,7 @@ func main() {
 
 ## UpdateCommerceInventory
 
-Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3418,9 +3418,9 @@ func main() {
     res, err := s.Commerce.UpdateCommerceInventory(ctx, operations.UpdateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("7434d6d0-81f1-416d-9254-710d9c889087"),
+            ID: unifiedgosdk.Pointer("5281cd26-46c8-4149-810b-50c4150ba08b"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-06T02:41:16.849Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-06T22:14:20.870Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3454,7 +3454,7 @@ func main() {
 
 ## UpdateCommerceItem
 
-Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3485,7 +3485,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Abeo surculus custodia ventus solio."),
             Duration: unifiedgosdk.Pointer[float64](104.0),
             GlobalCode: unifiedgosdk.Pointer("978-0-85270-680-0"),
-            ID: unifiedgosdk.Pointer("9f653327-502b-45cd-aeb8-2acbf57237d2"),
+            ID: unifiedgosdk.Pointer("d2da04a8-93e7-42a4-9825-64cbcd9e4099"),
             IsActive: unifiedgosdk.Pointer(false),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsTaxable: unifiedgosdk.Pointer(true),
@@ -3494,10 +3494,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Eveniet acies."),
                     Height: unifiedgosdk.Pointer[float64](876.0),
-                    ID: unifiedgosdk.Pointer("b5dc4c51-ee01-4842-8b2c-6edbc79bdfe6"),
+                    ID: unifiedgosdk.Pointer("169e1bfe-ef2c-4b9e-bd9b-d7046a39f702"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("febb809f-d4cf-48a0-b950-0a90631ad5bb"),
+                            ID: unifiedgosdk.Pointer("4e9f7f2d-8945-40c1-b773-c6c87cd78dbf"),
                             Slug: unifiedgosdk.Pointer("candidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "doloremque",
@@ -3512,10 +3512,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Comedo."),
                     Height: unifiedgosdk.Pointer[float64](651.0),
-                    ID: unifiedgosdk.Pointer("193514d7-e61a-43b4-8a67-9cc770408b08"),
+                    ID: unifiedgosdk.Pointer("c2256c97-a226-4bed-a769-34a736213107"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("0cb8ca17-5868-474d-b982-c7d810df3cda"),
+                            ID: unifiedgosdk.Pointer("86b1bcc4-67b5-4a31-b118-45e5e7ab2a7e"),
                             Slug: unifiedgosdk.Pointer("bis"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "somniculosus",
@@ -3536,7 +3536,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("6cfee55e-7a9e-476d-a606-a2d43d194465"),
+                    ID: unifiedgosdk.Pointer("2bf177b1-83ec-4c64-affa-479fcca8beff"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -3561,7 +3561,7 @@ func main() {
             },
             TotalStock: unifiedgosdk.Pointer[float64](682.0),
             Type: unifiedgosdk.Pointer("SERVICE"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-11T20:25:19.410Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-12T05:46:41.715Z"),
             VendorName: unifiedgosdk.Pointer("Rohan - Pouros"),
             Weight: unifiedgosdk.Pointer[float64](37.0),
             WeightUnit: shared.WeightUnitOz.ToPointer(),
@@ -3598,7 +3598,7 @@ func main() {
 
 ## UpdateCommerceItemvariant
 
-Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3628,7 +3628,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("3cb70851-59b8-4bd6-9456-be1eb000966c"),
+            ID: unifiedgosdk.Pointer("55f1d99e-ceb0-4ac7-b974-70d24234a918"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -3637,10 +3637,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("ceb634bf-5612-4384-be0c-925cab251893"),
+                    ID: unifiedgosdk.Pointer("5307797d-1f08-4ae3-a048-f15acee7238d"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("79a55cea-adc9-42cb-85da-c62ea6f2c6d8"),
+                            ID: unifiedgosdk.Pointer("3a701aac-d2b9-4e64-a3cf-e3ec95be9297"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -3661,7 +3661,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("dd7bd0af-9117-4635-8ecd-4662323012b4"),
+                    ID: unifiedgosdk.Pointer("0978f611-20e7-49bd-aad9-7c60dbea11c4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -3672,7 +3672,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("ecf10f10-035f-4dca-9a80-737738944353"),
+                    ID: unifiedgosdk.Pointer("3cabd1df-ce6b-4417-84f4-65fa304a2073"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -3680,7 +3680,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("9c75a0c1-b239-4cc5-90bb-2064a6ed7916"),
+                    ID: unifiedgosdk.Pointer("91892e5f-e247-49c3-bec5-b34bf58774a3"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -3703,7 +3703,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-29T02:45:05.162Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-29T23:51:50.999Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -3740,7 +3740,7 @@ func main() {
 
 ## UpdateCommerceLocation
 
-Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3778,7 +3778,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("5fafb233-1043-4e28-ae63-a02ab9a79b6c"),
+            ID: unifiedgosdk.Pointer("e040e1f0-82bc-4fd6-b663-1719c2ad6793"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -3789,10 +3789,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("d6eddc1b-56a4-475d-9fa0-d9a83a759c69"),
+                    ID: unifiedgosdk.Pointer("8c688a31-5e91-4a6e-88df-a1bd440a22fe"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("8dcff103-41fb-4d8e-8db1-ef1c38f4b2dd"),
+                            ID: unifiedgosdk.Pointer("c939aa0a-86cd-43e5-8022-b7efa768cbcb"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -3820,7 +3820,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-10T16:16:46.791Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-11T00:37:23.040Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -3855,7 +3855,7 @@ func main() {
 
 ## UpdateCommerceReservation
 
-Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3886,13 +3886,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("767f3b42-67c5-4dbc-bf29-478203be7c7d"),
+            ID: unifiedgosdk.Pointer("c82e33bb-c92c-48f1-a2d5-cce965c8b5f6"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-16T11:50:14.824Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T17:06:46.159Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -3927,7 +3927,7 @@ func main() {
 
 ## UpdateCommerceReview
 
-Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3961,7 +3961,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("c5a1f438-ebef-432c-9088-a58785144009"),
+            ID: unifiedgosdk.Pointer("30df3d4a-ef59-49dd-b0b4-2069355e0401"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -3969,10 +3969,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("92910cf1-e993-4291-ae6f-55e167f06d14"),
+                    ID: unifiedgosdk.Pointer("57833813-3d76-4664-a00a-176a886d6aaf"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("c0977a33-e93f-46e1-84be-98b29c0503b4"),
+                            ID: unifiedgosdk.Pointer("ec56c8f9-2891-4f83-8294-7c58e989c742"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -3987,10 +3987,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("9c31a427-647b-47df-a304-e74b652776bb"),
+                    ID: unifiedgosdk.Pointer("812c39d9-4e1e-45c4-bab3-46dfcde0dcfb"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("3f0d5c6b-71b1-4086-b4b0-23aaed5690dc"),
+                            ID: unifiedgosdk.Pointer("4c590c66-5a6e-47ef-bd1f-2a25a726f1e1"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -4008,7 +4008,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-08T11:23:22.631Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-09T07:31:49.214Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -4044,7 +4044,7 @@ func main() {
 
 ## UpdateCommerceSaleschannel
 
-Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4073,11 +4073,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("a8d4ceca-ddc3-4fae-95be-928508722faf"),
+            ID: unifiedgosdk.Pointer("814f6007-1d60-4c7b-a176-0359a30fbd1e"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-06T08:16:17.498Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-06T23:54:15.692Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

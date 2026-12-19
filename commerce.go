@@ -31,7 +31,7 @@ func newCommerce(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateCommerceCollection - Create a collection
-// Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Returns the created CommerceCollection.
+// Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceCollection.
 func (s *Commerce) CreateCommerceCollection(ctx context.Context, request operations.CreateCommerceCollectionRequest, opts ...operations.Option) (*operations.CreateCommerceCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Commerce) CreateCommerceCollection(ctx context.Context, request operati
 }
 
 // CreateCommerceInventory - Create an inventory
-// Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Returns the created CommerceInventory.
+// Creates a CommerceInventory. Provide the unified CommerceInventory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceInventory.
 func (s *Commerce) CreateCommerceInventory(ctx context.Context, request operations.CreateCommerceInventoryRequest, opts ...operations.Option) (*operations.CreateCommerceInventoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Commerce) CreateCommerceInventory(ctx context.Context, request operatio
 }
 
 // CreateCommerceItem - Create an item
-// Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Returns the created CommerceItem.
+// Creates a CommerceItem. Provide the unified CommerceItem fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItem.
 func (s *Commerce) CreateCommerceItem(ctx context.Context, request operations.CreateCommerceItemRequest, opts ...operations.Option) (*operations.CreateCommerceItemResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Commerce) CreateCommerceItem(ctx context.Context, request operations.Cr
 }
 
 // CreateCommerceItemvariant - Create an itemvariant
-// Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Returns the created CommerceItemvariant.
+// Creates a CommerceItemvariant. Provide the unified CommerceItemvariant fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceItemvariant.
 func (s *Commerce) CreateCommerceItemvariant(ctx context.Context, request operations.CreateCommerceItemvariantRequest, opts ...operations.Option) (*operations.CreateCommerceItemvariantResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Commerce) CreateCommerceItemvariant(ctx context.Context, request operat
 }
 
 // CreateCommerceLocation - Create a location
-// Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Returns the created CommerceLocation.
+// Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceLocation.
 func (s *Commerce) CreateCommerceLocation(ctx context.Context, request operations.CreateCommerceLocationRequest, opts ...operations.Option) (*operations.CreateCommerceLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Commerce) CreateCommerceLocation(ctx context.Context, request operation
 }
 
 // CreateCommerceReservation - Create a reservation
-// Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Returns the created CommerceReservation.
+// Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReservation.
 func (s *Commerce) CreateCommerceReservation(ctx context.Context, request operations.CreateCommerceReservationRequest, opts ...operations.Option) (*operations.CreateCommerceReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Commerce) CreateCommerceReservation(ctx context.Context, request operat
 }
 
 // CreateCommerceReview - Create a review
-// Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Returns the created CommerceReview.
+// Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReview.
 func (s *Commerce) CreateCommerceReview(ctx context.Context, request operations.CreateCommerceReviewRequest, opts ...operations.Option) (*operations.CreateCommerceReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1536,7 +1536,7 @@ func (s *Commerce) CreateCommerceReview(ctx context.Context, request operations.
 }
 
 // CreateCommerceSaleschannel - Create a saleschannel
-// Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Returns the created CommerceSaleschannel.
+// Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceSaleschannel.
 func (s *Commerce) CreateCommerceSaleschannel(ctx context.Context, request operations.CreateCommerceSaleschannelRequest, opts ...operations.Option) (*operations.CreateCommerceSaleschannelResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6119,7 +6119,7 @@ func (s *Commerce) ListCommerceTables(ctx context.Context, request operations.Li
 }
 
 // PatchCommerceCollection - Update a collection
-// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceCollection(ctx context.Context, request operations.PatchCommerceCollectionRequest, opts ...operations.Option) (*operations.PatchCommerceCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6334,7 +6334,7 @@ func (s *Commerce) PatchCommerceCollection(ctx context.Context, request operatio
 }
 
 // PatchCommerceInventory - Update an inventory
-// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceInventory(ctx context.Context, request operations.PatchCommerceInventoryRequest, opts ...operations.Option) (*operations.PatchCommerceInventoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6549,7 +6549,7 @@ func (s *Commerce) PatchCommerceInventory(ctx context.Context, request operation
 }
 
 // PatchCommerceItem - Update an item
-// Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+// Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceItem(ctx context.Context, request operations.PatchCommerceItemRequest, opts ...operations.Option) (*operations.PatchCommerceItemResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6764,7 +6764,7 @@ func (s *Commerce) PatchCommerceItem(ctx context.Context, request operations.Pat
 }
 
 // PatchCommerceItemvariant - Update an itemvariant
-// Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+// Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceItemvariant(ctx context.Context, request operations.PatchCommerceItemvariantRequest, opts ...operations.Option) (*operations.PatchCommerceItemvariantResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6979,7 +6979,7 @@ func (s *Commerce) PatchCommerceItemvariant(ctx context.Context, request operati
 }
 
 // PatchCommerceLocation - Update a location
-// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceLocation(ctx context.Context, request operations.PatchCommerceLocationRequest, opts ...operations.Option) (*operations.PatchCommerceLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7194,7 +7194,7 @@ func (s *Commerce) PatchCommerceLocation(ctx context.Context, request operations
 }
 
 // PatchCommerceReservation - Update a reservation
-// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceReservation(ctx context.Context, request operations.PatchCommerceReservationRequest, opts ...operations.Option) (*operations.PatchCommerceReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7409,7 +7409,7 @@ func (s *Commerce) PatchCommerceReservation(ctx context.Context, request operati
 }
 
 // PatchCommerceReview - Update a review
-// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceReview(ctx context.Context, request operations.PatchCommerceReviewRequest, opts ...operations.Option) (*operations.PatchCommerceReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7624,7 +7624,7 @@ func (s *Commerce) PatchCommerceReview(ctx context.Context, request operations.P
 }
 
 // PatchCommerceSaleschannel - Update a saleschannel
-// Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+// Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) PatchCommerceSaleschannel(ctx context.Context, request operations.PatchCommerceSaleschannelRequest, opts ...operations.Option) (*operations.PatchCommerceSaleschannelResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9335,7 +9335,7 @@ func (s *Commerce) RemoveCommerceSaleschannel(ctx context.Context, request opera
 }
 
 // UpdateCommerceCollection - Update a collection
-// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceCollection(ctx context.Context, request operations.UpdateCommerceCollectionRequest, opts ...operations.Option) (*operations.UpdateCommerceCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9550,7 +9550,7 @@ func (s *Commerce) UpdateCommerceCollection(ctx context.Context, request operati
 }
 
 // UpdateCommerceInventory - Update an inventory
-// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body.
+// Updates the CommerceInventory identified by `id`. Provide the unified CommerceInventory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceInventory(ctx context.Context, request operations.UpdateCommerceInventoryRequest, opts ...operations.Option) (*operations.UpdateCommerceInventoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9765,7 +9765,7 @@ func (s *Commerce) UpdateCommerceInventory(ctx context.Context, request operatio
 }
 
 // UpdateCommerceItem - Update an item
-// Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body.
+// Updates the CommerceItem identified by `id`. Provide the unified CommerceItem fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceItem(ctx context.Context, request operations.UpdateCommerceItemRequest, opts ...operations.Option) (*operations.UpdateCommerceItemResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9980,7 +9980,7 @@ func (s *Commerce) UpdateCommerceItem(ctx context.Context, request operations.Up
 }
 
 // UpdateCommerceItemvariant - Update an itemvariant
-// Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body.
+// Updates the CommerceItemvariant identified by `id`. Provide the unified CommerceItemvariant fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceItemvariant(ctx context.Context, request operations.UpdateCommerceItemvariantRequest, opts ...operations.Option) (*operations.UpdateCommerceItemvariantResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10195,7 +10195,7 @@ func (s *Commerce) UpdateCommerceItemvariant(ctx context.Context, request operat
 }
 
 // UpdateCommerceLocation - Update a location
-// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceLocation(ctx context.Context, request operations.UpdateCommerceLocationRequest, opts ...operations.Option) (*operations.UpdateCommerceLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10410,7 +10410,7 @@ func (s *Commerce) UpdateCommerceLocation(ctx context.Context, request operation
 }
 
 // UpdateCommerceReservation - Update a reservation
-// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+// Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceReservation(ctx context.Context, request operations.UpdateCommerceReservationRequest, opts ...operations.Option) (*operations.UpdateCommerceReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10625,7 +10625,7 @@ func (s *Commerce) UpdateCommerceReservation(ctx context.Context, request operat
 }
 
 // UpdateCommerceReview - Update a review
-// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceReview(ctx context.Context, request operations.UpdateCommerceReviewRequest, opts ...operations.Option) (*operations.UpdateCommerceReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10840,7 +10840,7 @@ func (s *Commerce) UpdateCommerceReview(ctx context.Context, request operations.
 }
 
 // UpdateCommerceSaleschannel - Update a saleschannel
-// Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+// Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Commerce) UpdateCommerceSaleschannel(ctx context.Context, request operations.UpdateCommerceSaleschannelRequest, opts ...operations.Option) (*operations.UpdateCommerceSaleschannelResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

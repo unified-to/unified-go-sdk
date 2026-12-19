@@ -31,7 +31,7 @@ func newConversation(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hook
 }
 
 // CreatePropertyConversation - Create a conversation
-// Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+// Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
 func (s *Conversation) CreatePropertyConversation(ctx context.Context, request operations.CreatePropertyConversationRequest, opts ...operations.Option) (*operations.CreatePropertyConversationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

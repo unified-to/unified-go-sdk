@@ -31,7 +31,7 @@ func newInstance(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateComputeInstance - Create an instance
-// Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+// Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
 func (s *Instance) CreateComputeInstance(ctx context.Context, request operations.CreateComputeInstanceRequest, opts ...operations.Option) (*operations.CreateComputeInstanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Instance) ListComputeInstances(ctx context.Context, request operations.
 }
 
 // PatchComputeInstance - Update an instance
-// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Instance) PatchComputeInstance(ctx context.Context, request operations.PatchComputeInstanceRequest, opts ...operations.Option) (*operations.PatchComputeInstanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Instance) RemoveComputeInstance(ctx context.Context, request operations
 }
 
 // UpdateComputeInstance - Update an instance
-// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Instance) UpdateComputeInstance(ctx context.Context, request operations.UpdateComputeInstanceRequest, opts ...operations.Option) (*operations.UpdateComputeInstanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -14,35 +14,44 @@ type CrmDeal struct {
 	// The date that this deal closed (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	ClosedAt *time.Time `json:"closed_at,omitempty"`
 	// expected closing date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	ClosingAt  *time.Time `json:"closing_at,omitempty"`
-	CompanyIds []string   `json:"company_ids,omitempty"`
-	ContactIds []string   `json:"contact_ids,omitempty"`
+	ClosingAt *time.Time `json:"closing_at,omitempty"`
+	// IDs of the companies associated with this deal
+	CompanyIds []string `json:"company_ids,omitempty"`
+	// IDs of the contacts associated with this deal
+	ContactIds []string `json:"contact_ids,omitempty"`
 	// The date that this deal object was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// The currency for the deal amount (3 letter ISO code; eg. USD)
-	Currency    *string `json:"currency,omitempty"`
+	Currency *string `json:"currency,omitempty"`
+	// A free-text description of this deal
 	Description *string `json:"description,omitempty"`
 	// Unique identifier for this deal object
-	ID         *string       `json:"id,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Why the deal was lost
 	LostReason *string       `json:"lost_reason,omitempty"`
 	Metadata   []CrmMetadata `json:"metadata,omitempty"`
 	// The name of this deal
-	Name        *string        `json:"name,omitempty"`
-	Pipelines   []CrmReference `json:"pipelines,omitempty"`
-	Probability *float64       `json:"probability,omitempty"`
+	Name *string `json:"name,omitempty"`
+	// The pipelines this deal is in (usually one; several where the integration supports it). Integrations without pipelines return a single pipeline with id `default` that holds their stages. Empty when the integration has no stages.
+	Pipelines []CrmReference `json:"pipelines,omitempty"`
+	// The likelihood of winning the deal, as a percentage (0-100)
+	Probability *float64 `json:"probability,omitempty"`
 	// The raw data returned by the integration for this deal
 	Raw map[string]any `json:"raw,omitempty"`
 	// The source for this deal
-	Source *string        `json:"source,omitempty"`
+	Source *string `json:"source,omitempty"`
+	// The deal's current stages: one per pipeline in `pipelines` (usually one). Each stage `id` is one of its pipeline's `stages` ids (see crm_pipeline). To move the deal, update `stages` with the target stage `id`.
 	Stages []CrmReference `json:"stages,omitempty"`
-	Tags   []string       `json:"tags,omitempty"`
+	// Tags (labels) on this deal
+	Tags []string `json:"tags,omitempty"`
 	// The last date that this deal object was updated (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
-	// (reference to HrisEmployee)
+	// The ID of the user who owns this deal (reference to HrisEmployee)
 	UserID *string `json:"user_id,omitempty"`
 	// DMS Vehicles this deal is for
 	VehicleIds []string `json:"vehicle_ids,omitempty"`
-	WonReason  *string  `json:"won_reason,omitempty"`
+	// Why the deal was won
+	WonReason *string `json:"won_reason,omitempty"`
 }
 
 func (c CrmDeal) MarshalJSON() ([]byte, error) {

@@ -31,7 +31,7 @@ func newPart(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreateDmsPart - Create a part
-// Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Returns the created DmsPart.
+// Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPart.
 func (s *Part) CreateDmsPart(ctx context.Context, request operations.CreateDmsPartRequest, opts ...operations.Option) (*operations.CreateDmsPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Part) CreateDmsPart(ctx context.Context, request operations.CreateDmsPa
 }
 
 // CreatePlmPart - Create a part
-// Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Returns the created PlmPart.
+// Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmPart.
 func (s *Part) CreatePlmPart(ctx context.Context, request operations.CreatePlmPartRequest, opts ...operations.Option) (*operations.CreatePlmPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *Part) ListPlmParts(ctx context.Context, request operations.ListPlmParts
 }
 
 // PatchDmsPart - Update a part
-// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Part) PatchDmsPart(ctx context.Context, request operations.PatchDmsPartRequest, opts ...operations.Option) (*operations.PatchDmsPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1508,7 +1508,7 @@ func (s *Part) PatchDmsPart(ctx context.Context, request operations.PatchDmsPart
 }
 
 // PatchPlmPart - Update a part
-// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Part) PatchPlmPart(ctx context.Context, request operations.PatchPlmPartRequest, opts ...operations.Option) (*operations.PatchPlmPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1910,7 +1910,7 @@ func (s *Part) RemovePlmPart(ctx context.Context, request operations.RemovePlmPa
 }
 
 // UpdateDmsPart - Update a part
-// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Part) UpdateDmsPart(ctx context.Context, request operations.UpdateDmsPartRequest, opts ...operations.Option) (*operations.UpdateDmsPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2125,7 +2125,7 @@ func (s *Part) UpdateDmsPart(ctx context.Context, request operations.UpdateDmsPa
 }
 
 // UpdatePlmPart - Update a part
-// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+// Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Part) UpdatePlmPart(ctx context.Context, request operations.UpdatePlmPartRequest, opts ...operations.Option) (*operations.UpdatePlmPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

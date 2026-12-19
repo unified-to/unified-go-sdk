@@ -31,7 +31,7 @@ func newCalendar(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateCalendarBot - Create a bot
-// Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Returns the created CalendarBot.
+// Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarBot.
 func (s *Calendar) CreateCalendarBot(ctx context.Context, request operations.CreateCalendarBotRequest, opts ...operations.Option) (*operations.CreateCalendarBotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Calendar) CreateCalendarBot(ctx context.Context, request operations.Cre
 }
 
 // CreateCalendarCalendar - Create a calendar
-// Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Returns the created CalendarCalendar.
+// Creates a CalendarCalendar. Provide the unified CalendarCalendar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarCalendar.
 func (s *Calendar) CreateCalendarCalendar(ctx context.Context, request operations.CreateCalendarCalendarRequest, opts ...operations.Option) (*operations.CreateCalendarCalendarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Calendar) CreateCalendarCalendar(ctx context.Context, request operation
 }
 
 // CreateCalendarEvent - Create an event
-// Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Returns the created CalendarEvent.
+// Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarEvent.
 func (s *Calendar) CreateCalendarEvent(ctx context.Context, request operations.CreateCalendarEventRequest, opts ...operations.Option) (*operations.CreateCalendarEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Calendar) CreateCalendarEvent(ctx context.Context, request operations.C
 }
 
 // CreateCalendarLink - Create a link
-// Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Returns the created CalendarLink.
+// Creates a CalendarLink. Provide the unified CalendarLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarLink.
 func (s *Calendar) CreateCalendarLink(ctx context.Context, request operations.CreateCalendarLinkRequest, opts ...operations.Option) (*operations.CreateCalendarLinkResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Calendar) CreateCalendarLink(ctx context.Context, request operations.Cr
 }
 
 // CreateCalendarWebinar - Create a webinar
-// Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Returns the created CalendarWebinar.
+// Creates a CalendarWebinar. Provide the unified CalendarWebinar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarWebinar.
 func (s *Calendar) CreateCalendarWebinar(ctx context.Context, request operations.CreateCalendarWebinarRequest, opts ...operations.Option) (*operations.CreateCalendarWebinarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4642,7 +4642,7 @@ func (s *Calendar) ListCalendarWebinars(ctx context.Context, request operations.
 }
 
 // PatchCalendarBot - Update a bot
-// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) PatchCalendarBot(ctx context.Context, request operations.PatchCalendarBotRequest, opts ...operations.Option) (*operations.PatchCalendarBotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4857,7 +4857,7 @@ func (s *Calendar) PatchCalendarBot(ctx context.Context, request operations.Patc
 }
 
 // PatchCalendarCalendar - Update a calendar
-// Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body.
+// Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) PatchCalendarCalendar(ctx context.Context, request operations.PatchCalendarCalendarRequest, opts ...operations.Option) (*operations.PatchCalendarCalendarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5072,7 +5072,7 @@ func (s *Calendar) PatchCalendarCalendar(ctx context.Context, request operations
 }
 
 // PatchCalendarEvent - Update an event
-// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) PatchCalendarEvent(ctx context.Context, request operations.PatchCalendarEventRequest, opts ...operations.Option) (*operations.PatchCalendarEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5287,7 +5287,7 @@ func (s *Calendar) PatchCalendarEvent(ctx context.Context, request operations.Pa
 }
 
 // PatchCalendarLink - Update a link
-// Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+// Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) PatchCalendarLink(ctx context.Context, request operations.PatchCalendarLinkRequest, opts ...operations.Option) (*operations.PatchCalendarLinkResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5502,7 +5502,7 @@ func (s *Calendar) PatchCalendarLink(ctx context.Context, request operations.Pat
 }
 
 // PatchCalendarWebinar - Update a webinar
-// Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+// Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) PatchCalendarWebinar(ctx context.Context, request operations.PatchCalendarWebinarRequest, opts ...operations.Option) (*operations.PatchCalendarWebinarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6652,7 +6652,7 @@ func (s *Calendar) RemoveCalendarWebinar(ctx context.Context, request operations
 }
 
 // UpdateCalendarBot - Update a bot
-// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) UpdateCalendarBot(ctx context.Context, request operations.UpdateCalendarBotRequest, opts ...operations.Option) (*operations.UpdateCalendarBotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6867,7 +6867,7 @@ func (s *Calendar) UpdateCalendarBot(ctx context.Context, request operations.Upd
 }
 
 // UpdateCalendarCalendar - Update a calendar
-// Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body.
+// Updates the CalendarCalendar identified by `id`. Provide the unified CalendarCalendar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) UpdateCalendarCalendar(ctx context.Context, request operations.UpdateCalendarCalendarRequest, opts ...operations.Option) (*operations.UpdateCalendarCalendarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7082,7 +7082,7 @@ func (s *Calendar) UpdateCalendarCalendar(ctx context.Context, request operation
 }
 
 // UpdateCalendarEvent - Update an event
-// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) UpdateCalendarEvent(ctx context.Context, request operations.UpdateCalendarEventRequest, opts ...operations.Option) (*operations.UpdateCalendarEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7297,7 +7297,7 @@ func (s *Calendar) UpdateCalendarEvent(ctx context.Context, request operations.U
 }
 
 // UpdateCalendarLink - Update a link
-// Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body.
+// Updates the CalendarLink identified by `id`. Provide the unified CalendarLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) UpdateCalendarLink(ctx context.Context, request operations.UpdateCalendarLinkRequest, opts ...operations.Option) (*operations.UpdateCalendarLinkResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7512,7 +7512,7 @@ func (s *Calendar) UpdateCalendarLink(ctx context.Context, request operations.Up
 }
 
 // UpdateCalendarWebinar - Update a webinar
-// Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body.
+// Updates the CalendarWebinar identified by `id`. Provide the unified CalendarWebinar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Calendar) UpdateCalendarWebinar(ctx context.Context, request operations.UpdateCalendarWebinarRequest, opts ...operations.Option) (*operations.UpdateCalendarWebinarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

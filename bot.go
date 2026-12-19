@@ -31,7 +31,7 @@ func newBot(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateCalendarBot - Create a bot
-// Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Returns the created CalendarBot.
+// Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarBot.
 func (s *Bot) CreateCalendarBot(ctx context.Context, request operations.CreateCalendarBotRequest, opts ...operations.Option) (*operations.CreateCalendarBotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Bot) ListCalendarBots(ctx context.Context, request operations.ListCalen
 }
 
 // PatchCalendarBot - Update a bot
-// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Bot) PatchCalendarBot(ctx context.Context, request operations.PatchCalendarBotRequest, opts ...operations.Option) (*operations.PatchCalendarBotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Bot) RemoveCalendarBot(ctx context.Context, request operations.RemoveCa
 }
 
 // UpdateCalendarBot - Update a bot
-// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+// Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Bot) UpdateCalendarBot(ctx context.Context, request operations.UpdateCalendarBotRequest, opts ...operations.Option) (*operations.UpdateCalendarBotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

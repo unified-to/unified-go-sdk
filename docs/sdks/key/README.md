@@ -13,7 +13,7 @@
 
 ## CreateComputeKey
 
-Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
 
 ### Example Usage
 
@@ -40,11 +40,11 @@ func main() {
     res, err := s.Key.CreateComputeKey(ctx, operations.CreateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("976762c9-71b8-4e65-89af-d8d63a2c9359"),
+            ID: unifiedgosdk.Pointer("a2e45a30-9ff0-45d6-875f-f878feeca4fc"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-27T16:57:54.329Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-28T01:38:41.522Z"),
         },
         ConnectionID: "<id>",
     })
@@ -186,7 +186,7 @@ func main() {
 
 ## PatchComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -213,11 +213,11 @@ func main() {
     res, err := s.Key.PatchComputeKey(ctx, operations.PatchComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("f3eeb111-b866-4df9-a5e8-1827728835f0"),
+            ID: unifiedgosdk.Pointer("d0c04b69-bbaa-44b0-afeb-0b31f8e2f696"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-27T16:57:54.331Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-28T01:38:41.524Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -306,7 +306,7 @@ func main() {
 
 ## UpdateComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -333,11 +333,11 @@ func main() {
     res, err := s.Key.UpdateComputeKey(ctx, operations.UpdateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("f3eeb111-b866-4df9-a5e8-1827728835f0"),
+            ID: unifiedgosdk.Pointer("d0c04b69-bbaa-44b0-afeb-0b31f8e2f696"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-27T16:57:54.331Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-28T01:38:41.524Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -31,7 +31,7 @@ func newExpense(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateAccountingExpense - Create an expense
-// Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpense.
+// Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpense.
 func (s *Expense) CreateAccountingExpense(ctx context.Context, request operations.CreateAccountingExpenseRequest, opts ...operations.Option) (*operations.CreateAccountingExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Expense) CreateAccountingExpense(ctx context.Context, request operation
 }
 
 // CreateLegalExpense - Create an expense
-// Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Returns the created LegalExpense.
+// Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalExpense.
 func (s *Expense) CreateLegalExpense(ctx context.Context, request operations.CreateLegalExpenseRequest, opts ...operations.Option) (*operations.CreateLegalExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *Expense) ListLegalExpenses(ctx context.Context, request operations.List
 }
 
 // PatchAccountingExpense - Update an expense
-// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Expense) PatchAccountingExpense(ctx context.Context, request operations.PatchAccountingExpenseRequest, opts ...operations.Option) (*operations.PatchAccountingExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1508,7 +1508,7 @@ func (s *Expense) PatchAccountingExpense(ctx context.Context, request operations
 }
 
 // PatchLegalExpense - Update an expense
-// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Expense) PatchLegalExpense(ctx context.Context, request operations.PatchLegalExpenseRequest, opts ...operations.Option) (*operations.PatchLegalExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2097,7 +2097,7 @@ func (s *Expense) RemoveLegalExpense(ctx context.Context, request operations.Rem
 }
 
 // UpdateAccountingExpense - Update an expense
-// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+// Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Expense) UpdateAccountingExpense(ctx context.Context, request operations.UpdateAccountingExpenseRequest, opts ...operations.Option) (*operations.UpdateAccountingExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2312,7 +2312,7 @@ func (s *Expense) UpdateAccountingExpense(ctx context.Context, request operation
 }
 
 // UpdateLegalExpense - Update an expense
-// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+// Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Expense) UpdateLegalExpense(ctx context.Context, request operations.UpdateLegalExpenseRequest, opts ...operations.Option) (*operations.UpdateLegalExpenseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

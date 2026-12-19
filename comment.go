@@ -31,7 +31,7 @@ func newComment(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateKmsComment - Create a comment
-// Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Returns the created KmsComment.
+// Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsComment.
 func (s *Comment) CreateKmsComment(ctx context.Context, request operations.CreateKmsCommentRequest, opts ...operations.Option) (*operations.CreateKmsCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Comment) CreateKmsComment(ctx context.Context, request operations.Creat
 }
 
 // CreateSocialComment - Create a comment
-// Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Returns the created SocialComment.
+// Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialComment.
 func (s *Comment) CreateSocialComment(ctx context.Context, request operations.CreateSocialCommentRequest, opts ...operations.Option) (*operations.CreateSocialCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Comment) CreateSocialComment(ctx context.Context, request operations.Cr
 }
 
 // CreateTaskComment - Create a comment
-// Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+// Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
 func (s *Comment) CreateTaskComment(ctx context.Context, request operations.CreateTaskCommentRequest, opts ...operations.Option) (*operations.CreateTaskCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Comment) CreateTaskComment(ctx context.Context, request operations.Crea
 }
 
 // CreateUcComment - Create a comment
-// Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Returns the created UcComment.
+// Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcComment.
 func (s *Comment) CreateUcComment(ctx context.Context, request operations.CreateUcCommentRequest, opts ...operations.Option) (*operations.CreateUcCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2555,7 +2555,7 @@ func (s *Comment) ListUcComments(ctx context.Context, request operations.ListUcC
 }
 
 // PatchKmsComment - Update a comment
-// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) PatchKmsComment(ctx context.Context, request operations.PatchKmsCommentRequest, opts ...operations.Option) (*operations.PatchKmsCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2770,7 +2770,7 @@ func (s *Comment) PatchKmsComment(ctx context.Context, request operations.PatchK
 }
 
 // PatchSocialComment - Update a comment
-// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) PatchSocialComment(ctx context.Context, request operations.PatchSocialCommentRequest, opts ...operations.Option) (*operations.PatchSocialCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2985,7 +2985,7 @@ func (s *Comment) PatchSocialComment(ctx context.Context, request operations.Pat
 }
 
 // PatchTaskComment - Update a comment
-// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) PatchTaskComment(ctx context.Context, request operations.PatchTaskCommentRequest, opts ...operations.Option) (*operations.PatchTaskCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3200,7 +3200,7 @@ func (s *Comment) PatchTaskComment(ctx context.Context, request operations.Patch
 }
 
 // PatchUcComment - Update a comment
-// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) PatchUcComment(ctx context.Context, request operations.PatchUcCommentRequest, opts ...operations.Option) (*operations.PatchUcCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4163,7 +4163,7 @@ func (s *Comment) RemoveUcComment(ctx context.Context, request operations.Remove
 }
 
 // UpdateKmsComment - Update a comment
-// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+// Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) UpdateKmsComment(ctx context.Context, request operations.UpdateKmsCommentRequest, opts ...operations.Option) (*operations.UpdateKmsCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4378,7 +4378,7 @@ func (s *Comment) UpdateKmsComment(ctx context.Context, request operations.Updat
 }
 
 // UpdateSocialComment - Update a comment
-// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) UpdateSocialComment(ctx context.Context, request operations.UpdateSocialCommentRequest, opts ...operations.Option) (*operations.UpdateSocialCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4593,7 +4593,7 @@ func (s *Comment) UpdateSocialComment(ctx context.Context, request operations.Up
 }
 
 // UpdateTaskComment - Update a comment
-// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+// Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) UpdateTaskComment(ctx context.Context, request operations.UpdateTaskCommentRequest, opts ...operations.Option) (*operations.UpdateTaskCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4808,7 +4808,7 @@ func (s *Comment) UpdateTaskComment(ctx context.Context, request operations.Upda
 }
 
 // UpdateUcComment - Update a comment
-// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+// Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Comment) UpdateUcComment(ctx context.Context, request operations.UpdateUcCommentRequest, opts ...operations.Option) (*operations.UpdateUcCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

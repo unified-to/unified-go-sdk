@@ -66,7 +66,7 @@
 
 ## CreateComputeDeployment
 
-Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Returns the created ComputeDeployment.
+Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDeployment.
 
 ### Example Usage
 
@@ -97,13 +97,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-11T10:37:18.354Z"),
-            ID: unifiedgosdk.Pointer("60c29acf-eb98-48fb-8718-2c2a744954d6"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-12T04:32:40.026Z"),
+            ID: unifiedgosdk.Pointer("235e4af1-df03-4f20-921a-50a310b232db"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-17T23:54:58.003Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-18T15:41:29.094Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-19T05:06:37.149Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:48:56.400Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -137,7 +137,7 @@ func main() {
 
 ## CreateComputeDomain
 
-Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Returns the created ComputeDomain.
+Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDomain.
 
 ### Example Usage
 
@@ -164,12 +164,12 @@ func main() {
     res, err := s.Compute.CreateComputeDomain(ctx, operations.CreateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("c483fee0-bc26-4d70-9400-d51f1e744a4f"),
+            ID: unifiedgosdk.Pointer("13fe0582-1ff2-4e51-ab61-37159d07e8b3"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-06T17:50:15.856Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-07T07:41:53.981Z"),
         },
         ConnectionID: "<id>",
     })
@@ -202,7 +202,7 @@ func main() {
 
 ## CreateComputeEnvvar
 
-Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
 
 ### Example Usage
 
@@ -232,11 +232,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("a48214b3-7884-4045-bc38-b2db59495be5"),
+            ID: unifiedgosdk.Pointer("2831d16e-8d76-4e41-862c-d4d9cb200e27"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-16T00:37:19.619Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-16T18:48:06.195Z"),
         },
         ConnectionID: "<id>",
     })
@@ -269,7 +269,7 @@ func main() {
 
 ## CreateComputeInstance
 
-Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
 
 ### Example Usage
 
@@ -313,7 +313,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("c1a70ae6-9660-49b3-ac5e-1197368c38f9"),
+            ID: unifiedgosdk.Pointer("41170d8f-cd94-4800-803d-f8d5f41944b4"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -328,11 +328,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-28T06:56:13.288Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-28T21:43:19.077Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-24T19:57:11.716Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-25T12:07:27.917Z"),
         },
         ConnectionID: "<id>",
     })
@@ -365,7 +365,7 @@ func main() {
 
 ## CreateComputeKey
 
-Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
 
 ### Example Usage
 
@@ -392,11 +392,11 @@ func main() {
     res, err := s.Compute.CreateComputeKey(ctx, operations.CreateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("976762c9-71b8-4e65-89af-d8d63a2c9359"),
+            ID: unifiedgosdk.Pointer("a2e45a30-9ff0-45d6-875f-f878feeca4fc"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-27T16:57:54.329Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-28T01:38:41.522Z"),
         },
         ConnectionID: "<id>",
     })
@@ -429,7 +429,7 @@ func main() {
 
 ## CreateComputeService
 
-Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Returns the created ComputeService.
+Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeService.
 
 ### Example Usage
 
@@ -458,7 +458,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("338c54b7-dc2c-4e19-9a77-83dfa67a4f7a"),
+            ID: unifiedgosdk.Pointer("3a686003-1923-4e00-bdfa-18c631f7bbad"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -469,7 +469,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-03T06:15:13.850Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T18:12:54.157Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -503,7 +503,7 @@ func main() {
 
 ## CreateComputeSnapshot
 
-Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Returns the created ComputeSnapshot.
+Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeSnapshot.
 
 ### Example Usage
 
@@ -530,13 +530,13 @@ func main() {
     res, err := s.Compute.CreateComputeSnapshot(ctx, operations.CreateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("fe4e40ab-c5f6-4abb-89a2-b4a9bda14997"),
+            ID: unifiedgosdk.Pointer("8c0da5b9-e072-43dd-a504-104d13b1e402"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-21T11:15:00.322Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-22T08:50:28.625Z"),
         },
         ConnectionID: "<id>",
     })
@@ -569,7 +569,7 @@ func main() {
 
 ## CreateComputeTemplate
 
-Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Returns the created ComputeTemplate.
+Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeTemplate.
 
 ### Example Usage
 
@@ -601,10 +601,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("5c34c3e6-5de5-4deb-8fad-e239f18dd364"),
+            ID: unifiedgosdk.Pointer("09a8a2f5-4b71-49ad-b326-6aff52244b67"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-11T15:41:59.359Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-12T12:07:45.791Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -612,7 +612,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-16T01:05:52.168Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-16T14:11:15.459Z"),
         },
         ConnectionID: "<id>",
     })
@@ -645,7 +645,7 @@ func main() {
 
 ## CreateComputeVolume
 
-Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Returns the created ComputeVolume.
+Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeVolume.
 
 ### Example Usage
 
@@ -672,14 +672,14 @@ func main() {
     res, err := s.Compute.CreateComputeVolume(ctx, operations.CreateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("e3005657-21c6-4a59-8d7d-11b11b5d7942"),
+            ID: unifiedgosdk.Pointer("9086e711-06c4-461f-8d36-4307069bdf3b"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-28T03:13:19.845Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-28T10:51:03.687Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -1966,7 +1966,7 @@ func main() {
 
 ## PatchComputeDeployment
 
-Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1997,13 +1997,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-11T10:37:18.360Z"),
-            ID: unifiedgosdk.Pointer("ce2432d1-334d-44b2-a6a8-524b1a998c6f"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-12T04:32:40.031Z"),
+            ID: unifiedgosdk.Pointer("02b00e8d-a024-43d3-96d8-79ceda283212"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-17T23:54:58.008Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-18T15:41:29.098Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-19T05:06:37.156Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:48:56.406Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -2038,7 +2038,7 @@ func main() {
 
 ## PatchComputeDomain
 
-Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2065,12 +2065,12 @@ func main() {
     res, err := s.Compute.PatchComputeDomain(ctx, operations.PatchComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("94b3b396-9539-47d1-8cda-ebcb3fb0d954"),
+            ID: unifiedgosdk.Pointer("e8f93526-817f-47b1-a7cb-51773b114c32"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-06T17:50:15.859Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-07T07:41:53.984Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2104,7 +2104,7 @@ func main() {
 
 ## PatchComputeEnvvar
 
-Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2134,11 +2134,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("eeb217be-e0b2-4243-98ce-fba500a15b82"),
+            ID: unifiedgosdk.Pointer("171f9edd-cbb6-4b1f-b263-9ac8ff602c17"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-16T00:37:19.623Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-16T18:48:06.198Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2172,7 +2172,7 @@ func main() {
 
 ## PatchComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2216,7 +2216,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("36ea7031-bbe1-4dbe-a18e-d99de0f5717e"),
+            ID: unifiedgosdk.Pointer("ee26acad-e3ec-476a-a040-a2c98ebce25f"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -2231,11 +2231,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-28T06:56:13.300Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-28T21:43:19.087Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-24T19:57:11.730Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-25T12:07:27.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2269,7 +2269,7 @@ func main() {
 
 ## PatchComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2296,11 +2296,11 @@ func main() {
     res, err := s.Compute.PatchComputeKey(ctx, operations.PatchComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("f3eeb111-b866-4df9-a5e8-1827728835f0"),
+            ID: unifiedgosdk.Pointer("d0c04b69-bbaa-44b0-afeb-0b31f8e2f696"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-27T16:57:54.331Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-28T01:38:41.524Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2334,7 +2334,7 @@ func main() {
 
 ## PatchComputeService
 
-Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2363,7 +2363,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("2f84ee55-353a-497c-b5ec-db90727a9e2c"),
+            ID: unifiedgosdk.Pointer("7227b4a0-80df-448c-85c2-a764df16a4cd"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -2374,7 +2374,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-03T06:15:13.856Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T18:12:54.162Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -2409,7 +2409,7 @@ func main() {
 
 ## PatchComputeSnapshot
 
-Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2436,13 +2436,13 @@ func main() {
     res, err := s.Compute.PatchComputeSnapshot(ctx, operations.PatchComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("6bb8a6fd-5111-4d68-8bc2-2ad6fbec253f"),
+            ID: unifiedgosdk.Pointer("0e300904-c586-4894-be5a-dd6b351886d0"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-21T11:15:00.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-22T08:50:28.629Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2476,7 +2476,7 @@ func main() {
 
 ## PatchComputeTemplate
 
-Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2508,10 +2508,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("7b8710c0-7843-4a40-8f14-f8b93654566d"),
+            ID: unifiedgosdk.Pointer("9fce7058-17a6-49af-baa9-c864657c5828"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-11T15:41:59.369Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-12T12:07:45.798Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -2519,7 +2519,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-16T01:05:52.175Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-16T14:11:15.463Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2553,7 +2553,7 @@ func main() {
 
 ## PatchComputeVolume
 
-Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2580,14 +2580,14 @@ func main() {
     res, err := s.Compute.PatchComputeVolume(ctx, operations.PatchComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("b162d139-133f-4f84-a6b2-a76e0b8adc88"),
+            ID: unifiedgosdk.Pointer("763a758a-6346-4936-801b-23711bad3b9c"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-28T03:13:19.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-28T10:51:03.688Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -3117,7 +3117,7 @@ func main() {
 
 ## UpdateComputeDeployment
 
-Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3148,13 +3148,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-11T10:37:18.360Z"),
-            ID: unifiedgosdk.Pointer("ce2432d1-334d-44b2-a6a8-524b1a998c6f"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-12T04:32:40.031Z"),
+            ID: unifiedgosdk.Pointer("02b00e8d-a024-43d3-96d8-79ceda283212"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-17T23:54:58.008Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-18T15:41:29.098Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-19T05:06:37.156Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:48:56.406Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -3189,7 +3189,7 @@ func main() {
 
 ## UpdateComputeDomain
 
-Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3216,12 +3216,12 @@ func main() {
     res, err := s.Compute.UpdateComputeDomain(ctx, operations.UpdateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("94b3b396-9539-47d1-8cda-ebcb3fb0d954"),
+            ID: unifiedgosdk.Pointer("e8f93526-817f-47b1-a7cb-51773b114c32"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-06T17:50:15.859Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-07T07:41:53.984Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3255,7 +3255,7 @@ func main() {
 
 ## UpdateComputeEnvvar
 
-Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3285,11 +3285,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("eeb217be-e0b2-4243-98ce-fba500a15b82"),
+            ID: unifiedgosdk.Pointer("171f9edd-cbb6-4b1f-b263-9ac8ff602c17"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-16T00:37:19.623Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-16T18:48:06.198Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3323,7 +3323,7 @@ func main() {
 
 ## UpdateComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3367,7 +3367,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("36ea7031-bbe1-4dbe-a18e-d99de0f5717e"),
+            ID: unifiedgosdk.Pointer("ee26acad-e3ec-476a-a040-a2c98ebce25f"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -3382,11 +3382,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-28T06:56:13.300Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-28T21:43:19.087Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-24T19:57:11.730Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-25T12:07:27.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3420,7 +3420,7 @@ func main() {
 
 ## UpdateComputeKey
 
-Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3447,11 +3447,11 @@ func main() {
     res, err := s.Compute.UpdateComputeKey(ctx, operations.UpdateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("f3eeb111-b866-4df9-a5e8-1827728835f0"),
+            ID: unifiedgosdk.Pointer("d0c04b69-bbaa-44b0-afeb-0b31f8e2f696"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-27T16:57:54.331Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-28T01:38:41.524Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3485,7 +3485,7 @@ func main() {
 
 ## UpdateComputeService
 
-Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3514,7 +3514,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("2f84ee55-353a-497c-b5ec-db90727a9e2c"),
+            ID: unifiedgosdk.Pointer("7227b4a0-80df-448c-85c2-a764df16a4cd"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -3525,7 +3525,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-03T06:15:13.856Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T18:12:54.162Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -3560,7 +3560,7 @@ func main() {
 
 ## UpdateComputeSnapshot
 
-Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3587,13 +3587,13 @@ func main() {
     res, err := s.Compute.UpdateComputeSnapshot(ctx, operations.UpdateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("6bb8a6fd-5111-4d68-8bc2-2ad6fbec253f"),
+            ID: unifiedgosdk.Pointer("0e300904-c586-4894-be5a-dd6b351886d0"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-21T11:15:00.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-22T08:50:28.629Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3627,7 +3627,7 @@ func main() {
 
 ## UpdateComputeTemplate
 
-Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3659,10 +3659,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("7b8710c0-7843-4a40-8f14-f8b93654566d"),
+            ID: unifiedgosdk.Pointer("9fce7058-17a6-49af-baa9-c864657c5828"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-11T15:41:59.369Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-12T12:07:45.798Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -3670,7 +3670,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-16T01:05:52.175Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-16T14:11:15.463Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3704,7 +3704,7 @@ func main() {
 
 ## UpdateComputeVolume
 
-Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3731,14 +3731,14 @@ func main() {
     res, err := s.Compute.UpdateComputeVolume(ctx, operations.UpdateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("b162d139-133f-4f84-a6b2-a76e0b8adc88"),
+            ID: unifiedgosdk.Pointer("763a758a-6346-4936-801b-23711bad3b9c"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-28T03:13:19.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-28T10:51:03.688Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",

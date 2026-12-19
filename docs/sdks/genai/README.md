@@ -39,7 +39,7 @@
 
 ## CreateGenaiAgent
 
-Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Returns the created GenaiAgent.
+Creates a GenaiAgent. Provide the unified GenaiAgent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiAgent.
 
 ### Example Usage
 
@@ -67,11 +67,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("0adb5e44-fec4-43e8-82a1-8961fa0e72ce"),
+            ID: unifiedgosdk.Pointer("2d3165d2-9a50-4bba-9afb-79a4e2522d0f"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-02T08:14:27.168Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-03T04:17:24.965Z"),
         },
         ConnectionID: "<id>",
     })
@@ -104,7 +104,7 @@ func main() {
 
 ## CreateGenaiDecision
 
-Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Returns the created GenaiDecision.
+Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiDecision.
 
 ### Example Usage
 
@@ -226,7 +226,7 @@ func main() {
 
 ## CreateGenaiEmbedding
 
-Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Returns the created GenaiEmbedding.
+Creates a GenaiEmbedding. Provide the unified GenaiEmbedding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiEmbedding.
 
 ### Example Usage
 
@@ -259,7 +259,7 @@ func main() {
             Dimension: unifiedgosdk.Pointer[float64](423.0),
             Embeddings: unifiedgosdk.Pointer("Venia tutis cernuus viscus officiis utilis porro utique."),
             EncodingFormat: shared.EncodingFormatFloat.ToPointer(),
-            ID: unifiedgosdk.Pointer("86cef2b5-2e3a-4378-8ecb-98826f13ae96"),
+            ID: unifiedgosdk.Pointer("c547d38e-42c9-4f32-a8ef-00ee24d9e9df"),
             MaxTokens: unifiedgosdk.Pointer[float64](223.0),
             TokensUsed: unifiedgosdk.Pointer[float64](836.0),
             Type: unifiedgosdk.Pointer("classification"),
@@ -295,7 +295,7 @@ func main() {
 
 ## CreateGenaiMemory
 
-Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Returns the created GenaiMemory.
+Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiMemory.
 
 ### Example Usage
 
@@ -323,7 +323,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("6d285740-559c-40e8-a243-4497c88de2c4"),
+            ID: unifiedgosdk.Pointer("339579bf-ce9e-44b3-b362-ab8bf47aa49e"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -342,7 +342,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-13T09:18:51.751Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-13T16:38:14.525Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -376,7 +376,7 @@ func main() {
 
 ## CreateGenaiOrganization
 
-Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Returns the created GenaiOrganization.
+Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiOrganization.
 
 ### Example Usage
 
@@ -404,10 +404,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("3564de78-9262-4832-9f70-7d2799917f0e"),
+            ID: unifiedgosdk.Pointer("4c11d067-9a79-4baa-9363-8ed5f6c5a323"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-17T05:21:56.621Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-17T14:29:00.295Z"),
         },
         ConnectionID: "<id>",
     })
@@ -440,7 +440,7 @@ func main() {
 
 ## CreateGenaiPrompt
 
-Creates a GenaiPrompt. Provide the unified GenaiPrompt fields in the request body; they are mapped to the provider's API. Returns the created GenaiPrompt.
+Creates a GenaiPrompt. Provide the unified GenaiPrompt fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiPrompt.
 
 ### Example Usage
 
@@ -520,7 +520,7 @@ func main() {
 
 ## CreateGenaiTask
 
-Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Returns the created GenaiTask.
+Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiTask.
 
 ### Example Usage
 
@@ -546,10 +546,10 @@ func main() {
 
     res, err := s.Genai.CreateGenaiTask(ctx, operations.CreateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-18T00:59:07.880Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-18T20:58:49.067Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("85e63283-899b-44ef-baa5-592bf622f79a"),
+            ID: unifiedgosdk.Pointer("38efeb32-5869-424c-8b34-e1a083350b90"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -564,12 +564,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-25T00:01:06.210Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-25T14:29:14.792Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T22:20:10.768Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-21T07:48:32.947Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1257,7 +1257,7 @@ func main() {
 
 ## PatchGenaiAgent
 
-Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1285,11 +1285,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("566bd4b4-da82-4f99-be89-ed64e4d36e60"),
+            ID: unifiedgosdk.Pointer("ac9002b7-7100-4e1c-8321-c8e1d45a20f9"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-02T08:14:27.170Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-03T04:17:24.967Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1323,7 +1323,7 @@ func main() {
 
 ## PatchGenaiMemory
 
-Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1351,7 +1351,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("a1689c0b-149f-4b07-a44c-e8106d17124a"),
+            ID: unifiedgosdk.Pointer("b9dc0647-e0da-4c75-80cb-b0c679f384e3"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -1370,7 +1370,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-13T09:18:51.754Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-13T16:38:14.527Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -1405,7 +1405,7 @@ func main() {
 
 ## PatchGenaiOrganization
 
-Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1433,10 +1433,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("0da13eed-d92f-41e5-99ac-cfca644ea201"),
+            ID: unifiedgosdk.Pointer("d7d708c5-5841-4436-b51a-4fff96fe43ba"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-17T05:21:56.622Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-17T14:29:00.295Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1470,7 +1470,7 @@ func main() {
 
 ## PatchGenaiTask
 
-Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1496,10 +1496,10 @@ func main() {
 
     res, err := s.Genai.PatchGenaiTask(ctx, operations.PatchGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-18T00:59:07.887Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-18T20:58:49.072Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("9f713339-88bf-46a0-b3dc-a1548bbaa72e"),
+            ID: unifiedgosdk.Pointer("b3123ea0-95cf-423b-953c-89149129124e"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -1514,12 +1514,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-25T00:01:06.215Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-25T14:29:14.796Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T22:20:10.771Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-21T07:48:32.949Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1829,7 +1829,7 @@ func main() {
 
 ## UpdateGenaiAgent
 
-Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body.
+Updates the GenaiAgent identified by `id`. Provide the unified GenaiAgent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1857,11 +1857,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("566bd4b4-da82-4f99-be89-ed64e4d36e60"),
+            ID: unifiedgosdk.Pointer("ac9002b7-7100-4e1c-8321-c8e1d45a20f9"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-02T08:14:27.170Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-03T04:17:24.967Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1895,7 +1895,7 @@ func main() {
 
 ## UpdateGenaiMemory
 
-Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1923,7 +1923,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("a1689c0b-149f-4b07-a44c-e8106d17124a"),
+            ID: unifiedgosdk.Pointer("b9dc0647-e0da-4c75-80cb-b0c679f384e3"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -1942,7 +1942,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-13T09:18:51.754Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-13T16:38:14.527Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -1977,7 +1977,7 @@ func main() {
 
 ## UpdateGenaiOrganization
 
-Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2005,10 +2005,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("0da13eed-d92f-41e5-99ac-cfca644ea201"),
+            ID: unifiedgosdk.Pointer("d7d708c5-5841-4436-b51a-4fff96fe43ba"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-17T05:21:56.622Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-17T14:29:00.295Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2042,7 +2042,7 @@ func main() {
 
 ## UpdateGenaiTask
 
-Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2068,10 +2068,10 @@ func main() {
 
     res, err := s.Genai.UpdateGenaiTask(ctx, operations.UpdateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-18T00:59:07.887Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-18T20:58:49.072Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("9f713339-88bf-46a0-b3dc-a1548bbaa72e"),
+            ID: unifiedgosdk.Pointer("b3123ea0-95cf-423b-953c-89149129124e"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -2086,12 +2086,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-25T00:01:06.215Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-25T14:29:14.796Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T22:20:10.771Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-21T07:48:32.949Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",

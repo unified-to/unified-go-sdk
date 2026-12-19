@@ -31,7 +31,7 @@ func newListing(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreatePropertyListing - Create a listing
-// Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Returns the created PropertyListing.
+// Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyListing.
 func (s *Listing) CreatePropertyListing(ctx context.Context, request operations.CreatePropertyListingRequest, opts ...operations.Option) (*operations.CreatePropertyListingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Listing) ListPropertyListings(ctx context.Context, request operations.L
 }
 
 // PatchPropertyListing - Update a listing
-// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Listing) PatchPropertyListing(ctx context.Context, request operations.PatchPropertyListingRequest, opts ...operations.Option) (*operations.PatchPropertyListingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Listing) RemovePropertyListing(ctx context.Context, request operations.
 }
 
 // UpdatePropertyListing - Update a listing
-// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Listing) UpdatePropertyListing(ctx context.Context, request operations.UpdatePropertyListingRequest, opts ...operations.Option) (*operations.UpdatePropertyListingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -13,7 +13,7 @@
 
 ## CreateComputeEnvvar
 
-Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
 
 ### Example Usage
 
@@ -43,11 +43,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("a48214b3-7884-4045-bc38-b2db59495be5"),
+            ID: unifiedgosdk.Pointer("2831d16e-8d76-4e41-862c-d4d9cb200e27"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-16T00:37:19.619Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-16T18:48:06.195Z"),
         },
         ConnectionID: "<id>",
     })
@@ -189,7 +189,7 @@ func main() {
 
 ## PatchComputeEnvvar
 
-Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -219,11 +219,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("eeb217be-e0b2-4243-98ce-fba500a15b82"),
+            ID: unifiedgosdk.Pointer("171f9edd-cbb6-4b1f-b263-9ac8ff602c17"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-16T00:37:19.623Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-16T18:48:06.198Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -312,7 +312,7 @@ func main() {
 
 ## UpdateComputeEnvvar
 
-Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -342,11 +342,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("eeb217be-e0b2-4243-98ce-fba500a15b82"),
+            ID: unifiedgosdk.Pointer("171f9edd-cbb6-4b1f-b263-9ac8ff602c17"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-16T00:37:19.623Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-16T18:48:06.198Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

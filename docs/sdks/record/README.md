@@ -13,7 +13,7 @@
 
 ## CreateDatastoreRecord
 
-Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Returns the created DatastoreRecord.
+Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreRecord.
 
 ### Example Usage
 
@@ -43,10 +43,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("7a786473-6b1f-4f23-a8b2-cc4e96d8155b"),
+            ID: unifiedgosdk.Pointer("e6b30658-5726-435a-9a40-de634817da54"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-10T01:07:11.732Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-10T16:09:16.318Z"),
         },
         ConnectionID: "<id>",
     })
@@ -188,7 +188,7 @@ func main() {
 
 ## PatchDatastoreRecord
 
-Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body.
+Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -218,10 +218,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("d930e3d4-e238-44c4-b7c5-f93336b28a73"),
+            ID: unifiedgosdk.Pointer("808b9903-a57d-414f-8887-c78cec8aa775"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-10T01:07:11.737Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-10T16:09:16.323Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -310,7 +310,7 @@ func main() {
 
 ## UpdateDatastoreRecord
 
-Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body.
+Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -340,10 +340,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("d930e3d4-e238-44c4-b7c5-f93336b28a73"),
+            ID: unifiedgosdk.Pointer("808b9903-a57d-414f-8887-c78cec8aa775"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-10T01:07:11.737Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-10T16:09:16.323Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

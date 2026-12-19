@@ -13,7 +13,7 @@
 
 ## CreateComputeDomain
 
-Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Returns the created ComputeDomain.
+Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDomain.
 
 ### Example Usage
 
@@ -40,12 +40,12 @@ func main() {
     res, err := s.Domain.CreateComputeDomain(ctx, operations.CreateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("c483fee0-bc26-4d70-9400-d51f1e744a4f"),
+            ID: unifiedgosdk.Pointer("13fe0582-1ff2-4e51-ab61-37159d07e8b3"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-06T17:50:15.856Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-07T07:41:53.981Z"),
         },
         ConnectionID: "<id>",
     })
@@ -187,7 +187,7 @@ func main() {
 
 ## PatchComputeDomain
 
-Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -214,12 +214,12 @@ func main() {
     res, err := s.Domain.PatchComputeDomain(ctx, operations.PatchComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("94b3b396-9539-47d1-8cda-ebcb3fb0d954"),
+            ID: unifiedgosdk.Pointer("e8f93526-817f-47b1-a7cb-51773b114c32"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-06T17:50:15.859Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-07T07:41:53.984Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -308,7 +308,7 @@ func main() {
 
 ## UpdateComputeDomain
 
-Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -335,12 +335,12 @@ func main() {
     res, err := s.Domain.UpdateComputeDomain(ctx, operations.UpdateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("94b3b396-9539-47d1-8cda-ebcb3fb0d954"),
+            ID: unifiedgosdk.Pointer("e8f93526-817f-47b1-a7cb-51773b114c32"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-06T17:50:15.859Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-07T07:41:53.984Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

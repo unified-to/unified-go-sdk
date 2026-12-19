@@ -31,7 +31,7 @@ func newSnapshot(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateComputeSnapshot - Create a snapshot
-// Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Returns the created ComputeSnapshot.
+// Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeSnapshot.
 func (s *Snapshot) CreateComputeSnapshot(ctx context.Context, request operations.CreateComputeSnapshotRequest, opts ...operations.Option) (*operations.CreateComputeSnapshotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Snapshot) ListComputeSnapshots(ctx context.Context, request operations.
 }
 
 // PatchComputeSnapshot - Update a snapshot
-// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Snapshot) PatchComputeSnapshot(ctx context.Context, request operations.PatchComputeSnapshotRequest, opts ...operations.Option) (*operations.PatchComputeSnapshotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Snapshot) RemoveComputeSnapshot(ctx context.Context, request operations
 }
 
 // UpdateComputeSnapshot - Update a snapshot
-// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Snapshot) UpdateComputeSnapshot(ctx context.Context, request operations.UpdateComputeSnapshotRequest, opts ...operations.Option) (*operations.UpdateComputeSnapshotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

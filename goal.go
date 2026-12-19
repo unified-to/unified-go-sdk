@@ -31,7 +31,7 @@ func newGoal(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreatePerformanceGoal - Create a goal
-// Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Returns the created PerformanceGoal.
+// Creates a PerformanceGoal. Provide the unified PerformanceGoal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PerformanceGoal.
 func (s *Goal) CreatePerformanceGoal(ctx context.Context, request operations.CreatePerformanceGoalRequest, opts ...operations.Option) (*operations.CreatePerformanceGoalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1490,7 +1490,7 @@ func (s *Goal) ListPerformanceGoals(ctx context.Context, request operations.List
 }
 
 // PatchPerformanceGoal - Update a goal
-// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Goal) PatchPerformanceGoal(ctx context.Context, request operations.PatchPerformanceGoalRequest, opts ...operations.Option) (*operations.PatchPerformanceGoalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1892,7 +1892,7 @@ func (s *Goal) RemovePerformanceGoal(ctx context.Context, request operations.Rem
 }
 
 // UpdatePerformanceGoal - Update a goal
-// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body.
+// Updates the PerformanceGoal identified by `id`. Provide the unified PerformanceGoal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Goal) UpdatePerformanceGoal(ctx context.Context, request operations.UpdatePerformanceGoalRequest, opts ...operations.Option) (*operations.UpdatePerformanceGoalResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

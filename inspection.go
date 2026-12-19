@@ -31,7 +31,7 @@ func newInspection(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateQmsInspection - Create an inspection
-// Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+// Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
 func (s *Inspection) CreateQmsInspection(ctx context.Context, request operations.CreateQmsInspectionRequest, opts ...operations.Option) (*operations.CreateQmsInspectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Inspection) ListQmsInspections(ctx context.Context, request operations.
 }
 
 // PatchQmsInspection - Update an inspection
-// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Inspection) PatchQmsInspection(ctx context.Context, request operations.PatchQmsInspectionRequest, opts ...operations.Option) (*operations.PatchQmsInspectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Inspection) PatchQmsInspection(ctx context.Context, request operations.
 }
 
 // UpdateQmsInspection - Update an inspection
-// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Inspection) UpdateQmsInspection(ctx context.Context, request operations.UpdateQmsInspectionRequest, opts ...operations.Option) (*operations.UpdateQmsInspectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

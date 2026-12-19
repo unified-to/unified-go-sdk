@@ -31,7 +31,7 @@ func newRequest(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateVerificationRequest - Create a request
-// Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Returns the created VerificationRequest.
+// Creates a VerificationRequest. Provide the unified VerificationRequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created VerificationRequest.
 func (s *Request) CreateVerificationRequest(ctx context.Context, request operations.CreateVerificationRequestRequest, opts ...operations.Option) (*operations.CreateVerificationRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Request) ListVerificationRequests(ctx context.Context, request operatio
 }
 
 // PatchVerificationRequest - Update a request
-// Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+// Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Request) PatchVerificationRequest(ctx context.Context, request operations.PatchVerificationRequestRequest, opts ...operations.Option) (*operations.PatchVerificationRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Request) RemoveVerificationRequest(ctx context.Context, request operati
 }
 
 // UpdateVerificationRequest - Update a request
-// Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body.
+// Updates the VerificationRequest identified by `id`. Provide the unified VerificationRequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Request) UpdateVerificationRequest(ctx context.Context, request operations.UpdateVerificationRequestRequest, opts ...operations.Option) (*operations.UpdateVerificationRequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

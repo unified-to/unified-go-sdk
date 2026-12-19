@@ -13,7 +13,7 @@
 
 ## CreateComputeInstance
 
-Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
 
 ### Example Usage
 
@@ -57,7 +57,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("c1a70ae6-9660-49b3-ac5e-1197368c38f9"),
+            ID: unifiedgosdk.Pointer("41170d8f-cd94-4800-803d-f8d5f41944b4"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -72,11 +72,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-28T06:56:13.288Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-28T21:43:19.077Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-24T19:57:11.716Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-25T12:07:27.917Z"),
         },
         ConnectionID: "<id>",
     })
@@ -218,7 +218,7 @@ func main() {
 
 ## PatchComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -262,7 +262,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("36ea7031-bbe1-4dbe-a18e-d99de0f5717e"),
+            ID: unifiedgosdk.Pointer("ee26acad-e3ec-476a-a040-a2c98ebce25f"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -277,11 +277,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-28T06:56:13.300Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-28T21:43:19.087Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-24T19:57:11.730Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-25T12:07:27.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -370,7 +370,7 @@ func main() {
 
 ## UpdateComputeInstance
 
-Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -414,7 +414,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("36ea7031-bbe1-4dbe-a18e-d99de0f5717e"),
+            ID: unifiedgosdk.Pointer("ee26acad-e3ec-476a-a040-a2c98ebce25f"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -429,11 +429,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-04-28T06:56:13.300Z"),
+            StartedAt: types.MustNewTimeFromString("2025-04-28T21:43:19.087Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-24T19:57:11.730Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-25T12:07:27.928Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

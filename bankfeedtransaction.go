@@ -31,7 +31,7 @@ func newBankfeedtransaction(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguratio
 }
 
 // CreateAccountingBankfeedtransaction - Create a bankfeedtransaction
-// Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedtransaction.
+// Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedtransaction.
 func (s *Bankfeedtransaction) CreateAccountingBankfeedtransaction(ctx context.Context, request operations.CreateAccountingBankfeedtransactionRequest, opts ...operations.Option) (*operations.CreateAccountingBankfeedtransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Bankfeedtransaction) ListAccountingBankfeedtransactions(ctx context.Con
 }
 
 // PatchAccountingBankfeedtransaction - Update a bankfeedtransaction
-// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Bankfeedtransaction) PatchAccountingBankfeedtransaction(ctx context.Context, request operations.PatchAccountingBankfeedtransactionRequest, opts ...operations.Option) (*operations.PatchAccountingBankfeedtransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Bankfeedtransaction) RemoveAccountingBankfeedtransaction(ctx context.Co
 }
 
 // UpdateAccountingBankfeedtransaction - Update a bankfeedtransaction
-// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+// Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Bankfeedtransaction) UpdateAccountingBankfeedtransaction(ctx context.Context, request operations.UpdateAccountingBankfeedtransactionRequest, opts ...operations.Option) (*operations.UpdateAccountingBankfeedtransactionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

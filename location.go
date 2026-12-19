@@ -31,7 +31,7 @@ func newLocation(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateCommerceLocation - Create a location
-// Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Returns the created CommerceLocation.
+// Creates a CommerceLocation. Provide the unified CommerceLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceLocation.
 func (s *Location) CreateCommerceLocation(ctx context.Context, request operations.CreateCommerceLocationRequest, opts ...operations.Option) (*operations.CreateCommerceLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Location) CreateCommerceLocation(ctx context.Context, request operation
 }
 
 // CreateHrisLocation - Create a location
-// Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Returns the created HrisLocation.
+// Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisLocation.
 func (s *Location) CreateHrisLocation(ctx context.Context, request operations.CreateHrisLocationRequest, opts ...operations.Option) (*operations.CreateHrisLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3161,7 +3161,7 @@ func (s *Location) ListHrisLocations(ctx context.Context, request operations.Lis
 }
 
 // PatchCommerceLocation - Update a location
-// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Location) PatchCommerceLocation(ctx context.Context, request operations.PatchCommerceLocationRequest, opts ...operations.Option) (*operations.PatchCommerceLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3376,7 +3376,7 @@ func (s *Location) PatchCommerceLocation(ctx context.Context, request operations
 }
 
 // PatchHrisLocation - Update a location
-// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Location) PatchHrisLocation(ctx context.Context, request operations.PatchHrisLocationRequest, opts ...operations.Option) (*operations.PatchHrisLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3965,7 +3965,7 @@ func (s *Location) RemoveHrisLocation(ctx context.Context, request operations.Re
 }
 
 // UpdateCommerceLocation - Update a location
-// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body.
+// Updates the CommerceLocation identified by `id`. Provide the unified CommerceLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Location) UpdateCommerceLocation(ctx context.Context, request operations.UpdateCommerceLocationRequest, opts ...operations.Option) (*operations.UpdateCommerceLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4180,7 +4180,7 @@ func (s *Location) UpdateCommerceLocation(ctx context.Context, request operation
 }
 
 // UpdateHrisLocation - Update a location
-// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Location) UpdateHrisLocation(ctx context.Context, request operations.UpdateHrisLocationRequest, opts ...operations.Option) (*operations.UpdateHrisLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

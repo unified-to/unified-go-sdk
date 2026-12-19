@@ -31,7 +31,7 @@ func newMemory(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateGenaiMemory - Create a memory
-// Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Returns the created GenaiMemory.
+// Creates a GenaiMemory. Provide the unified GenaiMemory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiMemory.
 func (s *Memory) CreateGenaiMemory(ctx context.Context, request operations.CreateGenaiMemoryRequest, opts ...operations.Option) (*operations.CreateGenaiMemoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Memory) ListGenaiMemories(ctx context.Context, request operations.ListG
 }
 
 // PatchGenaiMemory - Update a memory
-// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Memory) PatchGenaiMemory(ctx context.Context, request operations.PatchGenaiMemoryRequest, opts ...operations.Option) (*operations.PatchGenaiMemoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Memory) RemoveGenaiMemory(ctx context.Context, request operations.Remov
 }
 
 // UpdateGenaiMemory - Update a memory
-// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body.
+// Updates the GenaiMemory identified by `id`. Provide the unified GenaiMemory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Memory) UpdateGenaiMemory(ctx context.Context, request operations.UpdateGenaiMemoryRequest, opts ...operations.Option) (*operations.UpdateGenaiMemoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -12,7 +12,7 @@
 
 ## CreateDmsVehiclesale
 
-Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Returns the created DmsVehiclesale.
+Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehiclesale.
 
 ### Example Usage
 
@@ -57,7 +57,7 @@ func main() {
             },
             Finance: &shared.PropertyDmsVehiclesaleFinance{
                 FinancedAmount: unifiedgosdk.Pointer[float64](0.0),
-                FirstPaymentAt: types.MustNewTimeFromString("2022-08-23T22:28:52.667Z"),
+                FirstPaymentAt: types.MustNewTimeFromString("2022-08-24T07:06:53.858Z"),
                 InterestRate: unifiedgosdk.Pointer[float64](6.68),
                 LenderName: unifiedgosdk.Pointer("Mueller, Yundt and Murray Financial"),
                 PaymentAmount: unifiedgosdk.Pointer[float64](339.0),
@@ -65,7 +65,7 @@ func main() {
                 TermMonths: unifiedgosdk.Pointer[float64](72.0),
             },
             FinanceType: shared.FinanceTypeFinance.ToPointer(),
-            ID: unifiedgosdk.Pointer("c72a039d-a63a-4716-a700-c34d027a50a2"),
+            ID: unifiedgosdk.Pointer("949e21fd-e10a-4492-bdf1-91934485b681"),
             Metadata: []shared.DmsMetadata{},
             Number: unifiedgosdk.Pointer("D84591"),
             Products: []shared.DmsVehiclesaleProduct{
@@ -90,7 +90,7 @@ func main() {
                 },
             },
             RebateAmount: unifiedgosdk.Pointer[float64](500.0),
-            SoldAt: types.MustNewTimeFromString("2022-08-22T07:13:18.380Z"),
+            SoldAt: types.MustNewTimeFromString("2022-08-22T15:51:19.571Z"),
             Source: unifiedgosdk.Pointer("Website"),
             Status: shared.DmsVehiclesaleStatusSold.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -104,7 +104,7 @@ func main() {
             TotalAmount: unifiedgosdk.Pointer[float64](7891.0),
             TradeIns: []shared.DmsVehiclesaleTradein{},
             Type: shared.DmsVehiclesaleTypeRetail.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-02T18:41:07.956Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T13:04:01.165Z"),
             Vehicles: []shared.DmsVehiclesaleVehicle{},
         },
         ConnectionID: "<id>",
@@ -247,7 +247,7 @@ func main() {
 
 ## PatchDmsVehiclesale
 
-Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -292,7 +292,7 @@ func main() {
             },
             Finance: &shared.PropertyDmsVehiclesaleFinance{
                 FinancedAmount: unifiedgosdk.Pointer[float64](0.0),
-                FirstPaymentAt: types.MustNewTimeFromString("2022-08-23T22:28:52.676Z"),
+                FirstPaymentAt: types.MustNewTimeFromString("2022-08-24T07:06:53.866Z"),
                 InterestRate: unifiedgosdk.Pointer[float64](6.68),
                 LenderName: unifiedgosdk.Pointer("Mueller, Yundt and Murray Financial"),
                 PaymentAmount: unifiedgosdk.Pointer[float64](339.0),
@@ -300,7 +300,7 @@ func main() {
                 TermMonths: unifiedgosdk.Pointer[float64](72.0),
             },
             FinanceType: shared.FinanceTypeFinance.ToPointer(),
-            ID: unifiedgosdk.Pointer("a84dea0e-25a4-4e2c-9db4-338790f3f5c3"),
+            ID: unifiedgosdk.Pointer("f0f05e06-eda4-480c-8069-ee99d7f0fdd7"),
             Metadata: []shared.DmsMetadata{},
             Number: unifiedgosdk.Pointer("D84591"),
             Products: []shared.DmsVehiclesaleProduct{
@@ -325,7 +325,7 @@ func main() {
                 },
             },
             RebateAmount: unifiedgosdk.Pointer[float64](500.0),
-            SoldAt: types.MustNewTimeFromString("2022-08-22T07:13:18.389Z"),
+            SoldAt: types.MustNewTimeFromString("2022-08-22T15:51:19.579Z"),
             Source: unifiedgosdk.Pointer("Website"),
             Status: shared.DmsVehiclesaleStatusSold.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -339,7 +339,7 @@ func main() {
             TotalAmount: unifiedgosdk.Pointer[float64](7891.0),
             TradeIns: []shared.DmsVehiclesaleTradein{},
             Type: shared.DmsVehiclesaleTypeRetail.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-02T18:41:07.976Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T13:04:01.183Z"),
             Vehicles: []shared.DmsVehiclesaleVehicle{},
         },
         ConnectionID: "<id>",
@@ -374,7 +374,7 @@ func main() {
 
 ## UpdateDmsVehiclesale
 
-Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -419,7 +419,7 @@ func main() {
             },
             Finance: &shared.PropertyDmsVehiclesaleFinance{
                 FinancedAmount: unifiedgosdk.Pointer[float64](0.0),
-                FirstPaymentAt: types.MustNewTimeFromString("2022-08-23T22:28:52.676Z"),
+                FirstPaymentAt: types.MustNewTimeFromString("2022-08-24T07:06:53.866Z"),
                 InterestRate: unifiedgosdk.Pointer[float64](6.68),
                 LenderName: unifiedgosdk.Pointer("Mueller, Yundt and Murray Financial"),
                 PaymentAmount: unifiedgosdk.Pointer[float64](339.0),
@@ -427,7 +427,7 @@ func main() {
                 TermMonths: unifiedgosdk.Pointer[float64](72.0),
             },
             FinanceType: shared.FinanceTypeFinance.ToPointer(),
-            ID: unifiedgosdk.Pointer("a84dea0e-25a4-4e2c-9db4-338790f3f5c3"),
+            ID: unifiedgosdk.Pointer("f0f05e06-eda4-480c-8069-ee99d7f0fdd7"),
             Metadata: []shared.DmsMetadata{},
             Number: unifiedgosdk.Pointer("D84591"),
             Products: []shared.DmsVehiclesaleProduct{
@@ -452,7 +452,7 @@ func main() {
                 },
             },
             RebateAmount: unifiedgosdk.Pointer[float64](500.0),
-            SoldAt: types.MustNewTimeFromString("2022-08-22T07:13:18.389Z"),
+            SoldAt: types.MustNewTimeFromString("2022-08-22T15:51:19.579Z"),
             Source: unifiedgosdk.Pointer("Website"),
             Status: shared.DmsVehiclesaleStatusSold.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -466,7 +466,7 @@ func main() {
             TotalAmount: unifiedgosdk.Pointer[float64](7891.0),
             TradeIns: []shared.DmsVehiclesaleTradein{},
             Type: shared.DmsVehiclesaleTypeRetail.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-02T18:41:07.976Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-03T13:04:01.183Z"),
             Vehicles: []shared.DmsVehiclesaleVehicle{},
         },
         ConnectionID: "<id>",

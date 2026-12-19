@@ -14,7 +14,7 @@
 
 ## CreatePlmChange
 
-Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Returns the created PlmChange.
+Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmChange.
 
 ### Example Usage
 
@@ -43,14 +43,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("bcbdad86-1187-4089-b1e9-7ad3646f34a0"),
+            ID: unifiedgosdk.Pointer("052265f3-56a9-4aed-821a-3c73749872c4"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T13:01:01.260Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T12:41:00.589Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -302,7 +302,7 @@ func main() {
 
 ## PatchPlmChange
 
-Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -331,14 +331,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("b6b76413-6127-48a3-a886-2932af78b240"),
+            ID: unifiedgosdk.Pointer("2261195d-3d18-48b7-bc8a-a1db356a2e53"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T13:01:01.269Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T12:41:00.596Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -373,7 +373,7 @@ func main() {
 
 ## UpdatePlmChange
 
-Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -402,14 +402,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("b6b76413-6127-48a3-a886-2932af78b240"),
+            ID: unifiedgosdk.Pointer("2261195d-3d18-48b7-bc8a-a1db356a2e53"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T13:01:01.269Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T12:41:00.596Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",

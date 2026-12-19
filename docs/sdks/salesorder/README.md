@@ -13,7 +13,7 @@
 
 ## CreateAccountingSalesorder
 
-Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Returns the created AccountingSalesorder.
+Creates a AccountingSalesorder. Provide the unified AccountingSalesorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingSalesorder.
 
 ### Example Usage
 
@@ -50,13 +50,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T22:45:48.160Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-09T04:47:42.690Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("85d295b2-80a9-4876-964d-fdcebc81fc7f"),
+            ID: unifiedgosdk.Pointer("eab6bf68-d694-4b53-8ed8-2570a3ccfcc0"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -79,7 +79,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T22:45:48.160Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-09T04:47:42.690Z"),
         },
         ConnectionID: "<id>",
     })
@@ -221,7 +221,7 @@ func main() {
 
 ## PatchAccountingSalesorder
 
-Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -258,13 +258,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T22:45:48.169Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-09T04:47:42.696Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("4d09014e-7f30-4f48-aaf5-f9ef7ba653b5"),
+            ID: unifiedgosdk.Pointer("44d50acf-e69c-4b21-bccf-934047ded0b5"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -287,7 +287,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T22:45:48.169Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-09T04:47:42.696Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -376,7 +376,7 @@ func main() {
 
 ## UpdateAccountingSalesorder
 
-Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body.
+Updates the AccountingSalesorder identified by `id`. Provide the unified AccountingSalesorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -413,13 +413,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-08T22:45:48.169Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-09T04:47:42.696Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("4d09014e-7f30-4f48-aaf5-f9ef7ba653b5"),
+            ID: unifiedgosdk.Pointer("44d50acf-e69c-4b21-bccf-934047ded0b5"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -442,7 +442,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-08T22:45:48.169Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-09T04:47:42.696Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

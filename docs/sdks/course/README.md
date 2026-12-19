@@ -13,7 +13,7 @@
 
 ## CreateLmsCourse
 
-Creates a LmsCourse. Provide the unified LmsCourse fields in the request body; they are mapped to the provider's API. Returns the created LmsCourse.
+Creates a LmsCourse. Provide the unified LmsCourse fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsCourse.
 
 ### Example Usage
 
@@ -47,7 +47,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("e9945466-fd97-4525-ae8e-29ca37601e8b"),
+            ID: unifiedgosdk.Pointer("848166d7-2836-4d0a-8ccd-f41865b19dbc"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -74,14 +74,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T22:47:24.865Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T23:17:21.085Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T17:27:08.294Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T19:31:48.038Z"),
         },
         ConnectionID: "<id>",
     })
@@ -223,7 +223,7 @@ func main() {
 
 ## PatchLmsCourse
 
-Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body.
+Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -257,7 +257,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("18e92dd4-1165-4133-8caa-1ab750ba3fcb"),
+            ID: unifiedgosdk.Pointer("b7e8623c-7a1d-4973-808d-e059229f3acb"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -284,14 +284,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T22:47:24.865Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T23:17:21.086Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T17:27:08.295Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T19:31:48.039Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -380,7 +380,7 @@ func main() {
 
 ## UpdateLmsCourse
 
-Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body.
+Updates the LmsCourse identified by `id`. Provide the unified LmsCourse fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -414,7 +414,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("18e92dd4-1165-4133-8caa-1ab750ba3fcb"),
+            ID: unifiedgosdk.Pointer("b7e8623c-7a1d-4973-808d-e059229f3acb"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -441,14 +441,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-06T22:47:24.865Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-06T23:17:21.086Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-14T17:27:08.295Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-14T19:31:48.039Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

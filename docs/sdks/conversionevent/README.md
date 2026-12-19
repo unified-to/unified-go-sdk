@@ -8,7 +8,7 @@
 
 ## CreateAdsConversionevent
 
-Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversionevent.
 
 ### Example Usage
 
@@ -44,7 +44,7 @@ func main() {
                 "Giuseppe71@gmail.com",
             },
             EventIdentifier: unifiedgosdk.Pointer("43af85e4-db0e-4351-968f-8df92f480f7e"),
-            ID: unifiedgosdk.Pointer("7cc21ac3-02f7-4b38-8e7e-1a40dd7df936"),
+            ID: unifiedgosdk.Pointer("48bf6b0f-9ee1-4d95-8f53-7f702044719e"),
             Items: []shared.AdsConversioneventItem{
                 shared.AdsConversioneventItem{
                     Identifier: "uVc1e9Ay",
@@ -58,7 +58,7 @@ func main() {
             Source: shared.SourceWebsite.ToPointer(),
             SourceURL: unifiedgosdk.Pointer("https://circular-mixture.name/"),
             Type: shared.AdsConversioneventTypeConversion.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-16T02:53:04.894Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-16T14:26:33.867Z"),
             UserAgent: unifiedgosdk.Pointer("Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)"),
             ValueAmount: unifiedgosdk.Pointer[float64](23.588218060322106),
         },

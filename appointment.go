@@ -31,7 +31,7 @@ func newAppointment(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks
 }
 
 // CreateDmsAppointment - Create an appointment
-// Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Returns the created DmsAppointment.
+// Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsAppointment.
 func (s *Appointment) CreateDmsAppointment(ctx context.Context, request operations.CreateDmsAppointmentRequest, opts ...operations.Option) (*operations.CreateDmsAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Appointment) CreateDmsAppointment(ctx context.Context, request operatio
 }
 
 // CreateHealthcareAppointment - Create an appointment
-// Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Returns the created HealthcareAppointment.
+// Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareAppointment.
 func (s *Appointment) CreateHealthcareAppointment(ctx context.Context, request operations.CreateHealthcareAppointmentRequest, opts ...operations.Option) (*operations.CreateHealthcareAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1705,7 +1705,7 @@ func (s *Appointment) ListHealthcareAppointments(ctx context.Context, request op
 }
 
 // PatchDmsAppointment - Update an appointment
-// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Appointment) PatchDmsAppointment(ctx context.Context, request operations.PatchDmsAppointmentRequest, opts ...operations.Option) (*operations.PatchDmsAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1920,7 +1920,7 @@ func (s *Appointment) PatchDmsAppointment(ctx context.Context, request operation
 }
 
 // PatchHealthcareAppointment - Update an appointment
-// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Appointment) PatchHealthcareAppointment(ctx context.Context, request operations.PatchHealthcareAppointmentRequest, opts ...operations.Option) (*operations.PatchHealthcareAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2509,7 +2509,7 @@ func (s *Appointment) RemoveHealthcareAppointment(ctx context.Context, request o
 }
 
 // UpdateDmsAppointment - Update an appointment
-// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Appointment) UpdateDmsAppointment(ctx context.Context, request operations.UpdateDmsAppointmentRequest, opts ...operations.Option) (*operations.UpdateDmsAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2724,7 +2724,7 @@ func (s *Appointment) UpdateDmsAppointment(ctx context.Context, request operatio
 }
 
 // UpdateHealthcareAppointment - Update an appointment
-// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Appointment) UpdateHealthcareAppointment(ctx context.Context, request operations.UpdateHealthcareAppointmentRequest, opts ...operations.Option) (*operations.UpdateHealthcareAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

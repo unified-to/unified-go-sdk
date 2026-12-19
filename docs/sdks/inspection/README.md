@@ -12,7 +12,7 @@
 
 ## CreateQmsInspection
 
-Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
 
 ### Example Usage
 
@@ -69,8 +69,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("f925aa57-d9c7-4d03-991e-caa46ada4075"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T13:00:39.555Z"),
+            ID: unifiedgosdk.Pointer("962e18bc-e74e-49e9-b7e2-bb7343e2b185"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T15:59:17.423Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -85,7 +85,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-08T22:43:11.091Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-09T21:04:13.198Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -228,7 +228,7 @@ func main() {
 
 ## PatchQmsInspection
 
-Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -285,8 +285,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("1f6d70b7-7dde-4100-81f1-bc96fe2a3471"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T13:00:39.556Z"),
+            ID: unifiedgosdk.Pointer("c2a03d98-2bee-41aa-8b68-633d4966e944"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T15:59:17.424Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -301,7 +301,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-08T22:43:11.102Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-09T21:04:13.206Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -336,7 +336,7 @@ func main() {
 
 ## UpdateQmsInspection
 
-Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -393,8 +393,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("1f6d70b7-7dde-4100-81f1-bc96fe2a3471"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T13:00:39.556Z"),
+            ID: unifiedgosdk.Pointer("c2a03d98-2bee-41aa-8b68-633d4966e944"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T15:59:17.424Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -409,7 +409,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-08T22:43:11.102Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-09T21:04:13.206Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",

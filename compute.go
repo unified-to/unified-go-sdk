@@ -31,7 +31,7 @@ func newCompute(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateComputeDeployment - Create a deployment
-// Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Returns the created ComputeDeployment.
+// Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDeployment.
 func (s *Compute) CreateComputeDeployment(ctx context.Context, request operations.CreateComputeDeploymentRequest, opts ...operations.Option) (*operations.CreateComputeDeploymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Compute) CreateComputeDeployment(ctx context.Context, request operation
 }
 
 // CreateComputeDomain - Create a domain
-// Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Returns the created ComputeDomain.
+// Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDomain.
 func (s *Compute) CreateComputeDomain(ctx context.Context, request operations.CreateComputeDomainRequest, opts ...operations.Option) (*operations.CreateComputeDomainResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Compute) CreateComputeDomain(ctx context.Context, request operations.Cr
 }
 
 // CreateComputeEnvvar - Create an envvar
-// Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+// Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
 func (s *Compute) CreateComputeEnvvar(ctx context.Context, request operations.CreateComputeEnvvarRequest, opts ...operations.Option) (*operations.CreateComputeEnvvarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Compute) CreateComputeEnvvar(ctx context.Context, request operations.Cr
 }
 
 // CreateComputeInstance - Create an instance
-// Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Returns the created ComputeInstance.
+// Creates a ComputeInstance. Provide the unified ComputeInstance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeInstance.
 func (s *Compute) CreateComputeInstance(ctx context.Context, request operations.CreateComputeInstanceRequest, opts ...operations.Option) (*operations.CreateComputeInstanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Compute) CreateComputeInstance(ctx context.Context, request operations.
 }
 
 // CreateComputeKey - Create a key
-// Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+// Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
 func (s *Compute) CreateComputeKey(ctx context.Context, request operations.CreateComputeKeyRequest, opts ...operations.Option) (*operations.CreateComputeKeyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Compute) CreateComputeKey(ctx context.Context, request operations.Creat
 }
 
 // CreateComputeService - Create a service
-// Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Returns the created ComputeService.
+// Creates a ComputeService. Provide the unified ComputeService fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeService.
 func (s *Compute) CreateComputeService(ctx context.Context, request operations.CreateComputeServiceRequest, opts ...operations.Option) (*operations.CreateComputeServiceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Compute) CreateComputeService(ctx context.Context, request operations.C
 }
 
 // CreateComputeSnapshot - Create a snapshot
-// Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Returns the created ComputeSnapshot.
+// Creates a ComputeSnapshot. Provide the unified ComputeSnapshot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeSnapshot.
 func (s *Compute) CreateComputeSnapshot(ctx context.Context, request operations.CreateComputeSnapshotRequest, opts ...operations.Option) (*operations.CreateComputeSnapshotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1536,7 +1536,7 @@ func (s *Compute) CreateComputeSnapshot(ctx context.Context, request operations.
 }
 
 // CreateComputeTemplate - Create a template
-// Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Returns the created ComputeTemplate.
+// Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeTemplate.
 func (s *Compute) CreateComputeTemplate(ctx context.Context, request operations.CreateComputeTemplateRequest, opts ...operations.Option) (*operations.CreateComputeTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1751,7 +1751,7 @@ func (s *Compute) CreateComputeTemplate(ctx context.Context, request operations.
 }
 
 // CreateComputeVolume - Create a volume
-// Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Returns the created ComputeVolume.
+// Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeVolume.
 func (s *Compute) CreateComputeVolume(ctx context.Context, request operations.CreateComputeVolumeRequest, opts ...operations.Option) (*operations.CreateComputeVolumeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6750,7 +6750,7 @@ func (s *Compute) ListComputeVolumes(ctx context.Context, request operations.Lis
 }
 
 // PatchComputeDeployment - Update a deployment
-// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeDeployment(ctx context.Context, request operations.PatchComputeDeploymentRequest, opts ...operations.Option) (*operations.PatchComputeDeploymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6965,7 +6965,7 @@ func (s *Compute) PatchComputeDeployment(ctx context.Context, request operations
 }
 
 // PatchComputeDomain - Update a domain
-// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeDomain(ctx context.Context, request operations.PatchComputeDomainRequest, opts ...operations.Option) (*operations.PatchComputeDomainResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7180,7 +7180,7 @@ func (s *Compute) PatchComputeDomain(ctx context.Context, request operations.Pat
 }
 
 // PatchComputeEnvvar - Update an envvar
-// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeEnvvar(ctx context.Context, request operations.PatchComputeEnvvarRequest, opts ...operations.Option) (*operations.PatchComputeEnvvarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7395,7 +7395,7 @@ func (s *Compute) PatchComputeEnvvar(ctx context.Context, request operations.Pat
 }
 
 // PatchComputeInstance - Update an instance
-// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeInstance(ctx context.Context, request operations.PatchComputeInstanceRequest, opts ...operations.Option) (*operations.PatchComputeInstanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7610,7 +7610,7 @@ func (s *Compute) PatchComputeInstance(ctx context.Context, request operations.P
 }
 
 // PatchComputeKey - Update a key
-// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeKey(ctx context.Context, request operations.PatchComputeKeyRequest, opts ...operations.Option) (*operations.PatchComputeKeyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7825,7 +7825,7 @@ func (s *Compute) PatchComputeKey(ctx context.Context, request operations.PatchC
 }
 
 // PatchComputeService - Update a service
-// Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+// Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeService(ctx context.Context, request operations.PatchComputeServiceRequest, opts ...operations.Option) (*operations.PatchComputeServiceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8040,7 +8040,7 @@ func (s *Compute) PatchComputeService(ctx context.Context, request operations.Pa
 }
 
 // PatchComputeSnapshot - Update a snapshot
-// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeSnapshot(ctx context.Context, request operations.PatchComputeSnapshotRequest, opts ...operations.Option) (*operations.PatchComputeSnapshotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8255,7 +8255,7 @@ func (s *Compute) PatchComputeSnapshot(ctx context.Context, request operations.P
 }
 
 // PatchComputeTemplate - Update a template
-// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeTemplate(ctx context.Context, request operations.PatchComputeTemplateRequest, opts ...operations.Option) (*operations.PatchComputeTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8470,7 +8470,7 @@ func (s *Compute) PatchComputeTemplate(ctx context.Context, request operations.P
 }
 
 // PatchComputeVolume - Update a volume
-// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) PatchComputeVolume(ctx context.Context, request operations.PatchComputeVolumeRequest, opts ...operations.Option) (*operations.PatchComputeVolumeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10368,7 +10368,7 @@ func (s *Compute) RemoveComputeVolume(ctx context.Context, request operations.Re
 }
 
 // UpdateComputeDeployment - Update a deployment
-// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeDeployment(ctx context.Context, request operations.UpdateComputeDeploymentRequest, opts ...operations.Option) (*operations.UpdateComputeDeploymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10583,7 +10583,7 @@ func (s *Compute) UpdateComputeDeployment(ctx context.Context, request operation
 }
 
 // UpdateComputeDomain - Update a domain
-// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeDomain(ctx context.Context, request operations.UpdateComputeDomainRequest, opts ...operations.Option) (*operations.UpdateComputeDomainResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10798,7 +10798,7 @@ func (s *Compute) UpdateComputeDomain(ctx context.Context, request operations.Up
 }
 
 // UpdateComputeEnvvar - Update an envvar
-// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeEnvvar(ctx context.Context, request operations.UpdateComputeEnvvarRequest, opts ...operations.Option) (*operations.UpdateComputeEnvvarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11013,7 +11013,7 @@ func (s *Compute) UpdateComputeEnvvar(ctx context.Context, request operations.Up
 }
 
 // UpdateComputeInstance - Update an instance
-// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body.
+// Updates the ComputeInstance identified by `id`. Provide the unified ComputeInstance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeInstance(ctx context.Context, request operations.UpdateComputeInstanceRequest, opts ...operations.Option) (*operations.UpdateComputeInstanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11228,7 +11228,7 @@ func (s *Compute) UpdateComputeInstance(ctx context.Context, request operations.
 }
 
 // UpdateComputeKey - Update a key
-// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeKey(ctx context.Context, request operations.UpdateComputeKeyRequest, opts ...operations.Option) (*operations.UpdateComputeKeyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11443,7 +11443,7 @@ func (s *Compute) UpdateComputeKey(ctx context.Context, request operations.Updat
 }
 
 // UpdateComputeService - Update a service
-// Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body.
+// Updates the ComputeService identified by `id`. Provide the unified ComputeService fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeService(ctx context.Context, request operations.UpdateComputeServiceRequest, opts ...operations.Option) (*operations.UpdateComputeServiceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11658,7 +11658,7 @@ func (s *Compute) UpdateComputeService(ctx context.Context, request operations.U
 }
 
 // UpdateComputeSnapshot - Update a snapshot
-// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body.
+// Updates the ComputeSnapshot identified by `id`. Provide the unified ComputeSnapshot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeSnapshot(ctx context.Context, request operations.UpdateComputeSnapshotRequest, opts ...operations.Option) (*operations.UpdateComputeSnapshotResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11873,7 +11873,7 @@ func (s *Compute) UpdateComputeSnapshot(ctx context.Context, request operations.
 }
 
 // UpdateComputeTemplate - Update a template
-// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeTemplate(ctx context.Context, request operations.UpdateComputeTemplateRequest, opts ...operations.Option) (*operations.UpdateComputeTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12088,7 +12088,7 @@ func (s *Compute) UpdateComputeTemplate(ctx context.Context, request operations.
 }
 
 // UpdateComputeVolume - Update a volume
-// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Compute) UpdateComputeVolume(ctx context.Context, request operations.UpdateComputeVolumeRequest, opts ...operations.Option) (*operations.UpdateComputeVolumeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

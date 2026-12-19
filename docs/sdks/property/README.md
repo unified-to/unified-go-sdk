@@ -92,7 +92,7 @@
 
 ## CreateAnalyticsProperty
 
-Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsProperty.
+Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsProperty.
 
 ### Example Usage
 
@@ -120,10 +120,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("a29e3a93-3b97-45ce-912d-5e9f2e35aab7"),
+            ID: unifiedgosdk.Pointer("735c2063-c98c-4970-8534-712c1550cbb5"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:10:16.880Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:17:19.664Z"),
         },
         ConnectionID: "<id>",
     })
@@ -156,7 +156,7 @@ func main() {
 
 ## CreatePropertyBuilding
 
-Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyBuilding.
 
 ### Example Usage
 
@@ -199,7 +199,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("d721418d-c778-4655-a8f6-b495505fbb63"),
+            ID: unifiedgosdk.Pointer("39c88194-6598-47d2-9f56-14f8c9ac031a"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -217,7 +217,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-02T22:16:21.305Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-03T21:08:23.807Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -251,7 +251,7 @@ func main() {
 
 ## CreatePropertyCharge
 
-Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyCharge.
 
 ### Example Usage
 
@@ -281,14 +281,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("27159435-ec8d-4cbf-bebc-2508f0aaa83e"),
+            ID: unifiedgosdk.Pointer("fb41ed11-1a8a-43b5-8017-acbbf492be99"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T20:26:11.405Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-08T01:41:27.426Z"),
         },
         ConnectionID: "<id>",
     })
@@ -321,7 +321,7 @@ func main() {
 
 ## CreatePropertyConversation
 
-Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
 
 ### Example Usage
 
@@ -349,13 +349,13 @@ func main() {
         PropertyConversation: shared.PropertyConversation{
             CreatedAt: types.MustNewTimeFromString("2022-06-20T00:02:46.530Z"),
             GuestName: unifiedgosdk.Pointer("Maida Funk"),
-            ID: unifiedgosdk.Pointer("82059d15-84d7-436c-a86b-6c38c4d51453"),
+            ID: unifiedgosdk.Pointer("a836e1f8-7cf9-4e30-9a38-0be381fd83be"),
             IsUnread: unifiedgosdk.Pointer(false),
             Messages: []shared.PropertyMessage{
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2025-05-24T06:44:13.819Z"),
-                    ID: unifiedgosdk.Pointer("e8eff439-fd71-4413-af67-d383ee3fbebe"),
+                    CreatedAt: types.MustNewTimeFromString("2025-05-24T22:32:20.172Z"),
+                    ID: unifiedgosdk.Pointer("6aa4f459-3129-4fb5-a542-14dc0ade3cc8"),
                     IsAutomatic: unifiedgosdk.Pointer(false),
                     Message: unifiedgosdk.Pointer("Sophismata admitto colo."),
                     SenderName: unifiedgosdk.Pointer("Maida Funk"),
@@ -363,8 +363,8 @@ func main() {
                 },
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2026-06-18T04:06:23.503Z"),
-                    ID: unifiedgosdk.Pointer("27248702-c486-4adb-8a0e-d3554dbee254"),
+                    CreatedAt: types.MustNewTimeFromString("2026-06-19T01:40:12.288Z"),
+                    ID: unifiedgosdk.Pointer("8e692320-397a-4684-83a6-8eaa0d8a325a"),
                     Message: unifiedgosdk.Pointer("Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor."),
                     SenderName: unifiedgosdk.Pointer("Alysson Sanford"),
                     SenderType: shared.SenderTypeHost.ToPointer(),
@@ -372,7 +372,7 @@ func main() {
             },
             Metadata: []shared.PropertyMetadata{},
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-18T04:06:23.503Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-19T01:40:12.288Z"),
         },
         ConnectionID: "<id>",
     })
@@ -405,7 +405,7 @@ func main() {
 
 ## CreatePropertyGuest
 
-Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
 
 ### Example Usage
 
@@ -448,7 +448,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("8a88679a-322a-456d-baed-5b9f4524841d"),
+            ID: unifiedgosdk.Pointer("b1119402-82ab-45a6-8684-2896f4a74dbd"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -462,7 +462,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-08T15:16:50.010Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-09T09:09:56.041Z"),
         },
         ConnectionID: "<id>",
     })
@@ -495,7 +495,7 @@ func main() {
 
 ## CreatePropertyLease
 
-Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
 
 ### Example Usage
 
@@ -525,7 +525,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("b363925d-72a5-4258-9e64-1912716369c1"),
+            ID: unifiedgosdk.Pointer("b2365acc-5ab7-445e-902a-0c1de14b50a5"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -533,7 +533,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-26T11:23:05.181Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T15:35:39.221Z"),
         },
         ConnectionID: "<id>",
     })
@@ -566,7 +566,7 @@ func main() {
 
 ## CreatePropertyListing
 
-Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Returns the created PropertyListing.
+Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyListing.
 
 ### Example Usage
 
@@ -623,7 +623,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("605ae016-c3a3-4fa2-8cf5-c871977598f6"),
+            ID: unifiedgosdk.Pointer("fe81d423-144f-42f8-94a3-7c6afcb3dc37"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -640,7 +640,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-24T14:25:58.610Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-25T14:05:23.145Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -674,7 +674,7 @@ func main() {
 
 ## CreatePropertyPayment
 
-Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyPayment.
 
 ### Example Usage
 
@@ -702,14 +702,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("d2378f55-4b3a-4699-b9bd-0b741f6c14e1"),
+            ID: unifiedgosdk.Pointer("cc8418d9-2437-4360-ad7e-fe2935707ea1"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-23T11:28:26.447Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-23T14:27:09.880Z"),
         },
         ConnectionID: "<id>",
     })
@@ -742,7 +742,7 @@ func main() {
 
 ## CreatePropertyProspect
 
-Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
 
 ### Example Usage
 
@@ -778,7 +778,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8ab312aa-d246-4ed3-a00a-5084859a51e4"),
+            ID: unifiedgosdk.Pointer("049b34bd-27cb-4346-b4e9-643ea2ca6b70"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -791,7 +791,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-12T19:03:40.058Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-13T18:56:40.574Z"),
         },
         ConnectionID: "<id>",
     })
@@ -824,7 +824,7 @@ func main() {
 
 ## CreatePropertyQuote
 
-Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Returns the created PropertyQuote.
+Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyQuote.
 
 ### Example Usage
 
@@ -855,9 +855,9 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-12-18T19:14:11.415Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DepositAmount: unifiedgosdk.Pointer[float64](594.54),
-            EndAt: types.MustNewTimeFromString("2027-01-01"),
+            EndAt: types.MustNewTimeFromString("2027-01-02"),
             Guests: unifiedgosdk.Pointer[float64](2.0),
-            ID: unifiedgosdk.Pointer("9bd87c6f-ebca-41fe-83b4-6dac8ae80a5f"),
+            ID: unifiedgosdk.Pointer("e39358a2-1c0c-4921-bdaf-407401265ac3"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1665.0),
@@ -879,7 +879,7 @@ func main() {
                     Type: shared.PropertyLineitemTypeTax.ToPointer(),
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-12-23"),
+            StartAt: types.MustNewTimeFromString("2026-12-24"),
             TotalAmount: unifiedgosdk.Pointer[float64](1981.8),
         },
         ConnectionID: "<id>",
@@ -913,7 +913,7 @@ func main() {
 
 ## CreatePropertyReservation
 
-Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Returns the created PropertyReservation.
+Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyReservation.
 
 ### Example Usage
 
@@ -950,7 +950,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("910bd203-5d4e-49da-955e-95dfbfdb2a85"),
+            ID: unifiedgosdk.Pointer("9507cb24-b636-409e-aef0-1901fc34e972"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -987,7 +987,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T12:10:17.155Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T14:40:44.662Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -1021,7 +1021,7 @@ func main() {
 
 ## CreatePropertyResident
 
-Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyResident.
 
 ### Example Usage
 
@@ -1057,7 +1057,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("72934e24-94a0-4083-9c8b-30243e60cd5e"),
+            ID: unifiedgosdk.Pointer("d601c741-0575-4f98-b0aa-7bb740d03abb"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -1071,7 +1071,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-31T12:29:37.274Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-31T18:03:59.418Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1104,7 +1104,7 @@ func main() {
 
 ## CreatePropertyUnit
 
-Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
 
 ### Example Usage
 
@@ -1141,7 +1141,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("08e94d97-83c9-4261-a00d-7e38d103fc8c"),
+            ID: unifiedgosdk.Pointer("e00836f0-2399-456a-8a56-d96b138aa30a"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -1149,7 +1149,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-22T17:00:09.964Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-23T13:46:28.368Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1182,7 +1182,7 @@ func main() {
 
 ## CreatePropertyWorkorder
 
-Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
 
 ### Example Usage
 
@@ -1209,20 +1209,20 @@ func main() {
     res, err := s.Property.CreatePropertyWorkorder(ctx, operations.CreatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T23:57:12.391Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-15T06:20:52.557Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("9698bf8e-834e-4af7-8898-70bbed9f1b6e"),
+            ID: unifiedgosdk.Pointer("2ebafa37-6e70-42bb-82d7-f6a86512874d"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T18:42:44.877Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T21:22:55.866Z"),
         },
         ConnectionID: "<id>",
     })
@@ -3053,7 +3053,7 @@ func main() {
 
 ## PatchAnalyticsProperty
 
-Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3081,10 +3081,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("2dfc38c0-da96-44d9-8ac5-ec4d6e963473"),
+            ID: unifiedgosdk.Pointer("04b8e555-1778-4475-b8bb-66398c3b6b71"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:10:16.880Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:17:19.664Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3118,7 +3118,7 @@ func main() {
 
 ## PatchPropertyBuilding
 
-Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3161,7 +3161,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("2d9ac759-4b35-4eb3-a83b-5a48b2926a28"),
+            ID: unifiedgosdk.Pointer("1aef16b7-ce69-41bf-a964-e21649045f00"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -3179,7 +3179,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-02T22:16:21.317Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-03T21:08:23.816Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -3214,7 +3214,7 @@ func main() {
 
 ## PatchPropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3244,14 +3244,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("61419811-d586-444e-8100-0b29fda4d8d5"),
+            ID: unifiedgosdk.Pointer("ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T20:26:11.406Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-08T01:41:27.428Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3285,7 +3285,7 @@ func main() {
 
 ## PatchPropertyGuest
 
-Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3328,7 +3328,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("f4b8bc25-8d9e-4410-8f18-196d32128b07"),
+            ID: unifiedgosdk.Pointer("37aab846-a60c-4996-8f87-f7f6e3682d47"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -3342,7 +3342,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-08T15:16:50.019Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-09T09:09:56.048Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3376,7 +3376,7 @@ func main() {
 
 ## PatchPropertyLease
 
-Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3406,7 +3406,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("31401b09-d7bb-444d-aa58-ae4e776e8f73"),
+            ID: unifiedgosdk.Pointer("080e1667-c165-43eb-85c8-1b1d682928ca"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -3414,7 +3414,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-26T11:23:05.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T15:35:39.223Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3448,7 +3448,7 @@ func main() {
 
 ## PatchPropertyListing
 
-Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3505,7 +3505,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("6a0216b3-4344-4b26-899b-0071c81e3bfe"),
+            ID: unifiedgosdk.Pointer("04dc2688-09ad-4305-a505-920a9d785f4e"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -3522,7 +3522,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-24T14:25:58.626Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-25T14:05:23.168Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -3557,7 +3557,7 @@ func main() {
 
 ## PatchPropertyPayment
 
-Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3585,14 +3585,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("660d953b-db7c-4bd9-9799-89a5dbfe00bd"),
+            ID: unifiedgosdk.Pointer("926ade1a-e9e4-4b8c-a754-90463177733d"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-23T11:28:26.448Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-23T14:27:09.880Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3626,7 +3626,7 @@ func main() {
 
 ## PatchPropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3662,7 +3662,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("54a3c5d0-968e-4831-a85d-f664041b8b00"),
+            ID: unifiedgosdk.Pointer("9e7033d7-de99-4f19-9fde-242dcfcc55b0"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -3675,7 +3675,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-12T19:03:40.067Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-13T18:56:40.581Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3709,7 +3709,7 @@ func main() {
 
 ## PatchPropertyReservation
 
-Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3746,7 +3746,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("9889a11a-6301-43c4-9f65-985e43fdb21b"),
+            ID: unifiedgosdk.Pointer("cc9441f9-3f62-4d55-ba5e-b4e243031936"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -3783,7 +3783,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T12:10:17.157Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T14:40:44.664Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -3818,7 +3818,7 @@ func main() {
 
 ## PatchPropertyResident
 
-Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3854,7 +3854,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("7ec14b44-0816-4233-9e8b-2ae14abfc544"),
+            ID: unifiedgosdk.Pointer("2b115fc6-a9b4-4b9a-a03e-1620c20ebfdd"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -3868,7 +3868,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-31T12:29:37.277Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-31T18:03:59.421Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3902,7 +3902,7 @@ func main() {
 
 ## PatchPropertyReview
 
-Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -3960,13 +3960,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("9fae6051-8f70-4262-8ece-6fe4e956d83b"),
+            ID: unifiedgosdk.Pointer("0547f01e-13de-4cf8-b2c3-b0b8079daea3"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-30T21:56:01.606Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-31T18:01:19.959Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4000,7 +4000,7 @@ func main() {
 
 ## PatchPropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4037,7 +4037,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("b5cd2e81-74d7-46bb-a769-cdcef4418221"),
+            ID: unifiedgosdk.Pointer("a4d466bd-74d2-418e-a5f3-e99d0eddf637"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -4045,7 +4045,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-22T17:00:09.973Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-23T13:46:28.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4079,7 +4079,7 @@ func main() {
 
 ## PatchPropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4106,20 +4106,20 @@ func main() {
     res, err := s.Property.PatchPropertyWorkorder(ctx, operations.PatchPropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T23:57:12.393Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-15T06:20:52.559Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("c37eb549-e127-4ee3-9d46-1589eb8a878c"),
+            ID: unifiedgosdk.Pointer("df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T18:42:44.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T21:22:55.866Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4813,7 +4813,7 @@ func main() {
 
 ## UpdateAnalyticsProperty
 
-Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4841,10 +4841,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("2dfc38c0-da96-44d9-8ac5-ec4d6e963473"),
+            ID: unifiedgosdk.Pointer("04b8e555-1778-4475-b8bb-66398c3b6b71"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:10:16.880Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:17:19.664Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4878,7 +4878,7 @@ func main() {
 
 ## UpdatePropertyBuilding
 
-Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -4921,7 +4921,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("2d9ac759-4b35-4eb3-a83b-5a48b2926a28"),
+            ID: unifiedgosdk.Pointer("1aef16b7-ce69-41bf-a964-e21649045f00"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -4939,7 +4939,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-02T22:16:21.317Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-03T21:08:23.816Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -4974,7 +4974,7 @@ func main() {
 
 ## UpdatePropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5004,14 +5004,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("61419811-d586-444e-8100-0b29fda4d8d5"),
+            ID: unifiedgosdk.Pointer("ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T20:26:11.406Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-08T01:41:27.428Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5045,7 +5045,7 @@ func main() {
 
 ## UpdatePropertyGuest
 
-Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5088,7 +5088,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("f4b8bc25-8d9e-4410-8f18-196d32128b07"),
+            ID: unifiedgosdk.Pointer("37aab846-a60c-4996-8f87-f7f6e3682d47"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -5102,7 +5102,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-08T15:16:50.019Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-09T09:09:56.048Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5136,7 +5136,7 @@ func main() {
 
 ## UpdatePropertyLease
 
-Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5166,7 +5166,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("31401b09-d7bb-444d-aa58-ae4e776e8f73"),
+            ID: unifiedgosdk.Pointer("080e1667-c165-43eb-85c8-1b1d682928ca"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -5174,7 +5174,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-26T11:23:05.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-26T15:35:39.223Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5208,7 +5208,7 @@ func main() {
 
 ## UpdatePropertyListing
 
-Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5265,7 +5265,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("6a0216b3-4344-4b26-899b-0071c81e3bfe"),
+            ID: unifiedgosdk.Pointer("04dc2688-09ad-4305-a505-920a9d785f4e"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -5282,7 +5282,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-24T14:25:58.626Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-25T14:05:23.168Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -5317,7 +5317,7 @@ func main() {
 
 ## UpdatePropertyPayment
 
-Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5345,14 +5345,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("660d953b-db7c-4bd9-9799-89a5dbfe00bd"),
+            ID: unifiedgosdk.Pointer("926ade1a-e9e4-4b8c-a754-90463177733d"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-23T11:28:26.448Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-23T14:27:09.880Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5386,7 +5386,7 @@ func main() {
 
 ## UpdatePropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5422,7 +5422,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("54a3c5d0-968e-4831-a85d-f664041b8b00"),
+            ID: unifiedgosdk.Pointer("9e7033d7-de99-4f19-9fde-242dcfcc55b0"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -5435,7 +5435,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-12T19:03:40.067Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-13T18:56:40.581Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5469,7 +5469,7 @@ func main() {
 
 ## UpdatePropertyReservation
 
-Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5506,7 +5506,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("9889a11a-6301-43c4-9f65-985e43fdb21b"),
+            ID: unifiedgosdk.Pointer("cc9441f9-3f62-4d55-ba5e-b4e243031936"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -5543,7 +5543,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T12:10:17.157Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T14:40:44.664Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -5578,7 +5578,7 @@ func main() {
 
 ## UpdatePropertyResident
 
-Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5614,7 +5614,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("7ec14b44-0816-4233-9e8b-2ae14abfc544"),
+            ID: unifiedgosdk.Pointer("2b115fc6-a9b4-4b9a-a03e-1620c20ebfdd"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -5628,7 +5628,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-31T12:29:37.277Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-31T18:03:59.421Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5662,7 +5662,7 @@ func main() {
 
 ## UpdatePropertyReview
 
-Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5720,13 +5720,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("9fae6051-8f70-4262-8ece-6fe4e956d83b"),
+            ID: unifiedgosdk.Pointer("0547f01e-13de-4cf8-b2c3-b0b8079daea3"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-30T21:56:01.606Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-31T18:01:19.959Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5760,7 +5760,7 @@ func main() {
 
 ## UpdatePropertyUnit
 
-Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5797,7 +5797,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("b5cd2e81-74d7-46bb-a769-cdcef4418221"),
+            ID: unifiedgosdk.Pointer("a4d466bd-74d2-418e-a5f3-e99d0eddf637"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -5805,7 +5805,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-22T17:00:09.973Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-23T13:46:28.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5839,7 +5839,7 @@ func main() {
 
 ## UpdatePropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -5866,20 +5866,20 @@ func main() {
     res, err := s.Property.UpdatePropertyWorkorder(ctx, operations.UpdatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T23:57:12.393Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-15T06:20:52.559Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("c37eb549-e127-4ee3-9d46-1589eb8a878c"),
+            ID: unifiedgosdk.Pointer("df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T18:42:44.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T21:22:55.866Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

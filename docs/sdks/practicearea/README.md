@@ -13,7 +13,7 @@
 
 ## CreateLegalPracticearea
 
-Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Returns the created LegalPracticearea.
+Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalPracticearea.
 
 ### Example Usage
 
@@ -41,11 +41,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("31dddbca-48b3-41d9-8822-012fa0230ca1"),
+            ID: unifiedgosdk.Pointer("b6902728-cf02-4af1-8e44-24510788751a"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-06T19:44:48.134Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-07T12:32:13.113Z"),
         },
         ConnectionID: "<id>",
     })
@@ -187,7 +187,7 @@ func main() {
 
 ## PatchLegalPracticearea
 
-Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -215,11 +215,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("627d1103-6f93-4aff-a017-d2d98fd78cca"),
+            ID: unifiedgosdk.Pointer("35044be0-f380-46cc-a545-071299572899"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-06T19:44:48.140Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-07T12:32:13.118Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -308,7 +308,7 @@ func main() {
 
 ## UpdateLegalPracticearea
 
-Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -336,11 +336,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("627d1103-6f93-4aff-a017-d2d98fd78cca"),
+            ID: unifiedgosdk.Pointer("35044be0-f380-46cc-a545-071299572899"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-06T19:44:48.140Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-07T12:32:13.118Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

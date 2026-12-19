@@ -43,7 +43,7 @@
 
 ## CreateCdpActivation
 
-Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Returns the created CdpActivation.
+Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpActivation.
 
 ### Example Usage
 
@@ -99,7 +99,7 @@ func main() {
 
 ## CreateCdpDestination
 
-Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Returns the created CdpDestination.
+Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpDestination.
 
 ### Example Usage
 
@@ -155,7 +155,7 @@ func main() {
 
 ## CreateCdpEvent
 
-Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Returns the created CdpEvent.
+Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpEvent.
 
 ### Example Usage
 
@@ -211,7 +211,7 @@ func main() {
 
 ## CreateCdpProfile
 
-Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Returns the created CdpProfile.
+Creates a CdpProfile. Provide the unified CdpProfile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpProfile.
 
 ### Example Usage
 
@@ -267,7 +267,7 @@ func main() {
 
 ## CreateCdpSegment
 
-Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Returns the created CdpSegment.
+Creates a CdpSegment. Provide the unified CdpSegment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSegment.
 
 ### Example Usage
 
@@ -323,7 +323,7 @@ func main() {
 
 ## CreateCdpSource
 
-Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Returns the created CdpSource.
+Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSource.
 
 ### Example Usage
 
@@ -1033,7 +1033,7 @@ func main() {
 
 ## PatchCdpActivation
 
-Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1090,7 +1090,7 @@ func main() {
 
 ## PatchCdpDestination
 
-Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1147,7 +1147,7 @@ func main() {
 
 ## PatchCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1204,7 +1204,7 @@ func main() {
 
 ## PatchCdpProfile
 
-Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1261,7 +1261,7 @@ func main() {
 
 ## PatchCdpSegment
 
-Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1318,7 +1318,7 @@ func main() {
 
 ## PatchCdpSource
 
-Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1705,7 +1705,7 @@ func main() {
 
 ## UpdateCdpActivation
 
-Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1762,7 +1762,7 @@ func main() {
 
 ## UpdateCdpDestination
 
-Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1819,7 +1819,7 @@ func main() {
 
 ## UpdateCdpEvent
 
-Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1876,7 +1876,7 @@ func main() {
 
 ## UpdateCdpProfile
 
-Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body.
+Updates the CdpProfile identified by `id`. Provide the unified CdpProfile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1933,7 +1933,7 @@ func main() {
 
 ## UpdateCdpSegment
 
-Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body.
+Updates the CdpSegment identified by `id`. Provide the unified CdpSegment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1990,7 +1990,7 @@ func main() {
 
 ## UpdateCdpSource
 
-Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 

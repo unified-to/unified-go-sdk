@@ -31,7 +31,7 @@ func newProspect(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreatePropertyProspect - Create a prospect
-// Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+// Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
 func (s *Prospect) CreatePropertyProspect(ctx context.Context, request operations.CreatePropertyProspectRequest, opts ...operations.Option) (*operations.CreatePropertyProspectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Prospect) ListPropertyProspects(ctx context.Context, request operations
 }
 
 // PatchPropertyProspect - Update a prospect
-// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Prospect) PatchPropertyProspect(ctx context.Context, request operations.PatchPropertyProspectRequest, opts ...operations.Option) (*operations.PatchPropertyProspectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Prospect) RemovePropertyProspect(ctx context.Context, request operation
 }
 
 // UpdatePropertyProspect - Update a prospect
-// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Prospect) UpdatePropertyProspect(ctx context.Context, request operations.UpdatePropertyProspectRequest, opts ...operations.Option) (*operations.UpdatePropertyProspectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -32,7 +32,7 @@ func newIssue(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateQmsIssue - Create an issue
-// Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Returns the created QmsIssue.
+// Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsIssue.
 func (s *Issue) CreateQmsIssue(ctx context.Context, request operations.CreateQmsIssueRequest, opts ...operations.Option) (*operations.CreateQmsIssueResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1073,7 +1073,7 @@ func (s *Issue) ListUnifiedIssues(ctx context.Context, request operations.ListUn
 }
 
 // PatchQmsIssue - Update an issue
-// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Issue) PatchQmsIssue(ctx context.Context, request operations.PatchQmsIssueRequest, opts ...operations.Option) (*operations.PatchQmsIssueResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1288,7 +1288,7 @@ func (s *Issue) PatchQmsIssue(ctx context.Context, request operations.PatchQmsIs
 }
 
 // UpdateQmsIssue - Update an issue
-// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Issue) UpdateQmsIssue(ctx context.Context, request operations.UpdateQmsIssueRequest, opts ...operations.Option) (*operations.UpdateQmsIssueResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

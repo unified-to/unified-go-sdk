@@ -31,7 +31,7 @@ func newDeployment(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateComputeDeployment - Create a deployment
-// Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Returns the created ComputeDeployment.
+// Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDeployment.
 func (s *Deployment) CreateComputeDeployment(ctx context.Context, request operations.CreateComputeDeploymentRequest, opts ...operations.Option) (*operations.CreateComputeDeploymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Deployment) ListComputeDeployments(ctx context.Context, request operati
 }
 
 // PatchComputeDeployment - Update a deployment
-// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Deployment) PatchComputeDeployment(ctx context.Context, request operations.PatchComputeDeploymentRequest, opts ...operations.Option) (*operations.PatchComputeDeploymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Deployment) RemoveComputeDeployment(ctx context.Context, request operat
 }
 
 // UpdateComputeDeployment - Update a deployment
-// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+// Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Deployment) UpdateComputeDeployment(ctx context.Context, request operations.UpdateComputeDeploymentRequest, opts ...operations.Option) (*operations.UpdateComputeDeploymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

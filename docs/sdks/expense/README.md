@@ -19,7 +19,7 @@
 
 ## CreateAccountingExpense
 
-Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Returns the created AccountingExpense.
+Creates a AccountingExpense. Provide the unified AccountingExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingExpense.
 
 ### Example Usage
 
@@ -48,13 +48,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("04e47089-1359-43ca-9d84-6ba536174d1b"),
+                    ID: unifiedgosdk.Pointer("9b6f55b4-738c-44b7-a82a-bbf8d9be8abd"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("2b832e0b-c72c-4bdc-a7f3-bc95b67a117e"),
+                    ID: unifiedgosdk.Pointer("161c7aed-b933-4b00-88a6-909c9eafa32c"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -63,10 +63,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("8fc02d4a-9c40-4102-bb89-582e40cc4465"),
+            ID: unifiedgosdk.Pointer("442ba87e-a45c-4865-ac90-b388d49e338a"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("e1e17ebd-3b5b-402a-af18-0a0677c29fc2"),
+                    ID: unifiedgosdk.Pointer("eb3e0ebb-1bac-44bd-b97d-8b6e4a2593a0"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -74,7 +74,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("f2ff64c1-2cff-46ca-ab34-0ac42bf2d25a"),
+                    ID: unifiedgosdk.Pointer("aa70bee5-4125-4537-9491-4b890da79d89"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -82,7 +82,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("277db072-7378-44b2-8a46-ec8b1934605f"),
+                    ID: unifiedgosdk.Pointer("381fda44-41e2-4c0f-b5fd-ec75ddd1963d"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -91,7 +91,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("62d84b0c-7ff3-4955-a817-415ca83022f0"),
+                    ID: unifiedgosdk.Pointer("5cb2832f-db79-4b79-aa0a-6dc7ad5963cc"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -99,7 +99,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("ed40b337-7c48-4673-b3c9-a6985e4238ce"),
+                    ID: unifiedgosdk.Pointer("64d7dba0-601d-4339-8b59-5eaa7d734942"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -115,7 +115,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T09:05:05.492Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T09:57:12.506Z"),
         },
         ConnectionID: "<id>",
     })
@@ -148,7 +148,7 @@ func main() {
 
 ## CreateLegalExpense
 
-Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Returns the created LegalExpense.
+Creates a LegalExpense. Provide the unified LegalExpense fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalExpense.
 
 ### Example Usage
 
@@ -178,7 +178,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("bb9c485f-19ce-42ef-840e-f5006e0720e3"),
+            ID: unifiedgosdk.Pointer("7450cf24-f3af-4a35-a2fb-fd46fa6100bd"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -186,7 +186,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-03T00:31:08.510Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-03T14:21:14.037Z"),
         },
         ConnectionID: "<id>",
     })
@@ -437,7 +437,7 @@ func main() {
 
 ## PatchAccountingExpense
 
-Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -466,13 +466,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("bc14b8c7-6d04-4ba1-946a-2abb680befa2"),
+                    ID: unifiedgosdk.Pointer("19771ab8-c9ed-44d4-89d2-1c3fd52046e5"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("9fd917d1-670b-413e-9730-d12604910fbe"),
+                    ID: unifiedgosdk.Pointer("362a3ea2-d69f-4e35-98a3-05053f1ff3d9"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -481,10 +481,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("956bee49-ee59-469b-bfaa-3e6608d6f6c5"),
+            ID: unifiedgosdk.Pointer("651b5ed0-566a-4e56-8077-1d915733ddfb"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("f4b5d704-8107-4115-b6aa-2d66bd6d658e"),
+                    ID: unifiedgosdk.Pointer("187c2415-a0c2-45f5-ac84-2adca4ef5e7a"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -492,7 +492,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("bca7364d-c048-40de-b4e4-28db90be4b8c"),
+                    ID: unifiedgosdk.Pointer("7ab0face-78d0-497d-8088-71dab4e1102d"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -500,7 +500,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("82f716d5-7ff1-4640-a6bc-875e61483eef"),
+                    ID: unifiedgosdk.Pointer("5f6d3b8b-89b4-42be-9a4e-c5d0cda0929f"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -509,7 +509,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("8fa4c619-7ce4-450f-a777-4af46e237dab"),
+                    ID: unifiedgosdk.Pointer("feec5ab0-40d5-4d5b-a2d6-3f704d3b1e55"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -517,7 +517,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("25f7eaa2-3a32-4d75-9444-b829aec91ca1"),
+                    ID: unifiedgosdk.Pointer("1ca7d707-c4b3-46ef-9e1e-a028b7205896"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -533,7 +533,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T09:05:05.492Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T09:57:12.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -567,7 +567,7 @@ func main() {
 
 ## PatchLegalExpense
 
-Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -597,7 +597,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("27138a46-82de-44f8-ac83-7d50ae4f68f3"),
+            ID: unifiedgosdk.Pointer("100a75d3-543c-4663-adea-21d25acf40a3"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -605,7 +605,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-03T00:31:08.513Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-03T14:21:14.040Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -749,7 +749,7 @@ func main() {
 
 ## UpdateAccountingExpense
 
-Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body.
+Updates the AccountingExpense identified by `id`. Provide the unified AccountingExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -778,13 +778,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("bc14b8c7-6d04-4ba1-946a-2abb680befa2"),
+                    ID: unifiedgosdk.Pointer("19771ab8-c9ed-44d4-89d2-1c3fd52046e5"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("9fd917d1-670b-413e-9730-d12604910fbe"),
+                    ID: unifiedgosdk.Pointer("362a3ea2-d69f-4e35-98a3-05053f1ff3d9"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -793,10 +793,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("956bee49-ee59-469b-bfaa-3e6608d6f6c5"),
+            ID: unifiedgosdk.Pointer("651b5ed0-566a-4e56-8077-1d915733ddfb"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("f4b5d704-8107-4115-b6aa-2d66bd6d658e"),
+                    ID: unifiedgosdk.Pointer("187c2415-a0c2-45f5-ac84-2adca4ef5e7a"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -804,7 +804,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("bca7364d-c048-40de-b4e4-28db90be4b8c"),
+                    ID: unifiedgosdk.Pointer("7ab0face-78d0-497d-8088-71dab4e1102d"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -812,7 +812,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("82f716d5-7ff1-4640-a6bc-875e61483eef"),
+                    ID: unifiedgosdk.Pointer("5f6d3b8b-89b4-42be-9a4e-c5d0cda0929f"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -821,7 +821,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("8fa4c619-7ce4-450f-a777-4af46e237dab"),
+                    ID: unifiedgosdk.Pointer("feec5ab0-40d5-4d5b-a2d6-3f704d3b1e55"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -829,7 +829,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("25f7eaa2-3a32-4d75-9444-b829aec91ca1"),
+                    ID: unifiedgosdk.Pointer("1ca7d707-c4b3-46ef-9e1e-a028b7205896"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -845,7 +845,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T09:05:05.492Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T09:57:12.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -879,7 +879,7 @@ func main() {
 
 ## UpdateLegalExpense
 
-Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body.
+Updates the LegalExpense identified by `id`. Provide the unified LegalExpense fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -909,7 +909,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("27138a46-82de-44f8-ac83-7d50ae4f68f3"),
+            ID: unifiedgosdk.Pointer("100a75d3-543c-4663-adea-21d25acf40a3"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -917,7 +917,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-03T00:31:08.513Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-03T14:21:14.040Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

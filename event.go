@@ -31,7 +31,7 @@ func newEvent(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateAnalyticsEvent - Create an event
-// Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsEvent.
+// Creates a AnalyticsEvent. Provide the unified AnalyticsEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsEvent.
 func (s *Event) CreateAnalyticsEvent(ctx context.Context, request operations.CreateAnalyticsEventRequest, opts ...operations.Option) (*operations.CreateAnalyticsEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Event) CreateAnalyticsEvent(ctx context.Context, request operations.Cre
 }
 
 // CreateCalendarEvent - Create an event
-// Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Returns the created CalendarEvent.
+// Creates a CalendarEvent. Provide the unified CalendarEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarEvent.
 func (s *Event) CreateCalendarEvent(ctx context.Context, request operations.CreateCalendarEventRequest, opts ...operations.Option) (*operations.CreateCalendarEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Event) CreateCalendarEvent(ctx context.Context, request operations.Crea
 }
 
 // CreateCdpEvent - Create an event
-// Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Returns the created CdpEvent.
+// Creates a CdpEvent. Provide the unified CdpEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpEvent.
 func (s *Event) CreateCdpEvent(ctx context.Context, request operations.CreateCdpEventRequest, opts ...operations.Option) (*operations.CreateCdpEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Event) CreateCdpEvent(ctx context.Context, request operations.CreateCdp
 }
 
 // CreateCrmEvent - Create an event
-// Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Returns the created CrmEvent.
+// Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmEvent.
 func (s *Event) CreateCrmEvent(ctx context.Context, request operations.CreateCrmEventRequest, opts ...operations.Option) (*operations.CreateCrmEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2971,7 +2971,7 @@ func (s *Event) ListCrmEvents(ctx context.Context, request operations.ListCrmEve
 }
 
 // PatchCalendarEvent - Update an event
-// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) PatchCalendarEvent(ctx context.Context, request operations.PatchCalendarEventRequest, opts ...operations.Option) (*operations.PatchCalendarEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3186,7 +3186,7 @@ func (s *Event) PatchCalendarEvent(ctx context.Context, request operations.Patch
 }
 
 // PatchCdpEvent - Update an event
-// Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+// Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) PatchCdpEvent(ctx context.Context, request operations.PatchCdpEventRequest, opts ...operations.Option) (*operations.PatchCdpEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3401,7 +3401,7 @@ func (s *Event) PatchCdpEvent(ctx context.Context, request operations.PatchCdpEv
 }
 
 // PatchCrmEvent - Update an event
-// Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+// Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) PatchCrmEvent(ctx context.Context, request operations.PatchCrmEventRequest, opts ...operations.Option) (*operations.PatchCrmEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3616,7 +3616,7 @@ func (s *Event) PatchCrmEvent(ctx context.Context, request operations.PatchCrmEv
 }
 
 // PatchMessagingEvent - Update an event
-// Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+// Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) PatchMessagingEvent(ctx context.Context, request operations.PatchMessagingEventRequest, opts ...operations.Option) (*operations.PatchMessagingEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4392,7 +4392,7 @@ func (s *Event) RemoveCrmEvent(ctx context.Context, request operations.RemoveCrm
 }
 
 // UpdateCalendarEvent - Update an event
-// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body.
+// Updates the CalendarEvent identified by `id`. Provide the unified CalendarEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) UpdateCalendarEvent(ctx context.Context, request operations.UpdateCalendarEventRequest, opts ...operations.Option) (*operations.UpdateCalendarEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4607,7 +4607,7 @@ func (s *Event) UpdateCalendarEvent(ctx context.Context, request operations.Upda
 }
 
 // UpdateCdpEvent - Update an event
-// Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body.
+// Updates the CdpEvent identified by `id`. Provide the unified CdpEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) UpdateCdpEvent(ctx context.Context, request operations.UpdateCdpEventRequest, opts ...operations.Option) (*operations.UpdateCdpEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4822,7 +4822,7 @@ func (s *Event) UpdateCdpEvent(ctx context.Context, request operations.UpdateCdp
 }
 
 // UpdateCrmEvent - Update an event
-// Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+// Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) UpdateCrmEvent(ctx context.Context, request operations.UpdateCrmEventRequest, opts ...operations.Option) (*operations.UpdateCrmEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5037,7 +5037,7 @@ func (s *Event) UpdateCrmEvent(ctx context.Context, request operations.UpdateCrm
 }
 
 // UpdateMessagingEvent - Update an event
-// Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body.
+// Updates the MessagingEvent identified by `id`. Provide the unified MessagingEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Event) UpdateMessagingEvent(ctx context.Context, request operations.UpdateMessagingEventRequest, opts ...operations.Option) (*operations.UpdateMessagingEventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

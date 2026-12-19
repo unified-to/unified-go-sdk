@@ -31,7 +31,7 @@ func newVendorcredit(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hook
 }
 
 // CreateAccountingVendorcredit - Create a vendorcredit
-// Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Returns the created AccountingVendorcredit.
+// Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingVendorcredit.
 func (s *Vendorcredit) CreateAccountingVendorcredit(ctx context.Context, request operations.CreateAccountingVendorcreditRequest, opts ...operations.Option) (*operations.CreateAccountingVendorcreditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Vendorcredit) ListAccountingVendorcredits(ctx context.Context, request 
 }
 
 // PatchAccountingVendorcredit - Update a vendorcredit
-// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Vendorcredit) PatchAccountingVendorcredit(ctx context.Context, request operations.PatchAccountingVendorcreditRequest, opts ...operations.Option) (*operations.PatchAccountingVendorcreditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Vendorcredit) RemoveAccountingVendorcredit(ctx context.Context, request
 }
 
 // UpdateAccountingVendorcredit - Update a vendorcredit
-// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+// Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Vendorcredit) UpdateAccountingVendorcredit(ctx context.Context, request operations.UpdateAccountingVendorcreditRequest, opts ...operations.Option) (*operations.UpdateAccountingVendorcreditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

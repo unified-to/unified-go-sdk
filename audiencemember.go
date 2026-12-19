@@ -31,7 +31,7 @@ func newAudiencemember(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, ho
 }
 
 // CreateAdsAudiencemember - Create an audiencemember
-// Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Returns the created AdsAudiencemember.
+// Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudiencemember.
 func (s *Audiencemember) CreateAdsAudiencemember(ctx context.Context, request operations.CreateAdsAudiencememberRequest, opts ...operations.Option) (*operations.CreateAdsAudiencememberResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

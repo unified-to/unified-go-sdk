@@ -13,7 +13,7 @@
 
 ## CreateHrisDevice
 
-Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Returns the created HrisDevice.
+Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDevice.
 
 ### Example Usage
 
@@ -47,7 +47,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("e33a164d-0f1e-45bd-8d96-91241d7740c9"),
+            ID: unifiedgosdk.Pointer("0079be99-1e1f-421b-b4f5-39ba75dfea74"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -55,7 +55,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-10T09:19:46.168Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-10T22:45:36.190Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -198,7 +198,7 @@ func main() {
 
 ## PatchHrisDevice
 
-Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -232,7 +232,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2"),
+            ID: unifiedgosdk.Pointer("da81da7a-db4b-4a2d-b561-9b43fc261d12"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -240,7 +240,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-10T09:19:46.174Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-10T22:45:36.193Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -330,7 +330,7 @@ func main() {
 
 ## UpdateHrisDevice
 
-Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -364,7 +364,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("93bd15ef-bf9c-4904-bed3-4b01ef3fe3f2"),
+            ID: unifiedgosdk.Pointer("da81da7a-db4b-4a2d-b561-9b43fc261d12"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -372,7 +372,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-10T09:19:46.174Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-10T22:45:36.193Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",

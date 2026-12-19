@@ -31,7 +31,7 @@ func newSigning(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateSigningDocument - Create a document
-// Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Returns the created SigningDocument.
+// Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningDocument.
 func (s *Signing) CreateSigningDocument(ctx context.Context, request operations.CreateSigningDocumentRequest, opts ...operations.Option) (*operations.CreateSigningDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Signing) CreateSigningDocument(ctx context.Context, request operations.
 }
 
 // CreateSigningSignatory - Create a signatory
-// Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Returns the created SigningSignatory.
+// Creates a SigningSignatory. Provide the unified SigningSignatory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningSignatory.
 func (s *Signing) CreateSigningSignatory(ctx context.Context, request operations.CreateSigningSignatoryRequest, opts ...operations.Option) (*operations.CreateSigningSignatoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1709,7 +1709,7 @@ func (s *Signing) ListSigningTemplates(ctx context.Context, request operations.L
 }
 
 // PatchSigningDocument - Update a document
-// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Signing) PatchSigningDocument(ctx context.Context, request operations.PatchSigningDocumentRequest, opts ...operations.Option) (*operations.PatchSigningDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1924,7 +1924,7 @@ func (s *Signing) PatchSigningDocument(ctx context.Context, request operations.P
 }
 
 // PatchSigningSignatory - Update a signatory
-// Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+// Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Signing) PatchSigningSignatory(ctx context.Context, request operations.PatchSigningSignatoryRequest, opts ...operations.Option) (*operations.PatchSigningSignatoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2513,7 +2513,7 @@ func (s *Signing) RemoveSigningSignatory(ctx context.Context, request operations
 }
 
 // UpdateSigningDocument - Update a document
-// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Signing) UpdateSigningDocument(ctx context.Context, request operations.UpdateSigningDocumentRequest, opts ...operations.Option) (*operations.UpdateSigningDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2728,7 +2728,7 @@ func (s *Signing) UpdateSigningDocument(ctx context.Context, request operations.
 }
 
 // UpdateSigningSignatory - Update a signatory
-// Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body.
+// Updates the SigningSignatory identified by `id`. Provide the unified SigningSignatory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Signing) UpdateSigningSignatory(ctx context.Context, request operations.UpdateSigningSignatoryRequest, opts ...operations.Option) (*operations.UpdateSigningSignatoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

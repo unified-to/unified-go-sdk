@@ -13,7 +13,7 @@
 
 ## CreateAccountingVendorcredit
 
-Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Returns the created AccountingVendorcredit.
+Creates a AccountingVendorcredit. Provide the unified AccountingVendorcredit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingVendorcredit.
 
 ### Example Usage
 
@@ -43,7 +43,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3020ebf2-6b09-4c3c-9c50-46fc260b63c1"),
+            ID: unifiedgosdk.Pointer("b5de45f5-ca0c-4889-a69f-0d0c47a639d4"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -51,7 +51,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T18:04:21.469Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T21:17:18.714Z"),
         },
         ConnectionID: "<id>",
     })
@@ -193,7 +193,7 @@ func main() {
 
 ## PatchAccountingVendorcredit
 
-Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -223,7 +223,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("950c76b3-50df-46ab-bf28-c607306ccffe"),
+            ID: unifiedgosdk.Pointer("719b2c4f-3ee2-41bf-bd99-d20d8fe1a13d"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -231,7 +231,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T18:04:21.472Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T21:17:18.716Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -320,7 +320,7 @@ func main() {
 
 ## UpdateAccountingVendorcredit
 
-Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body.
+Updates the AccountingVendorcredit identified by `id`. Provide the unified AccountingVendorcredit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -350,7 +350,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("950c76b3-50df-46ab-bf28-c607306ccffe"),
+            ID: unifiedgosdk.Pointer("719b2c4f-3ee2-41bf-bd99-d20d8fe1a13d"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -358,7 +358,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-10T18:04:21.472Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-10T21:17:18.716Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

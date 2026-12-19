@@ -15,7 +15,7 @@
 
 ## CreateAdsConversion
 
-Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversion.
 
 ### Example Usage
 
@@ -46,14 +46,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("a2fc9257-790a-4990-b485-50c31a22cbd9"),
+            ID: unifiedgosdk.Pointer("de577b20-f333-4b4e-93d7-bcfb2f955063"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-23T19:38:18.135Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-24T18:58:19.723Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -310,7 +310,7 @@ func main() {
 
 ## PatchAdsConversion
 
-Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -341,14 +341,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("0534d694-7ca2-4115-bbe3-29a5b51982f6"),
+            ID: unifiedgosdk.Pointer("1987e28c-b784-4328-aba8-433a3baf01e8"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-23T19:38:18.146Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-24T18:58:19.730Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -443,7 +443,7 @@ func main() {
 
 ## UpdateAdsConversion
 
-Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -474,14 +474,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("0534d694-7ca2-4115-bbe3-29a5b51982f6"),
+            ID: unifiedgosdk.Pointer("1987e28c-b784-4328-aba8-433a3baf01e8"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-23T19:38:18.146Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-24T18:58:19.730Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,

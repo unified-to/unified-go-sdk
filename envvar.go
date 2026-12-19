@@ -31,7 +31,7 @@ func newEnvvar(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateComputeEnvvar - Create an envvar
-// Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Returns the created ComputeEnvvar.
+// Creates a ComputeEnvvar. Provide the unified ComputeEnvvar fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeEnvvar.
 func (s *Envvar) CreateComputeEnvvar(ctx context.Context, request operations.CreateComputeEnvvarRequest, opts ...operations.Option) (*operations.CreateComputeEnvvarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Envvar) ListComputeEnvvars(ctx context.Context, request operations.List
 }
 
 // PatchComputeEnvvar - Update an envvar
-// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Envvar) PatchComputeEnvvar(ctx context.Context, request operations.PatchComputeEnvvarRequest, opts ...operations.Option) (*operations.PatchComputeEnvvarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Envvar) RemoveComputeEnvvar(ctx context.Context, request operations.Rem
 }
 
 // UpdateComputeEnvvar - Update an envvar
-// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body.
+// Updates the ComputeEnvvar identified by `id`. Provide the unified ComputeEnvvar fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Envvar) UpdateComputeEnvvar(ctx context.Context, request operations.UpdateComputeEnvvarRequest, opts ...operations.Option) (*operations.UpdateComputeEnvvarResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

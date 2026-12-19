@@ -31,7 +31,7 @@ func newWorkorder(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // CreatePropertyWorkorder - Create a workorder
-// Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+// Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
 func (s *Workorder) CreatePropertyWorkorder(ctx context.Context, request operations.CreatePropertyWorkorderRequest, opts ...operations.Option) (*operations.CreatePropertyWorkorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Workorder) ListPropertyWorkorders(ctx context.Context, request operatio
 }
 
 // PatchPropertyWorkorder - Update a workorder
-// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Workorder) PatchPropertyWorkorder(ctx context.Context, request operations.PatchPropertyWorkorderRequest, opts ...operations.Option) (*operations.PatchPropertyWorkorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Workorder) RemovePropertyWorkorder(ctx context.Context, request operati
 }
 
 // UpdatePropertyWorkorder - Update a workorder
-// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Workorder) UpdatePropertyWorkorder(ctx context.Context, request operations.UpdatePropertyWorkorderRequest, opts ...operations.Option) (*operations.UpdatePropertyWorkorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

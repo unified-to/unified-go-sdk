@@ -13,7 +13,7 @@
 
 ## CreateHrisTimeshift
 
-Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
 
 ### Example Usage
 
@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeshift.CreateHrisTimeshift(ctx, operations.CreateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-11T05:42:07.387Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-11T15:48:58.420Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -51,13 +51,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-23T12:05:15.955Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-24T12:08:06.144Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("050531ba-a45a-484c-86fe-24c0654b1ae5"),
+            ID: unifiedgosdk.Pointer("e8a010e3-7bce-4a24-896f-b7d1e28d9099"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-14T00:02:19.248Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-17T18:59:26.140Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-14T13:25:35.327Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T01:38:17.314Z"),
         },
         ConnectionID: "<id>",
     })
@@ -199,7 +199,7 @@ func main() {
 
 ## PatchHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -225,7 +225,7 @@ func main() {
 
     res, err := s.Timeshift.PatchHrisTimeshift(ctx, operations.PatchHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-11T05:42:07.391Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-11T15:48:58.424Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -237,13 +237,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-23T12:05:15.962Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-24T12:08:06.153Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("c5ef60b2-383d-4750-8203-fadecaac0378"),
+            ID: unifiedgosdk.Pointer("f46bd5e4-1aeb-46f8-bf81-487821e2d303"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-14T00:02:19.253Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-17T18:59:26.142Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-14T13:25:35.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T01:38:17.316Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -332,7 +332,7 @@ func main() {
 
 ## UpdateHrisTimeshift
 
-Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -358,7 +358,7 @@ func main() {
 
     res, err := s.Timeshift.UpdateHrisTimeshift(ctx, operations.UpdateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-11T05:42:07.391Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-11T15:48:58.424Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -370,13 +370,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-23T12:05:15.962Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-24T12:08:06.153Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("c5ef60b2-383d-4750-8203-fadecaac0378"),
+            ID: unifiedgosdk.Pointer("f46bd5e4-1aeb-46f8-bf81-487821e2d303"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-14T00:02:19.253Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-17T18:59:26.142Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-14T13:25:35.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T01:38:17.316Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

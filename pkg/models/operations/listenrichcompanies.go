@@ -10,6 +10,8 @@ import (
 type ListEnrichCompaniesRequest struct {
 	// ID of the connection
 	ConnectionID string `pathParam:"style=simple,explode=false,name=connection_id"`
+	// The company's country (an ISO 3166-1 alpha-2 code or a name), to narrow the lookup; required by some integrations
+	Country *string `queryParam:"style=form,explode=true,name=country"`
 	// The domain of the company to search
 	Domain *string `queryParam:"style=form,explode=true,name=domain"`
 	// The name of the company to search
@@ -21,6 +23,13 @@ func (l *ListEnrichCompaniesRequest) GetConnectionID() string {
 		return ""
 	}
 	return l.ConnectionID
+}
+
+func (l *ListEnrichCompaniesRequest) GetCountry() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Country
 }
 
 func (l *ListEnrichCompaniesRequest) GetDomain() *string {

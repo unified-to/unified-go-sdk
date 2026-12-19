@@ -31,7 +31,7 @@ func newTable(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateDatastoreTable - Create a table
-// Creates a DatastoreTable. Provide the unified DatastoreTable fields in the request body; they are mapped to the provider's API. Returns the created DatastoreTable.
+// Creates a DatastoreTable. Provide the unified DatastoreTable fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreTable.
 func (s *Table) CreateDatastoreTable(ctx context.Context, request operations.CreateDatastoreTableRequest, opts ...operations.Option) (*operations.CreateDatastoreTableResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1078,7 +1078,7 @@ func (s *Table) ListDatastoreTables(ctx context.Context, request operations.List
 }
 
 // PatchDatastoreTable - Update a table
-// Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body.
+// Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Table) PatchDatastoreTable(ctx context.Context, request operations.PatchDatastoreTableRequest, opts ...operations.Option) (*operations.PatchDatastoreTableResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1480,7 +1480,7 @@ func (s *Table) RemoveDatastoreTable(ctx context.Context, request operations.Rem
 }
 
 // UpdateDatastoreTable - Update a table
-// Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body.
+// Updates the DatastoreTable identified by `id`. Provide the unified DatastoreTable fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Table) UpdateDatastoreTable(ctx context.Context, request operations.UpdateDatastoreTableRequest, opts ...operations.Option) (*operations.UpdateDatastoreTableResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

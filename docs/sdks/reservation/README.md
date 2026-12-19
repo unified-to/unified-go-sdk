@@ -19,7 +19,7 @@
 
 ## CreateCommerceReservation
 
-Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Returns the created CommerceReservation.
+Creates a CommerceReservation. Provide the unified CommerceReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReservation.
 
 ### Example Usage
 
@@ -50,13 +50,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("b01fce8f-ca66-4f72-a93c-c075592b8cc0"),
+            ID: unifiedgosdk.Pointer("ae50c740-cca2-464a-91bc-dc039bc858af"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-16T11:50:14.822Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T17:06:46.158Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -90,7 +90,7 @@ func main() {
 
 ## CreatePropertyReservation
 
-Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Returns the created PropertyReservation.
+Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyReservation.
 
 ### Example Usage
 
@@ -127,7 +127,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("910bd203-5d4e-49da-955e-95dfbfdb2a85"),
+            ID: unifiedgosdk.Pointer("9507cb24-b636-409e-aef0-1901fc34e972"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -164,7 +164,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T12:10:17.155Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T14:40:44.662Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -416,7 +416,7 @@ func main() {
 
 ## PatchCommerceReservation
 
-Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -447,13 +447,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("767f3b42-67c5-4dbc-bf29-478203be7c7d"),
+            ID: unifiedgosdk.Pointer("c82e33bb-c92c-48f1-a2d5-cce965c8b5f6"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-16T11:50:14.824Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T17:06:46.159Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -488,7 +488,7 @@ func main() {
 
 ## PatchPropertyReservation
 
-Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -525,7 +525,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("9889a11a-6301-43c4-9f65-985e43fdb21b"),
+            ID: unifiedgosdk.Pointer("cc9441f9-3f62-4d55-ba5e-b4e243031936"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -562,7 +562,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T12:10:17.157Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T14:40:44.664Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -707,7 +707,7 @@ func main() {
 
 ## UpdateCommerceReservation
 
-Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body.
+Updates the CommerceReservation identified by `id`. Provide the unified CommerceReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -738,13 +738,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("767f3b42-67c5-4dbc-bf29-478203be7c7d"),
+            ID: unifiedgosdk.Pointer("c82e33bb-c92c-48f1-a2d5-cce965c8b5f6"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-16T11:50:14.824Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-16T17:06:46.159Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -779,7 +779,7 @@ func main() {
 
 ## UpdatePropertyReservation
 
-Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -816,7 +816,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("9889a11a-6301-43c4-9f65-985e43fdb21b"),
+            ID: unifiedgosdk.Pointer("cc9441f9-3f62-4d55-ba5e-b4e243031936"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -853,7 +853,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-21T12:10:17.157Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-21T14:40:44.664Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",

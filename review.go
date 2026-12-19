@@ -31,7 +31,7 @@ func newReview(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateCommerceReview - Create a review
-// Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Returns the created CommerceReview.
+// Creates a CommerceReview. Provide the unified CommerceReview fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceReview.
 func (s *Review) CreateCommerceReview(ctx context.Context, request operations.CreateCommerceReviewRequest, opts ...operations.Option) (*operations.CreateCommerceReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1910,7 +1910,7 @@ func (s *Review) ListSocialReviews(ctx context.Context, request operations.ListS
 }
 
 // PatchCommerceReview - Update a review
-// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Review) PatchCommerceReview(ctx context.Context, request operations.PatchCommerceReviewRequest, opts ...operations.Option) (*operations.PatchCommerceReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2125,7 +2125,7 @@ func (s *Review) PatchCommerceReview(ctx context.Context, request operations.Pat
 }
 
 // PatchPropertyReview - Update a review
-// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Review) PatchPropertyReview(ctx context.Context, request operations.PatchPropertyReviewRequest, opts ...operations.Option) (*operations.PatchPropertyReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2340,7 +2340,7 @@ func (s *Review) PatchPropertyReview(ctx context.Context, request operations.Pat
 }
 
 // PatchSocialReview - Update a review
-// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body.
+// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Review) PatchSocialReview(ctx context.Context, request operations.PatchSocialReviewRequest, opts ...operations.Option) (*operations.PatchSocialReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2742,7 +2742,7 @@ func (s *Review) RemoveCommerceReview(ctx context.Context, request operations.Re
 }
 
 // UpdateCommerceReview - Update a review
-// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body.
+// Updates the CommerceReview identified by `id`. Provide the unified CommerceReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Review) UpdateCommerceReview(ctx context.Context, request operations.UpdateCommerceReviewRequest, opts ...operations.Option) (*operations.UpdateCommerceReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2957,7 +2957,7 @@ func (s *Review) UpdateCommerceReview(ctx context.Context, request operations.Up
 }
 
 // UpdatePropertyReview - Update a review
-// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Review) UpdatePropertyReview(ctx context.Context, request operations.UpdatePropertyReviewRequest, opts ...operations.Option) (*operations.UpdatePropertyReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3172,7 +3172,7 @@ func (s *Review) UpdatePropertyReview(ctx context.Context, request operations.Up
 }
 
 // UpdateSocialReview - Update a review
-// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body.
+// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Review) UpdateSocialReview(ctx context.Context, request operations.UpdateSocialReviewRequest, opts ...operations.Option) (*operations.UpdateSocialReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

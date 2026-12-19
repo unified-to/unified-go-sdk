@@ -31,7 +31,7 @@ func newPaymentterm(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks
 }
 
 // CreateAccountingPaymentterm - Create a paymentterm
-// Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Returns the created AccountingPaymentterm.
+// Creates a AccountingPaymentterm. Provide the unified AccountingPaymentterm fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingPaymentterm.
 func (s *Paymentterm) CreateAccountingPaymentterm(ctx context.Context, request operations.CreateAccountingPaymenttermRequest, opts ...operations.Option) (*operations.CreateAccountingPaymenttermResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Paymentterm) ListAccountingPaymentterms(ctx context.Context, request op
 }
 
 // PatchAccountingPaymentterm - Update a paymentterm
-// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Paymentterm) PatchAccountingPaymentterm(ctx context.Context, request operations.PatchAccountingPaymenttermRequest, opts ...operations.Option) (*operations.PatchAccountingPaymenttermResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Paymentterm) RemoveAccountingPaymentterm(ctx context.Context, request o
 }
 
 // UpdateAccountingPaymentterm - Update a paymentterm
-// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body.
+// Updates the AccountingPaymentterm identified by `id`. Provide the unified AccountingPaymentterm fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Paymentterm) UpdateAccountingPaymentterm(ctx context.Context, request operations.UpdateAccountingPaymenttermRequest, opts ...operations.Option) (*operations.UpdateAccountingPaymenttermResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

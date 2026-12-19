@@ -13,7 +13,7 @@
 
 ## CreateRepoPullrequest
 
-Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Returns the created RepoPullrequest.
+Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoPullrequest.
 
 ### Example Usage
 
@@ -39,9 +39,9 @@ func main() {
 
     res, err := s.Pullrequest.CreateRepoPullrequest(ctx, operations.CreateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-05T03:33:53.509Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-05T18:02:12.168Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("f8e38d85-3c7c-4ec4-b5e4-18bf923806d9"),
+            ID: unifiedgosdk.Pointer("4965f8a8-cb65-4e25-bdcf-2a4ba945a6ff"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -50,7 +50,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-04T05:09:24.813Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-05T00:22:46.737Z"),
         },
         ConnectionID: "<id>",
     })
@@ -192,7 +192,7 @@ func main() {
 
 ## PatchRepoPullrequest
 
-Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -218,9 +218,9 @@ func main() {
 
     res, err := s.Pullrequest.PatchRepoPullrequest(ctx, operations.PatchRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-05T03:33:53.513Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-05T18:02:12.172Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("c547629d-ced5-4d40-a1d7-2be1921fbd61"),
+            ID: unifiedgosdk.Pointer("1f9c33c5-febc-455e-8d59-34ab4b67f0d3"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -229,7 +229,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-04T05:09:24.818Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-05T00:22:46.742Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -318,7 +318,7 @@ func main() {
 
 ## UpdateRepoPullrequest
 
-Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -344,9 +344,9 @@ func main() {
 
     res, err := s.Pullrequest.UpdateRepoPullrequest(ctx, operations.UpdateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-05T03:33:53.513Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-05T18:02:12.172Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("c547629d-ced5-4d40-a1d7-2be1921fbd61"),
+            ID: unifiedgosdk.Pointer("1f9c33c5-febc-455e-8d59-34ab4b67f0d3"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -355,7 +355,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-04T05:09:24.818Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-05T00:22:46.742Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -13,7 +13,7 @@
 
 ## CreateComputeDeployment
 
-Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Returns the created ComputeDeployment.
+Creates a ComputeDeployment. Provide the unified ComputeDeployment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDeployment.
 
 ### Example Usage
 
@@ -44,13 +44,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-11T10:37:18.354Z"),
-            ID: unifiedgosdk.Pointer("60c29acf-eb98-48fb-8718-2c2a744954d6"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-12T04:32:40.026Z"),
+            ID: unifiedgosdk.Pointer("235e4af1-df03-4f20-921a-50a310b232db"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-17T23:54:58.003Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-18T15:41:29.094Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-19T05:06:37.149Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:48:56.400Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -193,7 +193,7 @@ func main() {
 
 ## PatchComputeDeployment
 
-Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -224,13 +224,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-11T10:37:18.360Z"),
-            ID: unifiedgosdk.Pointer("ce2432d1-334d-44b2-a6a8-524b1a998c6f"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-12T04:32:40.031Z"),
+            ID: unifiedgosdk.Pointer("02b00e8d-a024-43d3-96d8-79ceda283212"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-17T23:54:58.008Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-18T15:41:29.098Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-19T05:06:37.156Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:48:56.406Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -320,7 +320,7 @@ func main() {
 
 ## UpdateComputeDeployment
 
-Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body.
+Updates the ComputeDeployment identified by `id`. Provide the unified ComputeDeployment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -351,13 +351,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-11T10:37:18.360Z"),
-            ID: unifiedgosdk.Pointer("ce2432d1-334d-44b2-a6a8-524b1a998c6f"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-12T04:32:40.031Z"),
+            ID: unifiedgosdk.Pointer("02b00e8d-a024-43d3-96d8-79ceda283212"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-17T23:54:58.008Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-18T15:41:29.098Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-19T05:06:37.156Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-20T01:48:56.406Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",

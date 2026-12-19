@@ -24,7 +24,7 @@
 
 ## CreateShippingLabel
 
-Creates a ShippingLabel. Provide the unified ShippingLabel fields in the request body; they are mapped to the provider's API. Returns the created ShippingLabel.
+Creates a ShippingLabel. Provide the unified ShippingLabel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingLabel.
 
 ### Example Usage
 
@@ -51,17 +51,17 @@ func main() {
     res, err := s.Shipping.CreateShippingLabel(ctx, operations.CreateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("73a7ba7f-095c-4ff1-b5ff-910086b8589d"),
+            ID: unifiedgosdk.Pointer("b89312ae-394c-43dc-ac39-e742dab6df7a"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/73a7ba7f-095c-4ff1-b5ff-910086b8589d.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/b89312ae-394c-43dc-ac39-e742dab6df7a.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-20T05:57:22.879Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-20T14:53:16.832Z"),
         },
         ConnectionID: "<id>",
     })
@@ -94,7 +94,7 @@ func main() {
 
 ## CreateShippingRate
 
-Creates a ShippingRate. Provide the unified ShippingRate fields in the request body; they are mapped to the provider's API. Returns the created ShippingRate.
+Creates a ShippingRate. Provide the unified ShippingRate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingRate.
 
 ### Example Usage
 
@@ -121,7 +121,7 @@ func main() {
     res, err := s.Shipping.CreateShippingRate(ctx, operations.CreateShippingRateRequest{
         ShippingRate: shared.ShippingRate{
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("568bb421-8705-4006-b9cb-4679b720deab"),
+            ID: unifiedgosdk.Pointer("0661cb10-c625-4a1c-96f9-d2edfdca2c40"),
             Metadata: []shared.ShippingMetadata{},
             Rates: []shared.ShippingRateRate{
                 shared.ShippingRateRate{
@@ -170,7 +170,7 @@ func main() {
 
 ## CreateShippingShipment
 
-Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Returns the created ShippingShipment.
+Creates a ShippingShipment. Provide the unified ShippingShipment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ShippingShipment.
 
 ### Example Usage
 
@@ -197,7 +197,7 @@ func main() {
     res, err := s.Shipping.CreateShippingShipment(ctx, operations.CreateShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("fc38b4ee-a81a-4654-8d9f-5dca20f6a6d6"),
+            ID: unifiedgosdk.Pointer("7e8ea5c8-0dc2-4d61-8703-bbbb54226751"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -207,7 +207,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-17T18:16:15.390Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-17T19:18:31.505Z"),
         },
         ConnectionID: "<id>",
     })
@@ -676,7 +676,7 @@ func main() {
 
 ## PatchShippingLabel
 
-Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body.
+Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -703,17 +703,17 @@ func main() {
     res, err := s.Shipping.PatchShippingLabel(ctx, operations.PatchShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("cbe062ae-c53f-4e65-804c-96df1954bc7a"),
+            ID: unifiedgosdk.Pointer("efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/cbe062ae-c53f-4e65-804c-96df1954bc7a.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-20T05:57:22.882Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-20T14:53:16.834Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -747,7 +747,7 @@ func main() {
 
 ## PatchShippingShipment
 
-Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -774,7 +774,7 @@ func main() {
     res, err := s.Shipping.PatchShippingShipment(ctx, operations.PatchShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("f763e3b4-b868-4657-b83e-0e5cdfdd5497"),
+            ID: unifiedgosdk.Pointer("7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -784,7 +784,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-17T18:16:15.391Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-17T19:18:31.507Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -928,7 +928,7 @@ func main() {
 
 ## UpdateShippingLabel
 
-Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body.
+Updates the ShippingLabel identified by `id`. Provide the unified ShippingLabel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -955,17 +955,17 @@ func main() {
     res, err := s.Shipping.UpdateShippingLabel(ctx, operations.UpdateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("cbe062ae-c53f-4e65-804c-96df1954bc7a"),
+            ID: unifiedgosdk.Pointer("efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/cbe062ae-c53f-4e65-804c-96df1954bc7a.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-20T05:57:22.882Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-20T14:53:16.834Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -999,7 +999,7 @@ func main() {
 
 ## UpdateShippingShipment
 
-Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body.
+Updates the ShippingShipment identified by `id`. Provide the unified ShippingShipment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1026,7 +1026,7 @@ func main() {
     res, err := s.Shipping.UpdateShippingShipment(ctx, operations.UpdateShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("f763e3b4-b868-4657-b83e-0e5cdfdd5497"),
+            ID: unifiedgosdk.Pointer("7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -1036,7 +1036,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-17T18:16:15.391Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-17T19:18:31.507Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

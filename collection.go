@@ -31,7 +31,7 @@ func newCollection(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateCommerceCollection - Create a collection
-// Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Returns the created CommerceCollection.
+// Creates a CommerceCollection. Provide the unified CommerceCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceCollection.
 func (s *Collection) CreateCommerceCollection(ctx context.Context, request operations.CreateCommerceCollectionRequest, opts ...operations.Option) (*operations.CreateCommerceCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Collection) CreateCommerceCollection(ctx context.Context, request opera
 }
 
 // CreateLmsCollection - Create a collection
-// Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Returns the created LmsCollection.
+// Creates a LmsCollection. Provide the unified LmsCollection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsCollection.
 func (s *Collection) CreateLmsCollection(ctx context.Context, request operations.CreateLmsCollectionRequest, opts ...operations.Option) (*operations.CreateLmsCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *Collection) ListLmsCollections(ctx context.Context, request operations.
 }
 
 // PatchCommerceCollection - Update a collection
-// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Collection) PatchCommerceCollection(ctx context.Context, request operations.PatchCommerceCollectionRequest, opts ...operations.Option) (*operations.PatchCommerceCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1508,7 +1508,7 @@ func (s *Collection) PatchCommerceCollection(ctx context.Context, request operat
 }
 
 // PatchLmsCollection - Update a collection
-// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Collection) PatchLmsCollection(ctx context.Context, request operations.PatchLmsCollectionRequest, opts ...operations.Option) (*operations.PatchLmsCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2097,7 +2097,7 @@ func (s *Collection) RemoveLmsCollection(ctx context.Context, request operations
 }
 
 // UpdateCommerceCollection - Update a collection
-// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body.
+// Updates the CommerceCollection identified by `id`. Provide the unified CommerceCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Collection) UpdateCommerceCollection(ctx context.Context, request operations.UpdateCommerceCollectionRequest, opts ...operations.Option) (*operations.UpdateCommerceCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2312,7 +2312,7 @@ func (s *Collection) UpdateCommerceCollection(ctx context.Context, request opera
 }
 
 // UpdateLmsCollection - Update a collection
-// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body.
+// Updates the LmsCollection identified by `id`. Provide the unified LmsCollection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Collection) UpdateLmsCollection(ctx context.Context, request operations.UpdateLmsCollectionRequest, opts ...operations.Option) (*operations.UpdateLmsCollectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

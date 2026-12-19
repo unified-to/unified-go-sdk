@@ -31,7 +31,7 @@
 
 ## CreatePlmBomline
 
-Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Returns the created PlmBomline.
+Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmBomline.
 
 ### Example Usage
 
@@ -59,11 +59,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("74fc1fbc-498f-4a5d-9d6f-d80b222f291f"),
+            ID: unifiedgosdk.Pointer("9c16be40-584e-4e64-a01b-e09274bcbab8"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-27T16:15:08.846Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-27T21:45:27.296Z"),
         },
         ConnectionID: "<id>",
     })
@@ -96,7 +96,7 @@ func main() {
 
 ## CreatePlmChange
 
-Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Returns the created PlmChange.
+Creates a PlmChange. Provide the unified PlmChange fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmChange.
 
 ### Example Usage
 
@@ -125,14 +125,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("bcbdad86-1187-4089-b1e9-7ad3646f34a0"),
+            ID: unifiedgosdk.Pointer("052265f3-56a9-4aed-821a-3c73749872c4"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T13:01:01.260Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T12:41:00.589Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -166,7 +166,7 @@ func main() {
 
 ## CreatePlmDocument
 
-Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Returns the created PlmDocument.
+Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmDocument.
 
 ### Example Usage
 
@@ -194,9 +194,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("237a8dc3-851a-4c7c-bed8-c51a5e99ed17"),
+            ID: unifiedgosdk.Pointer("1dfb08f6-4743-47d3-8733-39de1f92db9a"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("325b9b31-5c52-4572-b509-12ee515f0d72"),
+            MasterIdentifier: unifiedgosdk.Pointer("1bac6a4d-22a2-4875-9339-2a07aba92849"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -204,7 +204,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-11T02:00:09.947Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-12T01:32:12.350Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -238,7 +238,7 @@ func main() {
 
 ## CreatePlmPart
 
-Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Returns the created PlmPart.
+Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmPart.
 
 ### Example Usage
 
@@ -268,10 +268,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("43539c14-c7e2-4485-bd1d-1d0aa15addb6"),
+            ID: unifiedgosdk.Pointer("5141d268-3ba2-4b6b-ac22-bf6b2b5fcd0d"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("4f3eaef8-3a75-4271-96e7-716e8bbf485d"),
+            MasterIdentifier: unifiedgosdk.Pointer("1bb3b705-2626-4515-ba4c-4619152f7723"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -281,7 +281,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-21T08:58:32.969Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-21T15:22:04.453Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -860,7 +860,7 @@ func main() {
 
 ## PatchPlmBomline
 
-Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -888,11 +888,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8"),
+            ID: unifiedgosdk.Pointer("6d4531d0-1508-476b-911d-eeac1c311119"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-27T16:15:08.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-27T21:45:27.297Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -926,7 +926,7 @@ func main() {
 
 ## PatchPlmChange
 
-Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -955,14 +955,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("b6b76413-6127-48a3-a886-2932af78b240"),
+            ID: unifiedgosdk.Pointer("2261195d-3d18-48b7-bc8a-a1db356a2e53"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T13:01:01.269Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T12:41:00.596Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -997,7 +997,7 @@ func main() {
 
 ## PatchPlmDocument
 
-Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1025,9 +1025,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bfe88a21-7dc2-46b6-9105-78a279b9c3c1"),
+            ID: unifiedgosdk.Pointer("e508e294-9bda-4ce6-8064-2552937efdc3"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("2a572317-87a8-487f-8a1b-a1fc7ec7cac2"),
+            MasterIdentifier: unifiedgosdk.Pointer("87069310-ced3-4175-a735-221c6b2d9cb8"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1035,7 +1035,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-11T02:00:09.954Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-12T01:32:12.356Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1070,7 +1070,7 @@ func main() {
 
 ## PatchPlmPart
 
-Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1100,10 +1100,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("cb971ace-84a5-46c1-9bdb-c489500099bf"),
+            ID: unifiedgosdk.Pointer("51697e1a-65c6-4775-a9cb-27f7aa093cee"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("6bacdee2-0b5e-4822-9881-eb311fbabf55"),
+            MasterIdentifier: unifiedgosdk.Pointer("35148e90-b084-4699-8b34-c31d4f76cf73"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -1113,7 +1113,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-21T08:58:32.972Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-21T15:22:04.455Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -1258,7 +1258,7 @@ func main() {
 
 ## UpdatePlmBomline
 
-Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1286,11 +1286,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8"),
+            ID: unifiedgosdk.Pointer("6d4531d0-1508-476b-911d-eeac1c311119"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-27T16:15:08.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-27T21:45:27.297Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1324,7 +1324,7 @@ func main() {
 
 ## UpdatePlmChange
 
-Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body.
+Updates the PlmChange identified by `id`. Provide the unified PlmChange fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1353,14 +1353,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("b6b76413-6127-48a3-a886-2932af78b240"),
+            ID: unifiedgosdk.Pointer("2261195d-3d18-48b7-bc8a-a1db356a2e53"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T13:01:01.269Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T12:41:00.596Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -1395,7 +1395,7 @@ func main() {
 
 ## UpdatePlmDocument
 
-Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1423,9 +1423,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bfe88a21-7dc2-46b6-9105-78a279b9c3c1"),
+            ID: unifiedgosdk.Pointer("e508e294-9bda-4ce6-8064-2552937efdc3"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("2a572317-87a8-487f-8a1b-a1fc7ec7cac2"),
+            MasterIdentifier: unifiedgosdk.Pointer("87069310-ced3-4175-a735-221c6b2d9cb8"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1433,7 +1433,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-11T02:00:09.954Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-12T01:32:12.356Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1468,7 +1468,7 @@ func main() {
 
 ## UpdatePlmPart
 
-Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1498,10 +1498,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("cb971ace-84a5-46c1-9bdb-c489500099bf"),
+            ID: unifiedgosdk.Pointer("51697e1a-65c6-4775-a9cb-27f7aa093cee"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("6bacdee2-0b5e-4822-9881-eb311fbabf55"),
+            MasterIdentifier: unifiedgosdk.Pointer("35148e90-b084-4699-8b34-c31d4f76cf73"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -1511,7 +1511,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-21T08:58:32.972Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-21T15:22:04.455Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",

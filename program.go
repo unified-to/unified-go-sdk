@@ -31,7 +31,7 @@ func newProgram(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateAffiliateProgram - Create a program
-// Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Returns the created AffiliateProgram.
+// Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliateProgram.
 func (s *Program) CreateAffiliateProgram(ctx context.Context, request operations.CreateAffiliateProgramRequest, opts ...operations.Option) (*operations.CreateAffiliateProgramResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Program) ListAffiliatePrograms(ctx context.Context, request operations.
 }
 
 // PatchAffiliateProgram - Update a program
-// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Program) PatchAffiliateProgram(ctx context.Context, request operations.PatchAffiliateProgramRequest, opts ...operations.Option) (*operations.PatchAffiliateProgramResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Program) RemoveAffiliateProgram(ctx context.Context, request operations
 }
 
 // UpdateAffiliateProgram - Update a program
-// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Program) UpdateAffiliateProgram(ctx context.Context, request operations.UpdateAffiliateProgramRequest, opts ...operations.Option) (*operations.UpdateAffiliateProgramResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

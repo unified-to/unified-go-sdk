@@ -13,7 +13,7 @@
 
 ## CreateKmsSpace
 
-Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Returns the created KmsSpace.
+Creates a KmsSpace. Provide the unified KmsSpace fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsSpace.
 
 ### Example Usage
 
@@ -41,11 +41,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("acf5f36d-27cf-4f02-9c91-abb3d0b89f7c"),
+            ID: unifiedgosdk.Pointer("83b58a90-ed26-4f23-88f4-50bf4b47e214"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-14T03:07:28.757Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-14T22:27:19.751Z"),
         },
         ConnectionID: "<id>",
     })
@@ -187,7 +187,7 @@ func main() {
 
 ## PatchKmsSpace
 
-Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -215,11 +215,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("2650bcc7-2634-4773-a8a4-bc97e081f8c3"),
+            ID: unifiedgosdk.Pointer("d94aff5e-f2dc-4a61-98c8-3758eb0cfd9f"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-14T03:07:28.763Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-14T22:27:19.757Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -308,7 +308,7 @@ func main() {
 
 ## UpdateKmsSpace
 
-Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body.
+Updates the KmsSpace identified by `id`. Provide the unified KmsSpace fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -336,11 +336,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("2650bcc7-2634-4773-a8a4-bc97e081f8c3"),
+            ID: unifiedgosdk.Pointer("d94aff5e-f2dc-4a61-98c8-3758eb0cfd9f"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-14T03:07:28.763Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-14T22:27:19.757Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

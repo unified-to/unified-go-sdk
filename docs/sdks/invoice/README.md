@@ -13,7 +13,7 @@
 
 ## CreateAccountingInvoice
 
-Creates a AccountingInvoice. Provide the unified AccountingInvoice fields in the request body; they are mapped to the provider's API. Returns the created AccountingInvoice.
+Creates a AccountingInvoice. Provide the unified AccountingInvoice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingInvoice.
 
 ### Example Usage
 
@@ -42,13 +42,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("307fce90-5a82-48eb-bc06-1e320203cdf7"),
+                    ID: unifiedgosdk.Pointer("75dba407-8ba4-4123-93d3-a27e8f762cb9"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("5cab97ff-b10e-4408-900c-0f334fa186d4"),
+                    ID: unifiedgosdk.Pointer("8f550599-077f-42b6-9bd6-9240ea258f2b"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -60,7 +60,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("816ed587-b73a-4d37-8df8-635302439f2f"),
+            ID: unifiedgosdk.Pointer("d6e513fb-19b6-4c11-896c-2c1205105679"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -79,7 +79,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-13T06:16:16.068Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-14T03:30:09.305Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -222,7 +222,7 @@ func main() {
 
 ## PatchAccountingInvoice
 
-Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body.
+Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -251,13 +251,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("98b875b0-9b43-49bd-b8e3-c2eabe19b909"),
+                    ID: unifiedgosdk.Pointer("abb9eee3-4d42-4899-9e51-1da47644b080"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("5c8c51f7-bfed-440a-92fa-6a501205eed6"),
+                    ID: unifiedgosdk.Pointer("63f4743f-f054-4a88-a340-8cdcdb325e85"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -269,7 +269,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("acebb426-d904-45e2-9ff8-75097a660a82"),
+            ID: unifiedgosdk.Pointer("94927a58-cfaa-4288-9c9c-2a3a1caff777"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -288,7 +288,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-13T06:16:16.090Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-14T03:30:09.325Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -378,7 +378,7 @@ func main() {
 
 ## UpdateAccountingInvoice
 
-Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body.
+Updates the AccountingInvoice identified by `id`. Provide the unified AccountingInvoice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -407,13 +407,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("98b875b0-9b43-49bd-b8e3-c2eabe19b909"),
+                    ID: unifiedgosdk.Pointer("abb9eee3-4d42-4899-9e51-1da47644b080"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("5c8c51f7-bfed-440a-92fa-6a501205eed6"),
+                    ID: unifiedgosdk.Pointer("63f4743f-f054-4a88-a340-8cdcdb325e85"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -425,7 +425,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("acebb426-d904-45e2-9ff8-75097a660a82"),
+            ID: unifiedgosdk.Pointer("94927a58-cfaa-4288-9c9c-2a3a1caff777"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -444,7 +444,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-13T06:16:16.090Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-14T03:30:09.325Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",

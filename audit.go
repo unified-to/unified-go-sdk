@@ -31,7 +31,7 @@ func newAudit(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateQmsAudit - Create an audit
-// Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Returns the created QmsAudit.
+// Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAudit.
 func (s *Audit) CreateQmsAudit(ctx context.Context, request operations.CreateQmsAuditRequest, opts ...operations.Option) (*operations.CreateQmsAuditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Audit) ListQmsAudits(ctx context.Context, request operations.ListQmsAud
 }
 
 // PatchQmsAudit - Update an audit
-// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Audit) PatchQmsAudit(ctx context.Context, request operations.PatchQmsAuditRequest, opts ...operations.Option) (*operations.PatchQmsAuditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Audit) PatchQmsAudit(ctx context.Context, request operations.PatchQmsAu
 }
 
 // UpdateQmsAudit - Update an audit
-// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Audit) UpdateQmsAudit(ctx context.Context, request operations.UpdateQmsAuditRequest, opts ...operations.Option) (*operations.UpdateQmsAuditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

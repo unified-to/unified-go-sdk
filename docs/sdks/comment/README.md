@@ -31,7 +31,7 @@
 
 ## CreateKmsComment
 
-Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Returns the created KmsComment.
+Creates a KmsComment. Provide the unified KmsComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created KmsComment.
 
 ### Example Usage
 
@@ -60,10 +60,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("667cdfae-731a-4798-a38a-92027f0f4925"),
+            ID: unifiedgosdk.Pointer("7c30f828-adcf-4c02-8441-ba93beb1f914"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-13T17:44:34.668Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-14T01:03:01.981Z"),
         },
         ConnectionID: "<id>",
     })
@@ -96,7 +96,7 @@ func main() {
 
 ## CreateSocialComment
 
-Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Returns the created SocialComment.
+Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialComment.
 
 ### Example Usage
 
@@ -152,7 +152,7 @@ func main() {
 
 ## CreateTaskComment
 
-Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
 
 ### Example Usage
 
@@ -180,10 +180,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("a992511a-c854-437a-998c-d982d96e52cb"),
+            ID: unifiedgosdk.Pointer("890d184e-45c6-4e9e-b802-6a4b49f9b4dc"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-19T15:15:46.247Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T22:05:15.505Z"),
         },
         ConnectionID: "<id>",
     })
@@ -216,7 +216,7 @@ func main() {
 
 ## CreateUcComment
 
-Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Returns the created UcComment.
+Creates a UcComment. Provide the unified UcComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcComment.
 
 ### Example Usage
 
@@ -243,9 +243,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("069c3d50-ded4-47a7-92e6-70620197c3f4"),
+            ID: unifiedgosdk.Pointer("e85d8790-35a1-4b46-a891-0793fcf09631"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T17:58:53.538Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T23:49:59.692Z"),
         },
         ConnectionID: "<id>",
     })
@@ -714,7 +714,7 @@ func main() {
 
 ## PatchKmsComment
 
-Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -743,10 +743,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("f1b18f2c-a1dc-4204-ac62-65ca6b81961c"),
+            ID: unifiedgosdk.Pointer("35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-13T17:44:34.671Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-14T01:03:01.983Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -780,7 +780,7 @@ func main() {
 
 ## PatchSocialComment
 
-Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -837,7 +837,7 @@ func main() {
 
 ## PatchTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -865,10 +865,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("8826ef3f-6238-447e-b689-f59f32fd67a4"),
+            ID: unifiedgosdk.Pointer("84b12dd4-1484-4ba9-bc56-b453f960d8d5"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-19T15:15:46.249Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T22:05:15.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -902,7 +902,7 @@ func main() {
 
 ## PatchUcComment
 
-Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -929,9 +929,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("f4d7a9a4-3197-4541-a6e7-6ae84d2dc441"),
+            ID: unifiedgosdk.Pointer("13269627-0e04-46ce-9528-479903a7aeb3"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T17:58:53.539Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T23:49:59.693Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1185,7 +1185,7 @@ func main() {
 
 ## UpdateKmsComment
 
-Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body.
+Updates the KmsComment identified by `id`. Provide the unified KmsComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1214,10 +1214,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("f1b18f2c-a1dc-4204-ac62-65ca6b81961c"),
+            ID: unifiedgosdk.Pointer("35f2d10a-e22b-49bf-8fc2-6d7822e7a1a1"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-13T17:44:34.671Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-14T01:03:01.983Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1251,7 +1251,7 @@ func main() {
 
 ## UpdateSocialComment
 
-Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1308,7 +1308,7 @@ func main() {
 
 ## UpdateTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1336,10 +1336,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("8826ef3f-6238-447e-b689-f59f32fd67a4"),
+            ID: unifiedgosdk.Pointer("84b12dd4-1484-4ba9-bc56-b453f960d8d5"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-19T15:15:46.249Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T22:05:15.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1373,7 +1373,7 @@ func main() {
 
 ## UpdateUcComment
 
-Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body.
+Updates the UcComment identified by `id`. Provide the unified UcComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1400,9 +1400,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("f4d7a9a4-3197-4541-a6e7-6ae84d2dc441"),
+            ID: unifiedgosdk.Pointer("13269627-0e04-46ce-9528-479903a7aeb3"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T17:58:53.539Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-23T23:49:59.693Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

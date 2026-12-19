@@ -31,7 +31,7 @@ func newDms(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateDmsAppointment - Create an appointment
-// Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Returns the created DmsAppointment.
+// Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsAppointment.
 func (s *Dms) CreateDmsAppointment(ctx context.Context, request operations.CreateDmsAppointmentRequest, opts ...operations.Option) (*operations.CreateDmsAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Dms) CreateDmsAppointment(ctx context.Context, request operations.Creat
 }
 
 // CreateDmsOpcode - Create an opcode
-// Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Returns the created DmsOpcode.
+// Creates a DmsOpcode. Provide the unified DmsOpcode fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsOpcode.
 func (s *Dms) CreateDmsOpcode(ctx context.Context, request operations.CreateDmsOpcodeRequest, opts ...operations.Option) (*operations.CreateDmsOpcodeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Dms) CreateDmsOpcode(ctx context.Context, request operations.CreateDmsO
 }
 
 // CreateDmsPart - Create a part
-// Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Returns the created DmsPart.
+// Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPart.
 func (s *Dms) CreateDmsPart(ctx context.Context, request operations.CreateDmsPartRequest, opts ...operations.Option) (*operations.CreateDmsPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Dms) CreateDmsPart(ctx context.Context, request operations.CreateDmsPar
 }
 
 // CreateDmsPartsale - Create a partsale
-// Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Returns the created DmsPartsale.
+// Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPartsale.
 func (s *Dms) CreateDmsPartsale(ctx context.Context, request operations.CreateDmsPartsaleRequest, opts ...operations.Option) (*operations.CreateDmsPartsaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Dms) CreateDmsPartsale(ctx context.Context, request operations.CreateDm
 }
 
 // CreateDmsRepairorder - Create a repairorder
-// Creates a DmsRepairorder. Provide the unified DmsRepairorder fields in the request body; they are mapped to the provider's API. Returns the created DmsRepairorder.
+// Creates a DmsRepairorder. Provide the unified DmsRepairorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsRepairorder.
 func (s *Dms) CreateDmsRepairorder(ctx context.Context, request operations.CreateDmsRepairorderRequest, opts ...operations.Option) (*operations.CreateDmsRepairorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Dms) CreateDmsRepairorder(ctx context.Context, request operations.Creat
 }
 
 // CreateDmsVehicle - Create a vehicle
-// Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Returns the created DmsVehicle.
+// Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehicle.
 func (s *Dms) CreateDmsVehicle(ctx context.Context, request operations.CreateDmsVehicleRequest, opts ...operations.Option) (*operations.CreateDmsVehicleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Dms) CreateDmsVehicle(ctx context.Context, request operations.CreateDms
 }
 
 // CreateDmsVehiclesale - Create a vehiclesale
-// Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Returns the created DmsVehiclesale.
+// Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehiclesale.
 func (s *Dms) CreateDmsVehiclesale(ctx context.Context, request operations.CreateDmsVehiclesaleRequest, opts ...operations.Option) (*operations.CreateDmsVehiclesaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4448,7 +4448,7 @@ func (s *Dms) ListDmsVehiclesales(ctx context.Context, request operations.ListDm
 }
 
 // PatchDmsAppointment - Update an appointment
-// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) PatchDmsAppointment(ctx context.Context, request operations.PatchDmsAppointmentRequest, opts ...operations.Option) (*operations.PatchDmsAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4663,7 +4663,7 @@ func (s *Dms) PatchDmsAppointment(ctx context.Context, request operations.PatchD
 }
 
 // PatchDmsOpcode - Update an opcode
-// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) PatchDmsOpcode(ctx context.Context, request operations.PatchDmsOpcodeRequest, opts ...operations.Option) (*operations.PatchDmsOpcodeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4878,7 +4878,7 @@ func (s *Dms) PatchDmsOpcode(ctx context.Context, request operations.PatchDmsOpc
 }
 
 // PatchDmsPart - Update a part
-// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) PatchDmsPart(ctx context.Context, request operations.PatchDmsPartRequest, opts ...operations.Option) (*operations.PatchDmsPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5093,7 +5093,7 @@ func (s *Dms) PatchDmsPart(ctx context.Context, request operations.PatchDmsPartR
 }
 
 // PatchDmsPartsale - Update a partsale
-// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body.
+// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) PatchDmsPartsale(ctx context.Context, request operations.PatchDmsPartsaleRequest, opts ...operations.Option) (*operations.PatchDmsPartsaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5308,7 +5308,7 @@ func (s *Dms) PatchDmsPartsale(ctx context.Context, request operations.PatchDmsP
 }
 
 // PatchDmsRepairorder - Update a repairorder
-// Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body.
+// Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) PatchDmsRepairorder(ctx context.Context, request operations.PatchDmsRepairorderRequest, opts ...operations.Option) (*operations.PatchDmsRepairorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5523,7 +5523,7 @@ func (s *Dms) PatchDmsRepairorder(ctx context.Context, request operations.PatchD
 }
 
 // PatchDmsVehicle - Update a vehicle
-// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) PatchDmsVehicle(ctx context.Context, request operations.PatchDmsVehicleRequest, opts ...operations.Option) (*operations.PatchDmsVehicleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5738,7 +5738,7 @@ func (s *Dms) PatchDmsVehicle(ctx context.Context, request operations.PatchDmsVe
 }
 
 // PatchDmsVehiclesale - Update a vehiclesale
-// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) PatchDmsVehiclesale(ctx context.Context, request operations.PatchDmsVehiclesaleRequest, opts ...operations.Option) (*operations.PatchDmsVehiclesaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6140,7 +6140,7 @@ func (s *Dms) RemoveDmsAppointment(ctx context.Context, request operations.Remov
 }
 
 // UpdateDmsAppointment - Update an appointment
-// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+// Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) UpdateDmsAppointment(ctx context.Context, request operations.UpdateDmsAppointmentRequest, opts ...operations.Option) (*operations.UpdateDmsAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6355,7 +6355,7 @@ func (s *Dms) UpdateDmsAppointment(ctx context.Context, request operations.Updat
 }
 
 // UpdateDmsOpcode - Update an opcode
-// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body.
+// Updates the DmsOpcode identified by `id`. Provide the unified DmsOpcode fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) UpdateDmsOpcode(ctx context.Context, request operations.UpdateDmsOpcodeRequest, opts ...operations.Option) (*operations.UpdateDmsOpcodeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6570,7 +6570,7 @@ func (s *Dms) UpdateDmsOpcode(ctx context.Context, request operations.UpdateDmsO
 }
 
 // UpdateDmsPart - Update a part
-// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+// Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) UpdateDmsPart(ctx context.Context, request operations.UpdateDmsPartRequest, opts ...operations.Option) (*operations.UpdateDmsPartResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6785,7 +6785,7 @@ func (s *Dms) UpdateDmsPart(ctx context.Context, request operations.UpdateDmsPar
 }
 
 // UpdateDmsPartsale - Update a partsale
-// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body.
+// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) UpdateDmsPartsale(ctx context.Context, request operations.UpdateDmsPartsaleRequest, opts ...operations.Option) (*operations.UpdateDmsPartsaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7000,7 +7000,7 @@ func (s *Dms) UpdateDmsPartsale(ctx context.Context, request operations.UpdateDm
 }
 
 // UpdateDmsRepairorder - Update a repairorder
-// Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body.
+// Updates the DmsRepairorder identified by `id`. Provide the unified DmsRepairorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) UpdateDmsRepairorder(ctx context.Context, request operations.UpdateDmsRepairorderRequest, opts ...operations.Option) (*operations.UpdateDmsRepairorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7215,7 +7215,7 @@ func (s *Dms) UpdateDmsRepairorder(ctx context.Context, request operations.Updat
 }
 
 // UpdateDmsVehicle - Update a vehicle
-// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) UpdateDmsVehicle(ctx context.Context, request operations.UpdateDmsVehicleRequest, opts ...operations.Option) (*operations.UpdateDmsVehicleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -7430,7 +7430,7 @@ func (s *Dms) UpdateDmsVehicle(ctx context.Context, request operations.UpdateDms
 }
 
 // UpdateDmsVehiclesale - Update a vehiclesale
-// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Dms) UpdateDmsVehiclesale(ctx context.Context, request operations.UpdateDmsVehiclesaleRequest, opts ...operations.Option) (*operations.UpdateDmsVehiclesaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

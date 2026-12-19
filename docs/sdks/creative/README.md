@@ -13,7 +13,7 @@
 
 ## CreateAdsCreative
 
-Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Returns the created AdsCreative.
+Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCreative.
 
 ### Example Usage
 
@@ -40,7 +40,7 @@ func main() {
     res, err := s.Creative.CreateAdsCreative(ctx, operations.CreateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("59470fcb-de6f-4ead-9a04-b7b28866c207"),
+            ID: unifiedgosdk.Pointer("3cd15c42-4a15-438f-90c8-33591fe87e99"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -49,7 +49,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-09T13:31:44.167Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T18:28:09.618Z"),
         },
         ConnectionID: "<id>",
     })
@@ -191,7 +191,7 @@ func main() {
 
 ## PatchAdsCreative
 
-Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -218,7 +218,7 @@ func main() {
     res, err := s.Creative.PatchAdsCreative(ctx, operations.PatchAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("a5397e0a-7f25-48bf-85da-8f101b095815"),
+            ID: unifiedgosdk.Pointer("59d9ca90-2912-47ad-9f09-8b208a78b301"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -227,7 +227,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-09T13:31:44.170Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T18:28:09.621Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -316,7 +316,7 @@ func main() {
 
 ## UpdateAdsCreative
 
-Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -343,7 +343,7 @@ func main() {
     res, err := s.Creative.UpdateAdsCreative(ctx, operations.UpdateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("a5397e0a-7f25-48bf-85da-8f101b095815"),
+            ID: unifiedgosdk.Pointer("59d9ca90-2912-47ad-9f09-8b208a78b301"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -352,7 +352,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-09T13:31:44.170Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-09T18:28:09.621Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

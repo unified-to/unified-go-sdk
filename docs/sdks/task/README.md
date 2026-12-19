@@ -33,7 +33,7 @@
 
 ## CreateGenaiTask
 
-Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Returns the created GenaiTask.
+Creates a GenaiTask. Provide the unified GenaiTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiTask.
 
 ### Example Usage
 
@@ -59,10 +59,10 @@ func main() {
 
     res, err := s.Task.CreateGenaiTask(ctx, operations.CreateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-18T00:59:07.880Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-18T20:58:49.067Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("85e63283-899b-44ef-baa5-592bf622f79a"),
+            ID: unifiedgosdk.Pointer("38efeb32-5869-424c-8b34-e1a083350b90"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -77,12 +77,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-25T00:01:06.210Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-25T14:29:14.792Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T22:20:10.768Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-21T07:48:32.947Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -116,7 +116,7 @@ func main() {
 
 ## CreateTaskComment
 
-Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Returns the created TaskComment.
+Creates a TaskComment. Provide the unified TaskComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskComment.
 
 ### Example Usage
 
@@ -144,10 +144,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("a992511a-c854-437a-998c-d982d96e52cb"),
+            ID: unifiedgosdk.Pointer("890d184e-45c6-4e9e-b802-6a4b49f9b4dc"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-19T15:15:46.247Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T22:05:15.505Z"),
         },
         ConnectionID: "<id>",
     })
@@ -180,7 +180,7 @@ func main() {
 
 ## CreateTaskProject
 
-Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Returns the created TaskProject.
+Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskProject.
 
 ### Example Usage
 
@@ -210,7 +210,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("b6404704-8142-45a9-b9bc-02180b9102b5"),
+            ID: unifiedgosdk.Pointer("84a98265-4dad-4bcc-abcc-c9902bf5eafc"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -219,7 +219,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("305060c2-746a-4b3f-b6c8-eaa20f1deb1c"),
+                    ID: unifiedgosdk.Pointer("f42ffa3b-5501-4c21-a323-060c7df6089b"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -233,7 +233,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("9bf7e224-2ede-4670-9c53-1a594be8f950"),
+                    ID: unifiedgosdk.Pointer("0eb81916-8b05-41b4-b568-bdfc9eb8b4f1"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -242,7 +242,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T20:19:15.488Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T22:30:55.669Z"),
         },
         ConnectionID: "<id>",
     })
@@ -275,7 +275,7 @@ func main() {
 
 ## CreateTaskTask
 
-Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Returns the created TaskTask.
+Creates a TaskTask. Provide the unified TaskTask fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskTask.
 
 ### Example Usage
 
@@ -303,16 +303,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-10-30T19:47:39.966Z"),
+            DueAt: types.MustNewTimeFromString("2025-10-31T16:20:09.835Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("a41d48a2-b1f7-40ed-a6d9-148b380aeb4e"),
+            ID: unifiedgosdk.Pointer("1e8ff570-d796-412e-bd1c-dc89e9e99583"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-10-02T09:56:11.004Z"),
+            StartAt: types.MustNewTimeFromString("2025-10-03T06:28:40.873Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -322,7 +322,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-30T23:21:45.437Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-01T09:21:36.449Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",
@@ -901,7 +901,7 @@ func main() {
 
 ## PatchGenaiTask
 
-Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -927,10 +927,10 @@ func main() {
 
     res, err := s.Task.PatchGenaiTask(ctx, operations.PatchGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-18T00:59:07.887Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-18T20:58:49.072Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("9f713339-88bf-46a0-b3dc-a1548bbaa72e"),
+            ID: unifiedgosdk.Pointer("b3123ea0-95cf-423b-953c-89149129124e"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -945,12 +945,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-25T00:01:06.215Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-25T14:29:14.796Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T22:20:10.771Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-21T07:48:32.949Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -985,7 +985,7 @@ func main() {
 
 ## PatchTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1013,10 +1013,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("8826ef3f-6238-447e-b689-f59f32fd67a4"),
+            ID: unifiedgosdk.Pointer("84b12dd4-1484-4ba9-bc56-b453f960d8d5"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-19T15:15:46.249Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T22:05:15.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1050,7 +1050,7 @@ func main() {
 
 ## PatchTaskProject
 
-Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1080,7 +1080,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("b498e2e3-e71b-4513-b0ec-792635584db3"),
+            ID: unifiedgosdk.Pointer("4c105604-7e20-4e8f-a6ea-2497b13a4f61"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -1089,7 +1089,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("c1cbf66e-9d3c-4b75-a9be-b72320437044"),
+                    ID: unifiedgosdk.Pointer("f690d1f4-f4e3-4fea-ac1a-6274cf327cea"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1103,7 +1103,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("af759eeb-a721-4183-937e-fcacbc14cf33"),
+                    ID: unifiedgosdk.Pointer("81f9c9c8-3786-4cd5-8815-199504575d25"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1112,7 +1112,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T20:19:15.489Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T22:30:55.672Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1146,7 +1146,7 @@ func main() {
 
 ## PatchTaskTask
 
-Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1174,16 +1174,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-10-30T19:47:39.974Z"),
+            DueAt: types.MustNewTimeFromString("2025-10-31T16:20:09.841Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("6274550a-439f-4477-bb1e-6594b194f36b"),
+            ID: unifiedgosdk.Pointer("6cff3813-c610-4b91-b1fc-e9f394897bfc"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-10-02T09:56:11.012Z"),
+            StartAt: types.MustNewTimeFromString("2025-10-03T06:28:40.879Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -1193,7 +1193,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-30T23:21:45.441Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-01T09:21:36.452Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",
@@ -1448,7 +1448,7 @@ func main() {
 
 ## UpdateGenaiTask
 
-Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body.
+Updates the GenaiTask identified by `id`. Provide the unified GenaiTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1474,10 +1474,10 @@ func main() {
 
     res, err := s.Task.UpdateGenaiTask(ctx, operations.UpdateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-18T00:59:07.887Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-18T20:58:49.072Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("9f713339-88bf-46a0-b3dc-a1548bbaa72e"),
+            ID: unifiedgosdk.Pointer("b3123ea0-95cf-423b-953c-89149129124e"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -1492,12 +1492,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-25T00:01:06.215Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-25T14:29:14.796Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-20T22:20:10.771Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-21T07:48:32.949Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1532,7 +1532,7 @@ func main() {
 
 ## UpdateTaskComment
 
-Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body.
+Updates the TaskComment identified by `id`. Provide the unified TaskComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1560,10 +1560,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("8826ef3f-6238-447e-b689-f59f32fd67a4"),
+            ID: unifiedgosdk.Pointer("84b12dd4-1484-4ba9-bc56-b453f960d8d5"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-19T15:15:46.249Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-19T22:05:15.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1597,7 +1597,7 @@ func main() {
 
 ## UpdateTaskProject
 
-Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1627,7 +1627,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("b498e2e3-e71b-4513-b0ec-792635584db3"),
+            ID: unifiedgosdk.Pointer("4c105604-7e20-4e8f-a6ea-2497b13a4f61"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -1636,7 +1636,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("c1cbf66e-9d3c-4b75-a9be-b72320437044"),
+                    ID: unifiedgosdk.Pointer("f690d1f4-f4e3-4fea-ac1a-6274cf327cea"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1650,7 +1650,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("af759eeb-a721-4183-937e-fcacbc14cf33"),
+                    ID: unifiedgosdk.Pointer("81f9c9c8-3786-4cd5-8815-199504575d25"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1659,7 +1659,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-16T20:19:15.489Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-16T22:30:55.672Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1693,7 +1693,7 @@ func main() {
 
 ## UpdateTaskTask
 
-Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body.
+Updates the TaskTask identified by `id`. Provide the unified TaskTask fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1721,16 +1721,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-10-30T19:47:39.974Z"),
+            DueAt: types.MustNewTimeFromString("2025-10-31T16:20:09.841Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("6274550a-439f-4477-bb1e-6594b194f36b"),
+            ID: unifiedgosdk.Pointer("6cff3813-c610-4b91-b1fc-e9f394897bfc"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-10-02T09:56:11.012Z"),
+            StartAt: types.MustNewTimeFromString("2025-10-03T06:28:40.879Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -1740,7 +1740,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-04-30T23:21:45.441Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-01T09:21:36.452Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",

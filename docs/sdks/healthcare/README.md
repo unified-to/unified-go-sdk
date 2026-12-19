@@ -51,7 +51,7 @@
 
 ## CreateHealthcareAppointment
 
-Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Returns the created HealthcareAppointment.
+Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareAppointment.
 
 ### Example Usage
 
@@ -80,7 +80,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("25f69bba-b813-4b20-957b-ebf0d4ca37fa"),
+            ID: unifiedgosdk.Pointer("3c649e88-220b-4543-9789-58d10dbfaccf"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -96,7 +96,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-17T21:35:51.986Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-18T21:19:15.486Z"),
         },
         ConnectionID: "<id>",
     })
@@ -129,7 +129,7 @@ func main() {
 
 ## CreateHealthcareDocument
 
-Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Returns the created HealthcareDocument.
+Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareDocument.
 
 ### Example Usage
 
@@ -166,7 +166,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-07-16T04:00:25.853Z"),
             DocumentURL: unifiedgosdk.Pointer("https://noxious-abacus.biz/"),
             Filename: unifiedgosdk.Pointer("quip.eot"),
-            ID: unifiedgosdk.Pointer("601d986e-7014-4995-a3db-eaf8a4160547"),
+            ID: unifiedgosdk.Pointer("110c25e0-0919-4619-a1d7-71f4029bb7d0"),
             IsAiGenerated: unifiedgosdk.Pointer(false),
             IsDraft: unifiedgosdk.Pointer(false),
             Metadata: []shared.HealthcareMetadata{},
@@ -174,7 +174,7 @@ func main() {
             Name: unifiedgosdk.Pointer("History and physical"),
             Status: shared.HealthcareDocumentStatusSuperseded.ToPointer(),
             Type: shared.HealthcareDocumentTypeConsultationNote.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-21T12:09:44.963Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-21T22:56:09.056Z"),
         },
         ConnectionID: "<id>",
     })
@@ -207,7 +207,7 @@ func main() {
 
 ## CreateHealthcareObservation
 
-Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Returns the created HealthcareObservation.
+Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareObservation.
 
 ### Example Usage
 
@@ -265,15 +265,15 @@ func main() {
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2022-12-06T21:34:04.293Z"),
-            ID: unifiedgosdk.Pointer("07dc430c-6933-4981-b1dd-632eed7750cd"),
+            ID: unifiedgosdk.Pointer("4189e92c-37f0-436f-a984-524fcfd032d2"),
             Interpretation: shared.InterpretationCriticalHigh.ToPointer(),
-            IssuedAt: types.MustNewTimeFromString("2025-06-16T18:37:43.939Z"),
+            IssuedAt: types.MustNewTimeFromString("2025-06-17T09:50:28.290Z"),
             Metadata: []shared.HealthcareMetadata{},
             Name: unifiedgosdk.Pointer("Blood pressure panel"),
-            ObservedAt: types.MustNewTimeFromString("2025-02-20T22:40:45.948Z"),
+            ObservedAt: types.MustNewTimeFromString("2025-02-21T11:58:56.774Z"),
             Status: shared.HealthcareObservationStatusCorrected.ToPointer(),
             Type: shared.HealthcareObservationTypeVitalSigns.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-12T14:13:53.668Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-13T10:52:49.633Z"),
         },
         ConnectionID: "<id>",
     })
@@ -306,7 +306,7 @@ func main() {
 
 ## CreateHealthcarePatient
 
-Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Returns the created HealthcarePatient.
+Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcarePatient.
 
 ### Example Usage
 
@@ -339,7 +339,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-16"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-17"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -362,7 +362,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("d92f24ea-7bc4-47e1-9314-f14ba6d44ffd"),
+            ID: unifiedgosdk.Pointer("8beadb0a-0792-4a1b-9ee8-11d3c85b92a5"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -382,7 +382,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-16T06:17:24.550Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-17T05:04:11.439Z"),
         },
         ConnectionID: "<id>",
     })
@@ -2323,7 +2323,7 @@ func main() {
 
 ## PatchHealthcareAppointment
 
-Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2352,7 +2352,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("0d820a88-ec68-48d2-9215-ea500e49ba6f"),
+            ID: unifiedgosdk.Pointer("32c222c4-c2f8-4e78-9c2b-eb48edfca441"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -2368,7 +2368,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-17T21:35:51.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-18T21:19:15.494Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2402,7 +2402,7 @@ func main() {
 
 ## PatchHealthcarePatient
 
-Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2435,7 +2435,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-16"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-17"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -2458,7 +2458,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("7e3e3b08-60c6-4d6a-a98c-7e3a1421e8b2"),
+            ID: unifiedgosdk.Pointer("074f9703-f9bc-4a5f-ae77-3cc2674c494b"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -2478,7 +2478,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-16T06:17:24.569Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-17T05:04:11.456Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2567,7 +2567,7 @@ func main() {
 
 ## UpdateHealthcareAppointment
 
-Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2596,7 +2596,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("0d820a88-ec68-48d2-9215-ea500e49ba6f"),
+            ID: unifiedgosdk.Pointer("32c222c4-c2f8-4e78-9c2b-eb48edfca441"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -2612,7 +2612,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-17T21:35:51.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-18T21:19:15.494Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2646,7 +2646,7 @@ func main() {
 
 ## UpdateHealthcarePatient
 
-Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2679,7 +2679,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-16"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-17"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -2702,7 +2702,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("7e3e3b08-60c6-4d6a-a98c-7e3a1421e8b2"),
+            ID: unifiedgosdk.Pointer("074f9703-f9bc-4a5f-ae77-3cc2674c494b"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -2722,7 +2722,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-16T06:17:24.569Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-17T05:04:11.456Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

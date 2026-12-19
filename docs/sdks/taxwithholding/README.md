@@ -13,7 +13,7 @@
 
 ## CreateHrisTaxwithholding
 
-Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxwithholding.
+Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxwithholding.
 
 ### Example Usage
 
@@ -46,7 +46,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("47a67444-34f9-48c4-a442-5f68f05ee4f0"),
+            ID: unifiedgosdk.Pointer("577420f9-59f8-4f9c-b01e-e8900e243cb1"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -54,7 +54,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T08:04:45.647Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T07:34:12.783Z"),
         },
         ConnectionID: "<id>",
     })
@@ -196,7 +196,7 @@ func main() {
 
 ## PatchHrisTaxwithholding
 
-Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -229,7 +229,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("0069798f-59ea-44a3-a3e7-34e21776686d"),
+            ID: unifiedgosdk.Pointer("6db1b33a-eaec-451c-aec0-fa9e383cbdc4"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -237,7 +237,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T08:04:45.658Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T07:34:12.792Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -326,7 +326,7 @@ func main() {
 
 ## UpdateHrisTaxwithholding
 
-Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -359,7 +359,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("0069798f-59ea-44a3-a3e7-34e21776686d"),
+            ID: unifiedgosdk.Pointer("6db1b33a-eaec-451c-aec0-fa9e383cbdc4"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -367,7 +367,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-28T08:04:45.658Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-29T07:34:12.792Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -31,7 +31,7 @@ func newGuest(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreatePropertyGuest - Create a guest
-// Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+// Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
 func (s *Guest) CreatePropertyGuest(ctx context.Context, request operations.CreatePropertyGuestRequest, opts ...operations.Option) (*operations.CreatePropertyGuestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Guest) ListPropertyGuests(ctx context.Context, request operations.ListP
 }
 
 // PatchPropertyGuest - Update a guest
-// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Guest) PatchPropertyGuest(ctx context.Context, request operations.PatchPropertyGuestRequest, opts ...operations.Option) (*operations.PatchPropertyGuestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Guest) RemovePropertyGuest(ctx context.Context, request operations.Remo
 }
 
 // UpdatePropertyGuest - Update a guest
-// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Guest) UpdatePropertyGuest(ctx context.Context, request operations.UpdatePropertyGuestRequest, opts ...operations.Option) (*operations.UpdatePropertyGuestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

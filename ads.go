@@ -31,7 +31,7 @@ func newAds(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateAdsAd - Create an ad
-// Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Returns the created AdsAd.
+// Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAd.
 func (s *Ads) CreateAdsAd(ctx context.Context, request operations.CreateAdsAdRequest, opts ...operations.Option) (*operations.CreateAdsAdResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Ads) CreateAdsAd(ctx context.Context, request operations.CreateAdsAdReq
 }
 
 // CreateAdsAsset - Create an asset
-// Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Returns the created AdsAsset.
+// Creates a AdsAsset. Provide the unified AdsAsset fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAsset.
 func (s *Ads) CreateAdsAsset(ctx context.Context, request operations.CreateAdsAssetRequest, opts ...operations.Option) (*operations.CreateAdsAssetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Ads) CreateAdsAsset(ctx context.Context, request operations.CreateAdsAs
 }
 
 // CreateAdsAudience - Create an audience
-// Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Returns the created AdsAudience.
+// Creates a AdsAudience. Provide the unified AdsAudience fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudience.
 func (s *Ads) CreateAdsAudience(ctx context.Context, request operations.CreateAdsAudienceRequest, opts ...operations.Option) (*operations.CreateAdsAudienceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Ads) CreateAdsAudience(ctx context.Context, request operations.CreateAd
 }
 
 // CreateAdsAudiencemember - Create an audiencemember
-// Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Returns the created AdsAudiencemember.
+// Creates a AdsAudiencemember. Provide the unified AdsAudiencemember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAudiencemember.
 func (s *Ads) CreateAdsAudiencemember(ctx context.Context, request operations.CreateAdsAudiencememberRequest, opts ...operations.Option) (*operations.CreateAdsAudiencememberResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Ads) CreateAdsAudiencemember(ctx context.Context, request operations.Cr
 }
 
 // CreateAdsCampaign - Create a campaign
-// Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Returns the created AdsCampaign.
+// Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCampaign.
 func (s *Ads) CreateAdsCampaign(ctx context.Context, request operations.CreateAdsCampaignRequest, opts ...operations.Option) (*operations.CreateAdsCampaignResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Ads) CreateAdsCampaign(ctx context.Context, request operations.CreateAd
 }
 
 // CreateAdsConversion - Create a conversion
-// Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Returns the created AdsConversion.
+// Creates a AdsConversion. Provide the unified AdsConversion fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversion.
 func (s *Ads) CreateAdsConversion(ctx context.Context, request operations.CreateAdsConversionRequest, opts ...operations.Option) (*operations.CreateAdsConversionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Ads) CreateAdsConversion(ctx context.Context, request operations.Create
 }
 
 // CreateAdsConversionevent - Create a conversionevent
-// Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+// Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversionevent.
 func (s *Ads) CreateAdsConversionevent(ctx context.Context, request operations.CreateAdsConversioneventRequest, opts ...operations.Option) (*operations.CreateAdsConversioneventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1536,7 +1536,7 @@ func (s *Ads) CreateAdsConversionevent(ctx context.Context, request operations.C
 }
 
 // CreateAdsCreative - Create a creative
-// Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Returns the created AdsCreative.
+// Creates a AdsCreative. Provide the unified AdsCreative fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCreative.
 func (s *Ads) CreateAdsCreative(ctx context.Context, request operations.CreateAdsCreativeRequest, opts ...operations.Option) (*operations.CreateAdsCreativeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1751,7 +1751,7 @@ func (s *Ads) CreateAdsCreative(ctx context.Context, request operations.CreateAd
 }
 
 // CreateAdsGroup - Create a group
-// Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Returns the created AdsGroup.
+// Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsGroup.
 func (s *Ads) CreateAdsGroup(ctx context.Context, request operations.CreateAdsGroupRequest, opts ...operations.Option) (*operations.CreateAdsGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1966,7 +1966,7 @@ func (s *Ads) CreateAdsGroup(ctx context.Context, request operations.CreateAdsGr
 }
 
 // CreateAdsInsertionorder - Create an insertionorder
-// Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Returns the created AdsInsertionorder.
+// Creates a AdsInsertionorder. Provide the unified AdsInsertionorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsInsertionorder.
 func (s *Ads) CreateAdsInsertionorder(ctx context.Context, request operations.CreateAdsInsertionorderRequest, opts ...operations.Option) (*operations.CreateAdsInsertionorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2181,7 +2181,7 @@ func (s *Ads) CreateAdsInsertionorder(ctx context.Context, request operations.Cr
 }
 
 // CreateAdsKeyword - Create a keyword
-// Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+// Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsKeyword.
 func (s *Ads) CreateAdsKeyword(ctx context.Context, request operations.CreateAdsKeywordRequest, opts ...operations.Option) (*operations.CreateAdsKeywordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2396,7 +2396,7 @@ func (s *Ads) CreateAdsKeyword(ctx context.Context, request operations.CreateAds
 }
 
 // CreateAdsOrganization - Create an organization
-// Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Returns the created AdsOrganization.
+// Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsOrganization.
 func (s *Ads) CreateAdsOrganization(ctx context.Context, request operations.CreateAdsOrganizationRequest, opts ...operations.Option) (*operations.CreateAdsOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8227,7 +8227,7 @@ func (s *Ads) ListAdsTargets(ctx context.Context, request operations.ListAdsTarg
 }
 
 // PatchAdsAd - Update an ad
-// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsAd(ctx context.Context, request operations.PatchAdsAdRequest, opts ...operations.Option) (*operations.PatchAdsAdResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8442,7 +8442,7 @@ func (s *Ads) PatchAdsAd(ctx context.Context, request operations.PatchAdsAdReque
 }
 
 // PatchAdsAsset - Update an asset
-// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsAsset(ctx context.Context, request operations.PatchAdsAssetRequest, opts ...operations.Option) (*operations.PatchAdsAssetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8657,7 +8657,7 @@ func (s *Ads) PatchAdsAsset(ctx context.Context, request operations.PatchAdsAsse
 }
 
 // PatchAdsAudience - Update an audience
-// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsAudience(ctx context.Context, request operations.PatchAdsAudienceRequest, opts ...operations.Option) (*operations.PatchAdsAudienceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8872,7 +8872,7 @@ func (s *Ads) PatchAdsAudience(ctx context.Context, request operations.PatchAdsA
 }
 
 // PatchAdsCampaign - Update a campaign
-// Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+// Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsCampaign(ctx context.Context, request operations.PatchAdsCampaignRequest, opts ...operations.Option) (*operations.PatchAdsCampaignResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9087,7 +9087,7 @@ func (s *Ads) PatchAdsCampaign(ctx context.Context, request operations.PatchAdsC
 }
 
 // PatchAdsConversion - Update a conversion
-// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsConversion(ctx context.Context, request operations.PatchAdsConversionRequest, opts ...operations.Option) (*operations.PatchAdsConversionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9302,7 +9302,7 @@ func (s *Ads) PatchAdsConversion(ctx context.Context, request operations.PatchAd
 }
 
 // PatchAdsCreative - Update a creative
-// Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+// Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsCreative(ctx context.Context, request operations.PatchAdsCreativeRequest, opts ...operations.Option) (*operations.PatchAdsCreativeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9517,7 +9517,7 @@ func (s *Ads) PatchAdsCreative(ctx context.Context, request operations.PatchAdsC
 }
 
 // PatchAdsGroup - Update a group
-// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsGroup(ctx context.Context, request operations.PatchAdsGroupRequest, opts ...operations.Option) (*operations.PatchAdsGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9732,7 +9732,7 @@ func (s *Ads) PatchAdsGroup(ctx context.Context, request operations.PatchAdsGrou
 }
 
 // PatchAdsInsertionorder - Update an insertionorder
-// Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+// Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsInsertionorder(ctx context.Context, request operations.PatchAdsInsertionorderRequest, opts ...operations.Option) (*operations.PatchAdsInsertionorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9947,7 +9947,7 @@ func (s *Ads) PatchAdsInsertionorder(ctx context.Context, request operations.Pat
 }
 
 // PatchAdsKeyword - Update a keyword
-// Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+// Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsKeyword(ctx context.Context, request operations.PatchAdsKeywordRequest, opts ...operations.Option) (*operations.PatchAdsKeywordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10162,7 +10162,7 @@ func (s *Ads) PatchAdsKeyword(ctx context.Context, request operations.PatchAdsKe
 }
 
 // PatchAdsOrganization - Update an organization
-// Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+// Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) PatchAdsOrganization(ctx context.Context, request operations.PatchAdsOrganizationRequest, opts ...operations.Option) (*operations.PatchAdsOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12060,7 +12060,7 @@ func (s *Ads) RemoveAdsOrganization(ctx context.Context, request operations.Remo
 }
 
 // UpdateAdsAd - Update an ad
-// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsAd(ctx context.Context, request operations.UpdateAdsAdRequest, opts ...operations.Option) (*operations.UpdateAdsAdResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12275,7 +12275,7 @@ func (s *Ads) UpdateAdsAd(ctx context.Context, request operations.UpdateAdsAdReq
 }
 
 // UpdateAdsAsset - Update an asset
-// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body.
+// Updates the AdsAsset identified by `id`. Provide the unified AdsAsset fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsAsset(ctx context.Context, request operations.UpdateAdsAssetRequest, opts ...operations.Option) (*operations.UpdateAdsAssetResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12490,7 +12490,7 @@ func (s *Ads) UpdateAdsAsset(ctx context.Context, request operations.UpdateAdsAs
 }
 
 // UpdateAdsAudience - Update an audience
-// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body.
+// Updates the AdsAudience identified by `id`. Provide the unified AdsAudience fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsAudience(ctx context.Context, request operations.UpdateAdsAudienceRequest, opts ...operations.Option) (*operations.UpdateAdsAudienceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12705,7 +12705,7 @@ func (s *Ads) UpdateAdsAudience(ctx context.Context, request operations.UpdateAd
 }
 
 // UpdateAdsCampaign - Update a campaign
-// Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+// Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsCampaign(ctx context.Context, request operations.UpdateAdsCampaignRequest, opts ...operations.Option) (*operations.UpdateAdsCampaignResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12920,7 +12920,7 @@ func (s *Ads) UpdateAdsCampaign(ctx context.Context, request operations.UpdateAd
 }
 
 // UpdateAdsConversion - Update a conversion
-// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body.
+// Updates the AdsConversion identified by `id`. Provide the unified AdsConversion fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsConversion(ctx context.Context, request operations.UpdateAdsConversionRequest, opts ...operations.Option) (*operations.UpdateAdsConversionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13135,7 +13135,7 @@ func (s *Ads) UpdateAdsConversion(ctx context.Context, request operations.Update
 }
 
 // UpdateAdsCreative - Update a creative
-// Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body.
+// Updates the AdsCreative identified by `id`. Provide the unified AdsCreative fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsCreative(ctx context.Context, request operations.UpdateAdsCreativeRequest, opts ...operations.Option) (*operations.UpdateAdsCreativeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13350,7 +13350,7 @@ func (s *Ads) UpdateAdsCreative(ctx context.Context, request operations.UpdateAd
 }
 
 // UpdateAdsGroup - Update a group
-// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsGroup(ctx context.Context, request operations.UpdateAdsGroupRequest, opts ...operations.Option) (*operations.UpdateAdsGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13565,7 +13565,7 @@ func (s *Ads) UpdateAdsGroup(ctx context.Context, request operations.UpdateAdsGr
 }
 
 // UpdateAdsInsertionorder - Update an insertionorder
-// Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body.
+// Updates the AdsInsertionorder identified by `id`. Provide the unified AdsInsertionorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsInsertionorder(ctx context.Context, request operations.UpdateAdsInsertionorderRequest, opts ...operations.Option) (*operations.UpdateAdsInsertionorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13780,7 +13780,7 @@ func (s *Ads) UpdateAdsInsertionorder(ctx context.Context, request operations.Up
 }
 
 // UpdateAdsKeyword - Update a keyword
-// Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+// Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsKeyword(ctx context.Context, request operations.UpdateAdsKeywordRequest, opts ...operations.Option) (*operations.UpdateAdsKeywordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13995,7 +13995,7 @@ func (s *Ads) UpdateAdsKeyword(ctx context.Context, request operations.UpdateAds
 }
 
 // UpdateAdsOrganization - Update an organization
-// Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+// Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ads) UpdateAdsOrganization(ctx context.Context, request operations.UpdateAdsOrganizationRequest, opts ...operations.Option) (*operations.UpdateAdsOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -31,7 +31,7 @@ func newSocial(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateSocialComment - Create a comment
-// Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Returns the created SocialComment.
+// Creates a SocialComment. Provide the unified SocialComment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialComment.
 func (s *Social) CreateSocialComment(ctx context.Context, request operations.CreateSocialCommentRequest, opts ...operations.Option) (*operations.CreateSocialCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Social) CreateSocialComment(ctx context.Context, request operations.Cre
 }
 
 // CreateSocialPost - Create a post
-// Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Returns the created SocialPost.
+// Creates a SocialPost. Provide the unified SocialPost fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SocialPost.
 func (s *Social) CreateSocialPost(ctx context.Context, request operations.CreateSocialPostRequest, opts ...operations.Option) (*operations.CreateSocialPostResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2541,7 +2541,7 @@ func (s *Social) ListSocialReviews(ctx context.Context, request operations.ListS
 }
 
 // PatchSocialComment - Update a comment
-// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Social) PatchSocialComment(ctx context.Context, request operations.PatchSocialCommentRequest, opts ...operations.Option) (*operations.PatchSocialCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2756,7 +2756,7 @@ func (s *Social) PatchSocialComment(ctx context.Context, request operations.Patc
 }
 
 // PatchSocialPost - Update a post
-// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Social) PatchSocialPost(ctx context.Context, request operations.PatchSocialPostRequest, opts ...operations.Option) (*operations.PatchSocialPostResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2971,7 +2971,7 @@ func (s *Social) PatchSocialPost(ctx context.Context, request operations.PatchSo
 }
 
 // PatchSocialReview - Update a review
-// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body.
+// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Social) PatchSocialReview(ctx context.Context, request operations.PatchSocialReviewRequest, opts ...operations.Option) (*operations.PatchSocialReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3560,7 +3560,7 @@ func (s *Social) RemoveSocialPost(ctx context.Context, request operations.Remove
 }
 
 // UpdateSocialComment - Update a comment
-// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body.
+// Updates the SocialComment identified by `id`. Provide the unified SocialComment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Social) UpdateSocialComment(ctx context.Context, request operations.UpdateSocialCommentRequest, opts ...operations.Option) (*operations.UpdateSocialCommentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3775,7 +3775,7 @@ func (s *Social) UpdateSocialComment(ctx context.Context, request operations.Upd
 }
 
 // UpdateSocialPost - Update a post
-// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body.
+// Updates the SocialPost identified by `id`. Provide the unified SocialPost fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Social) UpdateSocialPost(ctx context.Context, request operations.UpdateSocialPostRequest, opts ...operations.Option) (*operations.UpdateSocialPostResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3990,7 +3990,7 @@ func (s *Social) UpdateSocialPost(ctx context.Context, request operations.Update
 }
 
 // UpdateSocialReview - Update a review
-// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body.
+// Updates the SocialReview identified by `id`. Provide the unified SocialReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Social) UpdateSocialReview(ctx context.Context, request operations.UpdateSocialReviewRequest, opts ...operations.Option) (*operations.UpdateSocialReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

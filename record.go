@@ -31,7 +31,7 @@ func newRecord(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateDatastoreRecord - Create a record
-// Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Returns the created DatastoreRecord.
+// Creates a DatastoreRecord. Provide the unified DatastoreRecord fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreRecord.
 func (s *Record) CreateDatastoreRecord(ctx context.Context, request operations.CreateDatastoreRecordRequest, opts ...operations.Option) (*operations.CreateDatastoreRecordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Record) ListDatastoreRecords(ctx context.Context, request operations.Li
 }
 
 // PatchDatastoreRecord - Update a record
-// Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body.
+// Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Record) PatchDatastoreRecord(ctx context.Context, request operations.PatchDatastoreRecordRequest, opts ...operations.Option) (*operations.PatchDatastoreRecordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Record) RemoveDatastoreRecord(ctx context.Context, request operations.R
 }
 
 // UpdateDatastoreRecord - Update a record
-// Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body.
+// Updates the DatastoreRecord identified by `id`. Provide the unified DatastoreRecord fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Record) UpdateDatastoreRecord(ctx context.Context, request operations.UpdateDatastoreRecordRequest, opts ...operations.Option) (*operations.UpdateDatastoreRecordResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

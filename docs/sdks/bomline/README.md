@@ -13,7 +13,7 @@
 
 ## CreatePlmBomline
 
-Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Returns the created PlmBomline.
+Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmBomline.
 
 ### Example Usage
 
@@ -41,11 +41,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("74fc1fbc-498f-4a5d-9d6f-d80b222f291f"),
+            ID: unifiedgosdk.Pointer("9c16be40-584e-4e64-a01b-e09274bcbab8"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-27T16:15:08.846Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-27T21:45:27.296Z"),
         },
         ConnectionID: "<id>",
     })
@@ -187,7 +187,7 @@ func main() {
 
 ## PatchPlmBomline
 
-Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -215,11 +215,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8"),
+            ID: unifiedgosdk.Pointer("6d4531d0-1508-476b-911d-eeac1c311119"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-27T16:15:08.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-27T21:45:27.297Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -308,7 +308,7 @@ func main() {
 
 ## UpdatePlmBomline
 
-Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -336,11 +336,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("f98d6c3f-d9ed-445a-8ac6-5d20d3a244d8"),
+            ID: unifiedgosdk.Pointer("6d4531d0-1508-476b-911d-eeac1c311119"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-27T16:15:08.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-27T21:45:27.297Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -31,7 +31,7 @@ func newMartech(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateMartechCampaign - Create a campaign
-// Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Returns the created MarketingCampaign.
+// Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingCampaign.
 func (s *Martech) CreateMartechCampaign(ctx context.Context, request operations.CreateMartechCampaignRequest, opts ...operations.Option) (*operations.CreateMartechCampaignResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Martech) CreateMartechCampaign(ctx context.Context, request operations.
 }
 
 // CreateMartechList - Create a list
-// Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Returns the created MarketingList.
+// Creates a MarketingList. Provide the unified MarketingList fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingList.
 func (s *Martech) CreateMartechList(ctx context.Context, request operations.CreateMartechListRequest, opts ...operations.Option) (*operations.CreateMartechListResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Martech) CreateMartechList(ctx context.Context, request operations.Crea
 }
 
 // CreateMartechMember - Create a member
-// Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Returns the created MarketingMember.
+// Creates a MarketingMember. Provide the unified MarketingMember fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingMember.
 func (s *Martech) CreateMartechMember(ctx context.Context, request operations.CreateMartechMemberRequest, opts ...operations.Option) (*operations.CreateMartechMemberResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2132,7 +2132,7 @@ func (s *Martech) ListMartechReports(ctx context.Context, request operations.Lis
 }
 
 // PatchMartechCampaign - Update a campaign
-// Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+// Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Martech) PatchMartechCampaign(ctx context.Context, request operations.PatchMartechCampaignRequest, opts ...operations.Option) (*operations.PatchMartechCampaignResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2347,7 +2347,7 @@ func (s *Martech) PatchMartechCampaign(ctx context.Context, request operations.P
 }
 
 // PatchMartechList - Update a list
-// Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+// Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Martech) PatchMartechList(ctx context.Context, request operations.PatchMartechListRequest, opts ...operations.Option) (*operations.PatchMartechListResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2562,7 +2562,7 @@ func (s *Martech) PatchMartechList(ctx context.Context, request operations.Patch
 }
 
 // PatchMartechMember - Update a member
-// Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+// Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Martech) PatchMartechMember(ctx context.Context, request operations.PatchMartechMemberRequest, opts ...operations.Option) (*operations.PatchMartechMemberResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3338,7 +3338,7 @@ func (s *Martech) RemoveMartechMember(ctx context.Context, request operations.Re
 }
 
 // UpdateMartechCampaign - Update a campaign
-// Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+// Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Martech) UpdateMartechCampaign(ctx context.Context, request operations.UpdateMartechCampaignRequest, opts ...operations.Option) (*operations.UpdateMartechCampaignResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3553,7 +3553,7 @@ func (s *Martech) UpdateMartechCampaign(ctx context.Context, request operations.
 }
 
 // UpdateMartechList - Update a list
-// Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body.
+// Updates the MarketingList identified by `id`. Provide the unified MarketingList fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Martech) UpdateMartechList(ctx context.Context, request operations.UpdateMartechListRequest, opts ...operations.Option) (*operations.UpdateMartechListResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3768,7 +3768,7 @@ func (s *Martech) UpdateMartechList(ctx context.Context, request operations.Upda
 }
 
 // UpdateMartechMember - Update a member
-// Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body.
+// Updates the MarketingMember identified by `id`. Provide the unified MarketingMember fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Martech) UpdateMartechMember(ctx context.Context, request operations.UpdateMartechMemberRequest, opts ...operations.Option) (*operations.UpdateMartechMemberResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

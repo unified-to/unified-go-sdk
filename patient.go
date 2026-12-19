@@ -31,7 +31,7 @@ func newPatient(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateHealthcarePatient - Create a patient
-// Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Returns the created HealthcarePatient.
+// Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcarePatient.
 func (s *Patient) CreateHealthcarePatient(ctx context.Context, request operations.CreateHealthcarePatientRequest, opts ...operations.Option) (*operations.CreateHealthcarePatientResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1490,7 +1490,7 @@ func (s *Patient) ListHealthcarePatients(ctx context.Context, request operations
 }
 
 // PatchHealthcarePatient - Update a patient
-// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Patient) PatchHealthcarePatient(ctx context.Context, request operations.PatchHealthcarePatientRequest, opts ...operations.Option) (*operations.PatchHealthcarePatientResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1705,7 +1705,7 @@ func (s *Patient) PatchHealthcarePatient(ctx context.Context, request operations
 }
 
 // UpdateHealthcarePatient - Update a patient
-// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Patient) UpdateHealthcarePatient(ctx context.Context, request operations.UpdateHealthcarePatientRequest, opts ...operations.Option) (*operations.UpdateHealthcarePatientResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

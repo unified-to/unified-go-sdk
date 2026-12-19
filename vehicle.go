@@ -31,7 +31,7 @@ func newVehicle(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateDmsVehicle - Create a vehicle
-// Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Returns the created DmsVehicle.
+// Creates a DmsVehicle. Provide the unified DmsVehicle fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehicle.
 func (s *Vehicle) CreateDmsVehicle(ctx context.Context, request operations.CreateDmsVehicleRequest, opts ...operations.Option) (*operations.CreateDmsVehicleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Vehicle) ListDmsVehicles(ctx context.Context, request operations.ListDm
 }
 
 // PatchDmsVehicle - Update a vehicle
-// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Vehicle) PatchDmsVehicle(ctx context.Context, request operations.PatchDmsVehicleRequest, opts ...operations.Option) (*operations.PatchDmsVehicleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Vehicle) PatchDmsVehicle(ctx context.Context, request operations.PatchD
 }
 
 // UpdateDmsVehicle - Update a vehicle
-// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body.
+// Updates the DmsVehicle identified by `id`. Provide the unified DmsVehicle fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Vehicle) UpdateDmsVehicle(ctx context.Context, request operations.UpdateDmsVehicleRequest, opts ...operations.Option) (*operations.UpdateDmsVehicleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -31,7 +31,7 @@ func newHealthcare(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateHealthcareAppointment - Create an appointment
-// Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Returns the created HealthcareAppointment.
+// Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareAppointment.
 func (s *Healthcare) CreateHealthcareAppointment(ctx context.Context, request operations.CreateHealthcareAppointmentRequest, opts ...operations.Option) (*operations.CreateHealthcareAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Healthcare) CreateHealthcareAppointment(ctx context.Context, request op
 }
 
 // CreateHealthcareDocument - Create a document
-// Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Returns the created HealthcareDocument.
+// Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareDocument.
 func (s *Healthcare) CreateHealthcareDocument(ctx context.Context, request operations.CreateHealthcareDocumentRequest, opts ...operations.Option) (*operations.CreateHealthcareDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Healthcare) CreateHealthcareDocument(ctx context.Context, request opera
 }
 
 // CreateHealthcareObservation - Create an observation
-// Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Returns the created HealthcareObservation.
+// Creates a HealthcareObservation. Provide the unified HealthcareObservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareObservation.
 func (s *Healthcare) CreateHealthcareObservation(ctx context.Context, request operations.CreateHealthcareObservationRequest, opts ...operations.Option) (*operations.CreateHealthcareObservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Healthcare) CreateHealthcareObservation(ctx context.Context, request op
 }
 
 // CreateHealthcarePatient - Create a patient
-// Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Returns the created HealthcarePatient.
+// Creates a HealthcarePatient. Provide the unified HealthcarePatient fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcarePatient.
 func (s *Healthcare) CreateHealthcarePatient(ctx context.Context, request operations.CreateHealthcarePatientRequest, opts ...operations.Option) (*operations.CreateHealthcarePatientResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8171,7 +8171,7 @@ func (s *Healthcare) ListHealthcareSlots(ctx context.Context, request operations
 }
 
 // PatchHealthcareAppointment - Update an appointment
-// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Healthcare) PatchHealthcareAppointment(ctx context.Context, request operations.PatchHealthcareAppointmentRequest, opts ...operations.Option) (*operations.PatchHealthcareAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8386,7 +8386,7 @@ func (s *Healthcare) PatchHealthcareAppointment(ctx context.Context, request ope
 }
 
 // PatchHealthcarePatient - Update a patient
-// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Healthcare) PatchHealthcarePatient(ctx context.Context, request operations.PatchHealthcarePatientRequest, opts ...operations.Option) (*operations.PatchHealthcarePatientResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -8788,7 +8788,7 @@ func (s *Healthcare) RemoveHealthcareAppointment(ctx context.Context, request op
 }
 
 // UpdateHealthcareAppointment - Update an appointment
-// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+// Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Healthcare) UpdateHealthcareAppointment(ctx context.Context, request operations.UpdateHealthcareAppointmentRequest, opts ...operations.Option) (*operations.UpdateHealthcareAppointmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9003,7 +9003,7 @@ func (s *Healthcare) UpdateHealthcareAppointment(ctx context.Context, request op
 }
 
 // UpdateHealthcarePatient - Update a patient
-// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body.
+// Updates the HealthcarePatient identified by `id`. Provide the unified HealthcarePatient fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Healthcare) UpdateHealthcarePatient(ctx context.Context, request operations.UpdateHealthcarePatientRequest, opts ...operations.Option) (*operations.UpdateHealthcarePatientResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

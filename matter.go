@@ -31,7 +31,7 @@ func newMatter(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateLegalMatter - Create a matter
-// Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Returns the created LegalMatter.
+// Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalMatter.
 func (s *Matter) CreateLegalMatter(ctx context.Context, request operations.CreateLegalMatterRequest, opts ...operations.Option) (*operations.CreateLegalMatterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Matter) ListLegalMatters(ctx context.Context, request operations.ListLe
 }
 
 // PatchLegalMatter - Update a matter
-// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Matter) PatchLegalMatter(ctx context.Context, request operations.PatchLegalMatterRequest, opts ...operations.Option) (*operations.PatchLegalMatterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Matter) RemoveLegalMatter(ctx context.Context, request operations.Remov
 }
 
 // UpdateLegalMatter - Update a matter
-// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+// Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Matter) UpdateLegalMatter(ctx context.Context, request operations.UpdateLegalMatterRequest, opts ...operations.Option) (*operations.UpdateLegalMatterResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

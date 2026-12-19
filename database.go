@@ -31,7 +31,7 @@ func newDatabase(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateDatastoreDatabase - Create a database
-// Creates a DatastoreDatabase. Provide the unified DatastoreDatabase fields in the request body; they are mapped to the provider's API. Returns the created DatastoreDatabase.
+// Creates a DatastoreDatabase. Provide the unified DatastoreDatabase fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DatastoreDatabase.
 func (s *Database) CreateDatastoreDatabase(ctx context.Context, request operations.CreateDatastoreDatabaseRequest, opts ...operations.Option) (*operations.CreateDatastoreDatabaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Database) ListDatastoreDatabases(ctx context.Context, request operation
 }
 
 // PatchDatastoreDatabase - Update a database
-// Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body.
+// Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Database) PatchDatastoreDatabase(ctx context.Context, request operations.PatchDatastoreDatabaseRequest, opts ...operations.Option) (*operations.PatchDatastoreDatabaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Database) RemoveDatastoreDatabase(ctx context.Context, request operatio
 }
 
 // UpdateDatastoreDatabase - Update a database
-// Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body.
+// Updates the DatastoreDatabase identified by `id`. Provide the unified DatastoreDatabase fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Database) UpdateDatastoreDatabase(ctx context.Context, request operations.UpdateDatastoreDatabaseRequest, opts ...operations.Option) (*operations.UpdateDatastoreDatabaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

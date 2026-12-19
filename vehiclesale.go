@@ -31,7 +31,7 @@ func newVehiclesale(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks
 }
 
 // CreateDmsVehiclesale - Create a vehiclesale
-// Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Returns the created DmsVehiclesale.
+// Creates a DmsVehiclesale. Provide the unified DmsVehiclesale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsVehiclesale.
 func (s *Vehiclesale) CreateDmsVehiclesale(ctx context.Context, request operations.CreateDmsVehiclesaleRequest, opts ...operations.Option) (*operations.CreateDmsVehiclesaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Vehiclesale) ListDmsVehiclesales(ctx context.Context, request operation
 }
 
 // PatchDmsVehiclesale - Update a vehiclesale
-// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Vehiclesale) PatchDmsVehiclesale(ctx context.Context, request operations.PatchDmsVehiclesaleRequest, opts ...operations.Option) (*operations.PatchDmsVehiclesaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Vehiclesale) PatchDmsVehiclesale(ctx context.Context, request operation
 }
 
 // UpdateDmsVehiclesale - Update a vehiclesale
-// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body.
+// Updates the DmsVehiclesale identified by `id`. Provide the unified DmsVehiclesale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Vehiclesale) UpdateDmsVehiclesale(ctx context.Context, request operations.UpdateDmsVehiclesaleRequest, opts ...operations.Option) (*operations.UpdateDmsVehiclesaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

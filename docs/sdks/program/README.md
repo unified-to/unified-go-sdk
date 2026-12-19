@@ -13,7 +13,7 @@
 
 ## CreateAffiliateProgram
 
-Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Returns the created AffiliateProgram.
+Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliateProgram.
 
 ### Example Usage
 
@@ -42,9 +42,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-03-29T01:42:09.478Z"),
+            EndAt: types.MustNewTimeFromString("2025-03-29T17:09:41.647Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("a01757e4-6464-4b60-bd3c-c9a72a5871a5"),
+            ID: unifiedgosdk.Pointer("14b837e0-83a2-400e-b390-de5ddc62ee20"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -59,10 +59,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-10T05:15:04.345Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-10T20:42:36.514Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-29T04:37:24.630Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-30T02:57:39.515Z"),
         },
         ConnectionID: "<id>",
     })
@@ -204,7 +204,7 @@ func main() {
 
 ## PatchAffiliateProgram
 
-Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -233,9 +233,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-03-29T01:42:09.486Z"),
+            EndAt: types.MustNewTimeFromString("2025-03-29T17:09:41.651Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("1f1c0eee-b1fb-40c4-b7d5-3dfbe34c41ed"),
+            ID: unifiedgosdk.Pointer("6806471b-5a3f-4df7-b312-7ec50c7254c9"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -250,10 +250,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-10T05:15:04.353Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-10T20:42:36.518Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-29T04:37:24.641Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-30T02:57:39.522Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -342,7 +342,7 @@ func main() {
 
 ## UpdateAffiliateProgram
 
-Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -371,9 +371,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-03-29T01:42:09.486Z"),
+            EndAt: types.MustNewTimeFromString("2025-03-29T17:09:41.651Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("1f1c0eee-b1fb-40c4-b7d5-3dfbe34c41ed"),
+            ID: unifiedgosdk.Pointer("6806471b-5a3f-4df7-b312-7ec50c7254c9"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -388,10 +388,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-10T05:15:04.353Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-10T20:42:36.518Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-29T04:37:24.641Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-30T02:57:39.522Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

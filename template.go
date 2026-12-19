@@ -31,7 +31,7 @@ func newTemplate(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateComputeTemplate - Create a template
-// Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Returns the created ComputeTemplate.
+// Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeTemplate.
 func (s *Template) CreateComputeTemplate(ctx context.Context, request operations.CreateComputeTemplateRequest, opts ...operations.Option) (*operations.CreateComputeTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1494,7 +1494,7 @@ func (s *Template) ListSigningTemplates(ctx context.Context, request operations.
 }
 
 // PatchComputeTemplate - Update a template
-// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Template) PatchComputeTemplate(ctx context.Context, request operations.PatchComputeTemplateRequest, opts ...operations.Option) (*operations.PatchComputeTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1896,7 +1896,7 @@ func (s *Template) RemoveComputeTemplate(ctx context.Context, request operations
 }
 
 // UpdateComputeTemplate - Update a template
-// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+// Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Template) UpdateComputeTemplate(ctx context.Context, request operations.UpdateComputeTemplateRequest, opts ...operations.Option) (*operations.UpdateComputeTemplateResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -13,7 +13,7 @@
 
 ## CreateMessagingChannel
 
-Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Returns the created MessagingChannel.
+Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingChannel.
 
 ### Example Usage
 
@@ -42,13 +42,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("14f7b76d-af17-45e5-91f0-4ec41680cb76"),
+            ID: unifiedgosdk.Pointer("11d52c5e-ad29-42bb-82c5-3449897bf3f1"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T14:19:48.701Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T11:16:08.993Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -191,7 +191,7 @@ func main() {
 
 ## PatchMessagingChannel
 
-Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -220,13 +220,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("23d159fa-c5f8-4226-8530-b84933a3f3e5"),
+            ID: unifiedgosdk.Pointer("8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T14:19:48.710Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T11:16:08.997Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -316,7 +316,7 @@ func main() {
 
 ## UpdateMessagingChannel
 
-Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -345,13 +345,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("23d159fa-c5f8-4226-8530-b84933a3f3e5"),
+            ID: unifiedgosdk.Pointer("8c5e05c2-e1ed-45e4-8a40-4e07b8a991c4"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T14:19:48.710Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T11:16:08.997Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",

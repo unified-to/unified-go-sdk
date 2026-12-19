@@ -21,7 +21,7 @@
 
 ## CreateDmsAppointment
 
-Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Returns the created DmsAppointment.
+Creates a DmsAppointment. Provide the unified DmsAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsAppointment.
 
 ### Example Usage
 
@@ -48,37 +48,37 @@ func main() {
     res, err := s.Appointment.CreateDmsAppointment(ctx, operations.CreateDmsAppointmentRequest{
         DmsAppointment: shared.DmsAppointment{
             CreatedAt: types.MustNewTimeFromString("2023-10-16T02:56:45.127Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-25T07:36:33.896Z"),
-            ID: unifiedgosdk.Pointer("4075ad19-280f-4777-806b-2934b685883e"),
+            EndAt: types.MustNewTimeFromString("2026-05-26T03:32:28.520Z"),
+            ID: unifiedgosdk.Pointer("1d5fdc6a-9847-4c0b-b874-3b4e6fc7c434"),
             Metadata: []shared.DmsMetadata{},
             Notes: unifiedgosdk.Pointer("Soluta conitor timidus confero."),
             Number: unifiedgosdk.Pointer("A541909"),
             Services: []shared.DmsAppointmentService{
                 shared.DmsAppointmentService{
-                    ID: unifiedgosdk.Pointer("0e0b6916-2992-439e-be8b-64c640ac9315"),
+                    ID: unifiedgosdk.Pointer("46d3c4bb-cd77-427b-b939-ffa7c0a53c1e"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeWarranty.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Check engine light on"),
-                    ID: unifiedgosdk.Pointer("52b63186-790b-423b-babb-c094924c1359"),
+                    ID: unifiedgosdk.Pointer("20e65f71-be8f-40fe-b697-2e7bb7d33593"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Due for service"),
-                    ID: unifiedgosdk.Pointer("f7b8ec94-e8c0-4d92-b283-b0ad272f6026"),
+                    ID: unifiedgosdk.Pointer("e685af4c-d300-4074-8232-d4ffc10016f4"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-05-25T00:36:33.896Z"),
+            StartAt: types.MustNewTimeFromString("2026-05-25T20:32:28.520Z"),
             Status: shared.DmsAppointmentStatusCancelled.ToPointer(),
             TransportType: shared.TransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-16T14:26:29.361Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-17T01:55:33.824Z"),
         },
         ConnectionID: "<id>",
     })
@@ -111,7 +111,7 @@ func main() {
 
 ## CreateHealthcareAppointment
 
-Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Returns the created HealthcareAppointment.
+Creates a HealthcareAppointment. Provide the unified HealthcareAppointment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareAppointment.
 
 ### Example Usage
 
@@ -140,7 +140,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("25f69bba-b813-4b20-957b-ebf0d4ca37fa"),
+            ID: unifiedgosdk.Pointer("3c649e88-220b-4543-9789-58d10dbfaccf"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -156,7 +156,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-17T21:35:51.986Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-18T21:19:15.486Z"),
         },
         ConnectionID: "<id>",
     })
@@ -516,7 +516,7 @@ func main() {
 
 ## PatchDmsAppointment
 
-Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -543,37 +543,37 @@ func main() {
     res, err := s.Appointment.PatchDmsAppointment(ctx, operations.PatchDmsAppointmentRequest{
         DmsAppointment: shared.DmsAppointment{
             CreatedAt: types.MustNewTimeFromString("2023-10-16T02:56:45.127Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-25T07:36:33.906Z"),
-            ID: unifiedgosdk.Pointer("d4797904-a4ac-4a44-aeb6-bc008d29d9fe"),
+            EndAt: types.MustNewTimeFromString("2026-05-26T03:32:28.530Z"),
+            ID: unifiedgosdk.Pointer("d93cc656-8d50-47e7-891f-348b1285be17"),
             Metadata: []shared.DmsMetadata{},
             Notes: unifiedgosdk.Pointer("Soluta conitor timidus confero."),
             Number: unifiedgosdk.Pointer("A541909"),
             Services: []shared.DmsAppointmentService{
                 shared.DmsAppointmentService{
-                    ID: unifiedgosdk.Pointer("0856d5f8-419c-47a0-a2eb-bdb084324b86"),
+                    ID: unifiedgosdk.Pointer("17e241f1-17c6-4f09-8fe6-bd1de63879cd"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeWarranty.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Check engine light on"),
-                    ID: unifiedgosdk.Pointer("995cbd9a-01f3-403c-9054-756dc76b2ab4"),
+                    ID: unifiedgosdk.Pointer("2645209b-69e2-42ce-b279-e238423b9611"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Due for service"),
-                    ID: unifiedgosdk.Pointer("dd55c22f-c334-4ed3-b4c1-ed4e2ec6581b"),
+                    ID: unifiedgosdk.Pointer("ad6f7a9a-c24e-41b7-a70a-d18eddd85c51"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-05-25T00:36:33.906Z"),
+            StartAt: types.MustNewTimeFromString("2026-05-25T20:32:28.530Z"),
             Status: shared.DmsAppointmentStatusCancelled.ToPointer(),
             TransportType: shared.TransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-16T14:26:29.367Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-17T01:55:33.829Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -607,7 +607,7 @@ func main() {
 
 ## PatchHealthcareAppointment
 
-Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -636,7 +636,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("0d820a88-ec68-48d2-9215-ea500e49ba6f"),
+            ID: unifiedgosdk.Pointer("32c222c4-c2f8-4e78-9c2b-eb48edfca441"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -652,7 +652,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-17T21:35:51.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-18T21:19:15.494Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -796,7 +796,7 @@ func main() {
 
 ## UpdateDmsAppointment
 
-Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body.
+Updates the DmsAppointment identified by `id`. Provide the unified DmsAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -823,37 +823,37 @@ func main() {
     res, err := s.Appointment.UpdateDmsAppointment(ctx, operations.UpdateDmsAppointmentRequest{
         DmsAppointment: shared.DmsAppointment{
             CreatedAt: types.MustNewTimeFromString("2023-10-16T02:56:45.127Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-25T07:36:33.906Z"),
-            ID: unifiedgosdk.Pointer("d4797904-a4ac-4a44-aeb6-bc008d29d9fe"),
+            EndAt: types.MustNewTimeFromString("2026-05-26T03:32:28.530Z"),
+            ID: unifiedgosdk.Pointer("d93cc656-8d50-47e7-891f-348b1285be17"),
             Metadata: []shared.DmsMetadata{},
             Notes: unifiedgosdk.Pointer("Soluta conitor timidus confero."),
             Number: unifiedgosdk.Pointer("A541909"),
             Services: []shared.DmsAppointmentService{
                 shared.DmsAppointmentService{
-                    ID: unifiedgosdk.Pointer("0856d5f8-419c-47a0-a2eb-bdb084324b86"),
+                    ID: unifiedgosdk.Pointer("17e241f1-17c6-4f09-8fe6-bd1de63879cd"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeWarranty.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Check engine light on"),
-                    ID: unifiedgosdk.Pointer("995cbd9a-01f3-403c-9054-756dc76b2ab4"),
+                    ID: unifiedgosdk.Pointer("2645209b-69e2-42ce-b279-e238423b9611"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Due for service"),
-                    ID: unifiedgosdk.Pointer("dd55c22f-c334-4ed3-b4c1-ed4e2ec6581b"),
+                    ID: unifiedgosdk.Pointer("ad6f7a9a-c24e-41b7-a70a-d18eddd85c51"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-05-25T00:36:33.906Z"),
+            StartAt: types.MustNewTimeFromString("2026-05-25T20:32:28.530Z"),
             Status: shared.DmsAppointmentStatusCancelled.ToPointer(),
             TransportType: shared.TransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-16T14:26:29.367Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-17T01:55:33.829Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -887,7 +887,7 @@ func main() {
 
 ## UpdateHealthcareAppointment
 
-Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body.
+Updates the HealthcareAppointment identified by `id`. Provide the unified HealthcareAppointment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -916,7 +916,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("0d820a88-ec68-48d2-9215-ea500e49ba6f"),
+            ID: unifiedgosdk.Pointer("32c222c4-c2f8-4e78-9c2b-eb48edfca441"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -932,7 +932,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-17T21:35:51.999Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-18T21:19:15.494Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

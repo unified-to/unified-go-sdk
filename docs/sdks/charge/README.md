@@ -13,7 +13,7 @@
 
 ## CreatePropertyCharge
 
-Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyCharge.
 
 ### Example Usage
 
@@ -43,14 +43,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("27159435-ec8d-4cbf-bebc-2508f0aaa83e"),
+            ID: unifiedgosdk.Pointer("fb41ed11-1a8a-43b5-8017-acbbf492be99"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T20:26:11.405Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-08T01:41:27.426Z"),
         },
         ConnectionID: "<id>",
     })
@@ -192,7 +192,7 @@ func main() {
 
 ## PatchPropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -222,14 +222,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("61419811-d586-444e-8100-0b29fda4d8d5"),
+            ID: unifiedgosdk.Pointer("ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T20:26:11.406Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-08T01:41:27.428Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -318,7 +318,7 @@ func main() {
 
 ## UpdatePropertyCharge
 
-Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -348,14 +348,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("61419811-d586-444e-8100-0b29fda4d8d5"),
+            ID: unifiedgosdk.Pointer("ae3a5a7d-b83b-4fd3-a721-cf9d61b02f67"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-07T20:26:11.406Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-08T01:41:27.428Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -31,7 +31,7 @@ func newAffiliate(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *
 }
 
 // CreateAffiliatePartner - Create a partner
-// Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Returns the created AffiliatePartner.
+// Creates a AffiliatePartner. Provide the unified AffiliatePartner fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliatePartner.
 func (s *Affiliate) CreateAffiliatePartner(ctx context.Context, request operations.CreateAffiliatePartnerRequest, opts ...operations.Option) (*operations.CreateAffiliatePartnerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Affiliate) CreateAffiliatePartner(ctx context.Context, request operatio
 }
 
 // CreateAffiliateProgram - Create a program
-// Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Returns the created AffiliateProgram.
+// Creates a AffiliateProgram. Provide the unified AffiliateProgram fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AffiliateProgram.
 func (s *Affiliate) CreateAffiliateProgram(ctx context.Context, request operations.CreateAffiliateProgramRequest, opts ...operations.Option) (*operations.CreateAffiliateProgramResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1917,7 +1917,7 @@ func (s *Affiliate) ListAffiliateReports(ctx context.Context, request operations
 }
 
 // PatchAffiliatePartner - Update a partner
-// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Affiliate) PatchAffiliatePartner(ctx context.Context, request operations.PatchAffiliatePartnerRequest, opts ...operations.Option) (*operations.PatchAffiliatePartnerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2132,7 +2132,7 @@ func (s *Affiliate) PatchAffiliatePartner(ctx context.Context, request operation
 }
 
 // PatchAffiliateProgram - Update a program
-// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Affiliate) PatchAffiliateProgram(ctx context.Context, request operations.PatchAffiliateProgramRequest, opts ...operations.Option) (*operations.PatchAffiliateProgramResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2721,7 +2721,7 @@ func (s *Affiliate) RemoveAffiliateProgram(ctx context.Context, request operatio
 }
 
 // UpdateAffiliatePartner - Update a partner
-// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body.
+// Updates the AffiliatePartner identified by `id`. Provide the unified AffiliatePartner fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Affiliate) UpdateAffiliatePartner(ctx context.Context, request operations.UpdateAffiliatePartnerRequest, opts ...operations.Option) (*operations.UpdateAffiliatePartnerResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2936,7 +2936,7 @@ func (s *Affiliate) UpdateAffiliatePartner(ctx context.Context, request operatio
 }
 
 // UpdateAffiliateProgram - Update a program
-// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body.
+// Updates the AffiliateProgram identified by `id`. Provide the unified AffiliateProgram fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Affiliate) UpdateAffiliateProgram(ctx context.Context, request operations.UpdateAffiliateProgramRequest, opts ...operations.Option) (*operations.UpdateAffiliateProgramResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

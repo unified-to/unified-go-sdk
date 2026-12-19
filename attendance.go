@@ -31,7 +31,7 @@ func newAttendance(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateHrisAttendance - Create an attendance
-// Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+// Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
 func (s *Attendance) CreateHrisAttendance(ctx context.Context, request operations.CreateHrisAttendanceRequest, opts ...operations.Option) (*operations.CreateHrisAttendanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Attendance) ListHrisAttendances(ctx context.Context, request operations
 }
 
 // PatchHrisAttendance - Update an attendance
-// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Attendance) PatchHrisAttendance(ctx context.Context, request operations.PatchHrisAttendanceRequest, opts ...operations.Option) (*operations.PatchHrisAttendanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Attendance) RemoveHrisAttendance(ctx context.Context, request operation
 }
 
 // UpdateHrisAttendance - Update an attendance
-// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Attendance) UpdateHrisAttendance(ctx context.Context, request operations.UpdateHrisAttendanceRequest, opts ...operations.Option) (*operations.UpdateHrisAttendanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

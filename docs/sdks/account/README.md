@@ -13,7 +13,7 @@
 
 ## CreateAccountingAccount
 
-Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Returns the created AccountingAccount.
+Creates a AccountingAccount. Provide the unified AccountingAccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingAccount.
 
 ### Example Usage
 
@@ -44,7 +44,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("6a4c8653-1782-4abb-9cc4-b9d8ff3556db"),
+            ID: unifiedgosdk.Pointer("2aa6723a-d41e-40fd-a7f6-ddd19bd53417"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -57,7 +57,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-21T15:18:15.146Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T21:28:20.465Z"),
         },
         ConnectionID: "<id>",
     })
@@ -199,7 +199,7 @@ func main() {
 
 ## PatchAccountingAccount
 
-Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -230,7 +230,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("71c094d3-1f51-4737-b71a-24c8c8781577"),
+            ID: unifiedgosdk.Pointer("720d433b-27d0-4bb0-aa44-9e98514050bc"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -243,7 +243,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-21T15:18:15.148Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T21:28:20.466Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -332,7 +332,7 @@ func main() {
 
 ## UpdateAccountingAccount
 
-Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body.
+Updates the AccountingAccount identified by `id`. Provide the unified AccountingAccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -363,7 +363,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("CAD"),
             CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
             Description: unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-            ID: unifiedgosdk.Pointer("71c094d3-1f51-4737-b71a-24c8c8781577"),
+            ID: unifiedgosdk.Pointer("720d433b-27d0-4bb0-aa44-9e98514050bc"),
             IsPayable: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Savings Account"),
@@ -376,7 +376,7 @@ func main() {
                 },
             },
             Type: shared.TypeAccountsReceivable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-21T15:18:15.148Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-21T21:28:20.466Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

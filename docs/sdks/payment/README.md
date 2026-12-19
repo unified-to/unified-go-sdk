@@ -35,7 +35,7 @@
 
 ## CreatePaymentLink
 
-Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Returns the created PaymentLink.
+Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentLink.
 
 ### Example Usage
 
@@ -68,13 +68,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("2f9c11bc-4d1b-444a-a90c-46ef9c5952b0"),
+            ID: unifiedgosdk.Pointer("b2528322-ff7f-4525-bc61-69ec8b8f6885"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("aa2e7651-92e7-4b39-85ee-5d6eed71493c"),
+                    ID: unifiedgosdk.Pointer("c58c8bfb-d3b9-48e0-b013-eda901d4f4ca"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -86,7 +86,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("8c56d64b-e325-4980-8242-936650d8d011"),
+                    ID: unifiedgosdk.Pointer("8564e58a-8d38-4fa0-8702-055676b8c608"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -98,7 +98,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("0bdde9c9-f8d6-49d1-910b-584e9a653c5c"),
+                    ID: unifiedgosdk.Pointer("f425a1cb-1def-4ce2-8967-90e5973e5686"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -111,8 +111,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-28T03:06:02.810Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/2f9c11bc-4d1b-444a-a90c-46ef9c5952b0"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-28T09:16:05.188Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/b2528322-ff7f-4525-bc61-69ec8b8f6885"),
         },
         ConnectionID: "<id>",
     })
@@ -145,7 +145,7 @@ func main() {
 
 ## CreatePaymentPayment
 
-Creates a PaymentPayment. Provide the unified PaymentPayment fields in the request body; they are mapped to the provider's API. Returns the created PaymentPayment.
+Creates a PaymentPayment. Provide the unified PaymentPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentPayment.
 
 ### Example Usage
 
@@ -178,7 +178,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-10T00:19:42.086Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             FeeAmount: unifiedgosdk.Pointer[float64](2055.82),
-            ID: unifiedgosdk.Pointer("93f21a85-73fe-4148-b1cb-9b2c86e6c990"),
+            ID: unifiedgosdk.Pointer("d063eb18-dbe3-41fa-8330-1d40e459173b"),
             Metadata: []shared.PaymentMetadata{},
             NetAmount: unifiedgosdk.Pointer[float64](68824.18),
             Notes: unifiedgosdk.Pointer("Auctus patruus causa vulnus decet thymum curvo eligendi."),
@@ -190,7 +190,7 @@ func main() {
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](70880.0),
             Type: shared.PaymentPaymentTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T23:51:04.675Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T18:40:35.103Z"),
         },
         ConnectionID: "<id>",
     })
@@ -223,7 +223,7 @@ func main() {
 
 ## CreatePaymentSubscription
 
-Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Returns the created PaymentSubscription.
+Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentSubscription.
 
 ### Example Usage
 
@@ -255,7 +255,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("b30a3638-c196-4193-b6e8-164711c46d85"),
+            ID: unifiedgosdk.Pointer("50b4a76a-2596-4426-914b-092107ec6421"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -264,7 +264,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T09:18:24.278Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T12:10:29.143Z"),
         },
         ConnectionID: "<id>",
     })
@@ -297,7 +297,7 @@ func main() {
 
 ## CreatePropertyPayment
 
-Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyPayment.
 
 ### Example Usage
 
@@ -325,14 +325,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("d2378f55-4b3a-4699-b9bd-0b741f6c14e1"),
+            ID: unifiedgosdk.Pointer("cc8418d9-2437-4360-ad7e-fe2935707ea1"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-23T11:28:26.447Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-23T14:27:09.880Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1019,7 +1019,7 @@ func main() {
 
 ## PatchPaymentLink
 
-Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1052,13 +1052,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            ID: unifiedgosdk.Pointer("14183744-d6f3-4249-8f15-ff8802c51e64"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("a1f6598c-7ad9-4bb0-a1fc-a16dc2bc34a1"),
+                    ID: unifiedgosdk.Pointer("e3e99e4e-eed2-4737-88e8-ea8c16ce95c6"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -1070,7 +1070,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("275b48dc-2513-4ffe-ae01-5447cd250875"),
+                    ID: unifiedgosdk.Pointer("0f8bab76-0653-4220-b6ea-21fdc820fc2d"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -1082,7 +1082,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("0659a165-b602-4720-8068-13570cc91751"),
+                    ID: unifiedgosdk.Pointer("acf7e3f3-b846-445c-a6f7-40024a531fca"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -1095,8 +1095,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-28T03:06:02.813Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-28T09:16:05.190Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/14183744-d6f3-4249-8f15-ff8802c51e64"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1130,7 +1130,7 @@ func main() {
 
 ## PatchPaymentPayment
 
-Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body.
+Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1163,7 +1163,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-10T00:19:42.086Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             FeeAmount: unifiedgosdk.Pointer[float64](2055.82),
-            ID: unifiedgosdk.Pointer("dfdd4cc2-f818-43b8-a676-303c1a9edd1c"),
+            ID: unifiedgosdk.Pointer("e9ff1363-bf86-472e-9162-7cdd6a0df464"),
             Metadata: []shared.PaymentMetadata{},
             NetAmount: unifiedgosdk.Pointer[float64](68824.18),
             Notes: unifiedgosdk.Pointer("Auctus patruus causa vulnus decet thymum curvo eligendi."),
@@ -1175,7 +1175,7 @@ func main() {
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](70880.0),
             Type: shared.PaymentPaymentTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T23:51:04.689Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T18:40:35.114Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1209,7 +1209,7 @@ func main() {
 
 ## PatchPaymentSubscription
 
-Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1241,7 +1241,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("a351f041-9ead-4317-86fd-e2733db7a14c"),
+            ID: unifiedgosdk.Pointer("b4f95440-c36f-402b-b963-147fa3f31be4"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -1250,7 +1250,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T09:18:24.279Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T12:10:29.144Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1284,7 +1284,7 @@ func main() {
 
 ## PatchPropertyPayment
 
-Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1312,14 +1312,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("660d953b-db7c-4bd9-9799-89a5dbfe00bd"),
+            ID: unifiedgosdk.Pointer("926ade1a-e9e4-4b8c-a754-90463177733d"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-23T11:28:26.448Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-23T14:27:09.880Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1573,7 +1573,7 @@ func main() {
 
 ## UpdatePaymentLink
 
-Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1606,13 +1606,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            ID: unifiedgosdk.Pointer("14183744-d6f3-4249-8f15-ff8802c51e64"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("a1f6598c-7ad9-4bb0-a1fc-a16dc2bc34a1"),
+                    ID: unifiedgosdk.Pointer("e3e99e4e-eed2-4737-88e8-ea8c16ce95c6"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -1624,7 +1624,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("275b48dc-2513-4ffe-ae01-5447cd250875"),
+                    ID: unifiedgosdk.Pointer("0f8bab76-0653-4220-b6ea-21fdc820fc2d"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -1636,7 +1636,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("0659a165-b602-4720-8068-13570cc91751"),
+                    ID: unifiedgosdk.Pointer("acf7e3f3-b846-445c-a6f7-40024a531fca"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -1649,8 +1649,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-28T03:06:02.813Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/923c2f1b-c034-4f7f-9fe9-ca4919aa0e3a"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-28T09:16:05.190Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/14183744-d6f3-4249-8f15-ff8802c51e64"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1684,7 +1684,7 @@ func main() {
 
 ## UpdatePaymentPayment
 
-Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body.
+Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1717,7 +1717,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-10T00:19:42.086Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             FeeAmount: unifiedgosdk.Pointer[float64](2055.82),
-            ID: unifiedgosdk.Pointer("dfdd4cc2-f818-43b8-a676-303c1a9edd1c"),
+            ID: unifiedgosdk.Pointer("e9ff1363-bf86-472e-9162-7cdd6a0df464"),
             Metadata: []shared.PaymentMetadata{},
             NetAmount: unifiedgosdk.Pointer[float64](68824.18),
             Notes: unifiedgosdk.Pointer("Auctus patruus causa vulnus decet thymum curvo eligendi."),
@@ -1729,7 +1729,7 @@ func main() {
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](70880.0),
             Type: shared.PaymentPaymentTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-21T23:51:04.689Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-22T18:40:35.114Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1763,7 +1763,7 @@ func main() {
 
 ## UpdatePaymentSubscription
 
-Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1795,7 +1795,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("a351f041-9ead-4317-86fd-e2733db7a14c"),
+            ID: unifiedgosdk.Pointer("b4f95440-c36f-402b-b963-147fa3f31be4"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -1804,7 +1804,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T09:18:24.279Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T12:10:29.144Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1838,7 +1838,7 @@ func main() {
 
 ## UpdatePropertyPayment
 
-Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1866,14 +1866,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("660d953b-db7c-4bd9-9799-89a5dbfe00bd"),
+            ID: unifiedgosdk.Pointer("926ade1a-e9e4-4b8c-a754-90463177733d"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-23T11:28:26.448Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-23T14:27:09.880Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

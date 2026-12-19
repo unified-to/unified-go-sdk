@@ -44,7 +44,7 @@
 
 ## CreateCrmCompany
 
-Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Returns the created CrmCompany.
+Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmCompany.
 
 ### Example Usage
 
@@ -99,7 +99,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("c2366d8b-bad7-4643-ad33-a49b165a368e"),
+            ID: unifiedgosdk.Pointer("c0437c3f-b956-4b6f-96ec-09381beeceeb"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -114,7 +114,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ba57805d-eeae-409f-b170-56eee9b771ce"),
+                    ID: unifiedgosdk.Pointer("6445804b-058b-45c5-9405-f43b40c3ea24"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -135,7 +135,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-15T10:02:16.387Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-16T04:08:55.244Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -171,7 +171,7 @@ func main() {
 
 ## CreateCrmContact
 
-Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Returns the created CrmContact.
+Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmContact.
 
 ### Example Usage
 
@@ -215,7 +215,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("6a33137b-00f7-4970-a096-d8bd0ef2129c"),
+            ID: unifiedgosdk.Pointer("2be10452-ea90-4ba6-925e-20d1de779190"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -229,7 +229,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f4073024-7568-43b2-bc52-455e0aa8b3d2"),
+                    ID: unifiedgosdk.Pointer("49cc283f-49b5-4a95-a914-05455031c3ae"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -249,7 +249,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:02:28.462Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:39:02.001Z"),
         },
         ConnectionID: "<id>",
     })
@@ -282,7 +282,7 @@ func main() {
 
 ## CreateCrmDeal
 
-Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Returns the created CrmDeal.
+Creates a CrmDeal. Provide the unified CrmDeal fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmDeal.
 
 ### Example Usage
 
@@ -309,12 +309,12 @@ func main() {
     res, err := s.Crm.CreateCrmDeal(ctx, operations.CreateCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-22T10:43:28.441Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-08T11:54:04.399Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-22T15:45:31.709Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-09T03:47:46.667Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("7857c75e-f4ad-49c1-ba84-179c44d64cbc"),
+            ID: unifiedgosdk.Pointer("66ad2a00-5858-462e-9dcc-919122e6b59b"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -323,7 +323,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d99a844c-4eb3-4112-bf5e-dedde803680b"),
+                    ID: unifiedgosdk.Pointer("9b58ad5c-cf48-4489-971a-61a532fa3b53"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -338,7 +338,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-03T06:41:08.958Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-03T16:03:38.824Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -372,7 +372,7 @@ func main() {
 
 ## CreateCrmEvent
 
-Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Returns the created CrmEvent.
+Creates a CrmEvent. Provide the unified CrmEvent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmEvent.
 
 ### Example Usage
 
@@ -401,13 +401,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-20T19:26:12.618Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-21T12:30:24.783Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("438a3cf7-4193-4014-8bff-87b93aaf5d52"),
+            ID: unifiedgosdk.Pointer("91957d92-2cdd-4d44-8b99-81737aaf43a9"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-08T06:18:22.285Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-09T06:28:15.658Z"),
         },
         ConnectionID: "<id>",
     })
@@ -440,7 +440,7 @@ func main() {
 
 ## CreateCrmLead
 
-Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Returns the created CrmLead.
+Creates a CrmLead. Provide the unified CrmLead fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmLead.
 
 ### Example Usage
 
@@ -483,7 +483,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("d5cc13a0-32e8-43c6-b91a-f7bcfdc91438"),
+            ID: unifiedgosdk.Pointer("6a276d57-8db7-43d5-8c4e-d9609d1dd1d5"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -497,7 +497,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8a0b45b8-c060-4bcd-985c-56ea407bf7d3"),
+                    ID: unifiedgosdk.Pointer("cabc2f0d-67b2-4db3-9ca6-a56f4a08928c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -523,7 +523,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-22T20:01:01.296Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-22T22:04:58.394Z"),
         },
         ConnectionID: "<id>",
     })
@@ -556,7 +556,7 @@ func main() {
 
 ## CreateCrmPipeline
 
-Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Returns the created CrmPipeline.
+Creates a CrmPipeline. Provide the unified CrmPipeline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmPipeline.
 
 ### Example Usage
 
@@ -585,7 +585,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
             DealProbability: unifiedgosdk.Pointer[float64](99.0),
             DisplayOrder: unifiedgosdk.Pointer[float64](8.0),
-            ID: unifiedgosdk.Pointer("ec4d68cd-d1b4-4dbd-9993-6d8c88ba6b5a"),
+            ID: unifiedgosdk.Pointer("ac0ce5aa-f8b7-4583-9e01-03b573fd1c2c"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CrmMetadata{},
             Name: unifiedgosdk.Pointer("Bespoke Steel Chicken"),
@@ -595,13 +595,13 @@ func main() {
                     CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
                     DealProbability: unifiedgosdk.Pointer[float64](84.0),
                     DisplayOrder: unifiedgosdk.Pointer[float64](72.0),
-                    ID: unifiedgosdk.Pointer("c2ffbc58-704a-442f-b789-c2abe2f5612b"),
+                    ID: unifiedgosdk.Pointer("d3bd18a2-fd61-449c-bd02-21e61bfee5b7"),
                     IsClosed: unifiedgosdk.Pointer(true),
                     Name: unifiedgosdk.Pointer("Barba."),
-                    UpdatedAt: types.MustNewTimeFromString("2025-11-21T20:28:32.031Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-11-22T14:11:50.720Z"),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-12-14T11:37:14.687Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-15T05:43:16.407Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1342,7 +1342,7 @@ func main() {
 
 ## PatchCrmCompany
 
-Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1397,7 +1397,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579"),
+            ID: unifiedgosdk.Pointer("b296c3a5-e942-4d56-bd52-354fcf08f53e"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -1412,7 +1412,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("27ab01a2-5f36-47ec-9f72-9d998711bf6e"),
+                    ID: unifiedgosdk.Pointer("4d4922f5-f7c3-4214-afc6-05afd92e4ab7"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1433,7 +1433,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-15T10:02:16.397Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-16T04:08:55.251Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -1470,7 +1470,7 @@ func main() {
 
 ## PatchCrmContact
 
-Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1514,7 +1514,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("91174b51-31c3-4196-8a24-62ec7ec8b840"),
+            ID: unifiedgosdk.Pointer("bf3e4a71-2016-436d-9942-59e1c6f10d68"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -1528,7 +1528,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f868252c-3d9e-4f7b-b77a-b21a12e77f82"),
+                    ID: unifiedgosdk.Pointer("33ebf844-0044-42bb-b25c-6aef805e110f"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1548,7 +1548,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:02:28.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:39:02.001Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1582,7 +1582,7 @@ func main() {
 
 ## PatchCrmDeal
 
-Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1609,12 +1609,12 @@ func main() {
     res, err := s.Crm.PatchCrmDeal(ctx, operations.PatchCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-22T10:43:28.443Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-08T11:54:04.406Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-22T15:45:31.711Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-09T03:47:46.673Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("1dc9daa1-eb78-462c-be02-77f518ac9e52"),
+            ID: unifiedgosdk.Pointer("a4cc1a0d-d828-44a7-972d-b4b88efa43a8"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -1623,7 +1623,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5f2d9ce5-53bc-48e9-bd89-91395a0be221"),
+                    ID: unifiedgosdk.Pointer("524b2f4f-57b3-4dc2-9d28-cfd317d8d4af"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1638,7 +1638,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-03T06:41:08.961Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-03T16:03:38.828Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -1673,7 +1673,7 @@ func main() {
 
 ## PatchCrmEvent
 
-Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1702,13 +1702,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-20T19:26:12.632Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-21T12:30:24.795Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb"),
+            ID: unifiedgosdk.Pointer("95f8240b-cc16-4b5a-9157-3f15b1c62ef6"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-08T06:18:22.305Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-09T06:28:15.675Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1742,7 +1742,7 @@ func main() {
 
 ## PatchCrmLead
 
-Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1785,7 +1785,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("e6feb2b3-a828-4e16-b2c5-5e5267e994a2"),
+            ID: unifiedgosdk.Pointer("87b88812-26dc-4117-a2be-3c75bf4cea2c"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -1799,7 +1799,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("9601f398-a457-4763-bc9d-1069b64ae033"),
+                    ID: unifiedgosdk.Pointer("5758ab07-3362-4899-8806-3c6038a1da63"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1825,7 +1825,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-22T20:01:01.297Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-22T22:04:58.395Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1859,7 +1859,7 @@ func main() {
 
 ## PatchCrmPipeline
 
-Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1888,7 +1888,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
             DealProbability: unifiedgosdk.Pointer[float64](99.0),
             DisplayOrder: unifiedgosdk.Pointer[float64](8.0),
-            ID: unifiedgosdk.Pointer("71b9e800-3384-409a-b2b7-123b53f055a4"),
+            ID: unifiedgosdk.Pointer("0227136a-ed01-4a15-ba0d-fb8721ad89ea"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CrmMetadata{},
             Name: unifiedgosdk.Pointer("Bespoke Steel Chicken"),
@@ -1898,13 +1898,13 @@ func main() {
                     CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
                     DealProbability: unifiedgosdk.Pointer[float64](84.0),
                     DisplayOrder: unifiedgosdk.Pointer[float64](72.0),
-                    ID: unifiedgosdk.Pointer("8948509e-ab19-4619-b02f-309b3e67fdbf"),
+                    ID: unifiedgosdk.Pointer("1ac4a6e3-2017-4599-96ab-b7387294d53a"),
                     IsClosed: unifiedgosdk.Pointer(true),
                     Name: unifiedgosdk.Pointer("Barba."),
-                    UpdatedAt: types.MustNewTimeFromString("2025-11-21T20:28:32.035Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-11-22T14:11:50.725Z"),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-12-14T11:37:14.691Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-15T05:43:16.412Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2268,7 +2268,7 @@ func main() {
 
 ## UpdateCrmCompany
 
-Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2323,7 +2323,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579"),
+            ID: unifiedgosdk.Pointer("b296c3a5-e942-4d56-bd52-354fcf08f53e"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -2338,7 +2338,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("27ab01a2-5f36-47ec-9f72-9d998711bf6e"),
+                    ID: unifiedgosdk.Pointer("4d4922f5-f7c3-4214-afc6-05afd92e4ab7"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2359,7 +2359,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-15T10:02:16.397Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-16T04:08:55.251Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -2396,7 +2396,7 @@ func main() {
 
 ## UpdateCrmContact
 
-Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2440,7 +2440,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("91174b51-31c3-4196-8a24-62ec7ec8b840"),
+            ID: unifiedgosdk.Pointer("bf3e4a71-2016-436d-9942-59e1c6f10d68"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -2454,7 +2454,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f868252c-3d9e-4f7b-b77a-b21a12e77f82"),
+                    ID: unifiedgosdk.Pointer("33ebf844-0044-42bb-b25c-6aef805e110f"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2474,7 +2474,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:02:28.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:39:02.001Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2508,7 +2508,7 @@ func main() {
 
 ## UpdateCrmDeal
 
-Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body.
+Updates the CrmDeal identified by `id`. Provide the unified CrmDeal fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2535,12 +2535,12 @@ func main() {
     res, err := s.Crm.UpdateCrmDeal(ctx, operations.UpdateCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-22T10:43:28.443Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-08T11:54:04.406Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-22T15:45:31.711Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-09T03:47:46.673Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("1dc9daa1-eb78-462c-be02-77f518ac9e52"),
+            ID: unifiedgosdk.Pointer("a4cc1a0d-d828-44a7-972d-b4b88efa43a8"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -2549,7 +2549,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5f2d9ce5-53bc-48e9-bd89-91395a0be221"),
+                    ID: unifiedgosdk.Pointer("524b2f4f-57b3-4dc2-9d28-cfd317d8d4af"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2564,7 +2564,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-03T06:41:08.961Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-03T16:03:38.828Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -2599,7 +2599,7 @@ func main() {
 
 ## UpdateCrmEvent
 
-Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body.
+Updates the CrmEvent identified by `id`. Provide the unified CrmEvent fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2628,13 +2628,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-20T19:26:12.632Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-21T12:30:24.795Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("d48b7f0f-0af0-48c0-96f6-d4d4b007cbcb"),
+            ID: unifiedgosdk.Pointer("95f8240b-cc16-4b5a-9157-3f15b1c62ef6"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-08T06:18:22.305Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-09T06:28:15.675Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2668,7 +2668,7 @@ func main() {
 
 ## UpdateCrmLead
 
-Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body.
+Updates the CrmLead identified by `id`. Provide the unified CrmLead fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2711,7 +2711,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("e6feb2b3-a828-4e16-b2c5-5e5267e994a2"),
+            ID: unifiedgosdk.Pointer("87b88812-26dc-4117-a2be-3c75bf4cea2c"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -2725,7 +2725,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("9601f398-a457-4763-bc9d-1069b64ae033"),
+                    ID: unifiedgosdk.Pointer("5758ab07-3362-4899-8806-3c6038a1da63"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -2751,7 +2751,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-22T20:01:01.297Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-22T22:04:58.395Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2785,7 +2785,7 @@ func main() {
 
 ## UpdateCrmPipeline
 
-Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body.
+Updates the CrmPipeline identified by `id`. Provide the unified CrmPipeline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -2814,7 +2814,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
             DealProbability: unifiedgosdk.Pointer[float64](99.0),
             DisplayOrder: unifiedgosdk.Pointer[float64](8.0),
-            ID: unifiedgosdk.Pointer("71b9e800-3384-409a-b2b7-123b53f055a4"),
+            ID: unifiedgosdk.Pointer("0227136a-ed01-4a15-ba0d-fb8721ad89ea"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CrmMetadata{},
             Name: unifiedgosdk.Pointer("Bespoke Steel Chicken"),
@@ -2824,13 +2824,13 @@ func main() {
                     CreatedAt: types.MustNewTimeFromString("2022-12-28T13:45:38.446Z"),
                     DealProbability: unifiedgosdk.Pointer[float64](84.0),
                     DisplayOrder: unifiedgosdk.Pointer[float64](72.0),
-                    ID: unifiedgosdk.Pointer("8948509e-ab19-4619-b02f-309b3e67fdbf"),
+                    ID: unifiedgosdk.Pointer("1ac4a6e3-2017-4599-96ab-b7387294d53a"),
                     IsClosed: unifiedgosdk.Pointer(true),
                     Name: unifiedgosdk.Pointer("Barba."),
-                    UpdatedAt: types.MustNewTimeFromString("2025-11-21T20:28:32.035Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-11-22T14:11:50.725Z"),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-12-14T11:37:14.691Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-15T05:43:16.412Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

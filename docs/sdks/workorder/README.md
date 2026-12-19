@@ -13,7 +13,7 @@
 
 ## CreatePropertyWorkorder
 
-Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
 
 ### Example Usage
 
@@ -40,20 +40,20 @@ func main() {
     res, err := s.Workorder.CreatePropertyWorkorder(ctx, operations.CreatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T23:57:12.391Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-15T06:20:52.557Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("9698bf8e-834e-4af7-8898-70bbed9f1b6e"),
+            ID: unifiedgosdk.Pointer("2ebafa37-6e70-42bb-82d7-f6a86512874d"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T18:42:44.877Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T21:22:55.866Z"),
         },
         ConnectionID: "<id>",
     })
@@ -195,7 +195,7 @@ func main() {
 
 ## PatchPropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -222,20 +222,20 @@ func main() {
     res, err := s.Workorder.PatchPropertyWorkorder(ctx, operations.PatchPropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T23:57:12.393Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-15T06:20:52.559Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("c37eb549-e127-4ee3-9d46-1589eb8a878c"),
+            ID: unifiedgosdk.Pointer("df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T18:42:44.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T21:22:55.866Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -324,7 +324,7 @@ func main() {
 
 ## UpdatePropertyWorkorder
 
-Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -351,20 +351,20 @@ func main() {
     res, err := s.Workorder.UpdatePropertyWorkorder(ctx, operations.UpdatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-14T23:57:12.393Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-15T06:20:52.559Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("c37eb549-e127-4ee3-9d46-1589eb8a878c"),
+            ID: unifiedgosdk.Pointer("df6a3c5f-fc28-4bb6-ae81-7428fb2fc8de"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-28T18:42:44.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-28T21:22:55.866Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

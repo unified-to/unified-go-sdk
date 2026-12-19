@@ -13,7 +13,7 @@
 
 ## CreatePropertyProspect
 
-Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
 
 ### Example Usage
 
@@ -49,7 +49,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8ab312aa-d246-4ed3-a00a-5084859a51e4"),
+            ID: unifiedgosdk.Pointer("049b34bd-27cb-4346-b4e9-643ea2ca6b70"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -62,7 +62,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-12T19:03:40.058Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-13T18:56:40.574Z"),
         },
         ConnectionID: "<id>",
     })
@@ -204,7 +204,7 @@ func main() {
 
 ## PatchPropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -240,7 +240,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("54a3c5d0-968e-4831-a85d-f664041b8b00"),
+            ID: unifiedgosdk.Pointer("9e7033d7-de99-4f19-9fde-242dcfcc55b0"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -253,7 +253,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-12T19:03:40.067Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-13T18:56:40.581Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -342,7 +342,7 @@ func main() {
 
 ## UpdatePropertyProspect
 
-Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -378,7 +378,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("54a3c5d0-968e-4831-a85d-f664041b8b00"),
+            ID: unifiedgosdk.Pointer("9e7033d7-de99-4f19-9fde-242dcfcc55b0"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -391,7 +391,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-12T19:03:40.067Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-13T18:56:40.581Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

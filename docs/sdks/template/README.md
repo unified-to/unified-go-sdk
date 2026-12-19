@@ -17,7 +17,7 @@
 
 ## CreateComputeTemplate
 
-Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Returns the created ComputeTemplate.
+Creates a ComputeTemplate. Provide the unified ComputeTemplate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeTemplate.
 
 ### Example Usage
 
@@ -49,10 +49,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("5c34c3e6-5de5-4deb-8fad-e239f18dd364"),
+            ID: unifiedgosdk.Pointer("09a8a2f5-4b71-49ad-b326-6aff52244b67"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-11T15:41:59.359Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-12T12:07:45.791Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -60,7 +60,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-16T01:05:52.168Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-16T14:11:15.459Z"),
         },
         ConnectionID: "<id>",
     })
@@ -420,7 +420,7 @@ func main() {
 
 ## PatchComputeTemplate
 
-Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -452,10 +452,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("7b8710c0-7843-4a40-8f14-f8b93654566d"),
+            ID: unifiedgosdk.Pointer("9fce7058-17a6-49af-baa9-c864657c5828"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-11T15:41:59.369Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-12T12:07:45.798Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -463,7 +463,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-16T01:05:52.175Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-16T14:11:15.463Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -552,7 +552,7 @@ func main() {
 
 ## UpdateComputeTemplate
 
-Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body.
+Updates the ComputeTemplate identified by `id`. Provide the unified ComputeTemplate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -584,10 +584,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("7b8710c0-7843-4a40-8f14-f8b93654566d"),
+            ID: unifiedgosdk.Pointer("9fce7058-17a6-49af-baa9-c864657c5828"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-11T15:41:59.369Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-12T12:07:45.798Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -595,7 +595,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-16T01:05:52.175Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-16T14:11:15.463Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

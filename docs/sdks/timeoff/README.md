@@ -13,7 +13,7 @@
 
 ## CreateHrisTimeoff
 
-Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeoff.
+Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeoff.
 
 ### Example Usage
 
@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeoff.CreateHrisTimeoff(ctx, operations.CreateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T18:41:49.961Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T20:32:18.053Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -53,16 +53,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-03T20:32:29.103Z"),
-            ID: unifiedgosdk.Pointer("8b7c315e-db1d-4ef3-933b-f0a83a171662"),
+            EndAt: types.MustNewTimeFromString("2025-02-04T12:05:13.323Z"),
+            ID: unifiedgosdk.Pointer("00588d04-62fc-49a2-b25f-da7f0d303f2b"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-26T19:05:58.313Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-27T04:18:14.241Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T14:39:43.332Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T18:20:30.453Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -205,7 +205,7 @@ func main() {
 
 ## PatchHrisTimeoff
 
-Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -231,7 +231,7 @@ func main() {
 
     res, err := s.Timeoff.PatchHrisTimeoff(ctx, operations.PatchHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T18:41:49.962Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T20:32:18.054Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -245,16 +245,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-03T20:32:29.108Z"),
-            ID: unifiedgosdk.Pointer("b3652438-4bfd-42db-b964-ddedfbfad79e"),
+            EndAt: types.MustNewTimeFromString("2025-02-04T12:05:13.327Z"),
+            ID: unifiedgosdk.Pointer("f53e6e79-5d61-4e02-b631-aa58f143c43e"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-26T19:05:58.316Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-27T04:18:14.243Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T14:39:43.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T18:20:30.454Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -344,7 +344,7 @@ func main() {
 
 ## UpdateHrisTimeoff
 
-Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -370,7 +370,7 @@ func main() {
 
     res, err := s.Timeoff.UpdateHrisTimeoff(ctx, operations.UpdateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-27T18:41:49.962Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-27T20:32:18.054Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -384,16 +384,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-03T20:32:29.108Z"),
-            ID: unifiedgosdk.Pointer("b3652438-4bfd-42db-b964-ddedfbfad79e"),
+            EndAt: types.MustNewTimeFromString("2025-02-04T12:05:13.327Z"),
+            ID: unifiedgosdk.Pointer("f53e6e79-5d61-4e02-b631-aa58f143c43e"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-26T19:05:58.316Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-27T04:18:14.243Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-21T14:39:43.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-21T18:20:30.454Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",

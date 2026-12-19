@@ -31,7 +31,7 @@ func newConversionevent(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, h
 }
 
 // CreateAdsConversionevent - Create a conversionevent
-// Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Returns the created AdsConversionevent.
+// Creates a AdsConversionevent. Provide the unified AdsConversionevent fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsConversionevent.
 func (s *Conversionevent) CreateAdsConversionevent(ctx context.Context, request operations.CreateAdsConversioneventRequest, opts ...operations.Option) (*operations.CreateAdsConversioneventResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

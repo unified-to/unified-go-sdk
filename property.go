@@ -31,7 +31,7 @@ func newProperty(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateAnalyticsProperty - Create a property
-// Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Returns the created AnalyticsProperty.
+// Creates a AnalyticsProperty. Provide the unified AnalyticsProperty fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AnalyticsProperty.
 func (s *Property) CreateAnalyticsProperty(ctx context.Context, request operations.CreateAnalyticsPropertyRequest, opts ...operations.Option) (*operations.CreateAnalyticsPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Property) CreateAnalyticsProperty(ctx context.Context, request operatio
 }
 
 // CreatePropertyBuilding - Create a building
-// Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Returns the created PropertyBuilding.
+// Creates a PropertyBuilding. Provide the unified PropertyBuilding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyBuilding.
 func (s *Property) CreatePropertyBuilding(ctx context.Context, request operations.CreatePropertyBuildingRequest, opts ...operations.Option) (*operations.CreatePropertyBuildingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Property) CreatePropertyBuilding(ctx context.Context, request operation
 }
 
 // CreatePropertyCharge - Create a charge
-// Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Returns the created PropertyCharge.
+// Creates a PropertyCharge. Provide the unified PropertyCharge fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyCharge.
 func (s *Property) CreatePropertyCharge(ctx context.Context, request operations.CreatePropertyChargeRequest, opts ...operations.Option) (*operations.CreatePropertyChargeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Property) CreatePropertyCharge(ctx context.Context, request operations.
 }
 
 // CreatePropertyConversation - Create a conversation
-// Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+// Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
 func (s *Property) CreatePropertyConversation(ctx context.Context, request operations.CreatePropertyConversationRequest, opts ...operations.Option) (*operations.CreatePropertyConversationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Property) CreatePropertyConversation(ctx context.Context, request opera
 }
 
 // CreatePropertyGuest - Create a guest
-// Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Returns the created PropertyGuest.
+// Creates a PropertyGuest. Provide the unified PropertyGuest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyGuest.
 func (s *Property) CreatePropertyGuest(ctx context.Context, request operations.CreatePropertyGuestRequest, opts ...operations.Option) (*operations.CreatePropertyGuestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Property) CreatePropertyGuest(ctx context.Context, request operations.C
 }
 
 // CreatePropertyLease - Create a lease
-// Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Returns the created PropertyLease.
+// Creates a PropertyLease. Provide the unified PropertyLease fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyLease.
 func (s *Property) CreatePropertyLease(ctx context.Context, request operations.CreatePropertyLeaseRequest, opts ...operations.Option) (*operations.CreatePropertyLeaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Property) CreatePropertyLease(ctx context.Context, request operations.C
 }
 
 // CreatePropertyListing - Create a listing
-// Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Returns the created PropertyListing.
+// Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyListing.
 func (s *Property) CreatePropertyListing(ctx context.Context, request operations.CreatePropertyListingRequest, opts ...operations.Option) (*operations.CreatePropertyListingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1536,7 +1536,7 @@ func (s *Property) CreatePropertyListing(ctx context.Context, request operations
 }
 
 // CreatePropertyPayment - Create a payment
-// Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+// Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyPayment.
 func (s *Property) CreatePropertyPayment(ctx context.Context, request operations.CreatePropertyPaymentRequest, opts ...operations.Option) (*operations.CreatePropertyPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1751,7 +1751,7 @@ func (s *Property) CreatePropertyPayment(ctx context.Context, request operations
 }
 
 // CreatePropertyProspect - Create a prospect
-// Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Returns the created PropertyProspect.
+// Creates a PropertyProspect. Provide the unified PropertyProspect fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyProspect.
 func (s *Property) CreatePropertyProspect(ctx context.Context, request operations.CreatePropertyProspectRequest, opts ...operations.Option) (*operations.CreatePropertyProspectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1966,7 +1966,7 @@ func (s *Property) CreatePropertyProspect(ctx context.Context, request operation
 }
 
 // CreatePropertyQuote - Create a quote
-// Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Returns the created PropertyQuote.
+// Creates a PropertyQuote. Provide the unified PropertyQuote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyQuote.
 func (s *Property) CreatePropertyQuote(ctx context.Context, request operations.CreatePropertyQuoteRequest, opts ...operations.Option) (*operations.CreatePropertyQuoteResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2181,7 +2181,7 @@ func (s *Property) CreatePropertyQuote(ctx context.Context, request operations.C
 }
 
 // CreatePropertyReservation - Create a reservation
-// Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Returns the created PropertyReservation.
+// Creates a PropertyReservation. Provide the unified PropertyReservation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyReservation.
 func (s *Property) CreatePropertyReservation(ctx context.Context, request operations.CreatePropertyReservationRequest, opts ...operations.Option) (*operations.CreatePropertyReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2396,7 +2396,7 @@ func (s *Property) CreatePropertyReservation(ctx context.Context, request operat
 }
 
 // CreatePropertyResident - Create a resident
-// Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Returns the created PropertyResident.
+// Creates a PropertyResident. Provide the unified PropertyResident fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyResident.
 func (s *Property) CreatePropertyResident(ctx context.Context, request operations.CreatePropertyResidentRequest, opts ...operations.Option) (*operations.CreatePropertyResidentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2611,7 +2611,7 @@ func (s *Property) CreatePropertyResident(ctx context.Context, request operation
 }
 
 // CreatePropertyUnit - Create an unit
-// Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Returns the created PropertyUnit.
+// Creates a PropertyUnit. Provide the unified PropertyUnit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyUnit.
 func (s *Property) CreatePropertyUnit(ctx context.Context, request operations.CreatePropertyUnitRequest, opts ...operations.Option) (*operations.CreatePropertyUnitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2826,7 +2826,7 @@ func (s *Property) CreatePropertyUnit(ctx context.Context, request operations.Cr
 }
 
 // CreatePropertyWorkorder - Create a workorder
-// Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Returns the created PropertyWorkorder.
+// Creates a PropertyWorkorder. Provide the unified PropertyWorkorder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyWorkorder.
 func (s *Property) CreatePropertyWorkorder(ctx context.Context, request operations.CreatePropertyWorkorderRequest, opts ...operations.Option) (*operations.CreatePropertyWorkorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -9905,7 +9905,7 @@ func (s *Property) ListPropertyWorkorders(ctx context.Context, request operation
 }
 
 // PatchAnalyticsProperty - Update a property
-// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchAnalyticsProperty(ctx context.Context, request operations.PatchAnalyticsPropertyRequest, opts ...operations.Option) (*operations.PatchAnalyticsPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10120,7 +10120,7 @@ func (s *Property) PatchAnalyticsProperty(ctx context.Context, request operation
 }
 
 // PatchPropertyBuilding - Update a building
-// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyBuilding(ctx context.Context, request operations.PatchPropertyBuildingRequest, opts ...operations.Option) (*operations.PatchPropertyBuildingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10335,7 +10335,7 @@ func (s *Property) PatchPropertyBuilding(ctx context.Context, request operations
 }
 
 // PatchPropertyCharge - Update a charge
-// Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+// Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyCharge(ctx context.Context, request operations.PatchPropertyChargeRequest, opts ...operations.Option) (*operations.PatchPropertyChargeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10550,7 +10550,7 @@ func (s *Property) PatchPropertyCharge(ctx context.Context, request operations.P
 }
 
 // PatchPropertyGuest - Update a guest
-// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyGuest(ctx context.Context, request operations.PatchPropertyGuestRequest, opts ...operations.Option) (*operations.PatchPropertyGuestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10765,7 +10765,7 @@ func (s *Property) PatchPropertyGuest(ctx context.Context, request operations.Pa
 }
 
 // PatchPropertyLease - Update a lease
-// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyLease(ctx context.Context, request operations.PatchPropertyLeaseRequest, opts ...operations.Option) (*operations.PatchPropertyLeaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -10980,7 +10980,7 @@ func (s *Property) PatchPropertyLease(ctx context.Context, request operations.Pa
 }
 
 // PatchPropertyListing - Update a listing
-// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyListing(ctx context.Context, request operations.PatchPropertyListingRequest, opts ...operations.Option) (*operations.PatchPropertyListingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11195,7 +11195,7 @@ func (s *Property) PatchPropertyListing(ctx context.Context, request operations.
 }
 
 // PatchPropertyPayment - Update a payment
-// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyPayment(ctx context.Context, request operations.PatchPropertyPaymentRequest, opts ...operations.Option) (*operations.PatchPropertyPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11410,7 +11410,7 @@ func (s *Property) PatchPropertyPayment(ctx context.Context, request operations.
 }
 
 // PatchPropertyProspect - Update a prospect
-// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyProspect(ctx context.Context, request operations.PatchPropertyProspectRequest, opts ...operations.Option) (*operations.PatchPropertyProspectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11625,7 +11625,7 @@ func (s *Property) PatchPropertyProspect(ctx context.Context, request operations
 }
 
 // PatchPropertyReservation - Update a reservation
-// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyReservation(ctx context.Context, request operations.PatchPropertyReservationRequest, opts ...operations.Option) (*operations.PatchPropertyReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11840,7 +11840,7 @@ func (s *Property) PatchPropertyReservation(ctx context.Context, request operati
 }
 
 // PatchPropertyResident - Update a resident
-// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyResident(ctx context.Context, request operations.PatchPropertyResidentRequest, opts ...operations.Option) (*operations.PatchPropertyResidentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12055,7 +12055,7 @@ func (s *Property) PatchPropertyResident(ctx context.Context, request operations
 }
 
 // PatchPropertyReview - Update a review
-// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyReview(ctx context.Context, request operations.PatchPropertyReviewRequest, opts ...operations.Option) (*operations.PatchPropertyReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12270,7 +12270,7 @@ func (s *Property) PatchPropertyReview(ctx context.Context, request operations.P
 }
 
 // PatchPropertyUnit - Update an unit
-// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyUnit(ctx context.Context, request operations.PatchPropertyUnitRequest, opts ...operations.Option) (*operations.PatchPropertyUnitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12485,7 +12485,7 @@ func (s *Property) PatchPropertyUnit(ctx context.Context, request operations.Pat
 }
 
 // PatchPropertyWorkorder - Update a workorder
-// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) PatchPropertyWorkorder(ctx context.Context, request operations.PatchPropertyWorkorderRequest, opts ...operations.Option) (*operations.PatchPropertyWorkorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -14944,7 +14944,7 @@ func (s *Property) RemovePropertyWorkorder(ctx context.Context, request operatio
 }
 
 // UpdateAnalyticsProperty - Update a property
-// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body.
+// Updates the AnalyticsProperty identified by `id`. Provide the unified AnalyticsProperty fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdateAnalyticsProperty(ctx context.Context, request operations.UpdateAnalyticsPropertyRequest, opts ...operations.Option) (*operations.UpdateAnalyticsPropertyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -15159,7 +15159,7 @@ func (s *Property) UpdateAnalyticsProperty(ctx context.Context, request operatio
 }
 
 // UpdatePropertyBuilding - Update a building
-// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body.
+// Updates the PropertyBuilding identified by `id`. Provide the unified PropertyBuilding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyBuilding(ctx context.Context, request operations.UpdatePropertyBuildingRequest, opts ...operations.Option) (*operations.UpdatePropertyBuildingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -15374,7 +15374,7 @@ func (s *Property) UpdatePropertyBuilding(ctx context.Context, request operation
 }
 
 // UpdatePropertyCharge - Update a charge
-// Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body.
+// Updates the PropertyCharge identified by `id`. Provide the unified PropertyCharge fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyCharge(ctx context.Context, request operations.UpdatePropertyChargeRequest, opts ...operations.Option) (*operations.UpdatePropertyChargeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -15589,7 +15589,7 @@ func (s *Property) UpdatePropertyCharge(ctx context.Context, request operations.
 }
 
 // UpdatePropertyGuest - Update a guest
-// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body.
+// Updates the PropertyGuest identified by `id`. Provide the unified PropertyGuest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyGuest(ctx context.Context, request operations.UpdatePropertyGuestRequest, opts ...operations.Option) (*operations.UpdatePropertyGuestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -15804,7 +15804,7 @@ func (s *Property) UpdatePropertyGuest(ctx context.Context, request operations.U
 }
 
 // UpdatePropertyLease - Update a lease
-// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body.
+// Updates the PropertyLease identified by `id`. Provide the unified PropertyLease fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyLease(ctx context.Context, request operations.UpdatePropertyLeaseRequest, opts ...operations.Option) (*operations.UpdatePropertyLeaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16019,7 +16019,7 @@ func (s *Property) UpdatePropertyLease(ctx context.Context, request operations.U
 }
 
 // UpdatePropertyListing - Update a listing
-// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+// Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyListing(ctx context.Context, request operations.UpdatePropertyListingRequest, opts ...operations.Option) (*operations.UpdatePropertyListingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16234,7 +16234,7 @@ func (s *Property) UpdatePropertyListing(ctx context.Context, request operations
 }
 
 // UpdatePropertyPayment - Update a payment
-// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyPayment(ctx context.Context, request operations.UpdatePropertyPaymentRequest, opts ...operations.Option) (*operations.UpdatePropertyPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16449,7 +16449,7 @@ func (s *Property) UpdatePropertyPayment(ctx context.Context, request operations
 }
 
 // UpdatePropertyProspect - Update a prospect
-// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body.
+// Updates the PropertyProspect identified by `id`. Provide the unified PropertyProspect fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyProspect(ctx context.Context, request operations.UpdatePropertyProspectRequest, opts ...operations.Option) (*operations.UpdatePropertyProspectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16664,7 +16664,7 @@ func (s *Property) UpdatePropertyProspect(ctx context.Context, request operation
 }
 
 // UpdatePropertyReservation - Update a reservation
-// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body.
+// Updates the PropertyReservation identified by `id`. Provide the unified PropertyReservation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyReservation(ctx context.Context, request operations.UpdatePropertyReservationRequest, opts ...operations.Option) (*operations.UpdatePropertyReservationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -16879,7 +16879,7 @@ func (s *Property) UpdatePropertyReservation(ctx context.Context, request operat
 }
 
 // UpdatePropertyResident - Update a resident
-// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body.
+// Updates the PropertyResident identified by `id`. Provide the unified PropertyResident fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyResident(ctx context.Context, request operations.UpdatePropertyResidentRequest, opts ...operations.Option) (*operations.UpdatePropertyResidentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17094,7 +17094,7 @@ func (s *Property) UpdatePropertyResident(ctx context.Context, request operation
 }
 
 // UpdatePropertyReview - Update a review
-// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body.
+// Updates the PropertyReview identified by `id`. Provide the unified PropertyReview fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyReview(ctx context.Context, request operations.UpdatePropertyReviewRequest, opts ...operations.Option) (*operations.UpdatePropertyReviewResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17309,7 +17309,7 @@ func (s *Property) UpdatePropertyReview(ctx context.Context, request operations.
 }
 
 // UpdatePropertyUnit - Update an unit
-// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body.
+// Updates the PropertyUnit identified by `id`. Provide the unified PropertyUnit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyUnit(ctx context.Context, request operations.UpdatePropertyUnitRequest, opts ...operations.Option) (*operations.UpdatePropertyUnitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17524,7 +17524,7 @@ func (s *Property) UpdatePropertyUnit(ctx context.Context, request operations.Up
 }
 
 // UpdatePropertyWorkorder - Update a workorder
-// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body.
+// Updates the PropertyWorkorder identified by `id`. Provide the unified PropertyWorkorder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Property) UpdatePropertyWorkorder(ctx context.Context, request operations.UpdatePropertyWorkorderRequest, opts ...operations.Option) (*operations.UpdatePropertyWorkorderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

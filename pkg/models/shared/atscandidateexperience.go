@@ -9,8 +9,12 @@ import (
 
 type AtsCandidateExperience struct {
 	CompanyName *string `json:"company_name,omitempty"`
+	// The duties or summary of the candidate's work in this position
+	Description *string `json:"description,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	EndAt *time.Time `json:"end_at,omitempty"`
+	// Whether this is the candidate's current position, from the vendor's explicit flag
+	IsCurrent *bool `json:"is_current,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time `json:"start_at,omitempty"`
 	Title   *string    `json:"title,omitempty"`
@@ -34,11 +38,25 @@ func (a *AtsCandidateExperience) GetCompanyName() *string {
 	return a.CompanyName
 }
 
+func (a *AtsCandidateExperience) GetDescription() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Description
+}
+
 func (a *AtsCandidateExperience) GetEndAt() *time.Time {
 	if a == nil {
 		return nil
 	}
 	return a.EndAt
+}
+
+func (a *AtsCandidateExperience) GetIsCurrent() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.IsCurrent
 }
 
 func (a *AtsCandidateExperience) GetStartAt() *time.Time {

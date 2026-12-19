@@ -31,7 +31,7 @@ func newHris(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreateHrisAttendance - Create an attendance
-// Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Returns the created HrisAttendance.
+// Creates a HrisAttendance. Provide the unified HrisAttendance fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisAttendance.
 func (s *Hris) CreateHrisAttendance(ctx context.Context, request operations.CreateHrisAttendanceRequest, opts ...operations.Option) (*operations.CreateHrisAttendanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Hris) CreateHrisAttendance(ctx context.Context, request operations.Crea
 }
 
 // CreateHrisBankaccount - Create a bankaccount
-// Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Returns the created HrisBankaccount.
+// Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBankaccount.
 func (s *Hris) CreateHrisBankaccount(ctx context.Context, request operations.CreateHrisBankaccountRequest, opts ...operations.Option) (*operations.CreateHrisBankaccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Hris) CreateHrisBankaccount(ctx context.Context, request operations.Cre
 }
 
 // CreateHrisBenefit - Create a benefit
-// Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Returns the created HrisBenefit.
+// Creates a HrisBenefit. Provide the unified HrisBenefit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBenefit.
 func (s *Hris) CreateHrisBenefit(ctx context.Context, request operations.CreateHrisBenefitRequest, opts ...operations.Option) (*operations.CreateHrisBenefitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Hris) CreateHrisBenefit(ctx context.Context, request operations.CreateH
 }
 
 // CreateHrisCompany - Create a company
-// Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+// Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
 func (s *Hris) CreateHrisCompany(ctx context.Context, request operations.CreateHrisCompanyRequest, opts ...operations.Option) (*operations.CreateHrisCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Hris) CreateHrisCompany(ctx context.Context, request operations.CreateH
 }
 
 // CreateHrisDeduction - Create a deduction
-// Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Returns the created HrisDeduction.
+// Creates a HrisDeduction. Provide the unified HrisDeduction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDeduction.
 func (s *Hris) CreateHrisDeduction(ctx context.Context, request operations.CreateHrisDeductionRequest, opts ...operations.Option) (*operations.CreateHrisDeductionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1106,7 +1106,7 @@ func (s *Hris) CreateHrisDeduction(ctx context.Context, request operations.Creat
 }
 
 // CreateHrisDevice - Create a device
-// Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Returns the created HrisDevice.
+// Creates a HrisDevice. Provide the unified HrisDevice fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDevice.
 func (s *Hris) CreateHrisDevice(ctx context.Context, request operations.CreateHrisDeviceRequest, opts ...operations.Option) (*operations.CreateHrisDeviceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1321,7 +1321,7 @@ func (s *Hris) CreateHrisDevice(ctx context.Context, request operations.CreateHr
 }
 
 // CreateHrisDocument - Create a document
-// Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Returns the created HrisDocument.
+// Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDocument.
 func (s *Hris) CreateHrisDocument(ctx context.Context, request operations.CreateHrisDocumentRequest, opts ...operations.Option) (*operations.CreateHrisDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1536,7 +1536,7 @@ func (s *Hris) CreateHrisDocument(ctx context.Context, request operations.Create
 }
 
 // CreateHrisEarning - Create an earning
-// Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Returns the created HrisEarning.
+// Creates a HrisEarning. Provide the unified HrisEarning fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEarning.
 func (s *Hris) CreateHrisEarning(ctx context.Context, request operations.CreateHrisEarningRequest, opts ...operations.Option) (*operations.CreateHrisEarningResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1751,7 +1751,7 @@ func (s *Hris) CreateHrisEarning(ctx context.Context, request operations.CreateH
 }
 
 // CreateHrisEmployee - Create an employee
-// Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Returns the created HrisEmployee.
+// Creates a HrisEmployee. Provide the unified HrisEmployee fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisEmployee.
 func (s *Hris) CreateHrisEmployee(ctx context.Context, request operations.CreateHrisEmployeeRequest, opts ...operations.Option) (*operations.CreateHrisEmployeeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1966,7 +1966,7 @@ func (s *Hris) CreateHrisEmployee(ctx context.Context, request operations.Create
 }
 
 // CreateHrisGroup - Create a group
-// Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+// Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
 func (s *Hris) CreateHrisGroup(ctx context.Context, request operations.CreateHrisGroupRequest, opts ...operations.Option) (*operations.CreateHrisGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2181,7 +2181,7 @@ func (s *Hris) CreateHrisGroup(ctx context.Context, request operations.CreateHri
 }
 
 // CreateHrisJob - Create a job
-// Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Returns the created HrisJob.
+// Creates a HrisJob. Provide the unified HrisJob fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisJob.
 func (s *Hris) CreateHrisJob(ctx context.Context, request operations.CreateHrisJobRequest, opts ...operations.Option) (*operations.CreateHrisJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2396,7 +2396,7 @@ func (s *Hris) CreateHrisJob(ctx context.Context, request operations.CreateHrisJ
 }
 
 // CreateHrisLocation - Create a location
-// Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Returns the created HrisLocation.
+// Creates a HrisLocation. Provide the unified HrisLocation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisLocation.
 func (s *Hris) CreateHrisLocation(ctx context.Context, request operations.CreateHrisLocationRequest, opts ...operations.Option) (*operations.CreateHrisLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2611,7 +2611,7 @@ func (s *Hris) CreateHrisLocation(ctx context.Context, request operations.Create
 }
 
 // CreateHrisTaxonomy - Create a taxonomy
-// Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxonomy.
+// Creates a HrisTaxonomy. Provide the unified HrisTaxonomy fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxonomy.
 func (s *Hris) CreateHrisTaxonomy(ctx context.Context, request operations.CreateHrisTaxonomyRequest, opts ...operations.Option) (*operations.CreateHrisTaxonomyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2826,7 +2826,7 @@ func (s *Hris) CreateHrisTaxonomy(ctx context.Context, request operations.Create
 }
 
 // CreateHrisTaxwithholding - Create a taxwithholding
-// Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxwithholding.
+// Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxwithholding.
 func (s *Hris) CreateHrisTaxwithholding(ctx context.Context, request operations.CreateHrisTaxwithholdingRequest, opts ...operations.Option) (*operations.CreateHrisTaxwithholdingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3041,7 +3041,7 @@ func (s *Hris) CreateHrisTaxwithholding(ctx context.Context, request operations.
 }
 
 // CreateHrisTimeoff - Create a timeoff
-// Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeoff.
+// Creates a HrisTimeoff. Provide the unified HrisTimeoff fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeoff.
 func (s *Hris) CreateHrisTimeoff(ctx context.Context, request operations.CreateHrisTimeoffRequest, opts ...operations.Option) (*operations.CreateHrisTimeoffResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3256,7 +3256,7 @@ func (s *Hris) CreateHrisTimeoff(ctx context.Context, request operations.CreateH
 }
 
 // CreateHrisTimeshift - Create a timeshift
-// Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Returns the created HrisTimeshift.
+// Creates a HrisTimeshift. Provide the unified HrisTimeshift fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTimeshift.
 func (s *Hris) CreateHrisTimeshift(ctx context.Context, request operations.CreateHrisTimeshiftRequest, opts ...operations.Option) (*operations.CreateHrisTimeshiftResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11375,7 +11375,7 @@ func (s *Hris) ListHrisTimeshifts(ctx context.Context, request operations.ListHr
 }
 
 // PatchHrisAttendance - Update an attendance
-// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisAttendance(ctx context.Context, request operations.PatchHrisAttendanceRequest, opts ...operations.Option) (*operations.PatchHrisAttendanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11590,7 +11590,7 @@ func (s *Hris) PatchHrisAttendance(ctx context.Context, request operations.Patch
 }
 
 // PatchHrisBankaccount - Update a bankaccount
-// Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+// Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisBankaccount(ctx context.Context, request operations.PatchHrisBankaccountRequest, opts ...operations.Option) (*operations.PatchHrisBankaccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -11805,7 +11805,7 @@ func (s *Hris) PatchHrisBankaccount(ctx context.Context, request operations.Patc
 }
 
 // PatchHrisBenefit - Update a benefit
-// Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+// Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisBenefit(ctx context.Context, request operations.PatchHrisBenefitRequest, opts ...operations.Option) (*operations.PatchHrisBenefitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12020,7 +12020,7 @@ func (s *Hris) PatchHrisBenefit(ctx context.Context, request operations.PatchHri
 }
 
 // PatchHrisCompany - Update a company
-// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisCompany(ctx context.Context, request operations.PatchHrisCompanyRequest, opts ...operations.Option) (*operations.PatchHrisCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12235,7 +12235,7 @@ func (s *Hris) PatchHrisCompany(ctx context.Context, request operations.PatchHri
 }
 
 // PatchHrisDeduction - Update a deduction
-// Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+// Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisDeduction(ctx context.Context, request operations.PatchHrisDeductionRequest, opts ...operations.Option) (*operations.PatchHrisDeductionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12450,7 +12450,7 @@ func (s *Hris) PatchHrisDeduction(ctx context.Context, request operations.PatchH
 }
 
 // PatchHrisDevice - Update a device
-// Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+// Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisDevice(ctx context.Context, request operations.PatchHrisDeviceRequest, opts ...operations.Option) (*operations.PatchHrisDeviceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12665,7 +12665,7 @@ func (s *Hris) PatchHrisDevice(ctx context.Context, request operations.PatchHris
 }
 
 // PatchHrisDocument - Update a document
-// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisDocument(ctx context.Context, request operations.PatchHrisDocumentRequest, opts ...operations.Option) (*operations.PatchHrisDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -12880,7 +12880,7 @@ func (s *Hris) PatchHrisDocument(ctx context.Context, request operations.PatchHr
 }
 
 // PatchHrisEarning - Update an earning
-// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisEarning(ctx context.Context, request operations.PatchHrisEarningRequest, opts ...operations.Option) (*operations.PatchHrisEarningResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13095,7 +13095,7 @@ func (s *Hris) PatchHrisEarning(ctx context.Context, request operations.PatchHri
 }
 
 // PatchHrisEmployee - Update an employee
-// Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+// Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisEmployee(ctx context.Context, request operations.PatchHrisEmployeeRequest, opts ...operations.Option) (*operations.PatchHrisEmployeeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13310,7 +13310,7 @@ func (s *Hris) PatchHrisEmployee(ctx context.Context, request operations.PatchHr
 }
 
 // PatchHrisGroup - Update a group
-// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisGroup(ctx context.Context, request operations.PatchHrisGroupRequest, opts ...operations.Option) (*operations.PatchHrisGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13525,7 +13525,7 @@ func (s *Hris) PatchHrisGroup(ctx context.Context, request operations.PatchHrisG
 }
 
 // PatchHrisJob - Update a job
-// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisJob(ctx context.Context, request operations.PatchHrisJobRequest, opts ...operations.Option) (*operations.PatchHrisJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13740,7 +13740,7 @@ func (s *Hris) PatchHrisJob(ctx context.Context, request operations.PatchHrisJob
 }
 
 // PatchHrisLocation - Update a location
-// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisLocation(ctx context.Context, request operations.PatchHrisLocationRequest, opts ...operations.Option) (*operations.PatchHrisLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -13955,7 +13955,7 @@ func (s *Hris) PatchHrisLocation(ctx context.Context, request operations.PatchHr
 }
 
 // PatchHrisTaxonomy - Update a taxonomy
-// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisTaxonomy(ctx context.Context, request operations.PatchHrisTaxonomyRequest, opts ...operations.Option) (*operations.PatchHrisTaxonomyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -14170,7 +14170,7 @@ func (s *Hris) PatchHrisTaxonomy(ctx context.Context, request operations.PatchHr
 }
 
 // PatchHrisTaxwithholding - Update a taxwithholding
-// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisTaxwithholding(ctx context.Context, request operations.PatchHrisTaxwithholdingRequest, opts ...operations.Option) (*operations.PatchHrisTaxwithholdingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -14385,7 +14385,7 @@ func (s *Hris) PatchHrisTaxwithholding(ctx context.Context, request operations.P
 }
 
 // PatchHrisTimeoff - Update a timeoff
-// Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+// Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisTimeoff(ctx context.Context, request operations.PatchHrisTimeoffRequest, opts ...operations.Option) (*operations.PatchHrisTimeoffResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -14600,7 +14600,7 @@ func (s *Hris) PatchHrisTimeoff(ctx context.Context, request operations.PatchHri
 }
 
 // PatchHrisTimeshift - Update a timeshift
-// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) PatchHrisTimeshift(ctx context.Context, request operations.PatchHrisTimeshiftRequest, opts ...operations.Option) (*operations.PatchHrisTimeshiftResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -17807,7 +17807,7 @@ func (s *Hris) RemoveHrisTimeshift(ctx context.Context, request operations.Remov
 }
 
 // UpdateHrisAttendance - Update an attendance
-// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body.
+// Updates the HrisAttendance identified by `id`. Provide the unified HrisAttendance fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisAttendance(ctx context.Context, request operations.UpdateHrisAttendanceRequest, opts ...operations.Option) (*operations.UpdateHrisAttendanceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18022,7 +18022,7 @@ func (s *Hris) UpdateHrisAttendance(ctx context.Context, request operations.Upda
 }
 
 // UpdateHrisBankaccount - Update a bankaccount
-// Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+// Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisBankaccount(ctx context.Context, request operations.UpdateHrisBankaccountRequest, opts ...operations.Option) (*operations.UpdateHrisBankaccountResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18237,7 +18237,7 @@ func (s *Hris) UpdateHrisBankaccount(ctx context.Context, request operations.Upd
 }
 
 // UpdateHrisBenefit - Update a benefit
-// Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body.
+// Updates the HrisBenefit identified by `id`. Provide the unified HrisBenefit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisBenefit(ctx context.Context, request operations.UpdateHrisBenefitRequest, opts ...operations.Option) (*operations.UpdateHrisBenefitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18452,7 +18452,7 @@ func (s *Hris) UpdateHrisBenefit(ctx context.Context, request operations.UpdateH
 }
 
 // UpdateHrisCompany - Update a company
-// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+// Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisCompany(ctx context.Context, request operations.UpdateHrisCompanyRequest, opts ...operations.Option) (*operations.UpdateHrisCompanyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18667,7 +18667,7 @@ func (s *Hris) UpdateHrisCompany(ctx context.Context, request operations.UpdateH
 }
 
 // UpdateHrisDeduction - Update a deduction
-// Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body.
+// Updates the HrisDeduction identified by `id`. Provide the unified HrisDeduction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisDeduction(ctx context.Context, request operations.UpdateHrisDeductionRequest, opts ...operations.Option) (*operations.UpdateHrisDeductionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -18882,7 +18882,7 @@ func (s *Hris) UpdateHrisDeduction(ctx context.Context, request operations.Updat
 }
 
 // UpdateHrisDevice - Update a device
-// Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body.
+// Updates the HrisDevice identified by `id`. Provide the unified HrisDevice fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisDevice(ctx context.Context, request operations.UpdateHrisDeviceRequest, opts ...operations.Option) (*operations.UpdateHrisDeviceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19097,7 +19097,7 @@ func (s *Hris) UpdateHrisDevice(ctx context.Context, request operations.UpdateHr
 }
 
 // UpdateHrisDocument - Update a document
-// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisDocument(ctx context.Context, request operations.UpdateHrisDocumentRequest, opts ...operations.Option) (*operations.UpdateHrisDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19312,7 +19312,7 @@ func (s *Hris) UpdateHrisDocument(ctx context.Context, request operations.Update
 }
 
 // UpdateHrisEarning - Update an earning
-// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body.
+// Updates the HrisEarning identified by `id`. Provide the unified HrisEarning fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisEarning(ctx context.Context, request operations.UpdateHrisEarningRequest, opts ...operations.Option) (*operations.UpdateHrisEarningResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19527,7 +19527,7 @@ func (s *Hris) UpdateHrisEarning(ctx context.Context, request operations.UpdateH
 }
 
 // UpdateHrisEmployee - Update an employee
-// Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body.
+// Updates the HrisEmployee identified by `id`. Provide the unified HrisEmployee fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisEmployee(ctx context.Context, request operations.UpdateHrisEmployeeRequest, opts ...operations.Option) (*operations.UpdateHrisEmployeeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19742,7 +19742,7 @@ func (s *Hris) UpdateHrisEmployee(ctx context.Context, request operations.Update
 }
 
 // UpdateHrisGroup - Update a group
-// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisGroup(ctx context.Context, request operations.UpdateHrisGroupRequest, opts ...operations.Option) (*operations.UpdateHrisGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -19957,7 +19957,7 @@ func (s *Hris) UpdateHrisGroup(ctx context.Context, request operations.UpdateHri
 }
 
 // UpdateHrisJob - Update a job
-// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body.
+// Updates the HrisJob identified by `id`. Provide the unified HrisJob fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisJob(ctx context.Context, request operations.UpdateHrisJobRequest, opts ...operations.Option) (*operations.UpdateHrisJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -20172,7 +20172,7 @@ func (s *Hris) UpdateHrisJob(ctx context.Context, request operations.UpdateHrisJ
 }
 
 // UpdateHrisLocation - Update a location
-// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body.
+// Updates the HrisLocation identified by `id`. Provide the unified HrisLocation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisLocation(ctx context.Context, request operations.UpdateHrisLocationRequest, opts ...operations.Option) (*operations.UpdateHrisLocationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -20387,7 +20387,7 @@ func (s *Hris) UpdateHrisLocation(ctx context.Context, request operations.Update
 }
 
 // UpdateHrisTaxonomy - Update a taxonomy
-// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body.
+// Updates the HrisTaxonomy identified by `id`. Provide the unified HrisTaxonomy fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisTaxonomy(ctx context.Context, request operations.UpdateHrisTaxonomyRequest, opts ...operations.Option) (*operations.UpdateHrisTaxonomyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -20602,7 +20602,7 @@ func (s *Hris) UpdateHrisTaxonomy(ctx context.Context, request operations.Update
 }
 
 // UpdateHrisTaxwithholding - Update a taxwithholding
-// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisTaxwithholding(ctx context.Context, request operations.UpdateHrisTaxwithholdingRequest, opts ...operations.Option) (*operations.UpdateHrisTaxwithholdingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -20817,7 +20817,7 @@ func (s *Hris) UpdateHrisTaxwithholding(ctx context.Context, request operations.
 }
 
 // UpdateHrisTimeoff - Update a timeoff
-// Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body.
+// Updates the HrisTimeoff identified by `id`. Provide the unified HrisTimeoff fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisTimeoff(ctx context.Context, request operations.UpdateHrisTimeoffRequest, opts ...operations.Option) (*operations.UpdateHrisTimeoffResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -21032,7 +21032,7 @@ func (s *Hris) UpdateHrisTimeoff(ctx context.Context, request operations.UpdateH
 }
 
 // UpdateHrisTimeshift - Update a timeshift
-// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body.
+// Updates the HrisTimeshift identified by `id`. Provide the unified HrisTimeshift fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Hris) UpdateHrisTimeshift(ctx context.Context, request operations.UpdateHrisTimeshiftRequest, opts ...operations.Option) (*operations.UpdateHrisTimeshiftResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -31,7 +31,7 @@ func newRepo(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreateRepoBranch - Create a branch
-// Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Returns the created RepoBranch.
+// Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoBranch.
 func (s *Repo) CreateRepoBranch(ctx context.Context, request operations.CreateRepoBranchRequest, opts ...operations.Option) (*operations.CreateRepoBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Repo) CreateRepoBranch(ctx context.Context, request operations.CreateRe
 }
 
 // CreateRepoCommit - Create a commit
-// Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Returns the created RepoCommit.
+// Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoCommit.
 func (s *Repo) CreateRepoCommit(ctx context.Context, request operations.CreateRepoCommitRequest, opts ...operations.Option) (*operations.CreateRepoCommitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Repo) CreateRepoCommit(ctx context.Context, request operations.CreateRe
 }
 
 // CreateRepoOrganization - Create an organization
-// Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Returns the created RepoOrganization.
+// Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoOrganization.
 func (s *Repo) CreateRepoOrganization(ctx context.Context, request operations.CreateRepoOrganizationRequest, opts ...operations.Option) (*operations.CreateRepoOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Repo) CreateRepoOrganization(ctx context.Context, request operations.Cr
 }
 
 // CreateRepoPullrequest - Create a pullrequest
-// Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Returns the created RepoPullrequest.
+// Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoPullrequest.
 func (s *Repo) CreateRepoPullrequest(ctx context.Context, request operations.CreateRepoPullrequestRequest, opts ...operations.Option) (*operations.CreateRepoPullrequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Repo) CreateRepoPullrequest(ctx context.Context, request operations.Cre
 }
 
 // CreateRepoRepository - Create a repository
-// Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Returns the created RepoRepository.
+// Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoRepository.
 func (s *Repo) CreateRepoRepository(ctx context.Context, request operations.CreateRepoRepositoryRequest, opts ...operations.Option) (*operations.CreateRepoRepositoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3186,7 +3186,7 @@ func (s *Repo) ListRepoRepositories(ctx context.Context, request operations.List
 }
 
 // PatchRepoBranch - Update a branch
-// Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+// Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) PatchRepoBranch(ctx context.Context, request operations.PatchRepoBranchRequest, opts ...operations.Option) (*operations.PatchRepoBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3401,7 +3401,7 @@ func (s *Repo) PatchRepoBranch(ctx context.Context, request operations.PatchRepo
 }
 
 // PatchRepoCommit - Update a commit
-// Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+// Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) PatchRepoCommit(ctx context.Context, request operations.PatchRepoCommitRequest, opts ...operations.Option) (*operations.PatchRepoCommitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3616,7 +3616,7 @@ func (s *Repo) PatchRepoCommit(ctx context.Context, request operations.PatchRepo
 }
 
 // PatchRepoOrganization - Update an organization
-// Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+// Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) PatchRepoOrganization(ctx context.Context, request operations.PatchRepoOrganizationRequest, opts ...operations.Option) (*operations.PatchRepoOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3831,7 +3831,7 @@ func (s *Repo) PatchRepoOrganization(ctx context.Context, request operations.Pat
 }
 
 // PatchRepoPullrequest - Update a pullrequest
-// Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+// Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) PatchRepoPullrequest(ctx context.Context, request operations.PatchRepoPullrequestRequest, opts ...operations.Option) (*operations.PatchRepoPullrequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4046,7 +4046,7 @@ func (s *Repo) PatchRepoPullrequest(ctx context.Context, request operations.Patc
 }
 
 // PatchRepoRepository - Update a repository
-// Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+// Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) PatchRepoRepository(ctx context.Context, request operations.PatchRepoRepositoryRequest, opts ...operations.Option) (*operations.PatchRepoRepositoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5196,7 +5196,7 @@ func (s *Repo) RemoveRepoRepository(ctx context.Context, request operations.Remo
 }
 
 // UpdateRepoBranch - Update a branch
-// Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+// Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) UpdateRepoBranch(ctx context.Context, request operations.UpdateRepoBranchRequest, opts ...operations.Option) (*operations.UpdateRepoBranchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5411,7 +5411,7 @@ func (s *Repo) UpdateRepoBranch(ctx context.Context, request operations.UpdateRe
 }
 
 // UpdateRepoCommit - Update a commit
-// Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+// Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) UpdateRepoCommit(ctx context.Context, request operations.UpdateRepoCommitRequest, opts ...operations.Option) (*operations.UpdateRepoCommitResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5626,7 +5626,7 @@ func (s *Repo) UpdateRepoCommit(ctx context.Context, request operations.UpdateRe
 }
 
 // UpdateRepoOrganization - Update an organization
-// Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+// Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) UpdateRepoOrganization(ctx context.Context, request operations.UpdateRepoOrganizationRequest, opts ...operations.Option) (*operations.UpdateRepoOrganizationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5841,7 +5841,7 @@ func (s *Repo) UpdateRepoOrganization(ctx context.Context, request operations.Up
 }
 
 // UpdateRepoPullrequest - Update a pullrequest
-// Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+// Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) UpdateRepoPullrequest(ctx context.Context, request operations.UpdateRepoPullrequestRequest, opts ...operations.Option) (*operations.UpdateRepoPullrequestResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -6056,7 +6056,7 @@ func (s *Repo) UpdateRepoPullrequest(ctx context.Context, request operations.Upd
 }
 
 // UpdateRepoRepository - Update a repository
-// Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+// Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Repo) UpdateRepoRepository(ctx context.Context, request operations.UpdateRepoRepositoryRequest, opts ...operations.Option) (*operations.UpdateRepoRepositoryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

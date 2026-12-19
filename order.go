@@ -31,7 +31,7 @@ func newOrder(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateAccountingOrder - Create an order
-// Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Returns the created AccountingOrder.
+// Creates a AccountingOrder. Provide the unified AccountingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingOrder.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Order) CreateAccountingOrder(ctx context.Context, request operations.CreateAccountingOrderRequest, opts ...operations.Option) (*operations.CreateAccountingOrderResponse, error) {
@@ -248,7 +248,7 @@ func (s *Order) CreateAccountingOrder(ctx context.Context, request operations.Cr
 }
 
 // CreateAssessmentOrder - Create an order
-// Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Returns the created AssessmentOrder.
+// Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AssessmentOrder.
 func (s *Order) CreateAssessmentOrder(ctx context.Context, request operations.CreateAssessmentOrderRequest, opts ...operations.Option) (*operations.CreateAssessmentOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -463,7 +463,7 @@ func (s *Order) CreateAssessmentOrder(ctx context.Context, request operations.Cr
 }
 
 // CreatePrintingOrder - Create an order
-// Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Returns the created PrintingOrder.
+// Creates a PrintingOrder. Provide the unified PrintingOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingOrder.
 func (s *Order) CreatePrintingOrder(ctx context.Context, request operations.CreatePrintingOrderRequest, opts ...operations.Option) (*operations.CreatePrintingOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1722,7 +1722,7 @@ func (s *Order) ListPrintingOrders(ctx context.Context, request operations.ListP
 }
 
 // PatchAccountingOrder - Update an order
-// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Order) PatchAccountingOrder(ctx context.Context, request operations.PatchAccountingOrderRequest, opts ...operations.Option) (*operations.PatchAccountingOrderResponse, error) {
@@ -1939,7 +1939,7 @@ func (s *Order) PatchAccountingOrder(ctx context.Context, request operations.Pat
 }
 
 // PatchAssessmentOrder - Update an order
-// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Order) PatchAssessmentOrder(ctx context.Context, request operations.PatchAssessmentOrderRequest, opts ...operations.Option) (*operations.PatchAssessmentOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2154,7 +2154,7 @@ func (s *Order) PatchAssessmentOrder(ctx context.Context, request operations.Pat
 }
 
 // PatchPrintingOrder - Update an order
-// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Order) PatchPrintingOrder(ctx context.Context, request operations.PatchPrintingOrderRequest, opts ...operations.Option) (*operations.PatchPrintingOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2745,7 +2745,7 @@ func (s *Order) RemovePrintingOrder(ctx context.Context, request operations.Remo
 }
 
 // UpdateAccountingOrder - Update an order
-// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body.
+// Updates the AccountingOrder identified by `id`. Provide the unified AccountingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 func (s *Order) UpdateAccountingOrder(ctx context.Context, request operations.UpdateAccountingOrderRequest, opts ...operations.Option) (*operations.UpdateAccountingOrderResponse, error) {
@@ -2962,7 +2962,7 @@ func (s *Order) UpdateAccountingOrder(ctx context.Context, request operations.Up
 }
 
 // UpdateAssessmentOrder - Update an order
-// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Order) UpdateAssessmentOrder(ctx context.Context, request operations.UpdateAssessmentOrderRequest, opts ...operations.Option) (*operations.UpdateAssessmentOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3177,7 +3177,7 @@ func (s *Order) UpdateAssessmentOrder(ctx context.Context, request operations.Up
 }
 
 // UpdatePrintingOrder - Update an order
-// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body.
+// Updates the PrintingOrder identified by `id`. Provide the unified PrintingOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Order) UpdatePrintingOrder(ctx context.Context, request operations.UpdatePrintingOrderRequest, opts ...operations.Option) (*operations.UpdatePrintingOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -31,7 +31,7 @@ func newActivation(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateCdpActivation - Create an activation
-// Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Returns the created CdpActivation.
+// Creates a CdpActivation. Provide the unified CdpActivation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpActivation.
 func (s *Activation) CreateCdpActivation(ctx context.Context, request operations.CreateCdpActivationRequest, opts ...operations.Option) (*operations.CreateCdpActivationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Activation) ListCdpActivations(ctx context.Context, request operations.
 }
 
 // PatchCdpActivation - Update an activation
-// Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+// Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Activation) PatchCdpActivation(ctx context.Context, request operations.PatchCdpActivationRequest, opts ...operations.Option) (*operations.PatchCdpActivationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Activation) RemoveCdpActivation(ctx context.Context, request operations
 }
 
 // UpdateCdpActivation - Update an activation
-// Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body.
+// Updates the CdpActivation identified by `id`. Provide the unified CdpActivation fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Activation) UpdateCdpActivation(ctx context.Context, request operations.UpdateCdpActivationRequest, opts ...operations.Option) (*operations.UpdateCdpActivationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

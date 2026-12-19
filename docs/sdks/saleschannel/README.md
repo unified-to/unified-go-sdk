@@ -13,7 +13,7 @@
 
 ## CreateCommerceSaleschannel
 
-Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Returns the created CommerceSaleschannel.
+Creates a CommerceSaleschannel. Provide the unified CommerceSaleschannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CommerceSaleschannel.
 
 ### Example Usage
 
@@ -42,11 +42,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("c484ba09-8799-4f26-87d6-1eebeadd244b"),
+            ID: unifiedgosdk.Pointer("1369bc0c-3127-40d4-8333-65ed744bbfe3"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-06T08:16:17.494Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-06T23:54:15.689Z"),
         },
         ConnectionID: "<id>",
     })
@@ -188,7 +188,7 @@ func main() {
 
 ## PatchCommerceSaleschannel
 
-Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -217,11 +217,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("a8d4ceca-ddc3-4fae-95be-928508722faf"),
+            ID: unifiedgosdk.Pointer("814f6007-1d60-4c7b-a176-0359a30fbd1e"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-06T08:16:17.498Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-06T23:54:15.692Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -310,7 +310,7 @@ func main() {
 
 ## UpdateCommerceSaleschannel
 
-Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body.
+Updates the CommerceSaleschannel identified by `id`. Provide the unified CommerceSaleschannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -339,11 +339,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("a8d4ceca-ddc3-4fae-95be-928508722faf"),
+            ID: unifiedgosdk.Pointer("814f6007-1d60-4c7b-a176-0359a30fbd1e"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-06T08:16:17.498Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-06T23:54:15.692Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

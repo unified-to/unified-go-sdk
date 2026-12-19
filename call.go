@@ -31,7 +31,7 @@ func newCall(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreateUcCall - Create a call
-// Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Returns the created UcCall.
+// Creates a UcCall. Provide the unified UcCall fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcCall.
 func (s *Call) CreateUcCall(ctx context.Context, request operations.CreateUcCallRequest, opts ...operations.Option) (*operations.CreateUcCallResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Call) ListUcCalls(ctx context.Context, request operations.ListUcCallsRe
 }
 
 // PatchUcCall - Update a call
-// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Call) PatchUcCall(ctx context.Context, request operations.PatchUcCallRequest, opts ...operations.Option) (*operations.PatchUcCallResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Call) PatchUcCall(ctx context.Context, request operations.PatchUcCallRe
 }
 
 // UpdateUcCall - Update a call
-// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body.
+// Updates the UcCall identified by `id`. Provide the unified UcCall fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Call) UpdateUcCall(ctx context.Context, request operations.UpdateUcCallRequest, opts ...operations.Option) (*operations.UpdateUcCallResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

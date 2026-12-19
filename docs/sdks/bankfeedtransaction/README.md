@@ -13,7 +13,7 @@
 
 ## CreateAccountingBankfeedtransaction
 
-Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Returns the created AccountingBankfeedtransaction.
+Creates a AccountingBankfeedtransaction. Provide the unified AccountingBankfeedtransaction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingBankfeedtransaction.
 
 ### Example Usage
 
@@ -45,15 +45,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("82eeb017-7b44-4498-bc33-d6a8a3fe9ab9"),
+            ID: unifiedgosdk.Pointer("0ea28d20-0eec-48a9-9b7d-9fb61931639b"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-23T13:44:46.682Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-24T05:57:51.023Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T18:11:33.127Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T20:02:30.676Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T04:35:54.272Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T05:29:07.600Z"),
         },
         ConnectionID: "<id>",
     })
@@ -195,7 +195,7 @@ func main() {
 
 ## PatchAccountingBankfeedtransaction
 
-Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -227,15 +227,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("cf2b1718-e579-4763-95fc-e9a27435b345"),
+            ID: unifiedgosdk.Pointer("49536c37-fba1-45e3-bef1-cf1bb9df036d"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-23T13:44:46.689Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-24T05:57:51.028Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T18:11:33.128Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T20:02:30.677Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T04:35:54.272Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T05:29:07.600Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -324,7 +324,7 @@ func main() {
 
 ## UpdateAccountingBankfeedtransaction
 
-Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body.
+Updates the AccountingBankfeedtransaction identified by `id`. Provide the unified AccountingBankfeedtransaction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -356,15 +356,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("cf2b1718-e579-4763-95fc-e9a27435b345"),
+            ID: unifiedgosdk.Pointer("49536c37-fba1-45e3-bef1-cf1bb9df036d"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-23T13:44:46.689Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-24T05:57:51.028Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-03T18:11:33.128Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-03T20:02:30.677Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T04:35:54.272Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T05:29:07.600Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

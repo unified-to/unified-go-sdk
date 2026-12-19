@@ -31,7 +31,7 @@ func newPayment(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreatePaymentLink - Create a link
-// Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Returns the created PaymentLink.
+// Creates a PaymentLink. Provide the unified PaymentLink fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentLink.
 func (s *Payment) CreatePaymentLink(ctx context.Context, request operations.CreatePaymentLinkRequest, opts ...operations.Option) (*operations.CreatePaymentLinkResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Payment) CreatePaymentLink(ctx context.Context, request operations.Crea
 }
 
 // CreatePaymentPayment - Create a payment
-// Creates a PaymentPayment. Provide the unified PaymentPayment fields in the request body; they are mapped to the provider's API. Returns the created PaymentPayment.
+// Creates a PaymentPayment. Provide the unified PaymentPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentPayment.
 func (s *Payment) CreatePaymentPayment(ctx context.Context, request operations.CreatePaymentPaymentRequest, opts ...operations.Option) (*operations.CreatePaymentPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Payment) CreatePaymentPayment(ctx context.Context, request operations.C
 }
 
 // CreatePaymentSubscription - Create a subscription
-// Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Returns the created PaymentSubscription.
+// Creates a PaymentSubscription. Provide the unified PaymentSubscription fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PaymentSubscription.
 func (s *Payment) CreatePaymentSubscription(ctx context.Context, request operations.CreatePaymentSubscriptionRequest, opts ...operations.Option) (*operations.CreatePaymentSubscriptionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Payment) CreatePaymentSubscription(ctx context.Context, request operati
 }
 
 // CreatePropertyPayment - Create a payment
-// Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Returns the created PropertyPayment.
+// Creates a PropertyPayment. Provide the unified PropertyPayment fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyPayment.
 func (s *Payment) CreatePropertyPayment(ctx context.Context, request operations.CreatePropertyPaymentRequest, opts ...operations.Option) (*operations.CreatePropertyPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3387,7 +3387,7 @@ func (s *Payment) ListPropertyPayments(ctx context.Context, request operations.L
 }
 
 // PatchPaymentLink - Update a link
-// Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+// Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) PatchPaymentLink(ctx context.Context, request operations.PatchPaymentLinkRequest, opts ...operations.Option) (*operations.PatchPaymentLinkResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3602,7 +3602,7 @@ func (s *Payment) PatchPaymentLink(ctx context.Context, request operations.Patch
 }
 
 // PatchPaymentPayment - Update a payment
-// Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body.
+// Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) PatchPaymentPayment(ctx context.Context, request operations.PatchPaymentPaymentRequest, opts ...operations.Option) (*operations.PatchPaymentPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3817,7 +3817,7 @@ func (s *Payment) PatchPaymentPayment(ctx context.Context, request operations.Pa
 }
 
 // PatchPaymentSubscription - Update a subscription
-// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) PatchPaymentSubscription(ctx context.Context, request operations.PatchPaymentSubscriptionRequest, opts ...operations.Option) (*operations.PatchPaymentSubscriptionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4032,7 +4032,7 @@ func (s *Payment) PatchPaymentSubscription(ctx context.Context, request operatio
 }
 
 // PatchPropertyPayment - Update a payment
-// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) PatchPropertyPayment(ctx context.Context, request operations.PatchPropertyPaymentRequest, opts ...operations.Option) (*operations.PatchPropertyPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4995,7 +4995,7 @@ func (s *Payment) RemovePropertyPayment(ctx context.Context, request operations.
 }
 
 // UpdatePaymentLink - Update a link
-// Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body.
+// Updates the PaymentLink identified by `id`. Provide the unified PaymentLink fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) UpdatePaymentLink(ctx context.Context, request operations.UpdatePaymentLinkRequest, opts ...operations.Option) (*operations.UpdatePaymentLinkResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5210,7 +5210,7 @@ func (s *Payment) UpdatePaymentLink(ctx context.Context, request operations.Upda
 }
 
 // UpdatePaymentPayment - Update a payment
-// Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body.
+// Updates the PaymentPayment identified by `id`. Provide the unified PaymentPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) UpdatePaymentPayment(ctx context.Context, request operations.UpdatePaymentPaymentRequest, opts ...operations.Option) (*operations.UpdatePaymentPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5425,7 +5425,7 @@ func (s *Payment) UpdatePaymentPayment(ctx context.Context, request operations.U
 }
 
 // UpdatePaymentSubscription - Update a subscription
-// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body.
+// Updates the PaymentSubscription identified by `id`. Provide the unified PaymentSubscription fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) UpdatePaymentSubscription(ctx context.Context, request operations.UpdatePaymentSubscriptionRequest, opts ...operations.Option) (*operations.UpdatePaymentSubscriptionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5640,7 +5640,7 @@ func (s *Payment) UpdatePaymentSubscription(ctx context.Context, request operati
 }
 
 // UpdatePropertyPayment - Update a payment
-// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body.
+// Updates the PropertyPayment identified by `id`. Provide the unified PropertyPayment fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Payment) UpdatePropertyPayment(ctx context.Context, request operations.UpdatePropertyPaymentRequest, opts ...operations.Option) (*operations.UpdatePropertyPaymentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

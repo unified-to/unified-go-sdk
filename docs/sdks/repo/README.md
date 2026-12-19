@@ -37,7 +37,7 @@
 
 ## CreateRepoBranch
 
-Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Returns the created RepoBranch.
+Creates a RepoBranch. Provide the unified RepoBranch fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoBranch.
 
 ### Example Usage
 
@@ -64,11 +64,11 @@ func main() {
     res, err := s.Repo.CreateRepoBranch(ctx, operations.CreateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("a5bc77f9-3452-4a0e-a9e1-3454c155ea29"),
+            ID: unifiedgosdk.Pointer("90d831c1-471d-4214-9b9a-bb82bead210f"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-13T21:45:36.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T00:30:40.133Z"),
         },
         ConnectionID: "<id>",
     })
@@ -101,7 +101,7 @@ func main() {
 
 ## CreateRepoCommit
 
-Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Returns the created RepoCommit.
+Creates a RepoCommit. Provide the unified RepoCommit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoCommit.
 
 ### Example Usage
 
@@ -128,14 +128,14 @@ func main() {
     res, err := s.Repo.CreateRepoCommit(ctx, operations.CreateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("135c90f0-7fce-4907-9fde-36f0f1f6bb6c"),
+            ID: unifiedgosdk.Pointer("305441c4-9273-4bcd-b371-27fb54043e90"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-26T21:55:25.287Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-27T09:04:14.470Z"),
         },
         ConnectionID: "<id>",
     })
@@ -168,7 +168,7 @@ func main() {
 
 ## CreateRepoOrganization
 
-Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Returns the created RepoOrganization.
+Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoOrganization.
 
 ### Example Usage
 
@@ -197,10 +197,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("11e29102-62da-42b4-bffd-bab563f0f544"),
+            ID: unifiedgosdk.Pointer("e993fd09-7c3f-4a75-a6bb-35e1b614f125"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T19:40:25.979Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-06T02:01:56.420Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -234,7 +234,7 @@ func main() {
 
 ## CreateRepoPullrequest
 
-Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Returns the created RepoPullrequest.
+Creates a RepoPullrequest. Provide the unified RepoPullrequest fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoPullrequest.
 
 ### Example Usage
 
@@ -260,9 +260,9 @@ func main() {
 
     res, err := s.Repo.CreateRepoPullrequest(ctx, operations.CreateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-05T03:33:53.509Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-05T18:02:12.168Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("f8e38d85-3c7c-4ec4-b5e4-18bf923806d9"),
+            ID: unifiedgosdk.Pointer("4965f8a8-cb65-4e25-bdcf-2a4ba945a6ff"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -271,7 +271,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-04T05:09:24.813Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-05T00:22:46.737Z"),
         },
         ConnectionID: "<id>",
     })
@@ -304,7 +304,7 @@ func main() {
 
 ## CreateRepoRepository
 
-Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Returns the created RepoRepository.
+Creates a RepoRepository. Provide the unified RepoRepository fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoRepository.
 
 ### Example Usage
 
@@ -332,11 +332,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("75bf7507-cf34-424b-9240-1bf9cc941d43"),
+            ID: unifiedgosdk.Pointer("360e674a-9677-4ded-bb8c-bfcbec96996b"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-13T12:00:14.226Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-13T17:12:01.601Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -915,7 +915,7 @@ func main() {
 
 ## PatchRepoBranch
 
-Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -942,11 +942,11 @@ func main() {
     res, err := s.Repo.PatchRepoBranch(ctx, operations.PatchRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("1ce9929c-4456-4aea-926b-4916ec2c0339"),
+            ID: unifiedgosdk.Pointer("5626a9a0-4056-49a9-9158-77644cba25b8"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-13T21:45:36.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T00:30:40.133Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -980,7 +980,7 @@ func main() {
 
 ## PatchRepoCommit
 
-Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1007,14 +1007,14 @@ func main() {
     res, err := s.Repo.PatchRepoCommit(ctx, operations.PatchRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("87d3d20d-7f2b-4085-9bae-1c8d2505ddf3"),
+            ID: unifiedgosdk.Pointer("af51b83b-0ab8-4320-ac79-5d5129213cb5"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-26T21:55:25.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-27T09:04:14.472Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1048,7 +1048,7 @@ func main() {
 
 ## PatchRepoOrganization
 
-Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1077,10 +1077,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("019c4846-51e9-4947-b883-cbd675b60da6"),
+            ID: unifiedgosdk.Pointer("f2dcfa63-5577-40d9-815d-b52e61f57055"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T19:40:25.980Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-06T02:01:56.422Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1115,7 +1115,7 @@ func main() {
 
 ## PatchRepoPullrequest
 
-Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1141,9 +1141,9 @@ func main() {
 
     res, err := s.Repo.PatchRepoPullrequest(ctx, operations.PatchRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-05T03:33:53.513Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-05T18:02:12.172Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("c547629d-ced5-4d40-a1d7-2be1921fbd61"),
+            ID: unifiedgosdk.Pointer("1f9c33c5-febc-455e-8d59-34ab4b67f0d3"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -1152,7 +1152,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-04T05:09:24.818Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-05T00:22:46.742Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1186,7 +1186,7 @@ func main() {
 
 ## PatchRepoRepository
 
-Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1214,11 +1214,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("eff52e9a-1242-42f0-a2fe-27f44a174a8e"),
+            ID: unifiedgosdk.Pointer("4e0b7bcb-01d2-4912-8324-17047c57ccca"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-13T12:00:14.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-13T17:12:01.602Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -1528,7 +1528,7 @@ func main() {
 
 ## UpdateRepoBranch
 
-Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body.
+Updates the RepoBranch identified by `id`. Provide the unified RepoBranch fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1555,11 +1555,11 @@ func main() {
     res, err := s.Repo.UpdateRepoBranch(ctx, operations.UpdateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("1ce9929c-4456-4aea-926b-4916ec2c0339"),
+            ID: unifiedgosdk.Pointer("5626a9a0-4056-49a9-9158-77644cba25b8"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-13T21:45:36.886Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T00:30:40.133Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1593,7 +1593,7 @@ func main() {
 
 ## UpdateRepoCommit
 
-Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body.
+Updates the RepoCommit identified by `id`. Provide the unified RepoCommit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1620,14 +1620,14 @@ func main() {
     res, err := s.Repo.UpdateRepoCommit(ctx, operations.UpdateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("87d3d20d-7f2b-4085-9bae-1c8d2505ddf3"),
+            ID: unifiedgosdk.Pointer("af51b83b-0ab8-4320-ac79-5d5129213cb5"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-26T21:55:25.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-27T09:04:14.472Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1661,7 +1661,7 @@ func main() {
 
 ## UpdateRepoOrganization
 
-Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1690,10 +1690,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("019c4846-51e9-4947-b883-cbd675b60da6"),
+            ID: unifiedgosdk.Pointer("f2dcfa63-5577-40d9-815d-b52e61f57055"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T19:40:25.980Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-06T02:01:56.422Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1728,7 +1728,7 @@ func main() {
 
 ## UpdateRepoPullrequest
 
-Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body.
+Updates the RepoPullrequest identified by `id`. Provide the unified RepoPullrequest fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1754,9 +1754,9 @@ func main() {
 
     res, err := s.Repo.UpdateRepoPullrequest(ctx, operations.UpdateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-05T03:33:53.513Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-05T18:02:12.172Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("c547629d-ced5-4d40-a1d7-2be1921fbd61"),
+            ID: unifiedgosdk.Pointer("1f9c33c5-febc-455e-8d59-34ab4b67f0d3"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -1765,7 +1765,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-04T05:09:24.818Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-05T00:22:46.742Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1799,7 +1799,7 @@ func main() {
 
 ## UpdateRepoRepository
 
-Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body.
+Updates the RepoRepository identified by `id`. Provide the unified RepoRepository fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1827,11 +1827,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("eff52e9a-1242-42f0-a2fe-27f44a174a8e"),
+            ID: unifiedgosdk.Pointer("4e0b7bcb-01d2-4912-8324-17047c57ccca"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-13T12:00:14.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-13T17:12:01.602Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",

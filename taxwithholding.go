@@ -31,7 +31,7 @@ func newTaxwithholding(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, ho
 }
 
 // CreateHrisTaxwithholding - Create a taxwithholding
-// Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Returns the created HrisTaxwithholding.
+// Creates a HrisTaxwithholding. Provide the unified HrisTaxwithholding fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisTaxwithholding.
 func (s *Taxwithholding) CreateHrisTaxwithholding(ctx context.Context, request operations.CreateHrisTaxwithholdingRequest, opts ...operations.Option) (*operations.CreateHrisTaxwithholdingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Taxwithholding) ListHrisTaxwithholdings(ctx context.Context, request op
 }
 
 // PatchHrisTaxwithholding - Update a taxwithholding
-// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Taxwithholding) PatchHrisTaxwithholding(ctx context.Context, request operations.PatchHrisTaxwithholdingRequest, opts ...operations.Option) (*operations.PatchHrisTaxwithholdingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Taxwithholding) RemoveHrisTaxwithholding(ctx context.Context, request o
 }
 
 // UpdateHrisTaxwithholding - Update a taxwithholding
-// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body.
+// Updates the HrisTaxwithholding identified by `id`. Provide the unified HrisTaxwithholding fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Taxwithholding) UpdateHrisTaxwithholding(ctx context.Context, request operations.UpdateHrisTaxwithholdingRequest, opts ...operations.Option) (*operations.UpdateHrisTaxwithholdingResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

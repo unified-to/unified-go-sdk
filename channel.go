@@ -31,7 +31,7 @@ func newChannel(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateMessagingChannel - Create a channel
-// Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Returns the created MessagingChannel.
+// Creates a MessagingChannel. Provide the unified MessagingChannel fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MessagingChannel.
 func (s *Channel) CreateMessagingChannel(ctx context.Context, request operations.CreateMessagingChannelRequest, opts ...operations.Option) (*operations.CreateMessagingChannelResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Channel) ListMessagingChannels(ctx context.Context, request operations.
 }
 
 // PatchMessagingChannel - Update a channel
-// Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+// Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Channel) PatchMessagingChannel(ctx context.Context, request operations.PatchMessagingChannelRequest, opts ...operations.Option) (*operations.PatchMessagingChannelResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Channel) RemoveMessagingChannel(ctx context.Context, request operations
 }
 
 // UpdateMessagingChannel - Update a channel
-// Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body.
+// Updates the MessagingChannel identified by `id`. Provide the unified MessagingChannel fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Channel) UpdateMessagingChannel(ctx context.Context, request operations.UpdateMessagingChannelRequest, opts ...operations.Option) (*operations.UpdateMessagingChannelResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

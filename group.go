@@ -31,7 +31,7 @@ func newGroup(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hook
 }
 
 // CreateAdsGroup - Create a group
-// Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Returns the created AdsGroup.
+// Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsGroup.
 func (s *Group) CreateAdsGroup(ctx context.Context, request operations.CreateAdsGroupRequest, opts ...operations.Option) (*operations.CreateAdsGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Group) CreateAdsGroup(ctx context.Context, request operations.CreateAds
 }
 
 // CreateHrisGroup - Create a group
-// Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+// Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
 func (s *Group) CreateHrisGroup(ctx context.Context, request operations.CreateHrisGroupRequest, opts ...operations.Option) (*operations.CreateHrisGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2329,7 +2329,7 @@ func (s *Group) ListScimGroups(ctx context.Context, request operations.ListScimG
 }
 
 // PatchAdsGroup - Update a group
-// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Group) PatchAdsGroup(ctx context.Context, request operations.PatchAdsGroupRequest, opts ...operations.Option) (*operations.PatchAdsGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2544,7 +2544,7 @@ func (s *Group) PatchAdsGroup(ctx context.Context, request operations.PatchAdsGr
 }
 
 // PatchHrisGroup - Update a group
-// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Group) PatchHrisGroup(ctx context.Context, request operations.PatchHrisGroupRequest, opts ...operations.Option) (*operations.PatchHrisGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3525,7 +3525,7 @@ func (s *Group) RemoveScimGroups(ctx context.Context, request operations.RemoveS
 }
 
 // UpdateAdsGroup - Update a group
-// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+// Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Group) UpdateAdsGroup(ctx context.Context, request operations.UpdateAdsGroupRequest, opts ...operations.Option) (*operations.UpdateAdsGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3740,7 +3740,7 @@ func (s *Group) UpdateAdsGroup(ctx context.Context, request operations.UpdateAds
 }
 
 // UpdateHrisGroup - Update a group
-// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+// Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Group) UpdateHrisGroup(ctx context.Context, request operations.UpdateHrisGroupRequest, opts ...operations.Option) (*operations.UpdateHrisGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

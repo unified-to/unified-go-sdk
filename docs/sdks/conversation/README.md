@@ -10,7 +10,7 @@
 
 ## CreatePropertyConversation
 
-Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Returns the created PropertyConversation.
+Creates a PropertyConversation. Provide the unified PropertyConversation fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyConversation.
 
 ### Example Usage
 
@@ -38,13 +38,13 @@ func main() {
         PropertyConversation: shared.PropertyConversation{
             CreatedAt: types.MustNewTimeFromString("2022-06-20T00:02:46.530Z"),
             GuestName: unifiedgosdk.Pointer("Maida Funk"),
-            ID: unifiedgosdk.Pointer("82059d15-84d7-436c-a86b-6c38c4d51453"),
+            ID: unifiedgosdk.Pointer("a836e1f8-7cf9-4e30-9a38-0be381fd83be"),
             IsUnread: unifiedgosdk.Pointer(false),
             Messages: []shared.PropertyMessage{
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2025-05-24T06:44:13.819Z"),
-                    ID: unifiedgosdk.Pointer("e8eff439-fd71-4413-af67-d383ee3fbebe"),
+                    CreatedAt: types.MustNewTimeFromString("2025-05-24T22:32:20.172Z"),
+                    ID: unifiedgosdk.Pointer("6aa4f459-3129-4fb5-a542-14dc0ade3cc8"),
                     IsAutomatic: unifiedgosdk.Pointer(false),
                     Message: unifiedgosdk.Pointer("Sophismata admitto colo."),
                     SenderName: unifiedgosdk.Pointer("Maida Funk"),
@@ -52,8 +52,8 @@ func main() {
                 },
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2026-06-18T04:06:23.503Z"),
-                    ID: unifiedgosdk.Pointer("27248702-c486-4adb-8a0e-d3554dbee254"),
+                    CreatedAt: types.MustNewTimeFromString("2026-06-19T01:40:12.288Z"),
+                    ID: unifiedgosdk.Pointer("8e692320-397a-4684-83a6-8eaa0d8a325a"),
                     Message: unifiedgosdk.Pointer("Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor."),
                     SenderName: unifiedgosdk.Pointer("Alysson Sanford"),
                     SenderType: shared.SenderTypeHost.ToPointer(),
@@ -61,7 +61,7 @@ func main() {
             },
             Metadata: []shared.PropertyMetadata{},
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-18T04:06:23.503Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-19T01:40:12.288Z"),
         },
         ConnectionID: "<id>",
     })

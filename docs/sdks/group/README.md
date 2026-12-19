@@ -27,7 +27,7 @@
 
 ## CreateAdsGroup
 
-Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Returns the created AdsGroup.
+Creates a AdsGroup. Provide the unified AdsGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsGroup.
 
 ### Example Usage
 
@@ -60,16 +60,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-19T09:49:40.137Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-20T08:59:45.441Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("91e2de79-adb4-4d17-a2a8-f9be59ea0d9e"),
+            ID: unifiedgosdk.Pointer("a946ccf9-85c8-42e1-9499-9a2b33b3fa95"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-03-01T22:08:48.301Z"),
+            StartAt: types.MustNewTimeFromString("2026-03-02T19:45:50.019Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-02-01T22:58:09.307Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-02T07:02:26.111Z"),
         },
         ConnectionID: "<id>",
     })
@@ -102,7 +102,7 @@ func main() {
 
 ## CreateHrisGroup
 
-Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Returns the created HrisGroup.
+Creates a HrisGroup. Provide the unified HrisGroup fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisGroup.
 
 ### Example Usage
 
@@ -130,12 +130,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("d0b5ff03-ffbc-4720-bd3c-83a986a72de6"),
+            ID: unifiedgosdk.Pointer("2ad1f055-a9ac-4161-8923-166332cff1a1"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T19:34:51.589Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T16:26:40.619Z"),
         },
         ConnectionID: "<id>",
     })
@@ -662,7 +662,7 @@ func main() {
 
 ## PatchAdsGroup
 
-Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -695,16 +695,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-19T09:49:40.232Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-20T08:59:45.519Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("ab3182b8-f54a-4e53-8750-0ba05c83eabc"),
+            ID: unifiedgosdk.Pointer("518ff0b0-e9b7-4164-9390-de93cfc7ada0"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-03-01T22:08:48.390Z"),
+            StartAt: types.MustNewTimeFromString("2026-03-02T19:45:50.092Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-02-01T22:58:09.340Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-02T07:02:26.138Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -738,7 +738,7 @@ func main() {
 
 ## PatchHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -766,12 +766,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("a422a3bf-d8a5-4394-913c-c27757981d5d"),
+            ID: unifiedgosdk.Pointer("65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T19:34:51.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T16:26:40.624Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1029,7 +1029,7 @@ func main() {
 
 ## UpdateAdsGroup
 
-Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body.
+Updates the AdsGroup identified by `id`. Provide the unified AdsGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1062,16 +1062,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-19T09:49:40.232Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-20T08:59:45.519Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("ab3182b8-f54a-4e53-8750-0ba05c83eabc"),
+            ID: unifiedgosdk.Pointer("518ff0b0-e9b7-4164-9390-de93cfc7ada0"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-03-01T22:08:48.390Z"),
+            StartAt: types.MustNewTimeFromString("2026-03-02T19:45:50.092Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-02-01T22:58:09.340Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-02T07:02:26.138Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1105,7 +1105,7 @@ func main() {
 
 ## UpdateHrisGroup
 
-Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body.
+Updates the HrisGroup identified by `id`. Provide the unified HrisGroup fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1133,12 +1133,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("a422a3bf-d8a5-4394-913c-c27757981d5d"),
+            ID: unifiedgosdk.Pointer("65f39f7e-26a0-4ef6-8ba9-8eb71080f0e0"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-10T19:34:51.595Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-11T16:26:40.624Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

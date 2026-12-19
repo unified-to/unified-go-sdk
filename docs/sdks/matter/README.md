@@ -13,7 +13,7 @@
 
 ## CreateLegalMatter
 
-Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Returns the created LegalMatter.
+Creates a LegalMatter. Provide the unified LegalMatter fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalMatter.
 
 ### Example Usage
 
@@ -46,11 +46,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("98eb2ed5-8436-4005-b864-67f0008d606e"),
+            ID: unifiedgosdk.Pointer("12f54cc2-55c1-4fe8-9f47-908da9b98b76"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-07T00:58:49.664Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-07T01:43:28.953Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -59,8 +59,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-07T06:34:16.740Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T18:22:39.109Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-08T06:50:09.582Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T19:21:33.588Z"),
         },
         ConnectionID: "<id>",
     })
@@ -202,7 +202,7 @@ func main() {
 
 ## PatchLegalMatter
 
-Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -235,11 +235,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("8cc7243c-6427-4a4b-8338-c6e297f6c856"),
+            ID: unifiedgosdk.Pointer("fc43c911-bd64-4d4d-bbde-60271ecce28a"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-07T00:58:49.664Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-07T01:43:28.953Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -248,8 +248,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-07T06:34:16.754Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T18:22:39.109Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-08T06:50:09.597Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T19:21:33.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -338,7 +338,7 @@ func main() {
 
 ## UpdateLegalMatter
 
-Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body.
+Updates the LegalMatter identified by `id`. Provide the unified LegalMatter fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -371,11 +371,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("8cc7243c-6427-4a4b-8338-c6e297f6c856"),
+            ID: unifiedgosdk.Pointer("fc43c911-bd64-4d4d-bbde-60271ecce28a"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-07T00:58:49.664Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-07T01:43:28.953Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -384,8 +384,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-07T06:34:16.754Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-19T18:22:39.109Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-08T06:50:09.597Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-19T19:21:33.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -13,7 +13,7 @@
 
 ## CreatePropertyListing
 
-Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Returns the created PropertyListing.
+Creates a PropertyListing. Provide the unified PropertyListing fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PropertyListing.
 
 ### Example Usage
 
@@ -70,7 +70,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("605ae016-c3a3-4fa2-8cf5-c871977598f6"),
+            ID: unifiedgosdk.Pointer("fe81d423-144f-42f8-94a3-7c6afcb3dc37"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -87,7 +87,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-24T14:25:58.610Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-25T14:05:23.145Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -230,7 +230,7 @@ func main() {
 
 ## PatchPropertyListing
 
-Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -287,7 +287,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("6a0216b3-4344-4b26-899b-0071c81e3bfe"),
+            ID: unifiedgosdk.Pointer("04dc2688-09ad-4305-a505-920a9d785f4e"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -304,7 +304,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-24T14:25:58.626Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-25T14:05:23.168Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -394,7 +394,7 @@ func main() {
 
 ## UpdatePropertyListing
 
-Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body.
+Updates the PropertyListing identified by `id`. Provide the unified PropertyListing fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -451,7 +451,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("6a0216b3-4344-4b26-899b-0071c81e3bfe"),
+            ID: unifiedgosdk.Pointer("04dc2688-09ad-4305-a505-920a9d785f4e"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -468,7 +468,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-24T14:25:58.626Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-25T14:05:23.168Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",

@@ -27,7 +27,7 @@
 
 ## CreateAdsOrganization
 
-Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Returns the created AdsOrganization.
+Creates a AdsOrganization. Provide the unified AdsOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsOrganization.
 
 ### Example Usage
 
@@ -56,13 +56,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("2c0a20dc-8b2d-48a0-8619-4809b83cc24e"),
+            ID: unifiedgosdk.Pointer("e979767a-1735-46f8-95f9-c5d0d01f637d"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-20T20:35:53.474Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-21T18:40:19.994Z"),
         },
         ConnectionID: "<id>",
     })
@@ -95,7 +95,7 @@ func main() {
 
 ## CreateGenaiOrganization
 
-Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Returns the created GenaiOrganization.
+Creates a GenaiOrganization. Provide the unified GenaiOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiOrganization.
 
 ### Example Usage
 
@@ -123,10 +123,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("3564de78-9262-4832-9f70-7d2799917f0e"),
+            ID: unifiedgosdk.Pointer("4c11d067-9a79-4baa-9363-8ed5f6c5a323"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-17T05:21:56.621Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-17T14:29:00.295Z"),
         },
         ConnectionID: "<id>",
     })
@@ -159,7 +159,7 @@ func main() {
 
 ## CreateRepoOrganization
 
-Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Returns the created RepoOrganization.
+Creates a RepoOrganization. Provide the unified RepoOrganization fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created RepoOrganization.
 
 ### Example Usage
 
@@ -188,10 +188,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("11e29102-62da-42b4-bffd-bab563f0f544"),
+            ID: unifiedgosdk.Pointer("e993fd09-7c3f-4a75-a6bb-35e1b614f125"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T19:40:25.979Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-06T02:01:56.420Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -661,7 +661,7 @@ func main() {
 
 ## PatchAdsOrganization
 
-Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -690,13 +690,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("6f0a084d-3aa1-41f5-85e9-89dd1bbf056d"),
+            ID: unifiedgosdk.Pointer("091e2ba7-0aa0-4e2c-8bbd-6214eaa4a9aa"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-20T20:35:53.480Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-21T18:40:19.999Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -730,7 +730,7 @@ func main() {
 
 ## PatchGenaiOrganization
 
-Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -758,10 +758,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("0da13eed-d92f-41e5-99ac-cfca644ea201"),
+            ID: unifiedgosdk.Pointer("d7d708c5-5841-4436-b51a-4fff96fe43ba"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-17T05:21:56.622Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-17T14:29:00.295Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -795,7 +795,7 @@ func main() {
 
 ## PatchRepoOrganization
 
-Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -824,10 +824,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("019c4846-51e9-4947-b883-cbd675b60da6"),
+            ID: unifiedgosdk.Pointer("f2dcfa63-5577-40d9-815d-b52e61f57055"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T19:40:25.980Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-06T02:01:56.422Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1027,7 +1027,7 @@ func main() {
 
 ## UpdateAdsOrganization
 
-Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body.
+Updates the AdsOrganization identified by `id`. Provide the unified AdsOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1056,13 +1056,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("6f0a084d-3aa1-41f5-85e9-89dd1bbf056d"),
+            ID: unifiedgosdk.Pointer("091e2ba7-0aa0-4e2c-8bbd-6214eaa4a9aa"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-20T20:35:53.480Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-21T18:40:19.999Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1096,7 +1096,7 @@ func main() {
 
 ## UpdateGenaiOrganization
 
-Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body.
+Updates the GenaiOrganization identified by `id`. Provide the unified GenaiOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1124,10 +1124,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("0da13eed-d92f-41e5-99ac-cfca644ea201"),
+            ID: unifiedgosdk.Pointer("d7d708c5-5841-4436-b51a-4fff96fe43ba"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-17T05:21:56.622Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-17T14:29:00.295Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1161,7 +1161,7 @@ func main() {
 
 ## UpdateRepoOrganization
 
-Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body.
+Updates the RepoOrganization identified by `id`. Provide the unified RepoOrganization fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1190,10 +1190,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("019c4846-51e9-4947-b883-cbd675b60da6"),
+            ID: unifiedgosdk.Pointer("f2dcfa63-5577-40d9-815d-b52e61f57055"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-05T19:40:25.980Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-06T02:01:56.422Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",

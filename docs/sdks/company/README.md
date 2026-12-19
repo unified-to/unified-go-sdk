@@ -27,7 +27,7 @@
 
 ## CreateAtsCompany
 
-Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Returns the created AtsCompany.
+Creates a AtsCompany. Provide the unified AtsCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCompany.
 
 ### Example Usage
 
@@ -60,10 +60,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("2f939906-ba6a-41c2-918d-a9d2104d2236"),
+            ID: unifiedgosdk.Pointer("449858d3-6315-465a-8fdc-38cfe9d44d91"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-12T08:23:54.548Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-12T13:04:35.377Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -97,7 +97,7 @@ func main() {
 
 ## CreateCrmCompany
 
-Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Returns the created CrmCompany.
+Creates a CrmCompany. Provide the unified CrmCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmCompany.
 
 ### Example Usage
 
@@ -152,7 +152,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("c2366d8b-bad7-4643-ad33-a49b165a368e"),
+            ID: unifiedgosdk.Pointer("c0437c3f-b956-4b6f-96ec-09381beeceeb"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -167,7 +167,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ba57805d-eeae-409f-b170-56eee9b771ce"),
+                    ID: unifiedgosdk.Pointer("6445804b-058b-45c5-9405-f43b40c3ea24"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -188,7 +188,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-15T10:02:16.387Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-16T04:08:55.244Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -224,7 +224,7 @@ func main() {
 
 ## CreateHrisCompany
 
-Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Returns the created HrisCompany.
+Creates a HrisCompany. Provide the unified HrisCompany fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisCompany.
 
 ### Example Usage
 
@@ -259,11 +259,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("14e1ebbd-0b11-429c-bc8c-9a27841947b1"),
+            ID: unifiedgosdk.Pointer("689f9f3d-0143-4cb1-bdbf-7389e7dca6dc"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T06:55:41.575Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T07:02:37.070Z"),
         },
         ConnectionID: "<id>",
     })
@@ -677,7 +677,7 @@ func main() {
 
 ## PatchAtsCompany
 
-Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -710,10 +710,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("5879f7f5-edb2-41da-95fb-b9b7980e236c"),
+            ID: unifiedgosdk.Pointer("ac67e0a0-acf3-4276-ab75-b207490746ed"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-12T08:23:54.550Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-12T13:04:35.379Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -748,7 +748,7 @@ func main() {
 
 ## PatchCrmCompany
 
-Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -803,7 +803,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579"),
+            ID: unifiedgosdk.Pointer("b296c3a5-e942-4d56-bd52-354fcf08f53e"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -818,7 +818,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("27ab01a2-5f36-47ec-9f72-9d998711bf6e"),
+                    ID: unifiedgosdk.Pointer("4d4922f5-f7c3-4214-afc6-05afd92e4ab7"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -839,7 +839,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-15T10:02:16.397Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-16T04:08:55.251Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -876,7 +876,7 @@ func main() {
 
 ## PatchHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -911,11 +911,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("8378b910-3448-4301-b4b8-377162c98016"),
+            ID: unifiedgosdk.Pointer("0b77830c-6279-4579-949e-c940ef9bd8aa"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T06:55:41.583Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T07:02:37.076Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1168,7 +1168,7 @@ func main() {
 
 ## UpdateAtsCompany
 
-Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body.
+Updates the AtsCompany identified by `id`. Provide the unified AtsCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1201,10 +1201,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("5879f7f5-edb2-41da-95fb-b9b7980e236c"),
+            ID: unifiedgosdk.Pointer("ac67e0a0-acf3-4276-ab75-b207490746ed"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-12T08:23:54.550Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-12T13:04:35.379Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -1239,7 +1239,7 @@ func main() {
 
 ## UpdateCrmCompany
 
-Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body.
+Updates the CrmCompany identified by `id`. Provide the unified CrmCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1294,7 +1294,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("da3a0e1b-3aa4-4ddb-8059-ef5f5eb42579"),
+            ID: unifiedgosdk.Pointer("b296c3a5-e942-4d56-bd52-354fcf08f53e"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -1309,7 +1309,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("27ab01a2-5f36-47ec-9f72-9d998711bf6e"),
+                    ID: unifiedgosdk.Pointer("4d4922f5-f7c3-4214-afc6-05afd92e4ab7"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1330,7 +1330,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-15T10:02:16.397Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-16T04:08:55.251Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -1367,7 +1367,7 @@ func main() {
 
 ## UpdateHrisCompany
 
-Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body.
+Updates the HrisCompany identified by `id`. Provide the unified HrisCompany fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1402,11 +1402,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("8378b910-3448-4301-b4b8-377162c98016"),
+            ID: unifiedgosdk.Pointer("0b77830c-6279-4579-949e-c940ef9bd8aa"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-05T06:55:41.583Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-06T07:02:37.076Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -25,7 +25,7 @@
 
 ## CreateAccountingContact
 
-Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Returns the created AccountingContact.
+Creates a AccountingContact. Provide the unified AccountingContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingContact.
 
 ### Example Usage
 
@@ -75,7 +75,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("b244e491-d876-4167-8829-e2ed7dc62eff"),
+            ID: unifiedgosdk.Pointer("48172bd4-bad8-4512-9520-52bd0d4f357d"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -86,7 +86,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("bb852bbb-5be5-43a7-b825-c98998c54521"),
+                    ID: unifiedgosdk.Pointer("a51d5aea-1e43-4bdc-b780-e27b059d4488"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -109,7 +109,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-15T02:18:06.188Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-15T13:16:51.437Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -143,7 +143,7 @@ func main() {
 
 ## CreateCrmContact
 
-Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Returns the created CrmContact.
+Creates a CrmContact. Provide the unified CrmContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CrmContact.
 
 ### Example Usage
 
@@ -187,7 +187,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("6a33137b-00f7-4970-a096-d8bd0ef2129c"),
+            ID: unifiedgosdk.Pointer("2be10452-ea90-4ba6-925e-20d1de779190"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -201,7 +201,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f4073024-7568-43b2-bc52-455e0aa8b3d2"),
+                    ID: unifiedgosdk.Pointer("49cc283f-49b5-4a95-a914-05455031c3ae"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -221,7 +221,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:02:28.462Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:39:02.001Z"),
         },
         ConnectionID: "<id>",
     })
@@ -254,7 +254,7 @@ func main() {
 
 ## CreateUcContact
 
-Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Returns the created UcContact.
+Creates a UcContact. Provide the unified UcContact fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created UcContact.
 
 ### Example Usage
 
@@ -289,7 +289,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("0a76808f-d02d-4b9a-aec7-4ce92e230429"),
+            ID: unifiedgosdk.Pointer("5194410c-01af-45f7-9ade-2602483440c3"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -308,7 +308,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-11T12:36:49.192Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-12T02:54:29.022Z"),
         },
         ConnectionID: "<id>",
     })
@@ -668,7 +668,7 @@ func main() {
 
 ## PatchAccountingContact
 
-Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -718,7 +718,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("a3cf4985-9c7f-47aa-98e9-5345d693a952"),
+            ID: unifiedgosdk.Pointer("987900b7-3a66-4d98-8b04-3d21ee949e4e"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -729,7 +729,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("c3ad5ccc-8e9e-43a5-b0a7-760813dbf8b0"),
+                    ID: unifiedgosdk.Pointer("1b8c19f9-5320-4b25-852b-b402ed889a25"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -752,7 +752,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-15T02:18:06.198Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-15T13:16:51.444Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -787,7 +787,7 @@ func main() {
 
 ## PatchCrmContact
 
-Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -831,7 +831,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("91174b51-31c3-4196-8a24-62ec7ec8b840"),
+            ID: unifiedgosdk.Pointer("bf3e4a71-2016-436d-9942-59e1c6f10d68"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -845,7 +845,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f868252c-3d9e-4f7b-b77a-b21a12e77f82"),
+                    ID: unifiedgosdk.Pointer("33ebf844-0044-42bb-b25c-6aef805e110f"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -865,7 +865,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:02:28.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:39:02.001Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -899,7 +899,7 @@ func main() {
 
 ## PatchUcContact
 
-Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -934,7 +934,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("13c4e1b2-dd28-4749-91a8-426bbbeda5ed"),
+            ID: unifiedgosdk.Pointer("e2db485d-0694-4f5e-b1ad-491dcd236eba"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -953,7 +953,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-11T12:36:49.196Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-12T02:54:29.026Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1152,7 +1152,7 @@ func main() {
 
 ## UpdateAccountingContact
 
-Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body.
+Updates the AccountingContact identified by `id`. Provide the unified AccountingContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1202,7 +1202,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("a3cf4985-9c7f-47aa-98e9-5345d693a952"),
+            ID: unifiedgosdk.Pointer("987900b7-3a66-4d98-8b04-3d21ee949e4e"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -1213,7 +1213,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("c3ad5ccc-8e9e-43a5-b0a7-760813dbf8b0"),
+                    ID: unifiedgosdk.Pointer("1b8c19f9-5320-4b25-852b-b402ed889a25"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -1236,7 +1236,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-15T02:18:06.198Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-15T13:16:51.444Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -1271,7 +1271,7 @@ func main() {
 
 ## UpdateCrmContact
 
-Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body.
+Updates the CrmContact identified by `id`. Provide the unified CrmContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1315,7 +1315,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("91174b51-31c3-4196-8a24-62ec7ec8b840"),
+            ID: unifiedgosdk.Pointer("bf3e4a71-2016-436d-9942-59e1c6f10d68"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -1329,7 +1329,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("f868252c-3d9e-4f7b-b77a-b21a12e77f82"),
+                    ID: unifiedgosdk.Pointer("33ebf844-0044-42bb-b25c-6aef805e110f"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1349,7 +1349,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:02:28.463Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T16:39:02.001Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1383,7 +1383,7 @@ func main() {
 
 ## UpdateUcContact
 
-Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body.
+Updates the UcContact identified by `id`. Provide the unified UcContact fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1418,7 +1418,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("13c4e1b2-dd28-4749-91a8-426bbbeda5ed"),
+            ID: unifiedgosdk.Pointer("e2db485d-0694-4f5e-b1ad-491dcd236eba"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -1437,7 +1437,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-11T12:36:49.196Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-12T02:54:29.026Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -13,7 +13,7 @@
 
 ## CreateAdsKeyword
 
-Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Returns the created AdsKeyword.
+Creates a AdsKeyword. Provide the unified AdsKeyword fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsKeyword.
 
 ### Example Usage
 
@@ -43,14 +43,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("a8c2cb06-ffb4-4ba6-87ac-a94064bef25b"),
+            ID: unifiedgosdk.Pointer("7045976e-2bad-4b22-9748-5b0148d1bc81"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T21:13:57.314Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-17T02:57:20.621Z"),
         },
         ConnectionID: "<id>",
     })
@@ -192,7 +192,7 @@ func main() {
 
 ## PatchAdsKeyword
 
-Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -222,14 +222,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("97d91737-8aa2-4d28-b9c3-00c8999cdbc5"),
+            ID: unifiedgosdk.Pointer("e0086070-ae6e-4993-95e7-b823574ef5e7"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordPatchMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordPatchStatusPaused.ToPointer(),
             Text: unifiedgosdk.Pointer("trail running shoes"),
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T21:13:57.317Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-17T02:57:20.624Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -318,7 +318,7 @@ func main() {
 
 ## UpdateAdsKeyword
 
-Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body.
+Updates the AdsKeyword identified by `id`. Provide the unified AdsKeyword fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -348,14 +348,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("caa75e73-f095-41a9-867c-043934aeb130"),
+            ID: unifiedgosdk.Pointer("552980ec-9e60-490b-b945-29282b975985"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-16T21:13:57.316Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-17T02:57:20.623Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

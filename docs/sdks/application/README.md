@@ -13,7 +13,7 @@
 
 ## CreateAtsApplication
 
-Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Returns the created AtsApplication.
+Creates a AtsApplication. Provide the unified AtsApplication fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsApplication.
 
 ### Example Usage
 
@@ -40,10 +40,10 @@ func main() {
     res, err := s.Application.CreateAtsApplication(ctx, operations.CreateAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-06T09:15:10.777Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.916Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-01T05:41:11.158Z"),
-            ID: unifiedgosdk.Pointer("ec847cf2-dba4-4d82-bdaa-3be2e634d032"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.672Z"),
+            ID: unifiedgosdk.Pointer("bb5b7fa0-69fd-4c2b-9c63-c2c11d6d8a2c"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -52,7 +52,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("cdbf7ffc-ade7-43b1-b007-87ba3de8fe1b"),
+                    ID: unifiedgosdk.Pointer("40b6fa24-1f41-4b0b-92a7-160be6cac201"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -63,12 +63,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-08T00:17:36.467Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.335Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-15T05:11:17.381Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.846Z"),
         },
         ConnectionID: "<id>",
     })
@@ -210,7 +210,7 @@ func main() {
 
 ## PatchAtsApplication
 
-Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -237,10 +237,10 @@ func main() {
     res, err := s.Application.PatchAtsApplication(ctx, operations.PatchAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-06T09:15:10.785Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.923Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-01T05:41:11.169Z"),
-            ID: unifiedgosdk.Pointer("6340f219-1ff1-417b-b04c-138921f6fd3e"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.682Z"),
+            ID: unifiedgosdk.Pointer("3800ded8-adc6-4ec1-8aa6-750f1993dea1"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -249,7 +249,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("994eb94e-1888-4c89-a716-86e00ffb27af"),
+                    ID: unifiedgosdk.Pointer("5121b5ef-98ea-4ea5-b881-5d7052372f23"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -260,12 +260,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-08T00:17:36.480Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.346Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-15T05:11:17.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.857Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -354,7 +354,7 @@ func main() {
 
 ## UpdateAtsApplication
 
-Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body.
+Updates the AtsApplication identified by `id`. Provide the unified AtsApplication fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -381,10 +381,10 @@ func main() {
     res, err := s.Application.UpdateAtsApplication(ctx, operations.UpdateAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-06T09:15:10.785Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.923Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-01T05:41:11.169Z"),
-            ID: unifiedgosdk.Pointer("6340f219-1ff1-417b-b04c-138921f6fd3e"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.682Z"),
+            ID: unifiedgosdk.Pointer("3800ded8-adc6-4ec1-8aa6-750f1993dea1"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -393,7 +393,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("994eb94e-1888-4c89-a716-86e00ffb27af"),
+                    ID: unifiedgosdk.Pointer("5121b5ef-98ea-4ea5-b881-5d7052372f23"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -404,12 +404,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-08T00:17:36.480Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.346Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-15T05:11:17.394Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.857Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

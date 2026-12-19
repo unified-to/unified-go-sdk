@@ -13,7 +13,7 @@
 
 ## CreateAtsCandidate
 
-Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Returns the created AtsCandidate.
+Creates a AtsCandidate. Provide the unified AtsCandidate fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsCandidate.
 
 ### Example Usage
 
@@ -52,18 +52,18 @@ func main() {
             DateOfBirth: types.MustNewTimeFromString("1994-07-05T19:48:57.631Z"),
             Education: []shared.AtsCandidateEducation{
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("wilt powerfully"),
+                    Degree: unifiedgosdk.Pointer("decide wise"),
                     EndAt: types.MustNewTimeFromString("1978-04-14T07:58:36.326Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("totam"),
-                    Institution: unifiedgosdk.Pointer("Wunsch - Grimes-Heller"),
+                    FieldOfStudy: unifiedgosdk.Pointer("cui"),
+                    Institution: unifiedgosdk.Pointer("Kutch, Flatley and Schumm"),
                     Level: unifiedgosdk.Pointer("phd"),
                     StartAt: types.MustNewTimeFromString("1994-06-09T13:31:39.059Z"),
                 },
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("substantial yum"),
+                    Degree: unifiedgosdk.Pointer("ironclad where"),
                     EndAt: types.MustNewTimeFromString("1989-09-06T03:32:39.901Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("commodi"),
-                    Institution: unifiedgosdk.Pointer("Franecki and Sons"),
+                    FieldOfStudy: unifiedgosdk.Pointer("admiratio"),
+                    Institution: unifiedgosdk.Pointer("Hand Inc"),
                     Level: unifiedgosdk.Pointer("highschool"),
                     StartAt: types.MustNewTimeFromString("1992-11-28T20:23:20.311Z"),
                 },
@@ -78,22 +78,26 @@ func main() {
             Experiences: []shared.AtsCandidateExperience{
                 shared.AtsCandidateExperience{
                     CompanyName: unifiedgosdk.Pointer("Mayert - Rohan"),
+                    Description: unifiedgosdk.Pointer("Demonstro surgo sperno ustulo usitas curtus tactus consequuntur carpo."),
                     EndAt: types.MustNewTimeFromString("1974-03-01T17:02:58.824Z"),
+                    IsCurrent: unifiedgosdk.Pointer(false),
                     StartAt: types.MustNewTimeFromString("1999-09-21T22:12:51.663Z"),
                     Title: unifiedgosdk.Pointer("Central Response Designer"),
                 },
                 shared.AtsCandidateExperience{
-                    CompanyName: unifiedgosdk.Pointer("Padberg, Keeling and Franey"),
+                    CompanyName: unifiedgosdk.Pointer("Buckridge and Sons"),
+                    Description: unifiedgosdk.Pointer("Conscendo ipsa ara avaritia amplus."),
                     EndAt: types.MustNewTimeFromString("2004-10-14T14:01:00.717Z"),
+                    IsCurrent: unifiedgosdk.Pointer(true),
                     StartAt: types.MustNewTimeFromString("1996-12-15T04:12:04.582Z"),
-                    Title: unifiedgosdk.Pointer("Central Communications Producer"),
+                    Title: unifiedgosdk.Pointer("Principal Brand Strategist"),
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
-            HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("8e4e481b-9a30-4be6-87d1-623ce7e4ef10"),
+            HasDoNotContact: unifiedgosdk.Pointer(true),
+            ID: unifiedgosdk.Pointer("fd04c1f7-40bd-4b92-a59f-22324117286f"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
-            IsPrivate: unifiedgosdk.Pointer(true),
+            IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
             LastName: unifiedgosdk.Pointer("Rempel"),
             LinkUrls: []string{
@@ -107,25 +111,25 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("32b4d6d7-4d58-41e7-a903-1b304df1c8f9"),
+                    ID: unifiedgosdk.Pointer("2f0949b6-36e9-4878-844d-97c3ee3add4a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
-                        "chirographum",
+                        "sperno",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Alyce Rempel"),
             Origin: shared.OriginAgency.ToPointer(),
             Skills: []string{
-                "curvo",
-                "voveo",
+                "vobis",
+                "acquiro",
             },
             Sources: []string{
                 "tripudio",
                 "volup",
             },
-            Summary: unifiedgosdk.Pointer("Spero nostrum damnatio averto pecus cervus aspicio. Stabilis thesis admiratio. Acquiro sperno voluptate laboriosam comitatus teres doloribus canonicus considero tersus."),
+            Summary: unifiedgosdk.Pointer("Laboriosam comitatus teres doloribus canonicus considero tersus adsuesco toties clam. Vulgo vesco venio absorbeo attonbitus complectus amor admitto occaecati. Curo deorsum conspergo ultio considero."),
             Tags: []string{
                 "alo",
             },
@@ -136,7 +140,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-09T00:52:03.773Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-09T05:10:38.615Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -279,7 +283,7 @@ func main() {
 
 ## PatchAtsCandidate
 
-Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -318,18 +322,18 @@ func main() {
             DateOfBirth: types.MustNewTimeFromString("1994-07-05T19:48:57.631Z"),
             Education: []shared.AtsCandidateEducation{
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("wilt powerfully"),
+                    Degree: unifiedgosdk.Pointer("decide wise"),
                     EndAt: types.MustNewTimeFromString("1978-04-14T07:58:36.326Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("totam"),
-                    Institution: unifiedgosdk.Pointer("Wunsch - Grimes-Heller"),
+                    FieldOfStudy: unifiedgosdk.Pointer("cui"),
+                    Institution: unifiedgosdk.Pointer("Kutch, Flatley and Schumm"),
                     Level: unifiedgosdk.Pointer("phd"),
                     StartAt: types.MustNewTimeFromString("1994-06-09T13:31:39.059Z"),
                 },
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("substantial yum"),
+                    Degree: unifiedgosdk.Pointer("ironclad where"),
                     EndAt: types.MustNewTimeFromString("1989-09-06T03:32:39.901Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("commodi"),
-                    Institution: unifiedgosdk.Pointer("Franecki and Sons"),
+                    FieldOfStudy: unifiedgosdk.Pointer("admiratio"),
+                    Institution: unifiedgosdk.Pointer("Hand Inc"),
                     Level: unifiedgosdk.Pointer("highschool"),
                     StartAt: types.MustNewTimeFromString("1992-11-28T20:23:20.311Z"),
                 },
@@ -344,22 +348,26 @@ func main() {
             Experiences: []shared.AtsCandidateExperience{
                 shared.AtsCandidateExperience{
                     CompanyName: unifiedgosdk.Pointer("Mayert - Rohan"),
+                    Description: unifiedgosdk.Pointer("Demonstro surgo sperno ustulo usitas curtus tactus consequuntur carpo."),
                     EndAt: types.MustNewTimeFromString("1974-03-01T17:02:58.824Z"),
+                    IsCurrent: unifiedgosdk.Pointer(false),
                     StartAt: types.MustNewTimeFromString("1999-09-21T22:12:51.663Z"),
                     Title: unifiedgosdk.Pointer("Central Response Designer"),
                 },
                 shared.AtsCandidateExperience{
-                    CompanyName: unifiedgosdk.Pointer("Padberg, Keeling and Franey"),
+                    CompanyName: unifiedgosdk.Pointer("Buckridge and Sons"),
+                    Description: unifiedgosdk.Pointer("Conscendo ipsa ara avaritia amplus."),
                     EndAt: types.MustNewTimeFromString("2004-10-14T14:01:00.717Z"),
+                    IsCurrent: unifiedgosdk.Pointer(true),
                     StartAt: types.MustNewTimeFromString("1996-12-15T04:12:04.582Z"),
-                    Title: unifiedgosdk.Pointer("Central Communications Producer"),
+                    Title: unifiedgosdk.Pointer("Principal Brand Strategist"),
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
-            HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("00940937-e116-4eca-aec2-b85eb2f3a0c3"),
+            HasDoNotContact: unifiedgosdk.Pointer(true),
+            ID: unifiedgosdk.Pointer("82c8335a-e630-44a1-a225-c82fc201f1fb"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
-            IsPrivate: unifiedgosdk.Pointer(true),
+            IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
             LastName: unifiedgosdk.Pointer("Rempel"),
             LinkUrls: []string{
@@ -373,25 +381,25 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8cb3b40a-331b-47db-9e6b-2e53bb7e6729"),
+                    ID: unifiedgosdk.Pointer("da37287a-77e6-4e63-b355-c932cd3e16e2"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
-                        "chirographum",
+                        "sperno",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Alyce Rempel"),
             Origin: shared.OriginAgency.ToPointer(),
             Skills: []string{
-                "curvo",
-                "voveo",
+                "vobis",
+                "acquiro",
             },
             Sources: []string{
                 "tripudio",
                 "volup",
             },
-            Summary: unifiedgosdk.Pointer("Spero nostrum damnatio averto pecus cervus aspicio. Stabilis thesis admiratio. Acquiro sperno voluptate laboriosam comitatus teres doloribus canonicus considero tersus."),
+            Summary: unifiedgosdk.Pointer("Laboriosam comitatus teres doloribus canonicus considero tersus adsuesco toties clam. Vulgo vesco venio absorbeo attonbitus complectus amor admitto occaecati. Curo deorsum conspergo ultio considero."),
             Tags: []string{
                 "alo",
             },
@@ -402,7 +410,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-09T00:52:03.776Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-09T05:10:38.619Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -492,7 +500,7 @@ func main() {
 
 ## UpdateAtsCandidate
 
-Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body.
+Updates the AtsCandidate identified by `id`. Provide the unified AtsCandidate fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -531,18 +539,18 @@ func main() {
             DateOfBirth: types.MustNewTimeFromString("1994-07-05T19:48:57.631Z"),
             Education: []shared.AtsCandidateEducation{
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("wilt powerfully"),
+                    Degree: unifiedgosdk.Pointer("decide wise"),
                     EndAt: types.MustNewTimeFromString("1978-04-14T07:58:36.326Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("totam"),
-                    Institution: unifiedgosdk.Pointer("Wunsch - Grimes-Heller"),
+                    FieldOfStudy: unifiedgosdk.Pointer("cui"),
+                    Institution: unifiedgosdk.Pointer("Kutch, Flatley and Schumm"),
                     Level: unifiedgosdk.Pointer("phd"),
                     StartAt: types.MustNewTimeFromString("1994-06-09T13:31:39.059Z"),
                 },
                 shared.AtsCandidateEducation{
-                    Degree: unifiedgosdk.Pointer("substantial yum"),
+                    Degree: unifiedgosdk.Pointer("ironclad where"),
                     EndAt: types.MustNewTimeFromString("1989-09-06T03:32:39.901Z"),
-                    FieldOfStudy: unifiedgosdk.Pointer("commodi"),
-                    Institution: unifiedgosdk.Pointer("Franecki and Sons"),
+                    FieldOfStudy: unifiedgosdk.Pointer("admiratio"),
+                    Institution: unifiedgosdk.Pointer("Hand Inc"),
                     Level: unifiedgosdk.Pointer("highschool"),
                     StartAt: types.MustNewTimeFromString("1992-11-28T20:23:20.311Z"),
                 },
@@ -557,22 +565,26 @@ func main() {
             Experiences: []shared.AtsCandidateExperience{
                 shared.AtsCandidateExperience{
                     CompanyName: unifiedgosdk.Pointer("Mayert - Rohan"),
+                    Description: unifiedgosdk.Pointer("Demonstro surgo sperno ustulo usitas curtus tactus consequuntur carpo."),
                     EndAt: types.MustNewTimeFromString("1974-03-01T17:02:58.824Z"),
+                    IsCurrent: unifiedgosdk.Pointer(false),
                     StartAt: types.MustNewTimeFromString("1999-09-21T22:12:51.663Z"),
                     Title: unifiedgosdk.Pointer("Central Response Designer"),
                 },
                 shared.AtsCandidateExperience{
-                    CompanyName: unifiedgosdk.Pointer("Padberg, Keeling and Franey"),
+                    CompanyName: unifiedgosdk.Pointer("Buckridge and Sons"),
+                    Description: unifiedgosdk.Pointer("Conscendo ipsa ara avaritia amplus."),
                     EndAt: types.MustNewTimeFromString("2004-10-14T14:01:00.717Z"),
+                    IsCurrent: unifiedgosdk.Pointer(true),
                     StartAt: types.MustNewTimeFromString("1996-12-15T04:12:04.582Z"),
-                    Title: unifiedgosdk.Pointer("Central Communications Producer"),
+                    Title: unifiedgosdk.Pointer("Principal Brand Strategist"),
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
-            HasDoNotContact: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("00940937-e116-4eca-aec2-b85eb2f3a0c3"),
+            HasDoNotContact: unifiedgosdk.Pointer(true),
+            ID: unifiedgosdk.Pointer("82c8335a-e630-44a1-a225-c82fc201f1fb"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
-            IsPrivate: unifiedgosdk.Pointer(true),
+            IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
             LastName: unifiedgosdk.Pointer("Rempel"),
             LinkUrls: []string{
@@ -586,25 +598,25 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8cb3b40a-331b-47db-9e6b-2e53bb7e6729"),
+                    ID: unifiedgosdk.Pointer("da37287a-77e6-4e63-b355-c932cd3e16e2"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
-                        "chirographum",
+                        "sperno",
                     )),
                 },
             },
             Name: unifiedgosdk.Pointer("Alyce Rempel"),
             Origin: shared.OriginAgency.ToPointer(),
             Skills: []string{
-                "curvo",
-                "voveo",
+                "vobis",
+                "acquiro",
             },
             Sources: []string{
                 "tripudio",
                 "volup",
             },
-            Summary: unifiedgosdk.Pointer("Spero nostrum damnatio averto pecus cervus aspicio. Stabilis thesis admiratio. Acquiro sperno voluptate laboriosam comitatus teres doloribus canonicus considero tersus."),
+            Summary: unifiedgosdk.Pointer("Laboriosam comitatus teres doloribus canonicus considero tersus adsuesco toties clam. Vulgo vesco venio absorbeo attonbitus complectus amor admitto occaecati. Curo deorsum conspergo ultio considero."),
             Tags: []string{
                 "alo",
             },
@@ -615,7 +627,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-09T00:52:03.776Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-09T05:10:38.619Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",

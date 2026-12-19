@@ -31,7 +31,7 @@ func newKey(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateComputeKey - Create a key
-// Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Returns the created ComputeKey.
+// Creates a ComputeKey. Provide the unified ComputeKey fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeKey.
 func (s *Key) CreateComputeKey(ctx context.Context, request operations.CreateComputeKeyRequest, opts ...operations.Option) (*operations.CreateComputeKeyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Key) ListComputeKeys(ctx context.Context, request operations.ListComput
 }
 
 // PatchComputeKey - Update a key
-// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Key) PatchComputeKey(ctx context.Context, request operations.PatchComputeKeyRequest, opts ...operations.Option) (*operations.PatchComputeKeyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Key) RemoveComputeKey(ctx context.Context, request operations.RemoveCom
 }
 
 // UpdateComputeKey - Update a key
-// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body.
+// Updates the ComputeKey identified by `id`. Provide the unified ComputeKey fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Key) UpdateComputeKey(ctx context.Context, request operations.UpdateComputeKeyRequest, opts ...operations.Option) (*operations.UpdateComputeKeyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

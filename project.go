@@ -31,7 +31,7 @@ func newProject(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreateAccountingProject - Create a project
-// Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Returns the created AccountingProject.
+// Creates a AccountingProject. Provide the unified AccountingProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AccountingProject.
 func (s *Project) CreateAccountingProject(ctx context.Context, request operations.CreateAccountingProjectRequest, opts ...operations.Option) (*operations.CreateAccountingProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Project) CreateAccountingProject(ctx context.Context, request operation
 }
 
 // CreateTaskProject - Create a project
-// Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Returns the created TaskProject.
+// Creates a TaskProject. Provide the unified TaskProject fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TaskProject.
 func (s *Project) CreateTaskProject(ctx context.Context, request operations.CreateTaskProjectRequest, opts ...operations.Option) (*operations.CreateTaskProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *Project) ListTaskProjects(ctx context.Context, request operations.ListT
 }
 
 // PatchAccountingProject - Update a project
-// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Project) PatchAccountingProject(ctx context.Context, request operations.PatchAccountingProjectRequest, opts ...operations.Option) (*operations.PatchAccountingProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1508,7 +1508,7 @@ func (s *Project) PatchAccountingProject(ctx context.Context, request operations
 }
 
 // PatchTaskProject - Update a project
-// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Project) PatchTaskProject(ctx context.Context, request operations.PatchTaskProjectRequest, opts ...operations.Option) (*operations.PatchTaskProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2097,7 +2097,7 @@ func (s *Project) RemoveTaskProject(ctx context.Context, request operations.Remo
 }
 
 // UpdateAccountingProject - Update a project
-// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body.
+// Updates the AccountingProject identified by `id`. Provide the unified AccountingProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Project) UpdateAccountingProject(ctx context.Context, request operations.UpdateAccountingProjectRequest, opts ...operations.Option) (*operations.UpdateAccountingProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2312,7 +2312,7 @@ func (s *Project) UpdateAccountingProject(ctx context.Context, request operation
 }
 
 // UpdateTaskProject - Update a project
-// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body.
+// Updates the TaskProject identified by `id`. Provide the unified TaskProject fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Project) UpdateTaskProject(ctx context.Context, request operations.UpdateTaskProjectRequest, opts ...operations.Option) (*operations.UpdateTaskProjectResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

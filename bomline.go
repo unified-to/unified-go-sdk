@@ -31,7 +31,7 @@ func newBomline(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *ho
 }
 
 // CreatePlmBomline - Create a bomline
-// Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Returns the created PlmBomline.
+// Creates a PlmBomline. Provide the unified PlmBomline fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmBomline.
 func (s *Bomline) CreatePlmBomline(ctx context.Context, request operations.CreatePlmBomlineRequest, opts ...operations.Option) (*operations.CreatePlmBomlineResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Bomline) ListPlmBomlines(ctx context.Context, request operations.ListPl
 }
 
 // PatchPlmBomline - Update a bomline
-// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Bomline) PatchPlmBomline(ctx context.Context, request operations.PatchPlmBomlineRequest, opts ...operations.Option) (*operations.PatchPlmBomlineResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Bomline) RemovePlmBomline(ctx context.Context, request operations.Remov
 }
 
 // UpdatePlmBomline - Update a bomline
-// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body.
+// Updates the PlmBomline identified by `id`. Provide the unified PlmBomline fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Bomline) UpdatePlmBomline(ctx context.Context, request operations.UpdatePlmBomlineRequest, opts ...operations.Option) (*operations.UpdatePlmBomlineResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

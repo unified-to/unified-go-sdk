@@ -31,7 +31,7 @@ func newActivity(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateAtsActivity - Create an activity
-// Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Returns the created AtsActivity.
+// Creates a AtsActivity. Provide the unified AtsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsActivity.
 func (s *Activity) CreateAtsActivity(ctx context.Context, request operations.CreateAtsActivityRequest, opts ...operations.Option) (*operations.CreateAtsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Activity) CreateAtsActivity(ctx context.Context, request operations.Cre
 }
 
 // CreateLmsActivity - Create an activity
-// Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Returns the created LmsActivity.
+// Creates a LmsActivity. Provide the unified LmsActivity fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsActivity.
 func (s *Activity) CreateLmsActivity(ctx context.Context, request operations.CreateLmsActivityRequest, opts ...operations.Option) (*operations.CreateLmsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1709,7 +1709,7 @@ func (s *Activity) ListLmsActivities(ctx context.Context, request operations.Lis
 }
 
 // PatchAtsActivity - Update an activity
-// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Activity) PatchAtsActivity(ctx context.Context, request operations.PatchAtsActivityRequest, opts ...operations.Option) (*operations.PatchAtsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1924,7 +1924,7 @@ func (s *Activity) PatchAtsActivity(ctx context.Context, request operations.Patc
 }
 
 // PatchLmsActivity - Update an activity
-// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Activity) PatchLmsActivity(ctx context.Context, request operations.PatchLmsActivityRequest, opts ...operations.Option) (*operations.PatchLmsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2513,7 +2513,7 @@ func (s *Activity) RemoveLmsActivity(ctx context.Context, request operations.Rem
 }
 
 // UpdateAtsActivity - Update an activity
-// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body.
+// Updates the AtsActivity identified by `id`. Provide the unified AtsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Activity) UpdateAtsActivity(ctx context.Context, request operations.UpdateAtsActivityRequest, opts ...operations.Option) (*operations.UpdateAtsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2728,7 +2728,7 @@ func (s *Activity) UpdateAtsActivity(ctx context.Context, request operations.Upd
 }
 
 // UpdateLmsActivity - Update an activity
-// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body.
+// Updates the LmsActivity identified by `id`. Provide the unified LmsActivity fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Activity) UpdateLmsActivity(ctx context.Context, request operations.UpdateLmsActivityRequest, opts ...operations.Option) (*operations.UpdateLmsActivityResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

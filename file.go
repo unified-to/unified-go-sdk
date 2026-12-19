@@ -31,7 +31,7 @@ func newFile(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks
 }
 
 // CreatePrintingFile - Create a file
-// Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Returns the created PrintingFile.
+// Creates a PrintingFile. Provide the unified PrintingFile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PrintingFile.
 func (s *File) CreatePrintingFile(ctx context.Context, request operations.CreatePrintingFileRequest, opts ...operations.Option) (*operations.CreatePrintingFileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *File) CreatePrintingFile(ctx context.Context, request operations.Create
 }
 
 // CreateStorageFile - Create a file
-// Creates a StorageFile. Provide the unified StorageFile fields in the request body; they are mapped to the provider's API. Returns the created StorageFile.
+// Creates a StorageFile. Provide the unified StorageFile fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created StorageFile.
 func (s *File) CreateStorageFile(ctx context.Context, request operations.CreateStorageFileRequest, opts ...operations.Option) (*operations.CreateStorageFileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1293,7 +1293,7 @@ func (s *File) ListStorageFiles(ctx context.Context, request operations.ListStor
 }
 
 // PatchStorageFile - Update a file
-// Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body.
+// Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *File) PatchStorageFile(ctx context.Context, request operations.PatchStorageFileRequest, opts ...operations.Option) (*operations.PatchStorageFileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1695,7 +1695,7 @@ func (s *File) RemoveStorageFile(ctx context.Context, request operations.RemoveS
 }
 
 // UpdateStorageFile - Update a file
-// Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body.
+// Updates the StorageFile identified by `id`. Provide the unified StorageFile fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *File) UpdateStorageFile(ctx context.Context, request operations.UpdateStorageFileRequest, opts ...operations.Option) (*operations.UpdateStorageFileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

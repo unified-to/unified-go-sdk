@@ -15,7 +15,7 @@
 
 ## CreateAtsScorecard
 
-Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Returns the created AtsScorecard.
+Creates a AtsScorecard. Provide the unified AtsScorecard fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsScorecard.
 
 ### Example Usage
 
@@ -43,7 +43,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("f9778ce0-4c29-4f60-a2c3-2fdbdd1438fd"),
+            ID: unifiedgosdk.Pointer("0ecf2401-a9a1-421d-811e-6b377365922c"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -57,7 +57,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-21T13:24:47.255Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-21T20:06:24.135Z"),
         },
         ConnectionID: "<id>",
     })
@@ -308,7 +308,7 @@ func main() {
 
 ## PatchAtsScorecard
 
-Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -336,7 +336,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("4f6417e2-4296-450f-a606-6e34ab2cedc7"),
+            ID: unifiedgosdk.Pointer("84afd93c-7cc7-44e7-a363-64194b2a19bb"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -350,7 +350,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-21T13:24:47.258Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-21T20:06:24.137Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -439,7 +439,7 @@ func main() {
 
 ## UpdateAtsScorecard
 
-Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body.
+Updates the AtsScorecard identified by `id`. Provide the unified AtsScorecard fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -467,7 +467,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("4f6417e2-4296-450f-a606-6e34ab2cedc7"),
+            ID: unifiedgosdk.Pointer("84afd93c-7cc7-44e7-a363-64194b2a19bb"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -481,7 +481,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-21T13:24:47.258Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-21T20:06:24.137Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

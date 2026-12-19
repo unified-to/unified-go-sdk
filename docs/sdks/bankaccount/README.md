@@ -13,7 +13,7 @@
 
 ## CreateHrisBankaccount
 
-Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Returns the created HrisBankaccount.
+Creates a HrisBankaccount. Provide the unified HrisBankaccount fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisBankaccount.
 
 ### Example Usage
 
@@ -47,7 +47,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("1864ba1d-3611-4f91-b3f3-e13052c3fefb"),
+            ID: unifiedgosdk.Pointer("bd2753e2-7c11-448c-952f-32e5b0fdce52"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -55,7 +55,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T07:22:38.828Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-18T03:04:14.446Z"),
         },
         ConnectionID: "<id>",
     })
@@ -197,7 +197,7 @@ func main() {
 
 ## PatchHrisBankaccount
 
-Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -231,7 +231,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("17b2efd7-6a83-488a-b1ef-5ac95406ec8d"),
+            ID: unifiedgosdk.Pointer("9ae07963-4561-4448-9ca6-6a3b1b87171a"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -239,7 +239,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T07:22:38.836Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-18T03:04:14.452Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -328,7 +328,7 @@ func main() {
 
 ## UpdateHrisBankaccount
 
-Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body.
+Updates the HrisBankaccount identified by `id`. Provide the unified HrisBankaccount fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -362,7 +362,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("17b2efd7-6a83-488a-b1ef-5ac95406ec8d"),
+            ID: unifiedgosdk.Pointer("9ae07963-4561-4448-9ca6-6a3b1b87171a"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -370,7 +370,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-17T07:22:38.836Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-18T03:04:14.452Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

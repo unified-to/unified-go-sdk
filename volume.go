@@ -31,7 +31,7 @@ func newVolume(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateComputeVolume - Create a volume
-// Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Returns the created ComputeVolume.
+// Creates a ComputeVolume. Provide the unified ComputeVolume fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeVolume.
 func (s *Volume) CreateComputeVolume(ctx context.Context, request operations.CreateComputeVolumeRequest, opts ...operations.Option) (*operations.CreateComputeVolumeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Volume) ListComputeVolumes(ctx context.Context, request operations.List
 }
 
 // PatchComputeVolume - Update a volume
-// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Volume) PatchComputeVolume(ctx context.Context, request operations.PatchComputeVolumeRequest, opts ...operations.Option) (*operations.PatchComputeVolumeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Volume) RemoveComputeVolume(ctx context.Context, request operations.Rem
 }
 
 // UpdateComputeVolume - Update a volume
-// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body.
+// Updates the ComputeVolume identified by `id`. Provide the unified ComputeVolume fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Volume) UpdateComputeVolume(ctx context.Context, request operations.UpdateComputeVolumeRequest, opts ...operations.Option) (*operations.UpdateComputeVolumeResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

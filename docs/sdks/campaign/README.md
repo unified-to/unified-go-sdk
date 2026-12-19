@@ -19,7 +19,7 @@
 
 ## CreateAdsCampaign
 
-Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Returns the created AdsCampaign.
+Creates a AdsCampaign. Provide the unified AdsCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsCampaign.
 
 ### Example Usage
 
@@ -51,18 +51,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-10T17:31:36.194Z"),
-            ID: unifiedgosdk.Pointer("94e191e3-6c86-47d7-8955-962e4af42eff"),
+            EndAt: types.MustNewTimeFromString("2025-07-11T10:10:02.593Z"),
+            ID: unifiedgosdk.Pointer("3d43eba4-8394-43e4-9d29-5e40fdf7ff95"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T15:29:56.518Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T16:25:03.217Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T01:10:03.410Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:02:07.696Z"),
         },
         ConnectionID: "<id>",
     })
@@ -95,7 +95,7 @@ func main() {
 
 ## CreateMartechCampaign
 
-Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Returns the created MarketingCampaign.
+Creates a MarketingCampaign. Provide the unified MarketingCampaign fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created MarketingCampaign.
 
 ### Example Usage
 
@@ -124,7 +124,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("76f0c5db-6fb3-43e5-9543-32ce9db7bc57"),
+            ID: unifiedgosdk.Pointer("fad858b1-f574-4aa6-95bc-7cb4cae2da64"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -133,7 +133,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-16T06:23:40.218Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-16T16:30:12.767Z"),
         },
         ConnectionID: "<id>",
     })
@@ -384,7 +384,7 @@ func main() {
 
 ## PatchAdsCampaign
 
-Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -416,18 +416,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-10T17:31:36.255Z"),
-            ID: unifiedgosdk.Pointer("f6be6923-3cf5-41d9-98c8-8eef6f4f6009"),
+            EndAt: types.MustNewTimeFromString("2025-07-11T10:10:02.646Z"),
+            ID: unifiedgosdk.Pointer("07c6c9d0-60da-47d1-8790-bbfe8dd76e43"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T15:29:56.522Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T16:25:03.220Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T01:10:03.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:02:07.758Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -461,7 +461,7 @@ func main() {
 
 ## PatchMartechCampaign
 
-Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -490,7 +490,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("b19a725d-1df1-439d-8cbd-ccce0a06a419"),
+            ID: unifiedgosdk.Pointer("9d03324d-c94c-48ed-944b-825fcd218c8a"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -499,7 +499,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-16T06:23:40.221Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-16T16:30:12.769Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -643,7 +643,7 @@ func main() {
 
 ## UpdateAdsCampaign
 
-Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body.
+Updates the AdsCampaign identified by `id`. Provide the unified AdsCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -675,18 +675,18 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-21T08:51:41.868Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsCampaignEffectiveStatusNotEligible.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-07-10T17:31:36.255Z"),
-            ID: unifiedgosdk.Pointer("f6be6923-3cf5-41d9-98c8-8eef6f4f6009"),
+            EndAt: types.MustNewTimeFromString("2025-07-11T10:10:02.646Z"),
+            ID: unifiedgosdk.Pointer("07c6c9d0-60da-47d1-8790-bbfe8dd76e43"),
             Labels: []string{
                 "adsuesco",
             },
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Davis-Ziemann - Gerhold"),
-            StartAt: types.MustNewTimeFromString("2022-07-23T15:29:56.522Z"),
+            StartAt: types.MustNewTimeFromString("2022-07-23T16:25:03.220Z"),
             Status: shared.AdsCampaignStatusProcessingFailed.ToPointer(),
             Targeting: &shared.PropertyAdsCampaignTargeting{},
             TotalSpendAmount: unifiedgosdk.Pointer[float64](2349.8642875347286),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T01:10:03.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:02:07.758Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -720,7 +720,7 @@ func main() {
 
 ## UpdateMartechCampaign
 
-Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body.
+Updates the MarketingCampaign identified by `id`. Provide the unified MarketingCampaign fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -749,7 +749,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("b19a725d-1df1-439d-8cbd-ccce0a06a419"),
+            ID: unifiedgosdk.Pointer("9d03324d-c94c-48ed-944b-825fcd218c8a"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -758,7 +758,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-16T06:23:40.221Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-16T16:30:12.769Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

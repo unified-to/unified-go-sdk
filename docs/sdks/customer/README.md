@@ -13,7 +13,7 @@
 
 ## CreateTicketingCustomer
 
-Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Returns the created TicketingCustomer.
+Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCustomer.
 
 ### Example Usage
 
@@ -46,7 +46,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("ea74961b-d21c-42a7-a831-39fc2153afa9"),
+            ID: unifiedgosdk.Pointer("e62939c5-e177-42e5-94b4-d498c430a3fd"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -67,7 +67,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-07-28T02:35:07.303Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-29T01:12:08.952Z"),
         },
         ConnectionID: "<id>",
     })
@@ -209,7 +209,7 @@ func main() {
 
 ## PatchTicketingCustomer
 
-Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -242,7 +242,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("c4a50871-49ba-4f6a-849d-da5d89532bf9"),
+            ID: unifiedgosdk.Pointer("36ca2195-e5f4-4997-a787-85817fa27a34"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -263,7 +263,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-07-28T02:35:07.314Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-29T01:12:08.962Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -352,7 +352,7 @@ func main() {
 
 ## UpdateTicketingCustomer
 
-Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -385,7 +385,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("c4a50871-49ba-4f6a-849d-da5d89532bf9"),
+            ID: unifiedgosdk.Pointer("36ca2195-e5f4-4997-a787-85817fa27a34"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -406,7 +406,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-07-28T02:35:07.314Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-29T01:12:08.962Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

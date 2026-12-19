@@ -27,7 +27,7 @@
 
 ## CreateQmsAction
 
-Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Returns the created QmsAction.
+Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAction.
 
 ### Example Usage
 
@@ -58,7 +58,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("f6a561c7-eecc-42c1-9d8d-e2a13babcff2"),
+            ID: unifiedgosdk.Pointer("e7d79ce4-9ef9-4768-9518-7805424615bc"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -69,7 +69,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T09:34:19.241Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-11T00:50:30.101Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -103,7 +103,7 @@ func main() {
 
 ## CreateQmsAudit
 
-Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Returns the created QmsAudit.
+Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAudit.
 
 ### Example Usage
 
@@ -130,9 +130,9 @@ func main() {
     res, err := s.Qms.CreateQmsAudit(ctx, operations.CreateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-26T16:43:32.066Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-27T14:18:18.645Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("d23599cf-9e46-40b3-917f-2e2853672788"),
+            ID: unifiedgosdk.Pointer("a014aae7-b3b1-40ba-9198-c9febe8c1924"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -141,10 +141,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-05T11:32:21.527Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-05T19:41:39.747Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-26T04:36:27.470Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-26T17:09:53.787Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -178,7 +178,7 @@ func main() {
 
 ## CreateQmsInspection
 
-Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
 
 ### Example Usage
 
@@ -235,8 +235,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("f925aa57-d9c7-4d03-991e-caa46ada4075"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T13:00:39.555Z"),
+            ID: unifiedgosdk.Pointer("962e18bc-e74e-49e9-b7e2-bb7343e2b185"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T15:59:17.423Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -251,7 +251,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-08T22:43:11.091Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-09T21:04:13.198Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -285,7 +285,7 @@ func main() {
 
 ## CreateQmsIssue
 
-Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Returns the created QmsIssue.
+Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsIssue.
 
 ### Example Usage
 
@@ -323,20 +323,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-09T18:45:43.866Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-10T10:09:33.981Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("b15b7430-5ea7-4575-b7dc-35784cde21c3"),
+            ID: unifiedgosdk.Pointer("24a94a59-9be6-4f71-b30c-dd5310ca19ec"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-30T13:23:53.837Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-31T04:47:43.952Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T04:44:03.456Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-17T07:35:12.078Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -806,7 +806,7 @@ func main() {
 
 ## PatchQmsAction
 
-Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -837,7 +837,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("5315589b-3f4d-4adc-971b-5d1b3a468ab2"),
+            ID: unifiedgosdk.Pointer("a614b8f0-8fab-4fcd-8685-41fcb3d2d98c"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -848,7 +848,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T09:34:19.248Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-11T00:50:30.107Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -883,7 +883,7 @@ func main() {
 
 ## PatchQmsAudit
 
-Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -910,9 +910,9 @@ func main() {
     res, err := s.Qms.PatchQmsAudit(ctx, operations.PatchQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-26T16:43:32.074Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-27T14:18:18.651Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("131c2d8b-3f45-416c-9a40-174d4c5e911d"),
+            ID: unifiedgosdk.Pointer("18c4dac6-e242-49e4-9f8d-a2124e935ac3"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -921,10 +921,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-05T11:32:21.530Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-05T19:41:39.749Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-26T04:36:27.474Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-26T17:09:53.791Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -959,7 +959,7 @@ func main() {
 
 ## PatchQmsInspection
 
-Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1016,8 +1016,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("1f6d70b7-7dde-4100-81f1-bc96fe2a3471"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T13:00:39.556Z"),
+            ID: unifiedgosdk.Pointer("c2a03d98-2bee-41aa-8b68-633d4966e944"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T15:59:17.424Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -1032,7 +1032,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-08T22:43:11.102Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-09T21:04:13.206Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -1067,7 +1067,7 @@ func main() {
 
 ## PatchQmsIssue
 
-Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1105,20 +1105,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-09T18:45:43.875Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-10T10:09:33.987Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("03ff17b1-75d6-432a-9015-005f58063fd8"),
+            ID: unifiedgosdk.Pointer("8e0a3069-c4a3-4245-a9c4-c786af2b6be2"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-30T13:23:53.846Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-31T04:47:43.958Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T04:44:03.457Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-17T07:35:12.080Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -1153,7 +1153,7 @@ func main() {
 
 ## UpdateQmsAction
 
-Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1184,7 +1184,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("5315589b-3f4d-4adc-971b-5d1b3a468ab2"),
+            ID: unifiedgosdk.Pointer("a614b8f0-8fab-4fcd-8685-41fcb3d2d98c"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -1195,7 +1195,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T09:34:19.248Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-11T00:50:30.107Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -1230,7 +1230,7 @@ func main() {
 
 ## UpdateQmsAudit
 
-Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1257,9 +1257,9 @@ func main() {
     res, err := s.Qms.UpdateQmsAudit(ctx, operations.UpdateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-04-26T16:43:32.074Z"),
+            EndAt: types.MustNewTimeFromString("2026-04-27T14:18:18.651Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("131c2d8b-3f45-416c-9a40-174d4c5e911d"),
+            ID: unifiedgosdk.Pointer("18c4dac6-e242-49e4-9f8d-a2124e935ac3"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -1268,10 +1268,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-05T11:32:21.530Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-05T19:41:39.749Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-26T04:36:27.474Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-26T17:09:53.791Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -1306,7 +1306,7 @@ func main() {
 
 ## UpdateQmsInspection
 
-Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1363,8 +1363,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("1f6d70b7-7dde-4100-81f1-bc96fe2a3471"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-11T13:00:39.556Z"),
+            ID: unifiedgosdk.Pointer("c2a03d98-2bee-41aa-8b68-633d4966e944"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-11T15:59:17.424Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -1379,7 +1379,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-08T22:43:11.102Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-09T21:04:13.206Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -1414,7 +1414,7 @@ func main() {
 
 ## UpdateQmsIssue
 
-Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1452,20 +1452,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-09T18:45:43.875Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-10T10:09:33.987Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("03ff17b1-75d6-432a-9015-005f58063fd8"),
+            ID: unifiedgosdk.Pointer("8e0a3069-c4a3-4245-a9c4-c786af2b6be2"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-07-30T13:23:53.846Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-07-31T04:47:43.958Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T04:44:03.457Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-17T07:35:12.080Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",

@@ -31,7 +31,7 @@ func newDecision(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateGenaiDecision - Create a decision
-// Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Returns the created GenaiDecision.
+// Creates a GenaiDecision. Provide the unified GenaiDecision fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created GenaiDecision.
 func (s *Decision) CreateGenaiDecision(ctx context.Context, request operations.CreateGenaiDecisionRequest, opts ...operations.Option) (*operations.CreateGenaiDecisionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

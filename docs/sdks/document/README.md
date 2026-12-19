@@ -33,7 +33,7 @@
 
 ## CreateAtsDocument
 
-Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Returns the created AtsDocument.
+Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsDocument.
 
 ### Example Usage
 
@@ -62,10 +62,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("7748ed94-9e12-4b95-8363-c30119c9e442"),
+            ID: unifiedgosdk.Pointer("96827015-0d11-4bb1-adfa-cc40fbd272d6"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-21T18:13:23.869Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-22T00:18:53.067Z"),
         },
         ConnectionID: "<id>",
     })
@@ -98,7 +98,7 @@ func main() {
 
 ## CreateHealthcareDocument
 
-Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Returns the created HealthcareDocument.
+Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareDocument.
 
 ### Example Usage
 
@@ -135,7 +135,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-07-16T04:00:25.853Z"),
             DocumentURL: unifiedgosdk.Pointer("https://noxious-abacus.biz/"),
             Filename: unifiedgosdk.Pointer("quip.eot"),
-            ID: unifiedgosdk.Pointer("601d986e-7014-4995-a3db-eaf8a4160547"),
+            ID: unifiedgosdk.Pointer("110c25e0-0919-4619-a1d7-71f4029bb7d0"),
             IsAiGenerated: unifiedgosdk.Pointer(false),
             IsDraft: unifiedgosdk.Pointer(false),
             Metadata: []shared.HealthcareMetadata{},
@@ -143,7 +143,7 @@ func main() {
             Name: unifiedgosdk.Pointer("History and physical"),
             Status: shared.HealthcareDocumentStatusSuperseded.ToPointer(),
             Type: shared.HealthcareDocumentTypeConsultationNote.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-21T12:09:44.963Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-21T22:56:09.056Z"),
         },
         ConnectionID: "<id>",
     })
@@ -176,7 +176,7 @@ func main() {
 
 ## CreateHrisDocument
 
-Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Returns the created HrisDocument.
+Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDocument.
 
 ### Example Usage
 
@@ -205,10 +205,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("c75fda68-6a5d-48ca-aec5-cf8a6aa8e391"),
+            ID: unifiedgosdk.Pointer("2e33258f-2f69-4bf9-a61e-3cebf81871ae"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-23T15:08:00.181Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-24T09:09:08.224Z"),
         },
         ConnectionID: "<id>",
     })
@@ -241,7 +241,7 @@ func main() {
 
 ## CreatePlmDocument
 
-Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Returns the created PlmDocument.
+Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmDocument.
 
 ### Example Usage
 
@@ -269,9 +269,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("237a8dc3-851a-4c7c-bed8-c51a5e99ed17"),
+            ID: unifiedgosdk.Pointer("1dfb08f6-4743-47d3-8733-39de1f92db9a"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("325b9b31-5c52-4572-b509-12ee515f0d72"),
+            MasterIdentifier: unifiedgosdk.Pointer("1bac6a4d-22a2-4875-9339-2a07aba92849"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -279,7 +279,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-11T02:00:09.947Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-12T01:32:12.350Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -313,7 +313,7 @@ func main() {
 
 ## CreateSigningDocument
 
-Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Returns the created SigningDocument.
+Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningDocument.
 
 ### Example Usage
 
@@ -342,12 +342,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("330ddf64-0f41-4978-ac13-45d7d93a790d"),
+            ID: unifiedgosdk.Pointer("fb156697-50f6-4a0b-83e3-f235ba10000a"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T18:44:55.868Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T23:53:17.906Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T21:56:55.998Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T17:11:46.589Z"),
         },
         ConnectionID: "<id>",
     })
@@ -925,7 +925,7 @@ func main() {
 
 ## PatchAtsDocument
 
-Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -954,10 +954,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("203067a2-fd2a-45c9-a493-c2bed6f1e3ac"),
+            ID: unifiedgosdk.Pointer("516fa5a5-35e4-4e52-9822-f71cf417511e"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-21T18:13:23.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-22T00:18:53.069Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -991,7 +991,7 @@ func main() {
 
 ## PatchHrisDocument
 
-Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1020,10 +1020,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("7d1671e2-9858-47b7-b639-60eff64176d2"),
+            ID: unifiedgosdk.Pointer("cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-23T15:08:00.185Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-24T09:09:08.230Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1057,7 +1057,7 @@ func main() {
 
 ## PatchPlmDocument
 
-Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1085,9 +1085,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bfe88a21-7dc2-46b6-9105-78a279b9c3c1"),
+            ID: unifiedgosdk.Pointer("e508e294-9bda-4ce6-8064-2552937efdc3"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("2a572317-87a8-487f-8a1b-a1fc7ec7cac2"),
+            MasterIdentifier: unifiedgosdk.Pointer("87069310-ced3-4175-a735-221c6b2d9cb8"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1095,7 +1095,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-11T02:00:09.954Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-12T01:32:12.356Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1130,7 +1130,7 @@ func main() {
 
 ## PatchSigningDocument
 
-Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1159,12 +1159,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("3183eff0-8b0b-446b-999f-f78cf303dc33"),
+            ID: unifiedgosdk.Pointer("bee7dc8f-a33e-48c4-901a-a97163b6765f"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T18:44:55.870Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T23:53:17.908Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T21:56:56.005Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T17:11:46.594Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1363,7 +1363,7 @@ func main() {
 
 ## UpdateAtsDocument
 
-Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1392,10 +1392,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("203067a2-fd2a-45c9-a493-c2bed6f1e3ac"),
+            ID: unifiedgosdk.Pointer("516fa5a5-35e4-4e52-9822-f71cf417511e"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-21T18:13:23.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-22T00:18:53.069Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1429,7 +1429,7 @@ func main() {
 
 ## UpdateHrisDocument
 
-Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1458,10 +1458,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("7d1671e2-9858-47b7-b639-60eff64176d2"),
+            ID: unifiedgosdk.Pointer("cd6cc84d-a6e4-4674-bfd7-cf6fa7eb9751"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-23T15:08:00.185Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-24T09:09:08.230Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1495,7 +1495,7 @@ func main() {
 
 ## UpdatePlmDocument
 
-Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1523,9 +1523,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("bfe88a21-7dc2-46b6-9105-78a279b9c3c1"),
+            ID: unifiedgosdk.Pointer("e508e294-9bda-4ce6-8064-2552937efdc3"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("2a572317-87a8-487f-8a1b-a1fc7ec7cac2"),
+            MasterIdentifier: unifiedgosdk.Pointer("87069310-ced3-4175-a735-221c6b2d9cb8"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1533,7 +1533,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-11T02:00:09.954Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-12T01:32:12.356Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1568,7 +1568,7 @@ func main() {
 
 ## UpdateSigningDocument
 
-Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1597,12 +1597,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("3183eff0-8b0b-446b-999f-f78cf303dc33"),
+            ID: unifiedgosdk.Pointer("bee7dc8f-a33e-48c4-901a-a97163b6765f"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-11T18:44:55.870Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-11T23:53:17.908Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-18T21:56:56.005Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-19T17:11:46.594Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -31,7 +31,7 @@ func newAd(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.H
 }
 
 // CreateAdsAd - Create an ad
-// Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Returns the created AdsAd.
+// Creates a AdsAd. Provide the unified AdsAd fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AdsAd.
 func (s *Ad) CreateAdsAd(ctx context.Context, request operations.CreateAdsAdRequest, opts ...operations.Option) (*operations.CreateAdsAdResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Ad) ListAdsAds(ctx context.Context, request operations.ListAdsAdsReques
 }
 
 // PatchAdsAd - Update an ad
-// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ad) PatchAdsAd(ctx context.Context, request operations.PatchAdsAdRequest, opts ...operations.Option) (*operations.PatchAdsAdResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Ad) RemoveAdsAd(ctx context.Context, request operations.RemoveAdsAdRequ
 }
 
 // UpdateAdsAd - Update an ad
-// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body.
+// Updates the AdsAd identified by `id`. Provide the unified AdsAd fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Ad) UpdateAdsAd(ctx context.Context, request operations.UpdateAdsAdRequest, opts ...operations.Option) (*operations.UpdateAdsAdResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

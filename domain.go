@@ -31,7 +31,7 @@ func newDomain(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateComputeDomain - Create a domain
-// Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Returns the created ComputeDomain.
+// Creates a ComputeDomain. Provide the unified ComputeDomain fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created ComputeDomain.
 func (s *Domain) CreateComputeDomain(ctx context.Context, request operations.CreateComputeDomainRequest, opts ...operations.Option) (*operations.CreateComputeDomainResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Domain) ListComputeDomains(ctx context.Context, request operations.List
 }
 
 // PatchComputeDomain - Update a domain
-// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Domain) PatchComputeDomain(ctx context.Context, request operations.PatchComputeDomainRequest, opts ...operations.Option) (*operations.PatchComputeDomainResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Domain) RemoveComputeDomain(ctx context.Context, request operations.Rem
 }
 
 // UpdateComputeDomain - Update a domain
-// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body.
+// Updates the ComputeDomain identified by `id`. Provide the unified ComputeDomain fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Domain) UpdateComputeDomain(ctx context.Context, request operations.UpdateComputeDomainRequest, opts ...operations.Option) (*operations.UpdateComputeDomainResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

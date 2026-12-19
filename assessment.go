@@ -31,7 +31,7 @@ func newAssessment(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // CreateAssessmentOrder - Create an order
-// Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Returns the created AssessmentOrder.
+// Creates a AssessmentOrder. Provide the unified AssessmentOrder fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AssessmentOrder.
 func (s *Assessment) CreateAssessmentOrder(ctx context.Context, request operations.CreateAssessmentOrderRequest, opts ...operations.Option) (*operations.CreateAssessmentOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1074,7 +1074,7 @@ func (s *Assessment) ListAssessmentPackages(ctx context.Context, request operati
 }
 
 // PatchAssessmentOrder - Update an order
-// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Assessment) PatchAssessmentOrder(ctx context.Context, request operations.PatchAssessmentOrderRequest, opts ...operations.Option) (*operations.PatchAssessmentOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1681,7 +1681,7 @@ func (s *Assessment) RemoveAssessmentPackage(ctx context.Context, request operat
 }
 
 // UpdateAssessmentOrder - Update an order
-// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body.
+// Updates the AssessmentOrder identified by `id`. Provide the unified AssessmentOrder fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Assessment) UpdateAssessmentOrder(ctx context.Context, request operations.UpdateAssessmentOrderRequest, opts ...operations.Option) (*operations.UpdateAssessmentOrderResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

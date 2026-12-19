@@ -31,7 +31,7 @@
 
 ## CreateTicketingCategory
 
-Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Returns the created TicketingCategory.
+Creates a TicketingCategory. Provide the unified TicketingCategory fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCategory.
 
 ### Example Usage
 
@@ -59,11 +59,11 @@ func main() {
         TicketingCategory: shared.TicketingCategory{
             CreatedAt: types.MustNewTimeFromString("2019-10-19T22:02:51.067Z"),
             Description: unifiedgosdk.Pointer("Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho."),
-            ID: unifiedgosdk.Pointer("a2087f59-c254-4600-950a-fb857f9f62e3"),
+            ID: unifiedgosdk.Pointer("f37be81a-b9f3-4261-b8c5-15ee623b3239"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("tempus"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-06T15:26:09.546Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-07T13:02:43.045Z"),
         },
         ConnectionID: "<id>",
     })
@@ -96,7 +96,7 @@ func main() {
 
 ## CreateTicketingCustomer
 
-Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Returns the created TicketingCustomer.
+Creates a TicketingCustomer. Provide the unified TicketingCustomer fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingCustomer.
 
 ### Example Usage
 
@@ -129,7 +129,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("ea74961b-d21c-42a7-a831-39fc2153afa9"),
+            ID: unifiedgosdk.Pointer("e62939c5-e177-42e5-94b4-d498c430a3fd"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -150,7 +150,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-07-28T02:35:07.303Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-29T01:12:08.952Z"),
         },
         ConnectionID: "<id>",
     })
@@ -183,7 +183,7 @@ func main() {
 
 ## CreateTicketingNote
 
-Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Returns the created TicketingNote.
+Creates a TicketingNote. Provide the unified TicketingNote fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingNote.
 
 ### Example Usage
 
@@ -211,10 +211,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("6fd462ee-72da-40b4-ae00-e364be02906d"),
+            ID: unifiedgosdk.Pointer("a86ab87e-cdc8-4602-a2ba-08c2cd38b3f1"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-09T18:41:17.110Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-10T12:03:37.762Z"),
         },
         ConnectionID: "<id>",
     })
@@ -247,7 +247,7 @@ func main() {
 
 ## CreateTicketingTicket
 
-Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Returns the created TicketingTicket.
+Creates a TicketingTicket. Provide the unified TicketingTicket fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created TicketingTicket.
 
 ### Example Usage
 
@@ -277,7 +277,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("b8603dd6-f06d-4444-b162-ba6aa936edd9"),
+            ID: unifiedgosdk.Pointer("91877b3a-e126-427b-b6cc-94461de52669"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -287,7 +287,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:11:04.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:17:02.115Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",
@@ -757,7 +757,7 @@ func main() {
 
 ## PatchTicketingCategory
 
-Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -785,11 +785,11 @@ func main() {
         TicketingCategory: shared.TicketingCategory{
             CreatedAt: types.MustNewTimeFromString("2019-10-19T22:02:51.067Z"),
             Description: unifiedgosdk.Pointer("Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho."),
-            ID: unifiedgosdk.Pointer("7c13cb6c-3aa9-4f10-bddd-13572b1c6b26"),
+            ID: unifiedgosdk.Pointer("ebbef4e9-f50f-429b-a161-1c8ed2b14d02"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("tempus"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-06T15:26:09.551Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-07T13:02:43.048Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -823,7 +823,7 @@ func main() {
 
 ## PatchTicketingCustomer
 
-Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -856,7 +856,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("c4a50871-49ba-4f6a-849d-da5d89532bf9"),
+            ID: unifiedgosdk.Pointer("36ca2195-e5f4-4997-a787-85817fa27a34"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -877,7 +877,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-07-28T02:35:07.314Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-29T01:12:08.962Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -911,7 +911,7 @@ func main() {
 
 ## PatchTicketingNote
 
-Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -939,10 +939,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("3fd024bb-eb9e-4478-a049-3de81048745d"),
+            ID: unifiedgosdk.Pointer("0904d41c-c0b7-431e-b5ab-6d6bb10d13b8"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-09T18:41:17.114Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-10T12:03:37.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -976,7 +976,7 @@ func main() {
 
 ## PatchTicketingTicket
 
-Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1006,7 +1006,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("5c71482c-42fc-473b-b141-f03c1060e904"),
+            ID: unifiedgosdk.Pointer("b9235cb8-ed12-4869-94ae-45c5b2dba255"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -1016,7 +1016,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:11:04.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:17:02.115Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",
@@ -1271,7 +1271,7 @@ func main() {
 
 ## UpdateTicketingCategory
 
-Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body.
+Updates the TicketingCategory identified by `id`. Provide the unified TicketingCategory fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1299,11 +1299,11 @@ func main() {
         TicketingCategory: shared.TicketingCategory{
             CreatedAt: types.MustNewTimeFromString("2019-10-19T22:02:51.067Z"),
             Description: unifiedgosdk.Pointer("Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho."),
-            ID: unifiedgosdk.Pointer("7c13cb6c-3aa9-4f10-bddd-13572b1c6b26"),
+            ID: unifiedgosdk.Pointer("ebbef4e9-f50f-429b-a161-1c8ed2b14d02"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("tempus"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-06T15:26:09.551Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-07T13:02:43.048Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1337,7 +1337,7 @@ func main() {
 
 ## UpdateTicketingCustomer
 
-Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body.
+Updates the TicketingCustomer identified by `id`. Provide the unified TicketingCustomer fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1370,7 +1370,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("c4a50871-49ba-4f6a-849d-da5d89532bf9"),
+            ID: unifiedgosdk.Pointer("36ca2195-e5f4-4997-a787-85817fa27a34"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -1391,7 +1391,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-07-28T02:35:07.314Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-29T01:12:08.962Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1425,7 +1425,7 @@ func main() {
 
 ## UpdateTicketingNote
 
-Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body.
+Updates the TicketingNote identified by `id`. Provide the unified TicketingNote fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1453,10 +1453,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("3fd024bb-eb9e-4478-a049-3de81048745d"),
+            ID: unifiedgosdk.Pointer("0904d41c-c0b7-431e-b5ab-6d6bb10d13b8"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-09T18:41:17.114Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-10T12:03:37.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1490,7 +1490,7 @@ func main() {
 
 ## UpdateTicketingTicket
 
-Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body.
+Updates the TicketingTicket identified by `id`. Provide the unified TicketingTicket fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -1520,7 +1520,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("5c71482c-42fc-473b-b141-f03c1060e904"),
+            ID: unifiedgosdk.Pointer("b9235cb8-ed12-4869-94ae-45c5b2dba255"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -1530,7 +1530,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:11:04.062Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:17:02.115Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",

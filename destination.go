@@ -31,7 +31,7 @@ func newDestination(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks
 }
 
 // CreateCdpDestination - Create a destination
-// Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Returns the created CdpDestination.
+// Creates a CdpDestination. Provide the unified CdpDestination fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpDestination.
 func (s *Destination) CreateCdpDestination(ctx context.Context, request operations.CreateCdpDestinationRequest, opts ...operations.Option) (*operations.CreateCdpDestinationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Destination) ListCdpDestinations(ctx context.Context, request operation
 }
 
 // PatchCdpDestination - Update a destination
-// Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+// Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Destination) PatchCdpDestination(ctx context.Context, request operations.PatchCdpDestinationRequest, opts ...operations.Option) (*operations.PatchCdpDestinationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Destination) RemoveCdpDestination(ctx context.Context, request operatio
 }
 
 // UpdateCdpDestination - Update a destination
-// Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body.
+// Updates the CdpDestination identified by `id`. Provide the unified CdpDestination fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Destination) UpdateCdpDestination(ctx context.Context, request operations.UpdateCdpDestinationRequest, opts ...operations.Option) (*operations.UpdateCdpDestinationResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

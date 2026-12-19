@@ -13,7 +13,7 @@
 
 ## CreateCalendarBot
 
-Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Returns the created CalendarBot.
+Creates a CalendarBot. Provide the unified CalendarBot fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CalendarBot.
 
 ### Example Usage
 
@@ -178,7 +178,7 @@ func main() {
 
 ## PatchCalendarBot
 
-Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -290,7 +290,7 @@ func main() {
 
 ## UpdateCalendarBot
 
-Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body.
+Updates the CalendarBot identified by `id`. Provide the unified CalendarBot fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 

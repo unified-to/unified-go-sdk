@@ -13,7 +13,7 @@
 
 ## CreateLmsInstructor
 
-Creates a LmsInstructor. Provide the unified LmsInstructor fields in the request body; they are mapped to the provider's API. Returns the created LmsInstructor.
+Creates a LmsInstructor. Provide the unified LmsInstructor fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LmsInstructor.
 
 ### Example Usage
 
@@ -44,7 +44,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("d9e6c942-108e-4963-9578-a7918c28f8a2"),
+            ID: unifiedgosdk.Pointer("88150744-a6bb-4f1f-9ceb-eb631a10dd6b"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -60,7 +60,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-06T01:28:21.334Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-06T19:44:15.036Z"),
         },
         ConnectionID: "<id>",
     })
@@ -202,7 +202,7 @@ func main() {
 
 ## PatchLmsInstructor
 
-Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body.
+Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -233,7 +233,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("49ee0ad5-ae82-4044-aeeb-8c5b964e774e"),
+            ID: unifiedgosdk.Pointer("cf6afc3e-44eb-42af-8e1a-fd8299ab91e0"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -249,7 +249,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-06T01:28:21.339Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-06T19:44:15.040Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -338,7 +338,7 @@ func main() {
 
 ## UpdateLmsInstructor
 
-Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body.
+Updates the LmsInstructor identified by `id`. Provide the unified LmsInstructor fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -369,7 +369,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("49ee0ad5-ae82-4044-aeeb-8c5b964e774e"),
+            ID: unifiedgosdk.Pointer("cf6afc3e-44eb-42af-8e1a-fd8299ab91e0"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -385,7 +385,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-06T01:28:21.339Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-06T19:44:15.040Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

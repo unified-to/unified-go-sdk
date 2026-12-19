@@ -18,7 +18,7 @@
 
 ## CreateDmsPart
 
-Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Returns the created DmsPart.
+Creates a DmsPart. Provide the unified DmsPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPart.
 
 ### Example Usage
 
@@ -52,8 +52,8 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-07-02T08:18:03.858Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cabin filter"),
-            ID: unifiedgosdk.Pointer("995dd8f2-4f7c-4b11-bb53-50fafb640d9c"),
-            LastSoldAt: types.MustNewTimeFromString("2020-11-24T11:28:27.061Z"),
+            ID: unifiedgosdk.Pointer("94f988d0-b3bb-4ffe-a61d-993f9de5360d"),
+            LastSoldAt: types.MustNewTimeFromString("2020-11-24T12:57:59.860Z"),
             ListPriceAmount: unifiedgosdk.Pointer[float64](39.61),
             ManufacturerCode: unifiedgosdk.Pointer("TOY"),
             MaxStockQuantity: unifiedgosdk.Pointer[float64](21.0),
@@ -66,7 +66,7 @@ func main() {
             QuantityOnOrder: unifiedgosdk.Pointer[float64](14.0),
             SourceCode: unifiedgosdk.Pointer("30"),
             TradePriceAmount: unifiedgosdk.Pointer[float64](29.05),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-04T09:25:18.017Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-04T22:16:34.785Z"),
         },
         ConnectionID: "<id>",
     })
@@ -99,7 +99,7 @@ func main() {
 
 ## CreatePlmPart
 
-Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Returns the created PlmPart.
+Creates a PlmPart. Provide the unified PlmPart fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmPart.
 
 ### Example Usage
 
@@ -129,10 +129,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("43539c14-c7e2-4485-bd1d-1d0aa15addb6"),
+            ID: unifiedgosdk.Pointer("5141d268-3ba2-4b6b-ac22-bf6b2b5fcd0d"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("4f3eaef8-3a75-4271-96e7-716e8bbf485d"),
+            MasterIdentifier: unifiedgosdk.Pointer("1bb3b705-2626-4515-ba4c-4619152f7723"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -142,7 +142,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-21T08:58:32.969Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-21T15:22:04.453Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -394,7 +394,7 @@ func main() {
 
 ## PatchDmsPart
 
-Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -428,8 +428,8 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-07-02T08:18:03.858Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cabin filter"),
-            ID: unifiedgosdk.Pointer("2d274fad-c028-419e-aeab-cccc42994dca"),
-            LastSoldAt: types.MustNewTimeFromString("2020-11-24T11:28:27.062Z"),
+            ID: unifiedgosdk.Pointer("8b3b7cf1-ab2f-4411-b903-e7b03ca8572e"),
+            LastSoldAt: types.MustNewTimeFromString("2020-11-24T12:57:59.860Z"),
             ListPriceAmount: unifiedgosdk.Pointer[float64](39.61),
             ManufacturerCode: unifiedgosdk.Pointer("TOY"),
             MaxStockQuantity: unifiedgosdk.Pointer[float64](21.0),
@@ -442,7 +442,7 @@ func main() {
             QuantityOnOrder: unifiedgosdk.Pointer[float64](14.0),
             SourceCode: unifiedgosdk.Pointer("30"),
             TradePriceAmount: unifiedgosdk.Pointer[float64](29.05),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-04T09:25:18.023Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-04T22:16:34.789Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -476,7 +476,7 @@ func main() {
 
 ## PatchPlmPart
 
-Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -506,10 +506,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("cb971ace-84a5-46c1-9bdb-c489500099bf"),
+            ID: unifiedgosdk.Pointer("51697e1a-65c6-4775-a9cb-27f7aa093cee"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("6bacdee2-0b5e-4822-9881-eb311fbabf55"),
+            MasterIdentifier: unifiedgosdk.Pointer("35148e90-b084-4699-8b34-c31d4f76cf73"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -519,7 +519,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-21T08:58:32.972Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-21T15:22:04.455Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -609,7 +609,7 @@ func main() {
 
 ## UpdateDmsPart
 
-Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body.
+Updates the DmsPart identified by `id`. Provide the unified DmsPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -643,8 +643,8 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-07-02T08:18:03.858Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cabin filter"),
-            ID: unifiedgosdk.Pointer("2d274fad-c028-419e-aeab-cccc42994dca"),
-            LastSoldAt: types.MustNewTimeFromString("2020-11-24T11:28:27.062Z"),
+            ID: unifiedgosdk.Pointer("8b3b7cf1-ab2f-4411-b903-e7b03ca8572e"),
+            LastSoldAt: types.MustNewTimeFromString("2020-11-24T12:57:59.860Z"),
             ListPriceAmount: unifiedgosdk.Pointer[float64](39.61),
             ManufacturerCode: unifiedgosdk.Pointer("TOY"),
             MaxStockQuantity: unifiedgosdk.Pointer[float64](21.0),
@@ -657,7 +657,7 @@ func main() {
             QuantityOnOrder: unifiedgosdk.Pointer[float64](14.0),
             SourceCode: unifiedgosdk.Pointer("30"),
             TradePriceAmount: unifiedgosdk.Pointer[float64](29.05),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-04T09:25:18.023Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-04T22:16:34.789Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -691,7 +691,7 @@ func main() {
 
 ## UpdatePlmPart
 
-Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body.
+Updates the PlmPart identified by `id`. Provide the unified PlmPart fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 
 ### Example Usage
 
@@ -721,10 +721,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("cb971ace-84a5-46c1-9bdb-c489500099bf"),
+            ID: unifiedgosdk.Pointer("51697e1a-65c6-4775-a9cb-27f7aa093cee"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("6bacdee2-0b5e-4822-9881-eb311fbabf55"),
+            MasterIdentifier: unifiedgosdk.Pointer("35148e90-b084-4699-8b34-c31d4f76cf73"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -734,7 +734,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-21T08:58:32.972Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-21T15:22:04.455Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",

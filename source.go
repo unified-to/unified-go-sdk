@@ -31,7 +31,7 @@ func newSource(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // CreateCdpSource - Create a source
-// Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Returns the created CdpSource.
+// Creates a CdpSource. Provide the unified CdpSource fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created CdpSource.
 func (s *Source) CreateCdpSource(ctx context.Context, request operations.CreateCdpSourceRequest, opts ...operations.Option) (*operations.CreateCdpSourceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Source) ListCdpSources(ctx context.Context, request operations.ListCdpS
 }
 
 // PatchCdpSource - Update a source
-// Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+// Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Source) PatchCdpSource(ctx context.Context, request operations.PatchCdpSourceRequest, opts ...operations.Option) (*operations.PatchCdpSourceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Source) RemoveCdpSource(ctx context.Context, request operations.RemoveC
 }
 
 // UpdateCdpSource - Update a source
-// Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body.
+// Updates the CdpSource identified by `id`. Provide the unified CdpSource fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Source) UpdateCdpSource(ctx context.Context, request operations.UpdateCdpSourceRequest, opts ...operations.Option) (*operations.UpdateCdpSourceResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

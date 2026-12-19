@@ -31,7 +31,7 @@ func newPracticearea(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hook
 }
 
 // CreateLegalPracticearea - Create a practicearea
-// Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Returns the created LegalPracticearea.
+// Creates a LegalPracticearea. Provide the unified LegalPracticearea fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created LegalPracticearea.
 func (s *Practicearea) CreateLegalPracticearea(ctx context.Context, request operations.CreateLegalPracticeareaRequest, opts ...operations.Option) (*operations.CreateLegalPracticeareaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Practicearea) ListLegalPracticeareas(ctx context.Context, request opera
 }
 
 // PatchLegalPracticearea - Update a practicearea
-// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Practicearea) PatchLegalPracticearea(ctx context.Context, request operations.PatchLegalPracticeareaRequest, opts ...operations.Option) (*operations.PatchLegalPracticeareaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1064,7 +1064,7 @@ func (s *Practicearea) RemoveLegalPracticearea(ctx context.Context, request oper
 }
 
 // UpdateLegalPracticearea - Update a practicearea
-// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body.
+// Updates the LegalPracticearea identified by `id`. Provide the unified LegalPracticearea fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Practicearea) UpdateLegalPracticearea(ctx context.Context, request operations.UpdateLegalPracticeareaRequest, opts ...operations.Option) (*operations.UpdateLegalPracticeareaResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

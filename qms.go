@@ -31,7 +31,7 @@ func newQms(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // CreateQmsAction - Create an action
-// Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Returns the created QmsAction.
+// Creates a QmsAction. Provide the unified QmsAction fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAction.
 func (s *Qms) CreateQmsAction(ctx context.Context, request operations.CreateQmsActionRequest, opts ...operations.Option) (*operations.CreateQmsActionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Qms) CreateQmsAction(ctx context.Context, request operations.CreateQmsA
 }
 
 // CreateQmsAudit - Create an audit
-// Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Returns the created QmsAudit.
+// Creates a QmsAudit. Provide the unified QmsAudit fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsAudit.
 func (s *Qms) CreateQmsAudit(ctx context.Context, request operations.CreateQmsAuditRequest, opts ...operations.Option) (*operations.CreateQmsAuditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Qms) CreateQmsAudit(ctx context.Context, request operations.CreateQmsAu
 }
 
 // CreateQmsInspection - Create an inspection
-// Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Returns the created QmsInspection.
+// Creates a QmsInspection. Provide the unified QmsInspection fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsInspection.
 func (s *Qms) CreateQmsInspection(ctx context.Context, request operations.CreateQmsInspectionRequest, opts ...operations.Option) (*operations.CreateQmsInspectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Qms) CreateQmsInspection(ctx context.Context, request operations.Create
 }
 
 // CreateQmsIssue - Create an issue
-// Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Returns the created QmsIssue.
+// Creates a QmsIssue. Provide the unified QmsIssue fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created QmsIssue.
 func (s *Qms) CreateQmsIssue(ctx context.Context, request operations.CreateQmsIssueRequest, opts ...operations.Option) (*operations.CreateQmsIssueResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2555,7 +2555,7 @@ func (s *Qms) ListQmsIssues(ctx context.Context, request operations.ListQmsIssue
 }
 
 // PatchQmsAction - Update an action
-// Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+// Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) PatchQmsAction(ctx context.Context, request operations.PatchQmsActionRequest, opts ...operations.Option) (*operations.PatchQmsActionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2770,7 +2770,7 @@ func (s *Qms) PatchQmsAction(ctx context.Context, request operations.PatchQmsAct
 }
 
 // PatchQmsAudit - Update an audit
-// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) PatchQmsAudit(ctx context.Context, request operations.PatchQmsAuditRequest, opts ...operations.Option) (*operations.PatchQmsAuditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2985,7 +2985,7 @@ func (s *Qms) PatchQmsAudit(ctx context.Context, request operations.PatchQmsAudi
 }
 
 // PatchQmsInspection - Update an inspection
-// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) PatchQmsInspection(ctx context.Context, request operations.PatchQmsInspectionRequest, opts ...operations.Option) (*operations.PatchQmsInspectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3200,7 +3200,7 @@ func (s *Qms) PatchQmsInspection(ctx context.Context, request operations.PatchQm
 }
 
 // PatchQmsIssue - Update an issue
-// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) PatchQmsIssue(ctx context.Context, request operations.PatchQmsIssueRequest, opts ...operations.Option) (*operations.PatchQmsIssueResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3415,7 +3415,7 @@ func (s *Qms) PatchQmsIssue(ctx context.Context, request operations.PatchQmsIssu
 }
 
 // UpdateQmsAction - Update an action
-// Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body.
+// Updates the QmsAction identified by `id`. Provide the unified QmsAction fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) UpdateQmsAction(ctx context.Context, request operations.UpdateQmsActionRequest, opts ...operations.Option) (*operations.UpdateQmsActionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3630,7 +3630,7 @@ func (s *Qms) UpdateQmsAction(ctx context.Context, request operations.UpdateQmsA
 }
 
 // UpdateQmsAudit - Update an audit
-// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body.
+// Updates the QmsAudit identified by `id`. Provide the unified QmsAudit fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) UpdateQmsAudit(ctx context.Context, request operations.UpdateQmsAuditRequest, opts ...operations.Option) (*operations.UpdateQmsAuditResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3845,7 +3845,7 @@ func (s *Qms) UpdateQmsAudit(ctx context.Context, request operations.UpdateQmsAu
 }
 
 // UpdateQmsInspection - Update an inspection
-// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body.
+// Updates the QmsInspection identified by `id`. Provide the unified QmsInspection fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) UpdateQmsInspection(ctx context.Context, request operations.UpdateQmsInspectionRequest, opts ...operations.Option) (*operations.UpdateQmsInspectionResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4060,7 +4060,7 @@ func (s *Qms) UpdateQmsInspection(ctx context.Context, request operations.Update
 }
 
 // UpdateQmsIssue - Update an issue
-// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body.
+// Updates the QmsIssue identified by `id`. Provide the unified QmsIssue fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Qms) UpdateQmsIssue(ctx context.Context, request operations.UpdateQmsIssueRequest, opts ...operations.Option) (*operations.UpdateQmsIssueResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

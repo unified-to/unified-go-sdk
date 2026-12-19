@@ -31,7 +31,7 @@ func newPartsale(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateDmsPartsale - Create a partsale
-// Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Returns the created DmsPartsale.
+// Creates a DmsPartsale. Provide the unified DmsPartsale fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created DmsPartsale.
 func (s *Partsale) CreateDmsPartsale(ctx context.Context, request operations.CreateDmsPartsaleRequest, opts ...operations.Option) (*operations.CreateDmsPartsaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -662,7 +662,7 @@ func (s *Partsale) ListDmsPartsales(ctx context.Context, request operations.List
 }
 
 // PatchDmsPartsale - Update a partsale
-// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body.
+// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Partsale) PatchDmsPartsale(ctx context.Context, request operations.PatchDmsPartsaleRequest, opts ...operations.Option) (*operations.PatchDmsPartsaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -877,7 +877,7 @@ func (s *Partsale) PatchDmsPartsale(ctx context.Context, request operations.Patc
 }
 
 // UpdateDmsPartsale - Update a partsale
-// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body.
+// Updates the DmsPartsale identified by `id`. Provide the unified DmsPartsale fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Partsale) UpdateDmsPartsale(ctx context.Context, request operations.UpdateDmsPartsaleRequest, opts ...operations.Option) (*operations.UpdateDmsPartsaleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

@@ -31,7 +31,7 @@ func newDocument(rootSDK *UnifiedTo, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // CreateAtsDocument - Create a document
-// Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Returns the created AtsDocument.
+// Creates a AtsDocument. Provide the unified AtsDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created AtsDocument.
 func (s *Document) CreateAtsDocument(ctx context.Context, request operations.CreateAtsDocumentRequest, opts ...operations.Option) (*operations.CreateAtsDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -246,7 +246,7 @@ func (s *Document) CreateAtsDocument(ctx context.Context, request operations.Cre
 }
 
 // CreateHealthcareDocument - Create a document
-// Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Returns the created HealthcareDocument.
+// Creates a HealthcareDocument. Provide the unified HealthcareDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HealthcareDocument.
 func (s *Document) CreateHealthcareDocument(ctx context.Context, request operations.CreateHealthcareDocumentRequest, opts ...operations.Option) (*operations.CreateHealthcareDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -461,7 +461,7 @@ func (s *Document) CreateHealthcareDocument(ctx context.Context, request operati
 }
 
 // CreateHrisDocument - Create a document
-// Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Returns the created HrisDocument.
+// Creates a HrisDocument. Provide the unified HrisDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created HrisDocument.
 func (s *Document) CreateHrisDocument(ctx context.Context, request operations.CreateHrisDocumentRequest, opts ...operations.Option) (*operations.CreateHrisDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -676,7 +676,7 @@ func (s *Document) CreateHrisDocument(ctx context.Context, request operations.Cr
 }
 
 // CreatePlmDocument - Create a document
-// Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Returns the created PlmDocument.
+// Creates a PlmDocument. Provide the unified PlmDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created PlmDocument.
 func (s *Document) CreatePlmDocument(ctx context.Context, request operations.CreatePlmDocumentRequest, opts ...operations.Option) (*operations.CreatePlmDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -891,7 +891,7 @@ func (s *Document) CreatePlmDocument(ctx context.Context, request operations.Cre
 }
 
 // CreateSigningDocument - Create a document
-// Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Returns the created SigningDocument.
+// Creates a SigningDocument. Provide the unified SigningDocument fields in the request body; they are mapped to the provider's API. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header. Returns the created SigningDocument.
 func (s *Document) CreateSigningDocument(ctx context.Context, request operations.CreateSigningDocumentRequest, opts ...operations.Option) (*operations.CreateSigningDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3186,7 +3186,7 @@ func (s *Document) ListSigningDocuments(ctx context.Context, request operations.
 }
 
 // PatchAtsDocument - Update a document
-// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) PatchAtsDocument(ctx context.Context, request operations.PatchAtsDocumentRequest, opts ...operations.Option) (*operations.PatchAtsDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3401,7 +3401,7 @@ func (s *Document) PatchAtsDocument(ctx context.Context, request operations.Patc
 }
 
 // PatchHrisDocument - Update a document
-// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) PatchHrisDocument(ctx context.Context, request operations.PatchHrisDocumentRequest, opts ...operations.Option) (*operations.PatchHrisDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3616,7 +3616,7 @@ func (s *Document) PatchHrisDocument(ctx context.Context, request operations.Pat
 }
 
 // PatchPlmDocument - Update a document
-// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) PatchPlmDocument(ctx context.Context, request operations.PatchPlmDocumentRequest, opts ...operations.Option) (*operations.PatchPlmDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3831,7 +3831,7 @@ func (s *Document) PatchPlmDocument(ctx context.Context, request operations.Patc
 }
 
 // PatchSigningDocument - Update a document
-// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) PatchSigningDocument(ctx context.Context, request operations.PatchSigningDocumentRequest, opts ...operations.Option) (*operations.PatchSigningDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4607,7 +4607,7 @@ func (s *Document) RemoveSigningDocument(ctx context.Context, request operations
 }
 
 // UpdateAtsDocument - Update a document
-// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body.
+// Updates the AtsDocument identified by `id`. Provide the unified AtsDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) UpdateAtsDocument(ctx context.Context, request operations.UpdateAtsDocumentRequest, opts ...operations.Option) (*operations.UpdateAtsDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -4822,7 +4822,7 @@ func (s *Document) UpdateAtsDocument(ctx context.Context, request operations.Upd
 }
 
 // UpdateHrisDocument - Update a document
-// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body.
+// Updates the HrisDocument identified by `id`. Provide the unified HrisDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) UpdateHrisDocument(ctx context.Context, request operations.UpdateHrisDocumentRequest, opts ...operations.Option) (*operations.UpdateHrisDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5037,7 +5037,7 @@ func (s *Document) UpdateHrisDocument(ctx context.Context, request operations.Up
 }
 
 // UpdatePlmDocument - Update a document
-// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body.
+// Updates the PlmDocument identified by `id`. Provide the unified PlmDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) UpdatePlmDocument(ctx context.Context, request operations.UpdatePlmDocumentRequest, opts ...operations.Option) (*operations.UpdatePlmDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -5252,7 +5252,7 @@ func (s *Document) UpdatePlmDocument(ctx context.Context, request operations.Upd
 }
 
 // UpdateSigningDocument - Update a document
-// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body.
+// Updates the SigningDocument identified by `id`. Provide the unified SigningDocument fields to change in the request body. Fields the integration does not support are not sent to it and are named in the `X-Unified-Ignored-Fields` response header.
 func (s *Document) UpdateSigningDocument(ctx context.Context, request operations.UpdateSigningDocumentRequest, opts ...operations.Option) (*operations.UpdateSigningDocumentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
