@@ -44,7 +44,7 @@ func main() {
                 "Giuseppe71@gmail.com",
             },
             EventIdentifier: unifiedgosdk.Pointer("43af85e4-db0e-4351-968f-8df92f480f7e"),
-            ID: unifiedgosdk.Pointer("48bf6b0f-9ee1-4d95-8f53-7f702044719e"),
+            ID: unifiedgosdk.Pointer("cc069a74-26bd-4302-9ff7-18d02d22edf8"),
             Items: []shared.AdsConversioneventItem{
                 shared.AdsConversioneventItem{
                     Identifier: "uVc1e9Ay",
@@ -58,7 +58,7 @@ func main() {
             Source: shared.SourceWebsite.ToPointer(),
             SourceURL: unifiedgosdk.Pointer("https://circular-mixture.name/"),
             Type: shared.AdsConversioneventTypeConversion.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-16T14:26:33.867Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-17T02:20:09.648Z"),
             UserAgent: unifiedgosdk.Pointer("Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)"),
             ValueAmount: unifiedgosdk.Pointer[float64](23.588218060322106),
         },

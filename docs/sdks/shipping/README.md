@@ -51,17 +51,17 @@ func main() {
     res, err := s.Shipping.CreateShippingLabel(ctx, operations.CreateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("b89312ae-394c-43dc-ac39-e742dab6df7a"),
+            ID: unifiedgosdk.Pointer("1c09cb8e-f2c0-4ebe-9b46-84dff89da0f1"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/b89312ae-394c-43dc-ac39-e742dab6df7a.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/1c09cb8e-f2c0-4ebe-9b46-84dff89da0f1.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-20T14:53:16.832Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-21T00:04:43.400Z"),
         },
         ConnectionID: "<id>",
     })
@@ -121,7 +121,7 @@ func main() {
     res, err := s.Shipping.CreateShippingRate(ctx, operations.CreateShippingRateRequest{
         ShippingRate: shared.ShippingRate{
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("0661cb10-c625-4a1c-96f9-d2edfdca2c40"),
+            ID: unifiedgosdk.Pointer("f5b8add7-1b51-422a-b235-38e86c940af4"),
             Metadata: []shared.ShippingMetadata{},
             Rates: []shared.ShippingRateRate{
                 shared.ShippingRateRate{
@@ -197,7 +197,7 @@ func main() {
     res, err := s.Shipping.CreateShippingShipment(ctx, operations.CreateShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("7e8ea5c8-0dc2-4d61-8703-bbbb54226751"),
+            ID: unifiedgosdk.Pointer("dccef043-9020-4fdd-9bf3-324f38d78d76"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -207,7 +207,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-17T19:18:31.505Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-17T20:22:35.986Z"),
         },
         ConnectionID: "<id>",
     })
@@ -703,17 +703,17 @@ func main() {
     res, err := s.Shipping.PatchShippingLabel(ctx, operations.PatchShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10"),
+            ID: unifiedgosdk.Pointer("bee98ae4-196f-4635-8603-a8c0b02d7648"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/bee98ae4-196f-4635-8603-a8c0b02d7648.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-20T14:53:16.834Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-21T00:04:43.402Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -774,7 +774,7 @@ func main() {
     res, err := s.Shipping.PatchShippingShipment(ctx, operations.PatchShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc"),
+            ID: unifiedgosdk.Pointer("ef3404b9-3037-4bdd-a588-ceb562f92145"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -784,7 +784,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-17T19:18:31.507Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-17T20:22:35.987Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -955,17 +955,17 @@ func main() {
     res, err := s.Shipping.UpdateShippingLabel(ctx, operations.UpdateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10"),
+            ID: unifiedgosdk.Pointer("bee98ae4-196f-4635-8603-a8c0b02d7648"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/efc1d3d2-eb0e-4fa9-aa4c-48f10d097e10.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/bee98ae4-196f-4635-8603-a8c0b02d7648.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-20T14:53:16.834Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-21T00:04:43.402Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1026,7 +1026,7 @@ func main() {
     res, err := s.Shipping.UpdateShippingShipment(ctx, operations.UpdateShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("7dfe10ad-2c68-4f85-bf96-6d6236bc8bfc"),
+            ID: unifiedgosdk.Pointer("ef3404b9-3037-4bdd-a588-ceb562f92145"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -1036,7 +1036,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-17T19:18:31.507Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-17T20:22:35.987Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

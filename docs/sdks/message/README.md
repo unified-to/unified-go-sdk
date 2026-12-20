@@ -41,17 +41,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("edebd314-4e7f-465d-9a86-d8774152a24d"),
+                    ContentIdentifier: unifiedgosdk.Pointer("6f53632e-31e1-43cd-9d47-8eaae80ea1f1"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("4804bf37-54c7-4b3c-8fcd-9b4bee60139f"),
+                    MessageID: unifiedgosdk.Pointer("971a2895-0228-46bc-bdf8-9355c7be5812"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "59e7e766-2cf7-4fd1-ae0d-7545ba7f4e06",
+                    ID: "efe3ca7d-cd4b-4e58-9431-f12e0abf6155",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -59,7 +59,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("4804bf37-54c7-4b3c-8fcd-9b4bee60139f"),
+            ID: unifiedgosdk.Pointer("971a2895-0228-46bc-bdf8-9355c7be5812"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -68,7 +68,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T04:58:52.551Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T13:19:33.951Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",
@@ -239,17 +239,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("dbd2d1dd-d924-4607-bd42-79ea740976ba"),
+                    ContentIdentifier: unifiedgosdk.Pointer("cc202a51-73a6-4372-95d2-d92068f6d1ee"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
+                    MessageID: unifiedgosdk.Pointer("2450e491-11ba-4fbc-89d4-5f15f62d021d"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
+                    ID: "8e441ce4-019c-4733-a385-edb07c79351c",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -257,7 +257,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
+            ID: unifiedgosdk.Pointer("2450e491-11ba-4fbc-89d4-5f15f62d021d"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -266,7 +266,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T04:58:52.555Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T13:19:33.956Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",
@@ -384,17 +384,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("dbd2d1dd-d924-4607-bd42-79ea740976ba"),
+                    ContentIdentifier: unifiedgosdk.Pointer("cc202a51-73a6-4372-95d2-d92068f6d1ee"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
+                    MessageID: unifiedgosdk.Pointer("2450e491-11ba-4fbc-89d4-5f15f62d021d"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "896a1e35-92dd-4822-bd5b-adcf5c6d911a",
+                    ID: "8e441ce4-019c-4733-a385-edb07c79351c",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -402,7 +402,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("cf835d62-2f9a-4426-859e-58aa01db28b2"),
+            ID: unifiedgosdk.Pointer("2450e491-11ba-4fbc-89d4-5f15f62d021d"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -411,7 +411,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T04:58:52.555Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T13:19:33.956Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",

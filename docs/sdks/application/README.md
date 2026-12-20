@@ -40,10 +40,10 @@ func main() {
     res, err := s.Application.CreateAtsApplication(ctx, operations.CreateAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.916Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T17:11:44.722Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.672Z"),
-            ID: unifiedgosdk.Pointer("bb5b7fa0-69fd-4c2b-9c63-c2c11d6d8a2c"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T23:42:08.180Z"),
+            ID: unifiedgosdk.Pointer("00a52ae5-4dd6-4366-a4ee-9c44cc91410c"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -52,7 +52,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("40b6fa24-1f41-4b0b-92a7-160be6cac201"),
+                    ID: unifiedgosdk.Pointer("ab92c12e-b16d-44b2-ab5f-0f88fc4b523f"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -63,12 +63,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.335Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-10T01:06:15.848Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.846Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-17T06:18:19.721Z"),
         },
         ConnectionID: "<id>",
     })
@@ -237,10 +237,10 @@ func main() {
     res, err := s.Application.PatchAtsApplication(ctx, operations.PatchAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.923Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T17:11:44.728Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.682Z"),
-            ID: unifiedgosdk.Pointer("3800ded8-adc6-4ec1-8aa6-750f1993dea1"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T23:42:08.188Z"),
+            ID: unifiedgosdk.Pointer("5286810e-16c2-464b-a083-d9b9fbe92eab"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -249,7 +249,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5121b5ef-98ea-4ea5-b881-5d7052372f23"),
+                    ID: unifiedgosdk.Pointer("26159f3d-2885-4556-baf7-c36b0678c611"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -260,12 +260,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.346Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-10T01:06:15.857Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.857Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-17T06:18:19.730Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -381,10 +381,10 @@ func main() {
     res, err := s.Application.UpdateAtsApplication(ctx, operations.UpdateAtsApplicationRequest{
         AtsApplication: shared.AtsApplication{
             Answers: []shared.AtsApplicationAnswer{},
-            AppliedAt: types.MustNewTimeFromString("2025-11-07T00:59:45.923Z"),
+            AppliedAt: types.MustNewTimeFromString("2025-11-07T17:11:44.728Z"),
             CreatedAt: types.MustNewTimeFromString("2023-10-17T07:19:48.787Z"),
-            HiredAt: types.MustNewTimeFromString("2026-07-02T02:23:38.682Z"),
-            ID: unifiedgosdk.Pointer("3800ded8-adc6-4ec1-8aa6-750f1993dea1"),
+            HiredAt: types.MustNewTimeFromString("2026-07-02T23:42:08.188Z"),
+            ID: unifiedgosdk.Pointer("5286810e-16c2-464b-a083-d9b9fbe92eab"),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateAtsMetadataExtraDataMapOfAny(
@@ -393,7 +393,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5121b5ef-98ea-4ea5-b881-5d7052372f23"),
+                    ID: unifiedgosdk.Pointer("26159f3d-2885-4556-baf7-c36b0678c611"),
                     Namespace: unifiedgosdk.Pointer("application"),
                     Slug: unifiedgosdk.Pointer("arguo"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -404,12 +404,12 @@ func main() {
             Offers: []shared.AtsOffer{},
             OriginalStatus: unifiedgosdk.Pointer("caput"),
             OriginalSubstatus: unifiedgosdk.Pointer("admiratio"),
-            RejectedAt: types.MustNewTimeFromString("2026-12-09T00:21:00.346Z"),
+            RejectedAt: types.MustNewTimeFromString("2026-12-10T01:06:15.857Z"),
             RejectedReason: unifiedgosdk.Pointer("Talio credo vomica allatus stella."),
             Source: unifiedgosdk.Pointer("alii"),
             Status: shared.AtsApplicationStatusReviewing.ToPointer(),
             Summary: unifiedgosdk.Pointer("Crebro nostrum alias sponte turbo sopor vergo surculus nam copiose. Enim casso cursus aestus deprecator. Despecto tabella argentum decretum cultellus aveho distinctio verecundia stella."),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-16T05:23:44.857Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-17T06:18:19.730Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
