@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeshift.CreateHrisTimeshift(ctx, operations.CreateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-12T02:13:25.471Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-12T02:35:59.978Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -51,13 +51,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-25T12:52:47.102Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-25T13:46:27.553Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("0edcaef1-0d92-4c7b-8f62-27b3946a24da"),
+            ID: unifiedgosdk.Pointer("d5f7cf75-5214-48c9-8281-9090ad159e6e"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-15T03:12:09.223Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-18T08:28:42.557Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-15T03:42:02.139Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T08:43:32.808Z"),
         },
         ConnectionID: "<id>",
     })
@@ -225,7 +225,7 @@ func main() {
 
     res, err := s.Timeshift.PatchHrisTimeshift(ctx, operations.PatchHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-12T02:13:25.473Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-12T02:35:59.981Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -237,13 +237,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-25T12:52:47.108Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-25T13:46:27.560Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("e28b0e30-727d-40d8-bfef-09e6eca51f06"),
+            ID: unifiedgosdk.Pointer("4bb895af-ef03-4ff2-9d5b-7efa86237a1c"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-15T03:12:09.226Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-18T08:28:42.558Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-15T03:42:02.143Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T08:43:32.810Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -358,7 +358,7 @@ func main() {
 
     res, err := s.Timeshift.UpdateHrisTimeshift(ctx, operations.UpdateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-12T02:13:25.473Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-12T02:35:59.981Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -370,13 +370,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-25T12:52:47.108Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-25T13:46:27.560Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("e28b0e30-727d-40d8-bfef-09e6eca51f06"),
+            ID: unifiedgosdk.Pointer("4bb895af-ef03-4ff2-9d5b-7efa86237a1c"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-15T03:12:09.226Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-18T08:28:42.558Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-15T03:42:02.143Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-18T08:43:32.810Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

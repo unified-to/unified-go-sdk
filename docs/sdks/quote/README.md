@@ -100,7 +100,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-02T03:42:06.944Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("029f46c3-5e56-4a86-97dd-863cb3f08eac"),
+            ID: unifiedgosdk.Pointer("1c45d4c0-b355-494e-9fcc-e087ea61aed6"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -234,7 +234,7 @@ func main() {
             DepositAmount: unifiedgosdk.Pointer[float64](594.54),
             EndAt: types.MustNewTimeFromString("2027-01-03"),
             Guests: unifiedgosdk.Pointer[float64](2.0),
-            ID: unifiedgosdk.Pointer("ac4e0d66-2a25-414b-ae1d-2b32aca58398"),
+            ID: unifiedgosdk.Pointer("b0825a9e-0473-432f-bf1a-165a00879f63"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1665.0),

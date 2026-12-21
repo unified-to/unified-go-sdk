@@ -40,11 +40,11 @@ func main() {
     res, err := s.Branch.CreateRepoBranch(ctx, operations.CreateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("cb7ca3f5-fa9e-44e2-a9e2-f7481ceae13d"),
+            ID: unifiedgosdk.Pointer("449bee7b-1afa-4796-a910-158f7704f124"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T03:20:30.619Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T03:26:39.045Z"),
         },
         ConnectionID: "<id>",
     })
@@ -213,11 +213,11 @@ func main() {
     res, err := s.Branch.PatchRepoBranch(ctx, operations.PatchRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("824b1604-1a8a-4698-87b4-d483abda231e"),
+            ID: unifiedgosdk.Pointer("542a8c0b-7165-4e30-812c-f6c926abbe7a"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T03:20:30.620Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T03:26:39.046Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -333,11 +333,11 @@ func main() {
     res, err := s.Branch.UpdateRepoBranch(ctx, operations.UpdateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("824b1604-1a8a-4698-87b4-d483abda231e"),
+            ID: unifiedgosdk.Pointer("542a8c0b-7165-4e30-812c-f6c926abbe7a"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T03:20:30.620Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T03:26:39.046Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
