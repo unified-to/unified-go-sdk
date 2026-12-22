@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("038cb077-2032-417f-a3f2-16daea77b00b"),
+            ID: unifiedgosdk.Pointer("c8b8cca4-2beb-4844-beec-153586a91a60"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -66,7 +66,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-02T22:57:05.821Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-04T03:36:27.849Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -239,7 +239,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("5a3682ea-4ef1-43cb-8eb1-8fc1a76a7d31"),
+            ID: unifiedgosdk.Pointer("e22b8351-1e75-45a5-b336-505689d39056"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -262,7 +262,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-02T22:57:05.825Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-04T03:36:27.852Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -382,7 +382,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("5a3682ea-4ef1-43cb-8eb1-8fc1a76a7d31"),
+            ID: unifiedgosdk.Pointer("e22b8351-1e75-45a5-b336-505689d39056"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -405,7 +405,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-02T22:57:05.825Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-04T03:36:27.852Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",

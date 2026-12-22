@@ -36,7 +36,7 @@ func main() {
         AdsAudiencemember: shared.AdsAudiencemember{
             Action: shared.ActionAdd.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2021-05-06T13:32:24.653Z"),
-            ID: unifiedgosdk.Pointer("e75216f6-52d1-494e-9a8e-ce58445931d5"),
+            ID: unifiedgosdk.Pointer("7750ba80-4838-4b6b-89b5-28357117c1c1"),
             IsHashed: unifiedgosdk.Pointer(false),
             MemberCount: unifiedgosdk.Pointer[float64](4.0),
             Members: []shared.AdsAudiencememberPerson{
@@ -90,7 +90,7 @@ func main() {
                 },
             },
             Metadata: []shared.AdsMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2025-07-07T02:10:14.090Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-08T10:41:26.776Z"),
         },
         ConnectionID: "<id>",
     })

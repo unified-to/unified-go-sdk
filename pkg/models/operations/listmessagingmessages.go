@@ -130,6 +130,8 @@ func (e *ListMessagingMessagesQueryParamFields) UnmarshalJSON(data []byte) error
 type ListMessagingMessagesRequest struct {
 	// The channel ID to filter by. You can also use these aliases; INBOX, SENT or DRAFT (reference to MessagingChannel)
 	ChannelID *string `queryParam:"style=form,explode=true,name=channel_id"`
+	// Comma-separated conversation types to filter by: `public`, `private`, `direct` or `group`. Prefix a type with `!` to exclude it (e.g. `!public`).
+	ChannelType *string `queryParam:"style=form,explode=true,name=channel_type"`
 	// ID of the connection
 	ConnectionID string `pathParam:"style=simple,explode=false,name=connection_id"`
 	// The end date to filter by (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -164,6 +166,13 @@ func (l *ListMessagingMessagesRequest) GetChannelID() *string {
 		return nil
 	}
 	return l.ChannelID
+}
+
+func (l *ListMessagingMessagesRequest) GetChannelType() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ChannelType
 }
 
 func (l *ListMessagingMessagesRequest) GetConnectionID() string {

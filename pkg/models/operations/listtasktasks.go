@@ -158,6 +158,8 @@ type ListTaskTasksRequest struct {
 	ConnectionID string `pathParam:"style=simple,explode=false,name=connection_id"`
 	// The end date to filter by (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	EndLt *string `queryParam:"style=form,explode=true,name=end_lt"`
+	// Whether to flatten grouped or recurring items into individual entries.
+	Expand *bool `queryParam:"style=form,explode=true,name=expand"`
 	// Fields to return
 	Fields []ListTaskTasksQueryParamFields `queryParam:"style=form,explode=true,name=fields"`
 	Limit  *float64                        `queryParam:"style=form,explode=true,name=limit"`
@@ -201,6 +203,13 @@ func (l *ListTaskTasksRequest) GetEndLt() *string {
 		return nil
 	}
 	return l.EndLt
+}
+
+func (l *ListTaskTasksRequest) GetExpand() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Expand
 }
 
 func (l *ListTaskTasksRequest) GetFields() []ListTaskTasksQueryParamFields {

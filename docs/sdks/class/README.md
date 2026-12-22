@@ -41,7 +41,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("ce0f97c9-b63f-4ef9-aa43-b06f39aa0630"),
+            ID: unifiedgosdk.Pointer("5404a435-9865-4123-8e53-8cbc89cff07f"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -63,7 +63,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-22T00:26:09.087Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-23T12:18:48.372Z"),
         },
         ConnectionID: "<id>",
     })
@@ -233,7 +233,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("9630efaa-ee9e-4a86-9afd-6e848aaa987e"),
+            ID: unifiedgosdk.Pointer("62faf9cc-f869-4941-8b9b-5ab4ddd2f9e0"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -255,7 +255,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-22T00:26:09.093Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-23T12:18:48.376Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -372,7 +372,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("9630efaa-ee9e-4a86-9afd-6e848aaa987e"),
+            ID: unifiedgosdk.Pointer("62faf9cc-f869-4941-8b9b-5ab4ddd2f9e0"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -394,7 +394,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-22T00:26:09.093Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-23T12:18:48.376Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
