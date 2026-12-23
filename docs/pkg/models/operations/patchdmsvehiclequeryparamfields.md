@@ -58,4 +58,5 @@ value := operations.PatchDmsVehicleQueryParamFieldsID
 | `PatchDmsVehicleQueryParamFieldsIsPublished`         | is_published                                         |
 | `PatchDmsVehicleQueryParamFieldsIsActive`            | is_active                                            |
 | `PatchDmsVehicleQueryParamFieldsMetadata`            | metadata                                             |
+| `PatchDmsVehicleQueryParamFieldsVinDecoded`          | vin_decoded                                          |
 | `PatchDmsVehicleQueryParamFieldsRaw`                 | raw                                                  |

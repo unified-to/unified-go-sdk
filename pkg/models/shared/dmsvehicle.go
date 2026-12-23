@@ -279,6 +279,8 @@ type DmsVehicle struct {
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// Vehicle identification number, or serial number / HIN for non-road units
 	Vin *string `json:"vin,omitempty"`
+	// Specification decoded from the VIN by Unified (US-market vehicles). Only returned when requested in `fields`, or by default for workspaces with slow fields opt-in
+	VinDecoded *PropertyDmsVehicleVinDecoded `json:"vin_decoded,omitempty"`
 	// Factory warranty expiry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	WarrantyExpiresAt *time.Time `json:"warranty_expires_at,omitempty"`
 	// Model year
@@ -588,6 +590,13 @@ func (d *DmsVehicle) GetVin() *string {
 		return nil
 	}
 	return d.Vin
+}
+
+func (d *DmsVehicle) GetVinDecoded() *PropertyDmsVehicleVinDecoded {
+	if d == nil {
+		return nil
+	}
+	return d.VinDecoded
 }
 
 func (d *DmsVehicle) GetWarrantyExpiresAt() *time.Time {

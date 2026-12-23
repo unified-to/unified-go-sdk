@@ -55,6 +55,7 @@ const (
 	PatchDmsVehicleQueryParamFieldsIsPublished         PatchDmsVehicleQueryParamFields = "is_published"
 	PatchDmsVehicleQueryParamFieldsIsActive            PatchDmsVehicleQueryParamFields = "is_active"
 	PatchDmsVehicleQueryParamFieldsMetadata            PatchDmsVehicleQueryParamFields = "metadata"
+	PatchDmsVehicleQueryParamFieldsVinDecoded          PatchDmsVehicleQueryParamFields = "vin_decoded"
 	PatchDmsVehicleQueryParamFieldsRaw                 PatchDmsVehicleQueryParamFields = "raw"
 )
 
@@ -108,6 +109,7 @@ func PatchDmsVehicleQueryParamFieldsValues() []PatchDmsVehicleQueryParamFields {
 		PatchDmsVehicleQueryParamFieldsIsPublished,
 		PatchDmsVehicleQueryParamFieldsIsActive,
 		PatchDmsVehicleQueryParamFieldsMetadata,
+		PatchDmsVehicleQueryParamFieldsVinDecoded,
 		PatchDmsVehicleQueryParamFieldsRaw,
 	}
 }
@@ -202,6 +204,8 @@ func (e *PatchDmsVehicleQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "is_active":
 		fallthrough
 	case "metadata":
+		fallthrough
+	case "vin_decoded":
 		fallthrough
 	case "raw":
 		*e = PatchDmsVehicleQueryParamFields(v)

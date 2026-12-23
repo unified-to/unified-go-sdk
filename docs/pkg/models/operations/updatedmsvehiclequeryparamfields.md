@@ -58,4 +58,5 @@ value := operations.UpdateDmsVehicleQueryParamFieldsID
 | `UpdateDmsVehicleQueryParamFieldsIsPublished`         | is_published                                          |
 | `UpdateDmsVehicleQueryParamFieldsIsActive`            | is_active                                             |
 | `UpdateDmsVehicleQueryParamFieldsMetadata`            | metadata                                              |
+| `UpdateDmsVehicleQueryParamFieldsVinDecoded`          | vin_decoded                                           |
 | `UpdateDmsVehicleQueryParamFieldsRaw`                 | raw                                                   |

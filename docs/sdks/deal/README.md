@@ -40,12 +40,12 @@ func main() {
     res, err := s.Deal.CreateCrmDeal(ctx, operations.CreateCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-23T06:13:34.141Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-11T01:28:31.341Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-23T11:43:56.303Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-11T18:51:37.684Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("7dafb444-f75b-4933-9935-c0cf4a8e8705"),
+            ID: unifiedgosdk.Pointer("8647d05f-2aee-4cba-849a-5eb9fb2b758b"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -54,7 +54,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5a51b92e-4c5a-486f-90ff-c888ed80f608"),
+                    ID: unifiedgosdk.Pointer("816ecf69-3905-4af3-9298-ee464a03569a"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -69,7 +69,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-04T19:00:08.790Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-05T05:15:22.404Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -239,12 +239,12 @@ func main() {
     res, err := s.Deal.PatchCrmDeal(ctx, operations.PatchCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-23T06:13:34.143Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-11T01:28:31.347Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-23T11:43:56.305Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-11T18:51:37.690Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("1a3405cb-ea06-4916-9e81-dd3e0f2b0ac4"),
+            ID: unifiedgosdk.Pointer("71d6f624-da58-468d-a091-8bef37ce60ea"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -253,7 +253,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5e1ab4fa-0c2a-410b-aa2f-f1f24349b10d"),
+                    ID: unifiedgosdk.Pointer("9da0c69f-ced4-4117-89c0-5385e5d49d7e"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -268,7 +268,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-04T19:00:08.793Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-05T05:15:22.408Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",
@@ -385,12 +385,12 @@ func main() {
     res, err := s.Deal.UpdateCrmDeal(ctx, operations.UpdateCrmDealRequest{
         CrmDeal: shared.CrmDeal{
             Amount: unifiedgosdk.Pointer[float64](98162.0),
-            ClosedAt: types.MustNewTimeFromString("2024-03-23T06:13:34.143Z"),
-            ClosingAt: types.MustNewTimeFromString("2025-10-11T01:28:31.347Z"),
+            ClosedAt: types.MustNewTimeFromString("2024-03-23T11:43:56.305Z"),
+            ClosingAt: types.MustNewTimeFromString("2025-10-11T18:51:37.690Z"),
             CreatedAt: types.MustNewTimeFromString("2023-07-04T12:48:48.470Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Trans tubineus adfectus cubo causa suus."),
-            ID: unifiedgosdk.Pointer("1a3405cb-ea06-4916-9e81-dd3e0f2b0ac4"),
+            ID: unifiedgosdk.Pointer("71d6f624-da58-468d-a091-8bef37ce60ea"),
             Metadata: []shared.CrmMetadata{
                 shared.CrmMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateCrmMetadataExtraDataMapOfAny(
@@ -399,7 +399,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("5e1ab4fa-0c2a-410b-aa2f-f1f24349b10d"),
+                    ID: unifiedgosdk.Pointer("9da0c69f-ced4-4117-89c0-5385e5d49d7e"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -414,7 +414,7 @@ func main() {
                 "sol",
                 "odit",
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-11-04T19:00:08.793Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-05T05:15:22.408Z"),
             WonReason: unifiedgosdk.Pointer("Libero soleo cetera unus caterva."),
         },
         ConnectionID: "<id>",

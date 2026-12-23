@@ -2,7 +2,7 @@
 
 package unifiedgosdk
 
-// Generated from OpenAPI doc version 1.0 and generator version 2.973.8
+// Generated from OpenAPI doc version 1.0 and generator version 2.973.9
 
 import (
 	"context"
@@ -394,11 +394,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.52",
+		SDKVersion: "0.39.53",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.52 2.973.8 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.52",
-			GenVersion:        "2.973.8",
+			UserAgent:         "speakeasy-sdk/go 0.39.53 2.973.9 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.53",
+			GenVersion:        "2.973.9",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
 		},
