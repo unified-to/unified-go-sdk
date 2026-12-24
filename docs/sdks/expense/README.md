@@ -48,13 +48,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("73a5671a-375b-4aef-80a4-985c686ee142"),
+                    ID: unifiedgosdk.Pointer("5a869469-85c9-42ba-8cea-e43f41b1a06f"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("643cbb45-fff4-4c9b-ae78-d41ea6c29a57"),
+                    ID: unifiedgosdk.Pointer("7fd816e3-ee60-458c-80f7-b220c50d198b"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -63,10 +63,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("f7893909-7341-4e51-93fc-0ef90c274f70"),
+            ID: unifiedgosdk.Pointer("2de35a43-4b89-40a6-b996-2ac9e907995e"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("7c40a2df-7d8b-4b53-9c3d-0a14047aec91"),
+                    ID: unifiedgosdk.Pointer("a2360603-62e6-42a1-b15f-9d655fb67d09"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -74,7 +74,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("9fd5cec4-ef11-427b-90e4-96cd3eda43ed"),
+                    ID: unifiedgosdk.Pointer("5b4f0eeb-26e2-4c58-9668-8a45e22eba82"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -82,7 +82,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("7867196c-3ac5-4125-92fa-5ecf0ae6e22e"),
+                    ID: unifiedgosdk.Pointer("47e8f470-1e3d-44a1-9db2-425cc09ec55b"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -91,7 +91,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("dedc1cf1-9ddf-49a0-a9e0-e6dbb7c62b02"),
+                    ID: unifiedgosdk.Pointer("cf7ef519-81a9-4f2e-93e1-b8565dedf677"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -99,7 +99,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("8565715d-0295-4ef4-89cd-50c9798d4c39"),
+                    ID: unifiedgosdk.Pointer("6cf5ff77-d29e-40e8-89d7-f53eba33a4b0"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -115,7 +115,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T13:23:59.080Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T14:14:21.549Z"),
         },
         ConnectionID: "<id>",
     })
@@ -178,7 +178,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("c43c086f-9160-442d-b374-7963308e453e"),
+            ID: unifiedgosdk.Pointer("0493af3b-23e1-4060-a407-4a090f714adb"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -186,7 +186,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-05T21:14:41.155Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-06T10:37:01.390Z"),
         },
         ConnectionID: "<id>",
     })
@@ -466,13 +466,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("e1ecf7de-4dcf-4425-a1f4-f2beb27f3879"),
+                    ID: unifiedgosdk.Pointer("c6e4f3fa-ec79-4dbb-b3a0-34a067ffead5"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("1d541d94-9abd-4f70-b113-fb49a385568b"),
+                    ID: unifiedgosdk.Pointer("0127c0a2-de81-4f4b-a6a1-71dd8021b1ce"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -481,10 +481,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("1b63ec10-55fd-4902-b37c-09d250e19dcf"),
+            ID: unifiedgosdk.Pointer("d94e8f2d-0a31-41fc-9ccf-55c9aa41783f"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("832700ab-013a-47c6-bd85-0ad655e58ff7"),
+                    ID: unifiedgosdk.Pointer("c608a546-77a1-4256-9cf3-a13645764d00"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -492,7 +492,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("42da9104-8501-4b53-8f34-9303c7b0968a"),
+                    ID: unifiedgosdk.Pointer("5fe27530-69bf-4edd-a1b5-6ffe073d0353"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -500,7 +500,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("09120de1-bf77-4fa6-8a06-fcd31da81e06"),
+                    ID: unifiedgosdk.Pointer("c04be730-89d3-490d-8d34-9cba610ff430"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -509,7 +509,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("56419d5c-f3e0-4011-9168-33b655db1c3f"),
+                    ID: unifiedgosdk.Pointer("71672779-206c-499f-b141-204ecd54738f"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -517,7 +517,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("75d247b4-b9a3-45ec-b721-c5779b8e2bbb"),
+                    ID: unifiedgosdk.Pointer("c6040319-49f3-46f3-a353-fb903fe59142"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -533,7 +533,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T13:23:59.081Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T14:14:21.550Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -597,7 +597,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("7ffd5938-5efb-472d-8704-0e9b12b23ede"),
+            ID: unifiedgosdk.Pointer("25fb5859-0d0b-426a-9ff5-214d18583580"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -605,7 +605,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-05T21:14:41.159Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-06T10:37:01.392Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -778,13 +778,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://avaricious-larva.biz"),
-                    ID: unifiedgosdk.Pointer("e1ecf7de-4dcf-4425-a1f4-f2beb27f3879"),
+                    ID: unifiedgosdk.Pointer("c6e4f3fa-ec79-4dbb-b3a0-34a067ffead5"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://precious-comparison.net/"),
-                    ID: unifiedgosdk.Pointer("1d541d94-9abd-4f70-b113-fb49a385568b"),
+                    ID: unifiedgosdk.Pointer("0127c0a2-de81-4f4b-a6a1-71dd8021b1ce"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("receipt-9696-1.pdf"),
                 },
@@ -793,10 +793,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-06-11T03:39:37.305Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("EXP-38303"),
-            ID: unifiedgosdk.Pointer("1b63ec10-55fd-4902-b37c-09d250e19dcf"),
+            ID: unifiedgosdk.Pointer("d94e8f2d-0a31-41fc-9ccf-55c9aa41783f"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("832700ab-013a-47c6-bd85-0ad655e58ff7"),
+                    ID: unifiedgosdk.Pointer("c608a546-77a1-4256-9cf3-a13645764d00"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](364.74),
@@ -804,7 +804,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("42da9104-8501-4b53-8f34-9303c7b0968a"),
+                    ID: unifiedgosdk.Pointer("5fe27530-69bf-4edd-a1b5-6ffe073d0353"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](258.35),
@@ -812,7 +812,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("09120de1-bf77-4fa6-8a06-fcd31da81e06"),
+                    ID: unifiedgosdk.Pointer("c04be730-89d3-490d-8d34-9cba610ff430"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     Notes: unifiedgosdk.Pointer("Sint spiculum carcer ago charisma."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -821,7 +821,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("56419d5c-f3e0-4011-9168-33b655db1c3f"),
+                    ID: unifiedgosdk.Pointer("71672779-206c-499f-b141-204ecd54738f"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](157.04),
@@ -829,7 +829,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("75d247b4-b9a3-45ec-b721-c5779b8e2bbb"),
+                    ID: unifiedgosdk.Pointer("c6040319-49f3-46f3-a353-fb903fe59142"),
                     ItemName: unifiedgosdk.Pointer("Hotel"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](164.02),
@@ -845,7 +845,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](972.29),
             Type: shared.AccountingExpenseTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-09-04T13:23:59.081Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-09-04T14:14:21.550Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -909,7 +909,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("7ffd5938-5efb-472d-8704-0e9b12b23ede"),
+            ID: unifiedgosdk.Pointer("25fb5859-0d0b-426a-9ff5-214d18583580"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -917,7 +917,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-05T21:14:41.159Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-06T10:37:01.392Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

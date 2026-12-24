@@ -249,6 +249,7 @@
 | `FormsSubmissionWrite`               | `*string`                            | :heavy_minus_sign:                   | N/A                                  |
 | `GenaiAgentRead`                     | `*string`                            | :heavy_minus_sign:                   | N/A                                  |
 | `GenaiAgentWrite`                    | `*string`                            | :heavy_minus_sign:                   | N/A                                  |
+| `GenaiConversationRead`              | `*string`                            | :heavy_minus_sign:                   | N/A                                  |
 | `GenaiDecisionRead`                  | `*string`                            | :heavy_minus_sign:                   | N/A                                  |
 | `GenaiDecisionWrite`                 | `*string`                            | :heavy_minus_sign:                   | N/A                                  |
 | `GenaiEmbeddingRead`                 | `*string`                            | :heavy_minus_sign:                   | N/A                                  |

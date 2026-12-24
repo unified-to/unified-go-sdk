@@ -247,6 +247,7 @@ type PropertyWorkspaceIntegrationOverridenScopes struct {
 	FormsSubmissionWrite               *string `json:"forms_submission_write,omitempty"`
 	GenaiAgentRead                     *string `json:"genai_agent_read,omitempty"`
 	GenaiAgentWrite                    *string `json:"genai_agent_write,omitempty"`
+	GenaiConversationRead              *string `json:"genai_conversation_read,omitempty"`
 	GenaiDecisionRead                  *string `json:"genai_decision_read,omitempty"`
 	GenaiDecisionWrite                 *string `json:"genai_decision_write,omitempty"`
 	GenaiEmbeddingRead                 *string `json:"genai_embedding_read,omitempty"`
@@ -2230,6 +2231,13 @@ func (p *PropertyWorkspaceIntegrationOverridenScopes) GetGenaiAgentWrite() *stri
 		return nil
 	}
 	return p.GenaiAgentWrite
+}
+
+func (p *PropertyWorkspaceIntegrationOverridenScopes) GetGenaiConversationRead() *string {
+	if p == nil {
+		return nil
+	}
+	return p.GenaiConversationRead
 }
 
 func (p *PropertyWorkspaceIntegrationOverridenScopes) GetGenaiDecisionRead() *string {

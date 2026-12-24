@@ -41,10 +41,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("ed4c4194-44a1-4d27-99db-df2fd5cd4616"),
+            ID: unifiedgosdk.Pointer("a9f30638-69c0-4f23-b725-940ebf3d205c"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-13T08:59:09.774Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.607Z"),
         },
         ConnectionID: "<id>",
     })
@@ -214,10 +214,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("310df005-c044-42ae-8e5a-3ffad20d2f48"),
+            ID: unifiedgosdk.Pointer("a20bb231-014f-4d53-bae9-1ab2028932cd"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-13T08:59:09.777Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.610Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -334,10 +334,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("310df005-c044-42ae-8e5a-3ffad20d2f48"),
+            ID: unifiedgosdk.Pointer("a20bb231-014f-4d53-bae9-1ab2028932cd"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-13T08:59:09.777Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.610Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

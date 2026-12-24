@@ -46,7 +46,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeLpg.ToPointer(),
-            ID: unifiedgosdk.Pointer("e9239ea9-8ad1-4676-a126-ba8d9abd3783"),
+            ID: unifiedgosdk.Pointer("a5402ab6-05dd-4d5f-a92a-bcd1a7605203"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/ltdtOU/497/577",
             },
@@ -78,7 +78,7 @@ func main() {
             StockNumber: unifiedgosdk.Pointer("N12500"),
             Transmission: unifiedgosdk.Pointer("Automatic"),
             Type: shared.DmsVehicleTypeTruck.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-20T21:28:37.589Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-21T05:17:55.206Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             VinDecoded: &shared.PropertyDmsVehicleVinDecoded{
                 BodyStyle: unifiedgosdk.Pointer("Pickup"),
@@ -266,7 +266,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeLpg.ToPointer(),
-            ID: unifiedgosdk.Pointer("64688f46-2d14-435c-8931-aa732a6d27e6"),
+            ID: unifiedgosdk.Pointer("18a9426f-e6eb-4d04-adf0-ae35adab7f75"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/ltdtOU/497/577",
             },
@@ -298,7 +298,7 @@ func main() {
             StockNumber: unifiedgosdk.Pointer("N12500"),
             Transmission: unifiedgosdk.Pointer("Automatic"),
             Type: shared.DmsVehicleTypeTruck.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-20T21:28:37.596Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-21T05:17:55.211Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             VinDecoded: &shared.PropertyDmsVehicleVinDecoded{
                 BodyStyle: unifiedgosdk.Pointer("Pickup"),
@@ -378,7 +378,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeLpg.ToPointer(),
-            ID: unifiedgosdk.Pointer("64688f46-2d14-435c-8931-aa732a6d27e6"),
+            ID: unifiedgosdk.Pointer("18a9426f-e6eb-4d04-adf0-ae35adab7f75"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/ltdtOU/497/577",
             },
@@ -410,7 +410,7 @@ func main() {
             StockNumber: unifiedgosdk.Pointer("N12500"),
             Transmission: unifiedgosdk.Pointer("Automatic"),
             Type: shared.DmsVehicleTypeTruck.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-20T21:28:37.596Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-21T05:17:55.211Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             VinDecoded: &shared.PropertyDmsVehicleVinDecoded{
                 BodyStyle: unifiedgosdk.Pointer("Pickup"),

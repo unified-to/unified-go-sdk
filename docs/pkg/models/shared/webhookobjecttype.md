@@ -137,6 +137,7 @@ custom := shared.WebhookObjectType("custom_value")
 | `WebhookObjectTypeGenaiOrganization`             | genai_organization                               |
 | `WebhookObjectTypeGenaiSkill`                    | genai_skill                                      |
 | `WebhookObjectTypeGenaiMemory`                   | genai_memory                                     |
+| `WebhookObjectTypeGenaiConversation`             | genai_conversation                               |
 | `WebhookObjectTypeMessagingMessage`              | messaging_message                                |
 | `WebhookObjectTypeMessagingChannel`              | messaging_channel                                |
 | `WebhookObjectTypeMessagingEvent`                | messaging_event                                  |

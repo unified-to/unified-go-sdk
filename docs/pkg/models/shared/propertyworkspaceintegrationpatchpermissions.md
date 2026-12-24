@@ -232,6 +232,7 @@ custom := shared.PropertyWorkspaceIntegrationPatchPermissions("custom_value")
 | `PropertyWorkspaceIntegrationPatchPermissionsGenaiSkillWrite`                    | genai_skill_write                                                                |
 | `PropertyWorkspaceIntegrationPatchPermissionsGenaiMemoryRead`                    | genai_memory_read                                                                |
 | `PropertyWorkspaceIntegrationPatchPermissionsGenaiMemoryWrite`                   | genai_memory_write                                                               |
+| `PropertyWorkspaceIntegrationPatchPermissionsGenaiConversationRead`              | genai_conversation_read                                                          |
 | `PropertyWorkspaceIntegrationPatchPermissionsMessagingMessageRead`               | messaging_message_read                                                           |
 | `PropertyWorkspaceIntegrationPatchPermissionsMessagingMessageWrite`              | messaging_message_write                                                          |
 | `PropertyWorkspaceIntegrationPatchPermissionsMessagingChannelRead`               | messaging_channel_read                                                           |

@@ -42,9 +42,9 @@ func main() {
     res, err := s.Inventory.CreateCommerceInventory(ctx, operations.CreateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("013e2aa9-d86f-4299-867a-e33094bcc23b"),
+            ID: unifiedgosdk.Pointer("99bd18b3-4fdd-415c-82b9-748399caf2e1"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-10T03:48:33.116Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-10T22:42:24.009Z"),
         },
         ConnectionID: "<id>",
     })
@@ -322,9 +322,9 @@ func main() {
     res, err := s.Inventory.PatchCommerceInventory(ctx, operations.PatchCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("163c788b-d731-46f7-8ee2-ea2bedb9af67"),
+            ID: unifiedgosdk.Pointer("4911794b-15f6-48b2-88da-0b41e0eacdb6"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-10T03:48:33.119Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-10T22:42:24.012Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -440,9 +440,9 @@ func main() {
     res, err := s.Inventory.UpdateCommerceInventory(ctx, operations.UpdateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("163c788b-d731-46f7-8ee2-ea2bedb9af67"),
+            ID: unifiedgosdk.Pointer("4911794b-15f6-48b2-88da-0b41e0eacdb6"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-10T03:48:33.119Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-10T22:42:24.012Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

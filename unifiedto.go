@@ -202,6 +202,7 @@ type UnifiedTo struct {
 	Submission           *Submission
 	Genai                *Genai
 	Agent                *Agent
+	Conversation         *Conversation
 	Decision             *Decision
 	Embedding            *Embedding
 	Memory               *Memory
@@ -262,7 +263,6 @@ type UnifiedTo struct {
 	Product              *Product
 	Building             *Building
 	Charge               *Charge
-	Conversation         *Conversation
 	Guest                *Guest
 	Lease                *Lease
 	Listing              *Listing
@@ -394,10 +394,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.53",
+		SDKVersion: "0.39.54",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.53 2.973.9 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.53",
+			UserAgent:         "speakeasy-sdk/go 0.39.54 2.973.9 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.54",
 			GenVersion:        "2.973.9",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -565,6 +565,7 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Submission = newSubmission(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Genai = newGenai(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Agent = newAgent(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Conversation = newConversation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Decision = newDecision(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Embedding = newEmbedding(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Memory = newMemory(sdk, sdk.sdkConfiguration, sdk.hooks)
@@ -625,7 +626,6 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Product = newProduct(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Building = newBuilding(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Charge = newCharge(sdk, sdk.sdkConfiguration, sdk.hooks)
-	sdk.Conversation = newConversation(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Guest = newGuest(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Lease = newLease(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Listing = newListing(sdk, sdk.sdkConfiguration, sdk.hooks)

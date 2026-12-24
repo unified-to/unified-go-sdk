@@ -232,6 +232,7 @@ custom := shared.PropertyConnectionPermissions("custom_value")
 | `PropertyConnectionPermissionsGenaiSkillWrite`                    | genai_skill_write                                                 |
 | `PropertyConnectionPermissionsGenaiMemoryRead`                    | genai_memory_read                                                 |
 | `PropertyConnectionPermissionsGenaiMemoryWrite`                   | genai_memory_write                                                |
+| `PropertyConnectionPermissionsGenaiConversationRead`              | genai_conversation_read                                           |
 | `PropertyConnectionPermissionsMessagingMessageRead`               | messaging_message_read                                            |
 | `PropertyConnectionPermissionsMessagingMessageWrite`              | messaging_message_write                                           |
 | `PropertyConnectionPermissionsMessagingChannelRead`               | messaging_channel_read                                            |
