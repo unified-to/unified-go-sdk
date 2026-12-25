@@ -34,4 +34,5 @@ value := operations.GetCrmContactQueryParamFieldsID
 | `GetCrmContactQueryParamFieldsDepartment`       | department                                      |
 | `GetCrmContactQueryParamFieldsImageURL`         | image_url                                       |
 | `GetCrmContactQueryParamFieldsRaw`              | raw                                             |
+| `GetCrmContactQueryParamFieldsMapped`           | mapped                                          |
 | `GetCrmContactQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                            |

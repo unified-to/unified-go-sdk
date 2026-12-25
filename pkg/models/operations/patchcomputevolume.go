@@ -25,6 +25,7 @@ const (
 	PatchComputeVolumeQueryParamFieldsInstanceIds      PatchComputeVolumeQueryParamFields = "instance_ids"
 	PatchComputeVolumeQueryParamFieldsMetadata         PatchComputeVolumeQueryParamFields = "metadata"
 	PatchComputeVolumeQueryParamFieldsRaw              PatchComputeVolumeQueryParamFields = "raw"
+	PatchComputeVolumeQueryParamFieldsMapped           PatchComputeVolumeQueryParamFields = "mapped"
 )
 
 func (e PatchComputeVolumeQueryParamFields) ToPointer() *PatchComputeVolumeQueryParamFields {
@@ -47,6 +48,7 @@ func PatchComputeVolumeQueryParamFieldsValues() []PatchComputeVolumeQueryParamFi
 		PatchComputeVolumeQueryParamFieldsInstanceIds,
 		PatchComputeVolumeQueryParamFieldsMetadata,
 		PatchComputeVolumeQueryParamFieldsRaw,
+		PatchComputeVolumeQueryParamFieldsMapped,
 	}
 }
 func (e *PatchComputeVolumeQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *PatchComputeVolumeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchComputeVolumeQueryParamFields(v)
 		return nil
 	default:

@@ -29,3 +29,4 @@ value := operations.CreateGenaiPromptQueryParamFieldsModelID
 | `CreateGenaiPromptQueryParamFieldsParentID`              | parent_id                                                |
 | `CreateGenaiPromptQueryParamFieldsHasThread`             | has_thread                                               |
 | `CreateGenaiPromptQueryParamFieldsRaw`                   | raw                                                      |
+| `CreateGenaiPromptQueryParamFieldsMapped`                | mapped                                                   |

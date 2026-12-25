@@ -45,3 +45,4 @@ value := operations.PatchAccountingExpenseQueryParamFieldsID
 | `PatchAccountingExpenseQueryParamFieldsExchangeRate`     | exchange_rate                                            |
 | `PatchAccountingExpenseQueryParamFieldsType`             | type                                                     |
 | `PatchAccountingExpenseQueryParamFieldsRaw`              | raw                                                      |
+| `PatchAccountingExpenseQueryParamFieldsMapped`           | mapped                                                   |

@@ -46,14 +46,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("b5b517e9-c2fd-4e1f-9c4a-61bd05526765"),
+            ID: unifiedgosdk.Pointer("80b7bf36-faa1-455f-8dde-1f73d7c35c7a"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-29T14:06:13.859Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-30T12:13:22.350Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -67,7 +67,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsConversion != nil {
-        // handle response
+        switch res.AdsConversion.Mapped.Type {
+            case shared.AdsConversionMappedTypeMapOfAny:
+                // res.AdsConversion.Mapped.MapOfAny is populated
+            case shared.AdsConversionMappedTypeStr:
+                // res.AdsConversion.Mapped.Str is populated
+            case shared.AdsConversionMappedTypeNumber:
+                // res.AdsConversion.Mapped.Number is populated
+            case shared.AdsConversionMappedTypeBoolean:
+                // res.AdsConversion.Mapped.Boolean is populated
+            case shared.AdsConversionMappedTypeArrayOfAdsConversion5:
+                // res.AdsConversion.Mapped.ArrayOfAdsConversion5 is populated
+        }
+
     }
 }
 ```
@@ -105,6 +117,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -122,7 +135,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsConversion != nil {
-        // handle response
+        switch res.AdsConversion.Mapped.Type {
+            case shared.AdsConversionMappedTypeMapOfAny:
+                // res.AdsConversion.Mapped.MapOfAny is populated
+            case shared.AdsConversionMappedTypeStr:
+                // res.AdsConversion.Mapped.Str is populated
+            case shared.AdsConversionMappedTypeNumber:
+                // res.AdsConversion.Mapped.Number is populated
+            case shared.AdsConversionMappedTypeBoolean:
+                // res.AdsConversion.Mapped.Boolean is populated
+            case shared.AdsConversionMappedTypeArrayOfAdsConversion5:
+                // res.AdsConversion.Mapped.ArrayOfAdsConversion5 is populated
+        }
+
     }
 }
 ```
@@ -160,6 +185,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -177,7 +203,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliateConversion != nil {
-        // handle response
+        switch res.AffiliateConversion.Mapped.Type {
+            case shared.AffiliateConversionMappedTypeMapOfAny:
+                // res.AffiliateConversion.Mapped.MapOfAny is populated
+            case shared.AffiliateConversionMappedTypeStr:
+                // res.AffiliateConversion.Mapped.Str is populated
+            case shared.AffiliateConversionMappedTypeNumber:
+                // res.AffiliateConversion.Mapped.Number is populated
+            case shared.AffiliateConversionMappedTypeBoolean:
+                // res.AffiliateConversion.Mapped.Boolean is populated
+            case shared.AffiliateConversionMappedTypeArrayOfAffiliateConversion5:
+                // res.AffiliateConversion.Mapped.ArrayOfAffiliateConversion5 is populated
+        }
+
     }
 }
 ```
@@ -341,14 +379,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("2d8c1ff5-71e6-4456-82cf-05c8c5176e04"),
+            ID: unifiedgosdk.Pointer("6b938407-4383-4911-9654-abc15094b23a"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-29T14:06:13.863Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-30T12:13:22.356Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -363,7 +401,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsConversion != nil {
-        // handle response
+        switch res.AdsConversion.Mapped.Type {
+            case shared.AdsConversionMappedTypeMapOfAny:
+                // res.AdsConversion.Mapped.MapOfAny is populated
+            case shared.AdsConversionMappedTypeStr:
+                // res.AdsConversion.Mapped.Str is populated
+            case shared.AdsConversionMappedTypeNumber:
+                // res.AdsConversion.Mapped.Number is populated
+            case shared.AdsConversionMappedTypeBoolean:
+                // res.AdsConversion.Mapped.Boolean is populated
+            case shared.AdsConversionMappedTypeArrayOfAdsConversion5:
+                // res.AdsConversion.Mapped.ArrayOfAdsConversion5 is populated
+        }
+
     }
 }
 ```
@@ -474,14 +524,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-01-11T01:33:27.791Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DefaultValueAmount: unifiedgosdk.Pointer[float64](61.52031909348443),
-            ID: unifiedgosdk.Pointer("2d8c1ff5-71e6-4456-82cf-05c8c5176e04"),
+            ID: unifiedgosdk.Pointer("6b938407-4383-4911-9654-abc15094b23a"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Phone call"),
             PostClickWindowDays: unifiedgosdk.Pointer[float64](30.0),
             PostViewWindowDays: unifiedgosdk.Pointer[float64](1.0),
             Status: shared.AdsConversionStatusActive.ToPointer(),
             Type: shared.AdsConversionTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-29T14:06:13.863Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-30T12:13:22.356Z"),
             URLRules: []shared.AdsConversionURLRule{
                 shared.AdsConversionURLRule{
                     MatchType: shared.MatchTypeContains,
@@ -496,7 +546,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsConversion != nil {
-        // handle response
+        switch res.AdsConversion.Mapped.Type {
+            case shared.AdsConversionMappedTypeMapOfAny:
+                // res.AdsConversion.Mapped.MapOfAny is populated
+            case shared.AdsConversionMappedTypeStr:
+                // res.AdsConversion.Mapped.Str is populated
+            case shared.AdsConversionMappedTypeNumber:
+                // res.AdsConversion.Mapped.Number is populated
+            case shared.AdsConversionMappedTypeBoolean:
+                // res.AdsConversion.Mapped.Boolean is populated
+            case shared.AdsConversionMappedTypeArrayOfAdsConversion5:
+                // res.AdsConversion.Mapped.ArrayOfAdsConversion5 is populated
+        }
+
     }
 }
 ```

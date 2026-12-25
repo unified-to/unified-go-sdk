@@ -40,3 +40,4 @@ value := operations.PatchLmsContentQueryParamFieldsID
 | `PatchLmsContentQueryParamFieldsPublishedAt`       | published_at                                       |
 | `PatchLmsContentQueryParamFieldsMetadata`          | metadata                                           |
 | `PatchLmsContentQueryParamFieldsRaw`               | raw                                                |
+| `PatchLmsContentQueryParamFieldsMapped`            | mapped                                             |

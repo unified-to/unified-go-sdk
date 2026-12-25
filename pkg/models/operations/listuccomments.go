@@ -20,6 +20,7 @@ const (
 	ListUcCommentsQueryParamFieldsCallID    ListUcCommentsQueryParamFields = "call_id"
 	ListUcCommentsQueryParamFieldsMetadata  ListUcCommentsQueryParamFields = "metadata"
 	ListUcCommentsQueryParamFieldsRaw       ListUcCommentsQueryParamFields = "raw"
+	ListUcCommentsQueryParamFieldsMapped    ListUcCommentsQueryParamFields = "mapped"
 )
 
 func (e ListUcCommentsQueryParamFields) ToPointer() *ListUcCommentsQueryParamFields {
@@ -37,6 +38,7 @@ func ListUcCommentsQueryParamFieldsValues() []ListUcCommentsQueryParamFields {
 		ListUcCommentsQueryParamFieldsCallID,
 		ListUcCommentsQueryParamFieldsMetadata,
 		ListUcCommentsQueryParamFieldsRaw,
+		ListUcCommentsQueryParamFieldsMapped,
 	}
 }
 func (e *ListUcCommentsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -60,6 +62,8 @@ func (e *ListUcCommentsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListUcCommentsQueryParamFields(v)
 		return nil
 	default:

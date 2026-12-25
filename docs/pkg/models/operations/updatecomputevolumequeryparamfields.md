@@ -28,3 +28,4 @@ value := operations.UpdateComputeVolumeQueryParamFieldsID
 | `UpdateComputeVolumeQueryParamFieldsInstanceIds`      | instance_ids                                          |
 | `UpdateComputeVolumeQueryParamFieldsMetadata`         | metadata                                              |
 | `UpdateComputeVolumeQueryParamFieldsRaw`              | raw                                                   |
+| `UpdateComputeVolumeQueryParamFieldsMapped`           | mapped                                                |

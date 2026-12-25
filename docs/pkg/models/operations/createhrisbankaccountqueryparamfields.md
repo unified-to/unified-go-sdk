@@ -37,3 +37,4 @@ value := operations.CreateHrisBankaccountQueryParamFieldsID
 | `CreateHrisBankaccountQueryParamFieldsHolderName`         | holder_name                                               |
 | `CreateHrisBankaccountQueryParamFieldsMetadata`           | metadata                                                  |
 | `CreateHrisBankaccountQueryParamFieldsRaw`                | raw                                                       |
+| `CreateHrisBankaccountQueryParamFieldsMapped`             | mapped                                                    |

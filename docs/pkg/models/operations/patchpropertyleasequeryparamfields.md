@@ -36,3 +36,4 @@ value := operations.PatchPropertyLeaseQueryParamFieldsID
 | `PatchPropertyLeaseQueryParamFieldsNotes`          | notes                                              |
 | `PatchPropertyLeaseQueryParamFieldsMetadata`       | metadata                                           |
 | `PatchPropertyLeaseQueryParamFieldsRaw`            | raw                                                |
+| `PatchPropertyLeaseQueryParamFieldsMapped`         | mapped                                             |

@@ -24,6 +24,7 @@ const (
 	PatchLmsClassQueryParamFieldsStudents    PatchLmsClassQueryParamFields = "students"
 	PatchLmsClassQueryParamFieldsMetadata    PatchLmsClassQueryParamFields = "metadata"
 	PatchLmsClassQueryParamFieldsRaw         PatchLmsClassQueryParamFields = "raw"
+	PatchLmsClassQueryParamFieldsMapped      PatchLmsClassQueryParamFields = "mapped"
 )
 
 func (e PatchLmsClassQueryParamFields) ToPointer() *PatchLmsClassQueryParamFields {
@@ -45,6 +46,7 @@ func PatchLmsClassQueryParamFieldsValues() []PatchLmsClassQueryParamFields {
 		PatchLmsClassQueryParamFieldsStudents,
 		PatchLmsClassQueryParamFieldsMetadata,
 		PatchLmsClassQueryParamFieldsRaw,
+		PatchLmsClassQueryParamFieldsMapped,
 	}
 }
 func (e *PatchLmsClassQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *PatchLmsClassQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchLmsClassQueryParamFields(v)
 		return nil
 	default:

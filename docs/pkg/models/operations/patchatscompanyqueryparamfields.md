@@ -28,3 +28,4 @@ value := operations.PatchAtsCompanyQueryParamFieldsID
 | `PatchAtsCompanyQueryParamFieldsFees`         | fees                                          |
 | `PatchAtsCompanyQueryParamFieldsLogoURL`      | logo_url                                      |
 | `PatchAtsCompanyQueryParamFieldsRaw`          | raw                                           |
+| `PatchAtsCompanyQueryParamFieldsMapped`       | mapped                                        |

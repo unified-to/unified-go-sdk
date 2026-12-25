@@ -37,6 +37,7 @@ const (
 	CreateDmsPartsaleQueryParamFieldsLines               CreateDmsPartsaleQueryParamFields = "lines"
 	CreateDmsPartsaleQueryParamFieldsMetadata            CreateDmsPartsaleQueryParamFields = "metadata"
 	CreateDmsPartsaleQueryParamFieldsRaw                 CreateDmsPartsaleQueryParamFields = "raw"
+	CreateDmsPartsaleQueryParamFieldsMapped              CreateDmsPartsaleQueryParamFields = "mapped"
 )
 
 func (e CreateDmsPartsaleQueryParamFields) ToPointer() *CreateDmsPartsaleQueryParamFields {
@@ -71,6 +72,7 @@ func CreateDmsPartsaleQueryParamFieldsValues() []CreateDmsPartsaleQueryParamFiel
 		CreateDmsPartsaleQueryParamFieldsLines,
 		CreateDmsPartsaleQueryParamFieldsMetadata,
 		CreateDmsPartsaleQueryParamFieldsRaw,
+		CreateDmsPartsaleQueryParamFieldsMapped,
 	}
 }
 func (e *CreateDmsPartsaleQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -128,6 +130,8 @@ func (e *CreateDmsPartsaleQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateDmsPartsaleQueryParamFields(v)
 		return nil
 	default:

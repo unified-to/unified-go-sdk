@@ -57,3 +57,4 @@ value := operations.PatchAssessmentOrderQueryParamFieldsID
 | `PatchAssessmentOrderQueryParamFieldsResponseAttributes`        | response_attributes                                             |
 | `PatchAssessmentOrderQueryParamFieldsMetadata`                  | metadata                                                        |
 | `PatchAssessmentOrderQueryParamFieldsRaw`                       | raw                                                             |
+| `PatchAssessmentOrderQueryParamFieldsMapped`                    | mapped                                                          |

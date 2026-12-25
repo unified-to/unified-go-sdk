@@ -57,6 +57,7 @@ const (
 	ListDmsVehiclesQueryParamFieldsMetadata            ListDmsVehiclesQueryParamFields = "metadata"
 	ListDmsVehiclesQueryParamFieldsVinDecoded          ListDmsVehiclesQueryParamFields = "vin_decoded"
 	ListDmsVehiclesQueryParamFieldsRaw                 ListDmsVehiclesQueryParamFields = "raw"
+	ListDmsVehiclesQueryParamFieldsMapped              ListDmsVehiclesQueryParamFields = "mapped"
 )
 
 func (e ListDmsVehiclesQueryParamFields) ToPointer() *ListDmsVehiclesQueryParamFields {
@@ -111,6 +112,7 @@ func ListDmsVehiclesQueryParamFieldsValues() []ListDmsVehiclesQueryParamFields {
 		ListDmsVehiclesQueryParamFieldsMetadata,
 		ListDmsVehiclesQueryParamFieldsVinDecoded,
 		ListDmsVehiclesQueryParamFieldsRaw,
+		ListDmsVehiclesQueryParamFieldsMapped,
 	}
 }
 func (e *ListDmsVehiclesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -208,6 +210,8 @@ func (e *ListDmsVehiclesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "vin_decoded":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListDmsVehiclesQueryParamFields(v)
 		return nil
 	default:

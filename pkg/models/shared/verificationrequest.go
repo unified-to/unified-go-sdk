@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type VerificationRequest1 struct {
+}
+
+func (v VerificationRequest1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(v, "", false)
+}
+
+func (v *VerificationRequest1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &v, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-verificationrequest1
+// #endregion class-body-verificationrequest1
+
+type VerificationRequest5Type string
+
+const (
+	VerificationRequest5TypeVerificationRequest1 VerificationRequest5Type = "VerificationRequest_1"
+	VerificationRequest5TypeStr                  VerificationRequest5Type = "str"
+	VerificationRequest5TypeNumber               VerificationRequest5Type = "number"
+	VerificationRequest5TypeBoolean              VerificationRequest5Type = "boolean"
+)
+
+type VerificationRequest5 struct {
+	VerificationRequest1 *VerificationRequest1 `queryParam:"inline" union:"member"`
+	Str                  *string               `queryParam:"inline" union:"member"`
+	Number               *float64              `queryParam:"inline" union:"member"`
+	Boolean              *bool                 `queryParam:"inline" union:"member"`
+
+	Type VerificationRequest5Type
+}
+
+func CreateVerificationRequest5VerificationRequest1(verificationRequest1 VerificationRequest1) VerificationRequest5 {
+	typ := VerificationRequest5TypeVerificationRequest1
+
+	return VerificationRequest5{
+		VerificationRequest1: &verificationRequest1,
+		Type:                 typ,
+	}
+}
+
+func CreateVerificationRequest5Str(str string) VerificationRequest5 {
+	typ := VerificationRequest5TypeStr
+
+	return VerificationRequest5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateVerificationRequest5Number(number float64) VerificationRequest5 {
+	typ := VerificationRequest5TypeNumber
+
+	return VerificationRequest5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateVerificationRequest5Boolean(boolean bool) VerificationRequest5 {
+	typ := VerificationRequest5TypeBoolean
+
+	return VerificationRequest5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *VerificationRequest5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = VerificationRequest5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var verificationRequest1 VerificationRequest1 = VerificationRequest1{}
+	if err := utils.UnmarshalJSON(data, &verificationRequest1, "", true, nil); err == nil {
+		u.VerificationRequest1 = &verificationRequest1
+		u.Type = VerificationRequest5TypeVerificationRequest1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = VerificationRequest5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = VerificationRequest5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = VerificationRequest5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for VerificationRequest5", string(data))
+}
+
+func (u VerificationRequest5) MarshalJSON() ([]byte, error) {
+	if u.VerificationRequest1 != nil {
+		return utils.MarshalJSON(u.VerificationRequest1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type VerificationRequest5: all fields are null")
+}
+
+type VerificationRequestMappedType string
+
+const (
+	VerificationRequestMappedTypeMapOfAny                    VerificationRequestMappedType = "mapOfAny"
+	VerificationRequestMappedTypeStr                         VerificationRequestMappedType = "str"
+	VerificationRequestMappedTypeNumber                      VerificationRequestMappedType = "number"
+	VerificationRequestMappedTypeBoolean                     VerificationRequestMappedType = "boolean"
+	VerificationRequestMappedTypeArrayOfVerificationRequest5 VerificationRequestMappedType = "arrayOfVerificationRequest5"
+)
+
+// VerificationRequestMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type VerificationRequestMapped struct {
+	MapOfAny                    map[string]any         `queryParam:"inline" union:"member"`
+	Str                         *string                `queryParam:"inline" union:"member"`
+	Number                      *float64               `queryParam:"inline" union:"member"`
+	Boolean                     *bool                  `queryParam:"inline" union:"member"`
+	ArrayOfVerificationRequest5 []VerificationRequest5 `queryParam:"inline" union:"member"`
+
+	Type VerificationRequestMappedType
+}
+
+func CreateVerificationRequestMappedMapOfAny(mapOfAny map[string]any) VerificationRequestMapped {
+	typ := VerificationRequestMappedTypeMapOfAny
+
+	return VerificationRequestMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateVerificationRequestMappedStr(str string) VerificationRequestMapped {
+	typ := VerificationRequestMappedTypeStr
+
+	return VerificationRequestMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateVerificationRequestMappedNumber(number float64) VerificationRequestMapped {
+	typ := VerificationRequestMappedTypeNumber
+
+	return VerificationRequestMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateVerificationRequestMappedBoolean(boolean bool) VerificationRequestMapped {
+	typ := VerificationRequestMappedTypeBoolean
+
+	return VerificationRequestMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateVerificationRequestMappedArrayOfVerificationRequest5(arrayOfVerificationRequest5 []VerificationRequest5) VerificationRequestMapped {
+	typ := VerificationRequestMappedTypeArrayOfVerificationRequest5
+
+	return VerificationRequestMapped{
+		ArrayOfVerificationRequest5: arrayOfVerificationRequest5,
+		Type:                        typ,
+	}
+}
+
+func (u *VerificationRequestMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = VerificationRequestMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = VerificationRequestMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = VerificationRequestMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = VerificationRequestMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = VerificationRequestMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfVerificationRequest5 []VerificationRequest5 = []VerificationRequest5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfVerificationRequest5, "", true, nil); err == nil {
+		u.ArrayOfVerificationRequest5 = arrayOfVerificationRequest5
+		u.Type = VerificationRequestMappedTypeArrayOfVerificationRequest5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for VerificationRequestMapped", string(data))
+}
+
+func (u VerificationRequestMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfVerificationRequest5 != nil {
+		return utils.MarshalJSON(u.ArrayOfVerificationRequest5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type VerificationRequestMapped: all fields are null")
+}
 
 type VerificationRequestProfileGender string
 
@@ -82,9 +352,11 @@ type VerificationRequest struct {
 	// points to ATS Candidate
 	CandidateID *string `json:"candidate_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time             `json:"created_at,omitempty"`
-	ID        *string                `json:"id,omitempty"`
-	Metadata  []VerificationMetadata `json:"metadata,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *VerificationRequestMapped `json:"mapped,omitempty"`
+	Metadata []VerificationMetadata     `json:"metadata,omitempty"`
 	// The ID of the verification package (the check) to run (a VerificationPackage ID)
 	PackageID        *string                      `json:"package_id,omitempty"`
 	Parameters       []VerificationParameterInput `json:"parameters,omitempty"`
@@ -152,6 +424,13 @@ func (v *VerificationRequest) GetID() *string {
 		return nil
 	}
 	return v.ID
+}
+
+func (v *VerificationRequest) GetMapped() *VerificationRequestMapped {
+	if v == nil {
+		return nil
+	}
+	return v.Mapped
 }
 
 func (v *VerificationRequest) GetMetadata() []VerificationMetadata {

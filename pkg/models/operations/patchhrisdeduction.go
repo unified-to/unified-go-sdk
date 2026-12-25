@@ -34,6 +34,7 @@ const (
 	PatchHrisDeductionQueryParamFieldsLoanIdentifier  PatchHrisDeductionQueryParamFields = "loan_identifier"
 	PatchHrisDeductionQueryParamFieldsMetadata        PatchHrisDeductionQueryParamFields = "metadata"
 	PatchHrisDeductionQueryParamFieldsRaw             PatchHrisDeductionQueryParamFields = "raw"
+	PatchHrisDeductionQueryParamFieldsMapped          PatchHrisDeductionQueryParamFields = "mapped"
 )
 
 func (e PatchHrisDeductionQueryParamFields) ToPointer() *PatchHrisDeductionQueryParamFields {
@@ -65,6 +66,7 @@ func PatchHrisDeductionQueryParamFieldsValues() []PatchHrisDeductionQueryParamFi
 		PatchHrisDeductionQueryParamFieldsLoanIdentifier,
 		PatchHrisDeductionQueryParamFieldsMetadata,
 		PatchHrisDeductionQueryParamFieldsRaw,
+		PatchHrisDeductionQueryParamFieldsMapped,
 	}
 }
 func (e *PatchHrisDeductionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *PatchHrisDeductionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchHrisDeductionQueryParamFields(v)
 		return nil
 	default:

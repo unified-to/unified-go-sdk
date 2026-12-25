@@ -28,6 +28,7 @@ const (
 	PatchAdsInsertionorderQueryParamFieldsReference      PatchAdsInsertionorderQueryParamFields = "reference"
 	PatchAdsInsertionorderQueryParamFieldsMetadata       PatchAdsInsertionorderQueryParamFields = "metadata"
 	PatchAdsInsertionorderQueryParamFieldsRaw            PatchAdsInsertionorderQueryParamFields = "raw"
+	PatchAdsInsertionorderQueryParamFieldsMapped         PatchAdsInsertionorderQueryParamFields = "mapped"
 )
 
 func (e PatchAdsInsertionorderQueryParamFields) ToPointer() *PatchAdsInsertionorderQueryParamFields {
@@ -53,6 +54,7 @@ func PatchAdsInsertionorderQueryParamFieldsValues() []PatchAdsInsertionorderQuer
 		PatchAdsInsertionorderQueryParamFieldsReference,
 		PatchAdsInsertionorderQueryParamFieldsMetadata,
 		PatchAdsInsertionorderQueryParamFieldsRaw,
+		PatchAdsInsertionorderQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAdsInsertionorderQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *PatchAdsInsertionorderQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAdsInsertionorderQueryParamFields(v)
 		return nil
 	default:

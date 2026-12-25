@@ -31,3 +31,4 @@ value := operations.PatchAffiliateProgramQueryParamFieldsID
 | `PatchAffiliateProgramQueryParamFieldsMetrics`        | metrics                                               |
 | `PatchAffiliateProgramQueryParamFieldsMetadata`       | metadata                                              |
 | `PatchAffiliateProgramQueryParamFieldsRaw`            | raw                                                   |
+| `PatchAffiliateProgramQueryParamFieldsMapped`         | mapped                                                |

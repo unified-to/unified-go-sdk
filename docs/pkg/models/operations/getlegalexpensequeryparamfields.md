@@ -34,3 +34,4 @@ value := operations.GetLegalExpenseQueryParamFieldsID
 | `GetLegalExpenseQueryParamFieldsExpenseCode` | expense_code                                 |
 | `GetLegalExpenseQueryParamFieldsMetadata`    | metadata                                     |
 | `GetLegalExpenseQueryParamFieldsRaw`         | raw                                          |
+| `GetLegalExpenseQueryParamFieldsMapped`      | mapped                                       |

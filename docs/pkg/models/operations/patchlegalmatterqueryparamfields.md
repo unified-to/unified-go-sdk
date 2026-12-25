@@ -40,3 +40,4 @@ value := operations.PatchLegalMatterQueryParamFieldsID
 | `PatchLegalMatterQueryParamFieldsStatuteOfLimitationsAt` | statute_of_limitations_at                                |
 | `PatchLegalMatterQueryParamFieldsMetadata`               | metadata                                                 |
 | `PatchLegalMatterQueryParamFieldsRaw`                    | raw                                                      |
+| `PatchLegalMatterQueryParamFieldsMapped`                 | mapped                                                   |

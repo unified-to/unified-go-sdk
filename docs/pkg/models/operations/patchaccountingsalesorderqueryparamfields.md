@@ -51,3 +51,4 @@ value := operations.PatchAccountingSalesorderQueryParamFieldsID
 | `PatchAccountingSalesorderQueryParamFieldsPaidAmount`          | paid_amount                                                    |
 | `PatchAccountingSalesorderQueryParamFieldsBalanceAmount`       | balance_amount                                                 |
 | `PatchAccountingSalesorderQueryParamFieldsRaw`                 | raw                                                            |
+| `PatchAccountingSalesorderQueryParamFieldsMapped`              | mapped                                                         |

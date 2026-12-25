@@ -31,3 +31,4 @@ value := operations.ListHealthcareConditionsQueryParamFieldsID
 | `ListHealthcareConditionsQueryParamFieldsNotes`          | notes                                                    |
 | `ListHealthcareConditionsQueryParamFieldsMetadata`       | metadata                                                 |
 | `ListHealthcareConditionsQueryParamFieldsRaw`            | raw                                                      |
+| `ListHealthcareConditionsQueryParamFieldsMapped`         | mapped                                                   |

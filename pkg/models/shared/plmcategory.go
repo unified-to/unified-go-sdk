@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PlmCategory1 struct {
+}
+
+func (p PlmCategory1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlmCategory1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-plmcategory1
+// #endregion class-body-plmcategory1
+
+type PlmCategory5Type string
+
+const (
+	PlmCategory5TypePlmCategory1 PlmCategory5Type = "PlmCategory_1"
+	PlmCategory5TypeStr          PlmCategory5Type = "str"
+	PlmCategory5TypeNumber       PlmCategory5Type = "number"
+	PlmCategory5TypeBoolean      PlmCategory5Type = "boolean"
+)
+
+type PlmCategory5 struct {
+	PlmCategory1 *PlmCategory1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type PlmCategory5Type
+}
+
+func CreatePlmCategory5PlmCategory1(plmCategory1 PlmCategory1) PlmCategory5 {
+	typ := PlmCategory5TypePlmCategory1
+
+	return PlmCategory5{
+		PlmCategory1: &plmCategory1,
+		Type:         typ,
+	}
+}
+
+func CreatePlmCategory5Str(str string) PlmCategory5 {
+	typ := PlmCategory5TypeStr
+
+	return PlmCategory5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmCategory5Number(number float64) PlmCategory5 {
+	typ := PlmCategory5TypeNumber
+
+	return PlmCategory5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmCategory5Boolean(boolean bool) PlmCategory5 {
+	typ := PlmCategory5TypeBoolean
+
+	return PlmCategory5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PlmCategory5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmCategory5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var plmCategory1 PlmCategory1 = PlmCategory1{}
+	if err := utils.UnmarshalJSON(data, &plmCategory1, "", true, nil); err == nil {
+		u.PlmCategory1 = &plmCategory1
+		u.Type = PlmCategory5TypePlmCategory1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmCategory5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmCategory5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmCategory5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmCategory5", string(data))
+}
+
+func (u PlmCategory5) MarshalJSON() ([]byte, error) {
+	if u.PlmCategory1 != nil {
+		return utils.MarshalJSON(u.PlmCategory1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmCategory5: all fields are null")
+}
+
+type PlmCategoryMappedType string
+
+const (
+	PlmCategoryMappedTypeMapOfAny            PlmCategoryMappedType = "mapOfAny"
+	PlmCategoryMappedTypeStr                 PlmCategoryMappedType = "str"
+	PlmCategoryMappedTypeNumber              PlmCategoryMappedType = "number"
+	PlmCategoryMappedTypeBoolean             PlmCategoryMappedType = "boolean"
+	PlmCategoryMappedTypeArrayOfPlmCategory5 PlmCategoryMappedType = "arrayOfPlmCategory5"
+)
+
+// PlmCategoryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PlmCategoryMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfPlmCategory5 []PlmCategory5 `queryParam:"inline" union:"member"`
+
+	Type PlmCategoryMappedType
+}
+
+func CreatePlmCategoryMappedMapOfAny(mapOfAny map[string]any) PlmCategoryMapped {
+	typ := PlmCategoryMappedTypeMapOfAny
+
+	return PlmCategoryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePlmCategoryMappedStr(str string) PlmCategoryMapped {
+	typ := PlmCategoryMappedTypeStr
+
+	return PlmCategoryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmCategoryMappedNumber(number float64) PlmCategoryMapped {
+	typ := PlmCategoryMappedTypeNumber
+
+	return PlmCategoryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmCategoryMappedBoolean(boolean bool) PlmCategoryMapped {
+	typ := PlmCategoryMappedTypeBoolean
+
+	return PlmCategoryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePlmCategoryMappedArrayOfPlmCategory5(arrayOfPlmCategory5 []PlmCategory5) PlmCategoryMapped {
+	typ := PlmCategoryMappedTypeArrayOfPlmCategory5
+
+	return PlmCategoryMapped{
+		ArrayOfPlmCategory5: arrayOfPlmCategory5,
+		Type:                typ,
+	}
+}
+
+func (u *PlmCategoryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmCategoryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PlmCategoryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmCategoryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmCategoryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmCategoryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPlmCategory5 []PlmCategory5 = []PlmCategory5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPlmCategory5, "", true, nil); err == nil {
+		u.ArrayOfPlmCategory5 = arrayOfPlmCategory5
+		u.Type = PlmCategoryMappedTypeArrayOfPlmCategory5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmCategoryMapped", string(data))
+}
+
+func (u PlmCategoryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPlmCategory5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPlmCategory5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmCategoryMapped: all fields are null")
+}
 
 // PlmCategoryType - Which records the category classifies
 type PlmCategoryType string
@@ -43,12 +313,14 @@ func (e *PlmCategoryType) IsExact() bool {
 // PlmCategory - A category that parts, documents or changes are filed under
 type PlmCategory struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time    `json:"created_at,omitempty"`
-	Description *string       `json:"description,omitempty"`
-	ID          *string       `json:"id,omitempty"`
-	IsActive    *bool         `json:"is_active,omitempty"`
-	Metadata    []PlmMetadata `json:"metadata,omitempty"`
-	Name        *string       `json:"name,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PlmCategoryMapped `json:"mapped,omitempty"`
+	Metadata []PlmMetadata      `json:"metadata,omitempty"`
+	Name     *string            `json:"name,omitempty"`
 	// The parent PlmCategory, for nested categories
 	ParentID *string `json:"parent_id,omitempty"`
 	// Raw data from integration
@@ -96,6 +368,13 @@ func (p *PlmCategory) GetIsActive() *bool {
 		return nil
 	}
 	return p.IsActive
+}
+
+func (p *PlmCategory) GetMapped() *PlmCategoryMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PlmCategory) GetMetadata() []PlmMetadata {

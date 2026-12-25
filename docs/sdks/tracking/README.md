@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingTracking != nil {
-        // handle response
+        switch res.ShippingTracking.Mapped.Type {
+            case shared.ShippingTrackingMappedTypeMapOfAny:
+                // res.ShippingTracking.Mapped.MapOfAny is populated
+            case shared.ShippingTrackingMappedTypeStr:
+                // res.ShippingTracking.Mapped.Str is populated
+            case shared.ShippingTrackingMappedTypeNumber:
+                // res.ShippingTracking.Mapped.Number is populated
+            case shared.ShippingTrackingMappedTypeBoolean:
+                // res.ShippingTracking.Mapped.Boolean is populated
+            case shared.ShippingTrackingMappedTypeArrayOfShippingTracking5:
+                // res.ShippingTracking.Mapped.ArrayOfShippingTracking5 is populated
+        }
+
     }
 }
 ```

@@ -28,4 +28,5 @@ value := operations.UpdateSigningDocumentQueryParamFieldsID
 | `UpdateSigningDocumentQueryParamFieldsDownloadURL` | download_url                                       |
 | `UpdateSigningDocumentQueryParamFieldsCreatorID`   | creator_id                                         |
 | `UpdateSigningDocumentQueryParamFieldsRaw`         | raw                                                |
+| `UpdateSigningDocumentQueryParamFieldsMapped`      | mapped                                             |
 | `UpdateSigningDocumentQueryParamFieldsMetadata`    | metadata                                           |

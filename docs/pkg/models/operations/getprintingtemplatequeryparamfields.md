@@ -26,3 +26,4 @@ value := operations.GetPrintingTemplateQueryParamFieldsID
 | `GetPrintingTemplateQueryParamFieldsPlacements`         | placements                                              |
 | `GetPrintingTemplateQueryParamFieldsMetadata`           | metadata                                                |
 | `GetPrintingTemplateQueryParamFieldsRaw`                | raw                                                     |
+| `GetPrintingTemplateQueryParamFieldsMapped`             | mapped                                                  |

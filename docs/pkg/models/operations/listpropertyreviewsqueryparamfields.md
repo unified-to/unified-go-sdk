@@ -33,3 +33,4 @@ value := operations.ListPropertyReviewsQueryParamFieldsID
 | `ListPropertyReviewsQueryParamFieldsIsPublic`        | is_public                                            |
 | `ListPropertyReviewsQueryParamFieldsMetadata`        | metadata                                             |
 | `ListPropertyReviewsQueryParamFieldsRaw`             | raw                                                  |
+| `ListPropertyReviewsQueryParamFieldsMapped`          | mapped                                               |

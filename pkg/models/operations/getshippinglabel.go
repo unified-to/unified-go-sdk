@@ -27,6 +27,7 @@ const (
 	GetShippingLabelQueryParamFieldsServiceCode       GetShippingLabelQueryParamFields = "service_code"
 	GetShippingLabelQueryParamFieldsMetadata          GetShippingLabelQueryParamFields = "metadata"
 	GetShippingLabelQueryParamFieldsRaw               GetShippingLabelQueryParamFields = "raw"
+	GetShippingLabelQueryParamFieldsMapped            GetShippingLabelQueryParamFields = "mapped"
 )
 
 func (e GetShippingLabelQueryParamFields) ToPointer() *GetShippingLabelQueryParamFields {
@@ -51,6 +52,7 @@ func GetShippingLabelQueryParamFieldsValues() []GetShippingLabelQueryParamFields
 		GetShippingLabelQueryParamFieldsServiceCode,
 		GetShippingLabelQueryParamFieldsMetadata,
 		GetShippingLabelQueryParamFieldsRaw,
+		GetShippingLabelQueryParamFieldsMapped,
 	}
 }
 func (e *GetShippingLabelQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *GetShippingLabelQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetShippingLabelQueryParamFields(v)
 		return nil
 	default:

@@ -70,6 +70,7 @@ const (
 	CreateHrisEmployeeQueryParamFieldsCertifications         CreateHrisEmployeeQueryParamFields = "certifications"
 	CreateHrisEmployeeQueryParamFieldsEthnicity              CreateHrisEmployeeQueryParamFields = "ethnicity"
 	CreateHrisEmployeeQueryParamFieldsRaw                    CreateHrisEmployeeQueryParamFields = "raw"
+	CreateHrisEmployeeQueryParamFieldsMapped                 CreateHrisEmployeeQueryParamFields = "mapped"
 	CreateHrisEmployeeQueryParamFieldsUnifiedPersonIds       CreateHrisEmployeeQueryParamFields = "__unified_person_ids"
 )
 
@@ -138,6 +139,7 @@ func CreateHrisEmployeeQueryParamFieldsValues() []CreateHrisEmployeeQueryParamFi
 		CreateHrisEmployeeQueryParamFieldsCertifications,
 		CreateHrisEmployeeQueryParamFieldsEthnicity,
 		CreateHrisEmployeeQueryParamFieldsRaw,
+		CreateHrisEmployeeQueryParamFieldsMapped,
 		CreateHrisEmployeeQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -262,6 +264,8 @@ func (e *CreateHrisEmployeeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "ethnicity":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = CreateHrisEmployeeQueryParamFields(v)

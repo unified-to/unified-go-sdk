@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PerformanceFeedback1 struct {
+}
+
+func (p PerformanceFeedback1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PerformanceFeedback1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-performancefeedback1
+// #endregion class-body-performancefeedback1
+
+type PerformanceFeedback5Type string
+
+const (
+	PerformanceFeedback5TypePerformanceFeedback1 PerformanceFeedback5Type = "PerformanceFeedback_1"
+	PerformanceFeedback5TypeStr                  PerformanceFeedback5Type = "str"
+	PerformanceFeedback5TypeNumber               PerformanceFeedback5Type = "number"
+	PerformanceFeedback5TypeBoolean              PerformanceFeedback5Type = "boolean"
+)
+
+type PerformanceFeedback5 struct {
+	PerformanceFeedback1 *PerformanceFeedback1 `queryParam:"inline" union:"member"`
+	Str                  *string               `queryParam:"inline" union:"member"`
+	Number               *float64              `queryParam:"inline" union:"member"`
+	Boolean              *bool                 `queryParam:"inline" union:"member"`
+
+	Type PerformanceFeedback5Type
+}
+
+func CreatePerformanceFeedback5PerformanceFeedback1(performanceFeedback1 PerformanceFeedback1) PerformanceFeedback5 {
+	typ := PerformanceFeedback5TypePerformanceFeedback1
+
+	return PerformanceFeedback5{
+		PerformanceFeedback1: &performanceFeedback1,
+		Type:                 typ,
+	}
+}
+
+func CreatePerformanceFeedback5Str(str string) PerformanceFeedback5 {
+	typ := PerformanceFeedback5TypeStr
+
+	return PerformanceFeedback5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceFeedback5Number(number float64) PerformanceFeedback5 {
+	typ := PerformanceFeedback5TypeNumber
+
+	return PerformanceFeedback5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceFeedback5Boolean(boolean bool) PerformanceFeedback5 {
+	typ := PerformanceFeedback5TypeBoolean
+
+	return PerformanceFeedback5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PerformanceFeedback5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceFeedback5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var performanceFeedback1 PerformanceFeedback1 = PerformanceFeedback1{}
+	if err := utils.UnmarshalJSON(data, &performanceFeedback1, "", true, nil); err == nil {
+		u.PerformanceFeedback1 = &performanceFeedback1
+		u.Type = PerformanceFeedback5TypePerformanceFeedback1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceFeedback5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceFeedback5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceFeedback5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceFeedback5", string(data))
+}
+
+func (u PerformanceFeedback5) MarshalJSON() ([]byte, error) {
+	if u.PerformanceFeedback1 != nil {
+		return utils.MarshalJSON(u.PerformanceFeedback1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceFeedback5: all fields are null")
+}
+
+type PerformanceFeedbackMappedType string
+
+const (
+	PerformanceFeedbackMappedTypeMapOfAny                    PerformanceFeedbackMappedType = "mapOfAny"
+	PerformanceFeedbackMappedTypeStr                         PerformanceFeedbackMappedType = "str"
+	PerformanceFeedbackMappedTypeNumber                      PerformanceFeedbackMappedType = "number"
+	PerformanceFeedbackMappedTypeBoolean                     PerformanceFeedbackMappedType = "boolean"
+	PerformanceFeedbackMappedTypeArrayOfPerformanceFeedback5 PerformanceFeedbackMappedType = "arrayOfPerformanceFeedback5"
+)
+
+// PerformanceFeedbackMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PerformanceFeedbackMapped struct {
+	MapOfAny                    map[string]any         `queryParam:"inline" union:"member"`
+	Str                         *string                `queryParam:"inline" union:"member"`
+	Number                      *float64               `queryParam:"inline" union:"member"`
+	Boolean                     *bool                  `queryParam:"inline" union:"member"`
+	ArrayOfPerformanceFeedback5 []PerformanceFeedback5 `queryParam:"inline" union:"member"`
+
+	Type PerformanceFeedbackMappedType
+}
+
+func CreatePerformanceFeedbackMappedMapOfAny(mapOfAny map[string]any) PerformanceFeedbackMapped {
+	typ := PerformanceFeedbackMappedTypeMapOfAny
+
+	return PerformanceFeedbackMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePerformanceFeedbackMappedStr(str string) PerformanceFeedbackMapped {
+	typ := PerformanceFeedbackMappedTypeStr
+
+	return PerformanceFeedbackMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceFeedbackMappedNumber(number float64) PerformanceFeedbackMapped {
+	typ := PerformanceFeedbackMappedTypeNumber
+
+	return PerformanceFeedbackMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceFeedbackMappedBoolean(boolean bool) PerformanceFeedbackMapped {
+	typ := PerformanceFeedbackMappedTypeBoolean
+
+	return PerformanceFeedbackMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePerformanceFeedbackMappedArrayOfPerformanceFeedback5(arrayOfPerformanceFeedback5 []PerformanceFeedback5) PerformanceFeedbackMapped {
+	typ := PerformanceFeedbackMappedTypeArrayOfPerformanceFeedback5
+
+	return PerformanceFeedbackMapped{
+		ArrayOfPerformanceFeedback5: arrayOfPerformanceFeedback5,
+		Type:                        typ,
+	}
+}
+
+func (u *PerformanceFeedbackMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceFeedbackMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PerformanceFeedbackMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceFeedbackMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceFeedbackMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceFeedbackMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPerformanceFeedback5 []PerformanceFeedback5 = []PerformanceFeedback5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPerformanceFeedback5, "", true, nil); err == nil {
+		u.ArrayOfPerformanceFeedback5 = arrayOfPerformanceFeedback5
+		u.Type = PerformanceFeedbackMappedTypeArrayOfPerformanceFeedback5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceFeedbackMapped", string(data))
+}
+
+func (u PerformanceFeedbackMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPerformanceFeedback5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPerformanceFeedback5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceFeedbackMapped: all fields are null")
+}
 
 // PerformanceFeedbackType - praise/recognition, constructive feedback, or a response to a feedback request
 type PerformanceFeedbackType string
@@ -49,10 +319,12 @@ type PerformanceFeedback struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	ID        *string    `json:"id,omitempty"`
 	// true when publicly visible (e.g. praise wall); false when private or manager-only
-	IsVisible *bool                 `json:"is_visible,omitempty"`
-	Message   *string               `json:"message,omitempty"`
-	Metadata  []PerformanceMetadata `json:"metadata,omitempty"`
-	Raw       map[string]any        `json:"raw,omitempty"`
+	IsVisible *bool `json:"is_visible,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PerformanceFeedbackMapped `json:"mapped,omitempty"`
+	Message  *string                    `json:"message,omitempty"`
+	Metadata []PerformanceMetadata      `json:"metadata,omitempty"`
+	Raw      map[string]any             `json:"raw,omitempty"`
 	// badges or company values attached to this feedback
 	Tags []string `json:"tags,omitempty"`
 	// praise/recognition, constructive feedback, or a response to a feedback request
@@ -100,6 +372,13 @@ func (p *PerformanceFeedback) GetIsVisible() *bool {
 		return nil
 	}
 	return p.IsVisible
+}
+
+func (p *PerformanceFeedback) GetMapped() *PerformanceFeedbackMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PerformanceFeedback) GetMessage() *string {

@@ -25,3 +25,4 @@ value := operations.ListComputeEnvvarsQueryParamFieldsID
 | `ListComputeEnvvarsQueryParamFieldsIsSecret`     | is_secret                                        |
 | `ListComputeEnvvarsQueryParamFieldsMetadata`     | metadata                                         |
 | `ListComputeEnvvarsQueryParamFieldsRaw`          | raw                                              |
+| `ListComputeEnvvarsQueryParamFieldsMapped`       | mapped                                           |

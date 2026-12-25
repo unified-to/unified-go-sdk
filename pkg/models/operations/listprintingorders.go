@@ -30,6 +30,7 @@ const (
 	ListPrintingOrdersQueryParamFieldsShipments          ListPrintingOrdersQueryParamFields = "shipments"
 	ListPrintingOrdersQueryParamFieldsMetadata           ListPrintingOrdersQueryParamFields = "metadata"
 	ListPrintingOrdersQueryParamFieldsRaw                ListPrintingOrdersQueryParamFields = "raw"
+	ListPrintingOrdersQueryParamFieldsMapped             ListPrintingOrdersQueryParamFields = "mapped"
 )
 
 func (e ListPrintingOrdersQueryParamFields) ToPointer() *ListPrintingOrdersQueryParamFields {
@@ -57,6 +58,7 @@ func ListPrintingOrdersQueryParamFieldsValues() []ListPrintingOrdersQueryParamFi
 		ListPrintingOrdersQueryParamFieldsShipments,
 		ListPrintingOrdersQueryParamFieldsMetadata,
 		ListPrintingOrdersQueryParamFieldsRaw,
+		ListPrintingOrdersQueryParamFieldsMapped,
 	}
 }
 func (e *ListPrintingOrdersQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -100,6 +102,8 @@ func (e *ListPrintingOrdersQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListPrintingOrdersQueryParamFields(v)
 		return nil
 	default:

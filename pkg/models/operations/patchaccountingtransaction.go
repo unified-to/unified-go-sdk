@@ -38,6 +38,7 @@ const (
 	PatchAccountingTransactionQueryParamFieldsMetadata        PatchAccountingTransactionQueryParamFields = "metadata"
 	PatchAccountingTransactionQueryParamFieldsReconcileStatus PatchAccountingTransactionQueryParamFields = "reconcile_status"
 	PatchAccountingTransactionQueryParamFieldsRaw             PatchAccountingTransactionQueryParamFields = "raw"
+	PatchAccountingTransactionQueryParamFieldsMapped          PatchAccountingTransactionQueryParamFields = "mapped"
 )
 
 func (e PatchAccountingTransactionQueryParamFields) ToPointer() *PatchAccountingTransactionQueryParamFields {
@@ -73,6 +74,7 @@ func PatchAccountingTransactionQueryParamFieldsValues() []PatchAccountingTransac
 		PatchAccountingTransactionQueryParamFieldsMetadata,
 		PatchAccountingTransactionQueryParamFieldsReconcileStatus,
 		PatchAccountingTransactionQueryParamFieldsRaw,
+		PatchAccountingTransactionQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAccountingTransactionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -132,6 +134,8 @@ func (e *PatchAccountingTransactionQueryParamFields) UnmarshalJSON(data []byte) 
 	case "reconcile_status":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAccountingTransactionQueryParamFields(v)
 		return nil
 	default:

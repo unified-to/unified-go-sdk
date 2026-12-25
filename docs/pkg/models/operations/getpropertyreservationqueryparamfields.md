@@ -48,3 +48,4 @@ value := operations.GetPropertyReservationQueryParamFieldsID
 | `GetPropertyReservationQueryParamFieldsRateplanIds`            | rateplan_ids                                                   |
 | `GetPropertyReservationQueryParamFieldsMetadata`               | metadata                                                       |
 | `GetPropertyReservationQueryParamFieldsRaw`                    | raw                                                            |
+| `GetPropertyReservationQueryParamFieldsMapped`                 | mapped                                                         |

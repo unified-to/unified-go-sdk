@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingOrganization1 struct {
+}
+
+func (a AccountingOrganization1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingOrganization1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingorganization1
+// #endregion class-body-accountingorganization1
+
+type AccountingOrganization5Type string
+
+const (
+	AccountingOrganization5TypeAccountingOrganization1 AccountingOrganization5Type = "AccountingOrganization_1"
+	AccountingOrganization5TypeStr                     AccountingOrganization5Type = "str"
+	AccountingOrganization5TypeNumber                  AccountingOrganization5Type = "number"
+	AccountingOrganization5TypeBoolean                 AccountingOrganization5Type = "boolean"
+)
+
+type AccountingOrganization5 struct {
+	AccountingOrganization1 *AccountingOrganization1 `queryParam:"inline" union:"member"`
+	Str                     *string                  `queryParam:"inline" union:"member"`
+	Number                  *float64                 `queryParam:"inline" union:"member"`
+	Boolean                 *bool                    `queryParam:"inline" union:"member"`
+
+	Type AccountingOrganization5Type
+}
+
+func CreateAccountingOrganization5AccountingOrganization1(accountingOrganization1 AccountingOrganization1) AccountingOrganization5 {
+	typ := AccountingOrganization5TypeAccountingOrganization1
+
+	return AccountingOrganization5{
+		AccountingOrganization1: &accountingOrganization1,
+		Type:                    typ,
+	}
+}
+
+func CreateAccountingOrganization5Str(str string) AccountingOrganization5 {
+	typ := AccountingOrganization5TypeStr
+
+	return AccountingOrganization5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingOrganization5Number(number float64) AccountingOrganization5 {
+	typ := AccountingOrganization5TypeNumber
+
+	return AccountingOrganization5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingOrganization5Boolean(boolean bool) AccountingOrganization5 {
+	typ := AccountingOrganization5TypeBoolean
+
+	return AccountingOrganization5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingOrganization5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingOrganization5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingOrganization1 AccountingOrganization1 = AccountingOrganization1{}
+	if err := utils.UnmarshalJSON(data, &accountingOrganization1, "", true, nil); err == nil {
+		u.AccountingOrganization1 = &accountingOrganization1
+		u.Type = AccountingOrganization5TypeAccountingOrganization1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingOrganization5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingOrganization5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingOrganization5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingOrganization5", string(data))
+}
+
+func (u AccountingOrganization5) MarshalJSON() ([]byte, error) {
+	if u.AccountingOrganization1 != nil {
+		return utils.MarshalJSON(u.AccountingOrganization1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingOrganization5: all fields are null")
+}
+
+type AccountingOrganizationMappedType string
+
+const (
+	AccountingOrganizationMappedTypeMapOfAny                       AccountingOrganizationMappedType = "mapOfAny"
+	AccountingOrganizationMappedTypeStr                            AccountingOrganizationMappedType = "str"
+	AccountingOrganizationMappedTypeNumber                         AccountingOrganizationMappedType = "number"
+	AccountingOrganizationMappedTypeBoolean                        AccountingOrganizationMappedType = "boolean"
+	AccountingOrganizationMappedTypeArrayOfAccountingOrganization5 AccountingOrganizationMappedType = "arrayOfAccountingOrganization5"
+)
+
+// AccountingOrganizationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingOrganizationMapped struct {
+	MapOfAny                       map[string]any            `queryParam:"inline" union:"member"`
+	Str                            *string                   `queryParam:"inline" union:"member"`
+	Number                         *float64                  `queryParam:"inline" union:"member"`
+	Boolean                        *bool                     `queryParam:"inline" union:"member"`
+	ArrayOfAccountingOrganization5 []AccountingOrganization5 `queryParam:"inline" union:"member"`
+
+	Type AccountingOrganizationMappedType
+}
+
+func CreateAccountingOrganizationMappedMapOfAny(mapOfAny map[string]any) AccountingOrganizationMapped {
+	typ := AccountingOrganizationMappedTypeMapOfAny
+
+	return AccountingOrganizationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingOrganizationMappedStr(str string) AccountingOrganizationMapped {
+	typ := AccountingOrganizationMappedTypeStr
+
+	return AccountingOrganizationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingOrganizationMappedNumber(number float64) AccountingOrganizationMapped {
+	typ := AccountingOrganizationMappedTypeNumber
+
+	return AccountingOrganizationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingOrganizationMappedBoolean(boolean bool) AccountingOrganizationMapped {
+	typ := AccountingOrganizationMappedTypeBoolean
+
+	return AccountingOrganizationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingOrganizationMappedArrayOfAccountingOrganization5(arrayOfAccountingOrganization5 []AccountingOrganization5) AccountingOrganizationMapped {
+	typ := AccountingOrganizationMappedTypeArrayOfAccountingOrganization5
+
+	return AccountingOrganizationMapped{
+		ArrayOfAccountingOrganization5: arrayOfAccountingOrganization5,
+		Type:                           typ,
+	}
+}
+
+func (u *AccountingOrganizationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingOrganizationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingOrganizationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingOrganizationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingOrganizationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingOrganizationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingOrganization5 []AccountingOrganization5 = []AccountingOrganization5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingOrganization5, "", true, nil); err == nil {
+		u.ArrayOfAccountingOrganization5 = arrayOfAccountingOrganization5
+		u.Type = AccountingOrganizationMappedTypeArrayOfAccountingOrganization5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingOrganizationMapped", string(data))
+}
+
+func (u AccountingOrganizationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingOrganization5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingOrganization5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingOrganizationMapped: all fields are null")
+}
 
 // AccountingOrganizationType - Entity type within a consolidation hierarchy
 type AccountingOrganizationType string
@@ -54,10 +324,12 @@ type AccountingOrganization struct {
 	FiscalYearEndMonth *float64 `json:"fiscal_year_end_month,omitempty"`
 	ID                 *string  `json:"id,omitempty"`
 	// True for consolidation/elimination entities
-	IsElimination *bool                `json:"is_elimination,omitempty"`
-	LegalName     *string              `json:"legal_name,omitempty"`
-	Metadata      []AccountingMetadata `json:"metadata,omitempty"`
-	Name          *string              `json:"name,omitempty"`
+	IsElimination *bool   `json:"is_elimination,omitempty"`
+	LegalName     *string `json:"legal_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingOrganizationMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata          `json:"metadata,omitempty"`
+	Name     *string                       `json:"name,omitempty"`
 	// Identifier for tracking and categorizing organizations for reporting or analysis purposes that is defined by the end-customer
 	OrganizationCode *string        `json:"organization_code,omitempty"`
 	ParentID         *string        `json:"parent_id,omitempty"`
@@ -139,6 +411,13 @@ func (a *AccountingOrganization) GetLegalName() *string {
 		return nil
 	}
 	return a.LegalName
+}
+
+func (a *AccountingOrganization) GetMapped() *AccountingOrganizationMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingOrganization) GetMetadata() []AccountingMetadata {

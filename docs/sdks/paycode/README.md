@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisPaycode != nil {
-        // handle response
+        switch res.HrisPaycode.Mapped.Type {
+            case shared.HrisPaycodeMappedTypeMapOfAny:
+                // res.HrisPaycode.Mapped.MapOfAny is populated
+            case shared.HrisPaycodeMappedTypeStr:
+                // res.HrisPaycode.Mapped.Str is populated
+            case shared.HrisPaycodeMappedTypeNumber:
+                // res.HrisPaycode.Mapped.Number is populated
+            case shared.HrisPaycodeMappedTypeBoolean:
+                // res.HrisPaycode.Mapped.Boolean is populated
+            case shared.HrisPaycodeMappedTypeArrayOfHrisPaycode5:
+                // res.HrisPaycode.Mapped.ArrayOfHrisPaycode5 is populated
+        }
+
     }
 }
 ```

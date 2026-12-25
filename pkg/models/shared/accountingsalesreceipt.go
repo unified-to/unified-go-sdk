@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingSalesreceipt1 struct {
+}
+
+func (a AccountingSalesreceipt1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingSalesreceipt1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingsalesreceipt1
+// #endregion class-body-accountingsalesreceipt1
+
+type AccountingSalesreceipt5Type string
+
+const (
+	AccountingSalesreceipt5TypeAccountingSalesreceipt1 AccountingSalesreceipt5Type = "AccountingSalesreceipt_1"
+	AccountingSalesreceipt5TypeStr                     AccountingSalesreceipt5Type = "str"
+	AccountingSalesreceipt5TypeNumber                  AccountingSalesreceipt5Type = "number"
+	AccountingSalesreceipt5TypeBoolean                 AccountingSalesreceipt5Type = "boolean"
+)
+
+type AccountingSalesreceipt5 struct {
+	AccountingSalesreceipt1 *AccountingSalesreceipt1 `queryParam:"inline" union:"member"`
+	Str                     *string                  `queryParam:"inline" union:"member"`
+	Number                  *float64                 `queryParam:"inline" union:"member"`
+	Boolean                 *bool                    `queryParam:"inline" union:"member"`
+
+	Type AccountingSalesreceipt5Type
+}
+
+func CreateAccountingSalesreceipt5AccountingSalesreceipt1(accountingSalesreceipt1 AccountingSalesreceipt1) AccountingSalesreceipt5 {
+	typ := AccountingSalesreceipt5TypeAccountingSalesreceipt1
+
+	return AccountingSalesreceipt5{
+		AccountingSalesreceipt1: &accountingSalesreceipt1,
+		Type:                    typ,
+	}
+}
+
+func CreateAccountingSalesreceipt5Str(str string) AccountingSalesreceipt5 {
+	typ := AccountingSalesreceipt5TypeStr
+
+	return AccountingSalesreceipt5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingSalesreceipt5Number(number float64) AccountingSalesreceipt5 {
+	typ := AccountingSalesreceipt5TypeNumber
+
+	return AccountingSalesreceipt5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingSalesreceipt5Boolean(boolean bool) AccountingSalesreceipt5 {
+	typ := AccountingSalesreceipt5TypeBoolean
+
+	return AccountingSalesreceipt5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingSalesreceipt5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingSalesreceipt5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingSalesreceipt1 AccountingSalesreceipt1 = AccountingSalesreceipt1{}
+	if err := utils.UnmarshalJSON(data, &accountingSalesreceipt1, "", true, nil); err == nil {
+		u.AccountingSalesreceipt1 = &accountingSalesreceipt1
+		u.Type = AccountingSalesreceipt5TypeAccountingSalesreceipt1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingSalesreceipt5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingSalesreceipt5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingSalesreceipt5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingSalesreceipt5", string(data))
+}
+
+func (u AccountingSalesreceipt5) MarshalJSON() ([]byte, error) {
+	if u.AccountingSalesreceipt1 != nil {
+		return utils.MarshalJSON(u.AccountingSalesreceipt1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingSalesreceipt5: all fields are null")
+}
+
+type AccountingSalesreceiptMappedType string
+
+const (
+	AccountingSalesreceiptMappedTypeMapOfAny                       AccountingSalesreceiptMappedType = "mapOfAny"
+	AccountingSalesreceiptMappedTypeStr                            AccountingSalesreceiptMappedType = "str"
+	AccountingSalesreceiptMappedTypeNumber                         AccountingSalesreceiptMappedType = "number"
+	AccountingSalesreceiptMappedTypeBoolean                        AccountingSalesreceiptMappedType = "boolean"
+	AccountingSalesreceiptMappedTypeArrayOfAccountingSalesreceipt5 AccountingSalesreceiptMappedType = "arrayOfAccountingSalesreceipt5"
+)
+
+// AccountingSalesreceiptMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingSalesreceiptMapped struct {
+	MapOfAny                       map[string]any            `queryParam:"inline" union:"member"`
+	Str                            *string                   `queryParam:"inline" union:"member"`
+	Number                         *float64                  `queryParam:"inline" union:"member"`
+	Boolean                        *bool                     `queryParam:"inline" union:"member"`
+	ArrayOfAccountingSalesreceipt5 []AccountingSalesreceipt5 `queryParam:"inline" union:"member"`
+
+	Type AccountingSalesreceiptMappedType
+}
+
+func CreateAccountingSalesreceiptMappedMapOfAny(mapOfAny map[string]any) AccountingSalesreceiptMapped {
+	typ := AccountingSalesreceiptMappedTypeMapOfAny
+
+	return AccountingSalesreceiptMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingSalesreceiptMappedStr(str string) AccountingSalesreceiptMapped {
+	typ := AccountingSalesreceiptMappedTypeStr
+
+	return AccountingSalesreceiptMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingSalesreceiptMappedNumber(number float64) AccountingSalesreceiptMapped {
+	typ := AccountingSalesreceiptMappedTypeNumber
+
+	return AccountingSalesreceiptMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingSalesreceiptMappedBoolean(boolean bool) AccountingSalesreceiptMapped {
+	typ := AccountingSalesreceiptMappedTypeBoolean
+
+	return AccountingSalesreceiptMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingSalesreceiptMappedArrayOfAccountingSalesreceipt5(arrayOfAccountingSalesreceipt5 []AccountingSalesreceipt5) AccountingSalesreceiptMapped {
+	typ := AccountingSalesreceiptMappedTypeArrayOfAccountingSalesreceipt5
+
+	return AccountingSalesreceiptMapped{
+		ArrayOfAccountingSalesreceipt5: arrayOfAccountingSalesreceipt5,
+		Type:                           typ,
+	}
+}
+
+func (u *AccountingSalesreceiptMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingSalesreceiptMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingSalesreceiptMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingSalesreceiptMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingSalesreceiptMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingSalesreceiptMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingSalesreceipt5 []AccountingSalesreceipt5 = []AccountingSalesreceipt5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingSalesreceipt5, "", true, nil); err == nil {
+		u.ArrayOfAccountingSalesreceipt5 = arrayOfAccountingSalesreceipt5
+		u.Type = AccountingSalesreceiptMappedTypeArrayOfAccountingSalesreceipt5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingSalesreceiptMapped", string(data))
+}
+
+func (u AccountingSalesreceiptMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingSalesreceipt5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingSalesreceipt5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingSalesreceiptMapped: all fields are null")
+}
 
 type AccountingSalesreceiptStatus string
 
@@ -58,10 +328,12 @@ type AccountingSalesreceipt struct {
 	ID               *string              `json:"id,omitempty"`
 	IsInclusiveOfTax *bool                `json:"is_inclusive_of_tax,omitempty"`
 	Lineitems        []AccountingLineitem `json:"lineitems,omitempty"`
-	Metadata         []AccountingMetadata `json:"metadata,omitempty"`
-	Notes            *string              `json:"notes,omitempty"`
-	OrganizationID   *string              `json:"organization_id,omitempty"`
-	PaymentMethod    *string              `json:"payment_method,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingSalesreceiptMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata          `json:"metadata,omitempty"`
+	Notes          *string                       `json:"notes,omitempty"`
+	OrganizationID *string                       `json:"organization_id,omitempty"`
+	PaymentMethod  *string                       `json:"payment_method,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	PostedAt *time.Time `json:"posted_at,omitempty"`
 	// (reference to TaskProject)
@@ -171,6 +443,13 @@ func (a *AccountingSalesreceipt) GetLineitems() []AccountingLineitem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingSalesreceipt) GetMapped() *AccountingSalesreceiptMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingSalesreceipt) GetMetadata() []AccountingMetadata {

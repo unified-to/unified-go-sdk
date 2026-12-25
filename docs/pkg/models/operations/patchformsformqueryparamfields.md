@@ -31,3 +31,4 @@ value := operations.PatchFormsFormQueryParamFieldsID
 | `PatchFormsFormQueryParamFieldsConfirmationRedirectURL` | confirmation_redirect_url                               |
 | `PatchFormsFormQueryParamFieldsMetadata`                | metadata                                                |
 | `PatchFormsFormQueryParamFieldsRaw`                     | raw                                                     |
+| `PatchFormsFormQueryParamFieldsMapped`                  | mapped                                                  |

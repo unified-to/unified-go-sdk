@@ -29,3 +29,4 @@ value := operations.ListSocialReviewsQueryParamFieldsID
 | `ListSocialReviewsQueryParamFieldsURL`             | url                                                |
 | `ListSocialReviewsQueryParamFieldsMetadata`        | metadata                                           |
 | `ListSocialReviewsQueryParamFieldsRaw`             | raw                                                |
+| `ListSocialReviewsQueryParamFieldsMapped`          | mapped                                             |

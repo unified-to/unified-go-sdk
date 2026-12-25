@@ -37,6 +37,7 @@ const (
 	UpdateLmsContentQueryParamFieldsPublishedAt       UpdateLmsContentQueryParamFields = "published_at"
 	UpdateLmsContentQueryParamFieldsMetadata          UpdateLmsContentQueryParamFields = "metadata"
 	UpdateLmsContentQueryParamFieldsRaw               UpdateLmsContentQueryParamFields = "raw"
+	UpdateLmsContentQueryParamFieldsMapped            UpdateLmsContentQueryParamFields = "mapped"
 )
 
 func (e UpdateLmsContentQueryParamFields) ToPointer() *UpdateLmsContentQueryParamFields {
@@ -71,6 +72,7 @@ func UpdateLmsContentQueryParamFieldsValues() []UpdateLmsContentQueryParamFields
 		UpdateLmsContentQueryParamFieldsPublishedAt,
 		UpdateLmsContentQueryParamFieldsMetadata,
 		UpdateLmsContentQueryParamFieldsRaw,
+		UpdateLmsContentQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateLmsContentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -128,6 +130,8 @@ func (e *UpdateLmsContentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateLmsContentQueryParamFields(v)
 		return nil
 	default:

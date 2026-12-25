@@ -30,3 +30,4 @@ value := operations.CreateAtsInterviewQueryParamFieldsID
 | `CreateAtsInterviewQueryParamFieldsExternalEventXref` | external_event_xref                                   |
 | `CreateAtsInterviewQueryParamFieldsMetadata`          | metadata                                              |
 | `CreateAtsInterviewQueryParamFieldsRaw`               | raw                                                   |
+| `CreateAtsInterviewQueryParamFieldsMapped`            | mapped                                                |

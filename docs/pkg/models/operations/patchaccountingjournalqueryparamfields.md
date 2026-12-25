@@ -36,3 +36,4 @@ value := operations.PatchAccountingJournalQueryParamFieldsID
 | `PatchAccountingJournalQueryParamFieldsIsInclusiveOfTax` | is_inclusive_of_tax                                      |
 | `PatchAccountingJournalQueryParamFieldsMetadata`         | metadata                                                 |
 | `PatchAccountingJournalQueryParamFieldsRaw`              | raw                                                      |
+| `PatchAccountingJournalQueryParamFieldsMapped`           | mapped                                                   |

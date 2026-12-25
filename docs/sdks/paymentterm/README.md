@@ -48,12 +48,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("dc5f0fe7-e412-4f62-a126-07c32cec89fb"),
+            ID: unifiedgosdk.Pointer("a7a805d1-87c4-4e57-a6cd-d1503efe0b11"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-03T17:48:11.772Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-04T13:19:14.830Z"),
         },
         ConnectionID: "<id>",
     })
@@ -61,7 +61,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPaymentterm != nil {
-        // handle response
+        switch res.AccountingPaymentterm.Mapped.Type {
+            case shared.AccountingPaymenttermMappedTypeMapOfAny:
+                // res.AccountingPaymentterm.Mapped.MapOfAny is populated
+            case shared.AccountingPaymenttermMappedTypeStr:
+                // res.AccountingPaymentterm.Mapped.Str is populated
+            case shared.AccountingPaymenttermMappedTypeNumber:
+                // res.AccountingPaymentterm.Mapped.Number is populated
+            case shared.AccountingPaymenttermMappedTypeBoolean:
+                // res.AccountingPaymentterm.Mapped.Boolean is populated
+            case shared.AccountingPaymenttermMappedTypeArrayOfAccountingPaymentterm5:
+                // res.AccountingPaymentterm.Mapped.ArrayOfAccountingPaymentterm5 is populated
+        }
+
     }
 }
 ```
@@ -99,6 +111,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -116,7 +129,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPaymentterm != nil {
-        // handle response
+        switch res.AccountingPaymentterm.Mapped.Type {
+            case shared.AccountingPaymenttermMappedTypeMapOfAny:
+                // res.AccountingPaymentterm.Mapped.MapOfAny is populated
+            case shared.AccountingPaymenttermMappedTypeStr:
+                // res.AccountingPaymentterm.Mapped.Str is populated
+            case shared.AccountingPaymenttermMappedTypeNumber:
+                // res.AccountingPaymentterm.Mapped.Number is populated
+            case shared.AccountingPaymenttermMappedTypeBoolean:
+                // res.AccountingPaymentterm.Mapped.Boolean is populated
+            case shared.AccountingPaymenttermMappedTypeArrayOfAccountingPaymentterm5:
+                // res.AccountingPaymentterm.Mapped.ArrayOfAccountingPaymentterm5 is populated
+        }
+
     }
 }
 ```
@@ -230,12 +255,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("e6d0d4b9-961f-47ee-8a53-e7af00c88df8"),
+            ID: unifiedgosdk.Pointer("de6ffa67-db08-4b92-93de-0eef456bea95"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-03T17:48:11.778Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-04T13:19:14.835Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -244,7 +269,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPaymentterm != nil {
-        // handle response
+        switch res.AccountingPaymentterm.Mapped.Type {
+            case shared.AccountingPaymenttermMappedTypeMapOfAny:
+                // res.AccountingPaymentterm.Mapped.MapOfAny is populated
+            case shared.AccountingPaymenttermMappedTypeStr:
+                // res.AccountingPaymentterm.Mapped.Str is populated
+            case shared.AccountingPaymenttermMappedTypeNumber:
+                // res.AccountingPaymentterm.Mapped.Number is populated
+            case shared.AccountingPaymenttermMappedTypeBoolean:
+                // res.AccountingPaymentterm.Mapped.Boolean is populated
+            case shared.AccountingPaymenttermMappedTypeArrayOfAccountingPaymentterm5:
+                // res.AccountingPaymentterm.Mapped.ArrayOfAccountingPaymentterm5 is populated
+        }
+
     }
 }
 ```
@@ -359,12 +396,12 @@ func main() {
             DiscountPercent: unifiedgosdk.Pointer[float64](5.0),
             DueDays: unifiedgosdk.Pointer[float64](57.0),
             DueNextMonthDays: unifiedgosdk.Pointer[float64](9.0),
-            ID: unifiedgosdk.Pointer("e6d0d4b9-961f-47ee-8a53-e7af00c88df8"),
+            ID: unifiedgosdk.Pointer("de6ffa67-db08-4b92-93de-0eef456bea95"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Net 30"),
             Type: shared.AccountingPaymenttermTypeNet15.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-03T17:48:11.778Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-04T13:19:14.835Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -373,7 +410,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPaymentterm != nil {
-        // handle response
+        switch res.AccountingPaymentterm.Mapped.Type {
+            case shared.AccountingPaymenttermMappedTypeMapOfAny:
+                // res.AccountingPaymentterm.Mapped.MapOfAny is populated
+            case shared.AccountingPaymenttermMappedTypeStr:
+                // res.AccountingPaymentterm.Mapped.Str is populated
+            case shared.AccountingPaymenttermMappedTypeNumber:
+                // res.AccountingPaymentterm.Mapped.Number is populated
+            case shared.AccountingPaymenttermMappedTypeBoolean:
+                // res.AccountingPaymentterm.Mapped.Boolean is populated
+            case shared.AccountingPaymenttermMappedTypeArrayOfAccountingPaymentterm5:
+                // res.AccountingPaymentterm.Mapped.ArrayOfAccountingPaymentterm5 is populated
+        }
+
     }
 }
 ```

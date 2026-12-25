@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialInsight != nil {
-        // handle response
+        switch res.SocialInsight.Mapped.Type {
+            case shared.SocialInsightMappedTypeMapOfAny:
+                // res.SocialInsight.Mapped.MapOfAny is populated
+            case shared.SocialInsightMappedTypeStr:
+                // res.SocialInsight.Mapped.Str is populated
+            case shared.SocialInsightMappedTypeNumber:
+                // res.SocialInsight.Mapped.Number is populated
+            case shared.SocialInsightMappedTypeBoolean:
+                // res.SocialInsight.Mapped.Boolean is populated
+            case shared.SocialInsightMappedTypeArrayOfSocialInsight5:
+                // res.SocialInsight.Mapped.ArrayOfSocialInsight5 is populated
+        }
+
     }
 }
 ```

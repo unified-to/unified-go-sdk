@@ -40,12 +40,12 @@ func main() {
     res, err := s.Transaction.CreateAccountingTransaction(ctx, operations.CreateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("557df8d6-92a8-4d74-9bcc-62bafdcdfada"),
+            ID: unifiedgosdk.Pointer("fd2bf737-e797-4496-a3b8-5f2b226f9184"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("d1ac4be8-76f0-4416-ad65-b5b81074cc72"),
+                    ID: unifiedgosdk.Pointer("2544dda8-67ea-4ed7-bb51-f0b239cfc84a"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -58,7 +58,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T17:17:54.495Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T17:27:56.313Z"),
         },
         ConnectionID: "<id>",
     })
@@ -66,7 +66,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTransaction != nil {
-        // handle response
+        switch res.AccountingTransaction.Mapped.Type {
+            case shared.AccountingTransactionMappedTypeMapOfAny:
+                // res.AccountingTransaction.Mapped.MapOfAny is populated
+            case shared.AccountingTransactionMappedTypeStr:
+                // res.AccountingTransaction.Mapped.Str is populated
+            case shared.AccountingTransactionMappedTypeNumber:
+                // res.AccountingTransaction.Mapped.Number is populated
+            case shared.AccountingTransactionMappedTypeBoolean:
+                // res.AccountingTransaction.Mapped.Boolean is populated
+            case shared.AccountingTransactionMappedTypeArrayOfAccountingTransaction5:
+                // res.AccountingTransaction.Mapped.ArrayOfAccountingTransaction5 is populated
+        }
+
     }
 }
 ```
@@ -104,6 +116,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -121,7 +134,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTransaction != nil {
-        // handle response
+        switch res.AccountingTransaction.Mapped.Type {
+            case shared.AccountingTransactionMappedTypeMapOfAny:
+                // res.AccountingTransaction.Mapped.MapOfAny is populated
+            case shared.AccountingTransactionMappedTypeStr:
+                // res.AccountingTransaction.Mapped.Str is populated
+            case shared.AccountingTransactionMappedTypeNumber:
+                // res.AccountingTransaction.Mapped.Number is populated
+            case shared.AccountingTransactionMappedTypeBoolean:
+                // res.AccountingTransaction.Mapped.Boolean is populated
+            case shared.AccountingTransactionMappedTypeArrayOfAccountingTransaction5:
+                // res.AccountingTransaction.Mapped.ArrayOfAccountingTransaction5 is populated
+        }
+
     }
 }
 ```
@@ -227,12 +252,12 @@ func main() {
     res, err := s.Transaction.PatchAccountingTransaction(ctx, operations.PatchAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("6ddd21fe-e862-4c67-94e4-69575315faac"),
+            ID: unifiedgosdk.Pointer("785751d7-de33-44bd-9c28-8b80329604e9"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("c7408ab7-fb34-40d1-95f8-13112add8258"),
+                    ID: unifiedgosdk.Pointer("d090e3ac-e467-4bb9-8444-782543a60f93"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -245,7 +270,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T17:17:54.495Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T17:27:56.313Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -254,7 +279,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTransaction != nil {
-        // handle response
+        switch res.AccountingTransaction.Mapped.Type {
+            case shared.AccountingTransactionMappedTypeMapOfAny:
+                // res.AccountingTransaction.Mapped.MapOfAny is populated
+            case shared.AccountingTransactionMappedTypeStr:
+                // res.AccountingTransaction.Mapped.Str is populated
+            case shared.AccountingTransactionMappedTypeNumber:
+                // res.AccountingTransaction.Mapped.Number is populated
+            case shared.AccountingTransactionMappedTypeBoolean:
+                // res.AccountingTransaction.Mapped.Boolean is populated
+            case shared.AccountingTransactionMappedTypeArrayOfAccountingTransaction5:
+                // res.AccountingTransaction.Mapped.ArrayOfAccountingTransaction5 is populated
+        }
+
     }
 }
 ```
@@ -361,12 +398,12 @@ func main() {
     res, err := s.Transaction.UpdateAccountingTransaction(ctx, operations.UpdateAccountingTransactionRequest{
         AccountingTransaction: shared.AccountingTransaction{
             CreatedAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            ID: unifiedgosdk.Pointer("6ddd21fe-e862-4c67-94e4-69575315faac"),
+            ID: unifiedgosdk.Pointer("785751d7-de33-44bd-9c28-8b80329604e9"),
             Lineitems: []shared.AccountingTransactionLineItem{
                 shared.AccountingTransactionLineItem{
                     CategoryIds: []string{},
                     Description: unifiedgosdk.Pointer("The Wilma Car is the latest in a series of beneficial products from Fritsch Group"),
-                    ID: unifiedgosdk.Pointer("c7408ab7-fb34-40d1-95f8-13112add8258"),
+                    ID: unifiedgosdk.Pointer("d090e3ac-e467-4bb9-8444-782543a60f93"),
                     Name: unifiedgosdk.Pointer("Table"),
                     TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
                     UnitAmount: unifiedgosdk.Pointer[float64](536.0),
@@ -379,7 +416,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](10184.0),
             TransactionAt: types.MustNewTimeFromString("2019-09-25T11:40:42.574Z"),
-            UpdatedAt: types.MustNewTimeFromString("2019-10-14T17:17:54.495Z"),
+            UpdatedAt: types.MustNewTimeFromString("2019-10-14T17:27:56.313Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -388,7 +425,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTransaction != nil {
-        // handle response
+        switch res.AccountingTransaction.Mapped.Type {
+            case shared.AccountingTransactionMappedTypeMapOfAny:
+                // res.AccountingTransaction.Mapped.MapOfAny is populated
+            case shared.AccountingTransactionMappedTypeStr:
+                // res.AccountingTransaction.Mapped.Str is populated
+            case shared.AccountingTransactionMappedTypeNumber:
+                // res.AccountingTransaction.Mapped.Number is populated
+            case shared.AccountingTransactionMappedTypeBoolean:
+                // res.AccountingTransaction.Mapped.Boolean is populated
+            case shared.AccountingTransactionMappedTypeArrayOfAccountingTransaction5:
+                // res.AccountingTransaction.Mapped.ArrayOfAccountingTransaction5 is populated
+        }
+
     }
 }
 ```

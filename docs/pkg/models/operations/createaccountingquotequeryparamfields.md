@@ -49,3 +49,4 @@ value := operations.CreateAccountingQuoteQueryParamFieldsID
 | `CreateAccountingQuoteQueryParamFieldsOrganizationID`  | organization_id                                        |
 | `CreateAccountingQuoteQueryParamFieldsMetadata`        | metadata                                               |
 | `CreateAccountingQuoteQueryParamFieldsRaw`             | raw                                                    |
+| `CreateAccountingQuoteQueryParamFieldsMapped`          | mapped                                                 |

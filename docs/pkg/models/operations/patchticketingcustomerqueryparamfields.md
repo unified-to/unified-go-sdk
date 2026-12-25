@@ -24,4 +24,5 @@ value := operations.PatchTicketingCustomerQueryParamFieldsID
 | `PatchTicketingCustomerQueryParamFieldsTags`             | tags                                                     |
 | `PatchTicketingCustomerQueryParamFieldsMetadata`         | metadata                                                 |
 | `PatchTicketingCustomerQueryParamFieldsRaw`              | raw                                                      |
+| `PatchTicketingCustomerQueryParamFieldsMapped`           | mapped                                                   |
 | `PatchTicketingCustomerQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                                     |

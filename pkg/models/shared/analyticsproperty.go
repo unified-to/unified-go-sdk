@@ -3,18 +3,290 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type AnalyticsProperty1 struct {
+}
+
+func (a AnalyticsProperty1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AnalyticsProperty1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-analyticsproperty1
+// #endregion class-body-analyticsproperty1
+
+type AnalyticsProperty5Type string
+
+const (
+	AnalyticsProperty5TypeAnalyticsProperty1 AnalyticsProperty5Type = "AnalyticsProperty_1"
+	AnalyticsProperty5TypeStr                AnalyticsProperty5Type = "str"
+	AnalyticsProperty5TypeNumber             AnalyticsProperty5Type = "number"
+	AnalyticsProperty5TypeBoolean            AnalyticsProperty5Type = "boolean"
+)
+
+type AnalyticsProperty5 struct {
+	AnalyticsProperty1 *AnalyticsProperty1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type AnalyticsProperty5Type
+}
+
+func CreateAnalyticsProperty5AnalyticsProperty1(analyticsProperty1 AnalyticsProperty1) AnalyticsProperty5 {
+	typ := AnalyticsProperty5TypeAnalyticsProperty1
+
+	return AnalyticsProperty5{
+		AnalyticsProperty1: &analyticsProperty1,
+		Type:               typ,
+	}
+}
+
+func CreateAnalyticsProperty5Str(str string) AnalyticsProperty5 {
+	typ := AnalyticsProperty5TypeStr
+
+	return AnalyticsProperty5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsProperty5Number(number float64) AnalyticsProperty5 {
+	typ := AnalyticsProperty5TypeNumber
+
+	return AnalyticsProperty5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsProperty5Boolean(boolean bool) AnalyticsProperty5 {
+	typ := AnalyticsProperty5TypeBoolean
+
+	return AnalyticsProperty5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AnalyticsProperty5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsProperty5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var analyticsProperty1 AnalyticsProperty1 = AnalyticsProperty1{}
+	if err := utils.UnmarshalJSON(data, &analyticsProperty1, "", true, nil); err == nil {
+		u.AnalyticsProperty1 = &analyticsProperty1
+		u.Type = AnalyticsProperty5TypeAnalyticsProperty1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsProperty5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsProperty5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsProperty5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsProperty5", string(data))
+}
+
+func (u AnalyticsProperty5) MarshalJSON() ([]byte, error) {
+	if u.AnalyticsProperty1 != nil {
+		return utils.MarshalJSON(u.AnalyticsProperty1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsProperty5: all fields are null")
+}
+
+type AnalyticsPropertyMappedType string
+
+const (
+	AnalyticsPropertyMappedTypeMapOfAny                  AnalyticsPropertyMappedType = "mapOfAny"
+	AnalyticsPropertyMappedTypeStr                       AnalyticsPropertyMappedType = "str"
+	AnalyticsPropertyMappedTypeNumber                    AnalyticsPropertyMappedType = "number"
+	AnalyticsPropertyMappedTypeBoolean                   AnalyticsPropertyMappedType = "boolean"
+	AnalyticsPropertyMappedTypeArrayOfAnalyticsProperty5 AnalyticsPropertyMappedType = "arrayOfAnalyticsProperty5"
+)
+
+// AnalyticsPropertyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AnalyticsPropertyMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfAnalyticsProperty5 []AnalyticsProperty5 `queryParam:"inline" union:"member"`
+
+	Type AnalyticsPropertyMappedType
+}
+
+func CreateAnalyticsPropertyMappedMapOfAny(mapOfAny map[string]any) AnalyticsPropertyMapped {
+	typ := AnalyticsPropertyMappedTypeMapOfAny
+
+	return AnalyticsPropertyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAnalyticsPropertyMappedStr(str string) AnalyticsPropertyMapped {
+	typ := AnalyticsPropertyMappedTypeStr
+
+	return AnalyticsPropertyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsPropertyMappedNumber(number float64) AnalyticsPropertyMapped {
+	typ := AnalyticsPropertyMappedTypeNumber
+
+	return AnalyticsPropertyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsPropertyMappedBoolean(boolean bool) AnalyticsPropertyMapped {
+	typ := AnalyticsPropertyMappedTypeBoolean
+
+	return AnalyticsPropertyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAnalyticsPropertyMappedArrayOfAnalyticsProperty5(arrayOfAnalyticsProperty5 []AnalyticsProperty5) AnalyticsPropertyMapped {
+	typ := AnalyticsPropertyMappedTypeArrayOfAnalyticsProperty5
+
+	return AnalyticsPropertyMapped{
+		ArrayOfAnalyticsProperty5: arrayOfAnalyticsProperty5,
+		Type:                      typ,
+	}
+}
+
+func (u *AnalyticsPropertyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsPropertyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AnalyticsPropertyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsPropertyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsPropertyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsPropertyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAnalyticsProperty5 []AnalyticsProperty5 = []AnalyticsProperty5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAnalyticsProperty5, "", true, nil); err == nil {
+		u.ArrayOfAnalyticsProperty5 = arrayOfAnalyticsProperty5
+		u.Type = AnalyticsPropertyMappedTypeArrayOfAnalyticsProperty5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsPropertyMapped", string(data))
+}
+
+func (u AnalyticsPropertyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAnalyticsProperty5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAnalyticsProperty5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsPropertyMapped: all fields are null")
+}
+
 type AnalyticsProperty struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time          `json:"created_at,omitempty"`
-	Currency  *string             `json:"currency,omitempty"`
-	ID        *string             `json:"id,omitempty"`
-	Industry  *string             `json:"industry,omitempty"`
-	Metadata  []AnalyticsMetadata `json:"metadata,omitempty"`
-	Name      *string             `json:"name,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	Currency  *string    `json:"currency,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	Industry  *string    `json:"industry,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AnalyticsPropertyMapped `json:"mapped,omitempty"`
+	Metadata []AnalyticsMetadata      `json:"metadata,omitempty"`
+	Name     *string                  `json:"name,omitempty"`
 	// points to AnalyticsProperty
 	ParentID *string        `json:"parent_id,omitempty"`
 	Raw      map[string]any `json:"raw,omitempty"`
@@ -60,6 +332,13 @@ func (a *AnalyticsProperty) GetIndustry() *string {
 		return nil
 	}
 	return a.Industry
+}
+
+func (a *AnalyticsProperty) GetMapped() *AnalyticsPropertyMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AnalyticsProperty) GetMetadata() []AnalyticsMetadata {

@@ -40,3 +40,4 @@ value := operations.PatchCommerceReviewQueryParamFieldsID
 | `PatchCommerceReviewQueryParamFieldsMetadata`         | metadata                                              |
 | `PatchCommerceReviewQueryParamFieldsURL`              | url                                                   |
 | `PatchCommerceReviewQueryParamFieldsRaw`              | raw                                                   |
+| `PatchCommerceReviewQueryParamFieldsMapped`           | mapped                                                |

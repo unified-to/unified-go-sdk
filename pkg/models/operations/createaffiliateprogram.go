@@ -28,6 +28,7 @@ const (
 	CreateAffiliateProgramQueryParamFieldsMetrics        CreateAffiliateProgramQueryParamFields = "metrics"
 	CreateAffiliateProgramQueryParamFieldsMetadata       CreateAffiliateProgramQueryParamFields = "metadata"
 	CreateAffiliateProgramQueryParamFieldsRaw            CreateAffiliateProgramQueryParamFields = "raw"
+	CreateAffiliateProgramQueryParamFieldsMapped         CreateAffiliateProgramQueryParamFields = "mapped"
 )
 
 func (e CreateAffiliateProgramQueryParamFields) ToPointer() *CreateAffiliateProgramQueryParamFields {
@@ -53,6 +54,7 @@ func CreateAffiliateProgramQueryParamFieldsValues() []CreateAffiliateProgramQuer
 		CreateAffiliateProgramQueryParamFieldsMetrics,
 		CreateAffiliateProgramQueryParamFieldsMetadata,
 		CreateAffiliateProgramQueryParamFieldsRaw,
+		CreateAffiliateProgramQueryParamFieldsMapped,
 	}
 }
 func (e *CreateAffiliateProgramQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *CreateAffiliateProgramQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateAffiliateProgramQueryParamFields(v)
 		return nil
 	default:

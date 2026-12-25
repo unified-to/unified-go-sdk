@@ -27,6 +27,7 @@ const (
 	GetMartechCampaignQueryParamFieldsSendAt       GetMartechCampaignQueryParamFields = "send_at"
 	GetMartechCampaignQueryParamFieldsMetadata     GetMartechCampaignQueryParamFields = "metadata"
 	GetMartechCampaignQueryParamFieldsRaw          GetMartechCampaignQueryParamFields = "raw"
+	GetMartechCampaignQueryParamFieldsMapped       GetMartechCampaignQueryParamFields = "mapped"
 )
 
 func (e GetMartechCampaignQueryParamFields) ToPointer() *GetMartechCampaignQueryParamFields {
@@ -51,6 +52,7 @@ func GetMartechCampaignQueryParamFieldsValues() []GetMartechCampaignQueryParamFi
 		GetMartechCampaignQueryParamFieldsSendAt,
 		GetMartechCampaignQueryParamFieldsMetadata,
 		GetMartechCampaignQueryParamFieldsRaw,
+		GetMartechCampaignQueryParamFieldsMapped,
 	}
 }
 func (e *GetMartechCampaignQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *GetMartechCampaignQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetMartechCampaignQueryParamFields(v)
 		return nil
 	default:

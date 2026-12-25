@@ -38,3 +38,4 @@ value := operations.GetClubsGroupQueryParamFieldsID
 | `GetClubsGroupQueryParamFieldsActivityTypes`    | activity_types                                  |
 | `GetClubsGroupQueryParamFieldsMetadata`         | metadata                                        |
 | `GetClubsGroupQueryParamFieldsRaw`              | raw                                             |
+| `GetClubsGroupQueryParamFieldsMapped`           | mapped                                          |

@@ -27,3 +27,4 @@ value := operations.CreateAccountingCategoryQueryParamFieldsID
 | `CreateAccountingCategoryQueryParamFieldsOrganizationID` | organization_id                                          |
 | `CreateAccountingCategoryQueryParamFieldsMetadata`       | metadata                                                 |
 | `CreateAccountingCategoryQueryParamFieldsRaw`            | raw                                                      |
+| `CreateAccountingCategoryQueryParamFieldsMapped`         | mapped                                                   |

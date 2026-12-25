@@ -40,13 +40,13 @@ func main() {
     res, err := s.Snapshot.CreateComputeSnapshot(ctx, operations.CreateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("31a8f551-5da1-4b5f-893f-c7b6f6f2335c"),
+            ID: unifiedgosdk.Pointer("c310bbd8-58a1-44cd-a832-e3f12dab858b"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T19:22:30.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.372Z"),
         },
         ConnectionID: "<id>",
     })
@@ -54,7 +54,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```
@@ -92,6 +104,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -109,7 +122,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```
@@ -215,13 +240,13 @@ func main() {
     res, err := s.Snapshot.PatchComputeSnapshot(ctx, operations.PatchComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("4ab69205-8496-450d-af30-3a25f725f1e9"),
+            ID: unifiedgosdk.Pointer("c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T19:22:30.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -230,7 +255,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```
@@ -337,13 +374,13 @@ func main() {
     res, err := s.Snapshot.UpdateComputeSnapshot(ctx, operations.UpdateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("4ab69205-8496-450d-af30-3a25f725f1e9"),
+            ID: unifiedgosdk.Pointer("c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T19:22:30.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -352,7 +389,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```

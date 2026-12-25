@@ -41,11 +41,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("66cac7ff-0a23-4619-9d38-e640310c3083"),
+            ID: unifiedgosdk.Pointer("87359d8d-222e-46ca-bdaf-02e3c1d01f4d"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:50:10.180Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-19T16:09:38.089Z"),
         },
         ConnectionID: "<id>",
     })
@@ -53,7 +53,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```
@@ -91,6 +103,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -108,7 +121,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```
@@ -215,11 +240,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("d3bb4e10-950c-4924-abdd-0f0fac6f3cbc"),
+            ID: unifiedgosdk.Pointer("cd70c627-e06e-4cde-b6fd-5c02853cc4e7"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:50:10.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-19T16:09:38.093Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -228,7 +253,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```
@@ -336,11 +373,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("d3bb4e10-950c-4924-abdd-0f0fac6f3cbc"),
+            ID: unifiedgosdk.Pointer("cd70c627-e06e-4cde-b6fd-5c02853cc4e7"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:50:10.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-19T16:09:38.093Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -349,7 +386,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```

@@ -37,3 +37,4 @@ value := operations.GetAnalyticsVisitorQueryParamFieldsID
 | `GetAnalyticsVisitorQueryParamFieldsTotalEvents`    | total_events                                        |
 | `GetAnalyticsVisitorQueryParamFieldsMetadata`       | metadata                                            |
 | `GetAnalyticsVisitorQueryParamFieldsRaw`            | raw                                                 |
+| `GetAnalyticsVisitorQueryParamFieldsMapped`         | mapped                                              |

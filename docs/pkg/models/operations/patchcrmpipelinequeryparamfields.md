@@ -25,3 +25,4 @@ value := operations.PatchCrmPipelineQueryParamFieldsID
 | `PatchCrmPipelineQueryParamFieldsStages`          | stages                                            |
 | `PatchCrmPipelineQueryParamFieldsMetadata`        | metadata                                          |
 | `PatchCrmPipelineQueryParamFieldsRaw`             | raw                                               |
+| `PatchCrmPipelineQueryParamFieldsMapped`          | mapped                                            |

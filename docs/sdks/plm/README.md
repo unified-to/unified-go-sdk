@@ -59,11 +59,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("d6c0132d-3f5c-47ef-b6a7-3e93b7c96672"),
+            ID: unifiedgosdk.Pointer("276834ed-0b5e-4910-a729-5f6d232cd9eb"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-29T00:55:14.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-29T06:08:21.369Z"),
         },
         ConnectionID: "<id>",
     })
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```
@@ -125,14 +137,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("114f16b1-9dff-45c7-bba4-7de36e6fe514"),
+            ID: unifiedgosdk.Pointer("ada680f3-108d-4a80-a52f-985d46176c12"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-05T09:27:26.477Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-06T07:53:31.485Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -141,7 +153,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmChange != nil {
-        // handle response
+        switch res.PlmChange.Mapped.Type {
+            case shared.PlmChangeMappedTypeMapOfAny:
+                // res.PlmChange.Mapped.MapOfAny is populated
+            case shared.PlmChangeMappedTypeStr:
+                // res.PlmChange.Mapped.Str is populated
+            case shared.PlmChangeMappedTypeNumber:
+                // res.PlmChange.Mapped.Number is populated
+            case shared.PlmChangeMappedTypeBoolean:
+                // res.PlmChange.Mapped.Boolean is populated
+            case shared.PlmChangeMappedTypeArrayOfPlmChange5:
+                // res.PlmChange.Mapped.ArrayOfPlmChange5 is populated
+        }
+
     }
 }
 ```
@@ -194,9 +218,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("dc0a9a02-4f6e-46b5-9803-7f799e8a6189"),
+            ID: unifiedgosdk.Pointer("57fd9046-9622-49e7-8f09-f637c16e858c"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("57912169-a06d-4d22-b5d5-fb8d5d2d51f1"),
+            MasterIdentifier: unifiedgosdk.Pointer("dc11204f-d315-4dc0-898c-040f1ec89f09"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -204,7 +228,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-16T21:39:24.991Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-17T19:57:57.885Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -213,7 +237,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -268,10 +304,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("4dffe0c2-79f1-4904-bc3a-59e313a94b0c"),
+            ID: unifiedgosdk.Pointer("53cfb85d-2dfe-4abd-abc8-518209fceeab"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("1274e2e4-8473-4bd9-94f6-286a47aab1e4"),
+            MasterIdentifier: unifiedgosdk.Pointer("cfe9e90b-a410-4d46-af0d-b63cd6969dca"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -281,7 +317,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-22T22:54:26.452Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-23T04:58:00.263Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -290,7 +326,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```
@@ -328,6 +376,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -345,7 +394,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```
@@ -383,6 +444,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -400,7 +462,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmCategory != nil {
-        // handle response
+        switch res.PlmCategory.Mapped.Type {
+            case shared.PlmCategoryMappedTypeMapOfAny:
+                // res.PlmCategory.Mapped.MapOfAny is populated
+            case shared.PlmCategoryMappedTypeStr:
+                // res.PlmCategory.Mapped.Str is populated
+            case shared.PlmCategoryMappedTypeNumber:
+                // res.PlmCategory.Mapped.Number is populated
+            case shared.PlmCategoryMappedTypeBoolean:
+                // res.PlmCategory.Mapped.Boolean is populated
+            case shared.PlmCategoryMappedTypeArrayOfPlmCategory5:
+                // res.PlmCategory.Mapped.ArrayOfPlmCategory5 is populated
+        }
+
     }
 }
 ```
@@ -438,6 +512,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -455,7 +530,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmChange != nil {
-        // handle response
+        switch res.PlmChange.Mapped.Type {
+            case shared.PlmChangeMappedTypeMapOfAny:
+                // res.PlmChange.Mapped.MapOfAny is populated
+            case shared.PlmChangeMappedTypeStr:
+                // res.PlmChange.Mapped.Str is populated
+            case shared.PlmChangeMappedTypeNumber:
+                // res.PlmChange.Mapped.Number is populated
+            case shared.PlmChangeMappedTypeBoolean:
+                // res.PlmChange.Mapped.Boolean is populated
+            case shared.PlmChangeMappedTypeArrayOfPlmChange5:
+                // res.PlmChange.Mapped.ArrayOfPlmChange5 is populated
+        }
+
     }
 }
 ```
@@ -493,6 +580,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -510,7 +598,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -548,6 +648,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -565,7 +666,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```
@@ -888,11 +1001,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("a46e19c6-f060-4a76-acae-cf09c2fec115"),
+            ID: unifiedgosdk.Pointer("e6dcc9f0-3cd7-4344-a032-196111e5d277"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-29T00:55:14.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-29T06:08:21.370Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -901,7 +1014,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```
@@ -955,14 +1080,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("703eb77f-70ae-4c75-8038-14711abf20a9"),
+            ID: unifiedgosdk.Pointer("3ef3ef76-2e4d-4e6c-889d-84d27dc1fb62"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-05T09:27:26.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-06T07:53:31.494Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -972,7 +1097,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmChange != nil {
-        // handle response
+        switch res.PlmChange.Mapped.Type {
+            case shared.PlmChangeMappedTypeMapOfAny:
+                // res.PlmChange.Mapped.MapOfAny is populated
+            case shared.PlmChangeMappedTypeStr:
+                // res.PlmChange.Mapped.Str is populated
+            case shared.PlmChangeMappedTypeNumber:
+                // res.PlmChange.Mapped.Number is populated
+            case shared.PlmChangeMappedTypeBoolean:
+                // res.PlmChange.Mapped.Boolean is populated
+            case shared.PlmChangeMappedTypeArrayOfPlmChange5:
+                // res.PlmChange.Mapped.ArrayOfPlmChange5 is populated
+        }
+
     }
 }
 ```
@@ -1025,9 +1162,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("9702018e-5754-4220-b425-1d3b180d4721"),
+            ID: unifiedgosdk.Pointer("1c53881f-4ba0-4335-96fe-3aac6f6a4967"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("0d290886-f31c-4c47-aa84-e54ade40a4ba"),
+            MasterIdentifier: unifiedgosdk.Pointer("fee082e2-fa78-4138-a2fd-a58e246987b3"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1035,7 +1172,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-16T21:39:24.997Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-17T19:57:57.892Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1045,7 +1182,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1100,10 +1249,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("52858f44-44f3-45b2-bbfa-3cf0611928e9"),
+            ID: unifiedgosdk.Pointer("da39f66f-abeb-4290-9f44-8cfbd5fe52a4"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("7ecfa9a6-c8de-4fde-a680-bcfdbb5827dc"),
+            MasterIdentifier: unifiedgosdk.Pointer("7cc6a902-fc66-4b9a-bd4b-93b4c90ba45a"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -1113,7 +1262,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-22T22:54:26.453Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-23T04:58:00.265Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -1123,7 +1272,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```
@@ -1286,11 +1447,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("a46e19c6-f060-4a76-acae-cf09c2fec115"),
+            ID: unifiedgosdk.Pointer("e6dcc9f0-3cd7-4344-a032-196111e5d277"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-29T00:55:14.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-29T06:08:21.370Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1299,7 +1460,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```
@@ -1353,14 +1526,14 @@ func main() {
             AffectedItems: []shared.PlmAffectedItem{},
             CreatedAt: types.MustNewTimeFromString("2021-08-02T05:58:32.287Z"),
             Description: unifiedgosdk.Pointer("Adipiscor callide caelestis vigilo."),
-            ID: unifiedgosdk.Pointer("703eb77f-70ae-4c75-8038-14711abf20a9"),
+            ID: unifiedgosdk.Pointer("3ef3ef76-2e4d-4e6c-889d-84d27dc1fb62"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Update planula"),
             Number: unifiedgosdk.Pointer("ECO-6591"),
             Priority: unifiedgosdk.Pointer("Medium"),
             Status: shared.PlmChangeStatusInReview.ToPointer(),
             Type: shared.PlmChangeTypeOrder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-05T09:27:26.482Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-06T07:53:31.494Z"),
             URL: unifiedgosdk.Pointer("https://candid-integer.org/"),
         },
         ConnectionID: "<id>",
@@ -1370,7 +1543,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmChange != nil {
-        // handle response
+        switch res.PlmChange.Mapped.Type {
+            case shared.PlmChangeMappedTypeMapOfAny:
+                // res.PlmChange.Mapped.MapOfAny is populated
+            case shared.PlmChangeMappedTypeStr:
+                // res.PlmChange.Mapped.Str is populated
+            case shared.PlmChangeMappedTypeNumber:
+                // res.PlmChange.Mapped.Number is populated
+            case shared.PlmChangeMappedTypeBoolean:
+                // res.PlmChange.Mapped.Boolean is populated
+            case shared.PlmChangeMappedTypeArrayOfPlmChange5:
+                // res.PlmChange.Mapped.ArrayOfPlmChange5 is populated
+        }
+
     }
 }
 ```
@@ -1423,9 +1608,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("9702018e-5754-4220-b425-1d3b180d4721"),
+            ID: unifiedgosdk.Pointer("1c53881f-4ba0-4335-96fe-3aac6f6a4967"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("0d290886-f31c-4c47-aa84-e54ade40a4ba"),
+            MasterIdentifier: unifiedgosdk.Pointer("fee082e2-fa78-4138-a2fd-a58e246987b3"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1433,7 +1618,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-16T21:39:24.997Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-17T19:57:57.892Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1443,7 +1628,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1498,10 +1695,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("52858f44-44f3-45b2-bbfa-3cf0611928e9"),
+            ID: unifiedgosdk.Pointer("da39f66f-abeb-4290-9f44-8cfbd5fe52a4"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("7ecfa9a6-c8de-4fde-a680-bcfdbb5827dc"),
+            MasterIdentifier: unifiedgosdk.Pointer("7cc6a902-fc66-4b9a-bd4b-93b4c90ba45a"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -1511,7 +1708,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-22T22:54:26.453Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-23T04:58:00.265Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -1521,7 +1718,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```

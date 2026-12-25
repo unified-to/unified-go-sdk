@@ -25,3 +25,4 @@ value := operations.UpdateComputeEnvvarQueryParamFieldsID
 | `UpdateComputeEnvvarQueryParamFieldsIsSecret`     | is_secret                                         |
 | `UpdateComputeEnvvarQueryParamFieldsMetadata`     | metadata                                          |
 | `UpdateComputeEnvvarQueryParamFieldsRaw`          | raw                                               |
+| `UpdateComputeEnvvarQueryParamFieldsMapped`       | mapped                                            |

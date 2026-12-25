@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingCreditmemo1 struct {
+}
+
+func (a AccountingCreditmemo1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingCreditmemo1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingcreditmemo1
+// #endregion class-body-accountingcreditmemo1
+
+type AccountingCreditmemo5Type string
+
+const (
+	AccountingCreditmemo5TypeAccountingCreditmemo1 AccountingCreditmemo5Type = "AccountingCreditmemo_1"
+	AccountingCreditmemo5TypeStr                   AccountingCreditmemo5Type = "str"
+	AccountingCreditmemo5TypeNumber                AccountingCreditmemo5Type = "number"
+	AccountingCreditmemo5TypeBoolean               AccountingCreditmemo5Type = "boolean"
+)
+
+type AccountingCreditmemo5 struct {
+	AccountingCreditmemo1 *AccountingCreditmemo1 `queryParam:"inline" union:"member"`
+	Str                   *string                `queryParam:"inline" union:"member"`
+	Number                *float64               `queryParam:"inline" union:"member"`
+	Boolean               *bool                  `queryParam:"inline" union:"member"`
+
+	Type AccountingCreditmemo5Type
+}
+
+func CreateAccountingCreditmemo5AccountingCreditmemo1(accountingCreditmemo1 AccountingCreditmemo1) AccountingCreditmemo5 {
+	typ := AccountingCreditmemo5TypeAccountingCreditmemo1
+
+	return AccountingCreditmemo5{
+		AccountingCreditmemo1: &accountingCreditmemo1,
+		Type:                  typ,
+	}
+}
+
+func CreateAccountingCreditmemo5Str(str string) AccountingCreditmemo5 {
+	typ := AccountingCreditmemo5TypeStr
+
+	return AccountingCreditmemo5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingCreditmemo5Number(number float64) AccountingCreditmemo5 {
+	typ := AccountingCreditmemo5TypeNumber
+
+	return AccountingCreditmemo5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingCreditmemo5Boolean(boolean bool) AccountingCreditmemo5 {
+	typ := AccountingCreditmemo5TypeBoolean
+
+	return AccountingCreditmemo5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingCreditmemo5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingCreditmemo5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingCreditmemo1 AccountingCreditmemo1 = AccountingCreditmemo1{}
+	if err := utils.UnmarshalJSON(data, &accountingCreditmemo1, "", true, nil); err == nil {
+		u.AccountingCreditmemo1 = &accountingCreditmemo1
+		u.Type = AccountingCreditmemo5TypeAccountingCreditmemo1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingCreditmemo5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingCreditmemo5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingCreditmemo5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingCreditmemo5", string(data))
+}
+
+func (u AccountingCreditmemo5) MarshalJSON() ([]byte, error) {
+	if u.AccountingCreditmemo1 != nil {
+		return utils.MarshalJSON(u.AccountingCreditmemo1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingCreditmemo5: all fields are null")
+}
+
+type AccountingCreditmemoMappedType string
+
+const (
+	AccountingCreditmemoMappedTypeMapOfAny                     AccountingCreditmemoMappedType = "mapOfAny"
+	AccountingCreditmemoMappedTypeStr                          AccountingCreditmemoMappedType = "str"
+	AccountingCreditmemoMappedTypeNumber                       AccountingCreditmemoMappedType = "number"
+	AccountingCreditmemoMappedTypeBoolean                      AccountingCreditmemoMappedType = "boolean"
+	AccountingCreditmemoMappedTypeArrayOfAccountingCreditmemo5 AccountingCreditmemoMappedType = "arrayOfAccountingCreditmemo5"
+)
+
+// AccountingCreditmemoMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingCreditmemoMapped struct {
+	MapOfAny                     map[string]any          `queryParam:"inline" union:"member"`
+	Str                          *string                 `queryParam:"inline" union:"member"`
+	Number                       *float64                `queryParam:"inline" union:"member"`
+	Boolean                      *bool                   `queryParam:"inline" union:"member"`
+	ArrayOfAccountingCreditmemo5 []AccountingCreditmemo5 `queryParam:"inline" union:"member"`
+
+	Type AccountingCreditmemoMappedType
+}
+
+func CreateAccountingCreditmemoMappedMapOfAny(mapOfAny map[string]any) AccountingCreditmemoMapped {
+	typ := AccountingCreditmemoMappedTypeMapOfAny
+
+	return AccountingCreditmemoMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingCreditmemoMappedStr(str string) AccountingCreditmemoMapped {
+	typ := AccountingCreditmemoMappedTypeStr
+
+	return AccountingCreditmemoMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingCreditmemoMappedNumber(number float64) AccountingCreditmemoMapped {
+	typ := AccountingCreditmemoMappedTypeNumber
+
+	return AccountingCreditmemoMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingCreditmemoMappedBoolean(boolean bool) AccountingCreditmemoMapped {
+	typ := AccountingCreditmemoMappedTypeBoolean
+
+	return AccountingCreditmemoMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingCreditmemoMappedArrayOfAccountingCreditmemo5(arrayOfAccountingCreditmemo5 []AccountingCreditmemo5) AccountingCreditmemoMapped {
+	typ := AccountingCreditmemoMappedTypeArrayOfAccountingCreditmemo5
+
+	return AccountingCreditmemoMapped{
+		ArrayOfAccountingCreditmemo5: arrayOfAccountingCreditmemo5,
+		Type:                         typ,
+	}
+}
+
+func (u *AccountingCreditmemoMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingCreditmemoMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingCreditmemoMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingCreditmemoMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingCreditmemoMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingCreditmemoMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingCreditmemo5 []AccountingCreditmemo5 = []AccountingCreditmemo5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingCreditmemo5, "", true, nil); err == nil {
+		u.ArrayOfAccountingCreditmemo5 = arrayOfAccountingCreditmemo5
+		u.Type = AccountingCreditmemoMappedTypeArrayOfAccountingCreditmemo5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingCreditmemoMapped", string(data))
+}
+
+func (u AccountingCreditmemoMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingCreditmemo5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingCreditmemo5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingCreditmemoMapped: all fields are null")
+}
 
 // AccountingCreditmemoPaymentCollectionMethod - When set to charging_automatically, an automated attempt will occur to pay this invoice using the default payment source attached to the contactcustomer. When set to send_invoice, an will email will be sent with this invoice to the contact/customer with payment instructions.
 type AccountingCreditmemoPaymentCollectionMethod string
@@ -108,12 +378,14 @@ type AccountingCreditmemo struct {
 	// (reference to AccountingInvoice)
 	InvoiceID *string `json:"invoice_id,omitempty"`
 	// Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	IssuedAt       *time.Time           `json:"issued_at,omitempty"`
-	Lineitems      []AccountingLineitem `json:"lineitems,omitempty"`
-	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
-	Notes          *string              `json:"notes,omitempty"`
-	OrganizationID *string              `json:"organization_id,omitempty"`
-	PaidAmount     *float64             `json:"paid_amount,omitempty"`
+	IssuedAt  *time.Time           `json:"issued_at,omitempty"`
+	Lineitems []AccountingLineitem `json:"lineitems,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingCreditmemoMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata        `json:"metadata,omitempty"`
+	Notes          *string                     `json:"notes,omitempty"`
+	OrganizationID *string                     `json:"organization_id,omitempty"`
+	PaidAmount     *float64                    `json:"paid_amount,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	PaidAt *time.Time `json:"paid_at,omitempty"`
 	// When set to charging_automatically, an automated attempt will occur to pay this invoice using the default payment source attached to the contactcustomer. When set to send_invoice, an will email will be sent with this invoice to the contact/customer with payment instructions.
@@ -260,6 +532,13 @@ func (a *AccountingCreditmemo) GetLineitems() []AccountingLineitem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingCreditmemo) GetMapped() *AccountingCreditmemoMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingCreditmemo) GetMetadata() []AccountingMetadata {

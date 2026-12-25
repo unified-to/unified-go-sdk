@@ -24,3 +24,4 @@ value := operations.CreateDatastoreRecordQueryParamFieldsID
 | `CreateDatastoreRecordQueryParamFieldsRowNumber`  | row_number                                        |
 | `CreateDatastoreRecordQueryParamFieldsMetadata`   | metadata                                          |
 | `CreateDatastoreRecordQueryParamFieldsRaw`        | raw                                               |
+| `CreateDatastoreRecordQueryParamFieldsMapped`     | mapped                                            |

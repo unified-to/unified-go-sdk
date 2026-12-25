@@ -33,6 +33,7 @@ const (
 	PatchAccountingJournalQueryParamFieldsIsInclusiveOfTax PatchAccountingJournalQueryParamFields = "is_inclusive_of_tax"
 	PatchAccountingJournalQueryParamFieldsMetadata         PatchAccountingJournalQueryParamFields = "metadata"
 	PatchAccountingJournalQueryParamFieldsRaw              PatchAccountingJournalQueryParamFields = "raw"
+	PatchAccountingJournalQueryParamFieldsMapped           PatchAccountingJournalQueryParamFields = "mapped"
 )
 
 func (e PatchAccountingJournalQueryParamFields) ToPointer() *PatchAccountingJournalQueryParamFields {
@@ -63,6 +64,7 @@ func PatchAccountingJournalQueryParamFieldsValues() []PatchAccountingJournalQuer
 		PatchAccountingJournalQueryParamFieldsIsInclusiveOfTax,
 		PatchAccountingJournalQueryParamFieldsMetadata,
 		PatchAccountingJournalQueryParamFieldsRaw,
+		PatchAccountingJournalQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAccountingJournalQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -112,6 +114,8 @@ func (e *PatchAccountingJournalQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAccountingJournalQueryParamFields(v)
 		return nil
 	default:

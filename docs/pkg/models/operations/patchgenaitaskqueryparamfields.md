@@ -40,3 +40,4 @@ value := operations.PatchGenaiTaskQueryParamFieldsID
 | `PatchGenaiTaskQueryParamFieldsAgentID`                | agent_id                                               |
 | `PatchGenaiTaskQueryParamFieldsOrganizationID`         | organization_id                                        |
 | `PatchGenaiTaskQueryParamFieldsRaw`                    | raw                                                    |
+| `PatchGenaiTaskQueryParamFieldsMapped`                 | mapped                                                 |

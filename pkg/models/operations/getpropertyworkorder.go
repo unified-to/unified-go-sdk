@@ -33,6 +33,7 @@ const (
 	GetPropertyWorkorderQueryParamFieldsCostAmount       GetPropertyWorkorderQueryParamFields = "cost_amount"
 	GetPropertyWorkorderQueryParamFieldsMetadata         GetPropertyWorkorderQueryParamFields = "metadata"
 	GetPropertyWorkorderQueryParamFieldsRaw              GetPropertyWorkorderQueryParamFields = "raw"
+	GetPropertyWorkorderQueryParamFieldsMapped           GetPropertyWorkorderQueryParamFields = "mapped"
 )
 
 func (e GetPropertyWorkorderQueryParamFields) ToPointer() *GetPropertyWorkorderQueryParamFields {
@@ -63,6 +64,7 @@ func GetPropertyWorkorderQueryParamFieldsValues() []GetPropertyWorkorderQueryPar
 		GetPropertyWorkorderQueryParamFieldsCostAmount,
 		GetPropertyWorkorderQueryParamFieldsMetadata,
 		GetPropertyWorkorderQueryParamFieldsRaw,
+		GetPropertyWorkorderQueryParamFieldsMapped,
 	}
 }
 func (e *GetPropertyWorkorderQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -112,6 +114,8 @@ func (e *GetPropertyWorkorderQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPropertyWorkorderQueryParamFields(v)
 		return nil
 	default:

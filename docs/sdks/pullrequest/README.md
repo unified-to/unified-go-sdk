@@ -39,9 +39,9 @@ func main() {
 
     res, err := s.Pullrequest.CreateRepoPullrequest(ctx, operations.CreateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-08T17:26:33.734Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-09T07:09:40.343Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("fa0e1780-2e7b-4e49-bd0b-4dd10b23d4f7"),
+            ID: unifiedgosdk.Pointer("09c49992-374c-480e-a073-fac96ee2ca74"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -50,7 +50,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-08T23:13:38.038Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-09T17:26:57.584Z"),
         },
         ConnectionID: "<id>",
     })
@@ -58,7 +58,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```
@@ -96,6 +108,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -113,7 +126,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```
@@ -218,9 +243,9 @@ func main() {
 
     res, err := s.Pullrequest.PatchRepoPullrequest(ctx, operations.PatchRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-08T17:26:33.736Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-09T07:09:40.346Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("ea741c16-1404-411e-99fd-2a6a40e652bc"),
+            ID: unifiedgosdk.Pointer("3a08ee4d-3f95-405d-a3c9-97a745112806"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -229,7 +254,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-08T23:13:38.041Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-09T17:26:57.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -238,7 +263,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```
@@ -344,9 +381,9 @@ func main() {
 
     res, err := s.Pullrequest.UpdateRepoPullrequest(ctx, operations.UpdateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-08T17:26:33.736Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-09T07:09:40.346Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("ea741c16-1404-411e-99fd-2a6a40e652bc"),
+            ID: unifiedgosdk.Pointer("3a08ee4d-3f95-405d-a3c9-97a745112806"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -355,7 +392,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-08T23:13:38.041Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-09T17:26:57.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -364,7 +401,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```

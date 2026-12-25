@@ -30,6 +30,7 @@ value := operations.PatchPaymentLinkQueryParamFieldsID
 | `PatchPaymentLinkQueryParamFieldsSuccessURL`      | success_url                                       |
 | `PatchPaymentLinkQueryParamFieldsMetadata`        | metadata                                          |
 | `PatchPaymentLinkQueryParamFieldsRaw`             | raw                                               |
+| `PatchPaymentLinkQueryParamFieldsMapped`          | mapped                                            |
 | `PatchPaymentLinkQueryParamFieldsContactName`     | contact_name                                      |
 | `PatchPaymentLinkQueryParamFieldsContactEmail`    | contact_email                                     |
 | `PatchPaymentLinkQueryParamFieldsContactPhone`    | contact_phone                                     |

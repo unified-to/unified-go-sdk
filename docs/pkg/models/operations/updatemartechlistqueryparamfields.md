@@ -33,3 +33,4 @@ value := operations.UpdateMartechListQueryParamFieldsID
 | `UpdateMartechListQueryParamFieldsSenderPhone`   | sender_phone                                     |
 | `UpdateMartechListQueryParamFieldsMetadata`      | metadata                                         |
 | `UpdateMartechListQueryParamFieldsRaw`           | raw                                              |
+| `UpdateMartechListQueryParamFieldsMapped`        | mapped                                           |

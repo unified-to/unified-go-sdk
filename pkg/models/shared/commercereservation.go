@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceReservation1 struct {
+}
+
+func (c CommerceReservation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceReservation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commercereservation1
+// #endregion class-body-commercereservation1
+
+type CommerceReservation5Type string
+
+const (
+	CommerceReservation5TypeCommerceReservation1 CommerceReservation5Type = "CommerceReservation_1"
+	CommerceReservation5TypeStr                  CommerceReservation5Type = "str"
+	CommerceReservation5TypeNumber               CommerceReservation5Type = "number"
+	CommerceReservation5TypeBoolean              CommerceReservation5Type = "boolean"
+)
+
+type CommerceReservation5 struct {
+	CommerceReservation1 *CommerceReservation1 `queryParam:"inline" union:"member"`
+	Str                  *string               `queryParam:"inline" union:"member"`
+	Number               *float64              `queryParam:"inline" union:"member"`
+	Boolean              *bool                 `queryParam:"inline" union:"member"`
+
+	Type CommerceReservation5Type
+}
+
+func CreateCommerceReservation5CommerceReservation1(commerceReservation1 CommerceReservation1) CommerceReservation5 {
+	typ := CommerceReservation5TypeCommerceReservation1
+
+	return CommerceReservation5{
+		CommerceReservation1: &commerceReservation1,
+		Type:                 typ,
+	}
+}
+
+func CreateCommerceReservation5Str(str string) CommerceReservation5 {
+	typ := CommerceReservation5TypeStr
+
+	return CommerceReservation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceReservation5Number(number float64) CommerceReservation5 {
+	typ := CommerceReservation5TypeNumber
+
+	return CommerceReservation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceReservation5Boolean(boolean bool) CommerceReservation5 {
+	typ := CommerceReservation5TypeBoolean
+
+	return CommerceReservation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceReservation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceReservation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceReservation1 CommerceReservation1 = CommerceReservation1{}
+	if err := utils.UnmarshalJSON(data, &commerceReservation1, "", true, nil); err == nil {
+		u.CommerceReservation1 = &commerceReservation1
+		u.Type = CommerceReservation5TypeCommerceReservation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceReservation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceReservation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceReservation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceReservation5", string(data))
+}
+
+func (u CommerceReservation5) MarshalJSON() ([]byte, error) {
+	if u.CommerceReservation1 != nil {
+		return utils.MarshalJSON(u.CommerceReservation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceReservation5: all fields are null")
+}
+
+type CommerceReservationMappedType string
+
+const (
+	CommerceReservationMappedTypeMapOfAny                    CommerceReservationMappedType = "mapOfAny"
+	CommerceReservationMappedTypeStr                         CommerceReservationMappedType = "str"
+	CommerceReservationMappedTypeNumber                      CommerceReservationMappedType = "number"
+	CommerceReservationMappedTypeBoolean                     CommerceReservationMappedType = "boolean"
+	CommerceReservationMappedTypeArrayOfCommerceReservation5 CommerceReservationMappedType = "arrayOfCommerceReservation5"
+)
+
+// CommerceReservationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceReservationMapped struct {
+	MapOfAny                    map[string]any         `queryParam:"inline" union:"member"`
+	Str                         *string                `queryParam:"inline" union:"member"`
+	Number                      *float64               `queryParam:"inline" union:"member"`
+	Boolean                     *bool                  `queryParam:"inline" union:"member"`
+	ArrayOfCommerceReservation5 []CommerceReservation5 `queryParam:"inline" union:"member"`
+
+	Type CommerceReservationMappedType
+}
+
+func CreateCommerceReservationMappedMapOfAny(mapOfAny map[string]any) CommerceReservationMapped {
+	typ := CommerceReservationMappedTypeMapOfAny
+
+	return CommerceReservationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceReservationMappedStr(str string) CommerceReservationMapped {
+	typ := CommerceReservationMappedTypeStr
+
+	return CommerceReservationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceReservationMappedNumber(number float64) CommerceReservationMapped {
+	typ := CommerceReservationMappedTypeNumber
+
+	return CommerceReservationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceReservationMappedBoolean(boolean bool) CommerceReservationMapped {
+	typ := CommerceReservationMappedTypeBoolean
+
+	return CommerceReservationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceReservationMappedArrayOfCommerceReservation5(arrayOfCommerceReservation5 []CommerceReservation5) CommerceReservationMapped {
+	typ := CommerceReservationMappedTypeArrayOfCommerceReservation5
+
+	return CommerceReservationMapped{
+		ArrayOfCommerceReservation5: arrayOfCommerceReservation5,
+		Type:                        typ,
+	}
+}
+
+func (u *CommerceReservationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceReservationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceReservationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceReservationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceReservationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceReservationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceReservation5 []CommerceReservation5 = []CommerceReservation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceReservation5, "", true, nil); err == nil {
+		u.ArrayOfCommerceReservation5 = arrayOfCommerceReservation5
+		u.Type = CommerceReservationMappedTypeArrayOfCommerceReservation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceReservationMapped", string(data))
+}
+
+func (u CommerceReservationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceReservation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceReservation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceReservationMapped: all fields are null")
+}
 
 type CommerceReservationStatus string
 
@@ -56,12 +326,14 @@ type CommerceReservation struct {
 	ItemID   *string `json:"item_id,omitempty"`
 	ItemName *string `json:"item_name,omitempty"`
 	// (reference to CommerceLocation)
-	LocationID *string            `json:"location_id,omitempty"`
-	Metadata   []CommerceMetadata `json:"metadata,omitempty"`
-	Notes      *string            `json:"notes,omitempty"`
-	Raw        map[string]any     `json:"raw,omitempty"`
-	Size       *float64           `json:"size,omitempty"`
-	StaffName  *string            `json:"staff_name,omitempty"`
+	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped    *CommerceReservationMapped `json:"mapped,omitempty"`
+	Metadata  []CommerceMetadata         `json:"metadata,omitempty"`
+	Notes     *string                    `json:"notes,omitempty"`
+	Raw       map[string]any             `json:"raw,omitempty"`
+	Size      *float64                   `json:"size,omitempty"`
+	StaffName *string                    `json:"staff_name,omitempty"`
 	// (reference to HrisEmployee)
 	StaffUserID *string `json:"staff_user_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -144,6 +416,13 @@ func (c *CommerceReservation) GetLocationID() *string {
 		return nil
 	}
 	return c.LocationID
+}
+
+func (c *CommerceReservation) GetMapped() *CommerceReservationMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceReservation) GetMetadata() []CommerceMetadata {

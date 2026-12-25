@@ -19,6 +19,7 @@ const (
 	PatchRepoBranchQueryParamFieldsRepoID    PatchRepoBranchQueryParamFields = "repo_id"
 	PatchRepoBranchQueryParamFieldsMetadata  PatchRepoBranchQueryParamFields = "metadata"
 	PatchRepoBranchQueryParamFieldsRaw       PatchRepoBranchQueryParamFields = "raw"
+	PatchRepoBranchQueryParamFieldsMapped    PatchRepoBranchQueryParamFields = "mapped"
 )
 
 func (e PatchRepoBranchQueryParamFields) ToPointer() *PatchRepoBranchQueryParamFields {
@@ -35,6 +36,7 @@ func PatchRepoBranchQueryParamFieldsValues() []PatchRepoBranchQueryParamFields {
 		PatchRepoBranchQueryParamFieldsRepoID,
 		PatchRepoBranchQueryParamFieldsMetadata,
 		PatchRepoBranchQueryParamFieldsRaw,
+		PatchRepoBranchQueryParamFieldsMapped,
 	}
 }
 func (e *PatchRepoBranchQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -56,6 +58,8 @@ func (e *PatchRepoBranchQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchRepoBranchQueryParamFields(v)
 		return nil
 	default:

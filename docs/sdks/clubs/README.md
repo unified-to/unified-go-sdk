@@ -30,6 +30,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -47,7 +48,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsActivity != nil {
-        // handle response
+        switch res.ClubsActivity.Mapped.Type {
+            case shared.ClubsActivityMappedTypeMapOfAny:
+                // res.ClubsActivity.Mapped.MapOfAny is populated
+            case shared.ClubsActivityMappedTypeStr:
+                // res.ClubsActivity.Mapped.Str is populated
+            case shared.ClubsActivityMappedTypeNumber:
+                // res.ClubsActivity.Mapped.Number is populated
+            case shared.ClubsActivityMappedTypeBoolean:
+                // res.ClubsActivity.Mapped.Boolean is populated
+            case shared.ClubsActivityMappedTypeArrayOfClubsActivity5:
+                // res.ClubsActivity.Mapped.ArrayOfClubsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -85,6 +98,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -102,7 +116,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsEvent != nil {
-        // handle response
+        switch res.ClubsEvent.Mapped.Type {
+            case shared.ClubsEventMappedTypeMapOfAny:
+                // res.ClubsEvent.Mapped.MapOfAny is populated
+            case shared.ClubsEventMappedTypeStr:
+                // res.ClubsEvent.Mapped.Str is populated
+            case shared.ClubsEventMappedTypeNumber:
+                // res.ClubsEvent.Mapped.Number is populated
+            case shared.ClubsEventMappedTypeBoolean:
+                // res.ClubsEvent.Mapped.Boolean is populated
+            case shared.ClubsEventMappedTypeArrayOfClubsEvent5:
+                // res.ClubsEvent.Mapped.ArrayOfClubsEvent5 is populated
+        }
+
     }
 }
 ```
@@ -140,6 +166,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -157,7 +184,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsGroup != nil {
-        // handle response
+        switch res.ClubsGroup.Mapped.Type {
+            case shared.ClubsGroupMappedTypeMapOfAny:
+                // res.ClubsGroup.Mapped.MapOfAny is populated
+            case shared.ClubsGroupMappedTypeStr:
+                // res.ClubsGroup.Mapped.Str is populated
+            case shared.ClubsGroupMappedTypeNumber:
+                // res.ClubsGroup.Mapped.Number is populated
+            case shared.ClubsGroupMappedTypeBoolean:
+                // res.ClubsGroup.Mapped.Boolean is populated
+            case shared.ClubsGroupMappedTypeArrayOfClubsGroup5:
+                // res.ClubsGroup.Mapped.ArrayOfClubsGroup5 is populated
+        }
+
     }
 }
 ```
@@ -195,6 +234,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -212,7 +252,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsLocation != nil {
-        // handle response
+        switch res.ClubsLocation.Mapped.Type {
+            case shared.ClubsLocationMappedTypeMapOfAny:
+                // res.ClubsLocation.Mapped.MapOfAny is populated
+            case shared.ClubsLocationMappedTypeStr:
+                // res.ClubsLocation.Mapped.Str is populated
+            case shared.ClubsLocationMappedTypeNumber:
+                // res.ClubsLocation.Mapped.Number is populated
+            case shared.ClubsLocationMappedTypeBoolean:
+                // res.ClubsLocation.Mapped.Boolean is populated
+            case shared.ClubsLocationMappedTypeArrayOfClubsLocation5:
+                // res.ClubsLocation.Mapped.ArrayOfClubsLocation5 is populated
+        }
+
     }
 }
 ```
@@ -250,6 +302,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -267,7 +320,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsMember != nil {
-        // handle response
+        switch res.ClubsMember.Mapped.Type {
+            case shared.ClubsMemberMappedTypeMapOfAny:
+                // res.ClubsMember.Mapped.MapOfAny is populated
+            case shared.ClubsMemberMappedTypeStr:
+                // res.ClubsMember.Mapped.Str is populated
+            case shared.ClubsMemberMappedTypeNumber:
+                // res.ClubsMember.Mapped.Number is populated
+            case shared.ClubsMemberMappedTypeBoolean:
+                // res.ClubsMember.Mapped.Boolean is populated
+            case shared.ClubsMemberMappedTypeArrayOfClubsMember5:
+                // res.ClubsMember.Mapped.ArrayOfClubsMember5 is populated
+        }
+
     }
 }
 ```

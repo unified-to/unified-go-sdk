@@ -29,3 +29,4 @@ value := operations.UpdateCdpSegmentQueryParamFieldsID
 | `UpdateCdpSegmentQueryParamFieldsSourceID`    | source_id                                     |
 | `UpdateCdpSegmentQueryParamFieldsMetadata`    | metadata                                      |
 | `UpdateCdpSegmentQueryParamFieldsRaw`         | raw                                           |
+| `UpdateCdpSegmentQueryParamFieldsMapped`      | mapped                                        |

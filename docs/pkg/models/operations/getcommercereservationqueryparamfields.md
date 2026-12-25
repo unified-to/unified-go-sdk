@@ -34,3 +34,4 @@ value := operations.GetCommerceReservationQueryParamFieldsID
 | `GetCommerceReservationQueryParamFieldsURL`         | url                                                 |
 | `GetCommerceReservationQueryParamFieldsMetadata`    | metadata                                            |
 | `GetCommerceReservationQueryParamFieldsRaw`         | raw                                                 |
+| `GetCommerceReservationQueryParamFieldsMapped`      | mapped                                              |

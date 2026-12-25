@@ -42,3 +42,4 @@ value := operations.GetAnalyticsEventQueryParamFieldsID
 | `GetAnalyticsEventQueryParamFieldsUtmTerm`      | utm_term                                        |
 | `GetAnalyticsEventQueryParamFieldsUtmContent`   | utm_content                                     |
 | `GetAnalyticsEventQueryParamFieldsRaw`          | raw                                             |
+| `GetAnalyticsEventQueryParamFieldsMapped`       | mapped                                          |

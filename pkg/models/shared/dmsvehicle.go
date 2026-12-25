@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -81,6 +83,274 @@ func (e *FuelType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type DmsVehicle1 struct {
+}
+
+func (d DmsVehicle1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DmsVehicle1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-dmsvehicle1
+// #endregion class-body-dmsvehicle1
+
+type DmsVehicle5Type string
+
+const (
+	DmsVehicle5TypeDmsVehicle1 DmsVehicle5Type = "DmsVehicle_1"
+	DmsVehicle5TypeStr         DmsVehicle5Type = "str"
+	DmsVehicle5TypeNumber      DmsVehicle5Type = "number"
+	DmsVehicle5TypeBoolean     DmsVehicle5Type = "boolean"
+)
+
+type DmsVehicle5 struct {
+	DmsVehicle1 *DmsVehicle1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type DmsVehicle5Type
+}
+
+func CreateDmsVehicle5DmsVehicle1(dmsVehicle1 DmsVehicle1) DmsVehicle5 {
+	typ := DmsVehicle5TypeDmsVehicle1
+
+	return DmsVehicle5{
+		DmsVehicle1: &dmsVehicle1,
+		Type:        typ,
+	}
+}
+
+func CreateDmsVehicle5Str(str string) DmsVehicle5 {
+	typ := DmsVehicle5TypeStr
+
+	return DmsVehicle5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsVehicle5Number(number float64) DmsVehicle5 {
+	typ := DmsVehicle5TypeNumber
+
+	return DmsVehicle5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsVehicle5Boolean(boolean bool) DmsVehicle5 {
+	typ := DmsVehicle5TypeBoolean
+
+	return DmsVehicle5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DmsVehicle5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsVehicle5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var dmsVehicle1 DmsVehicle1 = DmsVehicle1{}
+	if err := utils.UnmarshalJSON(data, &dmsVehicle1, "", true, nil); err == nil {
+		u.DmsVehicle1 = &dmsVehicle1
+		u.Type = DmsVehicle5TypeDmsVehicle1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsVehicle5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsVehicle5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsVehicle5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsVehicle5", string(data))
+}
+
+func (u DmsVehicle5) MarshalJSON() ([]byte, error) {
+	if u.DmsVehicle1 != nil {
+		return utils.MarshalJSON(u.DmsVehicle1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsVehicle5: all fields are null")
+}
+
+type DmsVehicleMappedType string
+
+const (
+	DmsVehicleMappedTypeMapOfAny           DmsVehicleMappedType = "mapOfAny"
+	DmsVehicleMappedTypeStr                DmsVehicleMappedType = "str"
+	DmsVehicleMappedTypeNumber             DmsVehicleMappedType = "number"
+	DmsVehicleMappedTypeBoolean            DmsVehicleMappedType = "boolean"
+	DmsVehicleMappedTypeArrayOfDmsVehicle5 DmsVehicleMappedType = "arrayOfDmsVehicle5"
+)
+
+// DmsVehicleMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DmsVehicleMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfDmsVehicle5 []DmsVehicle5  `queryParam:"inline" union:"member"`
+
+	Type DmsVehicleMappedType
+}
+
+func CreateDmsVehicleMappedMapOfAny(mapOfAny map[string]any) DmsVehicleMapped {
+	typ := DmsVehicleMappedTypeMapOfAny
+
+	return DmsVehicleMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDmsVehicleMappedStr(str string) DmsVehicleMapped {
+	typ := DmsVehicleMappedTypeStr
+
+	return DmsVehicleMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsVehicleMappedNumber(number float64) DmsVehicleMapped {
+	typ := DmsVehicleMappedTypeNumber
+
+	return DmsVehicleMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsVehicleMappedBoolean(boolean bool) DmsVehicleMapped {
+	typ := DmsVehicleMappedTypeBoolean
+
+	return DmsVehicleMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDmsVehicleMappedArrayOfDmsVehicle5(arrayOfDmsVehicle5 []DmsVehicle5) DmsVehicleMapped {
+	typ := DmsVehicleMappedTypeArrayOfDmsVehicle5
+
+	return DmsVehicleMapped{
+		ArrayOfDmsVehicle5: arrayOfDmsVehicle5,
+		Type:               typ,
+	}
+}
+
+func (u *DmsVehicleMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsVehicleMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DmsVehicleMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsVehicleMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsVehicleMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsVehicleMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDmsVehicle5 []DmsVehicle5 = []DmsVehicle5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDmsVehicle5, "", true, nil); err == nil {
+		u.ArrayOfDmsVehicle5 = arrayOfDmsVehicle5
+		u.Type = DmsVehicleMappedTypeArrayOfDmsVehicle5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsVehicleMapped", string(data))
+}
+
+func (u DmsVehicleMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDmsVehicle5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDmsVehicle5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsVehicleMapped: all fields are null")
 }
 
 type DmsVehicleOdometerUnit string
@@ -244,11 +514,13 @@ type DmsVehicle struct {
 	// Unit is published to the dealer website
 	IsPublished *bool `json:"is_published,omitempty"`
 	// Last service visit (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	LastServiceAt *time.Time    `json:"last_service_at,omitempty"`
-	LicensePlate  *string       `json:"license_plate,omitempty"`
-	Make          *string       `json:"make,omitempty"`
-	Metadata      []DmsMetadata `json:"metadata,omitempty"`
-	Model         *string       `json:"model,omitempty"`
+	LastServiceAt *time.Time `json:"last_service_at,omitempty"`
+	LicensePlate  *string    `json:"license_plate,omitempty"`
+	Make          *string    `json:"make,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *DmsVehicleMapped `json:"mapped,omitempty"`
+	Metadata []DmsMetadata     `json:"metadata,omitempty"`
+	Model    *string           `json:"model,omitempty"`
 	// Manufacturer model code
 	ModelCode *string `json:"model_code,omitempty"`
 	// Manufacturer's suggested retail price
@@ -464,6 +736,13 @@ func (d *DmsVehicle) GetMake() *string {
 		return nil
 	}
 	return d.Make
+}
+
+func (d *DmsVehicle) GetMapped() *DmsVehicleMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DmsVehicle) GetMetadata() []DmsMetadata {

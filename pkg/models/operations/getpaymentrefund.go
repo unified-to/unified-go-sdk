@@ -26,6 +26,7 @@ const (
 	GetPaymentRefundQueryParamFieldsTenderType  GetPaymentRefundQueryParamFields = "tender_type"
 	GetPaymentRefundQueryParamFieldsMetadata    GetPaymentRefundQueryParamFields = "metadata"
 	GetPaymentRefundQueryParamFieldsRaw         GetPaymentRefundQueryParamFields = "raw"
+	GetPaymentRefundQueryParamFieldsMapped      GetPaymentRefundQueryParamFields = "mapped"
 )
 
 func (e GetPaymentRefundQueryParamFields) ToPointer() *GetPaymentRefundQueryParamFields {
@@ -49,6 +50,7 @@ func GetPaymentRefundQueryParamFieldsValues() []GetPaymentRefundQueryParamFields
 		GetPaymentRefundQueryParamFieldsTenderType,
 		GetPaymentRefundQueryParamFieldsMetadata,
 		GetPaymentRefundQueryParamFieldsRaw,
+		GetPaymentRefundQueryParamFieldsMapped,
 	}
 }
 func (e *GetPaymentRefundQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -84,6 +86,8 @@ func (e *GetPaymentRefundQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPaymentRefundQueryParamFields(v)
 		return nil
 	default:

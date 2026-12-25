@@ -33,3 +33,4 @@ value := operations.GetHealthcareProcedureQueryParamFieldsID
 | `GetHealthcareProcedureQueryParamFieldsNotes`           | notes                                                   |
 | `GetHealthcareProcedureQueryParamFieldsMetadata`        | metadata                                                |
 | `GetHealthcareProcedureQueryParamFieldsRaw`             | raw                                                     |
+| `GetHealthcareProcedureQueryParamFieldsMapped`          | mapped                                                  |

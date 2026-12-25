@@ -105,7 +105,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiDecision != nil {
-        // handle response
+        switch res.GenaiDecision.Mapped.Type {
+            case shared.GenaiDecisionMappedTypeMapOfAny:
+                // res.GenaiDecision.Mapped.MapOfAny is populated
+            case shared.GenaiDecisionMappedTypeStr:
+                // res.GenaiDecision.Mapped.Str is populated
+            case shared.GenaiDecisionMappedTypeNumber:
+                // res.GenaiDecision.Mapped.Number is populated
+            case shared.GenaiDecisionMappedTypeBoolean:
+                // res.GenaiDecision.Mapped.Boolean is populated
+            case shared.GenaiDecisionMappedTypeArrayOfGenaiDecision5:
+                // res.GenaiDecision.Mapped.ArrayOfGenaiDecision5 is populated
+        }
+
     }
 }
 ```

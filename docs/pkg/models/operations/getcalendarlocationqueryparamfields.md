@@ -25,3 +25,4 @@ value := operations.GetCalendarLocationQueryParamFieldsID
 | `GetCalendarLocationQueryParamFieldsTimezone`  | timezone                                       |
 | `GetCalendarLocationQueryParamFieldsMetadata`  | metadata                                       |
 | `GetCalendarLocationQueryParamFieldsRaw`       | raw                                            |
+| `GetCalendarLocationQueryParamFieldsMapped`    | mapped                                         |

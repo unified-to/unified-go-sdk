@@ -37,3 +37,4 @@ value := operations.PatchHrisDeductionQueryParamFieldsID
 | `PatchHrisDeductionQueryParamFieldsLoanIdentifier`  | loan_identifier                                     |
 | `PatchHrisDeductionQueryParamFieldsMetadata`        | metadata                                            |
 | `PatchHrisDeductionQueryParamFieldsRaw`             | raw                                                 |
+| `PatchHrisDeductionQueryParamFieldsMapped`          | mapped                                              |

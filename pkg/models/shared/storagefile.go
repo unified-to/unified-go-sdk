@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type StorageFile1 struct {
+}
+
+func (s StorageFile1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *StorageFile1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-storagefile1
+// #endregion class-body-storagefile1
+
+type StorageFile5Type string
+
+const (
+	StorageFile5TypeStorageFile1 StorageFile5Type = "StorageFile_1"
+	StorageFile5TypeStr          StorageFile5Type = "str"
+	StorageFile5TypeNumber       StorageFile5Type = "number"
+	StorageFile5TypeBoolean      StorageFile5Type = "boolean"
+)
+
+type StorageFile5 struct {
+	StorageFile1 *StorageFile1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type StorageFile5Type
+}
+
+func CreateStorageFile5StorageFile1(storageFile1 StorageFile1) StorageFile5 {
+	typ := StorageFile5TypeStorageFile1
+
+	return StorageFile5{
+		StorageFile1: &storageFile1,
+		Type:         typ,
+	}
+}
+
+func CreateStorageFile5Str(str string) StorageFile5 {
+	typ := StorageFile5TypeStr
+
+	return StorageFile5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateStorageFile5Number(number float64) StorageFile5 {
+	typ := StorageFile5TypeNumber
+
+	return StorageFile5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateStorageFile5Boolean(boolean bool) StorageFile5 {
+	typ := StorageFile5TypeBoolean
+
+	return StorageFile5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *StorageFile5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = StorageFile5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var storageFile1 StorageFile1 = StorageFile1{}
+	if err := utils.UnmarshalJSON(data, &storageFile1, "", true, nil); err == nil {
+		u.StorageFile1 = &storageFile1
+		u.Type = StorageFile5TypeStorageFile1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = StorageFile5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = StorageFile5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = StorageFile5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for StorageFile5", string(data))
+}
+
+func (u StorageFile5) MarshalJSON() ([]byte, error) {
+	if u.StorageFile1 != nil {
+		return utils.MarshalJSON(u.StorageFile1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type StorageFile5: all fields are null")
+}
+
+type StorageFileMappedType string
+
+const (
+	StorageFileMappedTypeMapOfAny            StorageFileMappedType = "mapOfAny"
+	StorageFileMappedTypeStr                 StorageFileMappedType = "str"
+	StorageFileMappedTypeNumber              StorageFileMappedType = "number"
+	StorageFileMappedTypeBoolean             StorageFileMappedType = "boolean"
+	StorageFileMappedTypeArrayOfStorageFile5 StorageFileMappedType = "arrayOfStorageFile5"
+)
+
+// StorageFileMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type StorageFileMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfStorageFile5 []StorageFile5 `queryParam:"inline" union:"member"`
+
+	Type StorageFileMappedType
+}
+
+func CreateStorageFileMappedMapOfAny(mapOfAny map[string]any) StorageFileMapped {
+	typ := StorageFileMappedTypeMapOfAny
+
+	return StorageFileMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateStorageFileMappedStr(str string) StorageFileMapped {
+	typ := StorageFileMappedTypeStr
+
+	return StorageFileMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateStorageFileMappedNumber(number float64) StorageFileMapped {
+	typ := StorageFileMappedTypeNumber
+
+	return StorageFileMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateStorageFileMappedBoolean(boolean bool) StorageFileMapped {
+	typ := StorageFileMappedTypeBoolean
+
+	return StorageFileMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateStorageFileMappedArrayOfStorageFile5(arrayOfStorageFile5 []StorageFile5) StorageFileMapped {
+	typ := StorageFileMappedTypeArrayOfStorageFile5
+
+	return StorageFileMapped{
+		ArrayOfStorageFile5: arrayOfStorageFile5,
+		Type:                typ,
+	}
+}
+
+func (u *StorageFileMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = StorageFileMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = StorageFileMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = StorageFileMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = StorageFileMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = StorageFileMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfStorageFile5 []StorageFile5 = []StorageFile5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfStorageFile5, "", true, nil); err == nil {
+		u.ArrayOfStorageFile5 = arrayOfStorageFile5
+		u.Type = StorageFileMappedTypeArrayOfStorageFile5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for StorageFileMapped", string(data))
+}
+
+func (u StorageFileMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfStorageFile5 != nil {
+		return utils.MarshalJSON(u.ArrayOfStorageFile5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type StorageFileMapped: all fields are null")
+}
 
 // StorageFileType - Whether this is a file or a folder
 type StorageFileType string
@@ -45,11 +315,13 @@ type StorageFile struct {
 	Data        *string `json:"data,omitempty"`
 	Description *string `json:"description,omitempty"`
 	// This link expires after 1 hour. When you need to retrieve the contents of a file, call the "Retrieve a file" endpoint again to get a new download_url.
-	DownloadURL *string           `json:"download_url,omitempty"`
-	Hash        *string           `json:"hash,omitempty"`
-	ID          *string           `json:"id,omitempty"`
-	Metadata    []StorageMetadata `json:"metadata,omitempty"`
-	MimeType    *string           `json:"mime_type,omitempty"`
+	DownloadURL *string `json:"download_url,omitempty"`
+	Hash        *string `json:"hash,omitempty"`
+	ID          *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *StorageFileMapped `json:"mapped,omitempty"`
+	Metadata []StorageMetadata  `json:"metadata,omitempty"`
+	MimeType *string            `json:"mime_type,omitempty"`
 	// The file or folder name, including the file's extension
 	Name        *string             `json:"name,omitempty"`
 	ParentID    *string             `json:"parent_id,omitempty"`
@@ -121,6 +393,13 @@ func (s *StorageFile) GetID() *string {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *StorageFile) GetMapped() *StorageFileMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *StorageFile) GetMetadata() []StorageMetadata {

@@ -47,4 +47,5 @@ value := operations.PatchAdsAdQueryParamFieldsID
 | `PatchAdsAdQueryParamFieldsAdStrength`       | ad_strength                                  |
 | `PatchAdsAdQueryParamFieldsMetadata`         | metadata                                     |
 | `PatchAdsAdQueryParamFieldsRaw`              | raw                                          |
+| `PatchAdsAdQueryParamFieldsMapped`           | mapped                                       |
 | `PatchAdsAdQueryParamFieldsEffectiveStatus`  | effective_status                             |

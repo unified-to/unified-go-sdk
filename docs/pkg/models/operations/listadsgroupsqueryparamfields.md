@@ -48,6 +48,7 @@ value := operations.ListAdsGroupsQueryParamFieldsID
 | `ListAdsGroupsQueryParamFieldsCreativeSelection`    | creative_selection                                  |
 | `ListAdsGroupsQueryParamFieldsMetadata`             | metadata                                            |
 | `ListAdsGroupsQueryParamFieldsRaw`                  | raw                                                 |
+| `ListAdsGroupsQueryParamFieldsMapped`               | mapped                                              |
 | `ListAdsGroupsQueryParamFieldsDeliveryType`         | delivery_type                                       |
 | `ListAdsGroupsQueryParamFieldsPriority`             | priority                                            |
 | `ListAdsGroupsQueryParamFieldsCostType`             | cost_type                                           |

@@ -54,13 +54,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("c1a900a8-bb95-4236-87f9-1abdc44ce634"),
+            ID: unifiedgosdk.Pointer("f0099ae6-6558-4a70-83e4-694299ad94dd"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T01:18:15.464Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T14:19:57.084Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -69,7 +69,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```
@@ -136,7 +148,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreQuery != nil {
-        // handle response
+        switch res.DatastoreQuery.Mapped.Type {
+            case shared.DatastoreQueryMappedTypeMapOfAny:
+                // res.DatastoreQuery.Mapped.MapOfAny is populated
+            case shared.DatastoreQueryMappedTypeStr:
+                // res.DatastoreQuery.Mapped.Str is populated
+            case shared.DatastoreQueryMappedTypeNumber:
+                // res.DatastoreQuery.Mapped.Number is populated
+            case shared.DatastoreQueryMappedTypeBoolean:
+                // res.DatastoreQuery.Mapped.Boolean is populated
+            case shared.DatastoreQueryMappedTypeArrayOfDatastoreQuery5:
+                // res.DatastoreQuery.Mapped.ArrayOfDatastoreQuery5 is populated
+        }
+
     }
 }
 ```
@@ -191,10 +215,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("c30c5a88-7c28-41fd-b6b5-8684541e3f63"),
+            ID: unifiedgosdk.Pointer("40e3dd6c-416c-459d-8042-2559117557a1"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T18:20:14.103Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T08:35:21.203Z"),
         },
         ConnectionID: "<id>",
     })
@@ -202,7 +226,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```
@@ -258,7 +294,7 @@ func main() {
             Fields: []shared.DatastoreField{
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Basium accendo conservo curto thesis amet supellex."),
-                    ID: unifiedgosdk.Pointer("b6df2d98-10f2-4701-a882-1b33143d1da2"),
+                    ID: unifiedgosdk.Pointer("e746b9a6-17b2-45a3-9a47-c185fa41ed79"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
                     Name: "Cassin - Greenfelder",
@@ -268,7 +304,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Alo admiratio vallum decet tamquam utilis callide adhuc verumtamen."),
-                    ID: unifiedgosdk.Pointer("f0ff57ee-0de8-40d2-a43b-34117062d947"),
+                    ID: unifiedgosdk.Pointer("ec491b19-91b1-48c5-86fe-78f1a1aaa1e6"),
                     IsNullable: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
                     Name: "Gerhold, Hermiston and Schmidt",
@@ -278,7 +314,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Celer charisma coniuratio usus audax articulus triumphus tametsi cura."),
-                    ID: unifiedgosdk.Pointer("88ced152-fb4f-4a99-8ec0-84bc7498f50b"),
+                    ID: unifiedgosdk.Pointer("d27589b4-87fc-4309-8e1b-d287b8dbcac9"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsNullable: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
@@ -290,7 +326,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Adficio voluptatibus ciminatio."),
-                    ID: unifiedgosdk.Pointer("bb0ab3f5-a36a-476b-8e0a-87f1128208fc"),
+                    ID: unifiedgosdk.Pointer("dcf6be90-02ae-45db-b9c7-29370f2cd0a1"),
                     Name: "Koch - Krajcik",
                     OriginalType: "umbra",
                     Precision: unifiedgosdk.Pointer[float64](94.0),
@@ -299,7 +335,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Demitto ullam solium bellicus urbs concedo."),
-                    ID: unifiedgosdk.Pointer("41ef1304-2ed5-4eee-9c33-6c939ae8e838"),
+                    ID: unifiedgosdk.Pointer("2d0f13ca-017c-4c15-b53c-700dab162774"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsPrimaryKey: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(true),
@@ -309,18 +345,18 @@ func main() {
                     Type: shared.DatastoreFieldTypeEmail,
                 },
             },
-            ID: unifiedgosdk.Pointer("a3a960cf-96ce-4e85-87b1-f52c5f763d8a"),
+            ID: unifiedgosdk.Pointer("0c034350-4fd2-4d0e-a065-5ee2b2bcda0f"),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Bauch LLC"),
             Relationships: []shared.DatastoreRelationship{
                 shared.DatastoreRelationship{
                     Field: "Nikolaus - Kub",
                     Name: "Brakus and Sons",
-                    TableID: "a3a960cf-96ce-4e85-87b1-f52c5f763d8a",
+                    TableID: "0c034350-4fd2-4d0e-a065-5ee2b2bcda0f",
                     Type: shared.DatastoreRelationshipTypeMany,
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-08-16T03:06:00.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-08-16T04:16:44.434Z"),
             WebURL: unifiedgosdk.Pointer("https://torn-bench.biz/"),
         },
         ConnectionID: "<id>",
@@ -329,7 +365,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreTable != nil {
-        // handle response
+        switch res.DatastoreTable.Mapped.Type {
+            case shared.DatastoreTableMappedTypeMapOfAny:
+                // res.DatastoreTable.Mapped.MapOfAny is populated
+            case shared.DatastoreTableMappedTypeStr:
+                // res.DatastoreTable.Mapped.Str is populated
+            case shared.DatastoreTableMappedTypeNumber:
+                // res.DatastoreTable.Mapped.Number is populated
+            case shared.DatastoreTableMappedTypeBoolean:
+                // res.DatastoreTable.Mapped.Boolean is populated
+            case shared.DatastoreTableMappedTypeArrayOfDatastoreTable5:
+                // res.DatastoreTable.Mapped.ArrayOfDatastoreTable5 is populated
+        }
+
     }
 }
 ```
@@ -367,6 +415,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -384,7 +433,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```
@@ -422,6 +483,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -439,7 +501,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```
@@ -477,6 +551,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -494,7 +569,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreTable != nil {
-        // handle response
+        switch res.DatastoreTable.Mapped.Type {
+            case shared.DatastoreTableMappedTypeMapOfAny:
+                // res.DatastoreTable.Mapped.MapOfAny is populated
+            case shared.DatastoreTableMappedTypeStr:
+                // res.DatastoreTable.Mapped.Str is populated
+            case shared.DatastoreTableMappedTypeNumber:
+                // res.DatastoreTable.Mapped.Number is populated
+            case shared.DatastoreTableMappedTypeBoolean:
+                // res.DatastoreTable.Mapped.Boolean is populated
+            case shared.DatastoreTableMappedTypeArrayOfDatastoreTable5:
+                // res.DatastoreTable.Mapped.ArrayOfDatastoreTable5 is populated
+        }
+
     }
 }
 ```
@@ -709,13 +796,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("214a0a39-f6c6-462a-84fa-a8d93ab21215"),
+            ID: unifiedgosdk.Pointer("3e5dfc72-bfeb-41df-ae65-d98edd556606"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T01:18:15.465Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T14:19:57.086Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -725,7 +812,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```
@@ -780,10 +879,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("35e9126f-d352-41d1-8095-3f53063f3e01"),
+            ID: unifiedgosdk.Pointer("acab207f-4779-4b35-86b4-ba45d78c8863"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T18:20:14.105Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T08:35:21.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -792,7 +891,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```
@@ -848,7 +959,7 @@ func main() {
             Fields: []shared.DatastoreField{
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Basium accendo conservo curto thesis amet supellex."),
-                    ID: unifiedgosdk.Pointer("08f6446f-b3c0-4cf5-9ef3-0f28f2681e7c"),
+                    ID: unifiedgosdk.Pointer("817dadc9-f701-4bb3-96b1-0b78dc746bf8"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
                     Name: "Cassin - Greenfelder",
@@ -858,7 +969,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Alo admiratio vallum decet tamquam utilis callide adhuc verumtamen."),
-                    ID: unifiedgosdk.Pointer("afbca156-8bd5-4d6e-9c62-03b4f71183ef"),
+                    ID: unifiedgosdk.Pointer("e9764840-7b6f-4d5a-a8af-55f3d8343764"),
                     IsNullable: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
                     Name: "Gerhold, Hermiston and Schmidt",
@@ -868,7 +979,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Celer charisma coniuratio usus audax articulus triumphus tametsi cura."),
-                    ID: unifiedgosdk.Pointer("cf89a6d9-4e6a-4274-ab2e-1e5ca12c8aa4"),
+                    ID: unifiedgosdk.Pointer("62524b0d-69ac-45f9-bf90-5ffbc0abee3e"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsNullable: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
@@ -880,7 +991,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Adficio voluptatibus ciminatio."),
-                    ID: unifiedgosdk.Pointer("89cbabc7-1793-4805-9f41-de2afd329a83"),
+                    ID: unifiedgosdk.Pointer("e46198c1-da50-45c8-a5d9-59f6003a7823"),
                     Name: "Koch - Krajcik",
                     OriginalType: "umbra",
                     Precision: unifiedgosdk.Pointer[float64](94.0),
@@ -889,7 +1000,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Demitto ullam solium bellicus urbs concedo."),
-                    ID: unifiedgosdk.Pointer("504cc036-f281-4923-b448-7a99b84ba55a"),
+                    ID: unifiedgosdk.Pointer("bcf01f91-7a12-4bb5-b757-8f59f060fc8b"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsPrimaryKey: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(true),
@@ -899,18 +1010,18 @@ func main() {
                     Type: shared.DatastoreFieldTypeEmail,
                 },
             },
-            ID: unifiedgosdk.Pointer("c0e5c2aa-3849-4180-818c-9abdf7017fb6"),
+            ID: unifiedgosdk.Pointer("c7a0eee4-7322-415c-83f5-d218f0d1cc47"),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Bauch LLC"),
             Relationships: []shared.DatastoreRelationship{
                 shared.DatastoreRelationship{
                     Field: "Nikolaus - Kub",
                     Name: "Brakus and Sons",
-                    TableID: "c0e5c2aa-3849-4180-818c-9abdf7017fb6",
+                    TableID: "c7a0eee4-7322-415c-83f5-d218f0d1cc47",
                     Type: shared.DatastoreRelationshipTypeMany,
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-08-16T03:06:00.879Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-08-16T04:16:44.435Z"),
             WebURL: unifiedgosdk.Pointer("https://torn-bench.biz/"),
         },
         ConnectionID: "<id>",
@@ -920,7 +1031,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreTable != nil {
-        // handle response
+        switch res.DatastoreTable.Mapped.Type {
+            case shared.DatastoreTableMappedTypeMapOfAny:
+                // res.DatastoreTable.Mapped.MapOfAny is populated
+            case shared.DatastoreTableMappedTypeStr:
+                // res.DatastoreTable.Mapped.Str is populated
+            case shared.DatastoreTableMappedTypeNumber:
+                // res.DatastoreTable.Mapped.Number is populated
+            case shared.DatastoreTableMappedTypeBoolean:
+                // res.DatastoreTable.Mapped.Boolean is populated
+            case shared.DatastoreTableMappedTypeArrayOfDatastoreTable5:
+                // res.DatastoreTable.Mapped.ArrayOfDatastoreTable5 is populated
+        }
+
     }
 }
 ```
@@ -1138,13 +1261,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("214a0a39-f6c6-462a-84fa-a8d93ab21215"),
+            ID: unifiedgosdk.Pointer("3e5dfc72-bfeb-41df-ae65-d98edd556606"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T01:18:15.465Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T14:19:57.086Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -1154,7 +1277,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```
@@ -1209,10 +1344,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("35e9126f-d352-41d1-8095-3f53063f3e01"),
+            ID: unifiedgosdk.Pointer("acab207f-4779-4b35-86b4-ba45d78c8863"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T18:20:14.105Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T08:35:21.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1221,7 +1356,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```
@@ -1277,7 +1424,7 @@ func main() {
             Fields: []shared.DatastoreField{
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Basium accendo conservo curto thesis amet supellex."),
-                    ID: unifiedgosdk.Pointer("08f6446f-b3c0-4cf5-9ef3-0f28f2681e7c"),
+                    ID: unifiedgosdk.Pointer("817dadc9-f701-4bb3-96b1-0b78dc746bf8"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
                     Name: "Cassin - Greenfelder",
@@ -1287,7 +1434,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Alo admiratio vallum decet tamquam utilis callide adhuc verumtamen."),
-                    ID: unifiedgosdk.Pointer("afbca156-8bd5-4d6e-9c62-03b4f71183ef"),
+                    ID: unifiedgosdk.Pointer("e9764840-7b6f-4d5a-a8af-55f3d8343764"),
                     IsNullable: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
                     Name: "Gerhold, Hermiston and Schmidt",
@@ -1297,7 +1444,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Celer charisma coniuratio usus audax articulus triumphus tametsi cura."),
-                    ID: unifiedgosdk.Pointer("cf89a6d9-4e6a-4274-ab2e-1e5ca12c8aa4"),
+                    ID: unifiedgosdk.Pointer("62524b0d-69ac-45f9-bf90-5ffbc0abee3e"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsNullable: unifiedgosdk.Pointer(true),
                     IsUnique: unifiedgosdk.Pointer(true),
@@ -1309,7 +1456,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Adficio voluptatibus ciminatio."),
-                    ID: unifiedgosdk.Pointer("89cbabc7-1793-4805-9f41-de2afd329a83"),
+                    ID: unifiedgosdk.Pointer("e46198c1-da50-45c8-a5d9-59f6003a7823"),
                     Name: "Koch - Krajcik",
                     OriginalType: "umbra",
                     Precision: unifiedgosdk.Pointer[float64](94.0),
@@ -1318,7 +1465,7 @@ func main() {
                 },
                 shared.DatastoreField{
                     Description: unifiedgosdk.Pointer("Demitto ullam solium bellicus urbs concedo."),
-                    ID: unifiedgosdk.Pointer("504cc036-f281-4923-b448-7a99b84ba55a"),
+                    ID: unifiedgosdk.Pointer("bcf01f91-7a12-4bb5-b757-8f59f060fc8b"),
                     IsIndexed: unifiedgosdk.Pointer(true),
                     IsPrimaryKey: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(true),
@@ -1328,18 +1475,18 @@ func main() {
                     Type: shared.DatastoreFieldTypeEmail,
                 },
             },
-            ID: unifiedgosdk.Pointer("c0e5c2aa-3849-4180-818c-9abdf7017fb6"),
+            ID: unifiedgosdk.Pointer("c7a0eee4-7322-415c-83f5-d218f0d1cc47"),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Bauch LLC"),
             Relationships: []shared.DatastoreRelationship{
                 shared.DatastoreRelationship{
                     Field: "Nikolaus - Kub",
                     Name: "Brakus and Sons",
-                    TableID: "c0e5c2aa-3849-4180-818c-9abdf7017fb6",
+                    TableID: "c7a0eee4-7322-415c-83f5-d218f0d1cc47",
                     Type: shared.DatastoreRelationshipTypeMany,
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-08-16T03:06:00.879Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-08-16T04:16:44.435Z"),
             WebURL: unifiedgosdk.Pointer("https://torn-bench.biz/"),
         },
         ConnectionID: "<id>",
@@ -1349,7 +1496,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreTable != nil {
-        // handle response
+        switch res.DatastoreTable.Mapped.Type {
+            case shared.DatastoreTableMappedTypeMapOfAny:
+                // res.DatastoreTable.Mapped.MapOfAny is populated
+            case shared.DatastoreTableMappedTypeStr:
+                // res.DatastoreTable.Mapped.Str is populated
+            case shared.DatastoreTableMappedTypeNumber:
+                // res.DatastoreTable.Mapped.Number is populated
+            case shared.DatastoreTableMappedTypeBoolean:
+                // res.DatastoreTable.Mapped.Boolean is populated
+            case shared.DatastoreTableMappedTypeArrayOfDatastoreTable5:
+                // res.DatastoreTable.Mapped.ArrayOfDatastoreTable5 is populated
+        }
+
     }
 }
 ```

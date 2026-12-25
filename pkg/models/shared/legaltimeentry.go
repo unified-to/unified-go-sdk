@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type LegalTimeentry1 struct {
+}
+
+func (l LegalTimeentry1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LegalTimeentry1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-legaltimeentry1
+// #endregion class-body-legaltimeentry1
+
+type LegalTimeentry5Type string
+
+const (
+	LegalTimeentry5TypeLegalTimeentry1 LegalTimeentry5Type = "LegalTimeentry_1"
+	LegalTimeentry5TypeStr             LegalTimeentry5Type = "str"
+	LegalTimeentry5TypeNumber          LegalTimeentry5Type = "number"
+	LegalTimeentry5TypeBoolean         LegalTimeentry5Type = "boolean"
+)
+
+type LegalTimeentry5 struct {
+	LegalTimeentry1 *LegalTimeentry1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type LegalTimeentry5Type
+}
+
+func CreateLegalTimeentry5LegalTimeentry1(legalTimeentry1 LegalTimeentry1) LegalTimeentry5 {
+	typ := LegalTimeentry5TypeLegalTimeentry1
+
+	return LegalTimeentry5{
+		LegalTimeentry1: &legalTimeentry1,
+		Type:            typ,
+	}
+}
+
+func CreateLegalTimeentry5Str(str string) LegalTimeentry5 {
+	typ := LegalTimeentry5TypeStr
+
+	return LegalTimeentry5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLegalTimeentry5Number(number float64) LegalTimeentry5 {
+	typ := LegalTimeentry5TypeNumber
+
+	return LegalTimeentry5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLegalTimeentry5Boolean(boolean bool) LegalTimeentry5 {
+	typ := LegalTimeentry5TypeBoolean
+
+	return LegalTimeentry5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *LegalTimeentry5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LegalTimeentry5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var legalTimeentry1 LegalTimeentry1 = LegalTimeentry1{}
+	if err := utils.UnmarshalJSON(data, &legalTimeentry1, "", true, nil); err == nil {
+		u.LegalTimeentry1 = &legalTimeentry1
+		u.Type = LegalTimeentry5TypeLegalTimeentry1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LegalTimeentry5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LegalTimeentry5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LegalTimeentry5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LegalTimeentry5", string(data))
+}
+
+func (u LegalTimeentry5) MarshalJSON() ([]byte, error) {
+	if u.LegalTimeentry1 != nil {
+		return utils.MarshalJSON(u.LegalTimeentry1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LegalTimeentry5: all fields are null")
+}
+
+type LegalTimeentryMappedType string
+
+const (
+	LegalTimeentryMappedTypeMapOfAny               LegalTimeentryMappedType = "mapOfAny"
+	LegalTimeentryMappedTypeStr                    LegalTimeentryMappedType = "str"
+	LegalTimeentryMappedTypeNumber                 LegalTimeentryMappedType = "number"
+	LegalTimeentryMappedTypeBoolean                LegalTimeentryMappedType = "boolean"
+	LegalTimeentryMappedTypeArrayOfLegalTimeentry5 LegalTimeentryMappedType = "arrayOfLegalTimeentry5"
+)
+
+// LegalTimeentryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type LegalTimeentryMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfLegalTimeentry5 []LegalTimeentry5 `queryParam:"inline" union:"member"`
+
+	Type LegalTimeentryMappedType
+}
+
+func CreateLegalTimeentryMappedMapOfAny(mapOfAny map[string]any) LegalTimeentryMapped {
+	typ := LegalTimeentryMappedTypeMapOfAny
+
+	return LegalTimeentryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateLegalTimeentryMappedStr(str string) LegalTimeentryMapped {
+	typ := LegalTimeentryMappedTypeStr
+
+	return LegalTimeentryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLegalTimeentryMappedNumber(number float64) LegalTimeentryMapped {
+	typ := LegalTimeentryMappedTypeNumber
+
+	return LegalTimeentryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLegalTimeentryMappedBoolean(boolean bool) LegalTimeentryMapped {
+	typ := LegalTimeentryMappedTypeBoolean
+
+	return LegalTimeentryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateLegalTimeentryMappedArrayOfLegalTimeentry5(arrayOfLegalTimeentry5 []LegalTimeentry5) LegalTimeentryMapped {
+	typ := LegalTimeentryMappedTypeArrayOfLegalTimeentry5
+
+	return LegalTimeentryMapped{
+		ArrayOfLegalTimeentry5: arrayOfLegalTimeentry5,
+		Type:                   typ,
+	}
+}
+
+func (u *LegalTimeentryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LegalTimeentryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = LegalTimeentryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LegalTimeentryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LegalTimeentryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LegalTimeentryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfLegalTimeentry5 []LegalTimeentry5 = []LegalTimeentry5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfLegalTimeentry5, "", true, nil); err == nil {
+		u.ArrayOfLegalTimeentry5 = arrayOfLegalTimeentry5
+		u.Type = LegalTimeentryMappedTypeArrayOfLegalTimeentry5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LegalTimeentryMapped", string(data))
+}
+
+func (u LegalTimeentryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfLegalTimeentry5 != nil {
+		return utils.MarshalJSON(u.ArrayOfLegalTimeentry5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LegalTimeentryMapped: all fields are null")
+}
 
 type LegalTimeentry struct {
 	// UTBMS/LEDES activity code
@@ -26,6 +296,8 @@ type LegalTimeentry struct {
 	IsBillable *bool `json:"is_billable,omitempty"`
 	// whether the time entry has been billed
 	IsBilled *bool `json:"is_billed,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *LegalTimeentryMapped `json:"mapped,omitempty"`
 	// pointer to the Legal Matter this time is recorded against
 	MatterID *string `json:"matter_id,omitempty"`
 	// custom field values
@@ -120,6 +392,13 @@ func (l *LegalTimeentry) GetIsBilled() *bool {
 		return nil
 	}
 	return l.IsBilled
+}
+
+func (l *LegalTimeentry) GetMapped() *LegalTimeentryMapped {
+	if l == nil {
+		return nil
+	}
+	return l.Mapped
 }
 
 func (l *LegalTimeentry) GetMatterID() *string {

@@ -49,7 +49,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("72bcda85-5bc1-4bee-98d4-e4fffa417918"),
+            ID: unifiedgosdk.Pointer("f054c4ed-5407-44f4-ad39-2e6e9fa6a76e"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -59,7 +59,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("cffa2270-c92f-4cb1-8479-a64c7bad5c58"),
+                    ID: unifiedgosdk.Pointer("f6b22d0e-95f6-4aee-a8bc-43c111ee9f59"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -70,7 +70,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-29T22:07:53.580Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-30T18:08:31.208Z"),
         },
         ConnectionID: "<id>",
     })
@@ -78,7 +78,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsActivity != nil {
-        // handle response
+        switch res.AtsActivity.Mapped.Type {
+            case shared.AtsActivityMappedTypeMapOfAny:
+                // res.AtsActivity.Mapped.MapOfAny is populated
+            case shared.AtsActivityMappedTypeStr:
+                // res.AtsActivity.Mapped.Str is populated
+            case shared.AtsActivityMappedTypeNumber:
+                // res.AtsActivity.Mapped.Number is populated
+            case shared.AtsActivityMappedTypeBoolean:
+                // res.AtsActivity.Mapped.Boolean is populated
+            case shared.AtsActivityMappedTypeArrayOfAtsActivity5:
+                // res.AtsActivity.Mapped.ArrayOfAtsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -130,15 +142,15 @@ func main() {
     res, err := s.Activity.CreateLmsActivity(ctx, operations.CreateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-08T08:25:35.774Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-08T20:25:29.269Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("b7048e6a-5188-4fa8-861d-839688b7ced8"),
+            ID: unifiedgosdk.Pointer("2d41e2ec-443d-459e-a024-2abf02fc313f"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-30T17:21:45.856Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-13T17:03:02.038Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T19:21:18.459Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-13T21:59:08.246Z"),
         },
         ConnectionID: "<id>",
     })
@@ -146,7 +158,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -184,6 +208,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -201,7 +226,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsActivity != nil {
-        // handle response
+        switch res.AtsActivity.Mapped.Type {
+            case shared.AtsActivityMappedTypeMapOfAny:
+                // res.AtsActivity.Mapped.MapOfAny is populated
+            case shared.AtsActivityMappedTypeStr:
+                // res.AtsActivity.Mapped.Str is populated
+            case shared.AtsActivityMappedTypeNumber:
+                // res.AtsActivity.Mapped.Number is populated
+            case shared.AtsActivityMappedTypeBoolean:
+                // res.AtsActivity.Mapped.Boolean is populated
+            case shared.AtsActivityMappedTypeArrayOfAtsActivity5:
+                // res.AtsActivity.Mapped.ArrayOfAtsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -239,6 +276,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -256,7 +294,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsActivity != nil {
-        // handle response
+        switch res.ClubsActivity.Mapped.Type {
+            case shared.ClubsActivityMappedTypeMapOfAny:
+                // res.ClubsActivity.Mapped.MapOfAny is populated
+            case shared.ClubsActivityMappedTypeStr:
+                // res.ClubsActivity.Mapped.Str is populated
+            case shared.ClubsActivityMappedTypeNumber:
+                // res.ClubsActivity.Mapped.Number is populated
+            case shared.ClubsActivityMappedTypeBoolean:
+                // res.ClubsActivity.Mapped.Boolean is populated
+            case shared.ClubsActivityMappedTypeArrayOfClubsActivity5:
+                // res.ClubsActivity.Mapped.ArrayOfClubsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -294,6 +344,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -311,7 +362,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -526,7 +589,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("1aadce2e-f4b5-4243-86a0-cf22ae00ef4b"),
+            ID: unifiedgosdk.Pointer("f95b9446-35d4-4485-9c4d-761866899b52"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -536,7 +599,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2c6debc3-288f-49ab-85ff-97a60c7988cb"),
+                    ID: unifiedgosdk.Pointer("5c4ee502-219f-4b00-9b00-1f98c20701a2"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -547,7 +610,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-29T22:07:53.587Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-30T18:08:31.218Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -556,7 +619,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsActivity != nil {
-        // handle response
+        switch res.AtsActivity.Mapped.Type {
+            case shared.AtsActivityMappedTypeMapOfAny:
+                // res.AtsActivity.Mapped.MapOfAny is populated
+            case shared.AtsActivityMappedTypeStr:
+                // res.AtsActivity.Mapped.Str is populated
+            case shared.AtsActivityMappedTypeNumber:
+                // res.AtsActivity.Mapped.Number is populated
+            case shared.AtsActivityMappedTypeBoolean:
+                // res.AtsActivity.Mapped.Boolean is populated
+            case shared.AtsActivityMappedTypeArrayOfAtsActivity5:
+                // res.AtsActivity.Mapped.ArrayOfAtsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -608,15 +683,15 @@ func main() {
     res, err := s.Activity.PatchLmsActivity(ctx, operations.PatchLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-08T08:25:35.775Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-08T20:25:29.272Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("8692922c-b41f-4ced-b0f9-6efad813995e"),
+            ID: unifiedgosdk.Pointer("571f67c2-731b-4d2b-8de4-474ed1a3f0c4"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-30T17:21:45.856Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-13T17:03:02.039Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T19:21:18.459Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-13T21:59:08.247Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -625,7 +700,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -788,7 +875,7 @@ func main() {
         AtsActivity: shared.AtsActivity{
             CreatedAt: types.MustNewTimeFromString("2022-08-07T03:16:43.865Z"),
             Description: unifiedgosdk.Pointer("Reprehenderit."),
-            ID: unifiedgosdk.Pointer("1aadce2e-f4b5-4243-86a0-cf22ae00ef4b"),
+            ID: unifiedgosdk.Pointer("f95b9446-35d4-4485-9c4d-761866899b52"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.AtsMetadata{
                 shared.AtsMetadata{
@@ -798,7 +885,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("2c6debc3-288f-49ab-85ff-97a60c7988cb"),
+                    ID: unifiedgosdk.Pointer("5c4ee502-219f-4b00-9b00-1f98c20701a2"),
                     Namespace: unifiedgosdk.Pointer("activity"),
                     Slug: unifiedgosdk.Pointer("verto"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -809,7 +896,7 @@ func main() {
             SubType: unifiedgosdk.Pointer("TASK"),
             Title: unifiedgosdk.Pointer("Amplus sapiente cimentarius."),
             Type: shared.AtsActivityTypeTask.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-29T22:07:53.587Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-30T18:08:31.218Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -818,7 +905,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsActivity != nil {
-        // handle response
+        switch res.AtsActivity.Mapped.Type {
+            case shared.AtsActivityMappedTypeMapOfAny:
+                // res.AtsActivity.Mapped.MapOfAny is populated
+            case shared.AtsActivityMappedTypeStr:
+                // res.AtsActivity.Mapped.Str is populated
+            case shared.AtsActivityMappedTypeNumber:
+                // res.AtsActivity.Mapped.Number is populated
+            case shared.AtsActivityMappedTypeBoolean:
+                // res.AtsActivity.Mapped.Boolean is populated
+            case shared.AtsActivityMappedTypeArrayOfAtsActivity5:
+                // res.AtsActivity.Mapped.ArrayOfAtsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -870,15 +969,15 @@ func main() {
     res, err := s.Activity.UpdateLmsActivity(ctx, operations.UpdateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-08T08:25:35.775Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-08T20:25:29.272Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("8692922c-b41f-4ced-b0f9-6efad813995e"),
+            ID: unifiedgosdk.Pointer("571f67c2-731b-4d2b-8de4-474ed1a3f0c4"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-30T17:21:45.856Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-13T17:03:02.039Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T19:21:18.459Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-13T21:59:08.247Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -887,7 +986,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```

@@ -46,3 +46,4 @@ value := operations.CreatePaymentPaymentQueryParamFieldsID
 | `CreatePaymentPaymentQueryParamFieldsNetAmount`      | net_amount                                           |
 | `CreatePaymentPaymentQueryParamFieldsMetadata`       | metadata                                             |
 | `CreatePaymentPaymentQueryParamFieldsRaw`            | raw                                                  |
+| `CreatePaymentPaymentQueryParamFieldsMapped`         | mapped                                               |

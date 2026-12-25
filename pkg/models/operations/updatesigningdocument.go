@@ -25,6 +25,7 @@ const (
 	UpdateSigningDocumentQueryParamFieldsDownloadURL UpdateSigningDocumentQueryParamFields = "download_url"
 	UpdateSigningDocumentQueryParamFieldsCreatorID   UpdateSigningDocumentQueryParamFields = "creator_id"
 	UpdateSigningDocumentQueryParamFieldsRaw         UpdateSigningDocumentQueryParamFields = "raw"
+	UpdateSigningDocumentQueryParamFieldsMapped      UpdateSigningDocumentQueryParamFields = "mapped"
 	UpdateSigningDocumentQueryParamFieldsMetadata    UpdateSigningDocumentQueryParamFields = "metadata"
 )
 
@@ -48,6 +49,7 @@ func UpdateSigningDocumentQueryParamFieldsValues() []UpdateSigningDocumentQueryP
 		UpdateSigningDocumentQueryParamFieldsDownloadURL,
 		UpdateSigningDocumentQueryParamFieldsCreatorID,
 		UpdateSigningDocumentQueryParamFieldsRaw,
+		UpdateSigningDocumentQueryParamFieldsMapped,
 		UpdateSigningDocumentQueryParamFieldsMetadata,
 	}
 }
@@ -82,6 +84,8 @@ func (e *UpdateSigningDocumentQueryParamFields) UnmarshalJSON(data []byte) error
 	case "creator_id":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "metadata":
 		*e = UpdateSigningDocumentQueryParamFields(v)

@@ -48,3 +48,4 @@ value := operations.PatchPropertyReservationQueryParamFieldsID
 | `PatchPropertyReservationQueryParamFieldsRateplanIds`            | rateplan_ids                                                     |
 | `PatchPropertyReservationQueryParamFieldsMetadata`               | metadata                                                         |
 | `PatchPropertyReservationQueryParamFieldsRaw`                    | raw                                                              |
+| `PatchPropertyReservationQueryParamFieldsMapped`                 | mapped                                                           |

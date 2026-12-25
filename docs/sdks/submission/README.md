@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.FormsSubmission != nil {
-        // handle response
+        switch res.FormsSubmission.Mapped.Type {
+            case shared.FormsSubmissionMappedTypeMapOfAny:
+                // res.FormsSubmission.Mapped.MapOfAny is populated
+            case shared.FormsSubmissionMappedTypeStr:
+                // res.FormsSubmission.Mapped.Str is populated
+            case shared.FormsSubmissionMappedTypeNumber:
+                // res.FormsSubmission.Mapped.Number is populated
+            case shared.FormsSubmissionMappedTypeBoolean:
+                // res.FormsSubmission.Mapped.Boolean is populated
+            case shared.FormsSubmissionMappedTypeArrayOfFormsSubmission5:
+                // res.FormsSubmission.Mapped.ArrayOfFormsSubmission5 is populated
+        }
+
     }
 }
 ```

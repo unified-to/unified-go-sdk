@@ -24,6 +24,7 @@ const (
 	CreateCalendarLinkQueryParamFieldsPriceCurrency CreateCalendarLinkQueryParamFields = "price_currency"
 	CreateCalendarLinkQueryParamFieldsMetadata      CreateCalendarLinkQueryParamFields = "metadata"
 	CreateCalendarLinkQueryParamFieldsRaw           CreateCalendarLinkQueryParamFields = "raw"
+	CreateCalendarLinkQueryParamFieldsMapped        CreateCalendarLinkQueryParamFields = "mapped"
 )
 
 func (e CreateCalendarLinkQueryParamFields) ToPointer() *CreateCalendarLinkQueryParamFields {
@@ -45,6 +46,7 @@ func CreateCalendarLinkQueryParamFieldsValues() []CreateCalendarLinkQueryParamFi
 		CreateCalendarLinkQueryParamFieldsPriceCurrency,
 		CreateCalendarLinkQueryParamFieldsMetadata,
 		CreateCalendarLinkQueryParamFieldsRaw,
+		CreateCalendarLinkQueryParamFieldsMapped,
 	}
 }
 func (e *CreateCalendarLinkQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *CreateCalendarLinkQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateCalendarLinkQueryParamFields(v)
 		return nil
 	default:

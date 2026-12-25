@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type DmsOpcode1 struct {
+}
+
+func (d DmsOpcode1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DmsOpcode1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-dmsopcode1
+// #endregion class-body-dmsopcode1
+
+type DmsOpcode5Type string
+
+const (
+	DmsOpcode5TypeDmsOpcode1 DmsOpcode5Type = "DmsOpcode_1"
+	DmsOpcode5TypeStr        DmsOpcode5Type = "str"
+	DmsOpcode5TypeNumber     DmsOpcode5Type = "number"
+	DmsOpcode5TypeBoolean    DmsOpcode5Type = "boolean"
+)
+
+type DmsOpcode5 struct {
+	DmsOpcode1 *DmsOpcode1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type DmsOpcode5Type
+}
+
+func CreateDmsOpcode5DmsOpcode1(dmsOpcode1 DmsOpcode1) DmsOpcode5 {
+	typ := DmsOpcode5TypeDmsOpcode1
+
+	return DmsOpcode5{
+		DmsOpcode1: &dmsOpcode1,
+		Type:       typ,
+	}
+}
+
+func CreateDmsOpcode5Str(str string) DmsOpcode5 {
+	typ := DmsOpcode5TypeStr
+
+	return DmsOpcode5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsOpcode5Number(number float64) DmsOpcode5 {
+	typ := DmsOpcode5TypeNumber
+
+	return DmsOpcode5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsOpcode5Boolean(boolean bool) DmsOpcode5 {
+	typ := DmsOpcode5TypeBoolean
+
+	return DmsOpcode5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DmsOpcode5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsOpcode5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var dmsOpcode1 DmsOpcode1 = DmsOpcode1{}
+	if err := utils.UnmarshalJSON(data, &dmsOpcode1, "", true, nil); err == nil {
+		u.DmsOpcode1 = &dmsOpcode1
+		u.Type = DmsOpcode5TypeDmsOpcode1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsOpcode5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsOpcode5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsOpcode5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsOpcode5", string(data))
+}
+
+func (u DmsOpcode5) MarshalJSON() ([]byte, error) {
+	if u.DmsOpcode1 != nil {
+		return utils.MarshalJSON(u.DmsOpcode1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsOpcode5: all fields are null")
+}
+
+type DmsOpcodeMappedType string
+
+const (
+	DmsOpcodeMappedTypeMapOfAny          DmsOpcodeMappedType = "mapOfAny"
+	DmsOpcodeMappedTypeStr               DmsOpcodeMappedType = "str"
+	DmsOpcodeMappedTypeNumber            DmsOpcodeMappedType = "number"
+	DmsOpcodeMappedTypeBoolean           DmsOpcodeMappedType = "boolean"
+	DmsOpcodeMappedTypeArrayOfDmsOpcode5 DmsOpcodeMappedType = "arrayOfDmsOpcode5"
+)
+
+// DmsOpcodeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DmsOpcodeMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfDmsOpcode5 []DmsOpcode5   `queryParam:"inline" union:"member"`
+
+	Type DmsOpcodeMappedType
+}
+
+func CreateDmsOpcodeMappedMapOfAny(mapOfAny map[string]any) DmsOpcodeMapped {
+	typ := DmsOpcodeMappedTypeMapOfAny
+
+	return DmsOpcodeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDmsOpcodeMappedStr(str string) DmsOpcodeMapped {
+	typ := DmsOpcodeMappedTypeStr
+
+	return DmsOpcodeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsOpcodeMappedNumber(number float64) DmsOpcodeMapped {
+	typ := DmsOpcodeMappedTypeNumber
+
+	return DmsOpcodeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsOpcodeMappedBoolean(boolean bool) DmsOpcodeMapped {
+	typ := DmsOpcodeMappedTypeBoolean
+
+	return DmsOpcodeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDmsOpcodeMappedArrayOfDmsOpcode5(arrayOfDmsOpcode5 []DmsOpcode5) DmsOpcodeMapped {
+	typ := DmsOpcodeMappedTypeArrayOfDmsOpcode5
+
+	return DmsOpcodeMapped{
+		ArrayOfDmsOpcode5: arrayOfDmsOpcode5,
+		Type:              typ,
+	}
+}
+
+func (u *DmsOpcodeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsOpcodeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DmsOpcodeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsOpcodeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsOpcodeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsOpcodeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDmsOpcode5 []DmsOpcode5 = []DmsOpcode5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDmsOpcode5, "", true, nil); err == nil {
+		u.ArrayOfDmsOpcode5 = arrayOfDmsOpcode5
+		u.Type = DmsOpcodeMappedTypeArrayOfDmsOpcode5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsOpcodeMapped", string(data))
+}
+
+func (u DmsOpcodeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDmsOpcode5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDmsOpcode5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsOpcodeMapped: all fields are null")
+}
 
 // DmsOpcodePayType - Default pay type
 type DmsOpcodePayType string
@@ -98,8 +368,10 @@ type DmsOpcode struct {
 	// Default hourly labor rate
 	LaborRateAmount *float64 `json:"labor_rate_amount,omitempty"`
 	// Vehicle make the operation applies to
-	Make     *string       `json:"make,omitempty"`
-	Metadata []DmsMetadata `json:"metadata,omitempty"`
+	Make *string `json:"make,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *DmsOpcodeMapped `json:"mapped,omitempty"`
+	Metadata []DmsMetadata    `json:"metadata,omitempty"`
 	// Manufacturer labor operation code
 	OemCode *string `json:"oem_code,omitempty"`
 	// Parts included in the operation
@@ -203,6 +475,13 @@ func (d *DmsOpcode) GetMake() *string {
 		return nil
 	}
 	return d.Make
+}
+
+func (d *DmsOpcode) GetMapped() *DmsOpcodeMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DmsOpcode) GetMetadata() []DmsMetadata {

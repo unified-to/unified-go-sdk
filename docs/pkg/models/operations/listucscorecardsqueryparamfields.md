@@ -28,3 +28,4 @@ value := operations.ListUcScorecardsQueryParamFieldsID
 | `ListUcScorecardsQueryParamFieldsQuestions`           | questions                                             |
 | `ListUcScorecardsQueryParamFieldsMetadata`            | metadata                                              |
 | `ListUcScorecardsQueryParamFieldsRaw`                 | raw                                                   |
+| `ListUcScorecardsQueryParamFieldsMapped`              | mapped                                                |

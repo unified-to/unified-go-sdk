@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyRateplan1 struct {
+}
+
+func (p PropertyRateplan1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyRateplan1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyrateplan1
+// #endregion class-body-propertyrateplan1
+
+type PropertyRateplan5Type string
+
+const (
+	PropertyRateplan5TypePropertyRateplan1 PropertyRateplan5Type = "PropertyRateplan_1"
+	PropertyRateplan5TypeStr               PropertyRateplan5Type = "str"
+	PropertyRateplan5TypeNumber            PropertyRateplan5Type = "number"
+	PropertyRateplan5TypeBoolean           PropertyRateplan5Type = "boolean"
+)
+
+type PropertyRateplan5 struct {
+	PropertyRateplan1 *PropertyRateplan1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type PropertyRateplan5Type
+}
+
+func CreatePropertyRateplan5PropertyRateplan1(propertyRateplan1 PropertyRateplan1) PropertyRateplan5 {
+	typ := PropertyRateplan5TypePropertyRateplan1
+
+	return PropertyRateplan5{
+		PropertyRateplan1: &propertyRateplan1,
+		Type:              typ,
+	}
+}
+
+func CreatePropertyRateplan5Str(str string) PropertyRateplan5 {
+	typ := PropertyRateplan5TypeStr
+
+	return PropertyRateplan5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyRateplan5Number(number float64) PropertyRateplan5 {
+	typ := PropertyRateplan5TypeNumber
+
+	return PropertyRateplan5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyRateplan5Boolean(boolean bool) PropertyRateplan5 {
+	typ := PropertyRateplan5TypeBoolean
+
+	return PropertyRateplan5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyRateplan5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyRateplan5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyRateplan1 PropertyRateplan1 = PropertyRateplan1{}
+	if err := utils.UnmarshalJSON(data, &propertyRateplan1, "", true, nil); err == nil {
+		u.PropertyRateplan1 = &propertyRateplan1
+		u.Type = PropertyRateplan5TypePropertyRateplan1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyRateplan5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyRateplan5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyRateplan5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyRateplan5", string(data))
+}
+
+func (u PropertyRateplan5) MarshalJSON() ([]byte, error) {
+	if u.PropertyRateplan1 != nil {
+		return utils.MarshalJSON(u.PropertyRateplan1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyRateplan5: all fields are null")
+}
+
+type PropertyRateplanMappedType string
+
+const (
+	PropertyRateplanMappedTypeMapOfAny                 PropertyRateplanMappedType = "mapOfAny"
+	PropertyRateplanMappedTypeStr                      PropertyRateplanMappedType = "str"
+	PropertyRateplanMappedTypeNumber                   PropertyRateplanMappedType = "number"
+	PropertyRateplanMappedTypeBoolean                  PropertyRateplanMappedType = "boolean"
+	PropertyRateplanMappedTypeArrayOfPropertyRateplan5 PropertyRateplanMappedType = "arrayOfPropertyRateplan5"
+)
+
+// PropertyRateplanMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyRateplanMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfPropertyRateplan5 []PropertyRateplan5 `queryParam:"inline" union:"member"`
+
+	Type PropertyRateplanMappedType
+}
+
+func CreatePropertyRateplanMappedMapOfAny(mapOfAny map[string]any) PropertyRateplanMapped {
+	typ := PropertyRateplanMappedTypeMapOfAny
+
+	return PropertyRateplanMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyRateplanMappedStr(str string) PropertyRateplanMapped {
+	typ := PropertyRateplanMappedTypeStr
+
+	return PropertyRateplanMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyRateplanMappedNumber(number float64) PropertyRateplanMapped {
+	typ := PropertyRateplanMappedTypeNumber
+
+	return PropertyRateplanMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyRateplanMappedBoolean(boolean bool) PropertyRateplanMapped {
+	typ := PropertyRateplanMappedTypeBoolean
+
+	return PropertyRateplanMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyRateplanMappedArrayOfPropertyRateplan5(arrayOfPropertyRateplan5 []PropertyRateplan5) PropertyRateplanMapped {
+	typ := PropertyRateplanMappedTypeArrayOfPropertyRateplan5
+
+	return PropertyRateplanMapped{
+		ArrayOfPropertyRateplan5: arrayOfPropertyRateplan5,
+		Type:                     typ,
+	}
+}
+
+func (u *PropertyRateplanMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyRateplanMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyRateplanMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyRateplanMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyRateplanMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyRateplanMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyRateplan5 []PropertyRateplan5 = []PropertyRateplan5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyRateplan5, "", true, nil); err == nil {
+		u.ArrayOfPropertyRateplan5 = arrayOfPropertyRateplan5
+		u.Type = PropertyRateplanMappedTypeArrayOfPropertyRateplan5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyRateplanMapped", string(data))
+}
+
+func (u PropertyRateplanMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyRateplan5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyRateplan5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyRateplanMapped: all fields are null")
+}
 
 // MealPlan - the meals included in the rate
 type MealPlan string
@@ -63,6 +333,8 @@ type PropertyRateplan struct {
 	IsActive *bool `json:"is_active,omitempty"`
 	// pointer to the Property Listing this rate plan belongs to
 	ListingID *string `json:"listing_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyRateplanMapped `json:"mapped,omitempty"`
 	// maximum length of stay, in nights
 	MaxNights *float64 `json:"max_nights,omitempty"`
 	// the meals included in the rate
@@ -150,6 +422,13 @@ func (p *PropertyRateplan) GetListingID() *string {
 		return nil
 	}
 	return p.ListingID
+}
+
+func (p *PropertyRateplan) GetMapped() *PropertyRateplanMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyRateplan) GetMaxNights() *float64 {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type SocialPost1 struct {
+}
+
+func (s SocialPost1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SocialPost1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-socialpost1
+// #endregion class-body-socialpost1
+
+type SocialPost5Type string
+
+const (
+	SocialPost5TypeSocialPost1 SocialPost5Type = "SocialPost_1"
+	SocialPost5TypeStr         SocialPost5Type = "str"
+	SocialPost5TypeNumber      SocialPost5Type = "number"
+	SocialPost5TypeBoolean     SocialPost5Type = "boolean"
+)
+
+type SocialPost5 struct {
+	SocialPost1 *SocialPost1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type SocialPost5Type
+}
+
+func CreateSocialPost5SocialPost1(socialPost1 SocialPost1) SocialPost5 {
+	typ := SocialPost5TypeSocialPost1
+
+	return SocialPost5{
+		SocialPost1: &socialPost1,
+		Type:        typ,
+	}
+}
+
+func CreateSocialPost5Str(str string) SocialPost5 {
+	typ := SocialPost5TypeStr
+
+	return SocialPost5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialPost5Number(number float64) SocialPost5 {
+	typ := SocialPost5TypeNumber
+
+	return SocialPost5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialPost5Boolean(boolean bool) SocialPost5 {
+	typ := SocialPost5TypeBoolean
+
+	return SocialPost5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *SocialPost5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialPost5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var socialPost1 SocialPost1 = SocialPost1{}
+	if err := utils.UnmarshalJSON(data, &socialPost1, "", true, nil); err == nil {
+		u.SocialPost1 = &socialPost1
+		u.Type = SocialPost5TypeSocialPost1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialPost5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialPost5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialPost5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialPost5", string(data))
+}
+
+func (u SocialPost5) MarshalJSON() ([]byte, error) {
+	if u.SocialPost1 != nil {
+		return utils.MarshalJSON(u.SocialPost1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialPost5: all fields are null")
+}
+
+type SocialPostMappedType string
+
+const (
+	SocialPostMappedTypeMapOfAny           SocialPostMappedType = "mapOfAny"
+	SocialPostMappedTypeStr                SocialPostMappedType = "str"
+	SocialPostMappedTypeNumber             SocialPostMappedType = "number"
+	SocialPostMappedTypeBoolean            SocialPostMappedType = "boolean"
+	SocialPostMappedTypeArrayOfSocialPost5 SocialPostMappedType = "arrayOfSocialPost5"
+)
+
+// SocialPostMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type SocialPostMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfSocialPost5 []SocialPost5  `queryParam:"inline" union:"member"`
+
+	Type SocialPostMappedType
+}
+
+func CreateSocialPostMappedMapOfAny(mapOfAny map[string]any) SocialPostMapped {
+	typ := SocialPostMappedTypeMapOfAny
+
+	return SocialPostMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateSocialPostMappedStr(str string) SocialPostMapped {
+	typ := SocialPostMappedTypeStr
+
+	return SocialPostMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialPostMappedNumber(number float64) SocialPostMapped {
+	typ := SocialPostMappedTypeNumber
+
+	return SocialPostMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialPostMappedBoolean(boolean bool) SocialPostMapped {
+	typ := SocialPostMappedTypeBoolean
+
+	return SocialPostMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateSocialPostMappedArrayOfSocialPost5(arrayOfSocialPost5 []SocialPost5) SocialPostMapped {
+	typ := SocialPostMappedTypeArrayOfSocialPost5
+
+	return SocialPostMapped{
+		ArrayOfSocialPost5: arrayOfSocialPost5,
+		Type:               typ,
+	}
+}
+
+func (u *SocialPostMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialPostMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = SocialPostMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialPostMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialPostMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialPostMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfSocialPost5 []SocialPost5 = []SocialPost5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfSocialPost5, "", true, nil); err == nil {
+		u.ArrayOfSocialPost5 = arrayOfSocialPost5
+		u.Type = SocialPostMappedTypeArrayOfSocialPost5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialPostMapped", string(data))
+}
+
+func (u SocialPostMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfSocialPost5 != nil {
+		return utils.MarshalJSON(u.ArrayOfSocialPost5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialPostMapped: all fields are null")
+}
 
 // Platform - The social network the post is published on
 type Platform string
@@ -214,6 +484,8 @@ type SocialPost struct {
 	IsAiGenerated *bool `json:"is_ai_generated,omitempty"`
 	// Language code of the post content
 	Language *string `json:"language,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *SocialPostMapped `json:"mapped,omitempty"`
 	// Media assets attached to the post
 	Media    []SocialMedia    `json:"media,omitempty"`
 	Metadata []SocialMetadata `json:"metadata,omitempty"`
@@ -310,6 +582,13 @@ func (s *SocialPost) GetLanguage() *string {
 		return nil
 	}
 	return s.Language
+}
+
+func (s *SocialPost) GetMapped() *SocialPostMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *SocialPost) GetMedia() []SocialMedia {

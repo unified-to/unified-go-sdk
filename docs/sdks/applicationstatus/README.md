@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsStatus != nil {
-        // handle response
+        switch res.AtsStatus.Mapped.Type {
+            case shared.AtsStatusMappedTypeMapOfAny:
+                // res.AtsStatus.Mapped.MapOfAny is populated
+            case shared.AtsStatusMappedTypeStr:
+                // res.AtsStatus.Mapped.Str is populated
+            case shared.AtsStatusMappedTypeNumber:
+                // res.AtsStatus.Mapped.Number is populated
+            case shared.AtsStatusMappedTypeBoolean:
+                // res.AtsStatus.Mapped.Boolean is populated
+            case shared.AtsStatusMappedTypeArrayOfAtsStatus5:
+                // res.AtsStatus.Mapped.ArrayOfAtsStatus5 is populated
+        }
+
     }
 }
 ```

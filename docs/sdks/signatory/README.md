@@ -41,12 +41,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("33170745-1bf1-4683-bce0-2f82b15dc212"),
+            ID: unifiedgosdk.Pointer("5a657e90-a613-41d5-b3a0-1a0e3d9cbf15"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-16T09:42:31.203Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-16T20:20:35.895Z"),
         },
         ConnectionID: "<id>",
     })
@@ -54,7 +54,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningSignatory != nil {
-        // handle response
+        switch res.SigningSignatory.Mapped.Type {
+            case shared.SigningSignatoryMappedTypeMapOfAny:
+                // res.SigningSignatory.Mapped.MapOfAny is populated
+            case shared.SigningSignatoryMappedTypeStr:
+                // res.SigningSignatory.Mapped.Str is populated
+            case shared.SigningSignatoryMappedTypeNumber:
+                // res.SigningSignatory.Mapped.Number is populated
+            case shared.SigningSignatoryMappedTypeBoolean:
+                // res.SigningSignatory.Mapped.Boolean is populated
+            case shared.SigningSignatoryMappedTypeArrayOfSigningSignatory5:
+                // res.SigningSignatory.Mapped.ArrayOfSigningSignatory5 is populated
+        }
+
     }
 }
 ```
@@ -92,6 +104,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -109,7 +122,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningSignatory != nil {
-        // handle response
+        switch res.SigningSignatory.Mapped.Type {
+            case shared.SigningSignatoryMappedTypeMapOfAny:
+                // res.SigningSignatory.Mapped.MapOfAny is populated
+            case shared.SigningSignatoryMappedTypeStr:
+                // res.SigningSignatory.Mapped.Str is populated
+            case shared.SigningSignatoryMappedTypeNumber:
+                // res.SigningSignatory.Mapped.Number is populated
+            case shared.SigningSignatoryMappedTypeBoolean:
+                // res.SigningSignatory.Mapped.Boolean is populated
+            case shared.SigningSignatoryMappedTypeArrayOfSigningSignatory5:
+                // res.SigningSignatory.Mapped.ArrayOfSigningSignatory5 is populated
+        }
+
     }
 }
 ```
@@ -216,12 +241,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("e4e60210-2013-410c-b585-bcfc5b4a32b8"),
+            ID: unifiedgosdk.Pointer("80a11d72-a472-4907-a9b1-9d24b9f230cb"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-16T09:42:31.205Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-16T20:20:35.898Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -230,7 +255,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningSignatory != nil {
-        // handle response
+        switch res.SigningSignatory.Mapped.Type {
+            case shared.SigningSignatoryMappedTypeMapOfAny:
+                // res.SigningSignatory.Mapped.MapOfAny is populated
+            case shared.SigningSignatoryMappedTypeStr:
+                // res.SigningSignatory.Mapped.Str is populated
+            case shared.SigningSignatoryMappedTypeNumber:
+                // res.SigningSignatory.Mapped.Number is populated
+            case shared.SigningSignatoryMappedTypeBoolean:
+                // res.SigningSignatory.Mapped.Boolean is populated
+            case shared.SigningSignatoryMappedTypeArrayOfSigningSignatory5:
+                // res.SigningSignatory.Mapped.ArrayOfSigningSignatory5 is populated
+        }
+
     }
 }
 ```
@@ -338,12 +375,12 @@ func main() {
         SigningSignatory: shared.SigningSignatory{
             CreatedAt: types.MustNewTimeFromString("2022-04-16T19:25:01.966Z"),
             Email: unifiedgosdk.Pointer("karli.fisher@icloud.com"),
-            ID: unifiedgosdk.Pointer("e4e60210-2013-410c-b585-bcfc5b4a32b8"),
+            ID: unifiedgosdk.Pointer("80a11d72-a472-4907-a9b1-9d24b9f230cb"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Karli Fisher"),
             Role: shared.SigningSignatoryRoleSigner.ToPointer(),
             Status: shared.SigningSignatoryStatusError.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-06-16T09:42:31.205Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-06-16T20:20:35.898Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -352,7 +389,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningSignatory != nil {
-        // handle response
+        switch res.SigningSignatory.Mapped.Type {
+            case shared.SigningSignatoryMappedTypeMapOfAny:
+                // res.SigningSignatory.Mapped.MapOfAny is populated
+            case shared.SigningSignatoryMappedTypeStr:
+                // res.SigningSignatory.Mapped.Str is populated
+            case shared.SigningSignatoryMappedTypeNumber:
+                // res.SigningSignatory.Mapped.Number is populated
+            case shared.SigningSignatoryMappedTypeBoolean:
+                // res.SigningSignatory.Mapped.Boolean is populated
+            case shared.SigningSignatoryMappedTypeArrayOfSigningSignatory5:
+                // res.SigningSignatory.Mapped.ArrayOfSigningSignatory5 is populated
+        }
+
     }
 }
 ```

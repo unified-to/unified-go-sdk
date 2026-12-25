@@ -26,3 +26,4 @@ value := operations.CreateDatastoreDatabaseQueryParamFieldsID
 | `CreateDatastoreDatabaseQueryParamFieldsRegion`      | region                                               |
 | `CreateDatastoreDatabaseQueryParamFieldsMetadata`    | metadata                                             |
 | `CreateDatastoreDatabaseQueryParamFieldsRaw`         | raw                                                  |
+| `CreateDatastoreDatabaseQueryParamFieldsMapped`      | mapped                                               |

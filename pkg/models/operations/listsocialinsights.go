@@ -22,6 +22,7 @@ const (
 	ListSocialInsightsQueryParamFieldsValue     ListSocialInsightsQueryParamFields = "value"
 	ListSocialInsightsQueryParamFieldsMetadata  ListSocialInsightsQueryParamFields = "metadata"
 	ListSocialInsightsQueryParamFieldsRaw       ListSocialInsightsQueryParamFields = "raw"
+	ListSocialInsightsQueryParamFieldsMapped    ListSocialInsightsQueryParamFields = "mapped"
 )
 
 func (e ListSocialInsightsQueryParamFields) ToPointer() *ListSocialInsightsQueryParamFields {
@@ -41,6 +42,7 @@ func ListSocialInsightsQueryParamFieldsValues() []ListSocialInsightsQueryParamFi
 		ListSocialInsightsQueryParamFieldsValue,
 		ListSocialInsightsQueryParamFieldsMetadata,
 		ListSocialInsightsQueryParamFieldsRaw,
+		ListSocialInsightsQueryParamFieldsMapped,
 	}
 }
 func (e *ListSocialInsightsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *ListSocialInsightsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListSocialInsightsQueryParamFields(v)
 		return nil
 	default:

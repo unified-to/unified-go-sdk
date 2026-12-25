@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -129,6 +131,274 @@ func (e *ComputeInstanceGpuModel) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type ComputeInstance1 struct {
+}
+
+func (c ComputeInstance1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeInstance1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computeinstance1
+// #endregion class-body-computeinstance1
+
+type ComputeInstance5Type string
+
+const (
+	ComputeInstance5TypeComputeInstance1 ComputeInstance5Type = "ComputeInstance_1"
+	ComputeInstance5TypeStr              ComputeInstance5Type = "str"
+	ComputeInstance5TypeNumber           ComputeInstance5Type = "number"
+	ComputeInstance5TypeBoolean          ComputeInstance5Type = "boolean"
+)
+
+type ComputeInstance5 struct {
+	ComputeInstance1 *ComputeInstance1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type ComputeInstance5Type
+}
+
+func CreateComputeInstance5ComputeInstance1(computeInstance1 ComputeInstance1) ComputeInstance5 {
+	typ := ComputeInstance5TypeComputeInstance1
+
+	return ComputeInstance5{
+		ComputeInstance1: &computeInstance1,
+		Type:             typ,
+	}
+}
+
+func CreateComputeInstance5Str(str string) ComputeInstance5 {
+	typ := ComputeInstance5TypeStr
+
+	return ComputeInstance5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeInstance5Number(number float64) ComputeInstance5 {
+	typ := ComputeInstance5TypeNumber
+
+	return ComputeInstance5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeInstance5Boolean(boolean bool) ComputeInstance5 {
+	typ := ComputeInstance5TypeBoolean
+
+	return ComputeInstance5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeInstance5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeInstance5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeInstance1 ComputeInstance1 = ComputeInstance1{}
+	if err := utils.UnmarshalJSON(data, &computeInstance1, "", true, nil); err == nil {
+		u.ComputeInstance1 = &computeInstance1
+		u.Type = ComputeInstance5TypeComputeInstance1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeInstance5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeInstance5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeInstance5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeInstance5", string(data))
+}
+
+func (u ComputeInstance5) MarshalJSON() ([]byte, error) {
+	if u.ComputeInstance1 != nil {
+		return utils.MarshalJSON(u.ComputeInstance1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeInstance5: all fields are null")
+}
+
+type ComputeInstanceMappedType string
+
+const (
+	ComputeInstanceMappedTypeMapOfAny                ComputeInstanceMappedType = "mapOfAny"
+	ComputeInstanceMappedTypeStr                     ComputeInstanceMappedType = "str"
+	ComputeInstanceMappedTypeNumber                  ComputeInstanceMappedType = "number"
+	ComputeInstanceMappedTypeBoolean                 ComputeInstanceMappedType = "boolean"
+	ComputeInstanceMappedTypeArrayOfComputeInstance5 ComputeInstanceMappedType = "arrayOfComputeInstance5"
+)
+
+// ComputeInstanceMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeInstanceMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfComputeInstance5 []ComputeInstance5 `queryParam:"inline" union:"member"`
+
+	Type ComputeInstanceMappedType
+}
+
+func CreateComputeInstanceMappedMapOfAny(mapOfAny map[string]any) ComputeInstanceMapped {
+	typ := ComputeInstanceMappedTypeMapOfAny
+
+	return ComputeInstanceMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeInstanceMappedStr(str string) ComputeInstanceMapped {
+	typ := ComputeInstanceMappedTypeStr
+
+	return ComputeInstanceMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeInstanceMappedNumber(number float64) ComputeInstanceMapped {
+	typ := ComputeInstanceMappedTypeNumber
+
+	return ComputeInstanceMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeInstanceMappedBoolean(boolean bool) ComputeInstanceMapped {
+	typ := ComputeInstanceMappedTypeBoolean
+
+	return ComputeInstanceMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeInstanceMappedArrayOfComputeInstance5(arrayOfComputeInstance5 []ComputeInstance5) ComputeInstanceMapped {
+	typ := ComputeInstanceMappedTypeArrayOfComputeInstance5
+
+	return ComputeInstanceMapped{
+		ArrayOfComputeInstance5: arrayOfComputeInstance5,
+		Type:                    typ,
+	}
+}
+
+func (u *ComputeInstanceMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeInstanceMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeInstanceMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeInstanceMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeInstanceMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeInstanceMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeInstance5 []ComputeInstance5 = []ComputeInstance5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeInstance5, "", true, nil); err == nil {
+		u.ArrayOfComputeInstance5 = arrayOfComputeInstance5
+		u.Type = ComputeInstanceMappedTypeArrayOfComputeInstance5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeInstanceMapped", string(data))
+}
+
+func (u ComputeInstanceMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeInstance5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeInstance5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeInstanceMapped: all fields are null")
 }
 
 // Market - Pricing market the instance runs in
@@ -396,6 +666,8 @@ type ComputeInstance struct {
 	IdleTimeoutSeconds *float64 `json:"idle_timeout_seconds,omitempty"`
 	// Container or OS image, when not created from a template
 	Image *string `json:"image,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ComputeInstanceMapped `json:"mapped,omitempty"`
 	// Pricing market the instance runs in
 	Market *Market `json:"market,omitempty"`
 	// System memory in MiB
@@ -569,6 +841,13 @@ func (c *ComputeInstance) GetImage() *string {
 		return nil
 	}
 	return c.Image
+}
+
+func (c *ComputeInstance) GetMapped() *ComputeInstanceMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeInstance) GetMarket() *Market {

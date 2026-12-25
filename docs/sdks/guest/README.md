@@ -56,7 +56,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("7098ca73-406d-4427-b21c-893830919878"),
+            ID: unifiedgosdk.Pointer("aebff98a-2c09-426b-ac43-22523eccc19c"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -70,7 +70,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-13T01:24:45.788Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T18:22:00.612Z"),
         },
         ConnectionID: "<id>",
     })
@@ -78,7 +78,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```
@@ -116,6 +128,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -133,7 +146,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```
@@ -255,7 +280,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("f43d99b6-c1f0-4ba6-96c2-a6dcdd9de672"),
+            ID: unifiedgosdk.Pointer("c1ca40c2-317b-47cd-8c49-1c490ef45d2f"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -269,7 +294,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-13T01:24:45.792Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T18:22:00.618Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -278,7 +303,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```
@@ -401,7 +438,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("f43d99b6-c1f0-4ba6-96c2-a6dcdd9de672"),
+            ID: unifiedgosdk.Pointer("c1ca40c2-317b-47cd-8c49-1c490ef45d2f"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -415,7 +452,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-13T01:24:45.792Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T18:22:00.618Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -424,7 +461,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```

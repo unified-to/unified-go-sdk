@@ -37,6 +37,7 @@ const (
 	PatchCommerceReviewQueryParamFieldsMetadata         PatchCommerceReviewQueryParamFields = "metadata"
 	PatchCommerceReviewQueryParamFieldsURL              PatchCommerceReviewQueryParamFields = "url"
 	PatchCommerceReviewQueryParamFieldsRaw              PatchCommerceReviewQueryParamFields = "raw"
+	PatchCommerceReviewQueryParamFieldsMapped           PatchCommerceReviewQueryParamFields = "mapped"
 )
 
 func (e PatchCommerceReviewQueryParamFields) ToPointer() *PatchCommerceReviewQueryParamFields {
@@ -71,6 +72,7 @@ func PatchCommerceReviewQueryParamFieldsValues() []PatchCommerceReviewQueryParam
 		PatchCommerceReviewQueryParamFieldsMetadata,
 		PatchCommerceReviewQueryParamFieldsURL,
 		PatchCommerceReviewQueryParamFieldsRaw,
+		PatchCommerceReviewQueryParamFieldsMapped,
 	}
 }
 func (e *PatchCommerceReviewQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -128,6 +130,8 @@ func (e *PatchCommerceReviewQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchCommerceReviewQueryParamFields(v)
 		return nil
 	default:

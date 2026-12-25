@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type UcCall1 struct {
+}
+
+func (u UcCall1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UcCall1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-uccall1
+// #endregion class-body-uccall1
+
+type UcCall5Type string
+
+const (
+	UcCall5TypeUcCall1 UcCall5Type = "UcCall_1"
+	UcCall5TypeStr     UcCall5Type = "str"
+	UcCall5TypeNumber  UcCall5Type = "number"
+	UcCall5TypeBoolean UcCall5Type = "boolean"
+)
+
+type UcCall5 struct {
+	UcCall1 *UcCall1 `queryParam:"inline" union:"member"`
+	Str     *string  `queryParam:"inline" union:"member"`
+	Number  *float64 `queryParam:"inline" union:"member"`
+	Boolean *bool    `queryParam:"inline" union:"member"`
+
+	Type UcCall5Type
+}
+
+func CreateUcCall5UcCall1(ucCall1 UcCall1) UcCall5 {
+	typ := UcCall5TypeUcCall1
+
+	return UcCall5{
+		UcCall1: &ucCall1,
+		Type:    typ,
+	}
+}
+
+func CreateUcCall5Str(str string) UcCall5 {
+	typ := UcCall5TypeStr
+
+	return UcCall5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcCall5Number(number float64) UcCall5 {
+	typ := UcCall5TypeNumber
+
+	return UcCall5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcCall5Boolean(boolean bool) UcCall5 {
+	typ := UcCall5TypeBoolean
+
+	return UcCall5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *UcCall5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcCall5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ucCall1 UcCall1 = UcCall1{}
+	if err := utils.UnmarshalJSON(data, &ucCall1, "", true, nil); err == nil {
+		u.UcCall1 = &ucCall1
+		u.Type = UcCall5TypeUcCall1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcCall5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcCall5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcCall5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcCall5", string(data))
+}
+
+func (u UcCall5) MarshalJSON() ([]byte, error) {
+	if u.UcCall1 != nil {
+		return utils.MarshalJSON(u.UcCall1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcCall5: all fields are null")
+}
+
+type UcCallMappedType string
+
+const (
+	UcCallMappedTypeMapOfAny       UcCallMappedType = "mapOfAny"
+	UcCallMappedTypeStr            UcCallMappedType = "str"
+	UcCallMappedTypeNumber         UcCallMappedType = "number"
+	UcCallMappedTypeBoolean        UcCallMappedType = "boolean"
+	UcCallMappedTypeArrayOfUcCall5 UcCallMappedType = "arrayOfUcCall5"
+)
+
+// UcCallMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type UcCallMapped struct {
+	MapOfAny       map[string]any `queryParam:"inline" union:"member"`
+	Str            *string        `queryParam:"inline" union:"member"`
+	Number         *float64       `queryParam:"inline" union:"member"`
+	Boolean        *bool          `queryParam:"inline" union:"member"`
+	ArrayOfUcCall5 []UcCall5      `queryParam:"inline" union:"member"`
+
+	Type UcCallMappedType
+}
+
+func CreateUcCallMappedMapOfAny(mapOfAny map[string]any) UcCallMapped {
+	typ := UcCallMappedTypeMapOfAny
+
+	return UcCallMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateUcCallMappedStr(str string) UcCallMapped {
+	typ := UcCallMappedTypeStr
+
+	return UcCallMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcCallMappedNumber(number float64) UcCallMapped {
+	typ := UcCallMappedTypeNumber
+
+	return UcCallMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcCallMappedBoolean(boolean bool) UcCallMapped {
+	typ := UcCallMappedTypeBoolean
+
+	return UcCallMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateUcCallMappedArrayOfUcCall5(arrayOfUcCall5 []UcCall5) UcCallMapped {
+	typ := UcCallMappedTypeArrayOfUcCall5
+
+	return UcCallMapped{
+		ArrayOfUcCall5: arrayOfUcCall5,
+		Type:           typ,
+	}
+}
+
+func (u *UcCallMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcCallMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = UcCallMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcCallMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcCallMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcCallMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfUcCall5 []UcCall5 = []UcCall5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfUcCall5, "", true, nil); err == nil {
+		u.ArrayOfUcCall5 = arrayOfUcCall5
+		u.Type = UcCallMappedTypeArrayOfUcCall5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcCallMapped", string(data))
+}
+
+func (u UcCallMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfUcCall5 != nil {
+		return utils.MarshalJSON(u.ArrayOfUcCall5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcCallMapped: all fields are null")
+}
 
 // UcCallStatus - The current or final status of the call
 type UcCallStatus string
@@ -107,7 +377,9 @@ type UcCall struct {
 	// Write-only: what the call does once answered (create/update only; never returned)
 	Instructions []UcCallInstruction `json:"instructions,omitempty"`
 	IsPrivate    *bool               `json:"is_private,omitempty"`
-	Metadata     []UcMetadata        `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *UcCallMapped `json:"mapped,omitempty"`
+	Metadata []UcMetadata  `json:"metadata,omitempty"`
 	// Agent notes on the call (wrap-up or disposition notes)
 	Notes *string `json:"notes,omitempty"`
 	// The parent call (leg) that this call belongs to
@@ -233,6 +505,13 @@ func (u *UcCall) GetIsPrivate() *bool {
 		return nil
 	}
 	return u.IsPrivate
+}
+
+func (u *UcCall) GetMapped() *UcCallMapped {
+	if u == nil {
+		return nil
+	}
+	return u.Mapped
 }
 
 func (u *UcCall) GetMetadata() []UcMetadata {

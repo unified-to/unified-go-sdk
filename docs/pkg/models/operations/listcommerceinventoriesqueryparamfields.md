@@ -24,3 +24,4 @@ value := operations.ListCommerceInventoriesQueryParamFieldsID
 | `ListCommerceInventoriesQueryParamFieldsAvailable`     | available                                              |
 | `ListCommerceInventoriesQueryParamFieldsMetadata`      | metadata                                               |
 | `ListCommerceInventoriesQueryParamFieldsRaw`           | raw                                                    |
+| `ListCommerceInventoriesQueryParamFieldsMapped`        | mapped                                                 |

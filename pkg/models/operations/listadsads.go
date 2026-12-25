@@ -44,6 +44,7 @@ const (
 	ListAdsAdsQueryParamFieldsAdStrength       ListAdsAdsQueryParamFields = "ad_strength"
 	ListAdsAdsQueryParamFieldsMetadata         ListAdsAdsQueryParamFields = "metadata"
 	ListAdsAdsQueryParamFieldsRaw              ListAdsAdsQueryParamFields = "raw"
+	ListAdsAdsQueryParamFieldsMapped           ListAdsAdsQueryParamFields = "mapped"
 	ListAdsAdsQueryParamFieldsEffectiveStatus  ListAdsAdsQueryParamFields = "effective_status"
 )
 
@@ -86,6 +87,7 @@ func ListAdsAdsQueryParamFieldsValues() []ListAdsAdsQueryParamFields {
 		ListAdsAdsQueryParamFieldsAdStrength,
 		ListAdsAdsQueryParamFieldsMetadata,
 		ListAdsAdsQueryParamFieldsRaw,
+		ListAdsAdsQueryParamFieldsMapped,
 		ListAdsAdsQueryParamFieldsEffectiveStatus,
 	}
 }
@@ -158,6 +160,8 @@ func (e *ListAdsAdsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "effective_status":
 		*e = ListAdsAdsQueryParamFields(v)

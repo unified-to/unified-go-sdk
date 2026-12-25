@@ -29,6 +29,7 @@ const (
 	ListComputeGputypesQueryParamFieldsAvailability    ListComputeGputypesQueryParamFields = "availability"
 	ListComputeGputypesQueryParamFieldsMetadata        ListComputeGputypesQueryParamFields = "metadata"
 	ListComputeGputypesQueryParamFieldsRaw             ListComputeGputypesQueryParamFields = "raw"
+	ListComputeGputypesQueryParamFieldsMapped          ListComputeGputypesQueryParamFields = "mapped"
 )
 
 func (e ListComputeGputypesQueryParamFields) ToPointer() *ListComputeGputypesQueryParamFields {
@@ -55,6 +56,7 @@ func ListComputeGputypesQueryParamFieldsValues() []ListComputeGputypesQueryParam
 		ListComputeGputypesQueryParamFieldsAvailability,
 		ListComputeGputypesQueryParamFieldsMetadata,
 		ListComputeGputypesQueryParamFieldsRaw,
+		ListComputeGputypesQueryParamFieldsMapped,
 	}
 }
 func (e *ListComputeGputypesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *ListComputeGputypesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListComputeGputypesQueryParamFields(v)
 		return nil
 	default:

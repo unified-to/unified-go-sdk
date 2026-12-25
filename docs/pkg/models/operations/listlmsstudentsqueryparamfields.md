@@ -27,4 +27,5 @@ value := operations.ListLmsStudentsQueryParamFieldsID
 | `ListLmsStudentsQueryParamFieldsImageURL`         | image_url                                         |
 | `ListLmsStudentsQueryParamFieldsMetadata`         | metadata                                          |
 | `ListLmsStudentsQueryParamFieldsRaw`              | raw                                               |
+| `ListLmsStudentsQueryParamFieldsMapped`           | mapped                                            |
 | `ListLmsStudentsQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                              |

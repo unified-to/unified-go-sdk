@@ -43,3 +43,4 @@ value := operations.CreateCommerceItemvariantQueryParamFieldsID
 | `CreateCommerceItemvariantQueryParamFieldsMetadata`          | metadata                                                     |
 | `CreateCommerceItemvariantQueryParamFieldsItems`             | items                                                        |
 | `CreateCommerceItemvariantQueryParamFieldsRaw`               | raw                                                          |
+| `CreateCommerceItemvariantQueryParamFieldsMapped`            | mapped                                                       |

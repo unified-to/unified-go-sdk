@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type SocialReview1 struct {
+}
+
+func (s SocialReview1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SocialReview1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-socialreview1
+// #endregion class-body-socialreview1
+
+type SocialReview5Type string
+
+const (
+	SocialReview5TypeSocialReview1 SocialReview5Type = "SocialReview_1"
+	SocialReview5TypeStr           SocialReview5Type = "str"
+	SocialReview5TypeNumber        SocialReview5Type = "number"
+	SocialReview5TypeBoolean       SocialReview5Type = "boolean"
+)
+
+type SocialReview5 struct {
+	SocialReview1 *SocialReview1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type SocialReview5Type
+}
+
+func CreateSocialReview5SocialReview1(socialReview1 SocialReview1) SocialReview5 {
+	typ := SocialReview5TypeSocialReview1
+
+	return SocialReview5{
+		SocialReview1: &socialReview1,
+		Type:          typ,
+	}
+}
+
+func CreateSocialReview5Str(str string) SocialReview5 {
+	typ := SocialReview5TypeStr
+
+	return SocialReview5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialReview5Number(number float64) SocialReview5 {
+	typ := SocialReview5TypeNumber
+
+	return SocialReview5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialReview5Boolean(boolean bool) SocialReview5 {
+	typ := SocialReview5TypeBoolean
+
+	return SocialReview5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *SocialReview5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialReview5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var socialReview1 SocialReview1 = SocialReview1{}
+	if err := utils.UnmarshalJSON(data, &socialReview1, "", true, nil); err == nil {
+		u.SocialReview1 = &socialReview1
+		u.Type = SocialReview5TypeSocialReview1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialReview5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialReview5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialReview5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialReview5", string(data))
+}
+
+func (u SocialReview5) MarshalJSON() ([]byte, error) {
+	if u.SocialReview1 != nil {
+		return utils.MarshalJSON(u.SocialReview1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialReview5: all fields are null")
+}
+
+type SocialReviewMappedType string
+
+const (
+	SocialReviewMappedTypeMapOfAny             SocialReviewMappedType = "mapOfAny"
+	SocialReviewMappedTypeStr                  SocialReviewMappedType = "str"
+	SocialReviewMappedTypeNumber               SocialReviewMappedType = "number"
+	SocialReviewMappedTypeBoolean              SocialReviewMappedType = "boolean"
+	SocialReviewMappedTypeArrayOfSocialReview5 SocialReviewMappedType = "arrayOfSocialReview5"
+)
+
+// SocialReviewMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type SocialReviewMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfSocialReview5 []SocialReview5 `queryParam:"inline" union:"member"`
+
+	Type SocialReviewMappedType
+}
+
+func CreateSocialReviewMappedMapOfAny(mapOfAny map[string]any) SocialReviewMapped {
+	typ := SocialReviewMappedTypeMapOfAny
+
+	return SocialReviewMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateSocialReviewMappedStr(str string) SocialReviewMapped {
+	typ := SocialReviewMappedTypeStr
+
+	return SocialReviewMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialReviewMappedNumber(number float64) SocialReviewMapped {
+	typ := SocialReviewMappedTypeNumber
+
+	return SocialReviewMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialReviewMappedBoolean(boolean bool) SocialReviewMapped {
+	typ := SocialReviewMappedTypeBoolean
+
+	return SocialReviewMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateSocialReviewMappedArrayOfSocialReview5(arrayOfSocialReview5 []SocialReview5) SocialReviewMapped {
+	typ := SocialReviewMappedTypeArrayOfSocialReview5
+
+	return SocialReviewMapped{
+		ArrayOfSocialReview5: arrayOfSocialReview5,
+		Type:                 typ,
+	}
+}
+
+func (u *SocialReviewMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialReviewMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = SocialReviewMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialReviewMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialReviewMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialReviewMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfSocialReview5 []SocialReview5 = []SocialReview5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfSocialReview5, "", true, nil); err == nil {
+		u.ArrayOfSocialReview5 = arrayOfSocialReview5
+		u.Type = SocialReviewMappedTypeArrayOfSocialReview5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialReviewMapped", string(data))
+}
+
+func (u SocialReviewMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfSocialReview5 != nil {
+		return utils.MarshalJSON(u.ArrayOfSocialReview5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialReviewMapped: all fields are null")
+}
 
 type SocialReview struct {
 	// Profile image URL of the reviewer
@@ -19,8 +289,10 @@ type SocialReview struct {
 	// When the review was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// Unique identifier for the review
-	ID       *string          `json:"id,omitempty"`
-	Metadata []SocialMetadata `json:"metadata,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *SocialReviewMapped `json:"mapped,omitempty"`
+	Metadata []SocialMetadata    `json:"metadata,omitempty"`
 	// The social profile (page/handle/listing) being reviewed
 	ProfileID *string `json:"profile_id,omitempty"`
 	// Star rating, typically 1-5
@@ -88,6 +360,13 @@ func (s *SocialReview) GetID() *string {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *SocialReview) GetMapped() *SocialReviewMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *SocialReview) GetMetadata() []SocialMetadata {

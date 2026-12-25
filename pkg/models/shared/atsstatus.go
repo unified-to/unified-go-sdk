@@ -2,6 +2,280 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type AtsStatus1 struct {
+}
+
+func (a AtsStatus1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsStatus1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atsstatus1
+// #endregion class-body-atsstatus1
+
+type AtsStatus5Type string
+
+const (
+	AtsStatus5TypeAtsStatus1 AtsStatus5Type = "AtsStatus_1"
+	AtsStatus5TypeStr        AtsStatus5Type = "str"
+	AtsStatus5TypeNumber     AtsStatus5Type = "number"
+	AtsStatus5TypeBoolean    AtsStatus5Type = "boolean"
+)
+
+type AtsStatus5 struct {
+	AtsStatus1 *AtsStatus1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type AtsStatus5Type
+}
+
+func CreateAtsStatus5AtsStatus1(atsStatus1 AtsStatus1) AtsStatus5 {
+	typ := AtsStatus5TypeAtsStatus1
+
+	return AtsStatus5{
+		AtsStatus1: &atsStatus1,
+		Type:       typ,
+	}
+}
+
+func CreateAtsStatus5Str(str string) AtsStatus5 {
+	typ := AtsStatus5TypeStr
+
+	return AtsStatus5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsStatus5Number(number float64) AtsStatus5 {
+	typ := AtsStatus5TypeNumber
+
+	return AtsStatus5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsStatus5Boolean(boolean bool) AtsStatus5 {
+	typ := AtsStatus5TypeBoolean
+
+	return AtsStatus5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsStatus5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsStatus5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsStatus1 AtsStatus1 = AtsStatus1{}
+	if err := utils.UnmarshalJSON(data, &atsStatus1, "", true, nil); err == nil {
+		u.AtsStatus1 = &atsStatus1
+		u.Type = AtsStatus5TypeAtsStatus1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsStatus5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsStatus5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsStatus5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsStatus5", string(data))
+}
+
+func (u AtsStatus5) MarshalJSON() ([]byte, error) {
+	if u.AtsStatus1 != nil {
+		return utils.MarshalJSON(u.AtsStatus1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsStatus5: all fields are null")
+}
+
+type AtsStatusMappedType string
+
+const (
+	AtsStatusMappedTypeMapOfAny          AtsStatusMappedType = "mapOfAny"
+	AtsStatusMappedTypeStr               AtsStatusMappedType = "str"
+	AtsStatusMappedTypeNumber            AtsStatusMappedType = "number"
+	AtsStatusMappedTypeBoolean           AtsStatusMappedType = "boolean"
+	AtsStatusMappedTypeArrayOfAtsStatus5 AtsStatusMappedType = "arrayOfAtsStatus5"
+)
+
+// AtsStatusMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsStatusMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAtsStatus5 []AtsStatus5   `queryParam:"inline" union:"member"`
+
+	Type AtsStatusMappedType
+}
+
+func CreateAtsStatusMappedMapOfAny(mapOfAny map[string]any) AtsStatusMapped {
+	typ := AtsStatusMappedTypeMapOfAny
+
+	return AtsStatusMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsStatusMappedStr(str string) AtsStatusMapped {
+	typ := AtsStatusMappedTypeStr
+
+	return AtsStatusMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsStatusMappedNumber(number float64) AtsStatusMapped {
+	typ := AtsStatusMappedTypeNumber
+
+	return AtsStatusMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsStatusMappedBoolean(boolean bool) AtsStatusMapped {
+	typ := AtsStatusMappedTypeBoolean
+
+	return AtsStatusMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsStatusMappedArrayOfAtsStatus5(arrayOfAtsStatus5 []AtsStatus5) AtsStatusMapped {
+	typ := AtsStatusMappedTypeArrayOfAtsStatus5
+
+	return AtsStatusMapped{
+		ArrayOfAtsStatus5: arrayOfAtsStatus5,
+		Type:              typ,
+	}
+}
+
+func (u *AtsStatusMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsStatusMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsStatusMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsStatusMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsStatusMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsStatusMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsStatus5 []AtsStatus5 = []AtsStatus5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsStatus5, "", true, nil); err == nil {
+		u.ArrayOfAtsStatus5 = arrayOfAtsStatus5
+		u.Type = AtsStatusMappedTypeArrayOfAtsStatus5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsStatusMapped", string(data))
+}
+
+func (u AtsStatusMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsStatus5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsStatus5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsStatusMapped: all fields are null")
+}
+
 type AtsStatusStatus string
 
 const (
@@ -60,7 +334,9 @@ type AtsStatus struct {
 	Description *string `json:"description,omitempty"`
 	ID          *string `json:"id,omitempty"`
 	// The ID of the job this status/stage belongs to, when the provider scopes statuses per job.
-	JobID          *string          `json:"job_id,omitempty"`
+	JobID *string `json:"job_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AtsStatusMapped `json:"mapped,omitempty"`
 	Metadata       []AtsMetadata    `json:"metadata,omitempty"`
 	OriginalStatus *string          `json:"original_status,omitempty"`
 	Raw            map[string]any   `json:"raw,omitempty"`
@@ -86,6 +362,13 @@ func (a *AtsStatus) GetJobID() *string {
 		return nil
 	}
 	return a.JobID
+}
+
+func (a *AtsStatus) GetMapped() *AtsStatusMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsStatus) GetMetadata() []AtsMetadata {

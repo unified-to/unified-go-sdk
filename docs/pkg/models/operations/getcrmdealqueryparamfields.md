@@ -37,3 +37,4 @@ value := operations.GetCrmDealQueryParamFieldsID
 | `GetCrmDealQueryParamFieldsMetadata`    | metadata                                |
 | `GetCrmDealQueryParamFieldsVehicleIds`  | vehicle_ids                             |
 | `GetCrmDealQueryParamFieldsRaw`         | raw                                     |
+| `GetCrmDealQueryParamFieldsMapped`      | mapped                                  |

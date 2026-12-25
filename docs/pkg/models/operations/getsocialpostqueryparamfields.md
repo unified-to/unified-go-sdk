@@ -38,3 +38,4 @@ value := operations.GetSocialPostQueryParamFieldsID
 | `GetSocialPostQueryParamFieldsIsAiGenerated` | is_ai_generated                              |
 | `GetSocialPostQueryParamFieldsMetadata`      | metadata                                     |
 | `GetSocialPostQueryParamFieldsRaw`           | raw                                          |
+| `GetSocialPostQueryParamFieldsMapped`        | mapped                                       |

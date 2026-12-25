@@ -32,6 +32,7 @@ const (
 	ListStorageFilesQueryParamFieldsTags        ListStorageFilesQueryParamFields = "tags"
 	ListStorageFilesQueryParamFieldsMetadata    ListStorageFilesQueryParamFields = "metadata"
 	ListStorageFilesQueryParamFieldsRaw         ListStorageFilesQueryParamFields = "raw"
+	ListStorageFilesQueryParamFieldsMapped      ListStorageFilesQueryParamFields = "mapped"
 )
 
 func (e ListStorageFilesQueryParamFields) ToPointer() *ListStorageFilesQueryParamFields {
@@ -61,6 +62,7 @@ func ListStorageFilesQueryParamFieldsValues() []ListStorageFilesQueryParamFields
 		ListStorageFilesQueryParamFieldsTags,
 		ListStorageFilesQueryParamFieldsMetadata,
 		ListStorageFilesQueryParamFieldsRaw,
+		ListStorageFilesQueryParamFieldsMapped,
 	}
 }
 func (e *ListStorageFilesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *ListStorageFilesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListStorageFilesQueryParamFields(v)
 		return nil
 	default:

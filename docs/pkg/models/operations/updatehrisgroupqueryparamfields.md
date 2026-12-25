@@ -30,3 +30,4 @@ value := operations.UpdateHrisGroupQueryParamFieldsID
 | `UpdateHrisGroupQueryParamFieldsNextPaidAt`   | next_paid_at                                  |
 | `UpdateHrisGroupQueryParamFieldsMetadata`     | metadata                                      |
 | `UpdateHrisGroupQueryParamFieldsRaw`          | raw                                           |
+| `UpdateHrisGroupQueryParamFieldsMapped`       | mapped                                        |

@@ -35,6 +35,7 @@ const (
 	UpdateQmsActionQueryParamFieldsURL            UpdateQmsActionQueryParamFields = "url"
 	UpdateQmsActionQueryParamFieldsMetadata       UpdateQmsActionQueryParamFields = "metadata"
 	UpdateQmsActionQueryParamFieldsRaw            UpdateQmsActionQueryParamFields = "raw"
+	UpdateQmsActionQueryParamFieldsMapped         UpdateQmsActionQueryParamFields = "mapped"
 )
 
 func (e UpdateQmsActionQueryParamFields) ToPointer() *UpdateQmsActionQueryParamFields {
@@ -67,6 +68,7 @@ func UpdateQmsActionQueryParamFieldsValues() []UpdateQmsActionQueryParamFields {
 		UpdateQmsActionQueryParamFieldsURL,
 		UpdateQmsActionQueryParamFieldsMetadata,
 		UpdateQmsActionQueryParamFieldsRaw,
+		UpdateQmsActionQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateQmsActionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *UpdateQmsActionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateQmsActionQueryParamFields(v)
 		return nil
 	default:

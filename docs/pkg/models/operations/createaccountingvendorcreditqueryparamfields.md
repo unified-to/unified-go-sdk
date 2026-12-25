@@ -38,3 +38,4 @@ value := operations.CreateAccountingVendorcreditQueryParamFieldsID
 | `CreateAccountingVendorcreditQueryParamFieldsServiceStartAt` | service_start_at                                             |
 | `CreateAccountingVendorcreditQueryParamFieldsServiceEndAt`   | service_end_at                                               |
 | `CreateAccountingVendorcreditQueryParamFieldsRaw`            | raw                                                          |
+| `CreateAccountingVendorcreditQueryParamFieldsMapped`         | mapped                                                       |

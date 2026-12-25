@@ -26,3 +26,4 @@ value := operations.CreateShippingRateQueryParamFieldsShipmentID
 | `CreateShippingRateQueryParamFieldsRates`       | rates                                           |
 | `CreateShippingRateQueryParamFieldsMetadata`    | metadata                                        |
 | `CreateShippingRateQueryParamFieldsRaw`         | raw                                             |
+| `CreateShippingRateQueryParamFieldsMapped`      | mapped                                          |

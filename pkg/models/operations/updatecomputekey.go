@@ -27,6 +27,7 @@ const (
 	UpdateComputeKeyQueryParamFieldsExpiresAt   UpdateComputeKeyQueryParamFields = "expires_at"
 	UpdateComputeKeyQueryParamFieldsMetadata    UpdateComputeKeyQueryParamFields = "metadata"
 	UpdateComputeKeyQueryParamFieldsRaw         UpdateComputeKeyQueryParamFields = "raw"
+	UpdateComputeKeyQueryParamFieldsMapped      UpdateComputeKeyQueryParamFields = "mapped"
 )
 
 func (e UpdateComputeKeyQueryParamFields) ToPointer() *UpdateComputeKeyQueryParamFields {
@@ -51,6 +52,7 @@ func UpdateComputeKeyQueryParamFieldsValues() []UpdateComputeKeyQueryParamFields
 		UpdateComputeKeyQueryParamFieldsExpiresAt,
 		UpdateComputeKeyQueryParamFieldsMetadata,
 		UpdateComputeKeyQueryParamFieldsRaw,
+		UpdateComputeKeyQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateComputeKeyQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *UpdateComputeKeyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateComputeKeyQueryParamFields(v)
 		return nil
 	default:

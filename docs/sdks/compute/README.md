@@ -97,13 +97,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-15T20:58:38.973Z"),
-            ID: unifiedgosdk.Pointer("e4ac595d-975a-4a9e-b0ac-d319ac2ef69f"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-16T13:58:02.276Z"),
+            ID: unifiedgosdk.Pointer("b9dc37d5-1348-4863-acae-b72ee9b30d46"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-21T21:31:44.275Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-22T12:28:59.376Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-24T07:58:43.483Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-25T03:36:22.947Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -112,7 +112,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```
@@ -164,12 +176,12 @@ func main() {
     res, err := s.Compute.CreateComputeDomain(ctx, operations.CreateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("96b6556e-ee2e-407b-bdb8-61fd7227aa19"),
+            ID: unifiedgosdk.Pointer("4fbca816-bc1d-4632-943d-eeafadbf9e82"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T04:05:18.304Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.223Z"),
         },
         ConnectionID: "<id>",
     })
@@ -177,7 +189,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```
@@ -232,11 +256,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("f0e87079-6ccb-4109-80d3-de1aaf94e7e6"),
+            ID: unifiedgosdk.Pointer("6670b539-76ab-44c5-8ae8-a9dff8845c6e"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-20T12:30:08.759Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-21T05:44:08.833Z"),
         },
         ConnectionID: "<id>",
     })
@@ -244,7 +268,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```
@@ -313,7 +349,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("0e640642-bf61-4c80-a747-e63139ddd71e"),
+            ID: unifiedgosdk.Pointer("b6a3f605-2af5-4377-bf74-20cdc90f4bef"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -328,11 +364,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-05-01T22:40:22.480Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-02T12:41:17.809Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-28T19:54:54.701Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-29T11:14:40.685Z"),
         },
         ConnectionID: "<id>",
     })
@@ -340,7 +376,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```
@@ -392,11 +440,11 @@ func main() {
     res, err := s.Compute.CreateComputeKey(ctx, operations.CreateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("fdacf203-8016-467f-83f8-04a520ad8e0b"),
+            ID: unifiedgosdk.Pointer("cf627c21-d636-42f7-ba18-831b039b24b8"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-29T20:28:19.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-30T04:42:00.294Z"),
         },
         ConnectionID: "<id>",
     })
@@ -404,7 +452,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```
@@ -458,7 +518,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("4a892270-0dde-4cf0-b4b3-eab81cd0df1a"),
+            ID: unifiedgosdk.Pointer("68945ff5-0305-47a2-bba2-5d3a0e3bfe7a"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -469,7 +529,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T05:13:59.722Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-06T16:34:18.723Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -478,7 +538,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```
@@ -530,13 +602,13 @@ func main() {
     res, err := s.Compute.CreateComputeSnapshot(ctx, operations.CreateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("31a8f551-5da1-4b5f-893f-c7b6f6f2335c"),
+            ID: unifiedgosdk.Pointer("c310bbd8-58a1-44cd-a832-e3f12dab858b"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T19:22:30.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.372Z"),
         },
         ConnectionID: "<id>",
     })
@@ -544,7 +616,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```
@@ -601,10 +685,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("6b6f93f3-b039-4c44-a25a-3ed34fd5bf42"),
+            ID: unifiedgosdk.Pointer("5acba5c4-8bff-442f-8592-a4c66d9c8bf9"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-16T16:55:54.083Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-17T12:17:52.358Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -612,7 +696,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-19T06:46:28.309Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-19T19:10:58.790Z"),
         },
         ConnectionID: "<id>",
     })
@@ -620,7 +704,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -672,14 +768,14 @@ func main() {
     res, err := s.Compute.CreateComputeVolume(ctx, operations.CreateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("ed18603f-cdf9-4477-9133-337f8cd8a153"),
+            ID: unifiedgosdk.Pointer("3b166b61-9bca-447d-aeee-9d8cf4f566ed"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-03-01T00:29:34.098Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-01T07:43:28.427Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -688,7 +784,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```
@@ -726,6 +834,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -743,7 +852,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```
@@ -781,6 +902,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -798,7 +920,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```
@@ -836,6 +970,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -853,7 +988,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```
@@ -891,6 +1038,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -908,7 +1056,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeGputype != nil {
-        // handle response
+        switch res.ComputeGputype.Mapped.Type {
+            case shared.ComputeGputypeMappedTypeMapOfAny:
+                // res.ComputeGputype.Mapped.MapOfAny is populated
+            case shared.ComputeGputypeMappedTypeStr:
+                // res.ComputeGputype.Mapped.Str is populated
+            case shared.ComputeGputypeMappedTypeNumber:
+                // res.ComputeGputype.Mapped.Number is populated
+            case shared.ComputeGputypeMappedTypeBoolean:
+                // res.ComputeGputype.Mapped.Boolean is populated
+            case shared.ComputeGputypeMappedTypeArrayOfComputeGputype5:
+                // res.ComputeGputype.Mapped.ArrayOfComputeGputype5 is populated
+        }
+
     }
 }
 ```
@@ -946,6 +1106,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -963,7 +1124,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```
@@ -1001,6 +1174,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1018,7 +1192,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```
@@ -1056,6 +1242,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1073,7 +1260,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeRegion != nil {
-        // handle response
+        switch res.ComputeRegion.Mapped.Type {
+            case shared.ComputeRegionMappedTypeMapOfAny:
+                // res.ComputeRegion.Mapped.MapOfAny is populated
+            case shared.ComputeRegionMappedTypeStr:
+                // res.ComputeRegion.Mapped.Str is populated
+            case shared.ComputeRegionMappedTypeNumber:
+                // res.ComputeRegion.Mapped.Number is populated
+            case shared.ComputeRegionMappedTypeBoolean:
+                // res.ComputeRegion.Mapped.Boolean is populated
+            case shared.ComputeRegionMappedTypeArrayOfComputeRegion5:
+                // res.ComputeRegion.Mapped.ArrayOfComputeRegion5 is populated
+        }
+
     }
 }
 ```
@@ -1111,6 +1310,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1128,7 +1328,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```
@@ -1166,6 +1378,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1183,7 +1396,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```
@@ -1221,6 +1446,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1238,7 +1464,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -1276,6 +1514,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1293,7 +1532,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```
@@ -1997,13 +2248,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-15T20:58:38.976Z"),
-            ID: unifiedgosdk.Pointer("0464380f-070b-4926-adb1-0f8f2cd7d108"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-16T13:58:02.280Z"),
+            ID: unifiedgosdk.Pointer("4b337f97-e6c2-477c-987c-6998b91467e8"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-21T21:31:44.278Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-22T12:28:59.379Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-24T07:58:43.486Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-25T03:36:22.952Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -2013,7 +2264,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```
@@ -2065,12 +2328,12 @@ func main() {
     res, err := s.Compute.PatchComputeDomain(ctx, operations.PatchComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("c2e4559d-959d-458a-a57d-106185055c4b"),
+            ID: unifiedgosdk.Pointer("5a86ca40-a5e6-4c92-bec2-fde2d949305d"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T04:05:18.307Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.225Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2079,7 +2342,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```
@@ -2134,11 +2409,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("fc231ac6-9fc6-401d-a0e5-2bbc0e4c0a48"),
+            ID: unifiedgosdk.Pointer("0c6f2af9-fb27-4b0a-9243-1d4050479b30"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-20T12:30:08.761Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-21T05:44:08.836Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2147,7 +2422,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```
@@ -2216,7 +2503,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("44444930-7e4e-418b-84a2-640a683e6236"),
+            ID: unifiedgosdk.Pointer("ba6d3921-c455-43a4-a0f8-9012ba14abbf"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -2231,11 +2518,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-05-01T22:40:22.486Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-02T12:41:17.817Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-28T19:54:54.707Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-29T11:14:40.694Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2244,7 +2531,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```
@@ -2296,11 +2595,11 @@ func main() {
     res, err := s.Compute.PatchComputeKey(ctx, operations.PatchComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("eb33a4bf-7c7f-4c9a-afa8-bac223621cdd"),
+            ID: unifiedgosdk.Pointer("6a06d881-3a9b-4edc-a38c-c50263196fb0"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-29T20:28:19.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-30T04:42:00.296Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2309,7 +2608,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```
@@ -2363,7 +2674,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("69804c35-8678-4d9a-8a8d-02c3baa97336"),
+            ID: unifiedgosdk.Pointer("3021a0ef-8c98-44b2-911b-06e9af57cc5b"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -2374,7 +2685,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T05:13:59.724Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-06T16:34:18.727Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -2384,7 +2695,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```
@@ -2436,13 +2759,13 @@ func main() {
     res, err := s.Compute.PatchComputeSnapshot(ctx, operations.PatchComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("4ab69205-8496-450d-af30-3a25f725f1e9"),
+            ID: unifiedgosdk.Pointer("c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T19:22:30.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2451,7 +2774,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```
@@ -2508,10 +2843,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("b156f4b0-18aa-41e6-91a4-18cda1b1087f"),
+            ID: unifiedgosdk.Pointer("aa056753-10c9-4817-b1bf-f013783b23df"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-16T16:55:54.088Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-17T12:17:52.366Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -2519,7 +2854,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-19T06:46:28.311Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-19T19:10:58.795Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2528,7 +2863,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -2580,14 +2927,14 @@ func main() {
     res, err := s.Compute.PatchComputeVolume(ctx, operations.PatchComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("2b1b5bed-69c6-4206-b20c-6d5d75938790"),
+            ID: unifiedgosdk.Pointer("d6d8eb15-d878-4251-a35d-5461ed6f3bd8"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-03-01T00:29:34.099Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-01T07:43:28.430Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -2597,7 +2944,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```
@@ -3148,13 +3507,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-15T20:58:38.976Z"),
-            ID: unifiedgosdk.Pointer("0464380f-070b-4926-adb1-0f8f2cd7d108"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-16T13:58:02.280Z"),
+            ID: unifiedgosdk.Pointer("4b337f97-e6c2-477c-987c-6998b91467e8"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-21T21:31:44.278Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-22T12:28:59.379Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-24T07:58:43.486Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-25T03:36:22.952Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -3164,7 +3523,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```
@@ -3216,12 +3587,12 @@ func main() {
     res, err := s.Compute.UpdateComputeDomain(ctx, operations.UpdateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("c2e4559d-959d-458a-a57d-106185055c4b"),
+            ID: unifiedgosdk.Pointer("5a86ca40-a5e6-4c92-bec2-fde2d949305d"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T04:05:18.307Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.225Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3230,7 +3601,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```
@@ -3285,11 +3668,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("fc231ac6-9fc6-401d-a0e5-2bbc0e4c0a48"),
+            ID: unifiedgosdk.Pointer("0c6f2af9-fb27-4b0a-9243-1d4050479b30"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-20T12:30:08.761Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-21T05:44:08.836Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3298,7 +3681,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```
@@ -3367,7 +3762,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("44444930-7e4e-418b-84a2-640a683e6236"),
+            ID: unifiedgosdk.Pointer("ba6d3921-c455-43a4-a0f8-9012ba14abbf"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -3382,11 +3777,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-05-01T22:40:22.486Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-02T12:41:17.817Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-28T19:54:54.707Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-29T11:14:40.694Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3395,7 +3790,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```
@@ -3447,11 +3854,11 @@ func main() {
     res, err := s.Compute.UpdateComputeKey(ctx, operations.UpdateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("eb33a4bf-7c7f-4c9a-afa8-bac223621cdd"),
+            ID: unifiedgosdk.Pointer("6a06d881-3a9b-4edc-a38c-c50263196fb0"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-29T20:28:19.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-30T04:42:00.296Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3460,7 +3867,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```
@@ -3514,7 +3933,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("69804c35-8678-4d9a-8a8d-02c3baa97336"),
+            ID: unifiedgosdk.Pointer("3021a0ef-8c98-44b2-911b-06e9af57cc5b"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -3525,7 +3944,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T05:13:59.724Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-06T16:34:18.727Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -3535,7 +3954,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```
@@ -3587,13 +4018,13 @@ func main() {
     res, err := s.Compute.UpdateComputeSnapshot(ctx, operations.UpdateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("4ab69205-8496-450d-af30-3a25f725f1e9"),
+            ID: unifiedgosdk.Pointer("c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T19:22:30.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.377Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3602,7 +4033,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeSnapshot != nil {
-        // handle response
+        switch res.ComputeSnapshot.Mapped.Type {
+            case shared.ComputeSnapshotMappedTypeMapOfAny:
+                // res.ComputeSnapshot.Mapped.MapOfAny is populated
+            case shared.ComputeSnapshotMappedTypeStr:
+                // res.ComputeSnapshot.Mapped.Str is populated
+            case shared.ComputeSnapshotMappedTypeNumber:
+                // res.ComputeSnapshot.Mapped.Number is populated
+            case shared.ComputeSnapshotMappedTypeBoolean:
+                // res.ComputeSnapshot.Mapped.Boolean is populated
+            case shared.ComputeSnapshotMappedTypeArrayOfComputeSnapshot5:
+                // res.ComputeSnapshot.Mapped.ArrayOfComputeSnapshot5 is populated
+        }
+
     }
 }
 ```
@@ -3659,10 +4102,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("b156f4b0-18aa-41e6-91a4-18cda1b1087f"),
+            ID: unifiedgosdk.Pointer("aa056753-10c9-4817-b1bf-f013783b23df"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-16T16:55:54.088Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-17T12:17:52.366Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -3670,7 +4113,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-19T06:46:28.311Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-19T19:10:58.795Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3679,7 +4122,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -3731,14 +4186,14 @@ func main() {
     res, err := s.Compute.UpdateComputeVolume(ctx, operations.UpdateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("2b1b5bed-69c6-4206-b20c-6d5d75938790"),
+            ID: unifiedgosdk.Pointer("d6d8eb15-d878-4251-a35d-5461ed6f3bd8"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-03-01T00:29:34.099Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-01T07:43:28.430Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -3748,7 +4203,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```

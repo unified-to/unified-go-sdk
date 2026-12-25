@@ -32,6 +32,7 @@ const (
 	PatchStorageFileQueryParamFieldsTags        PatchStorageFileQueryParamFields = "tags"
 	PatchStorageFileQueryParamFieldsMetadata    PatchStorageFileQueryParamFields = "metadata"
 	PatchStorageFileQueryParamFieldsRaw         PatchStorageFileQueryParamFields = "raw"
+	PatchStorageFileQueryParamFieldsMapped      PatchStorageFileQueryParamFields = "mapped"
 )
 
 func (e PatchStorageFileQueryParamFields) ToPointer() *PatchStorageFileQueryParamFields {
@@ -61,6 +62,7 @@ func PatchStorageFileQueryParamFieldsValues() []PatchStorageFileQueryParamFields
 		PatchStorageFileQueryParamFieldsTags,
 		PatchStorageFileQueryParamFieldsMetadata,
 		PatchStorageFileQueryParamFieldsRaw,
+		PatchStorageFileQueryParamFieldsMapped,
 	}
 }
 func (e *PatchStorageFileQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *PatchStorageFileQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchStorageFileQueryParamFields(v)
 		return nil
 	default:

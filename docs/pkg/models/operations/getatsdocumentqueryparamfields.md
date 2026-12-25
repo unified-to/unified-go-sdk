@@ -28,3 +28,4 @@ value := operations.GetAtsDocumentQueryParamFieldsID
 | `GetAtsDocumentQueryParamFieldsUserID`        | user_id                                       |
 | `GetAtsDocumentQueryParamFieldsMetadata`      | metadata                                      |
 | `GetAtsDocumentQueryParamFieldsRaw`           | raw                                           |
+| `GetAtsDocumentQueryParamFieldsMapped`        | mapped                                        |

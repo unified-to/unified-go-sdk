@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingTaxrate1 struct {
+}
+
+func (a AccountingTaxrate1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingTaxrate1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingtaxrate1
+// #endregion class-body-accountingtaxrate1
+
+type AccountingTaxrate5Type string
+
+const (
+	AccountingTaxrate5TypeAccountingTaxrate1 AccountingTaxrate5Type = "AccountingTaxrate_1"
+	AccountingTaxrate5TypeStr                AccountingTaxrate5Type = "str"
+	AccountingTaxrate5TypeNumber             AccountingTaxrate5Type = "number"
+	AccountingTaxrate5TypeBoolean            AccountingTaxrate5Type = "boolean"
+)
+
+type AccountingTaxrate5 struct {
+	AccountingTaxrate1 *AccountingTaxrate1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type AccountingTaxrate5Type
+}
+
+func CreateAccountingTaxrate5AccountingTaxrate1(accountingTaxrate1 AccountingTaxrate1) AccountingTaxrate5 {
+	typ := AccountingTaxrate5TypeAccountingTaxrate1
+
+	return AccountingTaxrate5{
+		AccountingTaxrate1: &accountingTaxrate1,
+		Type:               typ,
+	}
+}
+
+func CreateAccountingTaxrate5Str(str string) AccountingTaxrate5 {
+	typ := AccountingTaxrate5TypeStr
+
+	return AccountingTaxrate5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingTaxrate5Number(number float64) AccountingTaxrate5 {
+	typ := AccountingTaxrate5TypeNumber
+
+	return AccountingTaxrate5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingTaxrate5Boolean(boolean bool) AccountingTaxrate5 {
+	typ := AccountingTaxrate5TypeBoolean
+
+	return AccountingTaxrate5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingTaxrate5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingTaxrate5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingTaxrate1 AccountingTaxrate1 = AccountingTaxrate1{}
+	if err := utils.UnmarshalJSON(data, &accountingTaxrate1, "", true, nil); err == nil {
+		u.AccountingTaxrate1 = &accountingTaxrate1
+		u.Type = AccountingTaxrate5TypeAccountingTaxrate1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingTaxrate5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingTaxrate5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingTaxrate5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingTaxrate5", string(data))
+}
+
+func (u AccountingTaxrate5) MarshalJSON() ([]byte, error) {
+	if u.AccountingTaxrate1 != nil {
+		return utils.MarshalJSON(u.AccountingTaxrate1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingTaxrate5: all fields are null")
+}
+
+type AccountingTaxrateMappedType string
+
+const (
+	AccountingTaxrateMappedTypeMapOfAny                  AccountingTaxrateMappedType = "mapOfAny"
+	AccountingTaxrateMappedTypeStr                       AccountingTaxrateMappedType = "str"
+	AccountingTaxrateMappedTypeNumber                    AccountingTaxrateMappedType = "number"
+	AccountingTaxrateMappedTypeBoolean                   AccountingTaxrateMappedType = "boolean"
+	AccountingTaxrateMappedTypeArrayOfAccountingTaxrate5 AccountingTaxrateMappedType = "arrayOfAccountingTaxrate5"
+)
+
+// AccountingTaxrateMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingTaxrateMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfAccountingTaxrate5 []AccountingTaxrate5 `queryParam:"inline" union:"member"`
+
+	Type AccountingTaxrateMappedType
+}
+
+func CreateAccountingTaxrateMappedMapOfAny(mapOfAny map[string]any) AccountingTaxrateMapped {
+	typ := AccountingTaxrateMappedTypeMapOfAny
+
+	return AccountingTaxrateMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingTaxrateMappedStr(str string) AccountingTaxrateMapped {
+	typ := AccountingTaxrateMappedTypeStr
+
+	return AccountingTaxrateMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingTaxrateMappedNumber(number float64) AccountingTaxrateMapped {
+	typ := AccountingTaxrateMappedTypeNumber
+
+	return AccountingTaxrateMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingTaxrateMappedBoolean(boolean bool) AccountingTaxrateMapped {
+	typ := AccountingTaxrateMappedTypeBoolean
+
+	return AccountingTaxrateMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingTaxrateMappedArrayOfAccountingTaxrate5(arrayOfAccountingTaxrate5 []AccountingTaxrate5) AccountingTaxrateMapped {
+	typ := AccountingTaxrateMappedTypeArrayOfAccountingTaxrate5
+
+	return AccountingTaxrateMapped{
+		ArrayOfAccountingTaxrate5: arrayOfAccountingTaxrate5,
+		Type:                      typ,
+	}
+}
+
+func (u *AccountingTaxrateMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingTaxrateMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingTaxrateMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingTaxrateMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingTaxrateMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingTaxrateMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingTaxrate5 []AccountingTaxrate5 = []AccountingTaxrate5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingTaxrate5, "", true, nil); err == nil {
+		u.ArrayOfAccountingTaxrate5 = arrayOfAccountingTaxrate5
+		u.Type = AccountingTaxrateMappedTypeArrayOfAccountingTaxrate5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingTaxrateMapped", string(data))
+}
+
+func (u AccountingTaxrateMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingTaxrate5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingTaxrate5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingTaxrateMapped: all fields are null")
+}
 
 // AccountingTaxrateType - Whether the rate applies to sales, purchases, or both
 type AccountingTaxrateType string
@@ -55,10 +325,12 @@ type AccountingTaxrate struct {
 	ID            *string  `json:"id,omitempty"`
 	IsActive      *bool    `json:"is_active,omitempty"`
 	// True when the rate stacks on top of other taxes
-	IsCompound     *bool                `json:"is_compound,omitempty"`
-	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
-	Name           *string              `json:"name,omitempty"`
-	OrganizationID *string              `json:"organization_id,omitempty"`
+	IsCompound *bool `json:"is_compound,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingTaxrateMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata     `json:"metadata,omitempty"`
+	Name           *string                  `json:"name,omitempty"`
+	OrganizationID *string                  `json:"organization_id,omitempty"`
 	// %
 	Rate *float64       `json:"rate,omitempty"`
 	Raw  map[string]any `json:"raw,omitempty"`
@@ -137,6 +409,13 @@ func (a *AccountingTaxrate) GetIsCompound() *bool {
 		return nil
 	}
 	return a.IsCompound
+}
+
+func (a *AccountingTaxrate) GetMapped() *AccountingTaxrateMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingTaxrate) GetMetadata() []AccountingMetadata {

@@ -25,3 +25,4 @@ value := operations.ListPlmCategoriesQueryParamFieldsID
 | `ListPlmCategoriesQueryParamFieldsParentID`    | parent_id                                      |
 | `ListPlmCategoriesQueryParamFieldsMetadata`    | metadata                                       |
 | `ListPlmCategoriesQueryParamFieldsRaw`         | raw                                            |
+| `ListPlmCategoriesQueryParamFieldsMapped`      | mapped                                         |

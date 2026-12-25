@@ -54,6 +54,7 @@ const (
 	GetAssessmentOrderQueryParamFieldsResponseAttributes        GetAssessmentOrderQueryParamFields = "response_attributes"
 	GetAssessmentOrderQueryParamFieldsMetadata                  GetAssessmentOrderQueryParamFields = "metadata"
 	GetAssessmentOrderQueryParamFieldsRaw                       GetAssessmentOrderQueryParamFields = "raw"
+	GetAssessmentOrderQueryParamFieldsMapped                    GetAssessmentOrderQueryParamFields = "mapped"
 )
 
 func (e GetAssessmentOrderQueryParamFields) ToPointer() *GetAssessmentOrderQueryParamFields {
@@ -105,6 +106,7 @@ func GetAssessmentOrderQueryParamFieldsValues() []GetAssessmentOrderQueryParamFi
 		GetAssessmentOrderQueryParamFieldsResponseAttributes,
 		GetAssessmentOrderQueryParamFieldsMetadata,
 		GetAssessmentOrderQueryParamFieldsRaw,
+		GetAssessmentOrderQueryParamFieldsMapped,
 	}
 }
 func (e *GetAssessmentOrderQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -196,6 +198,8 @@ func (e *GetAssessmentOrderQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAssessmentOrderQueryParamFields(v)
 		return nil
 	default:

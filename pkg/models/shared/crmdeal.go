@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CrmDeal1 struct {
+}
+
+func (c CrmDeal1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CrmDeal1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-crmdeal1
+// #endregion class-body-crmdeal1
+
+type CrmDeal5Type string
+
+const (
+	CrmDeal5TypeCrmDeal1 CrmDeal5Type = "CrmDeal_1"
+	CrmDeal5TypeStr      CrmDeal5Type = "str"
+	CrmDeal5TypeNumber   CrmDeal5Type = "number"
+	CrmDeal5TypeBoolean  CrmDeal5Type = "boolean"
+)
+
+type CrmDeal5 struct {
+	CrmDeal1 *CrmDeal1 `queryParam:"inline" union:"member"`
+	Str      *string   `queryParam:"inline" union:"member"`
+	Number   *float64  `queryParam:"inline" union:"member"`
+	Boolean  *bool     `queryParam:"inline" union:"member"`
+
+	Type CrmDeal5Type
+}
+
+func CreateCrmDeal5CrmDeal1(crmDeal1 CrmDeal1) CrmDeal5 {
+	typ := CrmDeal5TypeCrmDeal1
+
+	return CrmDeal5{
+		CrmDeal1: &crmDeal1,
+		Type:     typ,
+	}
+}
+
+func CreateCrmDeal5Str(str string) CrmDeal5 {
+	typ := CrmDeal5TypeStr
+
+	return CrmDeal5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmDeal5Number(number float64) CrmDeal5 {
+	typ := CrmDeal5TypeNumber
+
+	return CrmDeal5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmDeal5Boolean(boolean bool) CrmDeal5 {
+	typ := CrmDeal5TypeBoolean
+
+	return CrmDeal5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CrmDeal5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmDeal5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var crmDeal1 CrmDeal1 = CrmDeal1{}
+	if err := utils.UnmarshalJSON(data, &crmDeal1, "", true, nil); err == nil {
+		u.CrmDeal1 = &crmDeal1
+		u.Type = CrmDeal5TypeCrmDeal1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmDeal5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmDeal5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmDeal5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmDeal5", string(data))
+}
+
+func (u CrmDeal5) MarshalJSON() ([]byte, error) {
+	if u.CrmDeal1 != nil {
+		return utils.MarshalJSON(u.CrmDeal1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmDeal5: all fields are null")
+}
+
+type CrmDealMappedType string
+
+const (
+	CrmDealMappedTypeMapOfAny        CrmDealMappedType = "mapOfAny"
+	CrmDealMappedTypeStr             CrmDealMappedType = "str"
+	CrmDealMappedTypeNumber          CrmDealMappedType = "number"
+	CrmDealMappedTypeBoolean         CrmDealMappedType = "boolean"
+	CrmDealMappedTypeArrayOfCrmDeal5 CrmDealMappedType = "arrayOfCrmDeal5"
+)
+
+// CrmDealMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CrmDealMapped struct {
+	MapOfAny        map[string]any `queryParam:"inline" union:"member"`
+	Str             *string        `queryParam:"inline" union:"member"`
+	Number          *float64       `queryParam:"inline" union:"member"`
+	Boolean         *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCrmDeal5 []CrmDeal5     `queryParam:"inline" union:"member"`
+
+	Type CrmDealMappedType
+}
+
+func CreateCrmDealMappedMapOfAny(mapOfAny map[string]any) CrmDealMapped {
+	typ := CrmDealMappedTypeMapOfAny
+
+	return CrmDealMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCrmDealMappedStr(str string) CrmDealMapped {
+	typ := CrmDealMappedTypeStr
+
+	return CrmDealMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmDealMappedNumber(number float64) CrmDealMapped {
+	typ := CrmDealMappedTypeNumber
+
+	return CrmDealMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmDealMappedBoolean(boolean bool) CrmDealMapped {
+	typ := CrmDealMappedTypeBoolean
+
+	return CrmDealMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCrmDealMappedArrayOfCrmDeal5(arrayOfCrmDeal5 []CrmDeal5) CrmDealMapped {
+	typ := CrmDealMappedTypeArrayOfCrmDeal5
+
+	return CrmDealMapped{
+		ArrayOfCrmDeal5: arrayOfCrmDeal5,
+		Type:            typ,
+	}
+}
+
+func (u *CrmDealMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmDealMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CrmDealMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmDealMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmDealMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmDealMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCrmDeal5 []CrmDeal5 = []CrmDeal5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCrmDeal5, "", true, nil); err == nil {
+		u.ArrayOfCrmDeal5 = arrayOfCrmDeal5
+		u.Type = CrmDealMappedTypeArrayOfCrmDeal5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmDealMapped", string(data))
+}
+
+func (u CrmDealMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCrmDeal5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCrmDeal5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmDealMapped: all fields are null")
+}
 
 // CrmDeal - A deal represents an opportunity with companies and/or contacts
 type CrmDeal struct {
@@ -28,8 +298,10 @@ type CrmDeal struct {
 	// Unique identifier for this deal object
 	ID *string `json:"id,omitempty"`
 	// Why the deal was lost
-	LostReason *string       `json:"lost_reason,omitempty"`
-	Metadata   []CrmMetadata `json:"metadata,omitempty"`
+	LostReason *string `json:"lost_reason,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CrmDealMapped `json:"mapped,omitempty"`
+	Metadata []CrmMetadata  `json:"metadata,omitempty"`
 	// The name of this deal
 	Name *string `json:"name,omitempty"`
 	// The pipelines this deal is in (usually one; several where the integration supports it). Integrations without pipelines return a single pipeline with id `default` that holds their stages. Empty when the integration has no stages.
@@ -133,6 +405,13 @@ func (c *CrmDeal) GetLostReason() *string {
 		return nil
 	}
 	return c.LostReason
+}
+
+func (c *CrmDeal) GetMapped() *CrmDealMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CrmDeal) GetMetadata() []CrmMetadata {

@@ -56,3 +56,4 @@ value := operations.PatchDmsRepairorderQueryParamFieldsID
 | `PatchDmsRepairorderQueryParamFieldsJobs`                | jobs                                                     |
 | `PatchDmsRepairorderQueryParamFieldsMetadata`            | metadata                                                 |
 | `PatchDmsRepairorderQueryParamFieldsRaw`                 | raw                                                      |
+| `PatchDmsRepairorderQueryParamFieldsMapped`              | mapped                                                   |

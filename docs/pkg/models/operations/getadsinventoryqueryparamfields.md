@@ -25,3 +25,4 @@ value := operations.GetAdsInventoryQueryParamFieldsID
 | `GetAdsInventoryQueryParamFieldsSizes`     | sizes                                      |
 | `GetAdsInventoryQueryParamFieldsMetadata`  | metadata                                   |
 | `GetAdsInventoryQueryParamFieldsRaw`       | raw                                        |
+| `GetAdsInventoryQueryParamFieldsMapped`    | mapped                                     |

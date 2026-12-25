@@ -47,3 +47,4 @@ value := operations.PatchAdsCampaignQueryParamFieldsID
 | `PatchAdsCampaignQueryParamFieldsOptimizationScore`        | optimization_score                                         |
 | `PatchAdsCampaignQueryParamFieldsMetadata`                 | metadata                                                   |
 | `PatchAdsCampaignQueryParamFieldsRaw`                      | raw                                                        |
+| `PatchAdsCampaignQueryParamFieldsMapped`                   | mapped                                                     |

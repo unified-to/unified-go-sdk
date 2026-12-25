@@ -41,3 +41,4 @@ value := operations.UpdateAccountingTransactionQueryParamFieldsID
 | `UpdateAccountingTransactionQueryParamFieldsMetadata`        | metadata                                                     |
 | `UpdateAccountingTransactionQueryParamFieldsReconcileStatus` | reconcile_status                                             |
 | `UpdateAccountingTransactionQueryParamFieldsRaw`             | raw                                                          |
+| `UpdateAccountingTransactionQueryParamFieldsMapped`          | mapped                                                       |

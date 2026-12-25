@@ -46,4 +46,5 @@ value := operations.GetAtsCandidateQueryParamFieldsID
 | `GetAtsCandidateQueryParamFieldsIsPrivate`          | is_private                                          |
 | `GetAtsCandidateQueryParamFieldsHasDoNotContact`    | has_do_not_contact                                  |
 | `GetAtsCandidateQueryParamFieldsRaw`                | raw                                                 |
+| `GetAtsCandidateQueryParamFieldsMapped`             | mapped                                              |
 | `GetAtsCandidateQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                |

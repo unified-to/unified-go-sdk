@@ -2,9 +2,285 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type GenaiDecision1 struct {
+}
+
+func (g GenaiDecision1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiDecision1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaidecision1
+// #endregion class-body-genaidecision1
+
+type GenaiDecision5Type string
+
+const (
+	GenaiDecision5TypeGenaiDecision1 GenaiDecision5Type = "GenaiDecision_1"
+	GenaiDecision5TypeStr            GenaiDecision5Type = "str"
+	GenaiDecision5TypeNumber         GenaiDecision5Type = "number"
+	GenaiDecision5TypeBoolean        GenaiDecision5Type = "boolean"
+)
+
+type GenaiDecision5 struct {
+	GenaiDecision1 *GenaiDecision1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type GenaiDecision5Type
+}
+
+func CreateGenaiDecision5GenaiDecision1(genaiDecision1 GenaiDecision1) GenaiDecision5 {
+	typ := GenaiDecision5TypeGenaiDecision1
+
+	return GenaiDecision5{
+		GenaiDecision1: &genaiDecision1,
+		Type:           typ,
+	}
+}
+
+func CreateGenaiDecision5Str(str string) GenaiDecision5 {
+	typ := GenaiDecision5TypeStr
+
+	return GenaiDecision5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiDecision5Number(number float64) GenaiDecision5 {
+	typ := GenaiDecision5TypeNumber
+
+	return GenaiDecision5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiDecision5Boolean(boolean bool) GenaiDecision5 {
+	typ := GenaiDecision5TypeBoolean
+
+	return GenaiDecision5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiDecision5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiDecision5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiDecision1 GenaiDecision1 = GenaiDecision1{}
+	if err := utils.UnmarshalJSON(data, &genaiDecision1, "", true, nil); err == nil {
+		u.GenaiDecision1 = &genaiDecision1
+		u.Type = GenaiDecision5TypeGenaiDecision1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiDecision5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiDecision5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiDecision5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiDecision5", string(data))
+}
+
+func (u GenaiDecision5) MarshalJSON() ([]byte, error) {
+	if u.GenaiDecision1 != nil {
+		return utils.MarshalJSON(u.GenaiDecision1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiDecision5: all fields are null")
+}
+
+type GenaiDecisionMappedType string
+
+const (
+	GenaiDecisionMappedTypeMapOfAny              GenaiDecisionMappedType = "mapOfAny"
+	GenaiDecisionMappedTypeStr                   GenaiDecisionMappedType = "str"
+	GenaiDecisionMappedTypeNumber                GenaiDecisionMappedType = "number"
+	GenaiDecisionMappedTypeBoolean               GenaiDecisionMappedType = "boolean"
+	GenaiDecisionMappedTypeArrayOfGenaiDecision5 GenaiDecisionMappedType = "arrayOfGenaiDecision5"
+)
+
+// GenaiDecisionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiDecisionMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfGenaiDecision5 []GenaiDecision5 `queryParam:"inline" union:"member"`
+
+	Type GenaiDecisionMappedType
+}
+
+func CreateGenaiDecisionMappedMapOfAny(mapOfAny map[string]any) GenaiDecisionMapped {
+	typ := GenaiDecisionMappedTypeMapOfAny
+
+	return GenaiDecisionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiDecisionMappedStr(str string) GenaiDecisionMapped {
+	typ := GenaiDecisionMappedTypeStr
+
+	return GenaiDecisionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiDecisionMappedNumber(number float64) GenaiDecisionMapped {
+	typ := GenaiDecisionMappedTypeNumber
+
+	return GenaiDecisionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiDecisionMappedBoolean(boolean bool) GenaiDecisionMapped {
+	typ := GenaiDecisionMappedTypeBoolean
+
+	return GenaiDecisionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiDecisionMappedArrayOfGenaiDecision5(arrayOfGenaiDecision5 []GenaiDecision5) GenaiDecisionMapped {
+	typ := GenaiDecisionMappedTypeArrayOfGenaiDecision5
+
+	return GenaiDecisionMapped{
+		ArrayOfGenaiDecision5: arrayOfGenaiDecision5,
+		Type:                  typ,
+	}
+}
+
+func (u *GenaiDecisionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiDecisionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiDecisionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiDecisionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiDecisionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiDecisionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiDecision5 []GenaiDecision5 = []GenaiDecision5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiDecision5, "", true, nil); err == nil {
+		u.ArrayOfGenaiDecision5 = arrayOfGenaiDecision5
+		u.Type = GenaiDecisionMappedTypeArrayOfGenaiDecision5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiDecisionMapped", string(data))
+}
+
+func (u GenaiDecisionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiDecision5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiDecision5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiDecisionMapped: all fields are null")
+}
+
 type GenaiDecision struct {
 	// One answer per question, matched by id.
 	Answers []GenaiAnswer `json:"answers,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiDecisionMapped `json:"mapped,omitempty"`
 	// The state to evaluate the questions against, in order; each message has a role and its content
 	Messages []GenaiContent `json:"messages,omitempty"`
 	// The ID of the decision model to use (a GenaiModel ID with has_questions)
@@ -20,6 +296,13 @@ func (g *GenaiDecision) GetAnswers() []GenaiAnswer {
 		return nil
 	}
 	return g.Answers
+}
+
+func (g *GenaiDecision) GetMapped() *GenaiDecisionMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiDecision) GetMessages() []GenaiContent {

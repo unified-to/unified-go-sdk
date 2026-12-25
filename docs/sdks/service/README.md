@@ -42,7 +42,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("4a892270-0dde-4cf0-b4b3-eab81cd0df1a"),
+            ID: unifiedgosdk.Pointer("68945ff5-0305-47a2-bba2-5d3a0e3bfe7a"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -53,7 +53,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T05:13:59.722Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-06T16:34:18.723Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```
@@ -225,7 +250,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("69804c35-8678-4d9a-8a8d-02c3baa97336"),
+            ID: unifiedgosdk.Pointer("3021a0ef-8c98-44b2-911b-06e9af57cc5b"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -236,7 +261,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T05:13:59.724Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-06T16:34:18.727Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -246,7 +271,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```
@@ -355,7 +392,7 @@ func main() {
             Branch: unifiedgosdk.Pointer("main"),
             BuildCommand: unifiedgosdk.Pointer("npm run build"),
             CreatedAt: types.MustNewTimeFromString("2023-10-04T02:06:29.391Z"),
-            ID: unifiedgosdk.Pointer("69804c35-8678-4d9a-8a8d-02c3baa97336"),
+            ID: unifiedgosdk.Pointer("3021a0ef-8c98-44b2-911b-06e9af57cc5b"),
             InstanceCount: unifiedgosdk.Pointer[float64](6.0),
             MaxInstanceCount: unifiedgosdk.Pointer[float64](6.0),
             Metadata: []shared.ComputeMetadata{},
@@ -366,7 +403,7 @@ func main() {
             Runtime: unifiedgosdk.Pointer("python"),
             Status: shared.ComputeServiceStatusSuspended.ToPointer(),
             Type: shared.ComputeServiceTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T05:13:59.724Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-06T16:34:18.727Z"),
             URL: unifiedgosdk.Pointer("https://infatuated-operating.warlike-publication.name"),
         },
         ConnectionID: "<id>",
@@ -376,7 +413,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeService != nil {
-        // handle response
+        switch res.ComputeService.Mapped.Type {
+            case shared.ComputeServiceMappedTypeMapOfAny:
+                // res.ComputeService.Mapped.MapOfAny is populated
+            case shared.ComputeServiceMappedTypeStr:
+                // res.ComputeService.Mapped.Str is populated
+            case shared.ComputeServiceMappedTypeNumber:
+                // res.ComputeService.Mapped.Number is populated
+            case shared.ComputeServiceMappedTypeBoolean:
+                // res.ComputeService.Mapped.Boolean is populated
+            case shared.ComputeServiceMappedTypeArrayOfComputeService5:
+                // res.ComputeService.Mapped.ArrayOfComputeService5 is populated
+        }
+
     }
 }
 ```

@@ -21,6 +21,7 @@ const (
 	UpdateMessagingEventQueryParamFieldsUser                UpdateMessagingEventQueryParamFields = "user"
 	UpdateMessagingEventQueryParamFieldsMetadata            UpdateMessagingEventQueryParamFields = "metadata"
 	UpdateMessagingEventQueryParamFieldsRaw                 UpdateMessagingEventQueryParamFields = "raw"
+	UpdateMessagingEventQueryParamFieldsMapped              UpdateMessagingEventQueryParamFields = "mapped"
 	UpdateMessagingEventQueryParamFieldsIsReplacingOriginal UpdateMessagingEventQueryParamFields = "is_replacing_original"
 )
 
@@ -40,6 +41,7 @@ func UpdateMessagingEventQueryParamFieldsValues() []UpdateMessagingEventQueryPar
 		UpdateMessagingEventQueryParamFieldsUser,
 		UpdateMessagingEventQueryParamFieldsMetadata,
 		UpdateMessagingEventQueryParamFieldsRaw,
+		UpdateMessagingEventQueryParamFieldsMapped,
 		UpdateMessagingEventQueryParamFieldsIsReplacingOriginal,
 	}
 }
@@ -66,6 +68,8 @@ func (e *UpdateMessagingEventQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "is_replacing_original":
 		*e = UpdateMessagingEventQueryParamFields(v)

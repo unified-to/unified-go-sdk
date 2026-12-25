@@ -46,3 +46,4 @@ value := operations.ListPaymentPaymentsQueryParamFieldsID
 | `ListPaymentPaymentsQueryParamFieldsNetAmount`      | net_amount                                          |
 | `ListPaymentPaymentsQueryParamFieldsMetadata`       | metadata                                            |
 | `ListPaymentPaymentsQueryParamFieldsRaw`            | raw                                                 |
+| `ListPaymentPaymentsQueryParamFieldsMapped`         | mapped                                              |

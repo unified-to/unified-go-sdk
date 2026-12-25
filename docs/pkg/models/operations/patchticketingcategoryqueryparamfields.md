@@ -24,3 +24,4 @@ value := operations.PatchTicketingCategoryQueryParamFieldsID
 | `PatchTicketingCategoryQueryParamFieldsParentID`    | parent_id                                           |
 | `PatchTicketingCategoryQueryParamFieldsMetadata`    | metadata                                            |
 | `PatchTicketingCategoryQueryParamFieldsRaw`         | raw                                                 |
+| `PatchTicketingCategoryQueryParamFieldsMapped`      | mapped                                              |

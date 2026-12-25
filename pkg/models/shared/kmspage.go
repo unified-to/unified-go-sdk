@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type KmsPage1 struct {
+}
+
+func (k KmsPage1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KmsPage1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-kmspage1
+// #endregion class-body-kmspage1
+
+type KmsPage5Type string
+
+const (
+	KmsPage5TypeKmsPage1 KmsPage5Type = "KmsPage_1"
+	KmsPage5TypeStr      KmsPage5Type = "str"
+	KmsPage5TypeNumber   KmsPage5Type = "number"
+	KmsPage5TypeBoolean  KmsPage5Type = "boolean"
+)
+
+type KmsPage5 struct {
+	KmsPage1 *KmsPage1 `queryParam:"inline" union:"member"`
+	Str      *string   `queryParam:"inline" union:"member"`
+	Number   *float64  `queryParam:"inline" union:"member"`
+	Boolean  *bool     `queryParam:"inline" union:"member"`
+
+	Type KmsPage5Type
+}
+
+func CreateKmsPage5KmsPage1(kmsPage1 KmsPage1) KmsPage5 {
+	typ := KmsPage5TypeKmsPage1
+
+	return KmsPage5{
+		KmsPage1: &kmsPage1,
+		Type:     typ,
+	}
+}
+
+func CreateKmsPage5Str(str string) KmsPage5 {
+	typ := KmsPage5TypeStr
+
+	return KmsPage5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateKmsPage5Number(number float64) KmsPage5 {
+	typ := KmsPage5TypeNumber
+
+	return KmsPage5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateKmsPage5Boolean(boolean bool) KmsPage5 {
+	typ := KmsPage5TypeBoolean
+
+	return KmsPage5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *KmsPage5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = KmsPage5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var kmsPage1 KmsPage1 = KmsPage1{}
+	if err := utils.UnmarshalJSON(data, &kmsPage1, "", true, nil); err == nil {
+		u.KmsPage1 = &kmsPage1
+		u.Type = KmsPage5TypeKmsPage1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = KmsPage5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = KmsPage5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = KmsPage5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for KmsPage5", string(data))
+}
+
+func (u KmsPage5) MarshalJSON() ([]byte, error) {
+	if u.KmsPage1 != nil {
+		return utils.MarshalJSON(u.KmsPage1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type KmsPage5: all fields are null")
+}
+
+type KmsPageMappedType string
+
+const (
+	KmsPageMappedTypeMapOfAny        KmsPageMappedType = "mapOfAny"
+	KmsPageMappedTypeStr             KmsPageMappedType = "str"
+	KmsPageMappedTypeNumber          KmsPageMappedType = "number"
+	KmsPageMappedTypeBoolean         KmsPageMappedType = "boolean"
+	KmsPageMappedTypeArrayOfKmsPage5 KmsPageMappedType = "arrayOfKmsPage5"
+)
+
+// KmsPageMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type KmsPageMapped struct {
+	MapOfAny        map[string]any `queryParam:"inline" union:"member"`
+	Str             *string        `queryParam:"inline" union:"member"`
+	Number          *float64       `queryParam:"inline" union:"member"`
+	Boolean         *bool          `queryParam:"inline" union:"member"`
+	ArrayOfKmsPage5 []KmsPage5     `queryParam:"inline" union:"member"`
+
+	Type KmsPageMappedType
+}
+
+func CreateKmsPageMappedMapOfAny(mapOfAny map[string]any) KmsPageMapped {
+	typ := KmsPageMappedTypeMapOfAny
+
+	return KmsPageMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateKmsPageMappedStr(str string) KmsPageMapped {
+	typ := KmsPageMappedTypeStr
+
+	return KmsPageMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateKmsPageMappedNumber(number float64) KmsPageMapped {
+	typ := KmsPageMappedTypeNumber
+
+	return KmsPageMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateKmsPageMappedBoolean(boolean bool) KmsPageMapped {
+	typ := KmsPageMappedTypeBoolean
+
+	return KmsPageMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateKmsPageMappedArrayOfKmsPage5(arrayOfKmsPage5 []KmsPage5) KmsPageMapped {
+	typ := KmsPageMappedTypeArrayOfKmsPage5
+
+	return KmsPageMapped{
+		ArrayOfKmsPage5: arrayOfKmsPage5,
+		Type:            typ,
+	}
+}
+
+func (u *KmsPageMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = KmsPageMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = KmsPageMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = KmsPageMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = KmsPageMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = KmsPageMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfKmsPage5 []KmsPage5 = []KmsPage5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfKmsPage5, "", true, nil); err == nil {
+		u.ArrayOfKmsPage5 = arrayOfKmsPage5
+		u.Type = KmsPageMappedTypeArrayOfKmsPage5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for KmsPageMapped", string(data))
+}
+
+func (u KmsPageMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfKmsPage5 != nil {
+		return utils.MarshalJSON(u.ArrayOfKmsPage5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type KmsPageMapped: all fields are null")
+}
 
 type KmsPageType string
 
@@ -45,14 +315,16 @@ type KmsPage struct {
 	// The page body, in the format given by `type`. Used to create/update only; read a page's body from `download_url`.
 	Content *string `json:"content,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time        `json:"created_at,omitempty"`
-	DownloadURL *string           `json:"download_url,omitempty"`
-	HasChildren *bool             `json:"has_children,omitempty"`
-	ID          *string           `json:"id,omitempty"`
-	IsActive    *bool             `json:"is_active,omitempty"`
-	Metadata    []KmsPageMetadata `json:"metadata,omitempty"`
-	ParentID    *string           `json:"parent_id,omitempty"`
-	Raw         map[string]any    `json:"raw,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	DownloadURL *string    `json:"download_url,omitempty"`
+	HasChildren *bool      `json:"has_children,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *KmsPageMapped    `json:"mapped,omitempty"`
+	Metadata []KmsPageMetadata `json:"metadata,omitempty"`
+	ParentID *string           `json:"parent_id,omitempty"`
+	Raw      map[string]any    `json:"raw,omitempty"`
 	// (reference to KmsSpace)
 	SpaceID *string `json:"space_id,omitempty"`
 	// The page's title
@@ -116,6 +388,13 @@ func (k *KmsPage) GetIsActive() *bool {
 		return nil
 	}
 	return k.IsActive
+}
+
+func (k *KmsPage) GetMapped() *KmsPageMapped {
+	if k == nil {
+		return nil
+	}
+	return k.Mapped
 }
 
 func (k *KmsPage) GetMetadata() []KmsPageMetadata {

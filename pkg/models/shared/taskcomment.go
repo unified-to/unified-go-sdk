@@ -3,18 +3,290 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type TaskComment1 struct {
+}
+
+func (t TaskComment1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *TaskComment1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-taskcomment1
+// #endregion class-body-taskcomment1
+
+type TaskComment5Type string
+
+const (
+	TaskComment5TypeTaskComment1 TaskComment5Type = "TaskComment_1"
+	TaskComment5TypeStr          TaskComment5Type = "str"
+	TaskComment5TypeNumber       TaskComment5Type = "number"
+	TaskComment5TypeBoolean      TaskComment5Type = "boolean"
+)
+
+type TaskComment5 struct {
+	TaskComment1 *TaskComment1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type TaskComment5Type
+}
+
+func CreateTaskComment5TaskComment1(taskComment1 TaskComment1) TaskComment5 {
+	typ := TaskComment5TypeTaskComment1
+
+	return TaskComment5{
+		TaskComment1: &taskComment1,
+		Type:         typ,
+	}
+}
+
+func CreateTaskComment5Str(str string) TaskComment5 {
+	typ := TaskComment5TypeStr
+
+	return TaskComment5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskComment5Number(number float64) TaskComment5 {
+	typ := TaskComment5TypeNumber
+
+	return TaskComment5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskComment5Boolean(boolean bool) TaskComment5 {
+	typ := TaskComment5TypeBoolean
+
+	return TaskComment5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *TaskComment5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskComment5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var taskComment1 TaskComment1 = TaskComment1{}
+	if err := utils.UnmarshalJSON(data, &taskComment1, "", true, nil); err == nil {
+		u.TaskComment1 = &taskComment1
+		u.Type = TaskComment5TypeTaskComment1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskComment5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskComment5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskComment5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskComment5", string(data))
+}
+
+func (u TaskComment5) MarshalJSON() ([]byte, error) {
+	if u.TaskComment1 != nil {
+		return utils.MarshalJSON(u.TaskComment1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskComment5: all fields are null")
+}
+
+type TaskCommentMappedType string
+
+const (
+	TaskCommentMappedTypeMapOfAny            TaskCommentMappedType = "mapOfAny"
+	TaskCommentMappedTypeStr                 TaskCommentMappedType = "str"
+	TaskCommentMappedTypeNumber              TaskCommentMappedType = "number"
+	TaskCommentMappedTypeBoolean             TaskCommentMappedType = "boolean"
+	TaskCommentMappedTypeArrayOfTaskComment5 TaskCommentMappedType = "arrayOfTaskComment5"
+)
+
+// TaskCommentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type TaskCommentMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfTaskComment5 []TaskComment5 `queryParam:"inline" union:"member"`
+
+	Type TaskCommentMappedType
+}
+
+func CreateTaskCommentMappedMapOfAny(mapOfAny map[string]any) TaskCommentMapped {
+	typ := TaskCommentMappedTypeMapOfAny
+
+	return TaskCommentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateTaskCommentMappedStr(str string) TaskCommentMapped {
+	typ := TaskCommentMappedTypeStr
+
+	return TaskCommentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskCommentMappedNumber(number float64) TaskCommentMapped {
+	typ := TaskCommentMappedTypeNumber
+
+	return TaskCommentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskCommentMappedBoolean(boolean bool) TaskCommentMapped {
+	typ := TaskCommentMappedTypeBoolean
+
+	return TaskCommentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateTaskCommentMappedArrayOfTaskComment5(arrayOfTaskComment5 []TaskComment5) TaskCommentMapped {
+	typ := TaskCommentMappedTypeArrayOfTaskComment5
+
+	return TaskCommentMapped{
+		ArrayOfTaskComment5: arrayOfTaskComment5,
+		Type:                typ,
+	}
+}
+
+func (u *TaskCommentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskCommentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = TaskCommentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskCommentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskCommentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskCommentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfTaskComment5 []TaskComment5 = []TaskComment5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfTaskComment5, "", true, nil); err == nil {
+		u.ArrayOfTaskComment5 = arrayOfTaskComment5
+		u.Type = TaskCommentMappedTypeArrayOfTaskComment5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskCommentMapped", string(data))
+}
+
+func (u TaskCommentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfTaskComment5 != nil {
+		return utils.MarshalJSON(u.ArrayOfTaskComment5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskCommentMapped: all fields are null")
+}
+
 type TaskComment struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time     `json:"created_at,omitempty"`
-	HasChildren *bool          `json:"has_children,omitempty"`
-	ID          *string        `json:"id,omitempty"`
-	Metadata    []TaskMetadata `json:"metadata,omitempty"`
-	ParentID    *string        `json:"parent_id,omitempty"`
-	Raw         map[string]any `json:"raw,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	HasChildren *bool      `json:"has_children,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *TaskCommentMapped `json:"mapped,omitempty"`
+	Metadata []TaskMetadata     `json:"metadata,omitempty"`
+	ParentID *string            `json:"parent_id,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
 	// (reference to TaskTask)
 	TaskID *string `json:"task_id,omitempty"`
 	// The comment's text
@@ -56,6 +328,13 @@ func (t *TaskComment) GetID() *string {
 		return nil
 	}
 	return t.ID
+}
+
+func (t *TaskComment) GetMapped() *TaskCommentMapped {
+	if t == nil {
+		return nil
+	}
+	return t.Mapped
 }
 
 func (t *TaskComment) GetMetadata() []TaskMetadata {

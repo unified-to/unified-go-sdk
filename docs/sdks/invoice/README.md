@@ -42,13 +42,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("b3ce049d-b071-4d69-a6a5-9aeff0445848"),
+                    ID: unifiedgosdk.Pointer("29f968a7-760d-4e1f-927b-e8fc5c9a5773"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("736a40a1-2c57-422b-9711-a7fa5a0bb882"),
+                    ID: unifiedgosdk.Pointer("88ffd8bf-a925-47ef-942f-443d97fb3e55"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -60,7 +60,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("ade2773e-8ef8-449b-a3e2-162c5c0d3ae4"),
+            ID: unifiedgosdk.Pointer("a9aa9c36-2d5a-4da9-91ef-6da14fdd0695"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -79,7 +79,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-18T12:15:39.284Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-19T08:23:12.740Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -88,7 +88,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingInvoice != nil {
-        // handle response
+        switch res.AccountingInvoice.Mapped.Type {
+            case shared.AccountingInvoiceMappedTypeMapOfAny:
+                // res.AccountingInvoice.Mapped.MapOfAny is populated
+            case shared.AccountingInvoiceMappedTypeStr:
+                // res.AccountingInvoice.Mapped.Str is populated
+            case shared.AccountingInvoiceMappedTypeNumber:
+                // res.AccountingInvoice.Mapped.Number is populated
+            case shared.AccountingInvoiceMappedTypeBoolean:
+                // res.AccountingInvoice.Mapped.Boolean is populated
+            case shared.AccountingInvoiceMappedTypeArrayOfAccountingInvoice5:
+                // res.AccountingInvoice.Mapped.ArrayOfAccountingInvoice5 is populated
+        }
+
     }
 }
 ```
@@ -126,6 +138,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -143,7 +156,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingInvoice != nil {
-        // handle response
+        switch res.AccountingInvoice.Mapped.Type {
+            case shared.AccountingInvoiceMappedTypeMapOfAny:
+                // res.AccountingInvoice.Mapped.MapOfAny is populated
+            case shared.AccountingInvoiceMappedTypeStr:
+                // res.AccountingInvoice.Mapped.Str is populated
+            case shared.AccountingInvoiceMappedTypeNumber:
+                // res.AccountingInvoice.Mapped.Number is populated
+            case shared.AccountingInvoiceMappedTypeBoolean:
+                // res.AccountingInvoice.Mapped.Boolean is populated
+            case shared.AccountingInvoiceMappedTypeArrayOfAccountingInvoice5:
+                // res.AccountingInvoice.Mapped.ArrayOfAccountingInvoice5 is populated
+        }
+
     }
 }
 ```
@@ -251,13 +276,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("ab67d845-d826-47fa-a520-bae7c107cddb"),
+                    ID: unifiedgosdk.Pointer("c36ae9c9-8249-4b55-968f-974dc607593b"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("97af1f5f-332b-4c41-b7ce-4accda1473af"),
+                    ID: unifiedgosdk.Pointer("b86b1f03-1219-48e7-baaa-49c2bc7baf6c"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -269,7 +294,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("73053831-4117-43d0-b6f3-160115f809a5"),
+            ID: unifiedgosdk.Pointer("a37306e3-1938-416f-a7ac-6a8d6592e7ad"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -288,7 +313,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-18T12:15:39.296Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-19T08:23:12.758Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -298,7 +323,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingInvoice != nil {
-        // handle response
+        switch res.AccountingInvoice.Mapped.Type {
+            case shared.AccountingInvoiceMappedTypeMapOfAny:
+                // res.AccountingInvoice.Mapped.MapOfAny is populated
+            case shared.AccountingInvoiceMappedTypeStr:
+                // res.AccountingInvoice.Mapped.Str is populated
+            case shared.AccountingInvoiceMappedTypeNumber:
+                // res.AccountingInvoice.Mapped.Number is populated
+            case shared.AccountingInvoiceMappedTypeBoolean:
+                // res.AccountingInvoice.Mapped.Boolean is populated
+            case shared.AccountingInvoiceMappedTypeArrayOfAccountingInvoice5:
+                // res.AccountingInvoice.Mapped.ArrayOfAccountingInvoice5 is populated
+        }
+
     }
 }
 ```
@@ -407,13 +444,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://simplistic-translation.com"),
-                    ID: unifiedgosdk.Pointer("ab67d845-d826-47fa-a520-bae7c107cddb"),
+                    ID: unifiedgosdk.Pointer("c36ae9c9-8249-4b55-968f-974dc607593b"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://squiggly-amnesty.name/"),
-                    ID: unifiedgosdk.Pointer("97af1f5f-332b-4c41-b7ce-4accda1473af"),
+                    ID: unifiedgosdk.Pointer("b86b1f03-1219-48e7-baaa-49c2bc7baf6c"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("INV-77705-1.pdf"),
                 },
@@ -425,7 +462,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2022-12-07T14:17:29.587Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("73053831-4117-43d0-b6f3-160115f809a5"),
+            ID: unifiedgosdk.Pointer("a37306e3-1938-416f-a7ac-6a8d6592e7ad"),
             InvoiceNumber: unifiedgosdk.Pointer("INV-77705"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(false),
             IssuedAt: types.MustNewTimeFromString("2022-11-07T14:17:29.587Z"),
@@ -444,7 +481,7 @@ func main() {
             Term: shared.AccountingInvoiceTermNet25.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingInvoiceTypeInvoice.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-18T12:15:39.296Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-19T08:23:12.758Z"),
             URL: unifiedgosdk.Pointer("https://helpful-exterior.com/invoices/INV-77705"),
         },
         ConnectionID: "<id>",
@@ -454,7 +491,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingInvoice != nil {
-        // handle response
+        switch res.AccountingInvoice.Mapped.Type {
+            case shared.AccountingInvoiceMappedTypeMapOfAny:
+                // res.AccountingInvoice.Mapped.MapOfAny is populated
+            case shared.AccountingInvoiceMappedTypeStr:
+                // res.AccountingInvoice.Mapped.Str is populated
+            case shared.AccountingInvoiceMappedTypeNumber:
+                // res.AccountingInvoice.Mapped.Number is populated
+            case shared.AccountingInvoiceMappedTypeBoolean:
+                // res.AccountingInvoice.Mapped.Boolean is populated
+            case shared.AccountingInvoiceMappedTypeArrayOfAccountingInvoice5:
+                // res.AccountingInvoice.Mapped.ArrayOfAccountingInvoice5 is populated
+        }
+
     }
 }
 ```

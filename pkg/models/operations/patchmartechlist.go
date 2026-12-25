@@ -30,6 +30,7 @@ const (
 	PatchMartechListQueryParamFieldsSenderPhone   PatchMartechListQueryParamFields = "sender_phone"
 	PatchMartechListQueryParamFieldsMetadata      PatchMartechListQueryParamFields = "metadata"
 	PatchMartechListQueryParamFieldsRaw           PatchMartechListQueryParamFields = "raw"
+	PatchMartechListQueryParamFieldsMapped        PatchMartechListQueryParamFields = "mapped"
 )
 
 func (e PatchMartechListQueryParamFields) ToPointer() *PatchMartechListQueryParamFields {
@@ -57,6 +58,7 @@ func PatchMartechListQueryParamFieldsValues() []PatchMartechListQueryParamFields
 		PatchMartechListQueryParamFieldsSenderPhone,
 		PatchMartechListQueryParamFieldsMetadata,
 		PatchMartechListQueryParamFieldsRaw,
+		PatchMartechListQueryParamFieldsMapped,
 	}
 }
 func (e *PatchMartechListQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -100,6 +102,8 @@ func (e *PatchMartechListQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchMartechListQueryParamFields(v)
 		return nil
 	default:

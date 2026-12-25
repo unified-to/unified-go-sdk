@@ -31,3 +31,4 @@ value := operations.PatchSocialCommentQueryParamFieldsID
 | `PatchSocialCommentQueryParamFieldsIsFromProfile`    | is_from_profile                                      |
 | `PatchSocialCommentQueryParamFieldsMetrics`          | metrics                                              |
 | `PatchSocialCommentQueryParamFieldsRaw`              | raw                                                  |
+| `PatchSocialCommentQueryParamFieldsMapped`           | mapped                                               |

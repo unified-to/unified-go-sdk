@@ -39,3 +39,4 @@ value := operations.PatchHrisAttendanceQueryParamFieldsID
 | `PatchHrisAttendanceQueryParamFieldsApprovedAt`         | approved_at                                             |
 | `PatchHrisAttendanceQueryParamFieldsMetadata`           | metadata                                                |
 | `PatchHrisAttendanceQueryParamFieldsRaw`                | raw                                                     |
+| `PatchHrisAttendanceQueryParamFieldsMapped`             | mapped                                                  |

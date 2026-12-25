@@ -25,3 +25,4 @@ value := operations.PatchAnalyticsPropertyQueryParamFieldsID
 | `PatchAnalyticsPropertyQueryParamFieldsParentID`  | parent_id                                         |
 | `PatchAnalyticsPropertyQueryParamFieldsMetadata`  | metadata                                          |
 | `PatchAnalyticsPropertyQueryParamFieldsRaw`       | raw                                               |
+| `PatchAnalyticsPropertyQueryParamFieldsMapped`    | mapped                                            |

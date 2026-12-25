@@ -23,6 +23,7 @@ const (
 	UpdateDatastoreDatabaseQueryParamFieldsRegion      UpdateDatastoreDatabaseQueryParamFields = "region"
 	UpdateDatastoreDatabaseQueryParamFieldsMetadata    UpdateDatastoreDatabaseQueryParamFields = "metadata"
 	UpdateDatastoreDatabaseQueryParamFieldsRaw         UpdateDatastoreDatabaseQueryParamFields = "raw"
+	UpdateDatastoreDatabaseQueryParamFieldsMapped      UpdateDatastoreDatabaseQueryParamFields = "mapped"
 )
 
 func (e UpdateDatastoreDatabaseQueryParamFields) ToPointer() *UpdateDatastoreDatabaseQueryParamFields {
@@ -43,6 +44,7 @@ func UpdateDatastoreDatabaseQueryParamFieldsValues() []UpdateDatastoreDatabaseQu
 		UpdateDatastoreDatabaseQueryParamFieldsRegion,
 		UpdateDatastoreDatabaseQueryParamFieldsMetadata,
 		UpdateDatastoreDatabaseQueryParamFieldsRaw,
+		UpdateDatastoreDatabaseQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateDatastoreDatabaseQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *UpdateDatastoreDatabaseQueryParamFields) UnmarshalJSON(data []byte) err
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateDatastoreDatabaseQueryParamFields(v)
 		return nil
 	default:

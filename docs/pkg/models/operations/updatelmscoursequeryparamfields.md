@@ -37,3 +37,4 @@ value := operations.UpdateLmsCourseQueryParamFieldsID
 | `UpdateLmsCourseQueryParamFieldsTimeEstimateMinutes` | time_estimate_minutes                                |
 | `UpdateLmsCourseQueryParamFieldsMetadata`            | metadata                                             |
 | `UpdateLmsCourseQueryParamFieldsRaw`                 | raw                                                  |
+| `UpdateLmsCourseQueryParamFieldsMapped`              | mapped                                               |

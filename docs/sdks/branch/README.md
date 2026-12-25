@@ -40,11 +40,11 @@ func main() {
     res, err := s.Branch.CreateRepoBranch(ctx, operations.CreateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("a572d695-88c7-429d-8163-dbf983646229"),
+            ID: unifiedgosdk.Pointer("b586492b-23a6-4e24-afd3-cff3b7952a30"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T14:05:04.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T16:41:31.764Z"),
         },
         ConnectionID: "<id>",
     })
@@ -52,7 +52,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```
@@ -90,6 +102,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -107,7 +120,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```
@@ -213,11 +238,11 @@ func main() {
     res, err := s.Branch.PatchRepoBranch(ctx, operations.PatchRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("7e3c1b96-7087-4228-bde1-98ac1dba735f"),
+            ID: unifiedgosdk.Pointer("61ddb0b7-976b-4134-b510-eb28350daadc"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T14:05:04.043Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T16:41:31.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -226,7 +251,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```
@@ -333,11 +370,11 @@ func main() {
     res, err := s.Branch.UpdateRepoBranch(ctx, operations.UpdateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("7e3c1b96-7087-4228-bde1-98ac1dba735f"),
+            ID: unifiedgosdk.Pointer("61ddb0b7-976b-4134-b510-eb28350daadc"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T14:05:04.043Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T16:41:31.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -346,7 +383,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```

@@ -24,6 +24,7 @@ const (
 	ListUcContactsQueryParamFieldsTelephones       ListUcContactsQueryParamFields = "telephones"
 	ListUcContactsQueryParamFieldsMetadata         ListUcContactsQueryParamFields = "metadata"
 	ListUcContactsQueryParamFieldsRaw              ListUcContactsQueryParamFields = "raw"
+	ListUcContactsQueryParamFieldsMapped           ListUcContactsQueryParamFields = "mapped"
 	ListUcContactsQueryParamFieldsUnifiedPersonIds ListUcContactsQueryParamFields = "__unified_person_ids"
 )
 
@@ -46,6 +47,7 @@ func ListUcContactsQueryParamFieldsValues() []ListUcContactsQueryParamFields {
 		ListUcContactsQueryParamFieldsTelephones,
 		ListUcContactsQueryParamFieldsMetadata,
 		ListUcContactsQueryParamFieldsRaw,
+		ListUcContactsQueryParamFieldsMapped,
 		ListUcContactsQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -78,6 +80,8 @@ func (e *ListUcContactsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = ListUcContactsQueryParamFields(v)

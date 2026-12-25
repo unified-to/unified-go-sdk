@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingVendorcredit1 struct {
+}
+
+func (a AccountingVendorcredit1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingVendorcredit1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingvendorcredit1
+// #endregion class-body-accountingvendorcredit1
+
+type AccountingVendorcredit5Type string
+
+const (
+	AccountingVendorcredit5TypeAccountingVendorcredit1 AccountingVendorcredit5Type = "AccountingVendorcredit_1"
+	AccountingVendorcredit5TypeStr                     AccountingVendorcredit5Type = "str"
+	AccountingVendorcredit5TypeNumber                  AccountingVendorcredit5Type = "number"
+	AccountingVendorcredit5TypeBoolean                 AccountingVendorcredit5Type = "boolean"
+)
+
+type AccountingVendorcredit5 struct {
+	AccountingVendorcredit1 *AccountingVendorcredit1 `queryParam:"inline" union:"member"`
+	Str                     *string                  `queryParam:"inline" union:"member"`
+	Number                  *float64                 `queryParam:"inline" union:"member"`
+	Boolean                 *bool                    `queryParam:"inline" union:"member"`
+
+	Type AccountingVendorcredit5Type
+}
+
+func CreateAccountingVendorcredit5AccountingVendorcredit1(accountingVendorcredit1 AccountingVendorcredit1) AccountingVendorcredit5 {
+	typ := AccountingVendorcredit5TypeAccountingVendorcredit1
+
+	return AccountingVendorcredit5{
+		AccountingVendorcredit1: &accountingVendorcredit1,
+		Type:                    typ,
+	}
+}
+
+func CreateAccountingVendorcredit5Str(str string) AccountingVendorcredit5 {
+	typ := AccountingVendorcredit5TypeStr
+
+	return AccountingVendorcredit5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingVendorcredit5Number(number float64) AccountingVendorcredit5 {
+	typ := AccountingVendorcredit5TypeNumber
+
+	return AccountingVendorcredit5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingVendorcredit5Boolean(boolean bool) AccountingVendorcredit5 {
+	typ := AccountingVendorcredit5TypeBoolean
+
+	return AccountingVendorcredit5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingVendorcredit5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingVendorcredit5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingVendorcredit1 AccountingVendorcredit1 = AccountingVendorcredit1{}
+	if err := utils.UnmarshalJSON(data, &accountingVendorcredit1, "", true, nil); err == nil {
+		u.AccountingVendorcredit1 = &accountingVendorcredit1
+		u.Type = AccountingVendorcredit5TypeAccountingVendorcredit1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingVendorcredit5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingVendorcredit5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingVendorcredit5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingVendorcredit5", string(data))
+}
+
+func (u AccountingVendorcredit5) MarshalJSON() ([]byte, error) {
+	if u.AccountingVendorcredit1 != nil {
+		return utils.MarshalJSON(u.AccountingVendorcredit1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingVendorcredit5: all fields are null")
+}
+
+type AccountingVendorcreditMappedType string
+
+const (
+	AccountingVendorcreditMappedTypeMapOfAny                       AccountingVendorcreditMappedType = "mapOfAny"
+	AccountingVendorcreditMappedTypeStr                            AccountingVendorcreditMappedType = "str"
+	AccountingVendorcreditMappedTypeNumber                         AccountingVendorcreditMappedType = "number"
+	AccountingVendorcreditMappedTypeBoolean                        AccountingVendorcreditMappedType = "boolean"
+	AccountingVendorcreditMappedTypeArrayOfAccountingVendorcredit5 AccountingVendorcreditMappedType = "arrayOfAccountingVendorcredit5"
+)
+
+// AccountingVendorcreditMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingVendorcreditMapped struct {
+	MapOfAny                       map[string]any            `queryParam:"inline" union:"member"`
+	Str                            *string                   `queryParam:"inline" union:"member"`
+	Number                         *float64                  `queryParam:"inline" union:"member"`
+	Boolean                        *bool                     `queryParam:"inline" union:"member"`
+	ArrayOfAccountingVendorcredit5 []AccountingVendorcredit5 `queryParam:"inline" union:"member"`
+
+	Type AccountingVendorcreditMappedType
+}
+
+func CreateAccountingVendorcreditMappedMapOfAny(mapOfAny map[string]any) AccountingVendorcreditMapped {
+	typ := AccountingVendorcreditMappedTypeMapOfAny
+
+	return AccountingVendorcreditMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingVendorcreditMappedStr(str string) AccountingVendorcreditMapped {
+	typ := AccountingVendorcreditMappedTypeStr
+
+	return AccountingVendorcreditMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingVendorcreditMappedNumber(number float64) AccountingVendorcreditMapped {
+	typ := AccountingVendorcreditMappedTypeNumber
+
+	return AccountingVendorcreditMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingVendorcreditMappedBoolean(boolean bool) AccountingVendorcreditMapped {
+	typ := AccountingVendorcreditMappedTypeBoolean
+
+	return AccountingVendorcreditMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingVendorcreditMappedArrayOfAccountingVendorcredit5(arrayOfAccountingVendorcredit5 []AccountingVendorcredit5) AccountingVendorcreditMapped {
+	typ := AccountingVendorcreditMappedTypeArrayOfAccountingVendorcredit5
+
+	return AccountingVendorcreditMapped{
+		ArrayOfAccountingVendorcredit5: arrayOfAccountingVendorcredit5,
+		Type:                           typ,
+	}
+}
+
+func (u *AccountingVendorcreditMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingVendorcreditMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingVendorcreditMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingVendorcreditMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingVendorcreditMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingVendorcreditMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingVendorcredit5 []AccountingVendorcredit5 = []AccountingVendorcredit5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingVendorcredit5, "", true, nil); err == nil {
+		u.ArrayOfAccountingVendorcredit5 = arrayOfAccountingVendorcredit5
+		u.Type = AccountingVendorcreditMappedTypeArrayOfAccountingVendorcredit5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingVendorcreditMapped", string(data))
+}
+
+func (u AccountingVendorcreditMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingVendorcredit5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingVendorcredit5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingVendorcreditMapped: all fields are null")
+}
 
 type AccountingVendorcreditStatus string
 
@@ -72,11 +342,13 @@ type AccountingVendorcredit struct {
 	DueAt *time.Time `json:"due_at,omitempty"`
 	ID    *string    `json:"id,omitempty"`
 	// Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	IssuedAt       *time.Time           `json:"issued_at,omitempty"`
-	Lineitems      []AccountingLineitem `json:"lineitems,omitempty"`
-	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
-	Notes          *string              `json:"notes,omitempty"`
-	OrganizationID *string              `json:"organization_id,omitempty"`
+	IssuedAt  *time.Time           `json:"issued_at,omitempty"`
+	Lineitems []AccountingLineitem `json:"lineitems,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingVendorcreditMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata          `json:"metadata,omitempty"`
+	Notes          *string                       `json:"notes,omitempty"`
+	OrganizationID *string                       `json:"organization_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	PostedAt *time.Time     `json:"posted_at,omitempty"`
 	Raw      map[string]any `json:"raw,omitempty"`
@@ -190,6 +462,13 @@ func (a *AccountingVendorcredit) GetLineitems() []AccountingLineitem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingVendorcredit) GetMapped() *AccountingVendorcreditMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingVendorcredit) GetMetadata() []AccountingMetadata {

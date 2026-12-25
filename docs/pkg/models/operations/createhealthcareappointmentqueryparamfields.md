@@ -34,3 +34,4 @@ value := operations.CreateHealthcareAppointmentQueryParamFieldsID
 | `CreateHealthcareAppointmentQueryParamFieldsMeetingURL`         | meeting_url                                                     |
 | `CreateHealthcareAppointmentQueryParamFieldsMetadata`           | metadata                                                        |
 | `CreateHealthcareAppointmentQueryParamFieldsRaw`                | raw                                                             |
+| `CreateHealthcareAppointmentQueryParamFieldsMapped`             | mapped                                                          |

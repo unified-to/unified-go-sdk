@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HealthcareSlot1 struct {
+}
+
+func (h HealthcareSlot1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcareSlot1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcareslot1
+// #endregion class-body-healthcareslot1
+
+type HealthcareSlot5Type string
+
+const (
+	HealthcareSlot5TypeHealthcareSlot1 HealthcareSlot5Type = "HealthcareSlot_1"
+	HealthcareSlot5TypeStr             HealthcareSlot5Type = "str"
+	HealthcareSlot5TypeNumber          HealthcareSlot5Type = "number"
+	HealthcareSlot5TypeBoolean         HealthcareSlot5Type = "boolean"
+)
+
+type HealthcareSlot5 struct {
+	HealthcareSlot1 *HealthcareSlot1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type HealthcareSlot5Type
+}
+
+func CreateHealthcareSlot5HealthcareSlot1(healthcareSlot1 HealthcareSlot1) HealthcareSlot5 {
+	typ := HealthcareSlot5TypeHealthcareSlot1
+
+	return HealthcareSlot5{
+		HealthcareSlot1: &healthcareSlot1,
+		Type:            typ,
+	}
+}
+
+func CreateHealthcareSlot5Str(str string) HealthcareSlot5 {
+	typ := HealthcareSlot5TypeStr
+
+	return HealthcareSlot5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareSlot5Number(number float64) HealthcareSlot5 {
+	typ := HealthcareSlot5TypeNumber
+
+	return HealthcareSlot5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareSlot5Boolean(boolean bool) HealthcareSlot5 {
+	typ := HealthcareSlot5TypeBoolean
+
+	return HealthcareSlot5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcareSlot5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareSlot5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcareSlot1 HealthcareSlot1 = HealthcareSlot1{}
+	if err := utils.UnmarshalJSON(data, &healthcareSlot1, "", true, nil); err == nil {
+		u.HealthcareSlot1 = &healthcareSlot1
+		u.Type = HealthcareSlot5TypeHealthcareSlot1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareSlot5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareSlot5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareSlot5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareSlot5", string(data))
+}
+
+func (u HealthcareSlot5) MarshalJSON() ([]byte, error) {
+	if u.HealthcareSlot1 != nil {
+		return utils.MarshalJSON(u.HealthcareSlot1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareSlot5: all fields are null")
+}
+
+type HealthcareSlotMappedType string
+
+const (
+	HealthcareSlotMappedTypeMapOfAny               HealthcareSlotMappedType = "mapOfAny"
+	HealthcareSlotMappedTypeStr                    HealthcareSlotMappedType = "str"
+	HealthcareSlotMappedTypeNumber                 HealthcareSlotMappedType = "number"
+	HealthcareSlotMappedTypeBoolean                HealthcareSlotMappedType = "boolean"
+	HealthcareSlotMappedTypeArrayOfHealthcareSlot5 HealthcareSlotMappedType = "arrayOfHealthcareSlot5"
+)
+
+// HealthcareSlotMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcareSlotMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfHealthcareSlot5 []HealthcareSlot5 `queryParam:"inline" union:"member"`
+
+	Type HealthcareSlotMappedType
+}
+
+func CreateHealthcareSlotMappedMapOfAny(mapOfAny map[string]any) HealthcareSlotMapped {
+	typ := HealthcareSlotMappedTypeMapOfAny
+
+	return HealthcareSlotMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcareSlotMappedStr(str string) HealthcareSlotMapped {
+	typ := HealthcareSlotMappedTypeStr
+
+	return HealthcareSlotMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareSlotMappedNumber(number float64) HealthcareSlotMapped {
+	typ := HealthcareSlotMappedTypeNumber
+
+	return HealthcareSlotMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareSlotMappedBoolean(boolean bool) HealthcareSlotMapped {
+	typ := HealthcareSlotMappedTypeBoolean
+
+	return HealthcareSlotMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcareSlotMappedArrayOfHealthcareSlot5(arrayOfHealthcareSlot5 []HealthcareSlot5) HealthcareSlotMapped {
+	typ := HealthcareSlotMappedTypeArrayOfHealthcareSlot5
+
+	return HealthcareSlotMapped{
+		ArrayOfHealthcareSlot5: arrayOfHealthcareSlot5,
+		Type:                   typ,
+	}
+}
+
+func (u *HealthcareSlotMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareSlotMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcareSlotMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareSlotMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareSlotMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareSlotMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcareSlot5 []HealthcareSlot5 = []HealthcareSlot5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcareSlot5, "", true, nil); err == nil {
+		u.ArrayOfHealthcareSlot5 = arrayOfHealthcareSlot5
+		u.Type = HealthcareSlotMappedTypeArrayOfHealthcareSlot5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareSlotMapped", string(data))
+}
+
+func (u HealthcareSlotMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcareSlot5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcareSlot5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareSlotMapped: all fields are null")
+}
 
 // HealthcareSlotStatus - Availability of the slot
 type HealthcareSlotStatus string
@@ -57,6 +327,8 @@ type HealthcareSlot struct {
 	IsOverbooked *bool `json:"is_overbooked,omitempty"`
 	// Where the slot takes place
 	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcareSlotMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// Free-text notes about the slot
@@ -119,6 +391,13 @@ func (h *HealthcareSlot) GetLocationID() *string {
 		return nil
 	}
 	return h.LocationID
+}
+
+func (h *HealthcareSlot) GetMapped() *HealthcareSlotMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcareSlot) GetMetadata() []HealthcareMetadata {

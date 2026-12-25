@@ -28,3 +28,4 @@ value := operations.PatchAtsDocumentQueryParamFieldsID
 | `PatchAtsDocumentQueryParamFieldsUserID`        | user_id                                         |
 | `PatchAtsDocumentQueryParamFieldsMetadata`      | metadata                                        |
 | `PatchAtsDocumentQueryParamFieldsRaw`           | raw                                             |
+| `PatchAtsDocumentQueryParamFieldsMapped`        | mapped                                          |

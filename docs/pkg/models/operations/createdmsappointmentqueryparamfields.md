@@ -35,3 +35,4 @@ value := operations.CreateDmsAppointmentQueryParamFieldsID
 | `CreateDmsAppointmentQueryParamFieldsServices`       | services                                             |
 | `CreateDmsAppointmentQueryParamFieldsMetadata`       | metadata                                             |
 | `CreateDmsAppointmentQueryParamFieldsRaw`            | raw                                                  |
+| `CreateDmsAppointmentQueryParamFieldsMapped`         | mapped                                               |

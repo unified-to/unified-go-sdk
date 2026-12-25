@@ -31,6 +31,7 @@ const (
 	ListLegalExpensesQueryParamFieldsExpenseCode ListLegalExpensesQueryParamFields = "expense_code"
 	ListLegalExpensesQueryParamFieldsMetadata    ListLegalExpensesQueryParamFields = "metadata"
 	ListLegalExpensesQueryParamFieldsRaw         ListLegalExpensesQueryParamFields = "raw"
+	ListLegalExpensesQueryParamFieldsMapped      ListLegalExpensesQueryParamFields = "mapped"
 )
 
 func (e ListLegalExpensesQueryParamFields) ToPointer() *ListLegalExpensesQueryParamFields {
@@ -59,6 +60,7 @@ func ListLegalExpensesQueryParamFieldsValues() []ListLegalExpensesQueryParamFiel
 		ListLegalExpensesQueryParamFieldsExpenseCode,
 		ListLegalExpensesQueryParamFieldsMetadata,
 		ListLegalExpensesQueryParamFieldsRaw,
+		ListLegalExpensesQueryParamFieldsMapped,
 	}
 }
 func (e *ListLegalExpensesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *ListLegalExpensesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListLegalExpensesQueryParamFields(v)
 		return nil
 	default:

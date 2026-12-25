@@ -34,3 +34,4 @@ value := operations.ListHealthcareAppointmentsQueryParamFieldsID
 | `ListHealthcareAppointmentsQueryParamFieldsMeetingURL`         | meeting_url                                                    |
 | `ListHealthcareAppointmentsQueryParamFieldsMetadata`           | metadata                                                       |
 | `ListHealthcareAppointmentsQueryParamFieldsRaw`                | raw                                                            |
+| `ListHealthcareAppointmentsQueryParamFieldsMapped`             | mapped                                                         |

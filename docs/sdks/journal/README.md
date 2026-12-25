@@ -44,16 +44,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("7ae6ba16-41e0-43ea-b980-b94d8fa2a05c"),
+            ID: unifiedgosdk.Pointer("95983229-11ac-407d-9a8e-4aeb5c7075e3"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-12T01:01:37.647Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-12T13:49:41.873Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-28T22:56:50.057Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-29T05:28:06.927Z"),
         },
         ConnectionID: "<id>",
     })
@@ -61,7 +61,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingJournal != nil {
-        // handle response
+        switch res.AccountingJournal.Mapped.Type {
+            case shared.AccountingJournalMappedTypeMapOfAny:
+                // res.AccountingJournal.Mapped.MapOfAny is populated
+            case shared.AccountingJournalMappedTypeStr:
+                // res.AccountingJournal.Mapped.Str is populated
+            case shared.AccountingJournalMappedTypeNumber:
+                // res.AccountingJournal.Mapped.Number is populated
+            case shared.AccountingJournalMappedTypeBoolean:
+                // res.AccountingJournal.Mapped.Boolean is populated
+            case shared.AccountingJournalMappedTypeArrayOfAccountingJournal5:
+                // res.AccountingJournal.Mapped.ArrayOfAccountingJournal5 is populated
+        }
+
     }
 }
 ```
@@ -99,6 +111,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -116,7 +129,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingJournal != nil {
-        // handle response
+        switch res.AccountingJournal.Mapped.Type {
+            case shared.AccountingJournalMappedTypeMapOfAny:
+                // res.AccountingJournal.Mapped.MapOfAny is populated
+            case shared.AccountingJournalMappedTypeStr:
+                // res.AccountingJournal.Mapped.Str is populated
+            case shared.AccountingJournalMappedTypeNumber:
+                // res.AccountingJournal.Mapped.Number is populated
+            case shared.AccountingJournalMappedTypeBoolean:
+                // res.AccountingJournal.Mapped.Boolean is populated
+            case shared.AccountingJournalMappedTypeArrayOfAccountingJournal5:
+                // res.AccountingJournal.Mapped.ArrayOfAccountingJournal5 is populated
+        }
+
     }
 }
 ```
@@ -226,16 +251,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("e0dc80e2-8e67-43e6-9080-38dce8711d64"),
+            ID: unifiedgosdk.Pointer("624492c2-809f-402f-bf83-3392a3758fe5"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-12T01:01:37.651Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-12T13:49:41.878Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-28T22:56:50.059Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-29T05:28:06.929Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -244,7 +269,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingJournal != nil {
-        // handle response
+        switch res.AccountingJournal.Mapped.Type {
+            case shared.AccountingJournalMappedTypeMapOfAny:
+                // res.AccountingJournal.Mapped.MapOfAny is populated
+            case shared.AccountingJournalMappedTypeStr:
+                // res.AccountingJournal.Mapped.Str is populated
+            case shared.AccountingJournalMappedTypeNumber:
+                // res.AccountingJournal.Mapped.Number is populated
+            case shared.AccountingJournalMappedTypeBoolean:
+                // res.AccountingJournal.Mapped.Boolean is populated
+            case shared.AccountingJournalMappedTypeArrayOfAccountingJournal5:
+                // res.AccountingJournal.Mapped.ArrayOfAccountingJournal5 is populated
+        }
+
     }
 }
 ```
@@ -355,16 +392,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-20T15:14:55.881Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("Constans adipisci."),
-            ID: unifiedgosdk.Pointer("e0dc80e2-8e67-43e6-9080-38dce8711d64"),
+            ID: unifiedgosdk.Pointer("624492c2-809f-402f-bf83-3392a3758fe5"),
             IsInclusiveOfTax: unifiedgosdk.Pointer(true),
             Lineitems: []shared.AccountingJournalLineitem{},
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2023-12-12T01:01:37.651Z"),
+            PostedAt: types.MustNewTimeFromString("2023-12-12T13:49:41.878Z"),
             Reference: unifiedgosdk.Pointer("JE-78884"),
             Source: unifiedgosdk.Pointer("crustulum"),
             Status: shared.AccountingJournalStatusVoid.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-28T22:56:50.059Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-29T05:28:06.929Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -373,7 +410,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingJournal != nil {
-        // handle response
+        switch res.AccountingJournal.Mapped.Type {
+            case shared.AccountingJournalMappedTypeMapOfAny:
+                // res.AccountingJournal.Mapped.MapOfAny is populated
+            case shared.AccountingJournalMappedTypeStr:
+                // res.AccountingJournal.Mapped.Str is populated
+            case shared.AccountingJournalMappedTypeNumber:
+                // res.AccountingJournal.Mapped.Number is populated
+            case shared.AccountingJournalMappedTypeBoolean:
+                // res.AccountingJournal.Mapped.Boolean is populated
+            case shared.AccountingJournalMappedTypeArrayOfAccountingJournal5:
+                // res.AccountingJournal.Mapped.ArrayOfAccountingJournal5 is populated
+        }
+
     }
 }
 ```

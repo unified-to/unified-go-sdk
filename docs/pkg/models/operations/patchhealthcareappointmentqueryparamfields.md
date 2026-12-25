@@ -34,3 +34,4 @@ value := operations.PatchHealthcareAppointmentQueryParamFieldsID
 | `PatchHealthcareAppointmentQueryParamFieldsMeetingURL`         | meeting_url                                                    |
 | `PatchHealthcareAppointmentQueryParamFieldsMetadata`           | metadata                                                       |
 | `PatchHealthcareAppointmentQueryParamFieldsRaw`                | raw                                                            |
+| `PatchHealthcareAppointmentQueryParamFieldsMapped`             | mapped                                                         |

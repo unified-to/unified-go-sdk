@@ -32,3 +32,4 @@ value := operations.GetPrintingProductQueryParamFieldsID
 | `GetPrintingProductQueryParamFieldsVariants`       | variants                                           |
 | `GetPrintingProductQueryParamFieldsMetadata`       | metadata                                           |
 | `GetPrintingProductQueryParamFieldsRaw`            | raw                                                |
+| `GetPrintingProductQueryParamFieldsMapped`         | mapped                                             |

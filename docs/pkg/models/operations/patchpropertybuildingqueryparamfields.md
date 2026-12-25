@@ -34,3 +34,4 @@ value := operations.PatchPropertyBuildingQueryParamFieldsID
 | `PatchPropertyBuildingQueryParamFieldsWebURL`      | web_url                                            |
 | `PatchPropertyBuildingQueryParamFieldsMetadata`    | metadata                                           |
 | `PatchPropertyBuildingQueryParamFieldsRaw`         | raw                                                |
+| `PatchPropertyBuildingQueryParamFieldsMapped`      | mapped                                             |

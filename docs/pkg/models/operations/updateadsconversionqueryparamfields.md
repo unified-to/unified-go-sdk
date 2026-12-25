@@ -31,5 +31,6 @@ value := operations.UpdateAdsConversionQueryParamFieldsID
 | `UpdateAdsConversionQueryParamFieldsIsPrimary`           | is_primary                                               |
 | `UpdateAdsConversionQueryParamFieldsMetadata`            | metadata                                                 |
 | `UpdateAdsConversionQueryParamFieldsRaw`                 | raw                                                      |
+| `UpdateAdsConversionQueryParamFieldsMapped`              | mapped                                                   |
 | `UpdateAdsConversionQueryParamFieldsPromotedID`          | promoted_id                                              |
 | `UpdateAdsConversionQueryParamFieldsURLRules`            | url_rules                                                |

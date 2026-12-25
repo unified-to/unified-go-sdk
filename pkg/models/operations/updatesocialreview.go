@@ -26,6 +26,7 @@ const (
 	UpdateSocialReviewQueryParamFieldsURL             UpdateSocialReviewQueryParamFields = "url"
 	UpdateSocialReviewQueryParamFieldsMetadata        UpdateSocialReviewQueryParamFields = "metadata"
 	UpdateSocialReviewQueryParamFieldsRaw             UpdateSocialReviewQueryParamFields = "raw"
+	UpdateSocialReviewQueryParamFieldsMapped          UpdateSocialReviewQueryParamFields = "mapped"
 )
 
 func (e UpdateSocialReviewQueryParamFields) ToPointer() *UpdateSocialReviewQueryParamFields {
@@ -49,6 +50,7 @@ func UpdateSocialReviewQueryParamFieldsValues() []UpdateSocialReviewQueryParamFi
 		UpdateSocialReviewQueryParamFieldsURL,
 		UpdateSocialReviewQueryParamFieldsMetadata,
 		UpdateSocialReviewQueryParamFieldsRaw,
+		UpdateSocialReviewQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateSocialReviewQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -84,6 +86,8 @@ func (e *UpdateSocialReviewQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateSocialReviewQueryParamFields(v)
 		return nil
 	default:

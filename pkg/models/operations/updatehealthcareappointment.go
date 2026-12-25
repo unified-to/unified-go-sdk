@@ -31,6 +31,7 @@ const (
 	UpdateHealthcareAppointmentQueryParamFieldsMeetingURL         UpdateHealthcareAppointmentQueryParamFields = "meeting_url"
 	UpdateHealthcareAppointmentQueryParamFieldsMetadata           UpdateHealthcareAppointmentQueryParamFields = "metadata"
 	UpdateHealthcareAppointmentQueryParamFieldsRaw                UpdateHealthcareAppointmentQueryParamFields = "raw"
+	UpdateHealthcareAppointmentQueryParamFieldsMapped             UpdateHealthcareAppointmentQueryParamFields = "mapped"
 )
 
 func (e UpdateHealthcareAppointmentQueryParamFields) ToPointer() *UpdateHealthcareAppointmentQueryParamFields {
@@ -59,6 +60,7 @@ func UpdateHealthcareAppointmentQueryParamFieldsValues() []UpdateHealthcareAppoi
 		UpdateHealthcareAppointmentQueryParamFieldsMeetingURL,
 		UpdateHealthcareAppointmentQueryParamFieldsMetadata,
 		UpdateHealthcareAppointmentQueryParamFieldsRaw,
+		UpdateHealthcareAppointmentQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateHealthcareAppointmentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *UpdateHealthcareAppointmentQueryParamFields) UnmarshalJSON(data []byte)
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateHealthcareAppointmentQueryParamFields(v)
 		return nil
 	default:

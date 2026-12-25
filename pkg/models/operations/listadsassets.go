@@ -50,6 +50,7 @@ const (
 	ListAdsAssetsQueryParamFieldsIsOrganizationLevel     ListAdsAssetsQueryParamFields = "is_organization_level"
 	ListAdsAssetsQueryParamFieldsMetadata                ListAdsAssetsQueryParamFields = "metadata"
 	ListAdsAssetsQueryParamFieldsRaw                     ListAdsAssetsQueryParamFields = "raw"
+	ListAdsAssetsQueryParamFieldsMapped                  ListAdsAssetsQueryParamFields = "mapped"
 )
 
 func (e ListAdsAssetsQueryParamFields) ToPointer() *ListAdsAssetsQueryParamFields {
@@ -97,6 +98,7 @@ func ListAdsAssetsQueryParamFieldsValues() []ListAdsAssetsQueryParamFields {
 		ListAdsAssetsQueryParamFieldsIsOrganizationLevel,
 		ListAdsAssetsQueryParamFieldsMetadata,
 		ListAdsAssetsQueryParamFieldsRaw,
+		ListAdsAssetsQueryParamFieldsMapped,
 	}
 }
 func (e *ListAdsAssetsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -180,6 +182,8 @@ func (e *ListAdsAssetsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListAdsAssetsQueryParamFields(v)
 		return nil
 	default:

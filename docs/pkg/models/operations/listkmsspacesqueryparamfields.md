@@ -26,3 +26,4 @@ value := operations.ListKmsSpacesQueryParamFieldsID
 | `ListKmsSpacesQueryParamFieldsParentPageID` | parent_page_id                              |
 | `ListKmsSpacesQueryParamFieldsMetadata`     | metadata                                    |
 | `ListKmsSpacesQueryParamFieldsRaw`          | raw                                         |
+| `ListKmsSpacesQueryParamFieldsMapped`       | mapped                                      |

@@ -20,6 +20,7 @@ const (
 	PatchUcCommentQueryParamFieldsCallID    PatchUcCommentQueryParamFields = "call_id"
 	PatchUcCommentQueryParamFieldsMetadata  PatchUcCommentQueryParamFields = "metadata"
 	PatchUcCommentQueryParamFieldsRaw       PatchUcCommentQueryParamFields = "raw"
+	PatchUcCommentQueryParamFieldsMapped    PatchUcCommentQueryParamFields = "mapped"
 )
 
 func (e PatchUcCommentQueryParamFields) ToPointer() *PatchUcCommentQueryParamFields {
@@ -37,6 +38,7 @@ func PatchUcCommentQueryParamFieldsValues() []PatchUcCommentQueryParamFields {
 		PatchUcCommentQueryParamFieldsCallID,
 		PatchUcCommentQueryParamFieldsMetadata,
 		PatchUcCommentQueryParamFieldsRaw,
+		PatchUcCommentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchUcCommentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -60,6 +62,8 @@ func (e *PatchUcCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchUcCommentQueryParamFields(v)
 		return nil
 	default:

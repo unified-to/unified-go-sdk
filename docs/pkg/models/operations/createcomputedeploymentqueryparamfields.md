@@ -32,3 +32,4 @@ value := operations.CreateComputeDeploymentQueryParamFieldsID
 | `CreateComputeDeploymentQueryParamFieldsError`            | error                                                     |
 | `CreateComputeDeploymentQueryParamFieldsMetadata`         | metadata                                                  |
 | `CreateComputeDeploymentQueryParamFieldsRaw`              | raw                                                       |
+| `CreateComputeDeploymentQueryParamFieldsMapped`           | mapped                                                    |

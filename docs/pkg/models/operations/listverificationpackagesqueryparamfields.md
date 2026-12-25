@@ -35,3 +35,4 @@ value := operations.ListVerificationPackagesQueryParamFieldsID
 | `ListVerificationPackagesQueryParamFieldsValidRegions`           | valid_regions                                                    |
 | `ListVerificationPackagesQueryParamFieldsMetadata`               | metadata                                                         |
 | `ListVerificationPackagesQueryParamFieldsRaw`                    | raw                                                              |
+| `ListVerificationPackagesQueryParamFieldsMapped`                 | mapped                                                           |

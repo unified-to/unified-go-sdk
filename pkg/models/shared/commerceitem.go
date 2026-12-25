@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceItem1 struct {
+}
+
+func (c CommerceItem1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceItem1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commerceitem1
+// #endregion class-body-commerceitem1
+
+type CommerceItem5Type string
+
+const (
+	CommerceItem5TypeCommerceItem1 CommerceItem5Type = "CommerceItem_1"
+	CommerceItem5TypeStr           CommerceItem5Type = "str"
+	CommerceItem5TypeNumber        CommerceItem5Type = "number"
+	CommerceItem5TypeBoolean       CommerceItem5Type = "boolean"
+)
+
+type CommerceItem5 struct {
+	CommerceItem1 *CommerceItem1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type CommerceItem5Type
+}
+
+func CreateCommerceItem5CommerceItem1(commerceItem1 CommerceItem1) CommerceItem5 {
+	typ := CommerceItem5TypeCommerceItem1
+
+	return CommerceItem5{
+		CommerceItem1: &commerceItem1,
+		Type:          typ,
+	}
+}
+
+func CreateCommerceItem5Str(str string) CommerceItem5 {
+	typ := CommerceItem5TypeStr
+
+	return CommerceItem5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceItem5Number(number float64) CommerceItem5 {
+	typ := CommerceItem5TypeNumber
+
+	return CommerceItem5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceItem5Boolean(boolean bool) CommerceItem5 {
+	typ := CommerceItem5TypeBoolean
+
+	return CommerceItem5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceItem5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceItem5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceItem1 CommerceItem1 = CommerceItem1{}
+	if err := utils.UnmarshalJSON(data, &commerceItem1, "", true, nil); err == nil {
+		u.CommerceItem1 = &commerceItem1
+		u.Type = CommerceItem5TypeCommerceItem1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceItem5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceItem5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceItem5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceItem5", string(data))
+}
+
+func (u CommerceItem5) MarshalJSON() ([]byte, error) {
+	if u.CommerceItem1 != nil {
+		return utils.MarshalJSON(u.CommerceItem1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceItem5: all fields are null")
+}
+
+type CommerceItemMappedType string
+
+const (
+	CommerceItemMappedTypeMapOfAny             CommerceItemMappedType = "mapOfAny"
+	CommerceItemMappedTypeStr                  CommerceItemMappedType = "str"
+	CommerceItemMappedTypeNumber               CommerceItemMappedType = "number"
+	CommerceItemMappedTypeBoolean              CommerceItemMappedType = "boolean"
+	CommerceItemMappedTypeArrayOfCommerceItem5 CommerceItemMappedType = "arrayOfCommerceItem5"
+)
+
+// CommerceItemMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceItemMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfCommerceItem5 []CommerceItem5 `queryParam:"inline" union:"member"`
+
+	Type CommerceItemMappedType
+}
+
+func CreateCommerceItemMappedMapOfAny(mapOfAny map[string]any) CommerceItemMapped {
+	typ := CommerceItemMappedTypeMapOfAny
+
+	return CommerceItemMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceItemMappedStr(str string) CommerceItemMapped {
+	typ := CommerceItemMappedTypeStr
+
+	return CommerceItemMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceItemMappedNumber(number float64) CommerceItemMapped {
+	typ := CommerceItemMappedTypeNumber
+
+	return CommerceItemMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceItemMappedBoolean(boolean bool) CommerceItemMapped {
+	typ := CommerceItemMappedTypeBoolean
+
+	return CommerceItemMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceItemMappedArrayOfCommerceItem5(arrayOfCommerceItem5 []CommerceItem5) CommerceItemMapped {
+	typ := CommerceItemMappedTypeArrayOfCommerceItem5
+
+	return CommerceItemMapped{
+		ArrayOfCommerceItem5: arrayOfCommerceItem5,
+		Type:                 typ,
+	}
+}
+
+func (u *CommerceItemMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceItemMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceItemMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceItemMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceItemMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceItemMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceItem5 []CommerceItem5 = []CommerceItem5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceItem5, "", true, nil); err == nil {
+		u.ArrayOfCommerceItem5 = arrayOfCommerceItem5
+		u.Type = CommerceItemMappedTypeArrayOfCommerceItem5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceItemMapped", string(data))
+}
+
+func (u CommerceItemMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceItem5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceItem5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceItemMapped: all fields are null")
+}
 
 type WeightUnit string
 
@@ -59,9 +329,11 @@ type CommerceItem struct {
 	IsTaxable   *bool    `json:"is_taxable,omitempty"`
 	IsVisible   *bool    `json:"is_visible,omitempty"`
 	// (reference to CommerceLocation)
-	LocationID *string             `json:"location_id,omitempty"`
-	Media      []CommerceItemMedia `json:"media,omitempty"`
-	Metadata   []CommerceMetadata  `json:"metadata,omitempty"`
+	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CommerceItemMapped `json:"mapped,omitempty"`
+	Media    []CommerceItemMedia `json:"media,omitempty"`
+	Metadata []CommerceMetadata  `json:"metadata,omitempty"`
 	// The item's (product's) name
 	Name              *string             `json:"name,omitempty"`
 	Prices            []CommerceItemPrice `json:"prices,omitempty"`
@@ -183,6 +455,13 @@ func (c *CommerceItem) GetLocationID() *string {
 		return nil
 	}
 	return c.LocationID
+}
+
+func (c *CommerceItem) GetMapped() *CommerceItemMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceItem) GetMedia() []CommerceItemMedia {

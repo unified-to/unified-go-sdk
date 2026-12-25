@@ -32,3 +32,4 @@ value := operations.GetHrisJobQueryParamFieldsID
 | `GetHrisJobQueryParamFieldsMetadata`       | metadata                                   |
 | `GetHrisJobQueryParamFieldsJobLevel`       | job_level                                  |
 | `GetHrisJobQueryParamFieldsRaw`            | raw                                        |
+| `GetHrisJobQueryParamFieldsMapped`         | mapped                                     |

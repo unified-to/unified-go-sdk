@@ -23,6 +23,7 @@ const (
 	ListCalendarRecordingsQueryParamFieldsMedia     ListCalendarRecordingsQueryParamFields = "media"
 	ListCalendarRecordingsQueryParamFieldsMetadata  ListCalendarRecordingsQueryParamFields = "metadata"
 	ListCalendarRecordingsQueryParamFieldsRaw       ListCalendarRecordingsQueryParamFields = "raw"
+	ListCalendarRecordingsQueryParamFieldsMapped    ListCalendarRecordingsQueryParamFields = "mapped"
 )
 
 func (e ListCalendarRecordingsQueryParamFields) ToPointer() *ListCalendarRecordingsQueryParamFields {
@@ -43,6 +44,7 @@ func ListCalendarRecordingsQueryParamFieldsValues() []ListCalendarRecordingsQuer
 		ListCalendarRecordingsQueryParamFieldsMedia,
 		ListCalendarRecordingsQueryParamFieldsMetadata,
 		ListCalendarRecordingsQueryParamFieldsRaw,
+		ListCalendarRecordingsQueryParamFieldsMapped,
 	}
 }
 func (e *ListCalendarRecordingsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *ListCalendarRecordingsQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCalendarRecordingsQueryParamFields(v)
 		return nil
 	default:

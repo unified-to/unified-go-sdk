@@ -28,6 +28,7 @@ const (
 	GetHrisTimeshiftQueryParamFieldsIsApproved     GetHrisTimeshiftQueryParamFields = "is_approved"
 	GetHrisTimeshiftQueryParamFieldsMetadata       GetHrisTimeshiftQueryParamFields = "metadata"
 	GetHrisTimeshiftQueryParamFieldsRaw            GetHrisTimeshiftQueryParamFields = "raw"
+	GetHrisTimeshiftQueryParamFieldsMapped         GetHrisTimeshiftQueryParamFields = "mapped"
 )
 
 func (e GetHrisTimeshiftQueryParamFields) ToPointer() *GetHrisTimeshiftQueryParamFields {
@@ -53,6 +54,7 @@ func GetHrisTimeshiftQueryParamFieldsValues() []GetHrisTimeshiftQueryParamFields
 		GetHrisTimeshiftQueryParamFieldsIsApproved,
 		GetHrisTimeshiftQueryParamFieldsMetadata,
 		GetHrisTimeshiftQueryParamFieldsRaw,
+		GetHrisTimeshiftQueryParamFieldsMapped,
 	}
 }
 func (e *GetHrisTimeshiftQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *GetHrisTimeshiftQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetHrisTimeshiftQueryParamFields(v)
 		return nil
 	default:

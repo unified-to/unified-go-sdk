@@ -31,3 +31,4 @@ value := operations.ListFormsFormsQueryParamFieldsID
 | `ListFormsFormsQueryParamFieldsConfirmationRedirectURL` | confirmation_redirect_url                               |
 | `ListFormsFormsQueryParamFieldsMetadata`                | metadata                                                |
 | `ListFormsFormsQueryParamFieldsRaw`                     | raw                                                     |
+| `ListFormsFormsQueryParamFieldsMapped`                  | mapped                                                  |

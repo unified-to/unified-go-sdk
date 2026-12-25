@@ -26,3 +26,4 @@ value := operations.PatchCdpEventQueryParamFieldsID
 | `PatchCdpEventQueryParamFieldsSource`      | source                                     |
 | `PatchCdpEventQueryParamFieldsSourceID`    | source_id                                  |
 | `PatchCdpEventQueryParamFieldsRaw`         | raw                                        |
+| `PatchCdpEventQueryParamFieldsMapped`      | mapped                                     |

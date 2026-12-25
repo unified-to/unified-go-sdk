@@ -37,3 +37,4 @@ value := operations.PatchLmsCourseQueryParamFieldsID
 | `PatchLmsCourseQueryParamFieldsTimeEstimateMinutes` | time_estimate_minutes                               |
 | `PatchLmsCourseQueryParamFieldsMetadata`            | metadata                                            |
 | `PatchLmsCourseQueryParamFieldsRaw`                 | raw                                                 |
+| `PatchLmsCourseQueryParamFieldsMapped`              | mapped                                              |

@@ -56,3 +56,4 @@ value := operations.CreateShippingShipmentQueryParamFieldsID
 | `CreateShippingShipmentQueryParamFieldsLineitems`                 | lineitems                                                         |
 | `CreateShippingShipmentQueryParamFieldsMetadata`                  | metadata                                                          |
 | `CreateShippingShipmentQueryParamFieldsRaw`                       | raw                                                               |
+| `CreateShippingShipmentQueryParamFieldsMapped`                    | mapped                                                            |

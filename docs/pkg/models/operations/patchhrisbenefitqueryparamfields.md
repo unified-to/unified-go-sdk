@@ -35,3 +35,4 @@ value := operations.PatchHrisBenefitQueryParamFieldsID
 | `PatchHrisBenefitQueryParamFieldsEmployerContributionCategory`  | employer_contribution_category                                  |
 | `PatchHrisBenefitQueryParamFieldsMetadata`                      | metadata                                                        |
 | `PatchHrisBenefitQueryParamFieldsRaw`                           | raw                                                             |
+| `PatchHrisBenefitQueryParamFieldsMapped`                        | mapped                                                          |

@@ -47,6 +47,7 @@ const (
 	CreateCalendarWebinarQueryParamFieldsHasRecording       CreateCalendarWebinarQueryParamFields = "has_recording"
 	CreateCalendarWebinarQueryParamFieldsMetadata           CreateCalendarWebinarQueryParamFields = "metadata"
 	CreateCalendarWebinarQueryParamFieldsRaw                CreateCalendarWebinarQueryParamFields = "raw"
+	CreateCalendarWebinarQueryParamFieldsMapped             CreateCalendarWebinarQueryParamFields = "mapped"
 )
 
 func (e CreateCalendarWebinarQueryParamFields) ToPointer() *CreateCalendarWebinarQueryParamFields {
@@ -91,6 +92,7 @@ func CreateCalendarWebinarQueryParamFieldsValues() []CreateCalendarWebinarQueryP
 		CreateCalendarWebinarQueryParamFieldsHasRecording,
 		CreateCalendarWebinarQueryParamFieldsMetadata,
 		CreateCalendarWebinarQueryParamFieldsRaw,
+		CreateCalendarWebinarQueryParamFieldsMapped,
 	}
 }
 func (e *CreateCalendarWebinarQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -168,6 +170,8 @@ func (e *CreateCalendarWebinarQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateCalendarWebinarQueryParamFields(v)
 		return nil
 	default:

@@ -24,6 +24,7 @@ const (
 	GetPerformanceCycleQueryParamFieldsDueAt       GetPerformanceCycleQueryParamFields = "due_at"
 	GetPerformanceCycleQueryParamFieldsMetadata    GetPerformanceCycleQueryParamFields = "metadata"
 	GetPerformanceCycleQueryParamFieldsRaw         GetPerformanceCycleQueryParamFields = "raw"
+	GetPerformanceCycleQueryParamFieldsMapped      GetPerformanceCycleQueryParamFields = "mapped"
 )
 
 func (e GetPerformanceCycleQueryParamFields) ToPointer() *GetPerformanceCycleQueryParamFields {
@@ -45,6 +46,7 @@ func GetPerformanceCycleQueryParamFieldsValues() []GetPerformanceCycleQueryParam
 		GetPerformanceCycleQueryParamFieldsDueAt,
 		GetPerformanceCycleQueryParamFieldsMetadata,
 		GetPerformanceCycleQueryParamFieldsRaw,
+		GetPerformanceCycleQueryParamFieldsMapped,
 	}
 }
 func (e *GetPerformanceCycleQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *GetPerformanceCycleQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPerformanceCycleQueryParamFields(v)
 		return nil
 	default:

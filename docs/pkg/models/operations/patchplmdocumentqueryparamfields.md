@@ -34,3 +34,4 @@ value := operations.PatchPlmDocumentQueryParamFieldsID
 | `PatchPlmDocumentQueryParamFieldsURL`              | url                                                |
 | `PatchPlmDocumentQueryParamFieldsMetadata`         | metadata                                           |
 | `PatchPlmDocumentQueryParamFieldsRaw`              | raw                                                |
+| `PatchPlmDocumentQueryParamFieldsMapped`           | mapped                                             |

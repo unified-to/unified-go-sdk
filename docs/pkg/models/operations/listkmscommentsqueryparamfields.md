@@ -26,3 +26,4 @@ value := operations.ListKmsCommentsQueryParamFieldsID
 | `ListKmsCommentsQueryParamFieldsParentID`    | parent_id                                    |
 | `ListKmsCommentsQueryParamFieldsMetadata`    | metadata                                     |
 | `ListKmsCommentsQueryParamFieldsRaw`         | raw                                          |
+| `ListKmsCommentsQueryParamFieldsMapped`      | mapped                                       |

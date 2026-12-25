@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type TicketingNote1 struct {
+}
+
+func (t TicketingNote1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *TicketingNote1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-ticketingnote1
+// #endregion class-body-ticketingnote1
+
+type TicketingNote5Type string
+
+const (
+	TicketingNote5TypeTicketingNote1 TicketingNote5Type = "TicketingNote_1"
+	TicketingNote5TypeStr            TicketingNote5Type = "str"
+	TicketingNote5TypeNumber         TicketingNote5Type = "number"
+	TicketingNote5TypeBoolean        TicketingNote5Type = "boolean"
+)
+
+type TicketingNote5 struct {
+	TicketingNote1 *TicketingNote1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type TicketingNote5Type
+}
+
+func CreateTicketingNote5TicketingNote1(ticketingNote1 TicketingNote1) TicketingNote5 {
+	typ := TicketingNote5TypeTicketingNote1
+
+	return TicketingNote5{
+		TicketingNote1: &ticketingNote1,
+		Type:           typ,
+	}
+}
+
+func CreateTicketingNote5Str(str string) TicketingNote5 {
+	typ := TicketingNote5TypeStr
+
+	return TicketingNote5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTicketingNote5Number(number float64) TicketingNote5 {
+	typ := TicketingNote5TypeNumber
+
+	return TicketingNote5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTicketingNote5Boolean(boolean bool) TicketingNote5 {
+	typ := TicketingNote5TypeBoolean
+
+	return TicketingNote5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *TicketingNote5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TicketingNote5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ticketingNote1 TicketingNote1 = TicketingNote1{}
+	if err := utils.UnmarshalJSON(data, &ticketingNote1, "", true, nil); err == nil {
+		u.TicketingNote1 = &ticketingNote1
+		u.Type = TicketingNote5TypeTicketingNote1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TicketingNote5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TicketingNote5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TicketingNote5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TicketingNote5", string(data))
+}
+
+func (u TicketingNote5) MarshalJSON() ([]byte, error) {
+	if u.TicketingNote1 != nil {
+		return utils.MarshalJSON(u.TicketingNote1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TicketingNote5: all fields are null")
+}
+
+type TicketingNoteMappedType string
+
+const (
+	TicketingNoteMappedTypeMapOfAny              TicketingNoteMappedType = "mapOfAny"
+	TicketingNoteMappedTypeStr                   TicketingNoteMappedType = "str"
+	TicketingNoteMappedTypeNumber                TicketingNoteMappedType = "number"
+	TicketingNoteMappedTypeBoolean               TicketingNoteMappedType = "boolean"
+	TicketingNoteMappedTypeArrayOfTicketingNote5 TicketingNoteMappedType = "arrayOfTicketingNote5"
+)
+
+// TicketingNoteMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type TicketingNoteMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfTicketingNote5 []TicketingNote5 `queryParam:"inline" union:"member"`
+
+	Type TicketingNoteMappedType
+}
+
+func CreateTicketingNoteMappedMapOfAny(mapOfAny map[string]any) TicketingNoteMapped {
+	typ := TicketingNoteMappedTypeMapOfAny
+
+	return TicketingNoteMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateTicketingNoteMappedStr(str string) TicketingNoteMapped {
+	typ := TicketingNoteMappedTypeStr
+
+	return TicketingNoteMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTicketingNoteMappedNumber(number float64) TicketingNoteMapped {
+	typ := TicketingNoteMappedTypeNumber
+
+	return TicketingNoteMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTicketingNoteMappedBoolean(boolean bool) TicketingNoteMapped {
+	typ := TicketingNoteMappedTypeBoolean
+
+	return TicketingNoteMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateTicketingNoteMappedArrayOfTicketingNote5(arrayOfTicketingNote5 []TicketingNote5) TicketingNoteMapped {
+	typ := TicketingNoteMappedTypeArrayOfTicketingNote5
+
+	return TicketingNoteMapped{
+		ArrayOfTicketingNote5: arrayOfTicketingNote5,
+		Type:                  typ,
+	}
+}
+
+func (u *TicketingNoteMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TicketingNoteMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = TicketingNoteMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TicketingNoteMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TicketingNoteMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TicketingNoteMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfTicketingNote5 []TicketingNote5 = []TicketingNote5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfTicketingNote5, "", true, nil); err == nil {
+		u.ArrayOfTicketingNote5 = arrayOfTicketingNote5
+		u.Type = TicketingNoteMappedTypeArrayOfTicketingNote5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TicketingNoteMapped", string(data))
+}
+
+func (u TicketingNoteMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfTicketingNote5 != nil {
+		return utils.MarshalJSON(u.ArrayOfTicketingNote5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TicketingNoteMapped: all fields are null")
+}
 
 type TicketingNote struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -15,9 +285,11 @@ type TicketingNote struct {
 	Description *string `json:"description,omitempty"`
 	ID          *string `json:"id,omitempty"`
 	// Whether the note is internal (visible to agents only) rather than a reply the customer can see. Defaults to true (internal) on create
-	IsPrivate *bool               `json:"is_private,omitempty"`
-	Metadata  []TicketingMetadata `json:"metadata,omitempty"`
-	Raw       map[string]any      `json:"raw,omitempty"`
+	IsPrivate *bool `json:"is_private,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *TicketingNoteMapped `json:"mapped,omitempty"`
+	Metadata []TicketingMetadata  `json:"metadata,omitempty"`
+	Raw      map[string]any       `json:"raw,omitempty"`
 	// The ID of the ticket the note is added to (a TicketingTicket ID)
 	TicketID *string `json:"ticket_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -70,6 +342,13 @@ func (t *TicketingNote) GetIsPrivate() *bool {
 		return nil
 	}
 	return t.IsPrivate
+}
+
+func (t *TicketingNote) GetMapped() *TicketingNoteMapped {
+	if t == nil {
+		return nil
+	}
+	return t.Mapped
 }
 
 func (t *TicketingNote) GetMetadata() []TicketingMetadata {

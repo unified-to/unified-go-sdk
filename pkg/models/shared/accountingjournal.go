@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingJournal1 struct {
+}
+
+func (a AccountingJournal1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingJournal1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingjournal1
+// #endregion class-body-accountingjournal1
+
+type AccountingJournal5Type string
+
+const (
+	AccountingJournal5TypeAccountingJournal1 AccountingJournal5Type = "AccountingJournal_1"
+	AccountingJournal5TypeStr                AccountingJournal5Type = "str"
+	AccountingJournal5TypeNumber             AccountingJournal5Type = "number"
+	AccountingJournal5TypeBoolean            AccountingJournal5Type = "boolean"
+)
+
+type AccountingJournal5 struct {
+	AccountingJournal1 *AccountingJournal1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type AccountingJournal5Type
+}
+
+func CreateAccountingJournal5AccountingJournal1(accountingJournal1 AccountingJournal1) AccountingJournal5 {
+	typ := AccountingJournal5TypeAccountingJournal1
+
+	return AccountingJournal5{
+		AccountingJournal1: &accountingJournal1,
+		Type:               typ,
+	}
+}
+
+func CreateAccountingJournal5Str(str string) AccountingJournal5 {
+	typ := AccountingJournal5TypeStr
+
+	return AccountingJournal5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingJournal5Number(number float64) AccountingJournal5 {
+	typ := AccountingJournal5TypeNumber
+
+	return AccountingJournal5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingJournal5Boolean(boolean bool) AccountingJournal5 {
+	typ := AccountingJournal5TypeBoolean
+
+	return AccountingJournal5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingJournal5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingJournal5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingJournal1 AccountingJournal1 = AccountingJournal1{}
+	if err := utils.UnmarshalJSON(data, &accountingJournal1, "", true, nil); err == nil {
+		u.AccountingJournal1 = &accountingJournal1
+		u.Type = AccountingJournal5TypeAccountingJournal1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingJournal5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingJournal5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingJournal5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingJournal5", string(data))
+}
+
+func (u AccountingJournal5) MarshalJSON() ([]byte, error) {
+	if u.AccountingJournal1 != nil {
+		return utils.MarshalJSON(u.AccountingJournal1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingJournal5: all fields are null")
+}
+
+type AccountingJournalMappedType string
+
+const (
+	AccountingJournalMappedTypeMapOfAny                  AccountingJournalMappedType = "mapOfAny"
+	AccountingJournalMappedTypeStr                       AccountingJournalMappedType = "str"
+	AccountingJournalMappedTypeNumber                    AccountingJournalMappedType = "number"
+	AccountingJournalMappedTypeBoolean                   AccountingJournalMappedType = "boolean"
+	AccountingJournalMappedTypeArrayOfAccountingJournal5 AccountingJournalMappedType = "arrayOfAccountingJournal5"
+)
+
+// AccountingJournalMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingJournalMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfAccountingJournal5 []AccountingJournal5 `queryParam:"inline" union:"member"`
+
+	Type AccountingJournalMappedType
+}
+
+func CreateAccountingJournalMappedMapOfAny(mapOfAny map[string]any) AccountingJournalMapped {
+	typ := AccountingJournalMappedTypeMapOfAny
+
+	return AccountingJournalMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingJournalMappedStr(str string) AccountingJournalMapped {
+	typ := AccountingJournalMappedTypeStr
+
+	return AccountingJournalMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingJournalMappedNumber(number float64) AccountingJournalMapped {
+	typ := AccountingJournalMappedTypeNumber
+
+	return AccountingJournalMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingJournalMappedBoolean(boolean bool) AccountingJournalMapped {
+	typ := AccountingJournalMappedTypeBoolean
+
+	return AccountingJournalMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingJournalMappedArrayOfAccountingJournal5(arrayOfAccountingJournal5 []AccountingJournal5) AccountingJournalMapped {
+	typ := AccountingJournalMappedTypeArrayOfAccountingJournal5
+
+	return AccountingJournalMapped{
+		ArrayOfAccountingJournal5: arrayOfAccountingJournal5,
+		Type:                      typ,
+	}
+}
+
+func (u *AccountingJournalMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingJournalMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingJournalMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingJournalMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingJournalMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingJournalMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingJournal5 []AccountingJournal5 = []AccountingJournal5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingJournal5, "", true, nil); err == nil {
+		u.ArrayOfAccountingJournal5 = arrayOfAccountingJournal5
+		u.Type = AccountingJournalMappedTypeArrayOfAccountingJournal5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingJournalMapped", string(data))
+}
+
+func (u AccountingJournalMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingJournal5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingJournal5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingJournalMapped: all fields are null")
+}
 
 // AccountingJournalStatus - Posting state of the journal entry
 type AccountingJournalStatus string
@@ -55,9 +325,11 @@ type AccountingJournal struct {
 	// True when the line amounts already include tax
 	IsInclusiveOfTax *bool `json:"is_inclusive_of_tax,omitempty"`
 	// new field name
-	Lineitems      []AccountingJournalLineitem `json:"lineitems,omitempty"`
-	Metadata       []AccountingMetadata        `json:"metadata,omitempty"`
-	OrganizationID *string                     `json:"organization_id,omitempty"`
+	Lineitems []AccountingJournalLineitem `json:"lineitems,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingJournalMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata     `json:"metadata,omitempty"`
+	OrganizationID *string                  `json:"organization_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	PostedAt *time.Time `json:"posted_at,omitempty"`
 	// (reference to TaskProject)
@@ -147,6 +419,13 @@ func (a *AccountingJournal) GetLineitems() []AccountingJournalLineitem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingJournal) GetMapped() *AccountingJournalMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingJournal) GetMetadata() []AccountingMetadata {

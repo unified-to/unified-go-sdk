@@ -21,6 +21,7 @@ const (
 	GetAdsTargetQueryParamFieldsAudienceCountMax GetAdsTargetQueryParamFields = "audience_count_max"
 	GetAdsTargetQueryParamFieldsMetadata         GetAdsTargetQueryParamFields = "metadata"
 	GetAdsTargetQueryParamFieldsRaw              GetAdsTargetQueryParamFields = "raw"
+	GetAdsTargetQueryParamFieldsMapped           GetAdsTargetQueryParamFields = "mapped"
 )
 
 func (e GetAdsTargetQueryParamFields) ToPointer() *GetAdsTargetQueryParamFields {
@@ -39,6 +40,7 @@ func GetAdsTargetQueryParamFieldsValues() []GetAdsTargetQueryParamFields {
 		GetAdsTargetQueryParamFieldsAudienceCountMax,
 		GetAdsTargetQueryParamFieldsMetadata,
 		GetAdsTargetQueryParamFieldsRaw,
+		GetAdsTargetQueryParamFieldsMapped,
 	}
 }
 func (e *GetAdsTargetQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *GetAdsTargetQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAdsTargetQueryParamFields(v)
 		return nil
 	default:

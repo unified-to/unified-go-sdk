@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AdsInventory1 struct {
+}
+
+func (a AdsInventory1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsInventory1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adsinventory1
+// #endregion class-body-adsinventory1
+
+type AdsInventory5Type string
+
+const (
+	AdsInventory5TypeAdsInventory1 AdsInventory5Type = "AdsInventory_1"
+	AdsInventory5TypeStr           AdsInventory5Type = "str"
+	AdsInventory5TypeNumber        AdsInventory5Type = "number"
+	AdsInventory5TypeBoolean       AdsInventory5Type = "boolean"
+)
+
+type AdsInventory5 struct {
+	AdsInventory1 *AdsInventory1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type AdsInventory5Type
+}
+
+func CreateAdsInventory5AdsInventory1(adsInventory1 AdsInventory1) AdsInventory5 {
+	typ := AdsInventory5TypeAdsInventory1
+
+	return AdsInventory5{
+		AdsInventory1: &adsInventory1,
+		Type:          typ,
+	}
+}
+
+func CreateAdsInventory5Str(str string) AdsInventory5 {
+	typ := AdsInventory5TypeStr
+
+	return AdsInventory5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsInventory5Number(number float64) AdsInventory5 {
+	typ := AdsInventory5TypeNumber
+
+	return AdsInventory5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsInventory5Boolean(boolean bool) AdsInventory5 {
+	typ := AdsInventory5TypeBoolean
+
+	return AdsInventory5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsInventory5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsInventory5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsInventory1 AdsInventory1 = AdsInventory1{}
+	if err := utils.UnmarshalJSON(data, &adsInventory1, "", true, nil); err == nil {
+		u.AdsInventory1 = &adsInventory1
+		u.Type = AdsInventory5TypeAdsInventory1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsInventory5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsInventory5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsInventory5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsInventory5", string(data))
+}
+
+func (u AdsInventory5) MarshalJSON() ([]byte, error) {
+	if u.AdsInventory1 != nil {
+		return utils.MarshalJSON(u.AdsInventory1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsInventory5: all fields are null")
+}
+
+type AdsInventoryMappedType string
+
+const (
+	AdsInventoryMappedTypeMapOfAny             AdsInventoryMappedType = "mapOfAny"
+	AdsInventoryMappedTypeStr                  AdsInventoryMappedType = "str"
+	AdsInventoryMappedTypeNumber               AdsInventoryMappedType = "number"
+	AdsInventoryMappedTypeBoolean              AdsInventoryMappedType = "boolean"
+	AdsInventoryMappedTypeArrayOfAdsInventory5 AdsInventoryMappedType = "arrayOfAdsInventory5"
+)
+
+// AdsInventoryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsInventoryMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfAdsInventory5 []AdsInventory5 `queryParam:"inline" union:"member"`
+
+	Type AdsInventoryMappedType
+}
+
+func CreateAdsInventoryMappedMapOfAny(mapOfAny map[string]any) AdsInventoryMapped {
+	typ := AdsInventoryMappedTypeMapOfAny
+
+	return AdsInventoryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsInventoryMappedStr(str string) AdsInventoryMapped {
+	typ := AdsInventoryMappedTypeStr
+
+	return AdsInventoryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsInventoryMappedNumber(number float64) AdsInventoryMapped {
+	typ := AdsInventoryMappedTypeNumber
+
+	return AdsInventoryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsInventoryMappedBoolean(boolean bool) AdsInventoryMapped {
+	typ := AdsInventoryMappedTypeBoolean
+
+	return AdsInventoryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsInventoryMappedArrayOfAdsInventory5(arrayOfAdsInventory5 []AdsInventory5) AdsInventoryMapped {
+	typ := AdsInventoryMappedTypeArrayOfAdsInventory5
+
+	return AdsInventoryMapped{
+		ArrayOfAdsInventory5: arrayOfAdsInventory5,
+		Type:                 typ,
+	}
+}
+
+func (u *AdsInventoryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsInventoryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsInventoryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsInventoryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsInventoryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsInventoryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsInventory5 []AdsInventory5 = []AdsInventory5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsInventory5, "", true, nil); err == nil {
+		u.ArrayOfAdsInventory5 = arrayOfAdsInventory5
+		u.Type = AdsInventoryMappedTypeArrayOfAdsInventory5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsInventoryMapped", string(data))
+}
+
+func (u AdsInventoryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsInventory5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsInventory5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsInventoryMapped: all fields are null")
+}
 
 type AdsInventoryStatus string
 
@@ -92,15 +362,17 @@ func (e *AdsInventoryType) IsExact() bool {
 // AdsInventory - Publisher inventory: ad units, placements, sites, apps, zones or channels
 type AdsInventory struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time          `json:"created_at,omitempty"`
-	ID        *string             `json:"id,omitempty"`
-	Metadata  []AdsMetadata       `json:"metadata,omitempty"`
-	Name      *string             `json:"name,omitempty"`
-	ParentID  *string             `json:"parent_id,omitempty"`
-	Raw       map[string]any      `json:"raw,omitempty"`
-	Sizes     []AdsSize           `json:"sizes,omitempty"`
-	Status    *AdsInventoryStatus `json:"status,omitempty"`
-	Type      *AdsInventoryType   `json:"type,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AdsInventoryMapped `json:"mapped,omitempty"`
+	Metadata []AdsMetadata       `json:"metadata,omitempty"`
+	Name     *string             `json:"name,omitempty"`
+	ParentID *string             `json:"parent_id,omitempty"`
+	Raw      map[string]any      `json:"raw,omitempty"`
+	Sizes    []AdsSize           `json:"sizes,omitempty"`
+	Status   *AdsInventoryStatus `json:"status,omitempty"`
+	Type     *AdsInventoryType   `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -128,6 +400,13 @@ func (a *AdsInventory) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AdsInventory) GetMapped() *AdsInventoryMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsInventory) GetMetadata() []AdsMetadata {

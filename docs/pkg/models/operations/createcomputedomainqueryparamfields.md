@@ -25,3 +25,4 @@ value := operations.CreateComputeDomainQueryParamFieldsID
 | `CreateComputeDomainQueryParamFieldsRedirectURL` | redirect_url                                     |
 | `CreateComputeDomainQueryParamFieldsMetadata`    | metadata                                         |
 | `CreateComputeDomainQueryParamFieldsRaw`         | raw                                              |
+| `CreateComputeDomainQueryParamFieldsMapped`      | mapped                                           |

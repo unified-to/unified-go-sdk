@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HrisAttendance1 struct {
+}
+
+func (h HrisAttendance1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisAttendance1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisattendance1
+// #endregion class-body-hrisattendance1
+
+type HrisAttendance5Type string
+
+const (
+	HrisAttendance5TypeHrisAttendance1 HrisAttendance5Type = "HrisAttendance_1"
+	HrisAttendance5TypeStr             HrisAttendance5Type = "str"
+	HrisAttendance5TypeNumber          HrisAttendance5Type = "number"
+	HrisAttendance5TypeBoolean         HrisAttendance5Type = "boolean"
+)
+
+type HrisAttendance5 struct {
+	HrisAttendance1 *HrisAttendance1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type HrisAttendance5Type
+}
+
+func CreateHrisAttendance5HrisAttendance1(hrisAttendance1 HrisAttendance1) HrisAttendance5 {
+	typ := HrisAttendance5TypeHrisAttendance1
+
+	return HrisAttendance5{
+		HrisAttendance1: &hrisAttendance1,
+		Type:            typ,
+	}
+}
+
+func CreateHrisAttendance5Str(str string) HrisAttendance5 {
+	typ := HrisAttendance5TypeStr
+
+	return HrisAttendance5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisAttendance5Number(number float64) HrisAttendance5 {
+	typ := HrisAttendance5TypeNumber
+
+	return HrisAttendance5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisAttendance5Boolean(boolean bool) HrisAttendance5 {
+	typ := HrisAttendance5TypeBoolean
+
+	return HrisAttendance5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisAttendance5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisAttendance5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisAttendance1 HrisAttendance1 = HrisAttendance1{}
+	if err := utils.UnmarshalJSON(data, &hrisAttendance1, "", true, nil); err == nil {
+		u.HrisAttendance1 = &hrisAttendance1
+		u.Type = HrisAttendance5TypeHrisAttendance1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisAttendance5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisAttendance5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisAttendance5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisAttendance5", string(data))
+}
+
+func (u HrisAttendance5) MarshalJSON() ([]byte, error) {
+	if u.HrisAttendance1 != nil {
+		return utils.MarshalJSON(u.HrisAttendance1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisAttendance5: all fields are null")
+}
+
+type HrisAttendanceMappedType string
+
+const (
+	HrisAttendanceMappedTypeMapOfAny               HrisAttendanceMappedType = "mapOfAny"
+	HrisAttendanceMappedTypeStr                    HrisAttendanceMappedType = "str"
+	HrisAttendanceMappedTypeNumber                 HrisAttendanceMappedType = "number"
+	HrisAttendanceMappedTypeBoolean                HrisAttendanceMappedType = "boolean"
+	HrisAttendanceMappedTypeArrayOfHrisAttendance5 HrisAttendanceMappedType = "arrayOfHrisAttendance5"
+)
+
+// HrisAttendanceMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisAttendanceMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfHrisAttendance5 []HrisAttendance5 `queryParam:"inline" union:"member"`
+
+	Type HrisAttendanceMappedType
+}
+
+func CreateHrisAttendanceMappedMapOfAny(mapOfAny map[string]any) HrisAttendanceMapped {
+	typ := HrisAttendanceMappedTypeMapOfAny
+
+	return HrisAttendanceMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisAttendanceMappedStr(str string) HrisAttendanceMapped {
+	typ := HrisAttendanceMappedTypeStr
+
+	return HrisAttendanceMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisAttendanceMappedNumber(number float64) HrisAttendanceMapped {
+	typ := HrisAttendanceMappedTypeNumber
+
+	return HrisAttendanceMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisAttendanceMappedBoolean(boolean bool) HrisAttendanceMapped {
+	typ := HrisAttendanceMappedTypeBoolean
+
+	return HrisAttendanceMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisAttendanceMappedArrayOfHrisAttendance5(arrayOfHrisAttendance5 []HrisAttendance5) HrisAttendanceMapped {
+	typ := HrisAttendanceMappedTypeArrayOfHrisAttendance5
+
+	return HrisAttendanceMapped{
+		ArrayOfHrisAttendance5: arrayOfHrisAttendance5,
+		Type:                   typ,
+	}
+}
+
+func (u *HrisAttendanceMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisAttendanceMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisAttendanceMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisAttendanceMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisAttendanceMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisAttendanceMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisAttendance5 []HrisAttendance5 = []HrisAttendance5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisAttendance5, "", true, nil); err == nil {
+		u.ArrayOfHrisAttendance5 = arrayOfHrisAttendance5
+		u.Type = HrisAttendanceMappedTypeArrayOfHrisAttendance5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisAttendanceMapped", string(data))
+}
+
+func (u HrisAttendanceMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisAttendance5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisAttendance5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisAttendanceMapped: all fields are null")
+}
 
 type HrisAttendanceStatus string
 
@@ -67,8 +337,10 @@ type HrisAttendance struct {
 	ID      *string  `json:"id,omitempty"`
 	JobName *string  `json:"job_name,omitempty"`
 	// (reference to HrisLocation)
-	LocationID *string        `json:"location_id,omitempty"`
-	Metadata   []HrisMetadata `json:"metadata,omitempty"`
+	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisAttendanceMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata        `json:"metadata,omitempty"`
 	// card/non-cash tips attributed to this attendance record
 	NonCashTipsAmount *float64       `json:"non_cash_tips_amount,omitempty"`
 	Raw               map[string]any `json:"raw,omitempty"`
@@ -203,6 +475,13 @@ func (h *HrisAttendance) GetLocationID() *string {
 		return nil
 	}
 	return h.LocationID
+}
+
+func (h *HrisAttendance) GetMapped() *HrisAttendanceMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisAttendance) GetMetadata() []HrisMetadata {

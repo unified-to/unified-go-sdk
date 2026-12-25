@@ -23,3 +23,4 @@ value := operations.CreateUcCommentQueryParamFieldsID
 | `CreateUcCommentQueryParamFieldsCallID`    | call_id                                    |
 | `CreateUcCommentQueryParamFieldsMetadata`  | metadata                                   |
 | `CreateUcCommentQueryParamFieldsRaw`       | raw                                        |
+| `CreateUcCommentQueryParamFieldsMapped`    | mapped                                     |

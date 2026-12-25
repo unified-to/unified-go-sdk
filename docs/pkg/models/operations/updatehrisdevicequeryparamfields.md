@@ -36,3 +36,4 @@ value := operations.UpdateHrisDeviceQueryParamFieldsID
 | `UpdateHrisDeviceQueryParamFieldsIsMissing`          | is_missing                                           |
 | `UpdateHrisDeviceQueryParamFieldsMetadata`           | metadata                                             |
 | `UpdateHrisDeviceQueryParamFieldsRaw`                | raw                                                  |
+| `UpdateHrisDeviceQueryParamFieldsMapped`             | mapped                                               |

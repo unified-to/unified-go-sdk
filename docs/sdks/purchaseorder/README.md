@@ -52,7 +52,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("f9cb4b2b-fa71-430b-a07d-d94f0e4a826b"),
+            ID: unifiedgosdk.Pointer("b8ba26b6-95c9-428c-b694-2d5e0ada8f92"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -66,7 +66,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-18T11:40:16.278Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-18T14:16:23.921Z"),
         },
         ConnectionID: "<id>",
     })
@@ -74,7 +74,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPurchaseorder != nil {
-        // handle response
+        switch res.AccountingPurchaseorder.Mapped.Type {
+            case shared.AccountingPurchaseorderMappedTypeMapOfAny:
+                // res.AccountingPurchaseorder.Mapped.MapOfAny is populated
+            case shared.AccountingPurchaseorderMappedTypeStr:
+                // res.AccountingPurchaseorder.Mapped.Str is populated
+            case shared.AccountingPurchaseorderMappedTypeNumber:
+                // res.AccountingPurchaseorder.Mapped.Number is populated
+            case shared.AccountingPurchaseorderMappedTypeBoolean:
+                // res.AccountingPurchaseorder.Mapped.Boolean is populated
+            case shared.AccountingPurchaseorderMappedTypeArrayOfAccountingPurchaseorder5:
+                // res.AccountingPurchaseorder.Mapped.ArrayOfAccountingPurchaseorder5 is populated
+        }
+
     }
 }
 ```
@@ -112,6 +124,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -129,7 +142,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPurchaseorder != nil {
-        // handle response
+        switch res.AccountingPurchaseorder.Mapped.Type {
+            case shared.AccountingPurchaseorderMappedTypeMapOfAny:
+                // res.AccountingPurchaseorder.Mapped.MapOfAny is populated
+            case shared.AccountingPurchaseorderMappedTypeStr:
+                // res.AccountingPurchaseorder.Mapped.Str is populated
+            case shared.AccountingPurchaseorderMappedTypeNumber:
+                // res.AccountingPurchaseorder.Mapped.Number is populated
+            case shared.AccountingPurchaseorderMappedTypeBoolean:
+                // res.AccountingPurchaseorder.Mapped.Boolean is populated
+            case shared.AccountingPurchaseorderMappedTypeArrayOfAccountingPurchaseorder5:
+                // res.AccountingPurchaseorder.Mapped.ArrayOfAccountingPurchaseorder5 is populated
+        }
+
     }
 }
 ```
@@ -247,7 +272,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("002cca89-05e5-45eb-b2b6-14abb68f19a7"),
+            ID: unifiedgosdk.Pointer("0cdab0bb-c69e-4c5b-94b7-36fc3eef2a36"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -261,7 +286,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-18T11:40:16.280Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-18T14:16:23.924Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -270,7 +295,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPurchaseorder != nil {
-        // handle response
+        switch res.AccountingPurchaseorder.Mapped.Type {
+            case shared.AccountingPurchaseorderMappedTypeMapOfAny:
+                // res.AccountingPurchaseorder.Mapped.MapOfAny is populated
+            case shared.AccountingPurchaseorderMappedTypeStr:
+                // res.AccountingPurchaseorder.Mapped.Str is populated
+            case shared.AccountingPurchaseorderMappedTypeNumber:
+                // res.AccountingPurchaseorder.Mapped.Number is populated
+            case shared.AccountingPurchaseorderMappedTypeBoolean:
+                // res.AccountingPurchaseorder.Mapped.Boolean is populated
+            case shared.AccountingPurchaseorderMappedTypeArrayOfAccountingPurchaseorder5:
+                // res.AccountingPurchaseorder.Mapped.ArrayOfAccountingPurchaseorder5 is populated
+        }
+
     }
 }
 ```
@@ -389,7 +426,7 @@ func main() {
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
-            ID: unifiedgosdk.Pointer("002cca89-05e5-45eb-b2b6-14abb68f19a7"),
+            ID: unifiedgosdk.Pointer("0cdab0bb-c69e-4c5b-94b7-36fc3eef2a36"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             PostedAt: types.MustNewTimeFromString("2020-12-12T07:17:47.021Z"),
@@ -403,7 +440,7 @@ func main() {
             },
             Status: shared.AccountingPurchaseorderStatusSubmitted.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-18T11:40:16.280Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-18T14:16:23.924Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -412,7 +449,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingPurchaseorder != nil {
-        // handle response
+        switch res.AccountingPurchaseorder.Mapped.Type {
+            case shared.AccountingPurchaseorderMappedTypeMapOfAny:
+                // res.AccountingPurchaseorder.Mapped.MapOfAny is populated
+            case shared.AccountingPurchaseorderMappedTypeStr:
+                // res.AccountingPurchaseorder.Mapped.Str is populated
+            case shared.AccountingPurchaseorderMappedTypeNumber:
+                // res.AccountingPurchaseorder.Mapped.Number is populated
+            case shared.AccountingPurchaseorderMappedTypeBoolean:
+                // res.AccountingPurchaseorder.Mapped.Boolean is populated
+            case shared.AccountingPurchaseorderMappedTypeArrayOfAccountingPurchaseorder5:
+                // res.AccountingPurchaseorder.Mapped.ArrayOfAccountingPurchaseorder5 is populated
+        }
+
     }
 }
 ```

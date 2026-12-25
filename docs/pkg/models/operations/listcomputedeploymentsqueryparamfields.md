@@ -32,3 +32,4 @@ value := operations.ListComputeDeploymentsQueryParamFieldsID
 | `ListComputeDeploymentsQueryParamFieldsError`            | error                                                    |
 | `ListComputeDeploymentsQueryParamFieldsMetadata`         | metadata                                                 |
 | `ListComputeDeploymentsQueryParamFieldsRaw`              | raw                                                      |
+| `ListComputeDeploymentsQueryParamFieldsMapped`           | mapped                                                   |

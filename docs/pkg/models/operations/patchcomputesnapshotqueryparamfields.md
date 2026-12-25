@@ -27,3 +27,4 @@ value := operations.PatchComputeSnapshotQueryParamFieldsID
 | `PatchComputeSnapshotQueryParamFieldsExpiresAt`  | expires_at                                       |
 | `PatchComputeSnapshotQueryParamFieldsMetadata`   | metadata                                         |
 | `PatchComputeSnapshotQueryParamFieldsRaw`        | raw                                              |
+| `PatchComputeSnapshotQueryParamFieldsMapped`     | mapped                                           |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type GenaiAgent1 struct {
+}
+
+func (g GenaiAgent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiAgent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaiagent1
+// #endregion class-body-genaiagent1
+
+type GenaiAgent5Type string
+
+const (
+	GenaiAgent5TypeGenaiAgent1 GenaiAgent5Type = "GenaiAgent_1"
+	GenaiAgent5TypeStr         GenaiAgent5Type = "str"
+	GenaiAgent5TypeNumber      GenaiAgent5Type = "number"
+	GenaiAgent5TypeBoolean     GenaiAgent5Type = "boolean"
+)
+
+type GenaiAgent5 struct {
+	GenaiAgent1 *GenaiAgent1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type GenaiAgent5Type
+}
+
+func CreateGenaiAgent5GenaiAgent1(genaiAgent1 GenaiAgent1) GenaiAgent5 {
+	typ := GenaiAgent5TypeGenaiAgent1
+
+	return GenaiAgent5{
+		GenaiAgent1: &genaiAgent1,
+		Type:        typ,
+	}
+}
+
+func CreateGenaiAgent5Str(str string) GenaiAgent5 {
+	typ := GenaiAgent5TypeStr
+
+	return GenaiAgent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiAgent5Number(number float64) GenaiAgent5 {
+	typ := GenaiAgent5TypeNumber
+
+	return GenaiAgent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiAgent5Boolean(boolean bool) GenaiAgent5 {
+	typ := GenaiAgent5TypeBoolean
+
+	return GenaiAgent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiAgent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiAgent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiAgent1 GenaiAgent1 = GenaiAgent1{}
+	if err := utils.UnmarshalJSON(data, &genaiAgent1, "", true, nil); err == nil {
+		u.GenaiAgent1 = &genaiAgent1
+		u.Type = GenaiAgent5TypeGenaiAgent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiAgent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiAgent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiAgent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiAgent5", string(data))
+}
+
+func (u GenaiAgent5) MarshalJSON() ([]byte, error) {
+	if u.GenaiAgent1 != nil {
+		return utils.MarshalJSON(u.GenaiAgent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiAgent5: all fields are null")
+}
+
+type GenaiAgentMappedType string
+
+const (
+	GenaiAgentMappedTypeMapOfAny           GenaiAgentMappedType = "mapOfAny"
+	GenaiAgentMappedTypeStr                GenaiAgentMappedType = "str"
+	GenaiAgentMappedTypeNumber             GenaiAgentMappedType = "number"
+	GenaiAgentMappedTypeBoolean            GenaiAgentMappedType = "boolean"
+	GenaiAgentMappedTypeArrayOfGenaiAgent5 GenaiAgentMappedType = "arrayOfGenaiAgent5"
+)
+
+// GenaiAgentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiAgentMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfGenaiAgent5 []GenaiAgent5  `queryParam:"inline" union:"member"`
+
+	Type GenaiAgentMappedType
+}
+
+func CreateGenaiAgentMappedMapOfAny(mapOfAny map[string]any) GenaiAgentMapped {
+	typ := GenaiAgentMappedTypeMapOfAny
+
+	return GenaiAgentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiAgentMappedStr(str string) GenaiAgentMapped {
+	typ := GenaiAgentMappedTypeStr
+
+	return GenaiAgentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiAgentMappedNumber(number float64) GenaiAgentMapped {
+	typ := GenaiAgentMappedTypeNumber
+
+	return GenaiAgentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiAgentMappedBoolean(boolean bool) GenaiAgentMapped {
+	typ := GenaiAgentMappedTypeBoolean
+
+	return GenaiAgentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiAgentMappedArrayOfGenaiAgent5(arrayOfGenaiAgent5 []GenaiAgent5) GenaiAgentMapped {
+	typ := GenaiAgentMappedTypeArrayOfGenaiAgent5
+
+	return GenaiAgentMapped{
+		ArrayOfGenaiAgent5: arrayOfGenaiAgent5,
+		Type:               typ,
+	}
+}
+
+func (u *GenaiAgentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiAgentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiAgentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiAgentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiAgentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiAgentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiAgent5 []GenaiAgent5 = []GenaiAgent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiAgent5, "", true, nil); err == nil {
+		u.ArrayOfGenaiAgent5 = arrayOfGenaiAgent5
+		u.Type = GenaiAgentMappedTypeArrayOfGenaiAgent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiAgentMapped", string(data))
+}
+
+func (u GenaiAgentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiAgent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiAgent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiAgentMapped: all fields are null")
+}
 
 type GenaiAgent struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -15,6 +285,8 @@ type GenaiAgent struct {
 	// The system prompt or stored procedure that the agent follows.
 	Instructions *string `json:"instructions,omitempty"`
 	IsActive     *bool   `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiAgentMapped `json:"mapped,omitempty"`
 	// The model that the agent runs on.
 	ModelID *string        `json:"model_id,omitempty"`
 	Name    *string        `json:"name,omitempty"`
@@ -67,6 +339,13 @@ func (g *GenaiAgent) GetIsActive() *bool {
 		return nil
 	}
 	return g.IsActive
+}
+
+func (g *GenaiAgent) GetMapped() *GenaiAgentMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiAgent) GetModelID() *string {

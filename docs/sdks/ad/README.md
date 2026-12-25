@@ -47,11 +47,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("c32d04f7-9905-4081-baa1-9f4a23a7a3f9"),
+            ID: unifiedgosdk.Pointer("f7f46fac-e714-431f-ae85-5b25e6c85382"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-14T15:42:29.344Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-15T01:05:19.213Z"),
         },
         ConnectionID: "<id>",
     })
@@ -59,7 +59,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAd != nil {
-        // handle response
+        switch res.AdsAd.Mapped.Type {
+            case shared.AdsAdMappedTypeMapOfAny:
+                // res.AdsAd.Mapped.MapOfAny is populated
+            case shared.AdsAdMappedTypeStr:
+                // res.AdsAd.Mapped.Str is populated
+            case shared.AdsAdMappedTypeNumber:
+                // res.AdsAd.Mapped.Number is populated
+            case shared.AdsAdMappedTypeBoolean:
+                // res.AdsAd.Mapped.Boolean is populated
+            case shared.AdsAdMappedTypeArrayOfAdsAd5:
+                // res.AdsAd.Mapped.ArrayOfAdsAd5 is populated
+        }
+
     }
 }
 ```
@@ -97,6 +109,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -114,7 +127,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAd != nil {
-        // handle response
+        switch res.AdsAd.Mapped.Type {
+            case shared.AdsAdMappedTypeMapOfAny:
+                // res.AdsAd.Mapped.MapOfAny is populated
+            case shared.AdsAdMappedTypeStr:
+                // res.AdsAd.Mapped.Str is populated
+            case shared.AdsAdMappedTypeNumber:
+                // res.AdsAd.Mapped.Number is populated
+            case shared.AdsAdMappedTypeBoolean:
+                // res.AdsAd.Mapped.Boolean is populated
+            case shared.AdsAdMappedTypeArrayOfAdsAd5:
+                // res.AdsAd.Mapped.ArrayOfAdsAd5 is populated
+        }
+
     }
 }
 ```
@@ -227,11 +252,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("0d6fa31c-1846-4603-a34f-0a361e4a77a6"),
+            ID: unifiedgosdk.Pointer("4fb639ea-d951-4864-accb-e6475c2ef76e"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-14T15:42:29.350Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-15T01:05:19.219Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -240,7 +265,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAd != nil {
-        // handle response
+        switch res.AdsAd.Mapped.Type {
+            case shared.AdsAdMappedTypeMapOfAny:
+                // res.AdsAd.Mapped.MapOfAny is populated
+            case shared.AdsAdMappedTypeStr:
+                // res.AdsAd.Mapped.Str is populated
+            case shared.AdsAdMappedTypeNumber:
+                // res.AdsAd.Mapped.Number is populated
+            case shared.AdsAdMappedTypeBoolean:
+                // res.AdsAd.Mapped.Boolean is populated
+            case shared.AdsAdMappedTypeArrayOfAdsAd5:
+                // res.AdsAd.Mapped.ArrayOfAdsAd5 is populated
+        }
+
     }
 }
 ```
@@ -354,11 +391,11 @@ func main() {
             Description: unifiedgosdk.Pointer("Adulescens cursim clam vorago fugiat amitto tardus bibo."),
             EffectiveStatus: shared.EffectiveStatusRemoved.ToPointer(),
             FinalURL: unifiedgosdk.Pointer("https://tight-horde.biz"),
-            ID: unifiedgosdk.Pointer("0d6fa31c-1846-4603-a34f-0a361e4a77a6"),
+            ID: unifiedgosdk.Pointer("4fb639ea-d951-4864-accb-e6475c2ef76e"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Rau, Runolfsson and Leannon"),
             Status: shared.AdsAdStatusArchived.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-07-14T15:42:29.350Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-07-15T01:05:19.219Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -367,7 +404,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAd != nil {
-        // handle response
+        switch res.AdsAd.Mapped.Type {
+            case shared.AdsAdMappedTypeMapOfAny:
+                // res.AdsAd.Mapped.MapOfAny is populated
+            case shared.AdsAdMappedTypeStr:
+                // res.AdsAd.Mapped.Str is populated
+            case shared.AdsAdMappedTypeNumber:
+                // res.AdsAd.Mapped.Number is populated
+            case shared.AdsAdMappedTypeBoolean:
+                // res.AdsAd.Mapped.Boolean is populated
+            case shared.AdsAdMappedTypeArrayOfAdsAd5:
+                // res.AdsAd.Mapped.ArrayOfAdsAd5 is populated
+        }
+
     }
 }
 ```

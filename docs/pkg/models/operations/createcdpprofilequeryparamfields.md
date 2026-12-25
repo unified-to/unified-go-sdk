@@ -35,3 +35,4 @@ value := operations.CreateCdpProfileQueryParamFieldsID
 | `CreateCdpProfileQueryParamFieldsConsent`     | consent                                       |
 | `CreateCdpProfileQueryParamFieldsSourceID`    | source_id                                     |
 | `CreateCdpProfileQueryParamFieldsRaw`         | raw                                           |
+| `CreateCdpProfileQueryParamFieldsMapped`      | mapped                                        |

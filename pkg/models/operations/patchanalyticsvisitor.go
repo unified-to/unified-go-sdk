@@ -34,6 +34,7 @@ const (
 	PatchAnalyticsVisitorQueryParamFieldsTotalEvents    PatchAnalyticsVisitorQueryParamFields = "total_events"
 	PatchAnalyticsVisitorQueryParamFieldsMetadata       PatchAnalyticsVisitorQueryParamFields = "metadata"
 	PatchAnalyticsVisitorQueryParamFieldsRaw            PatchAnalyticsVisitorQueryParamFields = "raw"
+	PatchAnalyticsVisitorQueryParamFieldsMapped         PatchAnalyticsVisitorQueryParamFields = "mapped"
 )
 
 func (e PatchAnalyticsVisitorQueryParamFields) ToPointer() *PatchAnalyticsVisitorQueryParamFields {
@@ -65,6 +66,7 @@ func PatchAnalyticsVisitorQueryParamFieldsValues() []PatchAnalyticsVisitorQueryP
 		PatchAnalyticsVisitorQueryParamFieldsTotalEvents,
 		PatchAnalyticsVisitorQueryParamFieldsMetadata,
 		PatchAnalyticsVisitorQueryParamFieldsRaw,
+		PatchAnalyticsVisitorQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAnalyticsVisitorQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *PatchAnalyticsVisitorQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAnalyticsVisitorQueryParamFields(v)
 		return nil
 	default:

@@ -37,4 +37,5 @@ value := operations.UpdateCommerceLocationQueryParamFieldsID
 | `UpdateCommerceLocationQueryParamFieldsMedia`          | media                                                  |
 | `UpdateCommerceLocationQueryParamFieldsMetadata`       | metadata                                               |
 | `UpdateCommerceLocationQueryParamFieldsRaw`            | raw                                                    |
+| `UpdateCommerceLocationQueryParamFieldsMapped`         | mapped                                                 |
 | `UpdateCommerceLocationQueryParamFieldsCategories`     | categories                                             |

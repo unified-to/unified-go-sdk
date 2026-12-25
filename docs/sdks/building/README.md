@@ -56,7 +56,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("1ea70d06-05eb-4c7a-a242-4c3091fe9b69"),
+            ID: unifiedgosdk.Pointer("a1298434-a8c4-45df-8e2b-8050b9e6428b"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -74,7 +74,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T13:58:14.865Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T11:38:52.668Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -83,7 +83,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```
@@ -121,6 +133,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -138,7 +151,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```
@@ -260,7 +285,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("0d2cada6-ac99-4ef4-bb45-0e2a2960eb6a"),
+            ID: unifiedgosdk.Pointer("22946110-2913-45c0-9f0f-29132ede86dd"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -278,7 +303,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T13:58:14.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T11:38:52.677Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -288,7 +313,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```
@@ -411,7 +448,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("0d2cada6-ac99-4ef4-bb45-0e2a2960eb6a"),
+            ID: unifiedgosdk.Pointer("22946110-2913-45c0-9f0f-29132ede86dd"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -429,7 +466,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T13:58:14.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T11:38:52.677Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -439,7 +476,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```

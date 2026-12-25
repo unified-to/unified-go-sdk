@@ -32,6 +32,7 @@ const (
 	ListHealthcarePractitionersQueryParamFieldsIsActive         ListHealthcarePractitionersQueryParamFields = "is_active"
 	ListHealthcarePractitionersQueryParamFieldsMetadata         ListHealthcarePractitionersQueryParamFields = "metadata"
 	ListHealthcarePractitionersQueryParamFieldsRaw              ListHealthcarePractitionersQueryParamFields = "raw"
+	ListHealthcarePractitionersQueryParamFieldsMapped           ListHealthcarePractitionersQueryParamFields = "mapped"
 	ListHealthcarePractitionersQueryParamFieldsUnifiedPersonIds ListHealthcarePractitionersQueryParamFields = "__unified_person_ids"
 )
 
@@ -62,6 +63,7 @@ func ListHealthcarePractitionersQueryParamFieldsValues() []ListHealthcarePractit
 		ListHealthcarePractitionersQueryParamFieldsIsActive,
 		ListHealthcarePractitionersQueryParamFieldsMetadata,
 		ListHealthcarePractitionersQueryParamFieldsRaw,
+		ListHealthcarePractitionersQueryParamFieldsMapped,
 		ListHealthcarePractitionersQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -110,6 +112,8 @@ func (e *ListHealthcarePractitionersQueryParamFields) UnmarshalJSON(data []byte)
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = ListHealthcarePractitionersQueryParamFields(v)

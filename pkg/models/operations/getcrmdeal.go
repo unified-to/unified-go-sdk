@@ -34,6 +34,7 @@ const (
 	GetCrmDealQueryParamFieldsMetadata    GetCrmDealQueryParamFields = "metadata"
 	GetCrmDealQueryParamFieldsVehicleIds  GetCrmDealQueryParamFields = "vehicle_ids"
 	GetCrmDealQueryParamFieldsRaw         GetCrmDealQueryParamFields = "raw"
+	GetCrmDealQueryParamFieldsMapped      GetCrmDealQueryParamFields = "mapped"
 )
 
 func (e GetCrmDealQueryParamFields) ToPointer() *GetCrmDealQueryParamFields {
@@ -65,6 +66,7 @@ func GetCrmDealQueryParamFieldsValues() []GetCrmDealQueryParamFields {
 		GetCrmDealQueryParamFieldsMetadata,
 		GetCrmDealQueryParamFieldsVehicleIds,
 		GetCrmDealQueryParamFieldsRaw,
+		GetCrmDealQueryParamFieldsMapped,
 	}
 }
 func (e *GetCrmDealQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *GetCrmDealQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "vehicle_ids":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetCrmDealQueryParamFields(v)
 		return nil
 	default:

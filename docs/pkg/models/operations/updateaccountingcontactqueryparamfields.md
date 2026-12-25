@@ -45,4 +45,5 @@ value := operations.UpdateAccountingContactQueryParamFieldsID
 | `UpdateAccountingContactQueryParamFieldsMetadata`           | metadata                                                    |
 | `UpdateAccountingContactQueryParamFieldsRegistrationNumber` | registration_number                                         |
 | `UpdateAccountingContactQueryParamFieldsRaw`                | raw                                                         |
+| `UpdateAccountingContactQueryParamFieldsMapped`             | mapped                                                      |
 | `UpdateAccountingContactQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                        |

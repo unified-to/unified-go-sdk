@@ -33,3 +33,4 @@ value := operations.UpdatePropertyChargeQueryParamFieldsID
 | `UpdatePropertyChargeQueryParamFieldsIsRecurring`   | is_recurring                                        |
 | `UpdatePropertyChargeQueryParamFieldsMetadata`      | metadata                                            |
 | `UpdatePropertyChargeQueryParamFieldsRaw`           | raw                                                 |
+| `UpdatePropertyChargeQueryParamFieldsMapped`        | mapped                                              |

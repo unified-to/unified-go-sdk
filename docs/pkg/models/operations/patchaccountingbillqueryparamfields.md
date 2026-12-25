@@ -57,3 +57,4 @@ value := operations.PatchAccountingBillQueryParamFieldsID
 | `PatchAccountingBillQueryParamFieldsServiceStartAt`          | service_start_at                                             |
 | `PatchAccountingBillQueryParamFieldsServiceEndAt`            | service_end_at                                               |
 | `PatchAccountingBillQueryParamFieldsRaw`                     | raw                                                          |
+| `PatchAccountingBillQueryParamFieldsMapped`                  | mapped                                                       |

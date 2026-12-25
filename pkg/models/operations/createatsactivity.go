@@ -33,6 +33,7 @@ const (
 	CreateAtsActivityQueryParamFieldsCompanyID     CreateAtsActivityQueryParamFields = "company_id"
 	CreateAtsActivityQueryParamFieldsMetadata      CreateAtsActivityQueryParamFields = "metadata"
 	CreateAtsActivityQueryParamFieldsRaw           CreateAtsActivityQueryParamFields = "raw"
+	CreateAtsActivityQueryParamFieldsMapped        CreateAtsActivityQueryParamFields = "mapped"
 )
 
 func (e CreateAtsActivityQueryParamFields) ToPointer() *CreateAtsActivityQueryParamFields {
@@ -63,6 +64,7 @@ func CreateAtsActivityQueryParamFieldsValues() []CreateAtsActivityQueryParamFiel
 		CreateAtsActivityQueryParamFieldsCompanyID,
 		CreateAtsActivityQueryParamFieldsMetadata,
 		CreateAtsActivityQueryParamFieldsRaw,
+		CreateAtsActivityQueryParamFieldsMapped,
 	}
 }
 func (e *CreateAtsActivityQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -112,6 +114,8 @@ func (e *CreateAtsActivityQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateAtsActivityQueryParamFields(v)
 		return nil
 	default:

@@ -29,3 +29,4 @@ value := operations.ListPaymentRefundsQueryParamFieldsID
 | `ListPaymentRefundsQueryParamFieldsTenderType`  | tender_type                                     |
 | `ListPaymentRefundsQueryParamFieldsMetadata`    | metadata                                        |
 | `ListPaymentRefundsQueryParamFieldsRaw`         | raw                                             |
+| `ListPaymentRefundsQueryParamFieldsMapped`      | mapped                                          |

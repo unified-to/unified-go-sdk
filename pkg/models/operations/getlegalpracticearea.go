@@ -21,6 +21,7 @@ const (
 	GetLegalPracticeareaQueryParamFieldsIsActive  GetLegalPracticeareaQueryParamFields = "is_active"
 	GetLegalPracticeareaQueryParamFieldsMetadata  GetLegalPracticeareaQueryParamFields = "metadata"
 	GetLegalPracticeareaQueryParamFieldsRaw       GetLegalPracticeareaQueryParamFields = "raw"
+	GetLegalPracticeareaQueryParamFieldsMapped    GetLegalPracticeareaQueryParamFields = "mapped"
 )
 
 func (e GetLegalPracticeareaQueryParamFields) ToPointer() *GetLegalPracticeareaQueryParamFields {
@@ -39,6 +40,7 @@ func GetLegalPracticeareaQueryParamFieldsValues() []GetLegalPracticeareaQueryPar
 		GetLegalPracticeareaQueryParamFieldsIsActive,
 		GetLegalPracticeareaQueryParamFieldsMetadata,
 		GetLegalPracticeareaQueryParamFieldsRaw,
+		GetLegalPracticeareaQueryParamFieldsMapped,
 	}
 }
 func (e *GetLegalPracticeareaQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *GetLegalPracticeareaQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetLegalPracticeareaQueryParamFields(v)
 		return nil
 	default:

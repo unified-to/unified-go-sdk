@@ -34,3 +34,4 @@ value := operations.ListPropertyBuildingsQueryParamFieldsID
 | `ListPropertyBuildingsQueryParamFieldsWebURL`      | web_url                                            |
 | `ListPropertyBuildingsQueryParamFieldsMetadata`    | metadata                                           |
 | `ListPropertyBuildingsQueryParamFieldsRaw`         | raw                                                |
+| `ListPropertyBuildingsQueryParamFieldsMapped`      | mapped                                             |

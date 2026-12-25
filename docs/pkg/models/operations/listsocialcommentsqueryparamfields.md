@@ -31,3 +31,4 @@ value := operations.ListSocialCommentsQueryParamFieldsID
 | `ListSocialCommentsQueryParamFieldsIsFromProfile`    | is_from_profile                                      |
 | `ListSocialCommentsQueryParamFieldsMetrics`          | metrics                                              |
 | `ListSocialCommentsQueryParamFieldsRaw`              | raw                                                  |
+| `ListSocialCommentsQueryParamFieldsMapped`           | mapped                                               |

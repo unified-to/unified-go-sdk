@@ -30,3 +30,4 @@ value := operations.ListRepoPullrequestsQueryParamFieldsID
 | `ListRepoPullrequestsQueryParamFieldsCommitIds`      | commit_ids                                           |
 | `ListRepoPullrequestsQueryParamFieldsMetadata`       | metadata                                             |
 | `ListRepoPullrequestsQueryParamFieldsRaw`            | raw                                                  |
+| `ListRepoPullrequestsQueryParamFieldsMapped`         | mapped                                               |

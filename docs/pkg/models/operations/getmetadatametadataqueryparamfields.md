@@ -27,3 +27,4 @@ value := operations.GetMetadataMetadataQueryParamFieldsID
 | `GetMetadataMetadataQueryParamFieldsObjects`        | objects                                             |
 | `GetMetadataMetadataQueryParamFieldsIsRequired`     | is_required                                         |
 | `GetMetadataMetadataQueryParamFieldsRaw`            | raw                                                 |
+| `GetMetadataMetadataQueryParamFieldsMapped`         | mapped                                              |

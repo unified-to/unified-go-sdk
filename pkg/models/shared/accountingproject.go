@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -39,6 +41,274 @@ func (e *BillingType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AccountingProject1 struct {
+}
+
+func (a AccountingProject1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingProject1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingproject1
+// #endregion class-body-accountingproject1
+
+type AccountingProject5Type string
+
+const (
+	AccountingProject5TypeAccountingProject1 AccountingProject5Type = "AccountingProject_1"
+	AccountingProject5TypeStr                AccountingProject5Type = "str"
+	AccountingProject5TypeNumber             AccountingProject5Type = "number"
+	AccountingProject5TypeBoolean            AccountingProject5Type = "boolean"
+)
+
+type AccountingProject5 struct {
+	AccountingProject1 *AccountingProject1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type AccountingProject5Type
+}
+
+func CreateAccountingProject5AccountingProject1(accountingProject1 AccountingProject1) AccountingProject5 {
+	typ := AccountingProject5TypeAccountingProject1
+
+	return AccountingProject5{
+		AccountingProject1: &accountingProject1,
+		Type:               typ,
+	}
+}
+
+func CreateAccountingProject5Str(str string) AccountingProject5 {
+	typ := AccountingProject5TypeStr
+
+	return AccountingProject5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingProject5Number(number float64) AccountingProject5 {
+	typ := AccountingProject5TypeNumber
+
+	return AccountingProject5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingProject5Boolean(boolean bool) AccountingProject5 {
+	typ := AccountingProject5TypeBoolean
+
+	return AccountingProject5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingProject5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingProject5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingProject1 AccountingProject1 = AccountingProject1{}
+	if err := utils.UnmarshalJSON(data, &accountingProject1, "", true, nil); err == nil {
+		u.AccountingProject1 = &accountingProject1
+		u.Type = AccountingProject5TypeAccountingProject1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingProject5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingProject5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingProject5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingProject5", string(data))
+}
+
+func (u AccountingProject5) MarshalJSON() ([]byte, error) {
+	if u.AccountingProject1 != nil {
+		return utils.MarshalJSON(u.AccountingProject1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingProject5: all fields are null")
+}
+
+type AccountingProjectMappedType string
+
+const (
+	AccountingProjectMappedTypeMapOfAny                  AccountingProjectMappedType = "mapOfAny"
+	AccountingProjectMappedTypeStr                       AccountingProjectMappedType = "str"
+	AccountingProjectMappedTypeNumber                    AccountingProjectMappedType = "number"
+	AccountingProjectMappedTypeBoolean                   AccountingProjectMappedType = "boolean"
+	AccountingProjectMappedTypeArrayOfAccountingProject5 AccountingProjectMappedType = "arrayOfAccountingProject5"
+)
+
+// AccountingProjectMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingProjectMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfAccountingProject5 []AccountingProject5 `queryParam:"inline" union:"member"`
+
+	Type AccountingProjectMappedType
+}
+
+func CreateAccountingProjectMappedMapOfAny(mapOfAny map[string]any) AccountingProjectMapped {
+	typ := AccountingProjectMappedTypeMapOfAny
+
+	return AccountingProjectMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingProjectMappedStr(str string) AccountingProjectMapped {
+	typ := AccountingProjectMappedTypeStr
+
+	return AccountingProjectMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingProjectMappedNumber(number float64) AccountingProjectMapped {
+	typ := AccountingProjectMappedTypeNumber
+
+	return AccountingProjectMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingProjectMappedBoolean(boolean bool) AccountingProjectMapped {
+	typ := AccountingProjectMappedTypeBoolean
+
+	return AccountingProjectMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingProjectMappedArrayOfAccountingProject5(arrayOfAccountingProject5 []AccountingProject5) AccountingProjectMapped {
+	typ := AccountingProjectMappedTypeArrayOfAccountingProject5
+
+	return AccountingProjectMapped{
+		ArrayOfAccountingProject5: arrayOfAccountingProject5,
+		Type:                      typ,
+	}
+}
+
+func (u *AccountingProjectMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingProjectMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingProjectMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingProjectMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingProjectMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingProjectMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingProject5 []AccountingProject5 = []AccountingProject5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingProject5, "", true, nil); err == nil {
+		u.ArrayOfAccountingProject5 = arrayOfAccountingProject5
+		u.Type = AccountingProjectMappedTypeArrayOfAccountingProject5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingProjectMapped", string(data))
+}
+
+func (u AccountingProjectMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingProject5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingProject5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingProjectMapped: all fields are null")
 }
 
 type AccountingProjectStatus string
@@ -107,8 +377,10 @@ type AccountingProject struct {
 	IsBillable          *bool      `json:"is_billable,omitempty"`
 	LocationID          *string    `json:"location_id,omitempty"`
 	// references a HRIS employee/user (reference to HrisEmployee)
-	ManagerUserID *string              `json:"manager_user_id,omitempty"`
-	Metadata      []AccountingMetadata `json:"metadata,omitempty"`
+	ManagerUserID *string `json:"manager_user_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingProjectMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata     `json:"metadata,omitempty"`
 	// integer minutes, not hours
 	MinutesLogged *float64 `json:"minutes_logged,omitempty"`
 	// integer minutes, not hours
@@ -291,6 +563,13 @@ func (a *AccountingProject) GetManagerUserID() *string {
 		return nil
 	}
 	return a.ManagerUserID
+}
+
+func (a *AccountingProject) GetMapped() *AccountingProjectMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingProject) GetMetadata() []AccountingMetadata {

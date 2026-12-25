@@ -41,3 +41,4 @@ value := operations.UpdateHrisTaxwithholdingQueryParamFieldsID
 | `UpdateHrisTaxwithholdingQueryParamFieldsEffectiveAt`             | effective_at                                                      |
 | `UpdateHrisTaxwithholdingQueryParamFieldsMetadata`                | metadata                                                          |
 | `UpdateHrisTaxwithholdingQueryParamFieldsRaw`                     | raw                                                               |
+| `UpdateHrisTaxwithholdingQueryParamFieldsMapped`                  | mapped                                                            |

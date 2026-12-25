@@ -23,6 +23,7 @@ const (
 	PatchGenaiMemoryQueryParamFieldsDescription    PatchGenaiMemoryQueryParamFields = "description"
 	PatchGenaiMemoryQueryParamFieldsMetadata       PatchGenaiMemoryQueryParamFields = "metadata"
 	PatchGenaiMemoryQueryParamFieldsRaw            PatchGenaiMemoryQueryParamFields = "raw"
+	PatchGenaiMemoryQueryParamFieldsMapped         PatchGenaiMemoryQueryParamFields = "mapped"
 )
 
 func (e PatchGenaiMemoryQueryParamFields) ToPointer() *PatchGenaiMemoryQueryParamFields {
@@ -43,6 +44,7 @@ func PatchGenaiMemoryQueryParamFieldsValues() []PatchGenaiMemoryQueryParamFields
 		PatchGenaiMemoryQueryParamFieldsDescription,
 		PatchGenaiMemoryQueryParamFieldsMetadata,
 		PatchGenaiMemoryQueryParamFieldsRaw,
+		PatchGenaiMemoryQueryParamFieldsMapped,
 	}
 }
 func (e *PatchGenaiMemoryQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *PatchGenaiMemoryQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchGenaiMemoryQueryParamFields(v)
 		return nil
 	default:

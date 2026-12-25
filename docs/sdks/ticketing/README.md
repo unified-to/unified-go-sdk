@@ -59,11 +59,11 @@ func main() {
         TicketingCategory: shared.TicketingCategory{
             CreatedAt: types.MustNewTimeFromString("2019-10-19T22:02:51.067Z"),
             Description: unifiedgosdk.Pointer("Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho."),
-            ID: unifiedgosdk.Pointer("77a2973c-198a-463a-a7d1-8c17fe0bdbc1"),
+            ID: unifiedgosdk.Pointer("cd817d7f-70d7-4f67-8d8f-4023a1ed871b"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("tempus"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-11T23:40:03.974Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-12T20:09:06.439Z"),
         },
         ConnectionID: "<id>",
     })
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCategory != nil {
-        // handle response
+        switch res.TicketingCategory.Mapped.Type {
+            case shared.TicketingCategoryMappedTypeMapOfAny:
+                // res.TicketingCategory.Mapped.MapOfAny is populated
+            case shared.TicketingCategoryMappedTypeStr:
+                // res.TicketingCategory.Mapped.Str is populated
+            case shared.TicketingCategoryMappedTypeNumber:
+                // res.TicketingCategory.Mapped.Number is populated
+            case shared.TicketingCategoryMappedTypeBoolean:
+                // res.TicketingCategory.Mapped.Boolean is populated
+            case shared.TicketingCategoryMappedTypeArrayOfTicketingCategory5:
+                // res.TicketingCategory.Mapped.ArrayOfTicketingCategory5 is populated
+        }
+
     }
 }
 ```
@@ -129,7 +141,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("97a5f444-ce62-4983-bb1a-5dbc20873252"),
+            ID: unifiedgosdk.Pointer("47ef5cec-69cf-4ec4-bc8d-2e96ee505064"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -150,7 +162,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T16:47:51.527Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T14:14:13.202Z"),
         },
         ConnectionID: "<id>",
     })
@@ -158,7 +170,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```
@@ -211,10 +235,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("a9f30638-69c0-4f23-b725-940ebf3d205c"),
+            ID: unifiedgosdk.Pointer("fde60348-e904-4d8f-b74f-7de070128a14"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.607Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T18:14:43.499Z"),
         },
         ConnectionID: "<id>",
     })
@@ -222,7 +246,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```
@@ -277,7 +313,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("0c2e7b2c-920f-4375-bc2a-bfd814efa99a"),
+            ID: unifiedgosdk.Pointer("af2ebdcc-068a-463d-a860-50107fcfd252"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -287,7 +323,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:46:28.785Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:52:08.193Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",
@@ -296,7 +332,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingTicket != nil {
-        // handle response
+        switch res.TicketingTicket.Mapped.Type {
+            case shared.TicketingTicketMappedTypeMapOfAny:
+                // res.TicketingTicket.Mapped.MapOfAny is populated
+            case shared.TicketingTicketMappedTypeStr:
+                // res.TicketingTicket.Mapped.Str is populated
+            case shared.TicketingTicketMappedTypeNumber:
+                // res.TicketingTicket.Mapped.Number is populated
+            case shared.TicketingTicketMappedTypeBoolean:
+                // res.TicketingTicket.Mapped.Boolean is populated
+            case shared.TicketingTicketMappedTypeArrayOfTicketingTicket5:
+                // res.TicketingTicket.Mapped.ArrayOfTicketingTicket5 is populated
+        }
+
     }
 }
 ```
@@ -334,6 +382,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -351,7 +400,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCategory != nil {
-        // handle response
+        switch res.TicketingCategory.Mapped.Type {
+            case shared.TicketingCategoryMappedTypeMapOfAny:
+                // res.TicketingCategory.Mapped.MapOfAny is populated
+            case shared.TicketingCategoryMappedTypeStr:
+                // res.TicketingCategory.Mapped.Str is populated
+            case shared.TicketingCategoryMappedTypeNumber:
+                // res.TicketingCategory.Mapped.Number is populated
+            case shared.TicketingCategoryMappedTypeBoolean:
+                // res.TicketingCategory.Mapped.Boolean is populated
+            case shared.TicketingCategoryMappedTypeArrayOfTicketingCategory5:
+                // res.TicketingCategory.Mapped.ArrayOfTicketingCategory5 is populated
+        }
+
     }
 }
 ```
@@ -389,6 +450,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -406,7 +468,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```
@@ -444,6 +518,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -461,7 +536,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```
@@ -499,6 +586,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -516,7 +604,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingTicket != nil {
-        // handle response
+        switch res.TicketingTicket.Mapped.Type {
+            case shared.TicketingTicketMappedTypeMapOfAny:
+                // res.TicketingTicket.Mapped.MapOfAny is populated
+            case shared.TicketingTicketMappedTypeStr:
+                // res.TicketingTicket.Mapped.Str is populated
+            case shared.TicketingTicketMappedTypeNumber:
+                // res.TicketingTicket.Mapped.Number is populated
+            case shared.TicketingTicketMappedTypeBoolean:
+                // res.TicketingTicket.Mapped.Boolean is populated
+            case shared.TicketingTicketMappedTypeArrayOfTicketingTicket5:
+                // res.TicketingTicket.Mapped.ArrayOfTicketingTicket5 is populated
+        }
+
     }
 }
 ```
@@ -785,11 +885,11 @@ func main() {
         TicketingCategory: shared.TicketingCategory{
             CreatedAt: types.MustNewTimeFromString("2019-10-19T22:02:51.067Z"),
             Description: unifiedgosdk.Pointer("Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho."),
-            ID: unifiedgosdk.Pointer("9bc15380-01e3-44e2-8d72-3beb8429ff6c"),
+            ID: unifiedgosdk.Pointer("d55f937d-be2b-4d22-8843-d7dee8a9f548"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("tempus"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-11T23:40:03.975Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-12T20:09:06.444Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -798,7 +898,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCategory != nil {
-        // handle response
+        switch res.TicketingCategory.Mapped.Type {
+            case shared.TicketingCategoryMappedTypeMapOfAny:
+                // res.TicketingCategory.Mapped.MapOfAny is populated
+            case shared.TicketingCategoryMappedTypeStr:
+                // res.TicketingCategory.Mapped.Str is populated
+            case shared.TicketingCategoryMappedTypeNumber:
+                // res.TicketingCategory.Mapped.Number is populated
+            case shared.TicketingCategoryMappedTypeBoolean:
+                // res.TicketingCategory.Mapped.Boolean is populated
+            case shared.TicketingCategoryMappedTypeArrayOfTicketingCategory5:
+                // res.TicketingCategory.Mapped.ArrayOfTicketingCategory5 is populated
+        }
+
     }
 }
 ```
@@ -856,7 +968,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("fefa0879-4265-4a13-bafb-9aff8b83828c"),
+            ID: unifiedgosdk.Pointer("967ee2e6-2512-44bb-bdb0-29e877271423"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -877,7 +989,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T16:47:51.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T14:14:13.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -886,7 +998,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```
@@ -939,10 +1063,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("a20bb231-014f-4d53-bae9-1ab2028932cd"),
+            ID: unifiedgosdk.Pointer("6ccba704-3403-4e2a-9233-4e31ac3df999"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.610Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T18:14:43.502Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -951,7 +1075,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```
@@ -1006,7 +1142,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("ce6a81c9-2a6b-4000-b2d2-bdbb169c38d4"),
+            ID: unifiedgosdk.Pointer("63d52390-391c-452b-9caf-0ea809372c11"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -1016,7 +1152,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:46:28.785Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:52:08.193Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",
@@ -1026,7 +1162,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingTicket != nil {
-        // handle response
+        switch res.TicketingTicket.Mapped.Type {
+            case shared.TicketingTicketMappedTypeMapOfAny:
+                // res.TicketingTicket.Mapped.MapOfAny is populated
+            case shared.TicketingTicketMappedTypeStr:
+                // res.TicketingTicket.Mapped.Str is populated
+            case shared.TicketingTicketMappedTypeNumber:
+                // res.TicketingTicket.Mapped.Number is populated
+            case shared.TicketingTicketMappedTypeBoolean:
+                // res.TicketingTicket.Mapped.Boolean is populated
+            case shared.TicketingTicketMappedTypeArrayOfTicketingTicket5:
+                // res.TicketingTicket.Mapped.ArrayOfTicketingTicket5 is populated
+        }
+
     }
 }
 ```
@@ -1299,11 +1447,11 @@ func main() {
         TicketingCategory: shared.TicketingCategory{
             CreatedAt: types.MustNewTimeFromString("2019-10-19T22:02:51.067Z"),
             Description: unifiedgosdk.Pointer("Carpo depulso torqueo coniecto curtus. Nam optio tendo utroque. Tumultus delectus arbitro amplus. Coerceo clam comprehendo vulnero triduana deprimo cruciamentum talio virtus. Substantia cogito deleo derelinquo traho."),
-            ID: unifiedgosdk.Pointer("9bc15380-01e3-44e2-8d72-3beb8429ff6c"),
+            ID: unifiedgosdk.Pointer("d55f937d-be2b-4d22-8843-d7dee8a9f548"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("tempus"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-11T23:40:03.975Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-12T20:09:06.444Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1312,7 +1460,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCategory != nil {
-        // handle response
+        switch res.TicketingCategory.Mapped.Type {
+            case shared.TicketingCategoryMappedTypeMapOfAny:
+                // res.TicketingCategory.Mapped.MapOfAny is populated
+            case shared.TicketingCategoryMappedTypeStr:
+                // res.TicketingCategory.Mapped.Str is populated
+            case shared.TicketingCategoryMappedTypeNumber:
+                // res.TicketingCategory.Mapped.Number is populated
+            case shared.TicketingCategoryMappedTypeBoolean:
+                // res.TicketingCategory.Mapped.Boolean is populated
+            case shared.TicketingCategoryMappedTypeArrayOfTicketingCategory5:
+                // res.TicketingCategory.Mapped.ArrayOfTicketingCategory5 is populated
+        }
+
     }
 }
 ```
@@ -1370,7 +1530,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("fefa0879-4265-4a13-bafb-9aff8b83828c"),
+            ID: unifiedgosdk.Pointer("967ee2e6-2512-44bb-bdb0-29e877271423"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -1391,7 +1551,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T16:47:51.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T14:14:13.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1400,7 +1560,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```
@@ -1453,10 +1625,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("a20bb231-014f-4d53-bae9-1ab2028932cd"),
+            ID: unifiedgosdk.Pointer("6ccba704-3403-4e2a-9233-4e31ac3df999"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.610Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T18:14:43.502Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1465,7 +1637,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```
@@ -1520,7 +1704,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-06-25T19:19:31.279Z"),
             Description: unifiedgosdk.Pointer("Aut clibanus vulgaris patrocinor confugo laborum acies. Antepono coniuratio conculco correptius curiositas sono. Coma socius bestia suus tot."),
             DueAt: types.MustNewTimeFromString("2021-07-07T17:39:49.813Z"),
-            ID: unifiedgosdk.Pointer("ce6a81c9-2a6b-4000-b2d2-bdbb169c38d4"),
+            ID: unifiedgosdk.Pointer("63d52390-391c-452b-9caf-0ea809372c11"),
             Metadata: []shared.TicketingMetadata{},
             OriginalStatus: unifiedgosdk.Pointer("Pending"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
@@ -1530,7 +1714,7 @@ func main() {
             Tags: []string{
                 "cotidie",
             },
-            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:46:28.785Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-04T00:52:08.193Z"),
             URL: unifiedgosdk.Pointer("https://royal-flu.com"),
         },
         ConnectionID: "<id>",
@@ -1540,7 +1724,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingTicket != nil {
-        // handle response
+        switch res.TicketingTicket.Mapped.Type {
+            case shared.TicketingTicketMappedTypeMapOfAny:
+                // res.TicketingTicket.Mapped.MapOfAny is populated
+            case shared.TicketingTicketMappedTypeStr:
+                // res.TicketingTicket.Mapped.Str is populated
+            case shared.TicketingTicketMappedTypeNumber:
+                // res.TicketingTicket.Mapped.Number is populated
+            case shared.TicketingTicketMappedTypeBoolean:
+                // res.TicketingTicket.Mapped.Boolean is populated
+            case shared.TicketingTicketMappedTypeArrayOfTicketingTicket5:
+                // res.TicketingTicket.Mapped.ArrayOfTicketingTicket5 is populated
+        }
+
     }
 }
 ```

@@ -30,6 +30,7 @@ value := operations.ListUcCallsQueryParamFieldsID
 | `ListUcCallsQueryParamFieldsType`                   | type                                                |
 | `ListUcCallsQueryParamFieldsMetadata`               | metadata                                            |
 | `ListUcCallsQueryParamFieldsRaw`                    | raw                                                 |
+| `ListUcCallsQueryParamFieldsMapped`                 | mapped                                              |
 | `ListUcCallsQueryParamFieldsConversationIdentifier` | conversation_identifier                             |
 | `ListUcCallsQueryParamFieldsStatus`                 | status                                              |
 | `ListUcCallsQueryParamFieldsAnswerAt`               | answer_at                                           |

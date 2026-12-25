@@ -24,3 +24,4 @@ value := operations.GetUcScorecardtemplateQueryParamFieldsID
 | `GetUcScorecardtemplateQueryParamFieldsQuestions`   | questions                                           |
 | `GetUcScorecardtemplateQueryParamFieldsMetadata`    | metadata                                            |
 | `GetUcScorecardtemplateQueryParamFieldsRaw`         | raw                                                 |
+| `GetUcScorecardtemplateQueryParamFieldsMapped`      | mapped                                              |

@@ -47,13 +47,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("46fa8ccc-f34e-4a2e-8acd-bf087296deac"),
+            ID: unifiedgosdk.Pointer("6d6374f0-aac8-4abc-98a7-c657e09c3ff4"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-12T01:46:56.309Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-12T06:43:56.488Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxonomy != nil {
-        // handle response
+        switch res.HrisTaxonomy.Mapped.Type {
+            case shared.HrisTaxonomyMappedTypeMapOfAny:
+                // res.HrisTaxonomy.Mapped.MapOfAny is populated
+            case shared.HrisTaxonomyMappedTypeStr:
+                // res.HrisTaxonomy.Mapped.Str is populated
+            case shared.HrisTaxonomyMappedTypeNumber:
+                // res.HrisTaxonomy.Mapped.Number is populated
+            case shared.HrisTaxonomyMappedTypeBoolean:
+                // res.HrisTaxonomy.Mapped.Boolean is populated
+            case shared.HrisTaxonomyMappedTypeArrayOfHrisTaxonomy5:
+                // res.HrisTaxonomy.Mapped.ArrayOfHrisTaxonomy5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxonomy != nil {
-        // handle response
+        switch res.HrisTaxonomy.Mapped.Type {
+            case shared.HrisTaxonomyMappedTypeMapOfAny:
+                // res.HrisTaxonomy.Mapped.MapOfAny is populated
+            case shared.HrisTaxonomyMappedTypeStr:
+                // res.HrisTaxonomy.Mapped.Str is populated
+            case shared.HrisTaxonomyMappedTypeNumber:
+                // res.HrisTaxonomy.Mapped.Number is populated
+            case shared.HrisTaxonomyMappedTypeBoolean:
+                // res.HrisTaxonomy.Mapped.Boolean is populated
+            case shared.HrisTaxonomyMappedTypeArrayOfHrisTaxonomy5:
+                // res.HrisTaxonomy.Mapped.ArrayOfHrisTaxonomy5 is populated
+        }
+
     }
 }
 ```
@@ -283,13 +308,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("ed0d1ae8-dcf2-487d-a9f8-a2f299e91c07"),
+            ID: unifiedgosdk.Pointer("ec2d8656-56bc-43e4-903f-7838812f6424"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-12T01:46:56.310Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-12T06:43:56.489Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -299,7 +324,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxonomy != nil {
-        // handle response
+        switch res.HrisTaxonomy.Mapped.Type {
+            case shared.HrisTaxonomyMappedTypeMapOfAny:
+                // res.HrisTaxonomy.Mapped.MapOfAny is populated
+            case shared.HrisTaxonomyMappedTypeStr:
+                // res.HrisTaxonomy.Mapped.Str is populated
+            case shared.HrisTaxonomyMappedTypeNumber:
+                // res.HrisTaxonomy.Mapped.Number is populated
+            case shared.HrisTaxonomyMappedTypeBoolean:
+                // res.HrisTaxonomy.Mapped.Boolean is populated
+            case shared.HrisTaxonomyMappedTypeArrayOfHrisTaxonomy5:
+                // res.HrisTaxonomy.Mapped.ArrayOfHrisTaxonomy5 is populated
+        }
+
     }
 }
 ```
@@ -412,13 +449,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-06-23T02:10:00.789Z"),
             Description: unifiedgosdk.Pointer("Ea commodo turbo."),
             Domain: unifiedgosdk.Pointer("Music"),
-            ID: unifiedgosdk.Pointer("ed0d1ae8-dcf2-487d-a9f8-a2f299e91c07"),
+            ID: unifiedgosdk.Pointer("ec2d8656-56bc-43e4-903f-7838812f6424"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Chief Accountability Representative"),
             Subcategory: unifiedgosdk.Pointer("Granite"),
             Type: shared.HrisTaxonomyTypeKnowledge.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-12T01:46:56.310Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-12T06:43:56.489Z"),
             URL: unifiedgosdk.Pointer("https://happy-go-lucky-devastation.com"),
         },
         ConnectionID: "<id>",
@@ -428,7 +465,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxonomy != nil {
-        // handle response
+        switch res.HrisTaxonomy.Mapped.Type {
+            case shared.HrisTaxonomyMappedTypeMapOfAny:
+                // res.HrisTaxonomy.Mapped.MapOfAny is populated
+            case shared.HrisTaxonomyMappedTypeStr:
+                // res.HrisTaxonomy.Mapped.Str is populated
+            case shared.HrisTaxonomyMappedTypeNumber:
+                // res.HrisTaxonomy.Mapped.Number is populated
+            case shared.HrisTaxonomyMappedTypeBoolean:
+                // res.HrisTaxonomy.Mapped.Boolean is populated
+            case shared.HrisTaxonomyMappedTypeArrayOfHrisTaxonomy5:
+                // res.HrisTaxonomy.Mapped.ArrayOfHrisTaxonomy5 is populated
+        }
+
     }
 }
 ```

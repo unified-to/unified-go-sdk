@@ -24,4 +24,5 @@ value := operations.UpdateMessagingEventQueryParamFieldsID
 | `UpdateMessagingEventQueryParamFieldsUser`                | user                                                      |
 | `UpdateMessagingEventQueryParamFieldsMetadata`            | metadata                                                  |
 | `UpdateMessagingEventQueryParamFieldsRaw`                 | raw                                                       |
+| `UpdateMessagingEventQueryParamFieldsMapped`              | mapped                                                    |
 | `UpdateMessagingEventQueryParamFieldsIsReplacingOriginal` | is_replacing_original                                     |

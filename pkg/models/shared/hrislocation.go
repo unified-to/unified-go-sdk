@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HrisLocation1 struct {
+}
+
+func (h HrisLocation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisLocation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrislocation1
+// #endregion class-body-hrislocation1
+
+type HrisLocation5Type string
+
+const (
+	HrisLocation5TypeHrisLocation1 HrisLocation5Type = "HrisLocation_1"
+	HrisLocation5TypeStr           HrisLocation5Type = "str"
+	HrisLocation5TypeNumber        HrisLocation5Type = "number"
+	HrisLocation5TypeBoolean       HrisLocation5Type = "boolean"
+)
+
+type HrisLocation5 struct {
+	HrisLocation1 *HrisLocation1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type HrisLocation5Type
+}
+
+func CreateHrisLocation5HrisLocation1(hrisLocation1 HrisLocation1) HrisLocation5 {
+	typ := HrisLocation5TypeHrisLocation1
+
+	return HrisLocation5{
+		HrisLocation1: &hrisLocation1,
+		Type:          typ,
+	}
+}
+
+func CreateHrisLocation5Str(str string) HrisLocation5 {
+	typ := HrisLocation5TypeStr
+
+	return HrisLocation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisLocation5Number(number float64) HrisLocation5 {
+	typ := HrisLocation5TypeNumber
+
+	return HrisLocation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisLocation5Boolean(boolean bool) HrisLocation5 {
+	typ := HrisLocation5TypeBoolean
+
+	return HrisLocation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisLocation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisLocation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisLocation1 HrisLocation1 = HrisLocation1{}
+	if err := utils.UnmarshalJSON(data, &hrisLocation1, "", true, nil); err == nil {
+		u.HrisLocation1 = &hrisLocation1
+		u.Type = HrisLocation5TypeHrisLocation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisLocation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisLocation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisLocation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisLocation5", string(data))
+}
+
+func (u HrisLocation5) MarshalJSON() ([]byte, error) {
+	if u.HrisLocation1 != nil {
+		return utils.MarshalJSON(u.HrisLocation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisLocation5: all fields are null")
+}
+
+type HrisLocationMappedType string
+
+const (
+	HrisLocationMappedTypeMapOfAny             HrisLocationMappedType = "mapOfAny"
+	HrisLocationMappedTypeStr                  HrisLocationMappedType = "str"
+	HrisLocationMappedTypeNumber               HrisLocationMappedType = "number"
+	HrisLocationMappedTypeBoolean              HrisLocationMappedType = "boolean"
+	HrisLocationMappedTypeArrayOfHrisLocation5 HrisLocationMappedType = "arrayOfHrisLocation5"
+)
+
+// HrisLocationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisLocationMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfHrisLocation5 []HrisLocation5 `queryParam:"inline" union:"member"`
+
+	Type HrisLocationMappedType
+}
+
+func CreateHrisLocationMappedMapOfAny(mapOfAny map[string]any) HrisLocationMapped {
+	typ := HrisLocationMappedTypeMapOfAny
+
+	return HrisLocationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisLocationMappedStr(str string) HrisLocationMapped {
+	typ := HrisLocationMappedTypeStr
+
+	return HrisLocationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisLocationMappedNumber(number float64) HrisLocationMapped {
+	typ := HrisLocationMappedTypeNumber
+
+	return HrisLocationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisLocationMappedBoolean(boolean bool) HrisLocationMapped {
+	typ := HrisLocationMappedTypeBoolean
+
+	return HrisLocationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisLocationMappedArrayOfHrisLocation5(arrayOfHrisLocation5 []HrisLocation5) HrisLocationMapped {
+	typ := HrisLocationMappedTypeArrayOfHrisLocation5
+
+	return HrisLocationMapped{
+		ArrayOfHrisLocation5: arrayOfHrisLocation5,
+		Type:                 typ,
+	}
+}
+
+func (u *HrisLocationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisLocationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisLocationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisLocationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisLocationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisLocationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisLocation5 []HrisLocation5 = []HrisLocation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisLocation5, "", true, nil); err == nil {
+		u.ArrayOfHrisLocation5 = arrayOfHrisLocation5
+		u.Type = HrisLocationMappedTypeArrayOfHrisLocation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisLocationMapped", string(data))
+}
+
+func (u HrisLocationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisLocation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisLocation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisLocationMapped: all fields are null")
+}
 
 type HrisLocation struct {
 	Address *PropertyHrisLocationAddress `json:"address,omitempty"`
@@ -19,9 +289,11 @@ type HrisLocation struct {
 	ID                 *string    `json:"id,omitempty"`
 	IsActive           *bool      `json:"is_active,omitempty"`
 	// if this location is the headquarters of the company
-	IsHq           *bool          `json:"is_hq,omitempty"`
-	LanguageLocale *string        `json:"language_locale,omitempty"`
-	Metadata       []HrisMetadata `json:"metadata,omitempty"`
+	IsHq           *bool   `json:"is_hq,omitempty"`
+	LanguageLocale *string `json:"language_locale,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisLocationMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata      `json:"metadata,omitempty"`
 	// The name of the location
 	Name       *string         `json:"name,omitempty"`
 	ParentID   *string         `json:"parent_id,omitempty"`
@@ -111,6 +383,13 @@ func (h *HrisLocation) GetLanguageLocale() *string {
 		return nil
 	}
 	return h.LanguageLocale
+}
+
+func (h *HrisLocation) GetMapped() *HrisLocationMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisLocation) GetMetadata() []HrisMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CdpEvent1 struct {
+}
+
+func (c CdpEvent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CdpEvent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-cdpevent1
+// #endregion class-body-cdpevent1
+
+type CdpEvent5Type string
+
+const (
+	CdpEvent5TypeCdpEvent1 CdpEvent5Type = "CdpEvent_1"
+	CdpEvent5TypeStr       CdpEvent5Type = "str"
+	CdpEvent5TypeNumber    CdpEvent5Type = "number"
+	CdpEvent5TypeBoolean   CdpEvent5Type = "boolean"
+)
+
+type CdpEvent5 struct {
+	CdpEvent1 *CdpEvent1 `queryParam:"inline" union:"member"`
+	Str       *string    `queryParam:"inline" union:"member"`
+	Number    *float64   `queryParam:"inline" union:"member"`
+	Boolean   *bool      `queryParam:"inline" union:"member"`
+
+	Type CdpEvent5Type
+}
+
+func CreateCdpEvent5CdpEvent1(cdpEvent1 CdpEvent1) CdpEvent5 {
+	typ := CdpEvent5TypeCdpEvent1
+
+	return CdpEvent5{
+		CdpEvent1: &cdpEvent1,
+		Type:      typ,
+	}
+}
+
+func CreateCdpEvent5Str(str string) CdpEvent5 {
+	typ := CdpEvent5TypeStr
+
+	return CdpEvent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpEvent5Number(number float64) CdpEvent5 {
+	typ := CdpEvent5TypeNumber
+
+	return CdpEvent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpEvent5Boolean(boolean bool) CdpEvent5 {
+	typ := CdpEvent5TypeBoolean
+
+	return CdpEvent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CdpEvent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpEvent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var cdpEvent1 CdpEvent1 = CdpEvent1{}
+	if err := utils.UnmarshalJSON(data, &cdpEvent1, "", true, nil); err == nil {
+		u.CdpEvent1 = &cdpEvent1
+		u.Type = CdpEvent5TypeCdpEvent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpEvent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpEvent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpEvent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpEvent5", string(data))
+}
+
+func (u CdpEvent5) MarshalJSON() ([]byte, error) {
+	if u.CdpEvent1 != nil {
+		return utils.MarshalJSON(u.CdpEvent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpEvent5: all fields are null")
+}
+
+type CdpEventMappedType string
+
+const (
+	CdpEventMappedTypeMapOfAny         CdpEventMappedType = "mapOfAny"
+	CdpEventMappedTypeStr              CdpEventMappedType = "str"
+	CdpEventMappedTypeNumber           CdpEventMappedType = "number"
+	CdpEventMappedTypeBoolean          CdpEventMappedType = "boolean"
+	CdpEventMappedTypeArrayOfCdpEvent5 CdpEventMappedType = "arrayOfCdpEvent5"
+)
+
+// CdpEventMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CdpEventMapped struct {
+	MapOfAny         map[string]any `queryParam:"inline" union:"member"`
+	Str              *string        `queryParam:"inline" union:"member"`
+	Number           *float64       `queryParam:"inline" union:"member"`
+	Boolean          *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCdpEvent5 []CdpEvent5    `queryParam:"inline" union:"member"`
+
+	Type CdpEventMappedType
+}
+
+func CreateCdpEventMappedMapOfAny(mapOfAny map[string]any) CdpEventMapped {
+	typ := CdpEventMappedTypeMapOfAny
+
+	return CdpEventMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCdpEventMappedStr(str string) CdpEventMapped {
+	typ := CdpEventMappedTypeStr
+
+	return CdpEventMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpEventMappedNumber(number float64) CdpEventMapped {
+	typ := CdpEventMappedTypeNumber
+
+	return CdpEventMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpEventMappedBoolean(boolean bool) CdpEventMapped {
+	typ := CdpEventMappedTypeBoolean
+
+	return CdpEventMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCdpEventMappedArrayOfCdpEvent5(arrayOfCdpEvent5 []CdpEvent5) CdpEventMapped {
+	typ := CdpEventMappedTypeArrayOfCdpEvent5
+
+	return CdpEventMapped{
+		ArrayOfCdpEvent5: arrayOfCdpEvent5,
+		Type:             typ,
+	}
+}
+
+func (u *CdpEventMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpEventMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CdpEventMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpEventMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpEventMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpEventMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCdpEvent5 []CdpEvent5 = []CdpEvent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCdpEvent5, "", true, nil); err == nil {
+		u.ArrayOfCdpEvent5 = arrayOfCdpEvent5
+		u.Type = CdpEventMappedTypeArrayOfCdpEvent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpEventMapped", string(data))
+}
+
+func (u CdpEventMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCdpEvent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCdpEvent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpEventMapped: all fields are null")
+}
 
 // CdpEventType - The unified structural category of the event
 type CdpEventType string
@@ -53,6 +323,8 @@ type CdpEvent struct {
 	ID *string `json:"id,omitempty"`
 	// The identifiers that link this event to a profile
 	Identifiers []CdpIdentifier `json:"identifiers,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *CdpEventMapped `json:"mapped,omitempty"`
 	// The event payload/properties
 	Metadata []CdpMetadata `json:"metadata,omitempty"`
 	// The specific event name (eg. "Product Purchased")
@@ -101,6 +373,13 @@ func (c *CdpEvent) GetIdentifiers() []CdpIdentifier {
 		return nil
 	}
 	return c.Identifiers
+}
+
+func (c *CdpEvent) GetMapped() *CdpEventMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CdpEvent) GetMetadata() []CdpMetadata {

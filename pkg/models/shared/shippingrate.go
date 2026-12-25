@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ShippingRate1 struct {
+}
+
+func (s ShippingRate1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *ShippingRate1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-shippingrate1
+// #endregion class-body-shippingrate1
+
+type ShippingRate5Type string
+
+const (
+	ShippingRate5TypeShippingRate1 ShippingRate5Type = "ShippingRate_1"
+	ShippingRate5TypeStr           ShippingRate5Type = "str"
+	ShippingRate5TypeNumber        ShippingRate5Type = "number"
+	ShippingRate5TypeBoolean       ShippingRate5Type = "boolean"
+)
+
+type ShippingRate5 struct {
+	ShippingRate1 *ShippingRate1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type ShippingRate5Type
+}
+
+func CreateShippingRate5ShippingRate1(shippingRate1 ShippingRate1) ShippingRate5 {
+	typ := ShippingRate5TypeShippingRate1
+
+	return ShippingRate5{
+		ShippingRate1: &shippingRate1,
+		Type:          typ,
+	}
+}
+
+func CreateShippingRate5Str(str string) ShippingRate5 {
+	typ := ShippingRate5TypeStr
+
+	return ShippingRate5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateShippingRate5Number(number float64) ShippingRate5 {
+	typ := ShippingRate5TypeNumber
+
+	return ShippingRate5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateShippingRate5Boolean(boolean bool) ShippingRate5 {
+	typ := ShippingRate5TypeBoolean
+
+	return ShippingRate5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ShippingRate5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ShippingRate5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var shippingRate1 ShippingRate1 = ShippingRate1{}
+	if err := utils.UnmarshalJSON(data, &shippingRate1, "", true, nil); err == nil {
+		u.ShippingRate1 = &shippingRate1
+		u.Type = ShippingRate5TypeShippingRate1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ShippingRate5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ShippingRate5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ShippingRate5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ShippingRate5", string(data))
+}
+
+func (u ShippingRate5) MarshalJSON() ([]byte, error) {
+	if u.ShippingRate1 != nil {
+		return utils.MarshalJSON(u.ShippingRate1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ShippingRate5: all fields are null")
+}
+
+type ShippingRateMappedType string
+
+const (
+	ShippingRateMappedTypeMapOfAny             ShippingRateMappedType = "mapOfAny"
+	ShippingRateMappedTypeStr                  ShippingRateMappedType = "str"
+	ShippingRateMappedTypeNumber               ShippingRateMappedType = "number"
+	ShippingRateMappedTypeBoolean              ShippingRateMappedType = "boolean"
+	ShippingRateMappedTypeArrayOfShippingRate5 ShippingRateMappedType = "arrayOfShippingRate5"
+)
+
+// ShippingRateMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ShippingRateMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfShippingRate5 []ShippingRate5 `queryParam:"inline" union:"member"`
+
+	Type ShippingRateMappedType
+}
+
+func CreateShippingRateMappedMapOfAny(mapOfAny map[string]any) ShippingRateMapped {
+	typ := ShippingRateMappedTypeMapOfAny
+
+	return ShippingRateMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateShippingRateMappedStr(str string) ShippingRateMapped {
+	typ := ShippingRateMappedTypeStr
+
+	return ShippingRateMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateShippingRateMappedNumber(number float64) ShippingRateMapped {
+	typ := ShippingRateMappedTypeNumber
+
+	return ShippingRateMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateShippingRateMappedBoolean(boolean bool) ShippingRateMapped {
+	typ := ShippingRateMappedTypeBoolean
+
+	return ShippingRateMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateShippingRateMappedArrayOfShippingRate5(arrayOfShippingRate5 []ShippingRate5) ShippingRateMapped {
+	typ := ShippingRateMappedTypeArrayOfShippingRate5
+
+	return ShippingRateMapped{
+		ArrayOfShippingRate5: arrayOfShippingRate5,
+		Type:                 typ,
+	}
+}
+
+func (u *ShippingRateMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ShippingRateMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ShippingRateMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ShippingRateMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ShippingRateMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ShippingRateMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfShippingRate5 []ShippingRate5 = []ShippingRate5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfShippingRate5, "", true, nil); err == nil {
+		u.ArrayOfShippingRate5 = arrayOfShippingRate5
+		u.Type = ShippingRateMappedTypeArrayOfShippingRate5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ShippingRateMapped", string(data))
+}
+
+func (u ShippingRateMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfShippingRate5 != nil {
+		return utils.MarshalJSON(u.ArrayOfShippingRate5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ShippingRateMapped: all fields are null")
+}
 
 type ShippingRate struct {
 	// Reference to the carrier
@@ -14,8 +284,10 @@ type ShippingRate struct {
 	// Origin address
 	FromAddress *PropertyShippingRateFromAddress `json:"from_address,omitempty"`
 	// Unique identifier for this rate object
-	ID       *string            `json:"id,omitempty"`
-	Metadata []ShippingMetadata `json:"metadata,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ShippingRateMapped `json:"mapped,omitempty"`
+	Metadata []ShippingMetadata  `json:"metadata,omitempty"`
 	// Multiple packages (alternative to package)
 	Packages []ShippingPackage  `json:"packages,omitempty"`
 	Rates    []ShippingRateRate `json:"rates,omitempty"`
@@ -65,6 +337,13 @@ func (s *ShippingRate) GetID() *string {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *ShippingRate) GetMapped() *ShippingRateMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *ShippingRate) GetMetadata() []ShippingMetadata {

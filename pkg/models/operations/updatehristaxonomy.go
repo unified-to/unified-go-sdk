@@ -28,6 +28,7 @@ const (
 	UpdateHrisTaxonomyQueryParamFieldsIsActive         UpdateHrisTaxonomyQueryParamFields = "is_active"
 	UpdateHrisTaxonomyQueryParamFieldsMetadata         UpdateHrisTaxonomyQueryParamFields = "metadata"
 	UpdateHrisTaxonomyQueryParamFieldsRaw              UpdateHrisTaxonomyQueryParamFields = "raw"
+	UpdateHrisTaxonomyQueryParamFieldsMapped           UpdateHrisTaxonomyQueryParamFields = "mapped"
 )
 
 func (e UpdateHrisTaxonomyQueryParamFields) ToPointer() *UpdateHrisTaxonomyQueryParamFields {
@@ -53,6 +54,7 @@ func UpdateHrisTaxonomyQueryParamFieldsValues() []UpdateHrisTaxonomyQueryParamFi
 		UpdateHrisTaxonomyQueryParamFieldsIsActive,
 		UpdateHrisTaxonomyQueryParamFieldsMetadata,
 		UpdateHrisTaxonomyQueryParamFieldsRaw,
+		UpdateHrisTaxonomyQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateHrisTaxonomyQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *UpdateHrisTaxonomyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateHrisTaxonomyQueryParamFields(v)
 		return nil
 	default:

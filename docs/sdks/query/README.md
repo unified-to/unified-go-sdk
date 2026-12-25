@@ -50,7 +50,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreQuery != nil {
-        // handle response
+        switch res.DatastoreQuery.Mapped.Type {
+            case shared.DatastoreQueryMappedTypeMapOfAny:
+                // res.DatastoreQuery.Mapped.MapOfAny is populated
+            case shared.DatastoreQueryMappedTypeStr:
+                // res.DatastoreQuery.Mapped.Str is populated
+            case shared.DatastoreQueryMappedTypeNumber:
+                // res.DatastoreQuery.Mapped.Number is populated
+            case shared.DatastoreQueryMappedTypeBoolean:
+                // res.DatastoreQuery.Mapped.Boolean is populated
+            case shared.DatastoreQueryMappedTypeArrayOfDatastoreQuery5:
+                // res.DatastoreQuery.Mapped.ArrayOfDatastoreQuery5 is populated
+        }
+
     }
 }
 ```

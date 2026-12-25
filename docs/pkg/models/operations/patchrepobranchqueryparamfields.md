@@ -22,3 +22,4 @@ value := operations.PatchRepoBranchQueryParamFieldsID
 | `PatchRepoBranchQueryParamFieldsRepoID`    | repo_id                                    |
 | `PatchRepoBranchQueryParamFieldsMetadata`  | metadata                                   |
 | `PatchRepoBranchQueryParamFieldsRaw`       | raw                                        |
+| `PatchRepoBranchQueryParamFieldsMapped`    | mapped                                     |

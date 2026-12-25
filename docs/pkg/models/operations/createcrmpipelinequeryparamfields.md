@@ -25,3 +25,4 @@ value := operations.CreateCrmPipelineQueryParamFieldsID
 | `CreateCrmPipelineQueryParamFieldsStages`          | stages                                             |
 | `CreateCrmPipelineQueryParamFieldsMetadata`        | metadata                                           |
 | `CreateCrmPipelineQueryParamFieldsRaw`             | raw                                                |
+| `CreateCrmPipelineQueryParamFieldsMapped`          | mapped                                             |

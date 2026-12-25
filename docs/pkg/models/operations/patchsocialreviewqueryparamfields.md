@@ -29,3 +29,4 @@ value := operations.PatchSocialReviewQueryParamFieldsID
 | `PatchSocialReviewQueryParamFieldsURL`             | url                                                |
 | `PatchSocialReviewQueryParamFieldsMetadata`        | metadata                                           |
 | `PatchSocialReviewQueryParamFieldsRaw`             | raw                                                |
+| `PatchSocialReviewQueryParamFieldsMapped`          | mapped                                             |

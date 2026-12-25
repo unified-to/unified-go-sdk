@@ -24,3 +24,4 @@ value := operations.ListComputeRegionsQueryParamFieldsID
 | `ListComputeRegionsQueryParamFieldsGpuModels` | gpu_models                                    |
 | `ListComputeRegionsQueryParamFieldsMetadata`  | metadata                                      |
 | `ListComputeRegionsQueryParamFieldsRaw`       | raw                                           |
+| `ListComputeRegionsQueryParamFieldsMapped`    | mapped                                        |

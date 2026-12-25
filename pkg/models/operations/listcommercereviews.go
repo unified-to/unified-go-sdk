@@ -37,6 +37,7 @@ const (
 	ListCommerceReviewsQueryParamFieldsMetadata         ListCommerceReviewsQueryParamFields = "metadata"
 	ListCommerceReviewsQueryParamFieldsURL              ListCommerceReviewsQueryParamFields = "url"
 	ListCommerceReviewsQueryParamFieldsRaw              ListCommerceReviewsQueryParamFields = "raw"
+	ListCommerceReviewsQueryParamFieldsMapped           ListCommerceReviewsQueryParamFields = "mapped"
 )
 
 func (e ListCommerceReviewsQueryParamFields) ToPointer() *ListCommerceReviewsQueryParamFields {
@@ -71,6 +72,7 @@ func ListCommerceReviewsQueryParamFieldsValues() []ListCommerceReviewsQueryParam
 		ListCommerceReviewsQueryParamFieldsMetadata,
 		ListCommerceReviewsQueryParamFieldsURL,
 		ListCommerceReviewsQueryParamFieldsRaw,
+		ListCommerceReviewsQueryParamFieldsMapped,
 	}
 }
 func (e *ListCommerceReviewsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -128,6 +130,8 @@ func (e *ListCommerceReviewsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCommerceReviewsQueryParamFields(v)
 		return nil
 	default:

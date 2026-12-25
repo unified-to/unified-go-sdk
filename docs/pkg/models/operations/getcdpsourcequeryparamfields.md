@@ -25,3 +25,4 @@ value := operations.GetCdpSourceQueryParamFieldsID
 | `GetCdpSourceQueryParamFieldsIsEnabled` | is_enabled                              |
 | `GetCdpSourceQueryParamFieldsMetadata`  | metadata                                |
 | `GetCdpSourceQueryParamFieldsRaw`       | raw                                     |
+| `GetCdpSourceQueryParamFieldsMapped`    | mapped                                  |

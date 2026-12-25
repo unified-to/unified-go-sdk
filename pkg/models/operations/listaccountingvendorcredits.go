@@ -35,6 +35,7 @@ const (
 	ListAccountingVendorcreditsQueryParamFieldsServiceStartAt ListAccountingVendorcreditsQueryParamFields = "service_start_at"
 	ListAccountingVendorcreditsQueryParamFieldsServiceEndAt   ListAccountingVendorcreditsQueryParamFields = "service_end_at"
 	ListAccountingVendorcreditsQueryParamFieldsRaw            ListAccountingVendorcreditsQueryParamFields = "raw"
+	ListAccountingVendorcreditsQueryParamFieldsMapped         ListAccountingVendorcreditsQueryParamFields = "mapped"
 )
 
 func (e ListAccountingVendorcreditsQueryParamFields) ToPointer() *ListAccountingVendorcreditsQueryParamFields {
@@ -67,6 +68,7 @@ func ListAccountingVendorcreditsQueryParamFieldsValues() []ListAccountingVendorc
 		ListAccountingVendorcreditsQueryParamFieldsServiceStartAt,
 		ListAccountingVendorcreditsQueryParamFieldsServiceEndAt,
 		ListAccountingVendorcreditsQueryParamFieldsRaw,
+		ListAccountingVendorcreditsQueryParamFieldsMapped,
 	}
 }
 func (e *ListAccountingVendorcreditsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *ListAccountingVendorcreditsQueryParamFields) UnmarshalJSON(data []byte)
 	case "service_end_at":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListAccountingVendorcreditsQueryParamFields(v)
 		return nil
 	default:

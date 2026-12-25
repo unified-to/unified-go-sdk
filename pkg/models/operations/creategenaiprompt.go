@@ -26,6 +26,7 @@ const (
 	CreateGenaiPromptQueryParamFieldsParentID              CreateGenaiPromptQueryParamFields = "parent_id"
 	CreateGenaiPromptQueryParamFieldsHasThread             CreateGenaiPromptQueryParamFields = "has_thread"
 	CreateGenaiPromptQueryParamFieldsRaw                   CreateGenaiPromptQueryParamFields = "raw"
+	CreateGenaiPromptQueryParamFieldsMapped                CreateGenaiPromptQueryParamFields = "mapped"
 )
 
 func (e CreateGenaiPromptQueryParamFields) ToPointer() *CreateGenaiPromptQueryParamFields {
@@ -49,6 +50,7 @@ func CreateGenaiPromptQueryParamFieldsValues() []CreateGenaiPromptQueryParamFiel
 		CreateGenaiPromptQueryParamFieldsParentID,
 		CreateGenaiPromptQueryParamFieldsHasThread,
 		CreateGenaiPromptQueryParamFieldsRaw,
+		CreateGenaiPromptQueryParamFieldsMapped,
 	}
 }
 func (e *CreateGenaiPromptQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -84,6 +86,8 @@ func (e *CreateGenaiPromptQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "has_thread":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateGenaiPromptQueryParamFields(v)
 		return nil
 	default:

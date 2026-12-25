@@ -28,3 +28,4 @@ value := operations.ListHealthcareSlotsQueryParamFieldsID
 | `ListHealthcareSlotsQueryParamFieldsNotes`          | notes                                               |
 | `ListHealthcareSlotsQueryParamFieldsMetadata`       | metadata                                            |
 | `ListHealthcareSlotsQueryParamFieldsRaw`            | raw                                                 |
+| `ListHealthcareSlotsQueryParamFieldsMapped`         | mapped                                              |

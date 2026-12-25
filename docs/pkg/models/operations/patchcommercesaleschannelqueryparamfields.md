@@ -24,3 +24,4 @@ value := operations.PatchCommerceSaleschannelQueryParamFieldsID
 | `PatchCommerceSaleschannelQueryParamFieldsCollections` | collections                                            |
 | `PatchCommerceSaleschannelQueryParamFieldsMetadata`    | metadata                                               |
 | `PatchCommerceSaleschannelQueryParamFieldsRaw`         | raw                                                    |
+| `PatchCommerceSaleschannelQueryParamFieldsMapped`      | mapped                                                 |

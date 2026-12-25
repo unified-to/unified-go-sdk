@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingBalancesheet1 struct {
+}
+
+func (a AccountingBalancesheet1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingBalancesheet1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingbalancesheet1
+// #endregion class-body-accountingbalancesheet1
+
+type AccountingBalancesheet5Type string
+
+const (
+	AccountingBalancesheet5TypeAccountingBalancesheet1 AccountingBalancesheet5Type = "AccountingBalancesheet_1"
+	AccountingBalancesheet5TypeStr                     AccountingBalancesheet5Type = "str"
+	AccountingBalancesheet5TypeNumber                  AccountingBalancesheet5Type = "number"
+	AccountingBalancesheet5TypeBoolean                 AccountingBalancesheet5Type = "boolean"
+)
+
+type AccountingBalancesheet5 struct {
+	AccountingBalancesheet1 *AccountingBalancesheet1 `queryParam:"inline" union:"member"`
+	Str                     *string                  `queryParam:"inline" union:"member"`
+	Number                  *float64                 `queryParam:"inline" union:"member"`
+	Boolean                 *bool                    `queryParam:"inline" union:"member"`
+
+	Type AccountingBalancesheet5Type
+}
+
+func CreateAccountingBalancesheet5AccountingBalancesheet1(accountingBalancesheet1 AccountingBalancesheet1) AccountingBalancesheet5 {
+	typ := AccountingBalancesheet5TypeAccountingBalancesheet1
+
+	return AccountingBalancesheet5{
+		AccountingBalancesheet1: &accountingBalancesheet1,
+		Type:                    typ,
+	}
+}
+
+func CreateAccountingBalancesheet5Str(str string) AccountingBalancesheet5 {
+	typ := AccountingBalancesheet5TypeStr
+
+	return AccountingBalancesheet5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingBalancesheet5Number(number float64) AccountingBalancesheet5 {
+	typ := AccountingBalancesheet5TypeNumber
+
+	return AccountingBalancesheet5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingBalancesheet5Boolean(boolean bool) AccountingBalancesheet5 {
+	typ := AccountingBalancesheet5TypeBoolean
+
+	return AccountingBalancesheet5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingBalancesheet5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingBalancesheet5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingBalancesheet1 AccountingBalancesheet1 = AccountingBalancesheet1{}
+	if err := utils.UnmarshalJSON(data, &accountingBalancesheet1, "", true, nil); err == nil {
+		u.AccountingBalancesheet1 = &accountingBalancesheet1
+		u.Type = AccountingBalancesheet5TypeAccountingBalancesheet1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingBalancesheet5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingBalancesheet5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingBalancesheet5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingBalancesheet5", string(data))
+}
+
+func (u AccountingBalancesheet5) MarshalJSON() ([]byte, error) {
+	if u.AccountingBalancesheet1 != nil {
+		return utils.MarshalJSON(u.AccountingBalancesheet1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingBalancesheet5: all fields are null")
+}
+
+type AccountingBalancesheetMappedType string
+
+const (
+	AccountingBalancesheetMappedTypeMapOfAny                       AccountingBalancesheetMappedType = "mapOfAny"
+	AccountingBalancesheetMappedTypeStr                            AccountingBalancesheetMappedType = "str"
+	AccountingBalancesheetMappedTypeNumber                         AccountingBalancesheetMappedType = "number"
+	AccountingBalancesheetMappedTypeBoolean                        AccountingBalancesheetMappedType = "boolean"
+	AccountingBalancesheetMappedTypeArrayOfAccountingBalancesheet5 AccountingBalancesheetMappedType = "arrayOfAccountingBalancesheet5"
+)
+
+// AccountingBalancesheetMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingBalancesheetMapped struct {
+	MapOfAny                       map[string]any            `queryParam:"inline" union:"member"`
+	Str                            *string                   `queryParam:"inline" union:"member"`
+	Number                         *float64                  `queryParam:"inline" union:"member"`
+	Boolean                        *bool                     `queryParam:"inline" union:"member"`
+	ArrayOfAccountingBalancesheet5 []AccountingBalancesheet5 `queryParam:"inline" union:"member"`
+
+	Type AccountingBalancesheetMappedType
+}
+
+func CreateAccountingBalancesheetMappedMapOfAny(mapOfAny map[string]any) AccountingBalancesheetMapped {
+	typ := AccountingBalancesheetMappedTypeMapOfAny
+
+	return AccountingBalancesheetMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingBalancesheetMappedStr(str string) AccountingBalancesheetMapped {
+	typ := AccountingBalancesheetMappedTypeStr
+
+	return AccountingBalancesheetMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingBalancesheetMappedNumber(number float64) AccountingBalancesheetMapped {
+	typ := AccountingBalancesheetMappedTypeNumber
+
+	return AccountingBalancesheetMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingBalancesheetMappedBoolean(boolean bool) AccountingBalancesheetMapped {
+	typ := AccountingBalancesheetMappedTypeBoolean
+
+	return AccountingBalancesheetMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingBalancesheetMappedArrayOfAccountingBalancesheet5(arrayOfAccountingBalancesheet5 []AccountingBalancesheet5) AccountingBalancesheetMapped {
+	typ := AccountingBalancesheetMappedTypeArrayOfAccountingBalancesheet5
+
+	return AccountingBalancesheetMapped{
+		ArrayOfAccountingBalancesheet5: arrayOfAccountingBalancesheet5,
+		Type:                           typ,
+	}
+}
+
+func (u *AccountingBalancesheetMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingBalancesheetMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingBalancesheetMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingBalancesheetMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingBalancesheetMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingBalancesheetMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingBalancesheet5 []AccountingBalancesheet5 = []AccountingBalancesheet5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingBalancesheet5, "", true, nil); err == nil {
+		u.ArrayOfAccountingBalancesheet5 = arrayOfAccountingBalancesheet5
+		u.Type = AccountingBalancesheetMappedTypeArrayOfAccountingBalancesheet5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingBalancesheetMapped", string(data))
+}
+
+func (u AccountingBalancesheetMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingBalancesheet5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingBalancesheet5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingBalancesheetMapped: all fields are null")
+}
 
 type AccountingBalancesheet struct {
 	Assets []AccountingBalancesheetItem `json:"assets,omitempty"`
@@ -13,14 +283,16 @@ type AccountingBalancesheet struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt           *time.Time                   `json:"end_at,omitempty"`
-	Equity          []AccountingBalancesheetItem `json:"equity,omitempty"`
-	ID              *string                      `json:"id,omitempty"`
-	Liabilities     []AccountingBalancesheetItem `json:"liabilities,omitempty"`
-	Metadata        []AccountingMetadata         `json:"metadata,omitempty"`
-	Name            *string                      `json:"name,omitempty"`
-	NetAssetsAmount *float64                     `json:"net_assets_amount,omitempty"`
-	Raw             map[string]any               `json:"raw,omitempty"`
+	EndAt       *time.Time                   `json:"end_at,omitempty"`
+	Equity      []AccountingBalancesheetItem `json:"equity,omitempty"`
+	ID          *string                      `json:"id,omitempty"`
+	Liabilities []AccountingBalancesheetItem `json:"liabilities,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped          *AccountingBalancesheetMapped `json:"mapped,omitempty"`
+	Metadata        []AccountingMetadata          `json:"metadata,omitempty"`
+	Name            *string                       `json:"name,omitempty"`
+	NetAssetsAmount *float64                      `json:"net_assets_amount,omitempty"`
+	Raw             map[string]any                `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time `json:"start_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -85,6 +357,13 @@ func (a *AccountingBalancesheet) GetLiabilities() []AccountingBalancesheetItem {
 		return nil
 	}
 	return a.Liabilities
+}
+
+func (a *AccountingBalancesheet) GetMapped() *AccountingBalancesheetMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingBalancesheet) GetMetadata() []AccountingMetadata {

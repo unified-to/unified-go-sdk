@@ -95,7 +95,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
             HasDoNotContact: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("1cba6859-bd87-4b9a-87af-8e67fd7a2988"),
+            ID: unifiedgosdk.Pointer("3de74bd2-5794-4ef6-8ea3-81c7a8c39c70"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
             IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
@@ -111,7 +111,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("60f7ceb4-86cb-4f77-8ddc-5e42c525fac0"),
+                    ID: unifiedgosdk.Pointer("eb568dcb-9cb6-4105-98f4-b2042b54e525"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -140,7 +140,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-10T02:26:30.424Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-10T06:31:37.358Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -149,7 +149,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCandidate != nil {
-        // handle response
+        switch res.AtsCandidate.Mapped.Type {
+            case shared.AtsCandidateMappedTypeMapOfAny:
+                // res.AtsCandidate.Mapped.MapOfAny is populated
+            case shared.AtsCandidateMappedTypeStr:
+                // res.AtsCandidate.Mapped.Str is populated
+            case shared.AtsCandidateMappedTypeNumber:
+                // res.AtsCandidate.Mapped.Number is populated
+            case shared.AtsCandidateMappedTypeBoolean:
+                // res.AtsCandidate.Mapped.Boolean is populated
+            case shared.AtsCandidateMappedTypeArrayOfAtsCandidate5:
+                // res.AtsCandidate.Mapped.ArrayOfAtsCandidate5 is populated
+        }
+
     }
 }
 ```
@@ -187,6 +199,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -204,7 +217,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCandidate != nil {
-        // handle response
+        switch res.AtsCandidate.Mapped.Type {
+            case shared.AtsCandidateMappedTypeMapOfAny:
+                // res.AtsCandidate.Mapped.MapOfAny is populated
+            case shared.AtsCandidateMappedTypeStr:
+                // res.AtsCandidate.Mapped.Str is populated
+            case shared.AtsCandidateMappedTypeNumber:
+                // res.AtsCandidate.Mapped.Number is populated
+            case shared.AtsCandidateMappedTypeBoolean:
+                // res.AtsCandidate.Mapped.Boolean is populated
+            case shared.AtsCandidateMappedTypeArrayOfAtsCandidate5:
+                // res.AtsCandidate.Mapped.ArrayOfAtsCandidate5 is populated
+        }
+
     }
 }
 ```
@@ -365,7 +390,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
             HasDoNotContact: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("8fd03f0c-0516-4f88-bf20-0e2cdd6e9abd"),
+            ID: unifiedgosdk.Pointer("ee859fa7-50e9-4a9a-86ec-cdb2b299da28"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
             IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
@@ -381,7 +406,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("13cadaa3-5a44-4450-af1a-0ac2e5ec00c2"),
+                    ID: unifiedgosdk.Pointer("e3950e3d-0c4b-4898-bfff-8fc5ec3e7ae1"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -410,7 +435,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-10T02:26:30.426Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-10T06:31:37.361Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -420,7 +445,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCandidate != nil {
-        // handle response
+        switch res.AtsCandidate.Mapped.Type {
+            case shared.AtsCandidateMappedTypeMapOfAny:
+                // res.AtsCandidate.Mapped.MapOfAny is populated
+            case shared.AtsCandidateMappedTypeStr:
+                // res.AtsCandidate.Mapped.Str is populated
+            case shared.AtsCandidateMappedTypeNumber:
+                // res.AtsCandidate.Mapped.Number is populated
+            case shared.AtsCandidateMappedTypeBoolean:
+                // res.AtsCandidate.Mapped.Boolean is populated
+            case shared.AtsCandidateMappedTypeArrayOfAtsCandidate5:
+                // res.AtsCandidate.Mapped.ArrayOfAtsCandidate5 is populated
+        }
+
     }
 }
 ```
@@ -582,7 +619,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Alyce"),
             HasDoNotContact: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("8fd03f0c-0516-4f88-bf20-0e2cdd6e9abd"),
+            ID: unifiedgosdk.Pointer("ee859fa7-50e9-4a9a-86ec-cdb2b299da28"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/99913246"),
             IsPrivate: unifiedgosdk.Pointer(false),
             JobIds: []string{},
@@ -598,7 +635,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("13cadaa3-5a44-4450-af1a-0ac2e5ec00c2"),
+                    ID: unifiedgosdk.Pointer("e3950e3d-0c4b-4898-bfff-8fc5ec3e7ae1"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -627,7 +664,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Paradigm Consultant"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-10T02:26:30.426Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-10T06:31:37.361Z"),
             WebURL: unifiedgosdk.Pointer("https://light-meander.com/"),
         },
         ConnectionID: "<id>",
@@ -637,7 +674,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCandidate != nil {
-        // handle response
+        switch res.AtsCandidate.Mapped.Type {
+            case shared.AtsCandidateMappedTypeMapOfAny:
+                // res.AtsCandidate.Mapped.MapOfAny is populated
+            case shared.AtsCandidateMappedTypeStr:
+                // res.AtsCandidate.Mapped.Str is populated
+            case shared.AtsCandidateMappedTypeNumber:
+                // res.AtsCandidate.Mapped.Number is populated
+            case shared.AtsCandidateMappedTypeBoolean:
+                // res.AtsCandidate.Mapped.Boolean is populated
+            case shared.AtsCandidateMappedTypeArrayOfAtsCandidate5:
+                // res.AtsCandidate.Mapped.ArrayOfAtsCandidate5 is populated
+        }
+
     }
 }
 ```

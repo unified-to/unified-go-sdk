@@ -25,3 +25,4 @@ value := operations.PatchCdpSourceQueryParamFieldsID
 | `PatchCdpSourceQueryParamFieldsIsEnabled` | is_enabled                                |
 | `PatchCdpSourceQueryParamFieldsMetadata`  | metadata                                  |
 | `PatchCdpSourceQueryParamFieldsRaw`       | raw                                       |
+| `PatchCdpSourceQueryParamFieldsMapped`    | mapped                                    |

@@ -36,3 +36,4 @@ value := operations.CreatePropertyWorkorderQueryParamFieldsID
 | `CreatePropertyWorkorderQueryParamFieldsCostAmount`       | cost_amount                                               |
 | `CreatePropertyWorkorderQueryParamFieldsMetadata`         | metadata                                                  |
 | `CreatePropertyWorkorderQueryParamFieldsRaw`              | raw                                                       |
+| `CreatePropertyWorkorderQueryParamFieldsMapped`           | mapped                                                    |

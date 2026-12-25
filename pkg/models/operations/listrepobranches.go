@@ -19,6 +19,7 @@ const (
 	ListRepoBranchesQueryParamFieldsRepoID    ListRepoBranchesQueryParamFields = "repo_id"
 	ListRepoBranchesQueryParamFieldsMetadata  ListRepoBranchesQueryParamFields = "metadata"
 	ListRepoBranchesQueryParamFieldsRaw       ListRepoBranchesQueryParamFields = "raw"
+	ListRepoBranchesQueryParamFieldsMapped    ListRepoBranchesQueryParamFields = "mapped"
 )
 
 func (e ListRepoBranchesQueryParamFields) ToPointer() *ListRepoBranchesQueryParamFields {
@@ -35,6 +36,7 @@ func ListRepoBranchesQueryParamFieldsValues() []ListRepoBranchesQueryParamFields
 		ListRepoBranchesQueryParamFieldsRepoID,
 		ListRepoBranchesQueryParamFieldsMetadata,
 		ListRepoBranchesQueryParamFieldsRaw,
+		ListRepoBranchesQueryParamFieldsMapped,
 	}
 }
 func (e *ListRepoBranchesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -56,6 +58,8 @@ func (e *ListRepoBranchesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListRepoBranchesQueryParamFields(v)
 		return nil
 	default:

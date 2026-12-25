@@ -30,6 +30,7 @@ const (
 	PatchPropertyReviewQueryParamFieldsIsPublic        PatchPropertyReviewQueryParamFields = "is_public"
 	PatchPropertyReviewQueryParamFieldsMetadata        PatchPropertyReviewQueryParamFields = "metadata"
 	PatchPropertyReviewQueryParamFieldsRaw             PatchPropertyReviewQueryParamFields = "raw"
+	PatchPropertyReviewQueryParamFieldsMapped          PatchPropertyReviewQueryParamFields = "mapped"
 )
 
 func (e PatchPropertyReviewQueryParamFields) ToPointer() *PatchPropertyReviewQueryParamFields {
@@ -57,6 +58,7 @@ func PatchPropertyReviewQueryParamFieldsValues() []PatchPropertyReviewQueryParam
 		PatchPropertyReviewQueryParamFieldsIsPublic,
 		PatchPropertyReviewQueryParamFieldsMetadata,
 		PatchPropertyReviewQueryParamFieldsRaw,
+		PatchPropertyReviewQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPropertyReviewQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -100,6 +102,8 @@ func (e *PatchPropertyReviewQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPropertyReviewQueryParamFields(v)
 		return nil
 	default:

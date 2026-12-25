@@ -26,3 +26,4 @@ value := operations.PatchHrisDocumentQueryParamFieldsID
 | `PatchHrisDocumentQueryParamFieldsCompanyID`    | company_id                                      |
 | `PatchHrisDocumentQueryParamFieldsMetadata`     | metadata                                        |
 | `PatchHrisDocumentQueryParamFieldsRaw`          | raw                                             |
+| `PatchHrisDocumentQueryParamFieldsMapped`       | mapped                                          |

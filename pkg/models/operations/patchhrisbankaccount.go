@@ -34,6 +34,7 @@ const (
 	PatchHrisBankaccountQueryParamFieldsHolderName         PatchHrisBankaccountQueryParamFields = "holder_name"
 	PatchHrisBankaccountQueryParamFieldsMetadata           PatchHrisBankaccountQueryParamFields = "metadata"
 	PatchHrisBankaccountQueryParamFieldsRaw                PatchHrisBankaccountQueryParamFields = "raw"
+	PatchHrisBankaccountQueryParamFieldsMapped             PatchHrisBankaccountQueryParamFields = "mapped"
 )
 
 func (e PatchHrisBankaccountQueryParamFields) ToPointer() *PatchHrisBankaccountQueryParamFields {
@@ -65,6 +66,7 @@ func PatchHrisBankaccountQueryParamFieldsValues() []PatchHrisBankaccountQueryPar
 		PatchHrisBankaccountQueryParamFieldsHolderName,
 		PatchHrisBankaccountQueryParamFieldsMetadata,
 		PatchHrisBankaccountQueryParamFieldsRaw,
+		PatchHrisBankaccountQueryParamFieldsMapped,
 	}
 }
 func (e *PatchHrisBankaccountQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *PatchHrisBankaccountQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchHrisBankaccountQueryParamFields(v)
 		return nil
 	default:

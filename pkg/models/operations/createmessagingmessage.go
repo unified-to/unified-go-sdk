@@ -35,6 +35,7 @@ const (
 	CreateMessagingMessageQueryParamFieldsButtons                 CreateMessagingMessageQueryParamFields = "buttons"
 	CreateMessagingMessageQueryParamFieldsMetadata                CreateMessagingMessageQueryParamFields = "metadata"
 	CreateMessagingMessageQueryParamFieldsRaw                     CreateMessagingMessageQueryParamFields = "raw"
+	CreateMessagingMessageQueryParamFieldsMapped                  CreateMessagingMessageQueryParamFields = "mapped"
 )
 
 func (e CreateMessagingMessageQueryParamFields) ToPointer() *CreateMessagingMessageQueryParamFields {
@@ -67,6 +68,7 @@ func CreateMessagingMessageQueryParamFieldsValues() []CreateMessagingMessageQuer
 		CreateMessagingMessageQueryParamFieldsButtons,
 		CreateMessagingMessageQueryParamFieldsMetadata,
 		CreateMessagingMessageQueryParamFieldsRaw,
+		CreateMessagingMessageQueryParamFieldsMapped,
 	}
 }
 func (e *CreateMessagingMessageQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *CreateMessagingMessageQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateMessagingMessageQueryParamFields(v)
 		return nil
 	default:

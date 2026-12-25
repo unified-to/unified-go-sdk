@@ -46,3 +46,4 @@ value := operations.PatchAtsJobQueryParamFieldsID
 | `PatchAtsJobQueryParamFieldsSummary`                | summary                                             |
 | `PatchAtsJobQueryParamFieldsFees`                   | fees                                                |
 | `PatchAtsJobQueryParamFieldsRaw`                    | raw                                                 |
+| `PatchAtsJobQueryParamFieldsMapped`                 | mapped                                              |

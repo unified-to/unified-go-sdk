@@ -28,6 +28,7 @@ const (
 	PatchPropertyGuestQueryParamFieldsNotes       PatchPropertyGuestQueryParamFields = "notes"
 	PatchPropertyGuestQueryParamFieldsMetadata    PatchPropertyGuestQueryParamFields = "metadata"
 	PatchPropertyGuestQueryParamFieldsRaw         PatchPropertyGuestQueryParamFields = "raw"
+	PatchPropertyGuestQueryParamFieldsMapped      PatchPropertyGuestQueryParamFields = "mapped"
 )
 
 func (e PatchPropertyGuestQueryParamFields) ToPointer() *PatchPropertyGuestQueryParamFields {
@@ -53,6 +54,7 @@ func PatchPropertyGuestQueryParamFieldsValues() []PatchPropertyGuestQueryParamFi
 		PatchPropertyGuestQueryParamFieldsNotes,
 		PatchPropertyGuestQueryParamFieldsMetadata,
 		PatchPropertyGuestQueryParamFieldsRaw,
+		PatchPropertyGuestQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPropertyGuestQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *PatchPropertyGuestQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPropertyGuestQueryParamFields(v)
 		return nil
 	default:

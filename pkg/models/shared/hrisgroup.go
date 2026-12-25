@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HrisGroup1 struct {
+}
+
+func (h HrisGroup1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisGroup1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisgroup1
+// #endregion class-body-hrisgroup1
+
+type HrisGroup5Type string
+
+const (
+	HrisGroup5TypeHrisGroup1 HrisGroup5Type = "HrisGroup_1"
+	HrisGroup5TypeStr        HrisGroup5Type = "str"
+	HrisGroup5TypeNumber     HrisGroup5Type = "number"
+	HrisGroup5TypeBoolean    HrisGroup5Type = "boolean"
+)
+
+type HrisGroup5 struct {
+	HrisGroup1 *HrisGroup1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type HrisGroup5Type
+}
+
+func CreateHrisGroup5HrisGroup1(hrisGroup1 HrisGroup1) HrisGroup5 {
+	typ := HrisGroup5TypeHrisGroup1
+
+	return HrisGroup5{
+		HrisGroup1: &hrisGroup1,
+		Type:       typ,
+	}
+}
+
+func CreateHrisGroup5Str(str string) HrisGroup5 {
+	typ := HrisGroup5TypeStr
+
+	return HrisGroup5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisGroup5Number(number float64) HrisGroup5 {
+	typ := HrisGroup5TypeNumber
+
+	return HrisGroup5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisGroup5Boolean(boolean bool) HrisGroup5 {
+	typ := HrisGroup5TypeBoolean
+
+	return HrisGroup5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisGroup5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisGroup5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisGroup1 HrisGroup1 = HrisGroup1{}
+	if err := utils.UnmarshalJSON(data, &hrisGroup1, "", true, nil); err == nil {
+		u.HrisGroup1 = &hrisGroup1
+		u.Type = HrisGroup5TypeHrisGroup1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisGroup5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisGroup5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisGroup5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisGroup5", string(data))
+}
+
+func (u HrisGroup5) MarshalJSON() ([]byte, error) {
+	if u.HrisGroup1 != nil {
+		return utils.MarshalJSON(u.HrisGroup1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisGroup5: all fields are null")
+}
+
+type HrisGroupMappedType string
+
+const (
+	HrisGroupMappedTypeMapOfAny          HrisGroupMappedType = "mapOfAny"
+	HrisGroupMappedTypeStr               HrisGroupMappedType = "str"
+	HrisGroupMappedTypeNumber            HrisGroupMappedType = "number"
+	HrisGroupMappedTypeBoolean           HrisGroupMappedType = "boolean"
+	HrisGroupMappedTypeArrayOfHrisGroup5 HrisGroupMappedType = "arrayOfHrisGroup5"
+)
+
+// HrisGroupMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisGroupMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfHrisGroup5 []HrisGroup5   `queryParam:"inline" union:"member"`
+
+	Type HrisGroupMappedType
+}
+
+func CreateHrisGroupMappedMapOfAny(mapOfAny map[string]any) HrisGroupMapped {
+	typ := HrisGroupMappedTypeMapOfAny
+
+	return HrisGroupMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisGroupMappedStr(str string) HrisGroupMapped {
+	typ := HrisGroupMappedTypeStr
+
+	return HrisGroupMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisGroupMappedNumber(number float64) HrisGroupMapped {
+	typ := HrisGroupMappedTypeNumber
+
+	return HrisGroupMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisGroupMappedBoolean(boolean bool) HrisGroupMapped {
+	typ := HrisGroupMappedTypeBoolean
+
+	return HrisGroupMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisGroupMappedArrayOfHrisGroup5(arrayOfHrisGroup5 []HrisGroup5) HrisGroupMapped {
+	typ := HrisGroupMappedTypeArrayOfHrisGroup5
+
+	return HrisGroupMapped{
+		ArrayOfHrisGroup5: arrayOfHrisGroup5,
+		Type:              typ,
+	}
+}
+
+func (u *HrisGroupMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisGroupMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisGroupMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisGroupMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisGroupMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisGroupMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisGroup5 []HrisGroup5 = []HrisGroup5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisGroup5, "", true, nil); err == nil {
+		u.ArrayOfHrisGroup5 = arrayOfHrisGroup5
+		u.Type = HrisGroupMappedTypeArrayOfHrisGroup5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisGroupMapped", string(data))
+}
+
+func (u HrisGroupMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisGroup5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisGroup5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisGroupMapped: all fields are null")
+}
 
 // HrisGroupPayFrequency - pay cycle when type is PAY_GROUP
 type HrisGroupPayFrequency string
@@ -100,12 +370,14 @@ type HrisGroup struct {
 	// (reference to HrisCompany)
 	CompanyID *string `json:"company_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time     `json:"created_at,omitempty"`
-	Description *string        `json:"description,omitempty"`
-	ID          *string        `json:"id,omitempty"`
-	IsActive    *bool          `json:"is_active,omitempty"`
-	ManagerIds  []string       `json:"manager_ids,omitempty"`
-	Metadata    []HrisMetadata `json:"metadata,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	ManagerIds  []string   `json:"manager_ids,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisGroupMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata   `json:"metadata,omitempty"`
 	// The name of the group (e.g. a team or department)
 	Name *string `json:"name,omitempty"`
 	// next pay date when type is PAY_GROUP (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -171,6 +443,13 @@ func (h *HrisGroup) GetManagerIds() []string {
 		return nil
 	}
 	return h.ManagerIds
+}
+
+func (h *HrisGroup) GetMapped() *HrisGroupMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisGroup) GetMetadata() []HrisMetadata {

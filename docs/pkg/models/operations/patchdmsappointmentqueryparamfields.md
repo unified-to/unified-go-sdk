@@ -35,3 +35,4 @@ value := operations.PatchDmsAppointmentQueryParamFieldsID
 | `PatchDmsAppointmentQueryParamFieldsServices`       | services                                            |
 | `PatchDmsAppointmentQueryParamFieldsMetadata`       | metadata                                            |
 | `PatchDmsAppointmentQueryParamFieldsRaw`            | raw                                                 |
+| `PatchDmsAppointmentQueryParamFieldsMapped`         | mapped                                              |

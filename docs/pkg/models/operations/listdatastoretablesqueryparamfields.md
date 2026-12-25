@@ -27,3 +27,4 @@ value := operations.ListDatastoreTablesQueryParamFieldsID
 | `ListDatastoreTablesQueryParamFieldsParentID`      | parent_id                                          |
 | `ListDatastoreTablesQueryParamFieldsMetadata`      | metadata                                           |
 | `ListDatastoreTablesQueryParamFieldsRaw`           | raw                                                |
+| `ListDatastoreTablesQueryParamFieldsMapped`        | mapped                                             |

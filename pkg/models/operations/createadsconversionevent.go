@@ -48,6 +48,7 @@ const (
 	CreateAdsConversioneventQueryParamFieldsAdPersonalizationConsent CreateAdsConversioneventQueryParamFields = "ad_personalization_consent"
 	CreateAdsConversioneventQueryParamFieldsMetadata                 CreateAdsConversioneventQueryParamFields = "metadata"
 	CreateAdsConversioneventQueryParamFieldsRaw                      CreateAdsConversioneventQueryParamFields = "raw"
+	CreateAdsConversioneventQueryParamFieldsMapped                   CreateAdsConversioneventQueryParamFields = "mapped"
 )
 
 func (e CreateAdsConversioneventQueryParamFields) ToPointer() *CreateAdsConversioneventQueryParamFields {
@@ -93,6 +94,7 @@ func CreateAdsConversioneventQueryParamFieldsValues() []CreateAdsConversionevent
 		CreateAdsConversioneventQueryParamFieldsAdPersonalizationConsent,
 		CreateAdsConversioneventQueryParamFieldsMetadata,
 		CreateAdsConversioneventQueryParamFieldsRaw,
+		CreateAdsConversioneventQueryParamFieldsMapped,
 	}
 }
 func (e *CreateAdsConversioneventQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -172,6 +174,8 @@ func (e *CreateAdsConversioneventQueryParamFields) UnmarshalJSON(data []byte) er
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateAdsConversioneventQueryParamFields(v)
 		return nil
 	default:

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type DmsRepairorder1 struct {
+}
+
+func (d DmsRepairorder1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DmsRepairorder1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-dmsrepairorder1
+// #endregion class-body-dmsrepairorder1
+
+type DmsRepairorder5Type string
+
+const (
+	DmsRepairorder5TypeDmsRepairorder1 DmsRepairorder5Type = "DmsRepairorder_1"
+	DmsRepairorder5TypeStr             DmsRepairorder5Type = "str"
+	DmsRepairorder5TypeNumber          DmsRepairorder5Type = "number"
+	DmsRepairorder5TypeBoolean         DmsRepairorder5Type = "boolean"
+)
+
+type DmsRepairorder5 struct {
+	DmsRepairorder1 *DmsRepairorder1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type DmsRepairorder5Type
+}
+
+func CreateDmsRepairorder5DmsRepairorder1(dmsRepairorder1 DmsRepairorder1) DmsRepairorder5 {
+	typ := DmsRepairorder5TypeDmsRepairorder1
+
+	return DmsRepairorder5{
+		DmsRepairorder1: &dmsRepairorder1,
+		Type:            typ,
+	}
+}
+
+func CreateDmsRepairorder5Str(str string) DmsRepairorder5 {
+	typ := DmsRepairorder5TypeStr
+
+	return DmsRepairorder5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsRepairorder5Number(number float64) DmsRepairorder5 {
+	typ := DmsRepairorder5TypeNumber
+
+	return DmsRepairorder5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsRepairorder5Boolean(boolean bool) DmsRepairorder5 {
+	typ := DmsRepairorder5TypeBoolean
+
+	return DmsRepairorder5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DmsRepairorder5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsRepairorder5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var dmsRepairorder1 DmsRepairorder1 = DmsRepairorder1{}
+	if err := utils.UnmarshalJSON(data, &dmsRepairorder1, "", true, nil); err == nil {
+		u.DmsRepairorder1 = &dmsRepairorder1
+		u.Type = DmsRepairorder5TypeDmsRepairorder1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsRepairorder5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsRepairorder5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsRepairorder5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsRepairorder5", string(data))
+}
+
+func (u DmsRepairorder5) MarshalJSON() ([]byte, error) {
+	if u.DmsRepairorder1 != nil {
+		return utils.MarshalJSON(u.DmsRepairorder1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsRepairorder5: all fields are null")
+}
+
+type DmsRepairorderMappedType string
+
+const (
+	DmsRepairorderMappedTypeMapOfAny               DmsRepairorderMappedType = "mapOfAny"
+	DmsRepairorderMappedTypeStr                    DmsRepairorderMappedType = "str"
+	DmsRepairorderMappedTypeNumber                 DmsRepairorderMappedType = "number"
+	DmsRepairorderMappedTypeBoolean                DmsRepairorderMappedType = "boolean"
+	DmsRepairorderMappedTypeArrayOfDmsRepairorder5 DmsRepairorderMappedType = "arrayOfDmsRepairorder5"
+)
+
+// DmsRepairorderMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DmsRepairorderMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfDmsRepairorder5 []DmsRepairorder5 `queryParam:"inline" union:"member"`
+
+	Type DmsRepairorderMappedType
+}
+
+func CreateDmsRepairorderMappedMapOfAny(mapOfAny map[string]any) DmsRepairorderMapped {
+	typ := DmsRepairorderMappedTypeMapOfAny
+
+	return DmsRepairorderMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDmsRepairorderMappedStr(str string) DmsRepairorderMapped {
+	typ := DmsRepairorderMappedTypeStr
+
+	return DmsRepairorderMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsRepairorderMappedNumber(number float64) DmsRepairorderMapped {
+	typ := DmsRepairorderMappedTypeNumber
+
+	return DmsRepairorderMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsRepairorderMappedBoolean(boolean bool) DmsRepairorderMapped {
+	typ := DmsRepairorderMappedTypeBoolean
+
+	return DmsRepairorderMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDmsRepairorderMappedArrayOfDmsRepairorder5(arrayOfDmsRepairorder5 []DmsRepairorder5) DmsRepairorderMapped {
+	typ := DmsRepairorderMappedTypeArrayOfDmsRepairorder5
+
+	return DmsRepairorderMapped{
+		ArrayOfDmsRepairorder5: arrayOfDmsRepairorder5,
+		Type:                   typ,
+	}
+}
+
+func (u *DmsRepairorderMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsRepairorderMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DmsRepairorderMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsRepairorderMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsRepairorderMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsRepairorderMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDmsRepairorder5 []DmsRepairorder5 = []DmsRepairorder5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDmsRepairorder5, "", true, nil); err == nil {
+		u.ArrayOfDmsRepairorder5 = arrayOfDmsRepairorder5
+		u.Type = DmsRepairorderMappedTypeArrayOfDmsRepairorder5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsRepairorderMapped", string(data))
+}
+
+func (u DmsRepairorderMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDmsRepairorder5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDmsRepairorder5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsRepairorderMapped: all fields are null")
+}
 
 type DmsRepairorderOdometerUnit string
 
@@ -195,7 +465,9 @@ type DmsRepairorder struct {
 	IsComeback  *bool               `json:"is_comeback,omitempty"`
 	Jobs        []DmsRepairorderJob `json:"jobs,omitempty"`
 	LaborAmount *float64            `json:"labor_amount,omitempty"`
-	Metadata    []DmsMetadata       `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *DmsRepairorderMapped `json:"mapped,omitempty"`
+	Metadata []DmsMetadata         `json:"metadata,omitempty"`
 	// Other charges: shop supplies, environmental, freight, lube
 	MiscAmount *float64 `json:"misc_amount,omitempty"`
 	Notes      *string  `json:"notes,omitempty"`
@@ -364,6 +636,13 @@ func (d *DmsRepairorder) GetLaborAmount() *float64 {
 		return nil
 	}
 	return d.LaborAmount
+}
+
+func (d *DmsRepairorder) GetMapped() *DmsRepairorderMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DmsRepairorder) GetMetadata() []DmsMetadata {

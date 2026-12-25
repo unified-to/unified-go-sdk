@@ -24,3 +24,4 @@ value := operations.GetTicketingCategoryQueryParamFieldsID
 | `GetTicketingCategoryQueryParamFieldsParentID`    | parent_id                                         |
 | `GetTicketingCategoryQueryParamFieldsMetadata`    | metadata                                          |
 | `GetTicketingCategoryQueryParamFieldsRaw`         | raw                                               |
+| `GetTicketingCategoryQueryParamFieldsMapped`      | mapped                                            |

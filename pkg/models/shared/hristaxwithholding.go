@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -114,6 +116,274 @@ func (e *JurisdictionType) IsExact() bool {
 	return false
 }
 
+type HrisTaxwithholding1 struct {
+}
+
+func (h HrisTaxwithholding1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisTaxwithholding1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hristaxwithholding1
+// #endregion class-body-hristaxwithholding1
+
+type HrisTaxwithholding5Type string
+
+const (
+	HrisTaxwithholding5TypeHrisTaxwithholding1 HrisTaxwithholding5Type = "HrisTaxwithholding_1"
+	HrisTaxwithholding5TypeStr                 HrisTaxwithholding5Type = "str"
+	HrisTaxwithholding5TypeNumber              HrisTaxwithholding5Type = "number"
+	HrisTaxwithholding5TypeBoolean             HrisTaxwithholding5Type = "boolean"
+)
+
+type HrisTaxwithholding5 struct {
+	HrisTaxwithholding1 *HrisTaxwithholding1 `queryParam:"inline" union:"member"`
+	Str                 *string              `queryParam:"inline" union:"member"`
+	Number              *float64             `queryParam:"inline" union:"member"`
+	Boolean             *bool                `queryParam:"inline" union:"member"`
+
+	Type HrisTaxwithholding5Type
+}
+
+func CreateHrisTaxwithholding5HrisTaxwithholding1(hrisTaxwithholding1 HrisTaxwithholding1) HrisTaxwithholding5 {
+	typ := HrisTaxwithholding5TypeHrisTaxwithholding1
+
+	return HrisTaxwithholding5{
+		HrisTaxwithholding1: &hrisTaxwithholding1,
+		Type:                typ,
+	}
+}
+
+func CreateHrisTaxwithholding5Str(str string) HrisTaxwithholding5 {
+	typ := HrisTaxwithholding5TypeStr
+
+	return HrisTaxwithholding5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisTaxwithholding5Number(number float64) HrisTaxwithholding5 {
+	typ := HrisTaxwithholding5TypeNumber
+
+	return HrisTaxwithholding5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisTaxwithholding5Boolean(boolean bool) HrisTaxwithholding5 {
+	typ := HrisTaxwithholding5TypeBoolean
+
+	return HrisTaxwithholding5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisTaxwithholding5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisTaxwithholding5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisTaxwithholding1 HrisTaxwithholding1 = HrisTaxwithholding1{}
+	if err := utils.UnmarshalJSON(data, &hrisTaxwithholding1, "", true, nil); err == nil {
+		u.HrisTaxwithholding1 = &hrisTaxwithholding1
+		u.Type = HrisTaxwithholding5TypeHrisTaxwithholding1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisTaxwithholding5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisTaxwithholding5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisTaxwithholding5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisTaxwithholding5", string(data))
+}
+
+func (u HrisTaxwithholding5) MarshalJSON() ([]byte, error) {
+	if u.HrisTaxwithholding1 != nil {
+		return utils.MarshalJSON(u.HrisTaxwithholding1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisTaxwithholding5: all fields are null")
+}
+
+type HrisTaxwithholdingMappedType string
+
+const (
+	HrisTaxwithholdingMappedTypeMapOfAny                   HrisTaxwithholdingMappedType = "mapOfAny"
+	HrisTaxwithholdingMappedTypeStr                        HrisTaxwithholdingMappedType = "str"
+	HrisTaxwithholdingMappedTypeNumber                     HrisTaxwithholdingMappedType = "number"
+	HrisTaxwithholdingMappedTypeBoolean                    HrisTaxwithholdingMappedType = "boolean"
+	HrisTaxwithholdingMappedTypeArrayOfHrisTaxwithholding5 HrisTaxwithholdingMappedType = "arrayOfHrisTaxwithholding5"
+)
+
+// HrisTaxwithholdingMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisTaxwithholdingMapped struct {
+	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
+	Str                        *string               `queryParam:"inline" union:"member"`
+	Number                     *float64              `queryParam:"inline" union:"member"`
+	Boolean                    *bool                 `queryParam:"inline" union:"member"`
+	ArrayOfHrisTaxwithholding5 []HrisTaxwithholding5 `queryParam:"inline" union:"member"`
+
+	Type HrisTaxwithholdingMappedType
+}
+
+func CreateHrisTaxwithholdingMappedMapOfAny(mapOfAny map[string]any) HrisTaxwithholdingMapped {
+	typ := HrisTaxwithholdingMappedTypeMapOfAny
+
+	return HrisTaxwithholdingMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisTaxwithholdingMappedStr(str string) HrisTaxwithholdingMapped {
+	typ := HrisTaxwithholdingMappedTypeStr
+
+	return HrisTaxwithholdingMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisTaxwithholdingMappedNumber(number float64) HrisTaxwithholdingMapped {
+	typ := HrisTaxwithholdingMappedTypeNumber
+
+	return HrisTaxwithholdingMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisTaxwithholdingMappedBoolean(boolean bool) HrisTaxwithholdingMapped {
+	typ := HrisTaxwithholdingMappedTypeBoolean
+
+	return HrisTaxwithholdingMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisTaxwithholdingMappedArrayOfHrisTaxwithholding5(arrayOfHrisTaxwithholding5 []HrisTaxwithholding5) HrisTaxwithholdingMapped {
+	typ := HrisTaxwithholdingMappedTypeArrayOfHrisTaxwithholding5
+
+	return HrisTaxwithholdingMapped{
+		ArrayOfHrisTaxwithholding5: arrayOfHrisTaxwithholding5,
+		Type:                       typ,
+	}
+}
+
+func (u *HrisTaxwithholdingMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisTaxwithholdingMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisTaxwithholdingMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisTaxwithholdingMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisTaxwithholdingMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisTaxwithholdingMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisTaxwithholding5 []HrisTaxwithholding5 = []HrisTaxwithholding5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisTaxwithholding5, "", true, nil); err == nil {
+		u.ArrayOfHrisTaxwithholding5 = arrayOfHrisTaxwithholding5
+		u.Type = HrisTaxwithholdingMappedTypeArrayOfHrisTaxwithholding5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisTaxwithholdingMapped", string(data))
+}
+
+func (u HrisTaxwithholdingMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisTaxwithholding5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisTaxwithholding5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisTaxwithholdingMapped: all fields are null")
+}
+
 // OverrideType - replaces the calculated withholding with a flat amount or percentage
 type OverrideType string
 
@@ -180,7 +450,9 @@ type HrisTaxwithholding struct {
 	// region/locality code within the country (eg. CA, NY, NY-NYC); empty for FEDERAL
 	Jurisdiction     *string           `json:"jurisdiction,omitempty"`
 	JurisdictionType *JurisdictionType `json:"jurisdiction_type,omitempty"`
-	Metadata         []HrisMetadata    `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisTaxwithholdingMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata            `json:"metadata,omitempty"`
 	// W-4 step 4b: deductions amount
 	OtherDeductionsAmount *float64 `json:"other_deductions_amount,omitempty"`
 	// W-4 step 4a: other income amount
@@ -326,6 +598,13 @@ func (h *HrisTaxwithholding) GetJurisdictionType() *JurisdictionType {
 		return nil
 	}
 	return h.JurisdictionType
+}
+
+func (h *HrisTaxwithholding) GetMapped() *HrisTaxwithholdingMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisTaxwithholding) GetMetadata() []HrisMetadata {

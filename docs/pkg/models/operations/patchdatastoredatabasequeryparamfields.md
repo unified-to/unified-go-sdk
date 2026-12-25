@@ -26,3 +26,4 @@ value := operations.PatchDatastoreDatabaseQueryParamFieldsID
 | `PatchDatastoreDatabaseQueryParamFieldsRegion`      | region                                              |
 | `PatchDatastoreDatabaseQueryParamFieldsMetadata`    | metadata                                            |
 | `PatchDatastoreDatabaseQueryParamFieldsRaw`         | raw                                                 |
+| `PatchDatastoreDatabaseQueryParamFieldsMapped`      | mapped                                              |

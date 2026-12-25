@@ -29,6 +29,7 @@ const (
 	GetHealthcareDocumentQueryParamFieldsAuthoredAt     GetHealthcareDocumentQueryParamFields = "authored_at"
 	GetHealthcareDocumentQueryParamFieldsMetadata       GetHealthcareDocumentQueryParamFields = "metadata"
 	GetHealthcareDocumentQueryParamFieldsRaw            GetHealthcareDocumentQueryParamFields = "raw"
+	GetHealthcareDocumentQueryParamFieldsMapped         GetHealthcareDocumentQueryParamFields = "mapped"
 	GetHealthcareDocumentQueryParamFieldsIsDraft        GetHealthcareDocumentQueryParamFields = "is_draft"
 	GetHealthcareDocumentQueryParamFieldsIsAiGenerated  GetHealthcareDocumentQueryParamFields = "is_ai_generated"
 	GetHealthcareDocumentQueryParamFieldsText           GetHealthcareDocumentQueryParamFields = "text"
@@ -58,6 +59,7 @@ func GetHealthcareDocumentQueryParamFieldsValues() []GetHealthcareDocumentQueryP
 		GetHealthcareDocumentQueryParamFieldsAuthoredAt,
 		GetHealthcareDocumentQueryParamFieldsMetadata,
 		GetHealthcareDocumentQueryParamFieldsRaw,
+		GetHealthcareDocumentQueryParamFieldsMapped,
 		GetHealthcareDocumentQueryParamFieldsIsDraft,
 		GetHealthcareDocumentQueryParamFieldsIsAiGenerated,
 		GetHealthcareDocumentQueryParamFieldsText,
@@ -102,6 +104,8 @@ func (e *GetHealthcareDocumentQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "is_draft":
 		fallthrough

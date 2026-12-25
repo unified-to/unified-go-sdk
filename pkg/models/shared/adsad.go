@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -188,6 +190,274 @@ func (e *EffectiveStatus) IsExact() bool {
 	return false
 }
 
+type AdsAd1 struct {
+}
+
+func (a AdsAd1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsAd1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adsad1
+// #endregion class-body-adsad1
+
+type AdsAd5Type string
+
+const (
+	AdsAd5TypeAdsAd1  AdsAd5Type = "AdsAd_1"
+	AdsAd5TypeStr     AdsAd5Type = "str"
+	AdsAd5TypeNumber  AdsAd5Type = "number"
+	AdsAd5TypeBoolean AdsAd5Type = "boolean"
+)
+
+type AdsAd5 struct {
+	AdsAd1  *AdsAd1  `queryParam:"inline" union:"member"`
+	Str     *string  `queryParam:"inline" union:"member"`
+	Number  *float64 `queryParam:"inline" union:"member"`
+	Boolean *bool    `queryParam:"inline" union:"member"`
+
+	Type AdsAd5Type
+}
+
+func CreateAdsAd5AdsAd1(adsAd1 AdsAd1) AdsAd5 {
+	typ := AdsAd5TypeAdsAd1
+
+	return AdsAd5{
+		AdsAd1: &adsAd1,
+		Type:   typ,
+	}
+}
+
+func CreateAdsAd5Str(str string) AdsAd5 {
+	typ := AdsAd5TypeStr
+
+	return AdsAd5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsAd5Number(number float64) AdsAd5 {
+	typ := AdsAd5TypeNumber
+
+	return AdsAd5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsAd5Boolean(boolean bool) AdsAd5 {
+	typ := AdsAd5TypeBoolean
+
+	return AdsAd5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsAd5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsAd5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsAd1 AdsAd1 = AdsAd1{}
+	if err := utils.UnmarshalJSON(data, &adsAd1, "", true, nil); err == nil {
+		u.AdsAd1 = &adsAd1
+		u.Type = AdsAd5TypeAdsAd1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsAd5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsAd5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsAd5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsAd5", string(data))
+}
+
+func (u AdsAd5) MarshalJSON() ([]byte, error) {
+	if u.AdsAd1 != nil {
+		return utils.MarshalJSON(u.AdsAd1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsAd5: all fields are null")
+}
+
+type AdsAdMappedType string
+
+const (
+	AdsAdMappedTypeMapOfAny      AdsAdMappedType = "mapOfAny"
+	AdsAdMappedTypeStr           AdsAdMappedType = "str"
+	AdsAdMappedTypeNumber        AdsAdMappedType = "number"
+	AdsAdMappedTypeBoolean       AdsAdMappedType = "boolean"
+	AdsAdMappedTypeArrayOfAdsAd5 AdsAdMappedType = "arrayOfAdsAd5"
+)
+
+// AdsAdMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsAdMapped struct {
+	MapOfAny      map[string]any `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAdsAd5 []AdsAd5       `queryParam:"inline" union:"member"`
+
+	Type AdsAdMappedType
+}
+
+func CreateAdsAdMappedMapOfAny(mapOfAny map[string]any) AdsAdMapped {
+	typ := AdsAdMappedTypeMapOfAny
+
+	return AdsAdMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsAdMappedStr(str string) AdsAdMapped {
+	typ := AdsAdMappedTypeStr
+
+	return AdsAdMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsAdMappedNumber(number float64) AdsAdMapped {
+	typ := AdsAdMappedTypeNumber
+
+	return AdsAdMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsAdMappedBoolean(boolean bool) AdsAdMapped {
+	typ := AdsAdMappedTypeBoolean
+
+	return AdsAdMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsAdMappedArrayOfAdsAd5(arrayOfAdsAd5 []AdsAd5) AdsAdMapped {
+	typ := AdsAdMappedTypeArrayOfAdsAd5
+
+	return AdsAdMapped{
+		ArrayOfAdsAd5: arrayOfAdsAd5,
+		Type:          typ,
+	}
+}
+
+func (u *AdsAdMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsAdMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsAdMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsAdMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsAdMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsAdMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsAd5 []AdsAd5 = []AdsAd5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsAd5, "", true, nil); err == nil {
+		u.ArrayOfAdsAd5 = arrayOfAdsAd5
+		u.Type = AdsAdMappedTypeArrayOfAdsAd5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsAdMapped", string(data))
+}
+
+func (u AdsAdMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsAd5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsAd5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsAdMapped: all fields are null")
+}
+
 type AdsAdStatus string
 
 const (
@@ -258,11 +528,13 @@ type AdsAd struct {
 	GroupID  *string `json:"group_id,omitempty"`
 	Headline *string `json:"headline,omitempty"`
 	// All headlines of a multi-headline ad (e.g. Google responsive search / display ads)
-	Headlines      []AdsAdText   `json:"headlines,omitempty"`
-	ID             *string       `json:"id,omitempty"`
-	LogoCreativeID *string       `json:"logo_creative_id,omitempty"`
-	LongHeadline   *string       `json:"long_headline,omitempty"`
-	Metadata       []AdsMetadata `json:"metadata,omitempty"`
+	Headlines      []AdsAdText `json:"headlines,omitempty"`
+	ID             *string     `json:"id,omitempty"`
+	LogoCreativeID *string     `json:"logo_creative_id,omitempty"`
+	LongHeadline   *string     `json:"long_headline,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AdsAdMapped  `json:"mapped,omitempty"`
+	Metadata []AdsMetadata `json:"metadata,omitempty"`
 	// The ad's name
 	Name           *string `json:"name,omitempty"`
 	OrganizationID *string `json:"organization_id,omitempty"`
@@ -447,6 +719,13 @@ func (a *AdsAd) GetLongHeadline() *string {
 		return nil
 	}
 	return a.LongHeadline
+}
+
+func (a *AdsAd) GetMapped() *AdsAdMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsAd) GetMetadata() []AdsMetadata {

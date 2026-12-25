@@ -60,10 +60,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("a529adea-4014-4395-9587-80172f6251d8"),
+            ID: unifiedgosdk.Pointer("fce08873-9fb5-43cd-881e-45fdb4a1029e"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-15T13:06:25.446Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-15T20:02:03.134Z"),
         },
         ConnectionID: "<id>",
     })
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -127,7 +139,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -180,10 +204,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("6463d39e-3d1d-4b96-b04b-38d3ad2ee2ef"),
+            ID: unifiedgosdk.Pointer("9e798cf9-6987-45f1-b338-83c95afc113b"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-21T07:45:43.159Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-21T14:13:53.279Z"),
         },
         ConnectionID: "<id>",
     })
@@ -191,7 +215,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -243,9 +279,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("553d5593-aa76-4985-bb80-36e322fbced9"),
+            ID: unifiedgosdk.Pointer("9a983a6a-7297-4103-ba48-9fcffb7b45c0"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-25T04:42:22.221Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-25T10:15:11.381Z"),
         },
         ConnectionID: "<id>",
     })
@@ -253,7 +289,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcComment != nil {
-        // handle response
+        switch res.UcComment.Mapped.Type {
+            case shared.UcCommentMappedTypeMapOfAny:
+                // res.UcComment.Mapped.MapOfAny is populated
+            case shared.UcCommentMappedTypeStr:
+                // res.UcComment.Mapped.Str is populated
+            case shared.UcCommentMappedTypeNumber:
+                // res.UcComment.Mapped.Number is populated
+            case shared.UcCommentMappedTypeBoolean:
+                // res.UcComment.Mapped.Boolean is populated
+            case shared.UcCommentMappedTypeArrayOfUcComment5:
+                // res.UcComment.Mapped.ArrayOfUcComment5 is populated
+        }
+
     }
 }
 ```
@@ -291,6 +339,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -308,7 +357,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -346,6 +407,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -363,7 +425,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -401,6 +475,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -418,7 +493,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -456,6 +543,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -473,7 +561,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcComment != nil {
-        // handle response
+        switch res.UcComment.Mapped.Type {
+            case shared.UcCommentMappedTypeMapOfAny:
+                // res.UcComment.Mapped.MapOfAny is populated
+            case shared.UcCommentMappedTypeStr:
+                // res.UcComment.Mapped.Str is populated
+            case shared.UcCommentMappedTypeNumber:
+                // res.UcComment.Mapped.Number is populated
+            case shared.UcCommentMappedTypeBoolean:
+                // res.UcComment.Mapped.Boolean is populated
+            case shared.UcCommentMappedTypeArrayOfUcComment5:
+                // res.UcComment.Mapped.ArrayOfUcComment5 is populated
+        }
+
     }
 }
 ```
@@ -743,10 +843,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("a505cbe5-c966-4ac5-b318-458f3efcb826"),
+            ID: unifiedgosdk.Pointer("da1f6d96-938a-4797-b738-74bf00ef4457"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-15T13:06:25.447Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-15T20:02:03.135Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -755,7 +855,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -812,7 +924,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -865,10 +989,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aee7cb4d-a930-4655-8f9b-ee64b276f60e"),
+            ID: unifiedgosdk.Pointer("c726dcb0-192b-4a24-9460-baefb1fe8173"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-21T07:45:43.160Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-21T14:13:53.280Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -877,7 +1001,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -929,9 +1065,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("09b29adf-a237-4598-857d-54ec3c4ca0bb"),
+            ID: unifiedgosdk.Pointer("a4ade282-f578-40ef-acb2-eb3775018f1d"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-25T04:42:22.222Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-25T10:15:11.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -940,7 +1076,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcComment != nil {
-        // handle response
+        switch res.UcComment.Mapped.Type {
+            case shared.UcCommentMappedTypeMapOfAny:
+                // res.UcComment.Mapped.MapOfAny is populated
+            case shared.UcCommentMappedTypeStr:
+                // res.UcComment.Mapped.Str is populated
+            case shared.UcCommentMappedTypeNumber:
+                // res.UcComment.Mapped.Number is populated
+            case shared.UcCommentMappedTypeBoolean:
+                // res.UcComment.Mapped.Boolean is populated
+            case shared.UcCommentMappedTypeArrayOfUcComment5:
+                // res.UcComment.Mapped.ArrayOfUcComment5 is populated
+        }
+
     }
 }
 ```
@@ -1214,10 +1362,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("a505cbe5-c966-4ac5-b318-458f3efcb826"),
+            ID: unifiedgosdk.Pointer("da1f6d96-938a-4797-b738-74bf00ef4457"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-15T13:06:25.447Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-15T20:02:03.135Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1226,7 +1374,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -1283,7 +1443,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -1336,10 +1508,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aee7cb4d-a930-4655-8f9b-ee64b276f60e"),
+            ID: unifiedgosdk.Pointer("c726dcb0-192b-4a24-9460-baefb1fe8173"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-21T07:45:43.160Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-21T14:13:53.280Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1348,7 +1520,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -1400,9 +1584,9 @@ func main() {
         UcComment: shared.UcComment{
             Content: unifiedgosdk.Pointer("Aestivus odit ducimus nulla talis."),
             CreatedAt: unifiedgosdk.Pointer("2023-04-02T23:42:31.571Z"),
-            ID: unifiedgosdk.Pointer("09b29adf-a237-4598-857d-54ec3c4ca0bb"),
+            ID: unifiedgosdk.Pointer("a4ade282-f578-40ef-acb2-eb3775018f1d"),
             Metadata: []shared.UcMetadata{},
-            UpdatedAt: unifiedgosdk.Pointer("2024-02-25T04:42:22.222Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-02-25T10:15:11.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1411,7 +1595,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcComment != nil {
-        // handle response
+        switch res.UcComment.Mapped.Type {
+            case shared.UcCommentMappedTypeMapOfAny:
+                // res.UcComment.Mapped.MapOfAny is populated
+            case shared.UcCommentMappedTypeStr:
+                // res.UcComment.Mapped.Str is populated
+            case shared.UcCommentMappedTypeNumber:
+                // res.UcComment.Mapped.Number is populated
+            case shared.UcCommentMappedTypeBoolean:
+                // res.UcComment.Mapped.Boolean is populated
+            case shared.UcCommentMappedTypeArrayOfUcComment5:
+                // res.UcComment.Mapped.ArrayOfUcComment5 is populated
+        }
+
     }
 }
 ```

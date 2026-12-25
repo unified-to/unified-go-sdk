@@ -37,4 +37,5 @@ value := operations.PatchCommerceLocationQueryParamFieldsID
 | `PatchCommerceLocationQueryParamFieldsMedia`          | media                                                 |
 | `PatchCommerceLocationQueryParamFieldsMetadata`       | metadata                                              |
 | `PatchCommerceLocationQueryParamFieldsRaw`            | raw                                                   |
+| `PatchCommerceLocationQueryParamFieldsMapped`         | mapped                                                |
 | `PatchCommerceLocationQueryParamFieldsCategories`     | categories                                            |

@@ -35,3 +35,4 @@ value := operations.ListComputeTemplatesQueryParamFieldsID
 | `ListComputeTemplatesQueryParamFieldsLastUsedAt`   | last_used_at                                       |
 | `ListComputeTemplatesQueryParamFieldsMetadata`     | metadata                                           |
 | `ListComputeTemplatesQueryParamFieldsRaw`          | raw                                                |
+| `ListComputeTemplatesQueryParamFieldsMapped`       | mapped                                             |

@@ -3,17 +3,289 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type CalendarBusy1 struct {
+}
+
+func (c CalendarBusy1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CalendarBusy1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-calendarbusy1
+// #endregion class-body-calendarbusy1
+
+type CalendarBusy5Type string
+
+const (
+	CalendarBusy5TypeCalendarBusy1 CalendarBusy5Type = "CalendarBusy_1"
+	CalendarBusy5TypeStr           CalendarBusy5Type = "str"
+	CalendarBusy5TypeNumber        CalendarBusy5Type = "number"
+	CalendarBusy5TypeBoolean       CalendarBusy5Type = "boolean"
+)
+
+type CalendarBusy5 struct {
+	CalendarBusy1 *CalendarBusy1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type CalendarBusy5Type
+}
+
+func CreateCalendarBusy5CalendarBusy1(calendarBusy1 CalendarBusy1) CalendarBusy5 {
+	typ := CalendarBusy5TypeCalendarBusy1
+
+	return CalendarBusy5{
+		CalendarBusy1: &calendarBusy1,
+		Type:          typ,
+	}
+}
+
+func CreateCalendarBusy5Str(str string) CalendarBusy5 {
+	typ := CalendarBusy5TypeStr
+
+	return CalendarBusy5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarBusy5Number(number float64) CalendarBusy5 {
+	typ := CalendarBusy5TypeNumber
+
+	return CalendarBusy5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarBusy5Boolean(boolean bool) CalendarBusy5 {
+	typ := CalendarBusy5TypeBoolean
+
+	return CalendarBusy5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CalendarBusy5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarBusy5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var calendarBusy1 CalendarBusy1 = CalendarBusy1{}
+	if err := utils.UnmarshalJSON(data, &calendarBusy1, "", true, nil); err == nil {
+		u.CalendarBusy1 = &calendarBusy1
+		u.Type = CalendarBusy5TypeCalendarBusy1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarBusy5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarBusy5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarBusy5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarBusy5", string(data))
+}
+
+func (u CalendarBusy5) MarshalJSON() ([]byte, error) {
+	if u.CalendarBusy1 != nil {
+		return utils.MarshalJSON(u.CalendarBusy1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarBusy5: all fields are null")
+}
+
+type CalendarBusyMappedType string
+
+const (
+	CalendarBusyMappedTypeMapOfAny             CalendarBusyMappedType = "mapOfAny"
+	CalendarBusyMappedTypeStr                  CalendarBusyMappedType = "str"
+	CalendarBusyMappedTypeNumber               CalendarBusyMappedType = "number"
+	CalendarBusyMappedTypeBoolean              CalendarBusyMappedType = "boolean"
+	CalendarBusyMappedTypeArrayOfCalendarBusy5 CalendarBusyMappedType = "arrayOfCalendarBusy5"
+)
+
+// CalendarBusyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CalendarBusyMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfCalendarBusy5 []CalendarBusy5 `queryParam:"inline" union:"member"`
+
+	Type CalendarBusyMappedType
+}
+
+func CreateCalendarBusyMappedMapOfAny(mapOfAny map[string]any) CalendarBusyMapped {
+	typ := CalendarBusyMappedTypeMapOfAny
+
+	return CalendarBusyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCalendarBusyMappedStr(str string) CalendarBusyMapped {
+	typ := CalendarBusyMappedTypeStr
+
+	return CalendarBusyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarBusyMappedNumber(number float64) CalendarBusyMapped {
+	typ := CalendarBusyMappedTypeNumber
+
+	return CalendarBusyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarBusyMappedBoolean(boolean bool) CalendarBusyMapped {
+	typ := CalendarBusyMappedTypeBoolean
+
+	return CalendarBusyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCalendarBusyMappedArrayOfCalendarBusy5(arrayOfCalendarBusy5 []CalendarBusy5) CalendarBusyMapped {
+	typ := CalendarBusyMappedTypeArrayOfCalendarBusy5
+
+	return CalendarBusyMapped{
+		ArrayOfCalendarBusy5: arrayOfCalendarBusy5,
+		Type:                 typ,
+	}
+}
+
+func (u *CalendarBusyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarBusyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CalendarBusyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarBusyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarBusyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarBusyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCalendarBusy5 []CalendarBusy5 = []CalendarBusy5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCalendarBusy5, "", true, nil); err == nil {
+		u.ArrayOfCalendarBusy5 = arrayOfCalendarBusy5
+		u.Type = CalendarBusyMappedTypeArrayOfCalendarBusy5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarBusyMapped", string(data))
+}
+
+func (u CalendarBusyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCalendarBusy5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCalendarBusy5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarBusyMapped: all fields are null")
+}
+
 type CalendarBusy struct {
 	Description *string `json:"description,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt    time.Time          `json:"end_at"`
-	ID       *string            `json:"id,omitempty"`
-	Metadata []CalendarMetadata `json:"metadata,omitempty"`
-	Raw      map[string]any     `json:"raw,omitempty"`
+	EndAt time.Time `json:"end_at"`
+	ID    *string   `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CalendarBusyMapped `json:"mapped,omitempty"`
+	Metadata []CalendarMetadata  `json:"metadata,omitempty"`
+	Raw      map[string]any      `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt  time.Time `json:"start_at"`
 	Timezone *string   `json:"timezone,omitempty"`
@@ -49,6 +321,13 @@ func (c *CalendarBusy) GetID() *string {
 		return nil
 	}
 	return c.ID
+}
+
+func (c *CalendarBusy) GetMapped() *CalendarBusyMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CalendarBusy) GetMetadata() []CalendarMetadata {

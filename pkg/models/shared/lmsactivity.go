@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type LmsActivity1 struct {
+}
+
+func (l LmsActivity1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LmsActivity1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-lmsactivity1
+// #endregion class-body-lmsactivity1
+
+type LmsActivity5Type string
+
+const (
+	LmsActivity5TypeLmsActivity1 LmsActivity5Type = "LmsActivity_1"
+	LmsActivity5TypeStr          LmsActivity5Type = "str"
+	LmsActivity5TypeNumber       LmsActivity5Type = "number"
+	LmsActivity5TypeBoolean      LmsActivity5Type = "boolean"
+)
+
+type LmsActivity5 struct {
+	LmsActivity1 *LmsActivity1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type LmsActivity5Type
+}
+
+func CreateLmsActivity5LmsActivity1(lmsActivity1 LmsActivity1) LmsActivity5 {
+	typ := LmsActivity5TypeLmsActivity1
+
+	return LmsActivity5{
+		LmsActivity1: &lmsActivity1,
+		Type:         typ,
+	}
+}
+
+func CreateLmsActivity5Str(str string) LmsActivity5 {
+	typ := LmsActivity5TypeStr
+
+	return LmsActivity5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsActivity5Number(number float64) LmsActivity5 {
+	typ := LmsActivity5TypeNumber
+
+	return LmsActivity5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsActivity5Boolean(boolean bool) LmsActivity5 {
+	typ := LmsActivity5TypeBoolean
+
+	return LmsActivity5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *LmsActivity5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsActivity5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var lmsActivity1 LmsActivity1 = LmsActivity1{}
+	if err := utils.UnmarshalJSON(data, &lmsActivity1, "", true, nil); err == nil {
+		u.LmsActivity1 = &lmsActivity1
+		u.Type = LmsActivity5TypeLmsActivity1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsActivity5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsActivity5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsActivity5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsActivity5", string(data))
+}
+
+func (u LmsActivity5) MarshalJSON() ([]byte, error) {
+	if u.LmsActivity1 != nil {
+		return utils.MarshalJSON(u.LmsActivity1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsActivity5: all fields are null")
+}
+
+type LmsActivityMappedType string
+
+const (
+	LmsActivityMappedTypeMapOfAny            LmsActivityMappedType = "mapOfAny"
+	LmsActivityMappedTypeStr                 LmsActivityMappedType = "str"
+	LmsActivityMappedTypeNumber              LmsActivityMappedType = "number"
+	LmsActivityMappedTypeBoolean             LmsActivityMappedType = "boolean"
+	LmsActivityMappedTypeArrayOfLmsActivity5 LmsActivityMappedType = "arrayOfLmsActivity5"
+)
+
+// LmsActivityMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type LmsActivityMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfLmsActivity5 []LmsActivity5 `queryParam:"inline" union:"member"`
+
+	Type LmsActivityMappedType
+}
+
+func CreateLmsActivityMappedMapOfAny(mapOfAny map[string]any) LmsActivityMapped {
+	typ := LmsActivityMappedTypeMapOfAny
+
+	return LmsActivityMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateLmsActivityMappedStr(str string) LmsActivityMapped {
+	typ := LmsActivityMappedTypeStr
+
+	return LmsActivityMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsActivityMappedNumber(number float64) LmsActivityMapped {
+	typ := LmsActivityMappedTypeNumber
+
+	return LmsActivityMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsActivityMappedBoolean(boolean bool) LmsActivityMapped {
+	typ := LmsActivityMappedTypeBoolean
+
+	return LmsActivityMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateLmsActivityMappedArrayOfLmsActivity5(arrayOfLmsActivity5 []LmsActivity5) LmsActivityMapped {
+	typ := LmsActivityMappedTypeArrayOfLmsActivity5
+
+	return LmsActivityMapped{
+		ArrayOfLmsActivity5: arrayOfLmsActivity5,
+		Type:                typ,
+	}
+}
+
+func (u *LmsActivityMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsActivityMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = LmsActivityMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsActivityMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsActivityMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsActivityMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfLmsActivity5 []LmsActivity5 = []LmsActivity5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfLmsActivity5, "", true, nil); err == nil {
+		u.ArrayOfLmsActivity5 = arrayOfLmsActivity5
+		u.Type = LmsActivityMappedTypeArrayOfLmsActivity5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsActivityMapped", string(data))
+}
+
+func (u LmsActivityMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfLmsActivity5 != nil {
+		return utils.MarshalJSON(u.ArrayOfLmsActivity5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsActivityMapped: all fields are null")
+}
 
 type LmsActivity struct {
 	AssignedGrade *string `json:"assigned_grade,omitempty"`
@@ -15,13 +285,15 @@ type LmsActivity struct {
 	// For providers that track at course level (e.g., Learnupon enrollments) (reference to Course)
 	CourseID *string `json:"course_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt          *time.Time     `json:"created_at,omitempty"`
-	DurationMinutes    *float64       `json:"duration_minutes,omitempty"`
-	ID                 *string        `json:"id,omitempty"`
-	IsCompleted        *bool          `json:"is_completed,omitempty"`
-	Metadata           []LmsMetadata  `json:"metadata,omitempty"`
-	ProgressPercentage *float64       `json:"progress_percentage,omitempty"`
-	Raw                map[string]any `json:"raw,omitempty"`
+	CreatedAt       *time.Time `json:"created_at,omitempty"`
+	DurationMinutes *float64   `json:"duration_minutes,omitempty"`
+	ID              *string    `json:"id,omitempty"`
+	IsCompleted     *bool      `json:"is_completed,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped             *LmsActivityMapped `json:"mapped,omitempty"`
+	Metadata           []LmsMetadata      `json:"metadata,omitempty"`
+	ProgressPercentage *float64           `json:"progress_percentage,omitempty"`
+	Raw                map[string]any     `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartedAt *time.Time `json:"started_at,omitempty"`
 	// (reference to LmsStudent)
@@ -95,6 +367,13 @@ func (l *LmsActivity) GetIsCompleted() *bool {
 		return nil
 	}
 	return l.IsCompleted
+}
+
+func (l *LmsActivity) GetMapped() *LmsActivityMapped {
+	if l == nil {
+		return nil
+	}
+	return l.Mapped
 }
 
 func (l *LmsActivity) GetMetadata() []LmsMetadata {

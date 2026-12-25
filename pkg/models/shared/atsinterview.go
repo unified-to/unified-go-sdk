@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AtsInterview1 struct {
+}
+
+func (a AtsInterview1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsInterview1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atsinterview1
+// #endregion class-body-atsinterview1
+
+type AtsInterview5Type string
+
+const (
+	AtsInterview5TypeAtsInterview1 AtsInterview5Type = "AtsInterview_1"
+	AtsInterview5TypeStr           AtsInterview5Type = "str"
+	AtsInterview5TypeNumber        AtsInterview5Type = "number"
+	AtsInterview5TypeBoolean       AtsInterview5Type = "boolean"
+)
+
+type AtsInterview5 struct {
+	AtsInterview1 *AtsInterview1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type AtsInterview5Type
+}
+
+func CreateAtsInterview5AtsInterview1(atsInterview1 AtsInterview1) AtsInterview5 {
+	typ := AtsInterview5TypeAtsInterview1
+
+	return AtsInterview5{
+		AtsInterview1: &atsInterview1,
+		Type:          typ,
+	}
+}
+
+func CreateAtsInterview5Str(str string) AtsInterview5 {
+	typ := AtsInterview5TypeStr
+
+	return AtsInterview5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsInterview5Number(number float64) AtsInterview5 {
+	typ := AtsInterview5TypeNumber
+
+	return AtsInterview5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsInterview5Boolean(boolean bool) AtsInterview5 {
+	typ := AtsInterview5TypeBoolean
+
+	return AtsInterview5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsInterview5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsInterview5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsInterview1 AtsInterview1 = AtsInterview1{}
+	if err := utils.UnmarshalJSON(data, &atsInterview1, "", true, nil); err == nil {
+		u.AtsInterview1 = &atsInterview1
+		u.Type = AtsInterview5TypeAtsInterview1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsInterview5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsInterview5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsInterview5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsInterview5", string(data))
+}
+
+func (u AtsInterview5) MarshalJSON() ([]byte, error) {
+	if u.AtsInterview1 != nil {
+		return utils.MarshalJSON(u.AtsInterview1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsInterview5: all fields are null")
+}
+
+type AtsInterviewMappedType string
+
+const (
+	AtsInterviewMappedTypeMapOfAny             AtsInterviewMappedType = "mapOfAny"
+	AtsInterviewMappedTypeStr                  AtsInterviewMappedType = "str"
+	AtsInterviewMappedTypeNumber               AtsInterviewMappedType = "number"
+	AtsInterviewMappedTypeBoolean              AtsInterviewMappedType = "boolean"
+	AtsInterviewMappedTypeArrayOfAtsInterview5 AtsInterviewMappedType = "arrayOfAtsInterview5"
+)
+
+// AtsInterviewMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsInterviewMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfAtsInterview5 []AtsInterview5 `queryParam:"inline" union:"member"`
+
+	Type AtsInterviewMappedType
+}
+
+func CreateAtsInterviewMappedMapOfAny(mapOfAny map[string]any) AtsInterviewMapped {
+	typ := AtsInterviewMappedTypeMapOfAny
+
+	return AtsInterviewMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsInterviewMappedStr(str string) AtsInterviewMapped {
+	typ := AtsInterviewMappedTypeStr
+
+	return AtsInterviewMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsInterviewMappedNumber(number float64) AtsInterviewMapped {
+	typ := AtsInterviewMappedTypeNumber
+
+	return AtsInterviewMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsInterviewMappedBoolean(boolean bool) AtsInterviewMapped {
+	typ := AtsInterviewMappedTypeBoolean
+
+	return AtsInterviewMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsInterviewMappedArrayOfAtsInterview5(arrayOfAtsInterview5 []AtsInterview5) AtsInterviewMapped {
+	typ := AtsInterviewMappedTypeArrayOfAtsInterview5
+
+	return AtsInterviewMapped{
+		ArrayOfAtsInterview5: arrayOfAtsInterview5,
+		Type:                 typ,
+	}
+}
+
+func (u *AtsInterviewMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsInterviewMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsInterviewMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsInterviewMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsInterviewMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsInterviewMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsInterview5 []AtsInterview5 = []AtsInterview5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsInterview5, "", true, nil); err == nil {
+		u.ArrayOfAtsInterview5 = arrayOfAtsInterview5
+		u.Type = AtsInterviewMappedTypeArrayOfAtsInterview5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsInterviewMapped", string(data))
+}
+
+func (u AtsInterviewMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsInterview5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsInterview5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsInterviewMapped: all fields are null")
+}
 
 type AtsInterviewStatus string
 
@@ -55,6 +325,8 @@ type AtsInterview struct {
 	ID                *string `json:"id,omitempty"`
 	JobID             *string `json:"job_id,omitempty"`
 	Location          *string `json:"location,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *AtsInterviewMapped `json:"mapped,omitempty"`
 	// the URL of the virtual/video meeting (eg. Zoom, Google Meet, Microsoft Teams)
 	MeetingURL *string        `json:"meeting_url,omitempty"`
 	Metadata   []AtsMetadata  `json:"metadata,omitempty"`
@@ -132,6 +404,13 @@ func (a *AtsInterview) GetLocation() *string {
 		return nil
 	}
 	return a.Location
+}
+
+func (a *AtsInterview) GetMapped() *AtsInterviewMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsInterview) GetMeetingURL() *string {

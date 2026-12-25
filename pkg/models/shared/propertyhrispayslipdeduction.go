@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -162,6 +164,274 @@ func (e *PropertyHrisPayslipDeductionGarnishmentType) IsExact() bool {
 	return false
 }
 
+type PropertyHrisPayslipDeduction1 struct {
+}
+
+func (p PropertyHrisPayslipDeduction1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyHrisPayslipDeduction1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyhrispayslipdeduction1
+// #endregion class-body-propertyhrispayslipdeduction1
+
+type PropertyHrisPayslipDeduction5Type string
+
+const (
+	PropertyHrisPayslipDeduction5TypePropertyHrisPayslipDeduction1 PropertyHrisPayslipDeduction5Type = "property_HrisPayslip_deduction_1"
+	PropertyHrisPayslipDeduction5TypeStr                           PropertyHrisPayslipDeduction5Type = "str"
+	PropertyHrisPayslipDeduction5TypeNumber                        PropertyHrisPayslipDeduction5Type = "number"
+	PropertyHrisPayslipDeduction5TypeBoolean                       PropertyHrisPayslipDeduction5Type = "boolean"
+)
+
+type PropertyHrisPayslipDeduction5 struct {
+	PropertyHrisPayslipDeduction1 *PropertyHrisPayslipDeduction1 `queryParam:"inline" union:"member"`
+	Str                           *string                        `queryParam:"inline" union:"member"`
+	Number                        *float64                       `queryParam:"inline" union:"member"`
+	Boolean                       *bool                          `queryParam:"inline" union:"member"`
+
+	Type PropertyHrisPayslipDeduction5Type
+}
+
+func CreatePropertyHrisPayslipDeduction5PropertyHrisPayslipDeduction1(propertyHrisPayslipDeduction1 PropertyHrisPayslipDeduction1) PropertyHrisPayslipDeduction5 {
+	typ := PropertyHrisPayslipDeduction5TypePropertyHrisPayslipDeduction1
+
+	return PropertyHrisPayslipDeduction5{
+		PropertyHrisPayslipDeduction1: &propertyHrisPayslipDeduction1,
+		Type:                          typ,
+	}
+}
+
+func CreatePropertyHrisPayslipDeduction5Str(str string) PropertyHrisPayslipDeduction5 {
+	typ := PropertyHrisPayslipDeduction5TypeStr
+
+	return PropertyHrisPayslipDeduction5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyHrisPayslipDeduction5Number(number float64) PropertyHrisPayslipDeduction5 {
+	typ := PropertyHrisPayslipDeduction5TypeNumber
+
+	return PropertyHrisPayslipDeduction5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyHrisPayslipDeduction5Boolean(boolean bool) PropertyHrisPayslipDeduction5 {
+	typ := PropertyHrisPayslipDeduction5TypeBoolean
+
+	return PropertyHrisPayslipDeduction5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyHrisPayslipDeduction5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyHrisPayslipDeduction5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyHrisPayslipDeduction1 PropertyHrisPayslipDeduction1 = PropertyHrisPayslipDeduction1{}
+	if err := utils.UnmarshalJSON(data, &propertyHrisPayslipDeduction1, "", true, nil); err == nil {
+		u.PropertyHrisPayslipDeduction1 = &propertyHrisPayslipDeduction1
+		u.Type = PropertyHrisPayslipDeduction5TypePropertyHrisPayslipDeduction1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyHrisPayslipDeduction5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyHrisPayslipDeduction5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyHrisPayslipDeduction5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyHrisPayslipDeduction5", string(data))
+}
+
+func (u PropertyHrisPayslipDeduction5) MarshalJSON() ([]byte, error) {
+	if u.PropertyHrisPayslipDeduction1 != nil {
+		return utils.MarshalJSON(u.PropertyHrisPayslipDeduction1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyHrisPayslipDeduction5: all fields are null")
+}
+
+type PropertyHrisPayslipDeductionMappedType string
+
+const (
+	PropertyHrisPayslipDeductionMappedTypeMapOfAny                             PropertyHrisPayslipDeductionMappedType = "mapOfAny"
+	PropertyHrisPayslipDeductionMappedTypeStr                                  PropertyHrisPayslipDeductionMappedType = "str"
+	PropertyHrisPayslipDeductionMappedTypeNumber                               PropertyHrisPayslipDeductionMappedType = "number"
+	PropertyHrisPayslipDeductionMappedTypeBoolean                              PropertyHrisPayslipDeductionMappedType = "boolean"
+	PropertyHrisPayslipDeductionMappedTypeArrayOfPropertyHrisPayslipDeduction5 PropertyHrisPayslipDeductionMappedType = "arrayOfPropertyHrisPayslipDeduction5"
+)
+
+// PropertyHrisPayslipDeductionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyHrisPayslipDeductionMapped struct {
+	MapOfAny                             map[string]any                  `queryParam:"inline" union:"member"`
+	Str                                  *string                         `queryParam:"inline" union:"member"`
+	Number                               *float64                        `queryParam:"inline" union:"member"`
+	Boolean                              *bool                           `queryParam:"inline" union:"member"`
+	ArrayOfPropertyHrisPayslipDeduction5 []PropertyHrisPayslipDeduction5 `queryParam:"inline" union:"member"`
+
+	Type PropertyHrisPayslipDeductionMappedType
+}
+
+func CreatePropertyHrisPayslipDeductionMappedMapOfAny(mapOfAny map[string]any) PropertyHrisPayslipDeductionMapped {
+	typ := PropertyHrisPayslipDeductionMappedTypeMapOfAny
+
+	return PropertyHrisPayslipDeductionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyHrisPayslipDeductionMappedStr(str string) PropertyHrisPayslipDeductionMapped {
+	typ := PropertyHrisPayslipDeductionMappedTypeStr
+
+	return PropertyHrisPayslipDeductionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyHrisPayslipDeductionMappedNumber(number float64) PropertyHrisPayslipDeductionMapped {
+	typ := PropertyHrisPayslipDeductionMappedTypeNumber
+
+	return PropertyHrisPayslipDeductionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyHrisPayslipDeductionMappedBoolean(boolean bool) PropertyHrisPayslipDeductionMapped {
+	typ := PropertyHrisPayslipDeductionMappedTypeBoolean
+
+	return PropertyHrisPayslipDeductionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyHrisPayslipDeductionMappedArrayOfPropertyHrisPayslipDeduction5(arrayOfPropertyHrisPayslipDeduction5 []PropertyHrisPayslipDeduction5) PropertyHrisPayslipDeductionMapped {
+	typ := PropertyHrisPayslipDeductionMappedTypeArrayOfPropertyHrisPayslipDeduction5
+
+	return PropertyHrisPayslipDeductionMapped{
+		ArrayOfPropertyHrisPayslipDeduction5: arrayOfPropertyHrisPayslipDeduction5,
+		Type:                                 typ,
+	}
+}
+
+func (u *PropertyHrisPayslipDeductionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyHrisPayslipDeductionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyHrisPayslipDeductionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyHrisPayslipDeductionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyHrisPayslipDeductionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyHrisPayslipDeductionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyHrisPayslipDeduction5 []PropertyHrisPayslipDeduction5 = []PropertyHrisPayslipDeduction5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyHrisPayslipDeduction5, "", true, nil); err == nil {
+		u.ArrayOfPropertyHrisPayslipDeduction5 = arrayOfPropertyHrisPayslipDeduction5
+		u.Type = PropertyHrisPayslipDeductionMappedTypeArrayOfPropertyHrisPayslipDeduction5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyHrisPayslipDeductionMapped", string(data))
+}
+
+func (u PropertyHrisPayslipDeductionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyHrisPayslipDeduction5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyHrisPayslipDeduction5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyHrisPayslipDeductionMapped: all fields are null")
+}
+
 type PropertyHrisPayslipDeductionType string
 
 const (
@@ -216,6 +486,8 @@ type PropertyHrisPayslipDeduction struct {
 	IsActive        *bool                                        `json:"is_active,omitempty"`
 	// the payroll system's identifier for the retirement-plan loan this deduction repays
 	LoanIdentifier *string `json:"loan_identifier,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyHrisPayslipDeductionMapped `json:"mapped,omitempty"`
 	// annual maximum employee amount (always money)
 	MaxAmount *float64       `json:"max_amount,omitempty"`
 	Metadata  []HrisMetadata `json:"metadata,omitempty"`
@@ -332,6 +604,13 @@ func (p *PropertyHrisPayslipDeduction) GetLoanIdentifier() *string {
 		return nil
 	}
 	return p.LoanIdentifier
+}
+
+func (p *PropertyHrisPayslipDeduction) GetMapped() *PropertyHrisPayslipDeductionMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyHrisPayslipDeduction) GetMaxAmount() *float64 {

@@ -43,3 +43,4 @@ value := operations.PatchQmsInspectionQueryParamFieldsID
 | `PatchQmsInspectionQueryParamFieldsURL`               | url                                                   |
 | `PatchQmsInspectionQueryParamFieldsMetadata`          | metadata                                              |
 | `PatchQmsInspectionQueryParamFieldsRaw`               | raw                                                   |
+| `PatchQmsInspectionQueryParamFieldsMapped`            | mapped                                                |

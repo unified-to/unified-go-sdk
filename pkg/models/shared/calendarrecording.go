@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CalendarRecording1 struct {
+}
+
+func (c CalendarRecording1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CalendarRecording1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-calendarrecording1
+// #endregion class-body-calendarrecording1
+
+type CalendarRecording5Type string
+
+const (
+	CalendarRecording5TypeCalendarRecording1 CalendarRecording5Type = "CalendarRecording_1"
+	CalendarRecording5TypeStr                CalendarRecording5Type = "str"
+	CalendarRecording5TypeNumber             CalendarRecording5Type = "number"
+	CalendarRecording5TypeBoolean            CalendarRecording5Type = "boolean"
+)
+
+type CalendarRecording5 struct {
+	CalendarRecording1 *CalendarRecording1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type CalendarRecording5Type
+}
+
+func CreateCalendarRecording5CalendarRecording1(calendarRecording1 CalendarRecording1) CalendarRecording5 {
+	typ := CalendarRecording5TypeCalendarRecording1
+
+	return CalendarRecording5{
+		CalendarRecording1: &calendarRecording1,
+		Type:               typ,
+	}
+}
+
+func CreateCalendarRecording5Str(str string) CalendarRecording5 {
+	typ := CalendarRecording5TypeStr
+
+	return CalendarRecording5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarRecording5Number(number float64) CalendarRecording5 {
+	typ := CalendarRecording5TypeNumber
+
+	return CalendarRecording5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarRecording5Boolean(boolean bool) CalendarRecording5 {
+	typ := CalendarRecording5TypeBoolean
+
+	return CalendarRecording5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CalendarRecording5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarRecording5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var calendarRecording1 CalendarRecording1 = CalendarRecording1{}
+	if err := utils.UnmarshalJSON(data, &calendarRecording1, "", true, nil); err == nil {
+		u.CalendarRecording1 = &calendarRecording1
+		u.Type = CalendarRecording5TypeCalendarRecording1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarRecording5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarRecording5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarRecording5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarRecording5", string(data))
+}
+
+func (u CalendarRecording5) MarshalJSON() ([]byte, error) {
+	if u.CalendarRecording1 != nil {
+		return utils.MarshalJSON(u.CalendarRecording1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarRecording5: all fields are null")
+}
+
+type CalendarRecordingMappedType string
+
+const (
+	CalendarRecordingMappedTypeMapOfAny                  CalendarRecordingMappedType = "mapOfAny"
+	CalendarRecordingMappedTypeStr                       CalendarRecordingMappedType = "str"
+	CalendarRecordingMappedTypeNumber                    CalendarRecordingMappedType = "number"
+	CalendarRecordingMappedTypeBoolean                   CalendarRecordingMappedType = "boolean"
+	CalendarRecordingMappedTypeArrayOfCalendarRecording5 CalendarRecordingMappedType = "arrayOfCalendarRecording5"
+)
+
+// CalendarRecordingMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CalendarRecordingMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfCalendarRecording5 []CalendarRecording5 `queryParam:"inline" union:"member"`
+
+	Type CalendarRecordingMappedType
+}
+
+func CreateCalendarRecordingMappedMapOfAny(mapOfAny map[string]any) CalendarRecordingMapped {
+	typ := CalendarRecordingMappedTypeMapOfAny
+
+	return CalendarRecordingMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCalendarRecordingMappedStr(str string) CalendarRecordingMapped {
+	typ := CalendarRecordingMappedTypeStr
+
+	return CalendarRecordingMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarRecordingMappedNumber(number float64) CalendarRecordingMapped {
+	typ := CalendarRecordingMappedTypeNumber
+
+	return CalendarRecordingMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarRecordingMappedBoolean(boolean bool) CalendarRecordingMapped {
+	typ := CalendarRecordingMappedTypeBoolean
+
+	return CalendarRecordingMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCalendarRecordingMappedArrayOfCalendarRecording5(arrayOfCalendarRecording5 []CalendarRecording5) CalendarRecordingMapped {
+	typ := CalendarRecordingMappedTypeArrayOfCalendarRecording5
+
+	return CalendarRecordingMapped{
+		ArrayOfCalendarRecording5: arrayOfCalendarRecording5,
+		Type:                      typ,
+	}
+}
+
+func (u *CalendarRecordingMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarRecordingMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CalendarRecordingMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarRecordingMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarRecordingMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarRecordingMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCalendarRecording5 []CalendarRecording5 = []CalendarRecording5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCalendarRecording5, "", true, nil); err == nil {
+		u.ArrayOfCalendarRecording5 = arrayOfCalendarRecording5
+		u.Type = CalendarRecordingMappedTypeArrayOfCalendarRecording5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarRecordingMapped", string(data))
+}
+
+func (u CalendarRecordingMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCalendarRecording5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCalendarRecording5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarRecordingMapped: all fields are null")
+}
 
 type CalendarRecording struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -15,11 +285,13 @@ type CalendarRecording struct {
 	// (reference to CalendarEvent)
 	EventID *string `json:"event_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	ExpiresAt *time.Time               `json:"expires_at,omitempty"`
-	ID        *string                  `json:"id,omitempty"`
-	Media     []CalendarRecordingMedia `json:"media,omitempty"`
-	Metadata  []CalendarMetadata       `json:"metadata,omitempty"`
-	Raw       map[string]any           `json:"raw,omitempty"`
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CalendarRecordingMapped `json:"mapped,omitempty"`
+	Media    []CalendarRecordingMedia `json:"media,omitempty"`
+	Metadata []CalendarMetadata       `json:"metadata,omitempty"`
+	Raw      map[string]any           `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time `json:"start_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -71,6 +343,13 @@ func (c *CalendarRecording) GetID() *string {
 		return nil
 	}
 	return c.ID
+}
+
+func (c *CalendarRecording) GetMapped() *CalendarRecordingMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CalendarRecording) GetMedia() []CalendarRecordingMedia {

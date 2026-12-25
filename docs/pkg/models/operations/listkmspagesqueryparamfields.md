@@ -29,4 +29,5 @@ value := operations.ListKmsPagesQueryParamFieldsID
 | `ListKmsPagesQueryParamFieldsHasChildren` | has_children                              |
 | `ListKmsPagesQueryParamFieldsWebURL`      | web_url                                   |
 | `ListKmsPagesQueryParamFieldsRaw`         | raw                                       |
+| `ListKmsPagesQueryParamFieldsMapped`      | mapped                                    |
 | `ListKmsPagesQueryParamFieldsContent`     | content                                   |

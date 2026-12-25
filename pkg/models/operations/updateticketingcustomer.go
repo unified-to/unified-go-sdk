@@ -21,6 +21,7 @@ const (
 	UpdateTicketingCustomerQueryParamFieldsTags             UpdateTicketingCustomerQueryParamFields = "tags"
 	UpdateTicketingCustomerQueryParamFieldsMetadata         UpdateTicketingCustomerQueryParamFields = "metadata"
 	UpdateTicketingCustomerQueryParamFieldsRaw              UpdateTicketingCustomerQueryParamFields = "raw"
+	UpdateTicketingCustomerQueryParamFieldsMapped           UpdateTicketingCustomerQueryParamFields = "mapped"
 	UpdateTicketingCustomerQueryParamFieldsUnifiedPersonIds UpdateTicketingCustomerQueryParamFields = "__unified_person_ids"
 )
 
@@ -40,6 +41,7 @@ func UpdateTicketingCustomerQueryParamFieldsValues() []UpdateTicketingCustomerQu
 		UpdateTicketingCustomerQueryParamFieldsTags,
 		UpdateTicketingCustomerQueryParamFieldsMetadata,
 		UpdateTicketingCustomerQueryParamFieldsRaw,
+		UpdateTicketingCustomerQueryParamFieldsMapped,
 		UpdateTicketingCustomerQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -66,6 +68,8 @@ func (e *UpdateTicketingCustomerQueryParamFields) UnmarshalJSON(data []byte) err
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = UpdateTicketingCustomerQueryParamFields(v)

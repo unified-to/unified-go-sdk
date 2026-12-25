@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyCharge1 struct {
+}
+
+func (p PropertyCharge1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyCharge1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertycharge1
+// #endregion class-body-propertycharge1
+
+type PropertyCharge5Type string
+
+const (
+	PropertyCharge5TypePropertyCharge1 PropertyCharge5Type = "PropertyCharge_1"
+	PropertyCharge5TypeStr             PropertyCharge5Type = "str"
+	PropertyCharge5TypeNumber          PropertyCharge5Type = "number"
+	PropertyCharge5TypeBoolean         PropertyCharge5Type = "boolean"
+)
+
+type PropertyCharge5 struct {
+	PropertyCharge1 *PropertyCharge1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type PropertyCharge5Type
+}
+
+func CreatePropertyCharge5PropertyCharge1(propertyCharge1 PropertyCharge1) PropertyCharge5 {
+	typ := PropertyCharge5TypePropertyCharge1
+
+	return PropertyCharge5{
+		PropertyCharge1: &propertyCharge1,
+		Type:            typ,
+	}
+}
+
+func CreatePropertyCharge5Str(str string) PropertyCharge5 {
+	typ := PropertyCharge5TypeStr
+
+	return PropertyCharge5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyCharge5Number(number float64) PropertyCharge5 {
+	typ := PropertyCharge5TypeNumber
+
+	return PropertyCharge5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyCharge5Boolean(boolean bool) PropertyCharge5 {
+	typ := PropertyCharge5TypeBoolean
+
+	return PropertyCharge5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyCharge5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyCharge5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyCharge1 PropertyCharge1 = PropertyCharge1{}
+	if err := utils.UnmarshalJSON(data, &propertyCharge1, "", true, nil); err == nil {
+		u.PropertyCharge1 = &propertyCharge1
+		u.Type = PropertyCharge5TypePropertyCharge1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyCharge5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyCharge5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyCharge5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyCharge5", string(data))
+}
+
+func (u PropertyCharge5) MarshalJSON() ([]byte, error) {
+	if u.PropertyCharge1 != nil {
+		return utils.MarshalJSON(u.PropertyCharge1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyCharge5: all fields are null")
+}
+
+type PropertyChargeMappedType string
+
+const (
+	PropertyChargeMappedTypeMapOfAny               PropertyChargeMappedType = "mapOfAny"
+	PropertyChargeMappedTypeStr                    PropertyChargeMappedType = "str"
+	PropertyChargeMappedTypeNumber                 PropertyChargeMappedType = "number"
+	PropertyChargeMappedTypeBoolean                PropertyChargeMappedType = "boolean"
+	PropertyChargeMappedTypeArrayOfPropertyCharge5 PropertyChargeMappedType = "arrayOfPropertyCharge5"
+)
+
+// PropertyChargeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyChargeMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfPropertyCharge5 []PropertyCharge5 `queryParam:"inline" union:"member"`
+
+	Type PropertyChargeMappedType
+}
+
+func CreatePropertyChargeMappedMapOfAny(mapOfAny map[string]any) PropertyChargeMapped {
+	typ := PropertyChargeMappedTypeMapOfAny
+
+	return PropertyChargeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyChargeMappedStr(str string) PropertyChargeMapped {
+	typ := PropertyChargeMappedTypeStr
+
+	return PropertyChargeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyChargeMappedNumber(number float64) PropertyChargeMapped {
+	typ := PropertyChargeMappedTypeNumber
+
+	return PropertyChargeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyChargeMappedBoolean(boolean bool) PropertyChargeMapped {
+	typ := PropertyChargeMappedTypeBoolean
+
+	return PropertyChargeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyChargeMappedArrayOfPropertyCharge5(arrayOfPropertyCharge5 []PropertyCharge5) PropertyChargeMapped {
+	typ := PropertyChargeMappedTypeArrayOfPropertyCharge5
+
+	return PropertyChargeMapped{
+		ArrayOfPropertyCharge5: arrayOfPropertyCharge5,
+		Type:                   typ,
+	}
+}
+
+func (u *PropertyChargeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyChargeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyChargeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyChargeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyChargeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyChargeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyCharge5 []PropertyCharge5 = []PropertyCharge5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyCharge5, "", true, nil); err == nil {
+		u.ArrayOfPropertyCharge5 = arrayOfPropertyCharge5
+		u.Type = PropertyChargeMappedTypeArrayOfPropertyCharge5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyChargeMapped", string(data))
+}
+
+func (u PropertyChargeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyCharge5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyCharge5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyChargeMapped: all fields are null")
+}
 
 // PropertyChargeType - the normalized charge type
 type PropertyChargeType string
@@ -67,6 +337,8 @@ type PropertyCharge struct {
 	IsRecurring *bool `json:"is_recurring,omitempty"`
 	// pointer to the Property Lease
 	LeaseID *string `json:"lease_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyChargeMapped `json:"mapped,omitempty"`
 	// custom field values
 	Metadata []PropertyMetadata `json:"metadata,omitempty"`
 	// the charge code or name, eg. Rent or Pet fee
@@ -159,6 +431,13 @@ func (p *PropertyCharge) GetLeaseID() *string {
 		return nil
 	}
 	return p.LeaseID
+}
+
+func (p *PropertyCharge) GetMapped() *PropertyChargeMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyCharge) GetMetadata() []PropertyMetadata {

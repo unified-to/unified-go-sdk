@@ -48,6 +48,7 @@ const (
 	PatchAccountingSalesorderQueryParamFieldsPaidAmount          PatchAccountingSalesorderQueryParamFields = "paid_amount"
 	PatchAccountingSalesorderQueryParamFieldsBalanceAmount       PatchAccountingSalesorderQueryParamFields = "balance_amount"
 	PatchAccountingSalesorderQueryParamFieldsRaw                 PatchAccountingSalesorderQueryParamFields = "raw"
+	PatchAccountingSalesorderQueryParamFieldsMapped              PatchAccountingSalesorderQueryParamFields = "mapped"
 )
 
 func (e PatchAccountingSalesorderQueryParamFields) ToPointer() *PatchAccountingSalesorderQueryParamFields {
@@ -93,6 +94,7 @@ func PatchAccountingSalesorderQueryParamFieldsValues() []PatchAccountingSalesord
 		PatchAccountingSalesorderQueryParamFieldsPaidAmount,
 		PatchAccountingSalesorderQueryParamFieldsBalanceAmount,
 		PatchAccountingSalesorderQueryParamFieldsRaw,
+		PatchAccountingSalesorderQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAccountingSalesorderQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -172,6 +174,8 @@ func (e *PatchAccountingSalesorderQueryParamFields) UnmarshalJSON(data []byte) e
 	case "balance_amount":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAccountingSalesorderQueryParamFields(v)
 		return nil
 	default:

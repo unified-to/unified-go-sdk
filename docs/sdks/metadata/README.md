@@ -42,7 +42,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("6698e366-d968-4f16-8e3a-c0a2085aec71"),
+            ID: unifiedgosdk.Pointer("dfe0428b-2374-45f2-a8b3-3d7963fcdff7"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -52,7 +52,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T18:27:12.874Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-07T10:55:28.491Z"),
         },
         ConnectionID: "<id>",
     })
@@ -60,7 +60,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MetadataMetadata != nil {
-        // handle response
+        switch res.MetadataMetadata.Mapped.Type {
+            case shared.MetadataMetadataMappedTypeMapOfAny:
+                // res.MetadataMetadata.Mapped.MapOfAny is populated
+            case shared.MetadataMetadataMappedTypeStr:
+                // res.MetadataMetadata.Mapped.Str is populated
+            case shared.MetadataMetadataMappedTypeNumber:
+                // res.MetadataMetadata.Mapped.Number is populated
+            case shared.MetadataMetadataMappedTypeBoolean:
+                // res.MetadataMetadata.Mapped.Boolean is populated
+            case shared.MetadataMetadataMappedTypeArrayOfMetadataMetadata5:
+                // res.MetadataMetadata.Mapped.ArrayOfMetadataMetadata5 is populated
+        }
+
     }
 }
 ```
@@ -98,6 +110,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -115,7 +128,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MetadataMetadata != nil {
-        // handle response
+        switch res.MetadataMetadata.Mapped.Type {
+            case shared.MetadataMetadataMappedTypeMapOfAny:
+                // res.MetadataMetadata.Mapped.MapOfAny is populated
+            case shared.MetadataMetadataMappedTypeStr:
+                // res.MetadataMetadata.Mapped.Str is populated
+            case shared.MetadataMetadataMappedTypeNumber:
+                // res.MetadataMetadata.Mapped.Number is populated
+            case shared.MetadataMetadataMappedTypeBoolean:
+                // res.MetadataMetadata.Mapped.Boolean is populated
+            case shared.MetadataMetadataMappedTypeArrayOfMetadataMetadata5:
+                // res.MetadataMetadata.Mapped.ArrayOfMetadataMetadata5 is populated
+        }
+
     }
 }
 ```
@@ -276,7 +301,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("ed4f4cb2-ed20-4591-b6e3-a62c9da19e30"),
+            ID: unifiedgosdk.Pointer("3c8f93cd-ef46-4b88-9743-a650e2624839"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -286,7 +311,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T18:27:12.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-07T10:55:28.493Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -295,7 +320,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MetadataMetadata != nil {
-        // handle response
+        switch res.MetadataMetadata.Mapped.Type {
+            case shared.MetadataMetadataMappedTypeMapOfAny:
+                // res.MetadataMetadata.Mapped.MapOfAny is populated
+            case shared.MetadataMetadataMappedTypeStr:
+                // res.MetadataMetadata.Mapped.Str is populated
+            case shared.MetadataMetadataMappedTypeNumber:
+                // res.MetadataMetadata.Mapped.Number is populated
+            case shared.MetadataMetadataMappedTypeBoolean:
+                // res.MetadataMetadata.Mapped.Boolean is populated
+            case shared.MetadataMetadataMappedTypeArrayOfMetadataMetadata5:
+                // res.MetadataMetadata.Mapped.ArrayOfMetadataMetadata5 is populated
+        }
+
     }
 }
 ```
@@ -403,7 +440,7 @@ func main() {
         MetadataMetadata: shared.MetadataMetadata{
             CreatedAt: types.MustNewTimeFromString("2021-03-25T03:02:17.656Z"),
             Format: shared.MetadataMetadataFormatPrice.ToPointer(),
-            ID: unifiedgosdk.Pointer("ed4f4cb2-ed20-4591-b6e3-a62c9da19e30"),
+            ID: unifiedgosdk.Pointer("3c8f93cd-ef46-4b88-9743-a650e2624839"),
             IsRequired: unifiedgosdk.Pointer(false),
             Name: "tollo",
             ObjectType: "property_listing",
@@ -413,7 +450,7 @@ func main() {
             Options: []string{},
             OriginalFormat: unifiedgosdk.Pointer("deputo"),
             Slug: unifiedgosdk.Pointer("acidus"),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-06T18:27:12.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-07T10:55:28.493Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -422,7 +459,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MetadataMetadata != nil {
-        // handle response
+        switch res.MetadataMetadata.Mapped.Type {
+            case shared.MetadataMetadataMappedTypeMapOfAny:
+                // res.MetadataMetadata.Mapped.MapOfAny is populated
+            case shared.MetadataMetadataMappedTypeStr:
+                // res.MetadataMetadata.Mapped.Str is populated
+            case shared.MetadataMetadataMappedTypeNumber:
+                // res.MetadataMetadata.Mapped.Number is populated
+            case shared.MetadataMetadataMappedTypeBoolean:
+                // res.MetadataMetadata.Mapped.Boolean is populated
+            case shared.MetadataMetadataMappedTypeArrayOfMetadataMetadata5:
+                // res.MetadataMetadata.Mapped.ArrayOfMetadataMetadata5 is populated
+        }
+
     }
 }
 ```

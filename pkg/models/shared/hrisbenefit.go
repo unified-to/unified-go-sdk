@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -161,6 +163,274 @@ func (e *HrisBenefitFrequency) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type HrisBenefit1 struct {
+}
+
+func (h HrisBenefit1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisBenefit1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisbenefit1
+// #endregion class-body-hrisbenefit1
+
+type HrisBenefit5Type string
+
+const (
+	HrisBenefit5TypeHrisBenefit1 HrisBenefit5Type = "HrisBenefit_1"
+	HrisBenefit5TypeStr          HrisBenefit5Type = "str"
+	HrisBenefit5TypeNumber       HrisBenefit5Type = "number"
+	HrisBenefit5TypeBoolean      HrisBenefit5Type = "boolean"
+)
+
+type HrisBenefit5 struct {
+	HrisBenefit1 *HrisBenefit1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type HrisBenefit5Type
+}
+
+func CreateHrisBenefit5HrisBenefit1(hrisBenefit1 HrisBenefit1) HrisBenefit5 {
+	typ := HrisBenefit5TypeHrisBenefit1
+
+	return HrisBenefit5{
+		HrisBenefit1: &hrisBenefit1,
+		Type:         typ,
+	}
+}
+
+func CreateHrisBenefit5Str(str string) HrisBenefit5 {
+	typ := HrisBenefit5TypeStr
+
+	return HrisBenefit5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisBenefit5Number(number float64) HrisBenefit5 {
+	typ := HrisBenefit5TypeNumber
+
+	return HrisBenefit5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisBenefit5Boolean(boolean bool) HrisBenefit5 {
+	typ := HrisBenefit5TypeBoolean
+
+	return HrisBenefit5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisBenefit5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisBenefit5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisBenefit1 HrisBenefit1 = HrisBenefit1{}
+	if err := utils.UnmarshalJSON(data, &hrisBenefit1, "", true, nil); err == nil {
+		u.HrisBenefit1 = &hrisBenefit1
+		u.Type = HrisBenefit5TypeHrisBenefit1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisBenefit5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisBenefit5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisBenefit5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisBenefit5", string(data))
+}
+
+func (u HrisBenefit5) MarshalJSON() ([]byte, error) {
+	if u.HrisBenefit1 != nil {
+		return utils.MarshalJSON(u.HrisBenefit1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisBenefit5: all fields are null")
+}
+
+type HrisBenefitMappedType string
+
+const (
+	HrisBenefitMappedTypeMapOfAny            HrisBenefitMappedType = "mapOfAny"
+	HrisBenefitMappedTypeStr                 HrisBenefitMappedType = "str"
+	HrisBenefitMappedTypeNumber              HrisBenefitMappedType = "number"
+	HrisBenefitMappedTypeBoolean             HrisBenefitMappedType = "boolean"
+	HrisBenefitMappedTypeArrayOfHrisBenefit5 HrisBenefitMappedType = "arrayOfHrisBenefit5"
+)
+
+// HrisBenefitMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisBenefitMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfHrisBenefit5 []HrisBenefit5 `queryParam:"inline" union:"member"`
+
+	Type HrisBenefitMappedType
+}
+
+func CreateHrisBenefitMappedMapOfAny(mapOfAny map[string]any) HrisBenefitMapped {
+	typ := HrisBenefitMappedTypeMapOfAny
+
+	return HrisBenefitMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisBenefitMappedStr(str string) HrisBenefitMapped {
+	typ := HrisBenefitMappedTypeStr
+
+	return HrisBenefitMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisBenefitMappedNumber(number float64) HrisBenefitMapped {
+	typ := HrisBenefitMappedTypeNumber
+
+	return HrisBenefitMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisBenefitMappedBoolean(boolean bool) HrisBenefitMapped {
+	typ := HrisBenefitMappedTypeBoolean
+
+	return HrisBenefitMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisBenefitMappedArrayOfHrisBenefit5(arrayOfHrisBenefit5 []HrisBenefit5) HrisBenefitMapped {
+	typ := HrisBenefitMappedTypeArrayOfHrisBenefit5
+
+	return HrisBenefitMapped{
+		ArrayOfHrisBenefit5: arrayOfHrisBenefit5,
+		Type:                typ,
+	}
+}
+
+func (u *HrisBenefitMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisBenefitMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisBenefitMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisBenefitMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisBenefitMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisBenefitMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisBenefit5 []HrisBenefit5 = []HrisBenefit5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisBenefit5, "", true, nil); err == nil {
+		u.ArrayOfHrisBenefit5 = arrayOfHrisBenefit5
+		u.Type = HrisBenefitMappedTypeArrayOfHrisBenefit5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisBenefitMapped", string(data))
+}
+
+func (u HrisBenefitMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisBenefit5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisBenefit5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisBenefitMapped: all fields are null")
 }
 
 // RetirementPlanType - the retirement plan this benefit belongs to (for RETIREMENT* types)
@@ -344,7 +614,9 @@ type HrisBenefit struct {
 	Frequency *HrisBenefitFrequency `json:"frequency,omitempty"`
 	ID        *string               `json:"id,omitempty"`
 	IsActive  *bool                 `json:"is_active,omitempty"`
-	Metadata  []HrisMetadata        `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisBenefitMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata     `json:"metadata,omitempty"`
 	// e.g. "401(k) Plan"
 	Name *string        `json:"name,omitempty"`
 	Raw  map[string]any `json:"raw,omitempty"`
@@ -457,6 +729,13 @@ func (h *HrisBenefit) GetIsActive() *bool {
 		return nil
 	}
 	return h.IsActive
+}
+
+func (h *HrisBenefit) GetMapped() *HrisBenefitMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisBenefit) GetMetadata() []HrisMetadata {

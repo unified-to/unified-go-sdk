@@ -35,3 +35,4 @@ value := operations.GetHealthcareMedicationQueryParamFieldsID
 | `GetHealthcareMedicationQueryParamFieldsDoseUnit`       | dose_unit                                               |
 | `GetHealthcareMedicationQueryParamFieldsMetadata`       | metadata                                                |
 | `GetHealthcareMedicationQueryParamFieldsRaw`            | raw                                                     |
+| `GetHealthcareMedicationQueryParamFieldsMapped`         | mapped                                                  |

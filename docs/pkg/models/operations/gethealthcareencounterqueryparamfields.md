@@ -30,3 +30,4 @@ value := operations.GetHealthcareEncounterQueryParamFieldsID
 | `GetHealthcareEncounterQueryParamFieldsEndAt`           | end_at                                                  |
 | `GetHealthcareEncounterQueryParamFieldsMetadata`        | metadata                                                |
 | `GetHealthcareEncounterQueryParamFieldsRaw`             | raw                                                     |
+| `GetHealthcareEncounterQueryParamFieldsMapped`          | mapped                                                  |

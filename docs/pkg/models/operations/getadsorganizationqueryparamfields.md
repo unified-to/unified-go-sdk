@@ -27,3 +27,4 @@ value := operations.GetAdsOrganizationQueryParamFieldsID
 | `GetAdsOrganizationQueryParamFieldsManagers`      | managers                                          |
 | `GetAdsOrganizationQueryParamFieldsMetadata`      | metadata                                          |
 | `GetAdsOrganizationQueryParamFieldsRaw`           | raw                                               |
+| `GetAdsOrganizationQueryParamFieldsMapped`        | mapped                                            |

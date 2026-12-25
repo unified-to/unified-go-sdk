@@ -49,3 +49,4 @@ value := operations.GetAccountingProjectQueryParamFieldsID
 | `GetAccountingProjectQueryParamFieldsOrganizationID`       | organization_id                                            |
 | `GetAccountingProjectQueryParamFieldsMetadata`             | metadata                                                   |
 | `GetAccountingProjectQueryParamFieldsRaw`                  | raw                                                        |
+| `GetAccountingProjectQueryParamFieldsMapped`               | mapped                                                     |

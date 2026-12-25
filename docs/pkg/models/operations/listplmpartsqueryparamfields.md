@@ -37,3 +37,4 @@ value := operations.ListPlmPartsQueryParamFieldsID
 | `ListPlmPartsQueryParamFieldsURL`              | url                                            |
 | `ListPlmPartsQueryParamFieldsMetadata`         | metadata                                       |
 | `ListPlmPartsQueryParamFieldsRaw`              | raw                                            |
+| `ListPlmPartsQueryParamFieldsMapped`           | mapped                                         |

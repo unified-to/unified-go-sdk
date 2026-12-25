@@ -28,4 +28,5 @@ value := operations.ListSigningDocumentsQueryParamFieldsID
 | `ListSigningDocumentsQueryParamFieldsDownloadURL` | download_url                                      |
 | `ListSigningDocumentsQueryParamFieldsCreatorID`   | creator_id                                        |
 | `ListSigningDocumentsQueryParamFieldsRaw`         | raw                                               |
+| `ListSigningDocumentsQueryParamFieldsMapped`      | mapped                                            |
 | `ListSigningDocumentsQueryParamFieldsMetadata`    | metadata                                          |

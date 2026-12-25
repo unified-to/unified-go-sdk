@@ -27,3 +27,4 @@ value := operations.UpdateLmsClassQueryParamFieldsID
 | `UpdateLmsClassQueryParamFieldsStudents`    | students                                    |
 | `UpdateLmsClassQueryParamFieldsMetadata`    | metadata                                    |
 | `UpdateLmsClassQueryParamFieldsRaw`         | raw                                         |
+| `UpdateLmsClassQueryParamFieldsMapped`      | mapped                                      |

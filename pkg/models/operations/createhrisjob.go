@@ -29,6 +29,7 @@ const (
 	CreateHrisJobQueryParamFieldsMetadata       CreateHrisJobQueryParamFields = "metadata"
 	CreateHrisJobQueryParamFieldsJobLevel       CreateHrisJobQueryParamFields = "job_level"
 	CreateHrisJobQueryParamFieldsRaw            CreateHrisJobQueryParamFields = "raw"
+	CreateHrisJobQueryParamFieldsMapped         CreateHrisJobQueryParamFields = "mapped"
 )
 
 func (e CreateHrisJobQueryParamFields) ToPointer() *CreateHrisJobQueryParamFields {
@@ -55,6 +56,7 @@ func CreateHrisJobQueryParamFieldsValues() []CreateHrisJobQueryParamFields {
 		CreateHrisJobQueryParamFieldsMetadata,
 		CreateHrisJobQueryParamFieldsJobLevel,
 		CreateHrisJobQueryParamFieldsRaw,
+		CreateHrisJobQueryParamFieldsMapped,
 	}
 }
 func (e *CreateHrisJobQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *CreateHrisJobQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "job_level":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateHrisJobQueryParamFields(v)
 		return nil
 	default:

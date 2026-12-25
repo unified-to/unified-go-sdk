@@ -26,3 +26,4 @@ value := operations.ListPerformanceFeedbacksQueryParamFieldsID
 | `ListPerformanceFeedbacksQueryParamFieldsIsVisible`    | is_visible                                             |
 | `ListPerformanceFeedbacksQueryParamFieldsMetadata`     | metadata                                               |
 | `ListPerformanceFeedbacksQueryParamFieldsRaw`          | raw                                                    |
+| `ListPerformanceFeedbacksQueryParamFieldsMapped`       | mapped                                                 |

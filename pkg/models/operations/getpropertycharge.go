@@ -30,6 +30,7 @@ const (
 	GetPropertyChargeQueryParamFieldsIsRecurring   GetPropertyChargeQueryParamFields = "is_recurring"
 	GetPropertyChargeQueryParamFieldsMetadata      GetPropertyChargeQueryParamFields = "metadata"
 	GetPropertyChargeQueryParamFieldsRaw           GetPropertyChargeQueryParamFields = "raw"
+	GetPropertyChargeQueryParamFieldsMapped        GetPropertyChargeQueryParamFields = "mapped"
 )
 
 func (e GetPropertyChargeQueryParamFields) ToPointer() *GetPropertyChargeQueryParamFields {
@@ -57,6 +58,7 @@ func GetPropertyChargeQueryParamFieldsValues() []GetPropertyChargeQueryParamFiel
 		GetPropertyChargeQueryParamFieldsIsRecurring,
 		GetPropertyChargeQueryParamFieldsMetadata,
 		GetPropertyChargeQueryParamFieldsRaw,
+		GetPropertyChargeQueryParamFieldsMapped,
 	}
 }
 func (e *GetPropertyChargeQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -100,6 +102,8 @@ func (e *GetPropertyChargeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPropertyChargeQueryParamFields(v)
 		return nil
 	default:

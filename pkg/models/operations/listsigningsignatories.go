@@ -24,6 +24,7 @@ const (
 	ListSigningSignatoriesQueryParamFieldsSignedAt      ListSigningSignatoriesQueryParamFields = "signed_at"
 	ListSigningSignatoriesQueryParamFieldsDeclineReason ListSigningSignatoriesQueryParamFields = "decline_reason"
 	ListSigningSignatoriesQueryParamFieldsRaw           ListSigningSignatoriesQueryParamFields = "raw"
+	ListSigningSignatoriesQueryParamFieldsMapped        ListSigningSignatoriesQueryParamFields = "mapped"
 	ListSigningSignatoriesQueryParamFieldsMetadata      ListSigningSignatoriesQueryParamFields = "metadata"
 )
 
@@ -46,6 +47,7 @@ func ListSigningSignatoriesQueryParamFieldsValues() []ListSigningSignatoriesQuer
 		ListSigningSignatoriesQueryParamFieldsSignedAt,
 		ListSigningSignatoriesQueryParamFieldsDeclineReason,
 		ListSigningSignatoriesQueryParamFieldsRaw,
+		ListSigningSignatoriesQueryParamFieldsMapped,
 		ListSigningSignatoriesQueryParamFieldsMetadata,
 	}
 }
@@ -78,6 +80,8 @@ func (e *ListSigningSignatoriesQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "decline_reason":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "metadata":
 		*e = ListSigningSignatoriesQueryParamFields(v)

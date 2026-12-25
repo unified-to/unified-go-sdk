@@ -28,3 +28,4 @@ value := operations.UpdateAtsDocumentQueryParamFieldsID
 | `UpdateAtsDocumentQueryParamFieldsUserID`        | user_id                                          |
 | `UpdateAtsDocumentQueryParamFieldsMetadata`      | metadata                                         |
 | `UpdateAtsDocumentQueryParamFieldsRaw`           | raw                                              |
+| `UpdateAtsDocumentQueryParamFieldsMapped`        | mapped                                           |

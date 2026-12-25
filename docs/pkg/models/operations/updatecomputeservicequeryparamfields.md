@@ -38,3 +38,4 @@ value := operations.UpdateComputeServiceQueryParamFieldsID
 | `UpdateComputeServiceQueryParamFieldsEnv`               | env                                                     |
 | `UpdateComputeServiceQueryParamFieldsMetadata`          | metadata                                                |
 | `UpdateComputeServiceQueryParamFieldsRaw`               | raw                                                     |
+| `UpdateComputeServiceQueryParamFieldsMapped`            | mapped                                                  |

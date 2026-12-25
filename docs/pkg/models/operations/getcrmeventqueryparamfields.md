@@ -34,3 +34,4 @@ value := operations.GetCrmEventQueryParamFieldsID
 | `GetCrmEventQueryParamFieldsUserID`         | user_id                                     |
 | `GetCrmEventQueryParamFieldsMetadata`       | metadata                                    |
 | `GetCrmEventQueryParamFieldsRaw`            | raw                                         |
+| `GetCrmEventQueryParamFieldsMapped`         | mapped                                      |

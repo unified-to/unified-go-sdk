@@ -21,6 +21,7 @@ const (
 	ListGenaiModelsQueryParamFieldsHasQuestions   ListGenaiModelsQueryParamFields = "has_questions"
 	ListGenaiModelsQueryParamFieldsHasVision      ListGenaiModelsQueryParamFields = "has_vision"
 	ListGenaiModelsQueryParamFieldsRaw            ListGenaiModelsQueryParamFields = "raw"
+	ListGenaiModelsQueryParamFieldsMapped         ListGenaiModelsQueryParamFields = "mapped"
 )
 
 func (e ListGenaiModelsQueryParamFields) ToPointer() *ListGenaiModelsQueryParamFields {
@@ -39,6 +40,7 @@ func ListGenaiModelsQueryParamFieldsValues() []ListGenaiModelsQueryParamFields {
 		ListGenaiModelsQueryParamFieldsHasQuestions,
 		ListGenaiModelsQueryParamFieldsHasVision,
 		ListGenaiModelsQueryParamFieldsRaw,
+		ListGenaiModelsQueryParamFieldsMapped,
 	}
 }
 func (e *ListGenaiModelsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *ListGenaiModelsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "has_vision":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListGenaiModelsQueryParamFields(v)
 		return nil
 	default:

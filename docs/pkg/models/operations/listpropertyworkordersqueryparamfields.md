@@ -36,3 +36,4 @@ value := operations.ListPropertyWorkordersQueryParamFieldsID
 | `ListPropertyWorkordersQueryParamFieldsCostAmount`       | cost_amount                                              |
 | `ListPropertyWorkordersQueryParamFieldsMetadata`         | metadata                                                 |
 | `ListPropertyWorkordersQueryParamFieldsRaw`              | raw                                                      |
+| `ListPropertyWorkordersQueryParamFieldsMapped`           | mapped                                                   |

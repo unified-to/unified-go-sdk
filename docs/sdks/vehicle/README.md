@@ -46,7 +46,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeLpg.ToPointer(),
-            ID: unifiedgosdk.Pointer("a5402ab6-05dd-4d5f-a92a-bcd1a7605203"),
+            ID: unifiedgosdk.Pointer("1b5b8872-e143-45a2-9080-a0eafc37a620"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/ltdtOU/497/577",
             },
@@ -78,7 +78,7 @@ func main() {
             StockNumber: unifiedgosdk.Pointer("N12500"),
             Transmission: unifiedgosdk.Pointer("Automatic"),
             Type: shared.DmsVehicleTypeTruck.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-21T05:17:55.206Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-21T12:58:10.711Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             VinDecoded: &shared.PropertyDmsVehicleVinDecoded{
                 BodyStyle: unifiedgosdk.Pointer("Pickup"),
@@ -98,7 +98,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehicle != nil {
-        // handle response
+        switch res.DmsVehicle.Mapped.Type {
+            case shared.DmsVehicleMappedTypeMapOfAny:
+                // res.DmsVehicle.Mapped.MapOfAny is populated
+            case shared.DmsVehicleMappedTypeStr:
+                // res.DmsVehicle.Mapped.Str is populated
+            case shared.DmsVehicleMappedTypeNumber:
+                // res.DmsVehicle.Mapped.Number is populated
+            case shared.DmsVehicleMappedTypeBoolean:
+                // res.DmsVehicle.Mapped.Boolean is populated
+            case shared.DmsVehicleMappedTypeArrayOfDmsVehicle5:
+                // res.DmsVehicle.Mapped.ArrayOfDmsVehicle5 is populated
+        }
+
     }
 }
 ```
@@ -136,6 +148,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -153,7 +166,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehicle != nil {
-        // handle response
+        switch res.DmsVehicle.Mapped.Type {
+            case shared.DmsVehicleMappedTypeMapOfAny:
+                // res.DmsVehicle.Mapped.MapOfAny is populated
+            case shared.DmsVehicleMappedTypeStr:
+                // res.DmsVehicle.Mapped.Str is populated
+            case shared.DmsVehicleMappedTypeNumber:
+                // res.DmsVehicle.Mapped.Number is populated
+            case shared.DmsVehicleMappedTypeBoolean:
+                // res.DmsVehicle.Mapped.Boolean is populated
+            case shared.DmsVehicleMappedTypeArrayOfDmsVehicle5:
+                // res.DmsVehicle.Mapped.ArrayOfDmsVehicle5 is populated
+        }
+
     }
 }
 ```
@@ -266,7 +291,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeLpg.ToPointer(),
-            ID: unifiedgosdk.Pointer("18a9426f-e6eb-4d04-adf0-ae35adab7f75"),
+            ID: unifiedgosdk.Pointer("dc2190eb-a535-4ef9-8ca2-9d433cfa57a0"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/ltdtOU/497/577",
             },
@@ -298,7 +323,7 @@ func main() {
             StockNumber: unifiedgosdk.Pointer("N12500"),
             Transmission: unifiedgosdk.Pointer("Automatic"),
             Type: shared.DmsVehicleTypeTruck.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-21T05:17:55.211Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-21T12:58:10.717Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             VinDecoded: &shared.PropertyDmsVehicleVinDecoded{
                 BodyStyle: unifiedgosdk.Pointer("Pickup"),
@@ -319,7 +344,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehicle != nil {
-        // handle response
+        switch res.DmsVehicle.Mapped.Type {
+            case shared.DmsVehicleMappedTypeMapOfAny:
+                // res.DmsVehicle.Mapped.MapOfAny is populated
+            case shared.DmsVehicleMappedTypeStr:
+                // res.DmsVehicle.Mapped.Str is populated
+            case shared.DmsVehicleMappedTypeNumber:
+                // res.DmsVehicle.Mapped.Number is populated
+            case shared.DmsVehicleMappedTypeBoolean:
+                // res.DmsVehicle.Mapped.Boolean is populated
+            case shared.DmsVehicleMappedTypeArrayOfDmsVehicle5:
+                // res.DmsVehicle.Mapped.ArrayOfDmsVehicle5 is populated
+        }
+
     }
 }
 ```
@@ -378,7 +415,7 @@ func main() {
             Description: unifiedgosdk.Pointer("2023 Citroën Silverado"),
             ExteriorColor: unifiedgosdk.Pointer("lavender"),
             FuelType: shared.FuelTypeLpg.ToPointer(),
-            ID: unifiedgosdk.Pointer("18a9426f-e6eb-4d04-adf0-ae35adab7f75"),
+            ID: unifiedgosdk.Pointer("dc2190eb-a535-4ef9-8ca2-9d433cfa57a0"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/ltdtOU/497/577",
             },
@@ -410,7 +447,7 @@ func main() {
             StockNumber: unifiedgosdk.Pointer("N12500"),
             Transmission: unifiedgosdk.Pointer("Automatic"),
             Type: shared.DmsVehicleTypeTruck.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-21T05:17:55.211Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-21T12:58:10.717Z"),
             Vin: unifiedgosdk.Pointer("C29ZDU474DDR70955"),
             VinDecoded: &shared.PropertyDmsVehicleVinDecoded{
                 BodyStyle: unifiedgosdk.Pointer("Pickup"),
@@ -431,7 +468,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehicle != nil {
-        // handle response
+        switch res.DmsVehicle.Mapped.Type {
+            case shared.DmsVehicleMappedTypeMapOfAny:
+                // res.DmsVehicle.Mapped.MapOfAny is populated
+            case shared.DmsVehicleMappedTypeStr:
+                // res.DmsVehicle.Mapped.Str is populated
+            case shared.DmsVehicleMappedTypeNumber:
+                // res.DmsVehicle.Mapped.Number is populated
+            case shared.DmsVehicleMappedTypeBoolean:
+                // res.DmsVehicle.Mapped.Boolean is populated
+            case shared.DmsVehicleMappedTypeArrayOfDmsVehicle5:
+                // res.DmsVehicle.Mapped.ArrayOfDmsVehicle5 is populated
+        }
+
     }
 }
 ```

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -36,6 +38,274 @@ func (e *ComputeMode) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type CdpSegment1 struct {
+}
+
+func (c CdpSegment1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CdpSegment1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-cdpsegment1
+// #endregion class-body-cdpsegment1
+
+type CdpSegment5Type string
+
+const (
+	CdpSegment5TypeCdpSegment1 CdpSegment5Type = "CdpSegment_1"
+	CdpSegment5TypeStr         CdpSegment5Type = "str"
+	CdpSegment5TypeNumber      CdpSegment5Type = "number"
+	CdpSegment5TypeBoolean     CdpSegment5Type = "boolean"
+)
+
+type CdpSegment5 struct {
+	CdpSegment1 *CdpSegment1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type CdpSegment5Type
+}
+
+func CreateCdpSegment5CdpSegment1(cdpSegment1 CdpSegment1) CdpSegment5 {
+	typ := CdpSegment5TypeCdpSegment1
+
+	return CdpSegment5{
+		CdpSegment1: &cdpSegment1,
+		Type:        typ,
+	}
+}
+
+func CreateCdpSegment5Str(str string) CdpSegment5 {
+	typ := CdpSegment5TypeStr
+
+	return CdpSegment5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpSegment5Number(number float64) CdpSegment5 {
+	typ := CdpSegment5TypeNumber
+
+	return CdpSegment5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpSegment5Boolean(boolean bool) CdpSegment5 {
+	typ := CdpSegment5TypeBoolean
+
+	return CdpSegment5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CdpSegment5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpSegment5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var cdpSegment1 CdpSegment1 = CdpSegment1{}
+	if err := utils.UnmarshalJSON(data, &cdpSegment1, "", true, nil); err == nil {
+		u.CdpSegment1 = &cdpSegment1
+		u.Type = CdpSegment5TypeCdpSegment1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpSegment5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpSegment5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpSegment5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpSegment5", string(data))
+}
+
+func (u CdpSegment5) MarshalJSON() ([]byte, error) {
+	if u.CdpSegment1 != nil {
+		return utils.MarshalJSON(u.CdpSegment1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpSegment5: all fields are null")
+}
+
+type CdpSegmentMappedType string
+
+const (
+	CdpSegmentMappedTypeMapOfAny           CdpSegmentMappedType = "mapOfAny"
+	CdpSegmentMappedTypeStr                CdpSegmentMappedType = "str"
+	CdpSegmentMappedTypeNumber             CdpSegmentMappedType = "number"
+	CdpSegmentMappedTypeBoolean            CdpSegmentMappedType = "boolean"
+	CdpSegmentMappedTypeArrayOfCdpSegment5 CdpSegmentMappedType = "arrayOfCdpSegment5"
+)
+
+// CdpSegmentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CdpSegmentMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCdpSegment5 []CdpSegment5  `queryParam:"inline" union:"member"`
+
+	Type CdpSegmentMappedType
+}
+
+func CreateCdpSegmentMappedMapOfAny(mapOfAny map[string]any) CdpSegmentMapped {
+	typ := CdpSegmentMappedTypeMapOfAny
+
+	return CdpSegmentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCdpSegmentMappedStr(str string) CdpSegmentMapped {
+	typ := CdpSegmentMappedTypeStr
+
+	return CdpSegmentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpSegmentMappedNumber(number float64) CdpSegmentMapped {
+	typ := CdpSegmentMappedTypeNumber
+
+	return CdpSegmentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpSegmentMappedBoolean(boolean bool) CdpSegmentMapped {
+	typ := CdpSegmentMappedTypeBoolean
+
+	return CdpSegmentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCdpSegmentMappedArrayOfCdpSegment5(arrayOfCdpSegment5 []CdpSegment5) CdpSegmentMapped {
+	typ := CdpSegmentMappedTypeArrayOfCdpSegment5
+
+	return CdpSegmentMapped{
+		ArrayOfCdpSegment5: arrayOfCdpSegment5,
+		Type:               typ,
+	}
+}
+
+func (u *CdpSegmentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpSegmentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CdpSegmentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpSegmentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpSegmentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpSegmentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCdpSegment5 []CdpSegment5 = []CdpSegment5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCdpSegment5, "", true, nil); err == nil {
+		u.ArrayOfCdpSegment5 = arrayOfCdpSegment5
+		u.Type = CdpSegmentMappedTypeArrayOfCdpSegment5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpSegmentMapped", string(data))
+}
+
+func (u CdpSegmentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCdpSegment5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCdpSegment5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpSegmentMapped: all fields are null")
 }
 
 // CdpSegmentType - The type of entity the segment targets (USERS, ACCOUNTS, LINKED)
@@ -83,8 +353,10 @@ type CdpSegment struct {
 	// Unique identifier for this segment object
 	ID *string `json:"id,omitempty"`
 	// Whether the segment is active/enabled
-	IsActive *bool         `json:"is_active,omitempty"`
-	Metadata []CdpMetadata `json:"metadata,omitempty"`
+	IsActive *bool `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CdpSegmentMapped `json:"mapped,omitempty"`
+	Metadata []CdpMetadata     `json:"metadata,omitempty"`
 	// The name of the segment/audience
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this segment
@@ -152,6 +424,13 @@ func (c *CdpSegment) GetIsActive() *bool {
 		return nil
 	}
 	return c.IsActive
+}
+
+func (c *CdpSegment) GetMapped() *CdpSegmentMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CdpSegment) GetMetadata() []CdpMetadata {

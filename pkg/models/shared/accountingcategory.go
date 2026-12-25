@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingCategory1 struct {
+}
+
+func (a AccountingCategory1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingCategory1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingcategory1
+// #endregion class-body-accountingcategory1
+
+type AccountingCategory5Type string
+
+const (
+	AccountingCategory5TypeAccountingCategory1 AccountingCategory5Type = "AccountingCategory_1"
+	AccountingCategory5TypeStr                 AccountingCategory5Type = "str"
+	AccountingCategory5TypeNumber              AccountingCategory5Type = "number"
+	AccountingCategory5TypeBoolean             AccountingCategory5Type = "boolean"
+)
+
+type AccountingCategory5 struct {
+	AccountingCategory1 *AccountingCategory1 `queryParam:"inline" union:"member"`
+	Str                 *string              `queryParam:"inline" union:"member"`
+	Number              *float64             `queryParam:"inline" union:"member"`
+	Boolean             *bool                `queryParam:"inline" union:"member"`
+
+	Type AccountingCategory5Type
+}
+
+func CreateAccountingCategory5AccountingCategory1(accountingCategory1 AccountingCategory1) AccountingCategory5 {
+	typ := AccountingCategory5TypeAccountingCategory1
+
+	return AccountingCategory5{
+		AccountingCategory1: &accountingCategory1,
+		Type:                typ,
+	}
+}
+
+func CreateAccountingCategory5Str(str string) AccountingCategory5 {
+	typ := AccountingCategory5TypeStr
+
+	return AccountingCategory5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingCategory5Number(number float64) AccountingCategory5 {
+	typ := AccountingCategory5TypeNumber
+
+	return AccountingCategory5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingCategory5Boolean(boolean bool) AccountingCategory5 {
+	typ := AccountingCategory5TypeBoolean
+
+	return AccountingCategory5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingCategory5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingCategory5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingCategory1 AccountingCategory1 = AccountingCategory1{}
+	if err := utils.UnmarshalJSON(data, &accountingCategory1, "", true, nil); err == nil {
+		u.AccountingCategory1 = &accountingCategory1
+		u.Type = AccountingCategory5TypeAccountingCategory1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingCategory5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingCategory5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingCategory5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingCategory5", string(data))
+}
+
+func (u AccountingCategory5) MarshalJSON() ([]byte, error) {
+	if u.AccountingCategory1 != nil {
+		return utils.MarshalJSON(u.AccountingCategory1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingCategory5: all fields are null")
+}
+
+type AccountingCategoryMappedType string
+
+const (
+	AccountingCategoryMappedTypeMapOfAny                   AccountingCategoryMappedType = "mapOfAny"
+	AccountingCategoryMappedTypeStr                        AccountingCategoryMappedType = "str"
+	AccountingCategoryMappedTypeNumber                     AccountingCategoryMappedType = "number"
+	AccountingCategoryMappedTypeBoolean                    AccountingCategoryMappedType = "boolean"
+	AccountingCategoryMappedTypeArrayOfAccountingCategory5 AccountingCategoryMappedType = "arrayOfAccountingCategory5"
+)
+
+// AccountingCategoryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingCategoryMapped struct {
+	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
+	Str                        *string               `queryParam:"inline" union:"member"`
+	Number                     *float64              `queryParam:"inline" union:"member"`
+	Boolean                    *bool                 `queryParam:"inline" union:"member"`
+	ArrayOfAccountingCategory5 []AccountingCategory5 `queryParam:"inline" union:"member"`
+
+	Type AccountingCategoryMappedType
+}
+
+func CreateAccountingCategoryMappedMapOfAny(mapOfAny map[string]any) AccountingCategoryMapped {
+	typ := AccountingCategoryMappedTypeMapOfAny
+
+	return AccountingCategoryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingCategoryMappedStr(str string) AccountingCategoryMapped {
+	typ := AccountingCategoryMappedTypeStr
+
+	return AccountingCategoryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingCategoryMappedNumber(number float64) AccountingCategoryMapped {
+	typ := AccountingCategoryMappedTypeNumber
+
+	return AccountingCategoryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingCategoryMappedBoolean(boolean bool) AccountingCategoryMapped {
+	typ := AccountingCategoryMappedTypeBoolean
+
+	return AccountingCategoryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingCategoryMappedArrayOfAccountingCategory5(arrayOfAccountingCategory5 []AccountingCategory5) AccountingCategoryMapped {
+	typ := AccountingCategoryMappedTypeArrayOfAccountingCategory5
+
+	return AccountingCategoryMapped{
+		ArrayOfAccountingCategory5: arrayOfAccountingCategory5,
+		Type:                       typ,
+	}
+}
+
+func (u *AccountingCategoryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingCategoryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingCategoryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingCategoryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingCategoryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingCategoryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingCategory5 []AccountingCategory5 = []AccountingCategory5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingCategory5, "", true, nil); err == nil {
+		u.ArrayOfAccountingCategory5 = arrayOfAccountingCategory5
+		u.Type = AccountingCategoryMappedTypeArrayOfAccountingCategory5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingCategoryMapped", string(data))
+}
+
+func (u AccountingCategoryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingCategory5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingCategory5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingCategoryMapped: all fields are null")
+}
 
 // AccountingCategoryType - The kind of dimension
 type AccountingCategoryType string
@@ -54,15 +324,17 @@ type AccountingCategory struct {
 	// platform-side tracking code
 	Code *string `json:"code,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time           `json:"created_at,omitempty"`
-	Description    *string              `json:"description,omitempty"`
-	ID             *string              `json:"id,omitempty"`
-	IsActive       *bool                `json:"is_active,omitempty"`
-	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
-	Name           *string              `json:"name,omitempty"`
-	OrganizationID *string              `json:"organization_id,omitempty"`
-	ParentID       *string              `json:"parent_id,omitempty"`
-	Raw            map[string]any       `json:"raw,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingCategoryMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata      `json:"metadata,omitempty"`
+	Name           *string                   `json:"name,omitempty"`
+	OrganizationID *string                   `json:"organization_id,omitempty"`
+	ParentID       *string                   `json:"parent_id,omitempty"`
+	Raw            map[string]any            `json:"raw,omitempty"`
 	// The kind of dimension
 	Type *AccountingCategoryType `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -113,6 +385,13 @@ func (a *AccountingCategory) GetIsActive() *bool {
 		return nil
 	}
 	return a.IsActive
+}
+
+func (a *AccountingCategory) GetMapped() *AccountingCategoryMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingCategory) GetMetadata() []AccountingMetadata {

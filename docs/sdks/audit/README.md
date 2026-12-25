@@ -39,9 +39,9 @@ func main() {
     res, err := s.Audit.CreateQmsAudit(ctx, operations.CreateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-02T00:46:55.622Z"),
+            EndAt: types.MustNewTimeFromString("2026-05-02T21:14:18.945Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("6f60644b-2683-4f6d-81b8-68864ace9eab"),
+            ID: unifiedgosdk.Pointer("2e17c9e7-9e09-45bc-a361-d81f5ef46dd6"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -50,10 +50,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-07T11:55:57.510Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-07T19:39:47.759Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-29T07:07:28.393Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-29T19:01:41.915Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAudit != nil {
-        // handle response
+        switch res.QmsAudit.Mapped.Type {
+            case shared.QmsAuditMappedTypeMapOfAny:
+                // res.QmsAudit.Mapped.MapOfAny is populated
+            case shared.QmsAuditMappedTypeStr:
+                // res.QmsAudit.Mapped.Str is populated
+            case shared.QmsAuditMappedTypeNumber:
+                // res.QmsAudit.Mapped.Number is populated
+            case shared.QmsAuditMappedTypeBoolean:
+                // res.QmsAudit.Mapped.Boolean is populated
+            case shared.QmsAuditMappedTypeArrayOfQmsAudit5:
+                // res.QmsAudit.Mapped.ArrayOfQmsAudit5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAudit != nil {
-        // handle response
+        switch res.QmsAudit.Mapped.Type {
+            case shared.QmsAuditMappedTypeMapOfAny:
+                // res.QmsAudit.Mapped.MapOfAny is populated
+            case shared.QmsAuditMappedTypeStr:
+                // res.QmsAudit.Mapped.Str is populated
+            case shared.QmsAuditMappedTypeNumber:
+                // res.QmsAudit.Mapped.Number is populated
+            case shared.QmsAuditMappedTypeBoolean:
+                // res.QmsAudit.Mapped.Boolean is populated
+            case shared.QmsAuditMappedTypeArrayOfQmsAudit5:
+                // res.QmsAudit.Mapped.ArrayOfQmsAudit5 is populated
+        }
+
     }
 }
 ```
@@ -223,9 +248,9 @@ func main() {
     res, err := s.Audit.PatchQmsAudit(ctx, operations.PatchQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-02T00:46:55.628Z"),
+            EndAt: types.MustNewTimeFromString("2026-05-02T21:14:18.951Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("da3686c5-def7-4f33-9ac1-47c3d60ffc19"),
+            ID: unifiedgosdk.Pointer("74690050-6c5f-464e-a543-51cc92333b54"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -234,10 +259,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-07T11:55:57.512Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-07T19:39:47.761Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-29T07:07:28.397Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-29T19:01:41.919Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -247,7 +272,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAudit != nil {
-        // handle response
+        switch res.QmsAudit.Mapped.Type {
+            case shared.QmsAuditMappedTypeMapOfAny:
+                // res.QmsAudit.Mapped.MapOfAny is populated
+            case shared.QmsAuditMappedTypeStr:
+                // res.QmsAudit.Mapped.Str is populated
+            case shared.QmsAuditMappedTypeNumber:
+                // res.QmsAudit.Mapped.Number is populated
+            case shared.QmsAuditMappedTypeBoolean:
+                // res.QmsAudit.Mapped.Boolean is populated
+            case shared.QmsAuditMappedTypeArrayOfQmsAudit5:
+                // res.QmsAudit.Mapped.ArrayOfQmsAudit5 is populated
+        }
+
     }
 }
 ```
@@ -299,9 +336,9 @@ func main() {
     res, err := s.Audit.UpdateQmsAudit(ctx, operations.UpdateQmsAuditRequest{
         QmsAudit: shared.QmsAudit{
             CreatedAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-02T00:46:55.628Z"),
+            EndAt: types.MustNewTimeFromString("2026-05-02T21:14:18.951Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("da3686c5-def7-4f33-9ac1-47c3d60ffc19"),
+            ID: unifiedgosdk.Pointer("74690050-6c5f-464e-a543-51cc92333b54"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("In Review"),
             Metadata: []shared.QmsMetadata{},
@@ -310,10 +347,10 @@ func main() {
             ScheduledAt: types.MustNewTimeFromString("2021-02-20T23:02:37.667Z"),
             Scope: unifiedgosdk.Pointer("Calibration"),
             Standard: unifiedgosdk.Pointer("ISO 9001:2015"),
-            StartAt: types.MustNewTimeFromString("2023-02-07T11:55:57.512Z"),
+            StartAt: types.MustNewTimeFromString("2023-02-07T19:39:47.761Z"),
             Status: shared.QmsAuditStatusInReview.ToPointer(),
             Type: shared.QmsAuditTypeCertification.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-02-29T07:07:28.397Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-02-29T19:01:41.919Z"),
             URL: unifiedgosdk.Pointer("https://mushy-obesity.name/"),
         },
         ConnectionID: "<id>",
@@ -323,7 +360,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAudit != nil {
-        // handle response
+        switch res.QmsAudit.Mapped.Type {
+            case shared.QmsAuditMappedTypeMapOfAny:
+                // res.QmsAudit.Mapped.MapOfAny is populated
+            case shared.QmsAuditMappedTypeStr:
+                // res.QmsAudit.Mapped.Str is populated
+            case shared.QmsAuditMappedTypeNumber:
+                // res.QmsAudit.Mapped.Number is populated
+            case shared.QmsAuditMappedTypeBoolean:
+                // res.QmsAudit.Mapped.Boolean is populated
+            case shared.QmsAuditMappedTypeArrayOfQmsAudit5:
+                // res.QmsAudit.Mapped.ArrayOfQmsAudit5 is populated
+        }
+
     }
 }
 ```

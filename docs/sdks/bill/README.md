@@ -42,13 +42,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("baba0bbb-6dd6-499b-8ba8-b04b4b2c70c1"),
+                    ID: unifiedgosdk.Pointer("0b5a4932-6731-48af-b1bf-c3aa4daf5662"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("ed63716b-557f-476b-91f4-16a38a73a924"),
+                    ID: unifiedgosdk.Pointer("098cbfc1-e3b1-4314-a2c2-d952e2b3ef04"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -61,7 +61,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("6498b4ff-0ec4-4368-8fc7-9ec0ca9f1826"),
+            ID: unifiedgosdk.Pointer("b03a5fcd-e1b5-421c-8dde-ab0e0fa0a53f"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -78,7 +78,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-08T07:48:37.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-08T10:21:27.592Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -87,7 +87,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBill != nil {
-        // handle response
+        switch res.AccountingBill.Mapped.Type {
+            case shared.AccountingBillMappedTypeMapOfAny:
+                // res.AccountingBill.Mapped.MapOfAny is populated
+            case shared.AccountingBillMappedTypeStr:
+                // res.AccountingBill.Mapped.Str is populated
+            case shared.AccountingBillMappedTypeNumber:
+                // res.AccountingBill.Mapped.Number is populated
+            case shared.AccountingBillMappedTypeBoolean:
+                // res.AccountingBill.Mapped.Boolean is populated
+            case shared.AccountingBillMappedTypeArrayOfAccountingBill5:
+                // res.AccountingBill.Mapped.ArrayOfAccountingBill5 is populated
+        }
+
     }
 }
 ```
@@ -125,6 +137,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -142,7 +155,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBill != nil {
-        // handle response
+        switch res.AccountingBill.Mapped.Type {
+            case shared.AccountingBillMappedTypeMapOfAny:
+                // res.AccountingBill.Mapped.MapOfAny is populated
+            case shared.AccountingBillMappedTypeStr:
+                // res.AccountingBill.Mapped.Str is populated
+            case shared.AccountingBillMappedTypeNumber:
+                // res.AccountingBill.Mapped.Number is populated
+            case shared.AccountingBillMappedTypeBoolean:
+                // res.AccountingBill.Mapped.Boolean is populated
+            case shared.AccountingBillMappedTypeArrayOfAccountingBill5:
+                // res.AccountingBill.Mapped.ArrayOfAccountingBill5 is populated
+        }
+
     }
 }
 ```
@@ -250,13 +275,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("f8b36018-1974-464c-8816-91f0949500fb"),
+                    ID: unifiedgosdk.Pointer("ac0d4933-d395-440f-98ea-8beba5ed0653"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("9a9f09c6-f0b1-4d24-8aff-4f296a187379"),
+                    ID: unifiedgosdk.Pointer("a7116844-a224-44ec-a6dc-d894d2aba267"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -269,7 +294,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("1fd1b6a4-b85a-46ee-ac50-b3ec3d5d77b5"),
+            ID: unifiedgosdk.Pointer("f62f9478-55ca-4d7c-9ead-ce9e6f4dd9cf"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -286,7 +311,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-08T07:48:37.229Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-08T10:21:27.594Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -296,7 +321,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBill != nil {
-        // handle response
+        switch res.AccountingBill.Mapped.Type {
+            case shared.AccountingBillMappedTypeMapOfAny:
+                // res.AccountingBill.Mapped.MapOfAny is populated
+            case shared.AccountingBillMappedTypeStr:
+                // res.AccountingBill.Mapped.Str is populated
+            case shared.AccountingBillMappedTypeNumber:
+                // res.AccountingBill.Mapped.Number is populated
+            case shared.AccountingBillMappedTypeBoolean:
+                // res.AccountingBill.Mapped.Boolean is populated
+            case shared.AccountingBillMappedTypeArrayOfAccountingBill5:
+                // res.AccountingBill.Mapped.ArrayOfAccountingBill5 is populated
+        }
+
     }
 }
 ```
@@ -405,13 +442,13 @@ func main() {
             Attachments: []shared.AccountingAttachment{
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://mixed-flame.biz"),
-                    ID: unifiedgosdk.Pointer("f8b36018-1974-464c-8816-91f0949500fb"),
+                    ID: unifiedgosdk.Pointer("ac0d4933-d395-440f-98ea-8beba5ed0653"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466.pdf"),
                 },
                 shared.AccountingAttachment{
                     DownloadURL: unifiedgosdk.Pointer("https://minor-testimonial.biz"),
-                    ID: unifiedgosdk.Pointer("9a9f09c6-f0b1-4d24-8aff-4f296a187379"),
+                    ID: unifiedgosdk.Pointer("a7116844-a224-44ec-a6dc-d894d2aba267"),
                     MimeType: unifiedgosdk.Pointer("application/pdf"),
                     Name: unifiedgosdk.Pointer("BILL-2466-1.pdf"),
                 },
@@ -424,7 +461,7 @@ func main() {
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             DueAt: types.MustNewTimeFromString("2019-09-07T23:03:14.104Z"),
             ExtendedNotes: []shared.AccountingExtendedNote{},
-            ID: unifiedgosdk.Pointer("1fd1b6a4-b85a-46ee-ac50-b3ec3d5d77b5"),
+            ID: unifiedgosdk.Pointer("f62f9478-55ca-4d7c-9ead-ce9e6f4dd9cf"),
             IssuedAt: types.MustNewTimeFromString("2019-08-08T23:03:14.104Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -441,7 +478,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             Term: shared.TermNet90.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2020-06-08T07:48:37.229Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-06-08T10:21:27.594Z"),
             URL: unifiedgosdk.Pointer("https://utilized-partridge.info/bills/BILL-2466"),
         },
         ConnectionID: "<id>",
@@ -451,7 +488,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBill != nil {
-        // handle response
+        switch res.AccountingBill.Mapped.Type {
+            case shared.AccountingBillMappedTypeMapOfAny:
+                // res.AccountingBill.Mapped.MapOfAny is populated
+            case shared.AccountingBillMappedTypeStr:
+                // res.AccountingBill.Mapped.Str is populated
+            case shared.AccountingBillMappedTypeNumber:
+                // res.AccountingBill.Mapped.Number is populated
+            case shared.AccountingBillMappedTypeBoolean:
+                // res.AccountingBill.Mapped.Boolean is populated
+            case shared.AccountingBillMappedTypeArrayOfAccountingBill5:
+                // res.AccountingBill.Mapped.ArrayOfAccountingBill5 is populated
+        }
+
     }
 }
 ```

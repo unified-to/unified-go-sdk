@@ -44,6 +44,7 @@ const (
 	CreateAdsCampaignQueryParamFieldsOptimizationScore        CreateAdsCampaignQueryParamFields = "optimization_score"
 	CreateAdsCampaignQueryParamFieldsMetadata                 CreateAdsCampaignQueryParamFields = "metadata"
 	CreateAdsCampaignQueryParamFieldsRaw                      CreateAdsCampaignQueryParamFields = "raw"
+	CreateAdsCampaignQueryParamFieldsMapped                   CreateAdsCampaignQueryParamFields = "mapped"
 )
 
 func (e CreateAdsCampaignQueryParamFields) ToPointer() *CreateAdsCampaignQueryParamFields {
@@ -85,6 +86,7 @@ func CreateAdsCampaignQueryParamFieldsValues() []CreateAdsCampaignQueryParamFiel
 		CreateAdsCampaignQueryParamFieldsOptimizationScore,
 		CreateAdsCampaignQueryParamFieldsMetadata,
 		CreateAdsCampaignQueryParamFieldsRaw,
+		CreateAdsCampaignQueryParamFieldsMapped,
 	}
 }
 func (e *CreateAdsCampaignQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -156,6 +158,8 @@ func (e *CreateAdsCampaignQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateAdsCampaignQueryParamFields(v)
 		return nil
 	default:

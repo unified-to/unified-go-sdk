@@ -47,13 +47,13 @@ func main() {
             CreatedAt: unifiedgosdk.Pointer("2023-03-07T13:34:11.959Z"),
             Description: unifiedgosdk.Pointer("Vito confero utilis."),
             Duration: unifiedgosdk.Pointer[float64](74.0),
-            ID: unifiedgosdk.Pointer("3f0eea62-a787-443c-b7f0-e651e572e7d8"),
+            ID: unifiedgosdk.Pointer("35fcd7ee-1986-46c2-81c7-26ca498ad5f7"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CalendarMetadata{},
             Name: unifiedgosdk.Pointer("Animus anser."),
             PriceAmount: unifiedgosdk.Pointer[float64](44.0),
             PriceCurrency: unifiedgosdk.Pointer("USD"),
-            UpdatedAt: unifiedgosdk.Pointer("2024-04-02T14:49:45.148Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-04-02T21:19:44.653Z"),
             URL: "https://whirlwind-entry.name",
         },
         ConnectionID: "<id>",
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarLink != nil {
-        // handle response
+        switch res.CalendarLink.Mapped.Type {
+            case shared.CalendarLinkMappedTypeMapOfAny:
+                // res.CalendarLink.Mapped.MapOfAny is populated
+            case shared.CalendarLinkMappedTypeStr:
+                // res.CalendarLink.Mapped.Str is populated
+            case shared.CalendarLinkMappedTypeNumber:
+                // res.CalendarLink.Mapped.Number is populated
+            case shared.CalendarLinkMappedTypeBoolean:
+                // res.CalendarLink.Mapped.Boolean is populated
+            case shared.CalendarLinkMappedTypeArrayOfCalendarLink5:
+                // res.CalendarLink.Mapped.ArrayOfCalendarLink5 is populated
+        }
+
     }
 }
 ```
@@ -120,13 +132,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("15b18b33-4b67-41d5-afe9-9ab3b05d4d5e"),
+            ID: unifiedgosdk.Pointer("777aa549-b508-48fc-815b-cb29680ad7d0"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("ab6e3edd-0509-43a8-b75c-35a26eab87cd"),
+                    ID: unifiedgosdk.Pointer("260e0ece-ed9d-4582-abbf-3ad6859671cb"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -138,7 +150,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("54a66b67-545e-4385-a81a-4c0280373ebf"),
+                    ID: unifiedgosdk.Pointer("0601491f-bafb-4f8a-9a67-ab80dbc9c341"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -150,7 +162,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("7623de95-787d-4a9a-9b93-c7a97c90a482"),
+                    ID: unifiedgosdk.Pointer("4e64d8b4-2514-4f0f-a052-da1d3c3be3db"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -163,8 +175,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-29T15:41:54.396Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/15b18b33-4b67-41d5-afe9-9ab3b05d4d5e"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-29T21:32:40.844Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/777aa549-b508-48fc-815b-cb29680ad7d0"),
         },
         ConnectionID: "<id>",
     })
@@ -172,7 +184,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentLink != nil {
-        // handle response
+        switch res.PaymentLink.Mapped.Type {
+            case shared.PaymentLinkMappedTypeMapOfAny:
+                // res.PaymentLink.Mapped.MapOfAny is populated
+            case shared.PaymentLinkMappedTypeStr:
+                // res.PaymentLink.Mapped.Str is populated
+            case shared.PaymentLinkMappedTypeNumber:
+                // res.PaymentLink.Mapped.Number is populated
+            case shared.PaymentLinkMappedTypeBoolean:
+                // res.PaymentLink.Mapped.Boolean is populated
+            case shared.PaymentLinkMappedTypeArrayOfPaymentLink5:
+                // res.PaymentLink.Mapped.ArrayOfPaymentLink5 is populated
+        }
+
     }
 }
 ```
@@ -210,6 +234,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -227,7 +252,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarLink != nil {
-        // handle response
+        switch res.CalendarLink.Mapped.Type {
+            case shared.CalendarLinkMappedTypeMapOfAny:
+                // res.CalendarLink.Mapped.MapOfAny is populated
+            case shared.CalendarLinkMappedTypeStr:
+                // res.CalendarLink.Mapped.Str is populated
+            case shared.CalendarLinkMappedTypeNumber:
+                // res.CalendarLink.Mapped.Number is populated
+            case shared.CalendarLinkMappedTypeBoolean:
+                // res.CalendarLink.Mapped.Boolean is populated
+            case shared.CalendarLinkMappedTypeArrayOfCalendarLink5:
+                // res.CalendarLink.Mapped.ArrayOfCalendarLink5 is populated
+        }
+
     }
 }
 ```
@@ -265,6 +302,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -282,7 +320,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentLink != nil {
-        // handle response
+        switch res.PaymentLink.Mapped.Type {
+            case shared.PaymentLinkMappedTypeMapOfAny:
+                // res.PaymentLink.Mapped.MapOfAny is populated
+            case shared.PaymentLinkMappedTypeStr:
+                // res.PaymentLink.Mapped.Str is populated
+            case shared.PaymentLinkMappedTypeNumber:
+                // res.PaymentLink.Mapped.Number is populated
+            case shared.PaymentLinkMappedTypeBoolean:
+                // res.PaymentLink.Mapped.Boolean is populated
+            case shared.PaymentLinkMappedTypeArrayOfPaymentLink5:
+                // res.PaymentLink.Mapped.ArrayOfPaymentLink5 is populated
+        }
+
     }
 }
 ```
@@ -443,13 +493,13 @@ func main() {
             CreatedAt: unifiedgosdk.Pointer("2023-03-07T13:34:11.959Z"),
             Description: unifiedgosdk.Pointer("Vito confero utilis."),
             Duration: unifiedgosdk.Pointer[float64](74.0),
-            ID: unifiedgosdk.Pointer("a0f30d04-e66f-4eb5-9930-e2945de9d0a8"),
+            ID: unifiedgosdk.Pointer("b5b33812-467e-4d91-b363-0e3e388f9296"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CalendarMetadata{},
             Name: unifiedgosdk.Pointer("Animus anser."),
             PriceAmount: unifiedgosdk.Pointer[float64](44.0),
             PriceCurrency: unifiedgosdk.Pointer("USD"),
-            UpdatedAt: unifiedgosdk.Pointer("2024-04-02T14:49:45.149Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-04-02T21:19:44.655Z"),
             URL: "https://whirlwind-entry.name",
         },
         ConnectionID: "<id>",
@@ -459,7 +509,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarLink != nil {
-        // handle response
+        switch res.CalendarLink.Mapped.Type {
+            case shared.CalendarLinkMappedTypeMapOfAny:
+                // res.CalendarLink.Mapped.MapOfAny is populated
+            case shared.CalendarLinkMappedTypeStr:
+                // res.CalendarLink.Mapped.Str is populated
+            case shared.CalendarLinkMappedTypeNumber:
+                // res.CalendarLink.Mapped.Number is populated
+            case shared.CalendarLinkMappedTypeBoolean:
+                // res.CalendarLink.Mapped.Boolean is populated
+            case shared.CalendarLinkMappedTypeArrayOfCalendarLink5:
+                // res.CalendarLink.Mapped.ArrayOfCalendarLink5 is populated
+        }
+
     }
 }
 ```
@@ -517,13 +579,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("de146c4e-7b3d-421d-9aa8-f1ad6265f13b"),
+            ID: unifiedgosdk.Pointer("d4c69bea-b0ca-4fcb-9430-1afddbe09390"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("eeba5432-1ea0-4c87-a772-9ecbb5c1c9ac"),
+                    ID: unifiedgosdk.Pointer("d97b5209-c523-4956-95d7-06e8cda7fc98"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -535,7 +597,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("bfa05b58-1449-4f66-924f-d949117dfbfa"),
+                    ID: unifiedgosdk.Pointer("9996d8f5-83a4-419d-9014-c0d9df48dcd0"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -547,7 +609,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("2c33c789-a502-46ee-bb49-b1a252981ed9"),
+                    ID: unifiedgosdk.Pointer("7be1aa7f-0944-4b74-a3e7-cde89e75fab4"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -560,8 +622,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-29T15:41:54.398Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/de146c4e-7b3d-421d-9aa8-f1ad6265f13b"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-29T21:32:40.846Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/d4c69bea-b0ca-4fcb-9430-1afddbe09390"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -570,7 +632,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentLink != nil {
-        // handle response
+        switch res.PaymentLink.Mapped.Type {
+            case shared.PaymentLinkMappedTypeMapOfAny:
+                // res.PaymentLink.Mapped.MapOfAny is populated
+            case shared.PaymentLinkMappedTypeStr:
+                // res.PaymentLink.Mapped.Str is populated
+            case shared.PaymentLinkMappedTypeNumber:
+                // res.PaymentLink.Mapped.Number is populated
+            case shared.PaymentLinkMappedTypeBoolean:
+                // res.PaymentLink.Mapped.Boolean is populated
+            case shared.PaymentLinkMappedTypeArrayOfPaymentLink5:
+                // res.PaymentLink.Mapped.ArrayOfPaymentLink5 is populated
+        }
+
     }
 }
 ```
@@ -733,13 +807,13 @@ func main() {
             CreatedAt: unifiedgosdk.Pointer("2023-03-07T13:34:11.959Z"),
             Description: unifiedgosdk.Pointer("Vito confero utilis."),
             Duration: unifiedgosdk.Pointer[float64](74.0),
-            ID: unifiedgosdk.Pointer("a0f30d04-e66f-4eb5-9930-e2945de9d0a8"),
+            ID: unifiedgosdk.Pointer("b5b33812-467e-4d91-b363-0e3e388f9296"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.CalendarMetadata{},
             Name: unifiedgosdk.Pointer("Animus anser."),
             PriceAmount: unifiedgosdk.Pointer[float64](44.0),
             PriceCurrency: unifiedgosdk.Pointer("USD"),
-            UpdatedAt: unifiedgosdk.Pointer("2024-04-02T14:49:45.149Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2024-04-02T21:19:44.655Z"),
             URL: "https://whirlwind-entry.name",
         },
         ConnectionID: "<id>",
@@ -749,7 +823,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarLink != nil {
-        // handle response
+        switch res.CalendarLink.Mapped.Type {
+            case shared.CalendarLinkMappedTypeMapOfAny:
+                // res.CalendarLink.Mapped.MapOfAny is populated
+            case shared.CalendarLinkMappedTypeStr:
+                // res.CalendarLink.Mapped.Str is populated
+            case shared.CalendarLinkMappedTypeNumber:
+                // res.CalendarLink.Mapped.Number is populated
+            case shared.CalendarLinkMappedTypeBoolean:
+                // res.CalendarLink.Mapped.Boolean is populated
+            case shared.CalendarLinkMappedTypeArrayOfCalendarLink5:
+                // res.CalendarLink.Mapped.ArrayOfCalendarLink5 is populated
+        }
+
     }
 }
 ```
@@ -807,13 +893,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("The Daron Sausages is the latest in a series of informal products from Dach, Beatty and Moen"),
-            ID: unifiedgosdk.Pointer("de146c4e-7b3d-421d-9aa8-f1ad6265f13b"),
+            ID: unifiedgosdk.Pointer("d4c69bea-b0ca-4fcb-9430-1afddbe09390"),
             IsActive: unifiedgosdk.Pointer(true),
             IsChargeableNow: unifiedgosdk.Pointer(true),
             Lineitems: []shared.PaymentLineitem{
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("eeba5432-1ea0-4c87-a772-9ecbb5c1c9ac"),
+                    ID: unifiedgosdk.Pointer("d97b5209-c523-4956-95d7-06e8cda7fc98"),
                     ItemDescription: unifiedgosdk.Pointer("Introducing the Syrian Arab Republic-inspired Chips, blending neat style with local craftsmanship"),
                     ItemName: unifiedgosdk.Pointer("Electronic Metal Tuna"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -825,7 +911,7 @@ func main() {
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
                     DiscountAmount: unifiedgosdk.Pointer[float64](424.32),
-                    ID: unifiedgosdk.Pointer("bfa05b58-1449-4f66-924f-d949117dfbfa"),
+                    ID: unifiedgosdk.Pointer("9996d8f5-83a4-419d-9014-c0d9df48dcd0"),
                     ItemDescription: unifiedgosdk.Pointer("Soft Computer designed with Bronze for junior performance"),
                     ItemName: unifiedgosdk.Pointer("Rustic Concrete Shoes"),
                     Notes: unifiedgosdk.Pointer("Doloremque appositus cito cursim bellicus rerum ubi voluptatibus."),
@@ -837,7 +923,7 @@ func main() {
                 },
                 shared.PaymentLineitem{
                     CreatedAt: types.MustNewTimeFromString("2023-06-04T16:11:45.685Z"),
-                    ID: unifiedgosdk.Pointer("2c33c789-a502-46ee-bb49-b1a252981ed9"),
+                    ID: unifiedgosdk.Pointer("7be1aa7f-0944-4b74-a3e7-cde89e75fab4"),
                     ItemDescription: unifiedgosdk.Pointer("The Donnie Shirt is the latest in a series of tinted products from Nitzsche and Sons"),
                     ItemName: unifiedgosdk.Pointer("Intelligent Marble Keyboard"),
                     Notes: unifiedgosdk.Pointer("Damnatio aut bene."),
@@ -850,8 +936,8 @@ func main() {
             },
             Metadata: []shared.PaymentMetadata{},
             SuccessURL: unifiedgosdk.Pointer("https://finished-retention.com"),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-29T15:41:54.398Z"),
-            URL: unifiedgosdk.Pointer("https://pay.example.com/de146c4e-7b3d-421d-9aa8-f1ad6265f13b"),
+            UpdatedAt: types.MustNewTimeFromString("2024-04-29T21:32:40.846Z"),
+            URL: unifiedgosdk.Pointer("https://pay.example.com/d4c69bea-b0ca-4fcb-9430-1afddbe09390"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -860,7 +946,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentLink != nil {
-        // handle response
+        switch res.PaymentLink.Mapped.Type {
+            case shared.PaymentLinkMappedTypeMapOfAny:
+                // res.PaymentLink.Mapped.MapOfAny is populated
+            case shared.PaymentLinkMappedTypeStr:
+                // res.PaymentLink.Mapped.Str is populated
+            case shared.PaymentLinkMappedTypeNumber:
+                // res.PaymentLink.Mapped.Number is populated
+            case shared.PaymentLinkMappedTypeBoolean:
+                // res.PaymentLink.Mapped.Boolean is populated
+            case shared.PaymentLinkMappedTypeArrayOfPaymentLink5:
+                // res.PaymentLink.Mapped.ArrayOfPaymentLink5 is populated
+        }
+
     }
 }
 ```

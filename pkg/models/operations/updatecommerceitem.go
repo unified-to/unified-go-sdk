@@ -42,6 +42,7 @@ const (
 	UpdateCommerceItemQueryParamFieldsLocationID        UpdateCommerceItemQueryParamFields = "location_id"
 	UpdateCommerceItemQueryParamFieldsDuration          UpdateCommerceItemQueryParamFields = "duration"
 	UpdateCommerceItemQueryParamFieldsRaw               UpdateCommerceItemQueryParamFields = "raw"
+	UpdateCommerceItemQueryParamFieldsMapped            UpdateCommerceItemQueryParamFields = "mapped"
 )
 
 func (e UpdateCommerceItemQueryParamFields) ToPointer() *UpdateCommerceItemQueryParamFields {
@@ -81,6 +82,7 @@ func UpdateCommerceItemQueryParamFieldsValues() []UpdateCommerceItemQueryParamFi
 		UpdateCommerceItemQueryParamFieldsLocationID,
 		UpdateCommerceItemQueryParamFieldsDuration,
 		UpdateCommerceItemQueryParamFieldsRaw,
+		UpdateCommerceItemQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateCommerceItemQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -148,6 +150,8 @@ func (e *UpdateCommerceItemQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "duration":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateCommerceItemQueryParamFields(v)
 		return nil
 	default:

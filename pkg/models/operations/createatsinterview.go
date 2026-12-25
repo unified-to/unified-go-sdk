@@ -27,6 +27,7 @@ const (
 	CreateAtsInterviewQueryParamFieldsExternalEventXref CreateAtsInterviewQueryParamFields = "external_event_xref"
 	CreateAtsInterviewQueryParamFieldsMetadata          CreateAtsInterviewQueryParamFields = "metadata"
 	CreateAtsInterviewQueryParamFieldsRaw               CreateAtsInterviewQueryParamFields = "raw"
+	CreateAtsInterviewQueryParamFieldsMapped            CreateAtsInterviewQueryParamFields = "mapped"
 )
 
 func (e CreateAtsInterviewQueryParamFields) ToPointer() *CreateAtsInterviewQueryParamFields {
@@ -51,6 +52,7 @@ func CreateAtsInterviewQueryParamFieldsValues() []CreateAtsInterviewQueryParamFi
 		CreateAtsInterviewQueryParamFieldsExternalEventXref,
 		CreateAtsInterviewQueryParamFieldsMetadata,
 		CreateAtsInterviewQueryParamFieldsRaw,
+		CreateAtsInterviewQueryParamFieldsMapped,
 	}
 }
 func (e *CreateAtsInterviewQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *CreateAtsInterviewQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateAtsInterviewQueryParamFields(v)
 		return nil
 	default:

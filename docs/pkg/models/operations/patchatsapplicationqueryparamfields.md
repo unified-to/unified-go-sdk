@@ -34,3 +34,4 @@ value := operations.PatchAtsApplicationQueryParamFieldsID
 | `PatchAtsApplicationQueryParamFieldsOriginalSubstatus` | original_substatus                                     |
 | `PatchAtsApplicationQueryParamFieldsSummary`           | summary                                                |
 | `PatchAtsApplicationQueryParamFieldsRaw`               | raw                                                    |
+| `PatchAtsApplicationQueryParamFieldsMapped`            | mapped                                                 |

@@ -35,3 +35,4 @@ value := operations.UpdateAccountingBankfeedtransactionQueryParamFieldsID
 | `UpdateAccountingBankfeedtransactionQueryParamFieldsCategoryIds`       | category_ids                                                           |
 | `UpdateAccountingBankfeedtransactionQueryParamFieldsMetadata`          | metadata                                                               |
 | `UpdateAccountingBankfeedtransactionQueryParamFieldsRaw`               | raw                                                                    |
+| `UpdateAccountingBankfeedtransactionQueryParamFieldsMapped`            | mapped                                                                 |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CalendarWebinar1 struct {
+}
+
+func (c CalendarWebinar1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CalendarWebinar1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-calendarwebinar1
+// #endregion class-body-calendarwebinar1
+
+type CalendarWebinar5Type string
+
+const (
+	CalendarWebinar5TypeCalendarWebinar1 CalendarWebinar5Type = "CalendarWebinar_1"
+	CalendarWebinar5TypeStr              CalendarWebinar5Type = "str"
+	CalendarWebinar5TypeNumber           CalendarWebinar5Type = "number"
+	CalendarWebinar5TypeBoolean          CalendarWebinar5Type = "boolean"
+)
+
+type CalendarWebinar5 struct {
+	CalendarWebinar1 *CalendarWebinar1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type CalendarWebinar5Type
+}
+
+func CreateCalendarWebinar5CalendarWebinar1(calendarWebinar1 CalendarWebinar1) CalendarWebinar5 {
+	typ := CalendarWebinar5TypeCalendarWebinar1
+
+	return CalendarWebinar5{
+		CalendarWebinar1: &calendarWebinar1,
+		Type:             typ,
+	}
+}
+
+func CreateCalendarWebinar5Str(str string) CalendarWebinar5 {
+	typ := CalendarWebinar5TypeStr
+
+	return CalendarWebinar5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarWebinar5Number(number float64) CalendarWebinar5 {
+	typ := CalendarWebinar5TypeNumber
+
+	return CalendarWebinar5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarWebinar5Boolean(boolean bool) CalendarWebinar5 {
+	typ := CalendarWebinar5TypeBoolean
+
+	return CalendarWebinar5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CalendarWebinar5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarWebinar5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var calendarWebinar1 CalendarWebinar1 = CalendarWebinar1{}
+	if err := utils.UnmarshalJSON(data, &calendarWebinar1, "", true, nil); err == nil {
+		u.CalendarWebinar1 = &calendarWebinar1
+		u.Type = CalendarWebinar5TypeCalendarWebinar1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarWebinar5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarWebinar5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarWebinar5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarWebinar5", string(data))
+}
+
+func (u CalendarWebinar5) MarshalJSON() ([]byte, error) {
+	if u.CalendarWebinar1 != nil {
+		return utils.MarshalJSON(u.CalendarWebinar1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarWebinar5: all fields are null")
+}
+
+type CalendarWebinarMappedType string
+
+const (
+	CalendarWebinarMappedTypeMapOfAny                CalendarWebinarMappedType = "mapOfAny"
+	CalendarWebinarMappedTypeStr                     CalendarWebinarMappedType = "str"
+	CalendarWebinarMappedTypeNumber                  CalendarWebinarMappedType = "number"
+	CalendarWebinarMappedTypeBoolean                 CalendarWebinarMappedType = "boolean"
+	CalendarWebinarMappedTypeArrayOfCalendarWebinar5 CalendarWebinarMappedType = "arrayOfCalendarWebinar5"
+)
+
+// CalendarWebinarMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CalendarWebinarMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfCalendarWebinar5 []CalendarWebinar5 `queryParam:"inline" union:"member"`
+
+	Type CalendarWebinarMappedType
+}
+
+func CreateCalendarWebinarMappedMapOfAny(mapOfAny map[string]any) CalendarWebinarMapped {
+	typ := CalendarWebinarMappedTypeMapOfAny
+
+	return CalendarWebinarMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCalendarWebinarMappedStr(str string) CalendarWebinarMapped {
+	typ := CalendarWebinarMappedTypeStr
+
+	return CalendarWebinarMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarWebinarMappedNumber(number float64) CalendarWebinarMapped {
+	typ := CalendarWebinarMappedTypeNumber
+
+	return CalendarWebinarMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarWebinarMappedBoolean(boolean bool) CalendarWebinarMapped {
+	typ := CalendarWebinarMappedTypeBoolean
+
+	return CalendarWebinarMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCalendarWebinarMappedArrayOfCalendarWebinar5(arrayOfCalendarWebinar5 []CalendarWebinar5) CalendarWebinarMapped {
+	typ := CalendarWebinarMappedTypeArrayOfCalendarWebinar5
+
+	return CalendarWebinarMapped{
+		ArrayOfCalendarWebinar5: arrayOfCalendarWebinar5,
+		Type:                    typ,
+	}
+}
+
+func (u *CalendarWebinarMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarWebinarMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CalendarWebinarMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarWebinarMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarWebinarMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarWebinarMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCalendarWebinar5 []CalendarWebinar5 = []CalendarWebinar5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCalendarWebinar5, "", true, nil); err == nil {
+		u.ArrayOfCalendarWebinar5 = arrayOfCalendarWebinar5
+		u.Type = CalendarWebinarMappedTypeArrayOfCalendarWebinar5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarWebinarMapped", string(data))
+}
+
+func (u CalendarWebinarMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCalendarWebinar5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCalendarWebinar5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarWebinarMapped: all fields are null")
+}
 
 type CalendarWebinarStatus string
 
@@ -47,15 +317,17 @@ type CalendarWebinar struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt              *time.Time                        `json:"end_at,omitempty"`
-	HasPolls           *bool                             `json:"has_polls,omitempty"`
-	HasQa              *bool                             `json:"has_qa,omitempty"`
-	HasRecording       *bool                             `json:"has_recording,omitempty"`
-	ID                 *string                           `json:"id,omitempty"`
-	IsAutoApprove      *bool                             `json:"is_auto_approve,omitempty"`
-	IsEnabled          *bool                             `json:"is_enabled,omitempty"`
-	IsWebcast          *bool                             `json:"is_webcast,omitempty"`
-	JoinURL            *string                           `json:"join_url,omitempty"`
+	EndAt         *time.Time `json:"end_at,omitempty"`
+	HasPolls      *bool      `json:"has_polls,omitempty"`
+	HasQa         *bool      `json:"has_qa,omitempty"`
+	HasRecording  *bool      `json:"has_recording,omitempty"`
+	ID            *string    `json:"id,omitempty"`
+	IsAutoApprove *bool      `json:"is_auto_approve,omitempty"`
+	IsEnabled     *bool      `json:"is_enabled,omitempty"`
+	IsWebcast     *bool      `json:"is_webcast,omitempty"`
+	JoinURL       *string    `json:"join_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped             *CalendarWebinarMapped            `json:"mapped,omitempty"`
 	Metadata           []CalendarMetadata                `json:"metadata,omitempty"`
 	Notes              *string                           `json:"notes,omitempty"`
 	Organizer          *PropertyCalendarWebinarOrganizer `json:"organizer,omitempty"`
@@ -183,6 +455,13 @@ func (c *CalendarWebinar) GetJoinURL() *string {
 		return nil
 	}
 	return c.JoinURL
+}
+
+func (c *CalendarWebinar) GetMapped() *CalendarWebinarMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CalendarWebinar) GetMetadata() []CalendarMetadata {

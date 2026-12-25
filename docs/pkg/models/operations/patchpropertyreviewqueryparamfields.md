@@ -33,3 +33,4 @@ value := operations.PatchPropertyReviewQueryParamFieldsID
 | `PatchPropertyReviewQueryParamFieldsIsPublic`        | is_public                                            |
 | `PatchPropertyReviewQueryParamFieldsMetadata`        | metadata                                             |
 | `PatchPropertyReviewQueryParamFieldsRaw`             | raw                                                  |
+| `PatchPropertyReviewQueryParamFieldsMapped`          | mapped                                               |

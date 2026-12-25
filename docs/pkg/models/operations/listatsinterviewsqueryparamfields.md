@@ -30,3 +30,4 @@ value := operations.ListAtsInterviewsQueryParamFieldsID
 | `ListAtsInterviewsQueryParamFieldsExternalEventXref` | external_event_xref                                  |
 | `ListAtsInterviewsQueryParamFieldsMetadata`          | metadata                                             |
 | `ListAtsInterviewsQueryParamFieldsRaw`               | raw                                                  |
+| `ListAtsInterviewsQueryParamFieldsMapped`            | mapped                                               |

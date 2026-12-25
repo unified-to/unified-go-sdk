@@ -37,3 +37,4 @@ value := operations.PatchPlmPartQueryParamFieldsID
 | `PatchPlmPartQueryParamFieldsURL`              | url                                            |
 | `PatchPlmPartQueryParamFieldsMetadata`         | metadata                                       |
 | `PatchPlmPartQueryParamFieldsRaw`              | raw                                            |
+| `PatchPlmPartQueryParamFieldsMapped`           | mapped                                         |

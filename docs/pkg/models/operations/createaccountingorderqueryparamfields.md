@@ -31,3 +31,4 @@ value := operations.CreateAccountingOrderQueryParamFieldsID
 | `CreateAccountingOrderQueryParamFieldsOrganizationID`  | organization_id                                        |
 | `CreateAccountingOrderQueryParamFieldsMetadata`        | metadata                                               |
 | `CreateAccountingOrderQueryParamFieldsRaw`             | raw                                                    |
+| `CreateAccountingOrderQueryParamFieldsMapped`          | mapped                                                 |

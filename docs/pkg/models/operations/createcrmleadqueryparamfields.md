@@ -37,4 +37,5 @@ value := operations.CreateCrmLeadQueryParamFieldsID
 | `CreateCrmLeadQueryParamFieldsMetadata`         | metadata                                        |
 | `CreateCrmLeadQueryParamFieldsVehicleIds`       | vehicle_ids                                     |
 | `CreateCrmLeadQueryParamFieldsRaw`              | raw                                             |
+| `CreateCrmLeadQueryParamFieldsMapped`           | mapped                                          |
 | `CreateCrmLeadQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                            |

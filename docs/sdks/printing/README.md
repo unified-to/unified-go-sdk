@@ -50,7 +50,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-22T04:25:39.825Z"),
             Dpi: unifiedgosdk.Pointer[float64](300.0),
             Height: unifiedgosdk.Pointer[float64](5400.0),
-            ID: unifiedgosdk.Pointer("9f1560e5-a5e1-4eb2-babc-3da4a15da8ca"),
+            ID: unifiedgosdk.Pointer("87424a71-167d-461f-beb0-6af944f18665"),
             Metadata: []shared.PrintingMetadata{},
             MimeType: unifiedgosdk.Pointer("image/jpeg"),
             Name: unifiedgosdk.Pointer("blond-ecliptic.jpg"),
@@ -67,7 +67,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingFile != nil {
-        // handle response
+        switch res.PrintingFile.Mapped.Type {
+            case shared.PrintingFileMappedTypeMapOfAny:
+                // res.PrintingFile.Mapped.MapOfAny is populated
+            case shared.PrintingFileMappedTypeStr:
+                // res.PrintingFile.Mapped.Str is populated
+            case shared.PrintingFileMappedTypeNumber:
+                // res.PrintingFile.Mapped.Number is populated
+            case shared.PrintingFileMappedTypeBoolean:
+                // res.PrintingFile.Mapped.Boolean is populated
+            case shared.PrintingFileMappedTypeArrayOfPrintingFile5:
+                // res.PrintingFile.Mapped.ArrayOfPrintingFile5 is populated
+        }
+
     }
 }
 ```
@@ -121,7 +133,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("30079a14-52d3-42a9-9181-fa014c4442cc"),
+            ID: unifiedgosdk.Pointer("688db664-2fc8-4a72-85b5-62c5d429a900"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -171,7 +183,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-02-09T01:40:05.526Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-02-09T15:40:15.777Z"),
         },
         ConnectionID: "<id>",
     })
@@ -179,7 +191,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingOrder != nil {
-        // handle response
+        switch res.PrintingOrder.Mapped.Type {
+            case shared.PrintingOrderMappedTypeMapOfAny:
+                // res.PrintingOrder.Mapped.MapOfAny is populated
+            case shared.PrintingOrderMappedTypeStr:
+                // res.PrintingOrder.Mapped.Str is populated
+            case shared.PrintingOrderMappedTypeNumber:
+                // res.PrintingOrder.Mapped.Number is populated
+            case shared.PrintingOrderMappedTypeBoolean:
+                // res.PrintingOrder.Mapped.Boolean is populated
+            case shared.PrintingOrderMappedTypeArrayOfPrintingOrder5:
+                // res.PrintingOrder.Mapped.ArrayOfPrintingOrder5 is populated
+        }
+
     }
 }
 ```
@@ -233,7 +257,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-02T03:42:06.944Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("cf2389d4-5f9d-4c31-b339-e07edeec40c6"),
+            ID: unifiedgosdk.Pointer("2535e097-5d78-48de-a79e-28dad195556a"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -309,7 +333,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingQuote != nil {
-        // handle response
+        switch res.PrintingQuote.Mapped.Type {
+            case shared.PrintingQuoteMappedTypeMapOfAny:
+                // res.PrintingQuote.Mapped.MapOfAny is populated
+            case shared.PrintingQuoteMappedTypeStr:
+                // res.PrintingQuote.Mapped.Str is populated
+            case shared.PrintingQuoteMappedTypeNumber:
+                // res.PrintingQuote.Mapped.Number is populated
+            case shared.PrintingQuoteMappedTypeBoolean:
+                // res.PrintingQuote.Mapped.Boolean is populated
+            case shared.PrintingQuoteMappedTypeArrayOfPrintingQuote5:
+                // res.PrintingQuote.Mapped.ArrayOfPrintingQuote5 is populated
+        }
+
     }
 }
 ```
@@ -347,6 +383,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -364,7 +401,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingFile != nil {
-        // handle response
+        switch res.PrintingFile.Mapped.Type {
+            case shared.PrintingFileMappedTypeMapOfAny:
+                // res.PrintingFile.Mapped.MapOfAny is populated
+            case shared.PrintingFileMappedTypeStr:
+                // res.PrintingFile.Mapped.Str is populated
+            case shared.PrintingFileMappedTypeNumber:
+                // res.PrintingFile.Mapped.Number is populated
+            case shared.PrintingFileMappedTypeBoolean:
+                // res.PrintingFile.Mapped.Boolean is populated
+            case shared.PrintingFileMappedTypeArrayOfPrintingFile5:
+                // res.PrintingFile.Mapped.ArrayOfPrintingFile5 is populated
+        }
+
     }
 }
 ```
@@ -402,6 +451,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -419,7 +469,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingOrder != nil {
-        // handle response
+        switch res.PrintingOrder.Mapped.Type {
+            case shared.PrintingOrderMappedTypeMapOfAny:
+                // res.PrintingOrder.Mapped.MapOfAny is populated
+            case shared.PrintingOrderMappedTypeStr:
+                // res.PrintingOrder.Mapped.Str is populated
+            case shared.PrintingOrderMappedTypeNumber:
+                // res.PrintingOrder.Mapped.Number is populated
+            case shared.PrintingOrderMappedTypeBoolean:
+                // res.PrintingOrder.Mapped.Boolean is populated
+            case shared.PrintingOrderMappedTypeArrayOfPrintingOrder5:
+                // res.PrintingOrder.Mapped.ArrayOfPrintingOrder5 is populated
+        }
+
     }
 }
 ```
@@ -457,6 +519,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -474,7 +537,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingProduct != nil {
-        // handle response
+        switch res.PrintingProduct.Mapped.Type {
+            case shared.PrintingProductMappedTypeMapOfAny:
+                // res.PrintingProduct.Mapped.MapOfAny is populated
+            case shared.PrintingProductMappedTypeStr:
+                // res.PrintingProduct.Mapped.Str is populated
+            case shared.PrintingProductMappedTypeNumber:
+                // res.PrintingProduct.Mapped.Number is populated
+            case shared.PrintingProductMappedTypeBoolean:
+                // res.PrintingProduct.Mapped.Boolean is populated
+            case shared.PrintingProductMappedTypeArrayOfPrintingProduct5:
+                // res.PrintingProduct.Mapped.ArrayOfPrintingProduct5 is populated
+        }
+
     }
 }
 ```
@@ -512,6 +587,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -529,7 +605,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingTemplate != nil {
-        // handle response
+        switch res.PrintingTemplate.Mapped.Type {
+            case shared.PrintingTemplateMappedTypeMapOfAny:
+                // res.PrintingTemplate.Mapped.MapOfAny is populated
+            case shared.PrintingTemplateMappedTypeStr:
+                // res.PrintingTemplate.Mapped.Str is populated
+            case shared.PrintingTemplateMappedTypeNumber:
+                // res.PrintingTemplate.Mapped.Number is populated
+            case shared.PrintingTemplateMappedTypeBoolean:
+                // res.PrintingTemplate.Mapped.Boolean is populated
+            case shared.PrintingTemplateMappedTypeArrayOfPrintingTemplate5:
+                // res.PrintingTemplate.Mapped.ArrayOfPrintingTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -799,7 +887,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("acf6fa32-6824-4780-831f-bf87a30766d4"),
+            ID: unifiedgosdk.Pointer("25bc0f92-87b1-4a4c-b904-40421087883e"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -849,7 +937,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-02-09T01:40:05.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-02-09T15:40:15.787Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -858,7 +946,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingOrder != nil {
-        // handle response
+        switch res.PrintingOrder.Mapped.Type {
+            case shared.PrintingOrderMappedTypeMapOfAny:
+                // res.PrintingOrder.Mapped.MapOfAny is populated
+            case shared.PrintingOrderMappedTypeStr:
+                // res.PrintingOrder.Mapped.Str is populated
+            case shared.PrintingOrderMappedTypeNumber:
+                // res.PrintingOrder.Mapped.Number is populated
+            case shared.PrintingOrderMappedTypeBoolean:
+                // res.PrintingOrder.Mapped.Boolean is populated
+            case shared.PrintingOrderMappedTypeArrayOfPrintingOrder5:
+                // res.PrintingOrder.Mapped.ArrayOfPrintingOrder5 is populated
+        }
+
     }
 }
 ```
@@ -967,7 +1067,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-14T11:16:15.147Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("acf6fa32-6824-4780-831f-bf87a30766d4"),
+            ID: unifiedgosdk.Pointer("25bc0f92-87b1-4a4c-b904-40421087883e"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -1017,7 +1117,7 @@ func main() {
             SubtotalAmount: unifiedgosdk.Pointer[float64](62.78),
             TaxAmount: unifiedgosdk.Pointer[float64](5.02),
             TotalAmount: unifiedgosdk.Pointer[float64](72.49),
-            UpdatedAt: types.MustNewTimeFromString("2025-02-09T01:40:05.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-02-09T15:40:15.787Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1026,7 +1126,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingOrder != nil {
-        // handle response
+        switch res.PrintingOrder.Mapped.Type {
+            case shared.PrintingOrderMappedTypeMapOfAny:
+                // res.PrintingOrder.Mapped.MapOfAny is populated
+            case shared.PrintingOrderMappedTypeStr:
+                // res.PrintingOrder.Mapped.Str is populated
+            case shared.PrintingOrderMappedTypeNumber:
+                // res.PrintingOrder.Mapped.Number is populated
+            case shared.PrintingOrderMappedTypeBoolean:
+                // res.PrintingOrder.Mapped.Boolean is populated
+            case shared.PrintingOrderMappedTypeArrayOfPrintingOrder5:
+                // res.PrintingOrder.Mapped.ArrayOfPrintingOrder5 is populated
+        }
+
     }
 }
 ```

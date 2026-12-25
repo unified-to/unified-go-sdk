@@ -24,6 +24,7 @@ const (
 	ListLmsClassesQueryParamFieldsStudents    ListLmsClassesQueryParamFields = "students"
 	ListLmsClassesQueryParamFieldsMetadata    ListLmsClassesQueryParamFields = "metadata"
 	ListLmsClassesQueryParamFieldsRaw         ListLmsClassesQueryParamFields = "raw"
+	ListLmsClassesQueryParamFieldsMapped      ListLmsClassesQueryParamFields = "mapped"
 )
 
 func (e ListLmsClassesQueryParamFields) ToPointer() *ListLmsClassesQueryParamFields {
@@ -45,6 +46,7 @@ func ListLmsClassesQueryParamFieldsValues() []ListLmsClassesQueryParamFields {
 		ListLmsClassesQueryParamFieldsStudents,
 		ListLmsClassesQueryParamFieldsMetadata,
 		ListLmsClassesQueryParamFieldsRaw,
+		ListLmsClassesQueryParamFieldsMapped,
 	}
 }
 func (e *ListLmsClassesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *ListLmsClassesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListLmsClassesQueryParamFields(v)
 		return nil
 	default:

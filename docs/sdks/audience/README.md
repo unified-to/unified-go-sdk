@@ -40,7 +40,7 @@ func main() {
     res, err := s.Audience.CreateAdsAudience(ctx, operations.CreateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("a8c80e7c-fe66-4884-ba97-b3e3b43c153d"),
+            ID: unifiedgosdk.Pointer("79b41ab4-e064-4aed-ad94-a2e351a968c3"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -49,7 +49,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-22T06:50:37.612Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-22T13:14:22.591Z"),
         },
         ConnectionID: "<id>",
     })
@@ -57,7 +57,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAudience != nil {
-        // handle response
+        switch res.AdsAudience.Mapped.Type {
+            case shared.AdsAudienceMappedTypeMapOfAny:
+                // res.AdsAudience.Mapped.MapOfAny is populated
+            case shared.AdsAudienceMappedTypeStr:
+                // res.AdsAudience.Mapped.Str is populated
+            case shared.AdsAudienceMappedTypeNumber:
+                // res.AdsAudience.Mapped.Number is populated
+            case shared.AdsAudienceMappedTypeBoolean:
+                // res.AdsAudience.Mapped.Boolean is populated
+            case shared.AdsAudienceMappedTypeArrayOfAdsAudience5:
+                // res.AdsAudience.Mapped.ArrayOfAdsAudience5 is populated
+        }
+
     }
 }
 ```
@@ -95,6 +107,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -112,7 +125,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAudience != nil {
-        // handle response
+        switch res.AdsAudience.Mapped.Type {
+            case shared.AdsAudienceMappedTypeMapOfAny:
+                // res.AdsAudience.Mapped.MapOfAny is populated
+            case shared.AdsAudienceMappedTypeStr:
+                // res.AdsAudience.Mapped.Str is populated
+            case shared.AdsAudienceMappedTypeNumber:
+                // res.AdsAudience.Mapped.Number is populated
+            case shared.AdsAudienceMappedTypeBoolean:
+                // res.AdsAudience.Mapped.Boolean is populated
+            case shared.AdsAudienceMappedTypeArrayOfAdsAudience5:
+                // res.AdsAudience.Mapped.ArrayOfAdsAudience5 is populated
+        }
+
     }
 }
 ```
@@ -218,7 +243,7 @@ func main() {
     res, err := s.Audience.PatchAdsAudience(ctx, operations.PatchAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("d8c4714d-c33f-48e2-b596-67bb330754f2"),
+            ID: unifiedgosdk.Pointer("88bbc32e-0691-4dd8-b77d-0e2e72297740"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -227,7 +252,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-22T06:50:37.624Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-22T13:14:22.608Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -236,7 +261,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAudience != nil {
-        // handle response
+        switch res.AdsAudience.Mapped.Type {
+            case shared.AdsAudienceMappedTypeMapOfAny:
+                // res.AdsAudience.Mapped.MapOfAny is populated
+            case shared.AdsAudienceMappedTypeStr:
+                // res.AdsAudience.Mapped.Str is populated
+            case shared.AdsAudienceMappedTypeNumber:
+                // res.AdsAudience.Mapped.Number is populated
+            case shared.AdsAudienceMappedTypeBoolean:
+                // res.AdsAudience.Mapped.Boolean is populated
+            case shared.AdsAudienceMappedTypeArrayOfAdsAudience5:
+                // res.AdsAudience.Mapped.ArrayOfAdsAudience5 is populated
+        }
+
     }
 }
 ```
@@ -343,7 +380,7 @@ func main() {
     res, err := s.Audience.UpdateAdsAudience(ctx, operations.UpdateAdsAudienceRequest{
         AdsAudience: shared.AdsAudience{
             CreatedAt: types.MustNewTimeFromString("2023-11-10T10:18:59.315Z"),
-            ID: unifiedgosdk.Pointer("d8c4714d-c33f-48e2-b596-67bb330754f2"),
+            ID: unifiedgosdk.Pointer("88bbc32e-0691-4dd8-b77d-0e2e72297740"),
             IsReadOnly: unifiedgosdk.Pointer(false),
             MatchRatePercent: unifiedgosdk.Pointer[float64](32.0),
             MembershipDurationDays: unifiedgosdk.Pointer[float64](30.0),
@@ -352,7 +389,7 @@ func main() {
             Size: unifiedgosdk.Pointer[float64](352652.0),
             Status: shared.AdsAudienceStatusActive.ToPointer(),
             Type: shared.AdsAudienceTypeLookalike.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-22T06:50:37.624Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-22T13:14:22.608Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -361,7 +398,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAudience != nil {
-        // handle response
+        switch res.AdsAudience.Mapped.Type {
+            case shared.AdsAudienceMappedTypeMapOfAny:
+                // res.AdsAudience.Mapped.MapOfAny is populated
+            case shared.AdsAudienceMappedTypeStr:
+                // res.AdsAudience.Mapped.Str is populated
+            case shared.AdsAudienceMappedTypeNumber:
+                // res.AdsAudience.Mapped.Number is populated
+            case shared.AdsAudienceMappedTypeBoolean:
+                // res.AdsAudience.Mapped.Boolean is populated
+            case shared.AdsAudienceMappedTypeArrayOfAdsAudience5:
+                // res.AdsAudience.Mapped.ArrayOfAdsAudience5 is populated
+        }
+
     }
 }
 ```

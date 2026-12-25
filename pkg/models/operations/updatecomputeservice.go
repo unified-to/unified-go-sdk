@@ -35,6 +35,7 @@ const (
 	UpdateComputeServiceQueryParamFieldsEnv               UpdateComputeServiceQueryParamFields = "env"
 	UpdateComputeServiceQueryParamFieldsMetadata          UpdateComputeServiceQueryParamFields = "metadata"
 	UpdateComputeServiceQueryParamFieldsRaw               UpdateComputeServiceQueryParamFields = "raw"
+	UpdateComputeServiceQueryParamFieldsMapped            UpdateComputeServiceQueryParamFields = "mapped"
 )
 
 func (e UpdateComputeServiceQueryParamFields) ToPointer() *UpdateComputeServiceQueryParamFields {
@@ -67,6 +68,7 @@ func UpdateComputeServiceQueryParamFieldsValues() []UpdateComputeServiceQueryPar
 		UpdateComputeServiceQueryParamFieldsEnv,
 		UpdateComputeServiceQueryParamFieldsMetadata,
 		UpdateComputeServiceQueryParamFieldsRaw,
+		UpdateComputeServiceQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateComputeServiceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *UpdateComputeServiceQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateComputeServiceQueryParamFields(v)
 		return nil
 	default:

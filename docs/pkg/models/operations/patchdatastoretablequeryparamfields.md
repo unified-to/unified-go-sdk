@@ -27,3 +27,4 @@ value := operations.PatchDatastoreTableQueryParamFieldsID
 | `PatchDatastoreTableQueryParamFieldsParentID`      | parent_id                                          |
 | `PatchDatastoreTableQueryParamFieldsMetadata`      | metadata                                           |
 | `PatchDatastoreTableQueryParamFieldsRaw`           | raw                                                |
+| `PatchDatastoreTableQueryParamFieldsMapped`        | mapped                                             |

@@ -24,3 +24,4 @@ value := operations.PatchCalendarCalendarQueryParamFieldsID
 | `PatchCalendarCalendarQueryParamFieldsIsPrimary`   | is_primary                                         |
 | `PatchCalendarCalendarQueryParamFieldsMetadata`    | metadata                                           |
 | `PatchCalendarCalendarQueryParamFieldsRaw`         | raw                                                |
+| `PatchCalendarCalendarQueryParamFieldsMapped`      | mapped                                             |

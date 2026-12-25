@@ -31,3 +31,4 @@ value := operations.ListHealthcareImmunizationsQueryParamFieldsID
 | `ListHealthcareImmunizationsQueryParamFieldsNotes`          | notes                                                       |
 | `ListHealthcareImmunizationsQueryParamFieldsMetadata`       | metadata                                                    |
 | `ListHealthcareImmunizationsQueryParamFieldsRaw`            | raw                                                         |
+| `ListHealthcareImmunizationsQueryParamFieldsMapped`         | mapped                                                      |

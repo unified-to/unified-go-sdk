@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -39,6 +41,274 @@ func (e *IntervalUnit) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type PaymentSubscription1 struct {
+}
+
+func (p PaymentSubscription1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PaymentSubscription1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-paymentsubscription1
+// #endregion class-body-paymentsubscription1
+
+type PaymentSubscription5Type string
+
+const (
+	PaymentSubscription5TypePaymentSubscription1 PaymentSubscription5Type = "PaymentSubscription_1"
+	PaymentSubscription5TypeStr                  PaymentSubscription5Type = "str"
+	PaymentSubscription5TypeNumber               PaymentSubscription5Type = "number"
+	PaymentSubscription5TypeBoolean              PaymentSubscription5Type = "boolean"
+)
+
+type PaymentSubscription5 struct {
+	PaymentSubscription1 *PaymentSubscription1 `queryParam:"inline" union:"member"`
+	Str                  *string               `queryParam:"inline" union:"member"`
+	Number               *float64              `queryParam:"inline" union:"member"`
+	Boolean              *bool                 `queryParam:"inline" union:"member"`
+
+	Type PaymentSubscription5Type
+}
+
+func CreatePaymentSubscription5PaymentSubscription1(paymentSubscription1 PaymentSubscription1) PaymentSubscription5 {
+	typ := PaymentSubscription5TypePaymentSubscription1
+
+	return PaymentSubscription5{
+		PaymentSubscription1: &paymentSubscription1,
+		Type:                 typ,
+	}
+}
+
+func CreatePaymentSubscription5Str(str string) PaymentSubscription5 {
+	typ := PaymentSubscription5TypeStr
+
+	return PaymentSubscription5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePaymentSubscription5Number(number float64) PaymentSubscription5 {
+	typ := PaymentSubscription5TypeNumber
+
+	return PaymentSubscription5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePaymentSubscription5Boolean(boolean bool) PaymentSubscription5 {
+	typ := PaymentSubscription5TypeBoolean
+
+	return PaymentSubscription5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PaymentSubscription5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PaymentSubscription5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var paymentSubscription1 PaymentSubscription1 = PaymentSubscription1{}
+	if err := utils.UnmarshalJSON(data, &paymentSubscription1, "", true, nil); err == nil {
+		u.PaymentSubscription1 = &paymentSubscription1
+		u.Type = PaymentSubscription5TypePaymentSubscription1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PaymentSubscription5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PaymentSubscription5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PaymentSubscription5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PaymentSubscription5", string(data))
+}
+
+func (u PaymentSubscription5) MarshalJSON() ([]byte, error) {
+	if u.PaymentSubscription1 != nil {
+		return utils.MarshalJSON(u.PaymentSubscription1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PaymentSubscription5: all fields are null")
+}
+
+type PaymentSubscriptionMappedType string
+
+const (
+	PaymentSubscriptionMappedTypeMapOfAny                    PaymentSubscriptionMappedType = "mapOfAny"
+	PaymentSubscriptionMappedTypeStr                         PaymentSubscriptionMappedType = "str"
+	PaymentSubscriptionMappedTypeNumber                      PaymentSubscriptionMappedType = "number"
+	PaymentSubscriptionMappedTypeBoolean                     PaymentSubscriptionMappedType = "boolean"
+	PaymentSubscriptionMappedTypeArrayOfPaymentSubscription5 PaymentSubscriptionMappedType = "arrayOfPaymentSubscription5"
+)
+
+// PaymentSubscriptionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PaymentSubscriptionMapped struct {
+	MapOfAny                    map[string]any         `queryParam:"inline" union:"member"`
+	Str                         *string                `queryParam:"inline" union:"member"`
+	Number                      *float64               `queryParam:"inline" union:"member"`
+	Boolean                     *bool                  `queryParam:"inline" union:"member"`
+	ArrayOfPaymentSubscription5 []PaymentSubscription5 `queryParam:"inline" union:"member"`
+
+	Type PaymentSubscriptionMappedType
+}
+
+func CreatePaymentSubscriptionMappedMapOfAny(mapOfAny map[string]any) PaymentSubscriptionMapped {
+	typ := PaymentSubscriptionMappedTypeMapOfAny
+
+	return PaymentSubscriptionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePaymentSubscriptionMappedStr(str string) PaymentSubscriptionMapped {
+	typ := PaymentSubscriptionMappedTypeStr
+
+	return PaymentSubscriptionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePaymentSubscriptionMappedNumber(number float64) PaymentSubscriptionMapped {
+	typ := PaymentSubscriptionMappedTypeNumber
+
+	return PaymentSubscriptionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePaymentSubscriptionMappedBoolean(boolean bool) PaymentSubscriptionMapped {
+	typ := PaymentSubscriptionMappedTypeBoolean
+
+	return PaymentSubscriptionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePaymentSubscriptionMappedArrayOfPaymentSubscription5(arrayOfPaymentSubscription5 []PaymentSubscription5) PaymentSubscriptionMapped {
+	typ := PaymentSubscriptionMappedTypeArrayOfPaymentSubscription5
+
+	return PaymentSubscriptionMapped{
+		ArrayOfPaymentSubscription5: arrayOfPaymentSubscription5,
+		Type:                        typ,
+	}
+}
+
+func (u *PaymentSubscriptionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PaymentSubscriptionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PaymentSubscriptionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PaymentSubscriptionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PaymentSubscriptionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PaymentSubscriptionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPaymentSubscription5 []PaymentSubscription5 = []PaymentSubscription5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPaymentSubscription5, "", true, nil); err == nil {
+		u.ArrayOfPaymentSubscription5 = arrayOfPaymentSubscription5
+		u.Type = PaymentSubscriptionMappedTypeArrayOfPaymentSubscription5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PaymentSubscriptionMapped", string(data))
+}
+
+func (u PaymentSubscriptionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPaymentSubscription5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPaymentSubscription5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PaymentSubscriptionMapped: all fields are null")
 }
 
 type PaymentSubscriptionStatus string
@@ -101,7 +371,9 @@ type PaymentSubscription struct {
 	// a reference to an Accounting Invoice (reference to AccountingInvoice)
 	InvoiceID *string           `json:"invoice_id,omitempty"`
 	Lineitems []PaymentLineitem `json:"lineitems,omitempty"`
-	Metadata  []PaymentMetadata `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PaymentSubscriptionMapped `json:"mapped,omitempty"`
+	Metadata []PaymentMetadata          `json:"metadata,omitempty"`
 	// the month on which to charge a customer (1-12). Only applies when the interval_unit is YEAR.
 	Month *float64       `json:"month,omitempty"`
 	Raw   map[string]any `json:"raw,omitempty"`
@@ -227,6 +499,13 @@ func (p *PaymentSubscription) GetLineitems() []PaymentLineitem {
 		return nil
 	}
 	return p.Lineitems
+}
+
+func (p *PaymentSubscription) GetMapped() *PaymentSubscriptionMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PaymentSubscription) GetMetadata() []PaymentMetadata {

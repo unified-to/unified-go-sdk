@@ -32,6 +32,7 @@ const (
 	ListHrisTimeoffsQueryParamFieldsAttachments    ListHrisTimeoffsQueryParamFields = "attachments"
 	ListHrisTimeoffsQueryParamFieldsMetadata       ListHrisTimeoffsQueryParamFields = "metadata"
 	ListHrisTimeoffsQueryParamFieldsRaw            ListHrisTimeoffsQueryParamFields = "raw"
+	ListHrisTimeoffsQueryParamFieldsMapped         ListHrisTimeoffsQueryParamFields = "mapped"
 )
 
 func (e ListHrisTimeoffsQueryParamFields) ToPointer() *ListHrisTimeoffsQueryParamFields {
@@ -61,6 +62,7 @@ func ListHrisTimeoffsQueryParamFieldsValues() []ListHrisTimeoffsQueryParamFields
 		ListHrisTimeoffsQueryParamFieldsAttachments,
 		ListHrisTimeoffsQueryParamFieldsMetadata,
 		ListHrisTimeoffsQueryParamFieldsRaw,
+		ListHrisTimeoffsQueryParamFieldsMapped,
 	}
 }
 func (e *ListHrisTimeoffsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *ListHrisTimeoffsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListHrisTimeoffsQueryParamFields(v)
 		return nil
 	default:

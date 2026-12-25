@@ -52,7 +52,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("d829e4f1-5b08-4f01-a28f-8797830a0b75"),
+            ID: unifiedgosdk.Pointer("c61d9ff0-db9d-4057-940c-b841573c6838"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -71,7 +71,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-23T01:32:28.288Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-23T09:29:02.317Z"),
         },
         ConnectionID: "<id>",
     })
@@ -79,7 +79,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```
@@ -117,6 +129,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -134,7 +147,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```
@@ -252,7 +277,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("49ad0a5c-197d-413f-bf92-799d45db3f08"),
+            ID: unifiedgosdk.Pointer("5a3c2f7f-12c3-4189-9e0e-843b5b885fe1"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -271,7 +296,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-23T01:32:28.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-23T09:29:02.319Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -280,7 +305,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```
@@ -399,7 +436,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("49ad0a5c-197d-413f-bf92-799d45db3f08"),
+            ID: unifiedgosdk.Pointer("5a3c2f7f-12c3-4189-9e0e-843b5b885fe1"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -418,7 +455,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-23T01:32:28.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-23T09:29:02.319Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -427,7 +464,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```

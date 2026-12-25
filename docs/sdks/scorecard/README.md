@@ -43,7 +43,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("fa80b965-f139-4038-9a4a-83bd85761f88"),
+            ID: unifiedgosdk.Pointer("2fcd257e-41be-475b-8495-2954fb86517d"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -57,7 +57,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-23T05:08:00.607Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-23T11:28:42.700Z"),
         },
         ConnectionID: "<id>",
     })
@@ -65,7 +65,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsScorecard != nil {
-        // handle response
+        switch res.AtsScorecard.Mapped.Type {
+            case shared.AtsScorecardMappedTypeMapOfAny:
+                // res.AtsScorecard.Mapped.MapOfAny is populated
+            case shared.AtsScorecardMappedTypeStr:
+                // res.AtsScorecard.Mapped.Str is populated
+            case shared.AtsScorecardMappedTypeNumber:
+                // res.AtsScorecard.Mapped.Number is populated
+            case shared.AtsScorecardMappedTypeBoolean:
+                // res.AtsScorecard.Mapped.Boolean is populated
+            case shared.AtsScorecardMappedTypeArrayOfAtsScorecard5:
+                // res.AtsScorecard.Mapped.ArrayOfAtsScorecard5 is populated
+        }
+
     }
 }
 ```
@@ -103,6 +115,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -120,7 +133,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsScorecard != nil {
-        // handle response
+        switch res.AtsScorecard.Mapped.Type {
+            case shared.AtsScorecardMappedTypeMapOfAny:
+                // res.AtsScorecard.Mapped.MapOfAny is populated
+            case shared.AtsScorecardMappedTypeStr:
+                // res.AtsScorecard.Mapped.Str is populated
+            case shared.AtsScorecardMappedTypeNumber:
+                // res.AtsScorecard.Mapped.Number is populated
+            case shared.AtsScorecardMappedTypeBoolean:
+                // res.AtsScorecard.Mapped.Boolean is populated
+            case shared.AtsScorecardMappedTypeArrayOfAtsScorecard5:
+                // res.AtsScorecard.Mapped.ArrayOfAtsScorecard5 is populated
+        }
+
     }
 }
 ```
@@ -158,6 +183,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -175,7 +201,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcScorecard != nil {
-        // handle response
+        switch res.UcScorecard.Mapped.Type {
+            case shared.UcScorecardMappedTypeMapOfAny:
+                // res.UcScorecard.Mapped.MapOfAny is populated
+            case shared.UcScorecardMappedTypeStr:
+                // res.UcScorecard.Mapped.Str is populated
+            case shared.UcScorecardMappedTypeNumber:
+                // res.UcScorecard.Mapped.Number is populated
+            case shared.UcScorecardMappedTypeBoolean:
+                // res.UcScorecard.Mapped.Boolean is populated
+            case shared.UcScorecardMappedTypeArrayOfUcScorecard5:
+                // res.UcScorecard.Mapped.ArrayOfUcScorecard5 is populated
+        }
+
     }
 }
 ```
@@ -336,7 +374,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("1c156e6f-318a-4c09-9ca9-a4432dfea8b7"),
+            ID: unifiedgosdk.Pointer("2b38cc08-b5e7-48fc-a11f-426f6293e929"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -350,7 +388,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-23T05:08:00.608Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-23T11:28:42.702Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -359,7 +397,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsScorecard != nil {
-        // handle response
+        switch res.AtsScorecard.Mapped.Type {
+            case shared.AtsScorecardMappedTypeMapOfAny:
+                // res.AtsScorecard.Mapped.MapOfAny is populated
+            case shared.AtsScorecardMappedTypeStr:
+                // res.AtsScorecard.Mapped.Str is populated
+            case shared.AtsScorecardMappedTypeNumber:
+                // res.AtsScorecard.Mapped.Number is populated
+            case shared.AtsScorecardMappedTypeBoolean:
+                // res.AtsScorecard.Mapped.Boolean is populated
+            case shared.AtsScorecardMappedTypeArrayOfAtsScorecard5:
+                // res.AtsScorecard.Mapped.ArrayOfAtsScorecard5 is populated
+        }
+
     }
 }
 ```
@@ -467,7 +517,7 @@ func main() {
         AtsScorecard: shared.AtsScorecard{
             Comment: unifiedgosdk.Pointer("Aliquam."),
             CreatedAt: types.MustNewTimeFromString("2022-02-20T17:09:45.498Z"),
-            ID: unifiedgosdk.Pointer("1c156e6f-318a-4c09-9ca9-a4432dfea8b7"),
+            ID: unifiedgosdk.Pointer("2b38cc08-b5e7-48fc-a11f-426f6293e929"),
             Metadata: []shared.AtsMetadata{},
             Questions: []shared.AtsScorecardQuestion{
                 shared.AtsScorecardQuestion{
@@ -481,7 +531,7 @@ func main() {
                 },
             },
             Recommendation: shared.RecommendationStrongYes.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-06-23T05:08:00.608Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-23T11:28:42.702Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -490,7 +540,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsScorecard != nil {
-        // handle response
+        switch res.AtsScorecard.Mapped.Type {
+            case shared.AtsScorecardMappedTypeMapOfAny:
+                // res.AtsScorecard.Mapped.MapOfAny is populated
+            case shared.AtsScorecardMappedTypeStr:
+                // res.AtsScorecard.Mapped.Str is populated
+            case shared.AtsScorecardMappedTypeNumber:
+                // res.AtsScorecard.Mapped.Number is populated
+            case shared.AtsScorecardMappedTypeBoolean:
+                // res.AtsScorecard.Mapped.Boolean is populated
+            case shared.AtsScorecardMappedTypeArrayOfAtsScorecard5:
+                // res.AtsScorecard.Mapped.ArrayOfAtsScorecard5 is populated
+        }
+
     }
 }
 ```

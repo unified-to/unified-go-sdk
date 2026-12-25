@@ -35,3 +35,4 @@ value := operations.PatchComputeTemplateQueryParamFieldsID
 | `PatchComputeTemplateQueryParamFieldsLastUsedAt`   | last_used_at                                       |
 | `PatchComputeTemplateQueryParamFieldsMetadata`     | metadata                                           |
 | `PatchComputeTemplateQueryParamFieldsRaw`          | raw                                                |
+| `PatchComputeTemplateQueryParamFieldsMapped`       | mapped                                             |

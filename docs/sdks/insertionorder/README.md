@@ -40,11 +40,11 @@ func main() {
     res, err := s.Insertionorder.CreateAdsInsertionorder(ctx, operations.CreateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("874afa63-9c14-4daa-9214-86ca0210c9cf"),
+            ID: unifiedgosdk.Pointer("e4ddc68b-639e-40aa-80f8-09f05b68cba7"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T09:52:44.936Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T10:05:24.839Z"),
         },
         ConnectionID: "<id>",
     })
@@ -52,7 +52,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsInsertionorder != nil {
-        // handle response
+        switch res.AdsInsertionorder.Mapped.Type {
+            case shared.AdsInsertionorderMappedTypeMapOfAny:
+                // res.AdsInsertionorder.Mapped.MapOfAny is populated
+            case shared.AdsInsertionorderMappedTypeStr:
+                // res.AdsInsertionorder.Mapped.Str is populated
+            case shared.AdsInsertionorderMappedTypeNumber:
+                // res.AdsInsertionorder.Mapped.Number is populated
+            case shared.AdsInsertionorderMappedTypeBoolean:
+                // res.AdsInsertionorder.Mapped.Boolean is populated
+            case shared.AdsInsertionorderMappedTypeArrayOfAdsInsertionorder5:
+                // res.AdsInsertionorder.Mapped.ArrayOfAdsInsertionorder5 is populated
+        }
+
     }
 }
 ```
@@ -90,6 +102,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -107,7 +120,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsInsertionorder != nil {
-        // handle response
+        switch res.AdsInsertionorder.Mapped.Type {
+            case shared.AdsInsertionorderMappedTypeMapOfAny:
+                // res.AdsInsertionorder.Mapped.MapOfAny is populated
+            case shared.AdsInsertionorderMappedTypeStr:
+                // res.AdsInsertionorder.Mapped.Str is populated
+            case shared.AdsInsertionorderMappedTypeNumber:
+                // res.AdsInsertionorder.Mapped.Number is populated
+            case shared.AdsInsertionorderMappedTypeBoolean:
+                // res.AdsInsertionorder.Mapped.Boolean is populated
+            case shared.AdsInsertionorderMappedTypeArrayOfAdsInsertionorder5:
+                // res.AdsInsertionorder.Mapped.ArrayOfAdsInsertionorder5 is populated
+        }
+
     }
 }
 ```
@@ -213,11 +238,11 @@ func main() {
     res, err := s.Insertionorder.PatchAdsInsertionorder(ctx, operations.PatchAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("f6d42dd5-a07f-4d25-9b0d-6ddf402ea710"),
+            ID: unifiedgosdk.Pointer("41c3364a-8d2d-4128-baf0-cc8bbd45636b"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T09:52:44.936Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T10:05:24.839Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -226,7 +251,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsInsertionorder != nil {
-        // handle response
+        switch res.AdsInsertionorder.Mapped.Type {
+            case shared.AdsInsertionorderMappedTypeMapOfAny:
+                // res.AdsInsertionorder.Mapped.MapOfAny is populated
+            case shared.AdsInsertionorderMappedTypeStr:
+                // res.AdsInsertionorder.Mapped.Str is populated
+            case shared.AdsInsertionorderMappedTypeNumber:
+                // res.AdsInsertionorder.Mapped.Number is populated
+            case shared.AdsInsertionorderMappedTypeBoolean:
+                // res.AdsInsertionorder.Mapped.Boolean is populated
+            case shared.AdsInsertionorderMappedTypeArrayOfAdsInsertionorder5:
+                // res.AdsInsertionorder.Mapped.ArrayOfAdsInsertionorder5 is populated
+        }
+
     }
 }
 ```
@@ -333,11 +370,11 @@ func main() {
     res, err := s.Insertionorder.UpdateAdsInsertionorder(ctx, operations.UpdateAdsInsertionorderRequest{
         AdsInsertionorder: shared.AdsInsertionorder{
             CreatedAt: types.MustNewTimeFromString("2021-04-10T06:57:36.611Z"),
-            ID: unifiedgosdk.Pointer("f6d42dd5-a07f-4d25-9b0d-6ddf402ea710"),
+            ID: unifiedgosdk.Pointer("41c3364a-8d2d-4128-baf0-cc8bbd45636b"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Barton, Gorczany and Marks"),
             Status: shared.AdsInsertionorderStatusUnspecified.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-29T09:52:44.936Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-29T10:05:24.839Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -346,7 +383,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsInsertionorder != nil {
-        // handle response
+        switch res.AdsInsertionorder.Mapped.Type {
+            case shared.AdsInsertionorderMappedTypeMapOfAny:
+                // res.AdsInsertionorder.Mapped.MapOfAny is populated
+            case shared.AdsInsertionorderMappedTypeStr:
+                // res.AdsInsertionorder.Mapped.Str is populated
+            case shared.AdsInsertionorderMappedTypeNumber:
+                // res.AdsInsertionorder.Mapped.Number is populated
+            case shared.AdsInsertionorderMappedTypeBoolean:
+                // res.AdsInsertionorder.Mapped.Boolean is populated
+            case shared.AdsInsertionorderMappedTypeArrayOfAdsInsertionorder5:
+                // res.AdsInsertionorder.Mapped.ArrayOfAdsInsertionorder5 is populated
+        }
+
     }
 }
 ```

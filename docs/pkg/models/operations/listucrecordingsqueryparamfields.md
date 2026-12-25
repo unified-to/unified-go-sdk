@@ -32,3 +32,4 @@ value := operations.ListUcRecordingsQueryParamFieldsID
 | `ListUcRecordingsQueryParamFieldsConversationIdentifier` | conversation_identifier                                  |
 | `ListUcRecordingsQueryParamFieldsMetadata`               | metadata                                                 |
 | `ListUcRecordingsQueryParamFieldsRaw`                    | raw                                                      |
+| `ListUcRecordingsQueryParamFieldsMapped`                 | mapped                                                   |

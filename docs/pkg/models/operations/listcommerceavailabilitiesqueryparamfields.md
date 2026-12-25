@@ -23,3 +23,4 @@ value := operations.ListCommerceAvailabilitiesQueryParamFieldsLocationID
 | `ListCommerceAvailabilitiesQueryParamFieldsStaffUserID` | staff_user_id                                           |
 | `ListCommerceAvailabilitiesQueryParamFieldsMetadata`    | metadata                                                |
 | `ListCommerceAvailabilitiesQueryParamFieldsRaw`         | raw                                                     |
+| `ListCommerceAvailabilitiesQueryParamFieldsMapped`      | mapped                                                  |

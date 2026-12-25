@@ -29,6 +29,7 @@ const (
 	CreateUcRecordingQueryParamFieldsConversationIdentifier CreateUcRecordingQueryParamFields = "conversation_identifier"
 	CreateUcRecordingQueryParamFieldsMetadata               CreateUcRecordingQueryParamFields = "metadata"
 	CreateUcRecordingQueryParamFieldsRaw                    CreateUcRecordingQueryParamFields = "raw"
+	CreateUcRecordingQueryParamFieldsMapped                 CreateUcRecordingQueryParamFields = "mapped"
 )
 
 func (e CreateUcRecordingQueryParamFields) ToPointer() *CreateUcRecordingQueryParamFields {
@@ -55,6 +56,7 @@ func CreateUcRecordingQueryParamFieldsValues() []CreateUcRecordingQueryParamFiel
 		CreateUcRecordingQueryParamFieldsConversationIdentifier,
 		CreateUcRecordingQueryParamFieldsMetadata,
 		CreateUcRecordingQueryParamFieldsRaw,
+		CreateUcRecordingQueryParamFieldsMapped,
 	}
 }
 func (e *CreateUcRecordingQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *CreateUcRecordingQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateUcRecordingQueryParamFields(v)
 		return nil
 	default:

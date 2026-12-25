@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PlmDocument1 struct {
+}
+
+func (p PlmDocument1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlmDocument1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-plmdocument1
+// #endregion class-body-plmdocument1
+
+type PlmDocument5Type string
+
+const (
+	PlmDocument5TypePlmDocument1 PlmDocument5Type = "PlmDocument_1"
+	PlmDocument5TypeStr          PlmDocument5Type = "str"
+	PlmDocument5TypeNumber       PlmDocument5Type = "number"
+	PlmDocument5TypeBoolean      PlmDocument5Type = "boolean"
+)
+
+type PlmDocument5 struct {
+	PlmDocument1 *PlmDocument1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type PlmDocument5Type
+}
+
+func CreatePlmDocument5PlmDocument1(plmDocument1 PlmDocument1) PlmDocument5 {
+	typ := PlmDocument5TypePlmDocument1
+
+	return PlmDocument5{
+		PlmDocument1: &plmDocument1,
+		Type:         typ,
+	}
+}
+
+func CreatePlmDocument5Str(str string) PlmDocument5 {
+	typ := PlmDocument5TypeStr
+
+	return PlmDocument5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmDocument5Number(number float64) PlmDocument5 {
+	typ := PlmDocument5TypeNumber
+
+	return PlmDocument5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmDocument5Boolean(boolean bool) PlmDocument5 {
+	typ := PlmDocument5TypeBoolean
+
+	return PlmDocument5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PlmDocument5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmDocument5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var plmDocument1 PlmDocument1 = PlmDocument1{}
+	if err := utils.UnmarshalJSON(data, &plmDocument1, "", true, nil); err == nil {
+		u.PlmDocument1 = &plmDocument1
+		u.Type = PlmDocument5TypePlmDocument1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmDocument5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmDocument5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmDocument5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmDocument5", string(data))
+}
+
+func (u PlmDocument5) MarshalJSON() ([]byte, error) {
+	if u.PlmDocument1 != nil {
+		return utils.MarshalJSON(u.PlmDocument1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmDocument5: all fields are null")
+}
+
+type PlmDocumentMappedType string
+
+const (
+	PlmDocumentMappedTypeMapOfAny            PlmDocumentMappedType = "mapOfAny"
+	PlmDocumentMappedTypeStr                 PlmDocumentMappedType = "str"
+	PlmDocumentMappedTypeNumber              PlmDocumentMappedType = "number"
+	PlmDocumentMappedTypeBoolean             PlmDocumentMappedType = "boolean"
+	PlmDocumentMappedTypeArrayOfPlmDocument5 PlmDocumentMappedType = "arrayOfPlmDocument5"
+)
+
+// PlmDocumentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PlmDocumentMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfPlmDocument5 []PlmDocument5 `queryParam:"inline" union:"member"`
+
+	Type PlmDocumentMappedType
+}
+
+func CreatePlmDocumentMappedMapOfAny(mapOfAny map[string]any) PlmDocumentMapped {
+	typ := PlmDocumentMappedTypeMapOfAny
+
+	return PlmDocumentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePlmDocumentMappedStr(str string) PlmDocumentMapped {
+	typ := PlmDocumentMappedTypeStr
+
+	return PlmDocumentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmDocumentMappedNumber(number float64) PlmDocumentMapped {
+	typ := PlmDocumentMappedTypeNumber
+
+	return PlmDocumentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmDocumentMappedBoolean(boolean bool) PlmDocumentMapped {
+	typ := PlmDocumentMappedTypeBoolean
+
+	return PlmDocumentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePlmDocumentMappedArrayOfPlmDocument5(arrayOfPlmDocument5 []PlmDocument5) PlmDocumentMapped {
+	typ := PlmDocumentMappedTypeArrayOfPlmDocument5
+
+	return PlmDocumentMapped{
+		ArrayOfPlmDocument5: arrayOfPlmDocument5,
+		Type:                typ,
+	}
+}
+
+func (u *PlmDocumentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmDocumentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PlmDocumentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmDocumentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmDocumentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmDocumentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPlmDocument5 []PlmDocument5 = []PlmDocument5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPlmDocument5, "", true, nil); err == nil {
+		u.ArrayOfPlmDocument5 = arrayOfPlmDocument5
+		u.Type = PlmDocumentMappedTypeArrayOfPlmDocument5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmDocumentMapped", string(data))
+}
+
+func (u PlmDocumentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPlmDocument5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPlmDocument5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmDocumentMapped: all fields are null")
+}
 
 // PlmDocumentStatus - Normalized lifecycle status of a part or document revision
 type PlmDocumentStatus string
@@ -94,6 +364,8 @@ type PlmDocument struct {
 	FileIds        []string `json:"file_ids,omitempty"`
 	ID             *string  `json:"id,omitempty"`
 	LifecycleState *string  `json:"lifecycle_state,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PlmDocumentMapped `json:"mapped,omitempty"`
 	// Vendor ID shared by every revision of the same document; not a unified object
 	MasterIdentifier *string       `json:"master_identifier,omitempty"`
 	Metadata         []PlmMetadata `json:"metadata,omitempty"`
@@ -168,6 +440,13 @@ func (p *PlmDocument) GetLifecycleState() *string {
 		return nil
 	}
 	return p.LifecycleState
+}
+
+func (p *PlmDocument) GetMapped() *PlmDocumentMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PlmDocument) GetMasterIdentifier() *string {

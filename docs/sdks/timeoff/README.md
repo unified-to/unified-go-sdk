@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeoff.CreateHrisTimeoff(ctx, operations.CreateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-28T05:37:21.759Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-28T07:22:04.721Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -53,16 +53,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-07T16:47:26.699Z"),
-            ID: unifiedgosdk.Pointer("494ef34e-6350-4f4d-b50e-4363c4500136"),
+            EndAt: types.MustNewTimeFromString("2025-02-08T07:31:36.812Z"),
+            ID: unifiedgosdk.Pointer("08135199-41c7-4059-9e11-7d42e5112cf1"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-29T01:43:10.410Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-29T10:26:40.920Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-22T12:29:53.146Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-22T15:59:10.477Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeoff != nil {
-        // handle response
+        switch res.HrisTimeoff.Mapped.Type {
+            case shared.HrisTimeoffMappedTypeMapOfAny:
+                // res.HrisTimeoff.Mapped.MapOfAny is populated
+            case shared.HrisTimeoffMappedTypeStr:
+                // res.HrisTimeoff.Mapped.Str is populated
+            case shared.HrisTimeoffMappedTypeNumber:
+                // res.HrisTimeoff.Mapped.Number is populated
+            case shared.HrisTimeoffMappedTypeBoolean:
+                // res.HrisTimeoff.Mapped.Boolean is populated
+            case shared.HrisTimeoffMappedTypeArrayOfHrisTimeoff5:
+                // res.HrisTimeoff.Mapped.ArrayOfHrisTimeoff5 is populated
+        }
+
     }
 }
 ```
@@ -109,6 +121,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -126,7 +139,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeoff != nil {
-        // handle response
+        switch res.HrisTimeoff.Mapped.Type {
+            case shared.HrisTimeoffMappedTypeMapOfAny:
+                // res.HrisTimeoff.Mapped.MapOfAny is populated
+            case shared.HrisTimeoffMappedTypeStr:
+                // res.HrisTimeoff.Mapped.Str is populated
+            case shared.HrisTimeoffMappedTypeNumber:
+                // res.HrisTimeoff.Mapped.Number is populated
+            case shared.HrisTimeoffMappedTypeBoolean:
+                // res.HrisTimeoff.Mapped.Boolean is populated
+            case shared.HrisTimeoffMappedTypeArrayOfHrisTimeoff5:
+                // res.HrisTimeoff.Mapped.ArrayOfHrisTimeoff5 is populated
+        }
+
     }
 }
 ```
@@ -231,7 +256,7 @@ func main() {
 
     res, err := s.Timeoff.PatchHrisTimeoff(ctx, operations.PatchHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-28T05:37:21.760Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-28T07:22:04.721Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -245,16 +270,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-07T16:47:26.702Z"),
-            ID: unifiedgosdk.Pointer("94a1797c-7389-46e2-a930-137b9b3bf627"),
+            EndAt: types.MustNewTimeFromString("2025-02-08T07:31:36.816Z"),
+            ID: unifiedgosdk.Pointer("34053209-decd-4a85-8a00-fb17acf60013"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-29T01:43:10.411Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-29T10:26:40.922Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-22T12:29:53.147Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-22T15:59:10.478Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -264,7 +289,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeoff != nil {
-        // handle response
+        switch res.HrisTimeoff.Mapped.Type {
+            case shared.HrisTimeoffMappedTypeMapOfAny:
+                // res.HrisTimeoff.Mapped.MapOfAny is populated
+            case shared.HrisTimeoffMappedTypeStr:
+                // res.HrisTimeoff.Mapped.Str is populated
+            case shared.HrisTimeoffMappedTypeNumber:
+                // res.HrisTimeoff.Mapped.Number is populated
+            case shared.HrisTimeoffMappedTypeBoolean:
+                // res.HrisTimeoff.Mapped.Boolean is populated
+            case shared.HrisTimeoffMappedTypeArrayOfHrisTimeoff5:
+                // res.HrisTimeoff.Mapped.ArrayOfHrisTimeoff5 is populated
+        }
+
     }
 }
 ```
@@ -370,7 +407,7 @@ func main() {
 
     res, err := s.Timeoff.UpdateHrisTimeoff(ctx, operations.UpdateHrisTimeoffRequest{
         HrisTimeoff: shared.HrisTimeoff{
-            ApprovedAt: types.MustNewTimeFromString("2022-02-28T05:37:21.760Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-02-28T07:22:04.721Z"),
             Attachments: []shared.HrisAttachment{
                 shared.HrisAttachment{
                     ContentType: unifiedgosdk.Pointer("application/pdf"),
@@ -384,16 +421,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-10-06T18:00:20.615Z"),
             Duration: unifiedgosdk.Pointer[float64](4.0),
             DurationType: shared.DurationTypeDay.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2025-02-07T16:47:26.702Z"),
-            ID: unifiedgosdk.Pointer("94a1797c-7389-46e2-a930-137b9b3bf627"),
+            EndAt: types.MustNewTimeFromString("2025-02-08T07:31:36.816Z"),
+            ID: unifiedgosdk.Pointer("34053209-decd-4a85-8a00-fb17acf60013"),
             IsPaid: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             OriginalType: unifiedgosdk.Pointer("blandior ventus"),
             Reason: unifiedgosdk.Pointer("tam"),
-            StartAt: types.MustNewTimeFromString("2023-09-29T01:43:10.411Z"),
+            StartAt: types.MustNewTimeFromString("2023-09-29T10:26:40.922Z"),
             Status: shared.HrisTimeoffStatusDenied.ToPointer(),
             Type: shared.HrisTimeoffTypeInLieu.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-22T12:29:53.147Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-22T15:59:10.478Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -403,7 +440,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeoff != nil {
-        // handle response
+        switch res.HrisTimeoff.Mapped.Type {
+            case shared.HrisTimeoffMappedTypeMapOfAny:
+                // res.HrisTimeoff.Mapped.MapOfAny is populated
+            case shared.HrisTimeoffMappedTypeStr:
+                // res.HrisTimeoff.Mapped.Str is populated
+            case shared.HrisTimeoffMappedTypeNumber:
+                // res.HrisTimeoff.Mapped.Number is populated
+            case shared.HrisTimeoffMappedTypeBoolean:
+                // res.HrisTimeoff.Mapped.Boolean is populated
+            case shared.HrisTimeoffMappedTypeArrayOfHrisTimeoff5:
+                // res.HrisTimeoff.Mapped.ArrayOfHrisTimeoff5 is populated
+        }
+
     }
 }
 ```

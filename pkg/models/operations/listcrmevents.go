@@ -31,6 +31,7 @@ const (
 	ListCrmEventsQueryParamFieldsUserID         ListCrmEventsQueryParamFields = "user_id"
 	ListCrmEventsQueryParamFieldsMetadata       ListCrmEventsQueryParamFields = "metadata"
 	ListCrmEventsQueryParamFieldsRaw            ListCrmEventsQueryParamFields = "raw"
+	ListCrmEventsQueryParamFieldsMapped         ListCrmEventsQueryParamFields = "mapped"
 )
 
 func (e ListCrmEventsQueryParamFields) ToPointer() *ListCrmEventsQueryParamFields {
@@ -59,6 +60,7 @@ func ListCrmEventsQueryParamFieldsValues() []ListCrmEventsQueryParamFields {
 		ListCrmEventsQueryParamFieldsUserID,
 		ListCrmEventsQueryParamFieldsMetadata,
 		ListCrmEventsQueryParamFieldsRaw,
+		ListCrmEventsQueryParamFieldsMapped,
 	}
 }
 func (e *ListCrmEventsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *ListCrmEventsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCrmEventsQueryParamFields(v)
 		return nil
 	default:

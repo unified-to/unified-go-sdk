@@ -22,6 +22,7 @@ const (
 	CreateRepoOrganizationQueryParamFieldsUserIds     CreateRepoOrganizationQueryParamFields = "user_ids"
 	CreateRepoOrganizationQueryParamFieldsMetadata    CreateRepoOrganizationQueryParamFields = "metadata"
 	CreateRepoOrganizationQueryParamFieldsRaw         CreateRepoOrganizationQueryParamFields = "raw"
+	CreateRepoOrganizationQueryParamFieldsMapped      CreateRepoOrganizationQueryParamFields = "mapped"
 )
 
 func (e CreateRepoOrganizationQueryParamFields) ToPointer() *CreateRepoOrganizationQueryParamFields {
@@ -41,6 +42,7 @@ func CreateRepoOrganizationQueryParamFieldsValues() []CreateRepoOrganizationQuer
 		CreateRepoOrganizationQueryParamFieldsUserIds,
 		CreateRepoOrganizationQueryParamFieldsMetadata,
 		CreateRepoOrganizationQueryParamFieldsRaw,
+		CreateRepoOrganizationQueryParamFieldsMapped,
 	}
 }
 func (e *CreateRepoOrganizationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *CreateRepoOrganizationQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateRepoOrganizationQueryParamFields(v)
 		return nil
 	default:

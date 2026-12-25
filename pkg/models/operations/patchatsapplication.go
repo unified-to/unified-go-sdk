@@ -31,6 +31,7 @@ const (
 	PatchAtsApplicationQueryParamFieldsOriginalSubstatus PatchAtsApplicationQueryParamFields = "original_substatus"
 	PatchAtsApplicationQueryParamFieldsSummary           PatchAtsApplicationQueryParamFields = "summary"
 	PatchAtsApplicationQueryParamFieldsRaw               PatchAtsApplicationQueryParamFields = "raw"
+	PatchAtsApplicationQueryParamFieldsMapped            PatchAtsApplicationQueryParamFields = "mapped"
 )
 
 func (e PatchAtsApplicationQueryParamFields) ToPointer() *PatchAtsApplicationQueryParamFields {
@@ -59,6 +60,7 @@ func PatchAtsApplicationQueryParamFieldsValues() []PatchAtsApplicationQueryParam
 		PatchAtsApplicationQueryParamFieldsOriginalSubstatus,
 		PatchAtsApplicationQueryParamFieldsSummary,
 		PatchAtsApplicationQueryParamFieldsRaw,
+		PatchAtsApplicationQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAtsApplicationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *PatchAtsApplicationQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "summary":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAtsApplicationQueryParamFields(v)
 		return nil
 	default:

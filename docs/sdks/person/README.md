@@ -79,6 +79,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -95,7 +96,19 @@ func main() {
         log.Fatal(err)
     }
     if res.EnrichPerson != nil {
-        // handle response
+        switch res.EnrichPerson.Mapped.Type {
+            case shared.EnrichPersonMappedTypeMapOfAny:
+                // res.EnrichPerson.Mapped.MapOfAny is populated
+            case shared.EnrichPersonMappedTypeStr:
+                // res.EnrichPerson.Mapped.Str is populated
+            case shared.EnrichPersonMappedTypeNumber:
+                // res.EnrichPerson.Mapped.Number is populated
+            case shared.EnrichPersonMappedTypeBoolean:
+                // res.EnrichPerson.Mapped.Boolean is populated
+            case shared.EnrichPersonMappedTypeArrayOfEnrichPerson5:
+                // res.EnrichPerson.Mapped.ArrayOfEnrichPerson5 is populated
+        }
+
     }
 }
 ```

@@ -38,3 +38,4 @@ value := operations.GetHrisPayrollQueryParamFieldsID
 | `GetHrisPayrollQueryParamFieldsPayslipIds`                 | payslip_ids                                                |
 | `GetHrisPayrollQueryParamFieldsMetadata`                   | metadata                                                   |
 | `GetHrisPayrollQueryParamFieldsRaw`                        | raw                                                        |
+| `GetHrisPayrollQueryParamFieldsMapped`                     | mapped                                                     |

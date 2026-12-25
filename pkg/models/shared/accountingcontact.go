@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingContact1 struct {
+}
+
+func (a AccountingContact1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingContact1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingcontact1
+// #endregion class-body-accountingcontact1
+
+type AccountingContact5Type string
+
+const (
+	AccountingContact5TypeAccountingContact1 AccountingContact5Type = "AccountingContact_1"
+	AccountingContact5TypeStr                AccountingContact5Type = "str"
+	AccountingContact5TypeNumber             AccountingContact5Type = "number"
+	AccountingContact5TypeBoolean            AccountingContact5Type = "boolean"
+)
+
+type AccountingContact5 struct {
+	AccountingContact1 *AccountingContact1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type AccountingContact5Type
+}
+
+func CreateAccountingContact5AccountingContact1(accountingContact1 AccountingContact1) AccountingContact5 {
+	typ := AccountingContact5TypeAccountingContact1
+
+	return AccountingContact5{
+		AccountingContact1: &accountingContact1,
+		Type:               typ,
+	}
+}
+
+func CreateAccountingContact5Str(str string) AccountingContact5 {
+	typ := AccountingContact5TypeStr
+
+	return AccountingContact5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingContact5Number(number float64) AccountingContact5 {
+	typ := AccountingContact5TypeNumber
+
+	return AccountingContact5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingContact5Boolean(boolean bool) AccountingContact5 {
+	typ := AccountingContact5TypeBoolean
+
+	return AccountingContact5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingContact5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingContact5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingContact1 AccountingContact1 = AccountingContact1{}
+	if err := utils.UnmarshalJSON(data, &accountingContact1, "", true, nil); err == nil {
+		u.AccountingContact1 = &accountingContact1
+		u.Type = AccountingContact5TypeAccountingContact1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingContact5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingContact5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingContact5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingContact5", string(data))
+}
+
+func (u AccountingContact5) MarshalJSON() ([]byte, error) {
+	if u.AccountingContact1 != nil {
+		return utils.MarshalJSON(u.AccountingContact1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingContact5: all fields are null")
+}
+
+type AccountingContactMappedType string
+
+const (
+	AccountingContactMappedTypeMapOfAny                  AccountingContactMappedType = "mapOfAny"
+	AccountingContactMappedTypeStr                       AccountingContactMappedType = "str"
+	AccountingContactMappedTypeNumber                    AccountingContactMappedType = "number"
+	AccountingContactMappedTypeBoolean                   AccountingContactMappedType = "boolean"
+	AccountingContactMappedTypeArrayOfAccountingContact5 AccountingContactMappedType = "arrayOfAccountingContact5"
+)
+
+// AccountingContactMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingContactMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfAccountingContact5 []AccountingContact5 `queryParam:"inline" union:"member"`
+
+	Type AccountingContactMappedType
+}
+
+func CreateAccountingContactMappedMapOfAny(mapOfAny map[string]any) AccountingContactMapped {
+	typ := AccountingContactMappedTypeMapOfAny
+
+	return AccountingContactMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingContactMappedStr(str string) AccountingContactMapped {
+	typ := AccountingContactMappedTypeStr
+
+	return AccountingContactMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingContactMappedNumber(number float64) AccountingContactMapped {
+	typ := AccountingContactMappedTypeNumber
+
+	return AccountingContactMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingContactMappedBoolean(boolean bool) AccountingContactMapped {
+	typ := AccountingContactMappedTypeBoolean
+
+	return AccountingContactMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingContactMappedArrayOfAccountingContact5(arrayOfAccountingContact5 []AccountingContact5) AccountingContactMapped {
+	typ := AccountingContactMappedTypeArrayOfAccountingContact5
+
+	return AccountingContactMapped{
+		ArrayOfAccountingContact5: arrayOfAccountingContact5,
+		Type:                      typ,
+	}
+}
+
+func (u *AccountingContactMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingContactMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingContactMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingContactMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingContactMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingContactMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingContact5 []AccountingContact5 = []AccountingContact5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingContact5, "", true, nil); err == nil {
+		u.ArrayOfAccountingContact5 = arrayOfAccountingContact5
+		u.Type = AccountingContactMappedTypeArrayOfAccountingContact5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingContactMapped", string(data))
+}
+
+func (u AccountingContactMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingContact5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingContact5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingContactMapped: all fields are null")
+}
 
 type AccountingContactPaymentTerms string
 
@@ -119,12 +389,14 @@ type AccountingContact struct {
 	FirstName *string           `json:"first_name,omitempty"`
 	ID        *string           `json:"id,omitempty"`
 	// contact account numbers such as registration, A membership or identification reference to help to identify and search customers
-	Identification *string              `json:"identification,omitempty"`
-	IsActive       *bool                `json:"is_active,omitempty"`
-	IsCustomer     *bool                `json:"is_customer,omitempty"`
-	IsSupplier     *bool                `json:"is_supplier,omitempty"`
-	LastName       *string              `json:"last_name,omitempty"`
-	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
+	Identification *string `json:"identification,omitempty"`
+	IsActive       *bool   `json:"is_active,omitempty"`
+	IsCustomer     *bool   `json:"is_customer,omitempty"`
+	IsSupplier     *bool   `json:"is_supplier,omitempty"`
+	LastName       *string `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingContactMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata     `json:"metadata,omitempty"`
 	// The contact's display name: the company name for a business, or the person's full name
 	Name           *string                          `json:"name,omitempty"`
 	Notes          *string                          `json:"notes,omitempty"`
@@ -261,6 +533,13 @@ func (a *AccountingContact) GetLastName() *string {
 		return nil
 	}
 	return a.LastName
+}
+
+func (a *AccountingContact) GetMapped() *AccountingContactMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingContact) GetMetadata() []AccountingMetadata {

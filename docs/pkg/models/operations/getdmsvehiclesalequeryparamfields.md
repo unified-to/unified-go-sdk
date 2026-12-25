@@ -48,3 +48,4 @@ value := operations.GetDmsVehiclesaleQueryParamFieldsID
 | `GetDmsVehiclesaleQueryParamFieldsNotes`                 | notes                                                    |
 | `GetDmsVehiclesaleQueryParamFieldsMetadata`              | metadata                                                 |
 | `GetDmsVehiclesaleQueryParamFieldsRaw`                   | raw                                                      |
+| `GetDmsVehiclesaleQueryParamFieldsMapped`                | mapped                                                   |

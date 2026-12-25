@@ -24,4 +24,5 @@ value := operations.PatchTicketingNoteQueryParamFieldsID
 | `PatchTicketingNoteQueryParamFieldsUserID`      | user_id                                         |
 | `PatchTicketingNoteQueryParamFieldsMetadata`    | metadata                                        |
 | `PatchTicketingNoteQueryParamFieldsRaw`         | raw                                             |
+| `PatchTicketingNoteQueryParamFieldsMapped`      | mapped                                          |
 | `PatchTicketingNoteQueryParamFieldsIsPrivate`   | is_private                                      |

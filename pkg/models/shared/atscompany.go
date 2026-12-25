@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AtsCompany1 struct {
+}
+
+func (a AtsCompany1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsCompany1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atscompany1
+// #endregion class-body-atscompany1
+
+type AtsCompany5Type string
+
+const (
+	AtsCompany5TypeAtsCompany1 AtsCompany5Type = "AtsCompany_1"
+	AtsCompany5TypeStr         AtsCompany5Type = "str"
+	AtsCompany5TypeNumber      AtsCompany5Type = "number"
+	AtsCompany5TypeBoolean     AtsCompany5Type = "boolean"
+)
+
+type AtsCompany5 struct {
+	AtsCompany1 *AtsCompany1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type AtsCompany5Type
+}
+
+func CreateAtsCompany5AtsCompany1(atsCompany1 AtsCompany1) AtsCompany5 {
+	typ := AtsCompany5TypeAtsCompany1
+
+	return AtsCompany5{
+		AtsCompany1: &atsCompany1,
+		Type:        typ,
+	}
+}
+
+func CreateAtsCompany5Str(str string) AtsCompany5 {
+	typ := AtsCompany5TypeStr
+
+	return AtsCompany5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsCompany5Number(number float64) AtsCompany5 {
+	typ := AtsCompany5TypeNumber
+
+	return AtsCompany5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsCompany5Boolean(boolean bool) AtsCompany5 {
+	typ := AtsCompany5TypeBoolean
+
+	return AtsCompany5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsCompany5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsCompany5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsCompany1 AtsCompany1 = AtsCompany1{}
+	if err := utils.UnmarshalJSON(data, &atsCompany1, "", true, nil); err == nil {
+		u.AtsCompany1 = &atsCompany1
+		u.Type = AtsCompany5TypeAtsCompany1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsCompany5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsCompany5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsCompany5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsCompany5", string(data))
+}
+
+func (u AtsCompany5) MarshalJSON() ([]byte, error) {
+	if u.AtsCompany1 != nil {
+		return utils.MarshalJSON(u.AtsCompany1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsCompany5: all fields are null")
+}
+
+type AtsCompanyMappedType string
+
+const (
+	AtsCompanyMappedTypeMapOfAny           AtsCompanyMappedType = "mapOfAny"
+	AtsCompanyMappedTypeStr                AtsCompanyMappedType = "str"
+	AtsCompanyMappedTypeNumber             AtsCompanyMappedType = "number"
+	AtsCompanyMappedTypeBoolean            AtsCompanyMappedType = "boolean"
+	AtsCompanyMappedTypeArrayOfAtsCompany5 AtsCompanyMappedType = "arrayOfAtsCompany5"
+)
+
+// AtsCompanyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsCompanyMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAtsCompany5 []AtsCompany5  `queryParam:"inline" union:"member"`
+
+	Type AtsCompanyMappedType
+}
+
+func CreateAtsCompanyMappedMapOfAny(mapOfAny map[string]any) AtsCompanyMapped {
+	typ := AtsCompanyMappedTypeMapOfAny
+
+	return AtsCompanyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsCompanyMappedStr(str string) AtsCompanyMapped {
+	typ := AtsCompanyMappedTypeStr
+
+	return AtsCompanyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsCompanyMappedNumber(number float64) AtsCompanyMapped {
+	typ := AtsCompanyMappedTypeNumber
+
+	return AtsCompanyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsCompanyMappedBoolean(boolean bool) AtsCompanyMapped {
+	typ := AtsCompanyMappedTypeBoolean
+
+	return AtsCompanyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsCompanyMappedArrayOfAtsCompany5(arrayOfAtsCompany5 []AtsCompany5) AtsCompanyMapped {
+	typ := AtsCompanyMappedTypeArrayOfAtsCompany5
+
+	return AtsCompanyMapped{
+		ArrayOfAtsCompany5: arrayOfAtsCompany5,
+		Type:               typ,
+	}
+}
+
+func (u *AtsCompanyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsCompanyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsCompanyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsCompanyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsCompanyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsCompanyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsCompany5 []AtsCompany5 = []AtsCompany5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsCompany5, "", true, nil); err == nil {
+		u.ArrayOfAtsCompany5 = arrayOfAtsCompany5
+		u.Type = AtsCompanyMappedTypeArrayOfAtsCompany5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsCompanyMapped", string(data))
+}
+
+func (u AtsCompanyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsCompany5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsCompany5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsCompanyMapped: all fields are null")
+}
 
 type AtsCompany struct {
 	Address *PropertyAtsCompanyAddress `json:"address,omitempty"`
@@ -15,8 +285,10 @@ type AtsCompany struct {
 	Fees []AtsFee `json:"fees,omitempty"`
 	ID   *string  `json:"id,omitempty"`
 	// The URL of the company's logo
-	LogoURL  *string       `json:"logo_url,omitempty"`
-	Metadata []AtsMetadata `json:"metadata,omitempty"`
+	LogoURL *string `json:"logo_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AtsCompanyMapped `json:"mapped,omitempty"`
+	Metadata []AtsMetadata     `json:"metadata,omitempty"`
 	// The company's name
 	Name         *string        `json:"name,omitempty"`
 	ParentID     *string        `json:"parent_id,omitempty"`
@@ -72,6 +344,13 @@ func (a *AtsCompany) GetLogoURL() *string {
 		return nil
 	}
 	return a.LogoURL
+}
+
+func (a *AtsCompany) GetMapped() *AtsCompanyMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsCompany) GetMetadata() []AtsMetadata {

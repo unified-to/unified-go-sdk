@@ -35,3 +35,4 @@ value := operations.CreateHrisBenefitQueryParamFieldsID
 | `CreateHrisBenefitQueryParamFieldsEmployerContributionCategory`  | employer_contribution_category                                   |
 | `CreateHrisBenefitQueryParamFieldsMetadata`                      | metadata                                                         |
 | `CreateHrisBenefitQueryParamFieldsRaw`                           | raw                                                              |
+| `CreateHrisBenefitQueryParamFieldsMapped`                        | mapped                                                           |

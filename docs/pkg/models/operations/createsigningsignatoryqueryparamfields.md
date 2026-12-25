@@ -27,4 +27,5 @@ value := operations.CreateSigningSignatoryQueryParamFieldsID
 | `CreateSigningSignatoryQueryParamFieldsSignedAt`      | signed_at                                             |
 | `CreateSigningSignatoryQueryParamFieldsDeclineReason` | decline_reason                                        |
 | `CreateSigningSignatoryQueryParamFieldsRaw`           | raw                                                   |
+| `CreateSigningSignatoryQueryParamFieldsMapped`        | mapped                                                |
 | `CreateSigningSignatoryQueryParamFieldsMetadata`      | metadata                                              |

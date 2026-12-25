@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AtsScorecard1 struct {
+}
+
+func (a AtsScorecard1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsScorecard1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atsscorecard1
+// #endregion class-body-atsscorecard1
+
+type AtsScorecard5Type string
+
+const (
+	AtsScorecard5TypeAtsScorecard1 AtsScorecard5Type = "AtsScorecard_1"
+	AtsScorecard5TypeStr           AtsScorecard5Type = "str"
+	AtsScorecard5TypeNumber        AtsScorecard5Type = "number"
+	AtsScorecard5TypeBoolean       AtsScorecard5Type = "boolean"
+)
+
+type AtsScorecard5 struct {
+	AtsScorecard1 *AtsScorecard1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type AtsScorecard5Type
+}
+
+func CreateAtsScorecard5AtsScorecard1(atsScorecard1 AtsScorecard1) AtsScorecard5 {
+	typ := AtsScorecard5TypeAtsScorecard1
+
+	return AtsScorecard5{
+		AtsScorecard1: &atsScorecard1,
+		Type:          typ,
+	}
+}
+
+func CreateAtsScorecard5Str(str string) AtsScorecard5 {
+	typ := AtsScorecard5TypeStr
+
+	return AtsScorecard5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsScorecard5Number(number float64) AtsScorecard5 {
+	typ := AtsScorecard5TypeNumber
+
+	return AtsScorecard5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsScorecard5Boolean(boolean bool) AtsScorecard5 {
+	typ := AtsScorecard5TypeBoolean
+
+	return AtsScorecard5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsScorecard5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsScorecard5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsScorecard1 AtsScorecard1 = AtsScorecard1{}
+	if err := utils.UnmarshalJSON(data, &atsScorecard1, "", true, nil); err == nil {
+		u.AtsScorecard1 = &atsScorecard1
+		u.Type = AtsScorecard5TypeAtsScorecard1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsScorecard5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsScorecard5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsScorecard5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsScorecard5", string(data))
+}
+
+func (u AtsScorecard5) MarshalJSON() ([]byte, error) {
+	if u.AtsScorecard1 != nil {
+		return utils.MarshalJSON(u.AtsScorecard1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsScorecard5: all fields are null")
+}
+
+type AtsScorecardMappedType string
+
+const (
+	AtsScorecardMappedTypeMapOfAny             AtsScorecardMappedType = "mapOfAny"
+	AtsScorecardMappedTypeStr                  AtsScorecardMappedType = "str"
+	AtsScorecardMappedTypeNumber               AtsScorecardMappedType = "number"
+	AtsScorecardMappedTypeBoolean              AtsScorecardMappedType = "boolean"
+	AtsScorecardMappedTypeArrayOfAtsScorecard5 AtsScorecardMappedType = "arrayOfAtsScorecard5"
+)
+
+// AtsScorecardMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsScorecardMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfAtsScorecard5 []AtsScorecard5 `queryParam:"inline" union:"member"`
+
+	Type AtsScorecardMappedType
+}
+
+func CreateAtsScorecardMappedMapOfAny(mapOfAny map[string]any) AtsScorecardMapped {
+	typ := AtsScorecardMappedTypeMapOfAny
+
+	return AtsScorecardMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsScorecardMappedStr(str string) AtsScorecardMapped {
+	typ := AtsScorecardMappedTypeStr
+
+	return AtsScorecardMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsScorecardMappedNumber(number float64) AtsScorecardMapped {
+	typ := AtsScorecardMappedTypeNumber
+
+	return AtsScorecardMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsScorecardMappedBoolean(boolean bool) AtsScorecardMapped {
+	typ := AtsScorecardMappedTypeBoolean
+
+	return AtsScorecardMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsScorecardMappedArrayOfAtsScorecard5(arrayOfAtsScorecard5 []AtsScorecard5) AtsScorecardMapped {
+	typ := AtsScorecardMappedTypeArrayOfAtsScorecard5
+
+	return AtsScorecardMapped{
+		ArrayOfAtsScorecard5: arrayOfAtsScorecard5,
+		Type:                 typ,
+	}
+}
+
+func (u *AtsScorecardMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsScorecardMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsScorecardMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsScorecardMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsScorecardMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsScorecardMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsScorecard5 []AtsScorecard5 = []AtsScorecard5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsScorecard5, "", true, nil); err == nil {
+		u.ArrayOfAtsScorecard5 = arrayOfAtsScorecard5
+		u.Type = AtsScorecardMappedTypeArrayOfAtsScorecard5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsScorecardMapped", string(data))
+}
+
+func (u AtsScorecardMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsScorecard5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsScorecard5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsScorecardMapped: all fields are null")
+}
 
 type Recommendation string
 
@@ -46,11 +316,13 @@ type AtsScorecard struct {
 	CandidateID   *string `json:"candidate_id,omitempty"`
 	Comment       *string `json:"comment,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time             `json:"created_at,omitempty"`
-	ID             *string                `json:"id,omitempty"`
-	InterviewID    *string                `json:"interview_id,omitempty"`
-	InterviewerID  *string                `json:"interviewer_id,omitempty"`
-	JobID          *string                `json:"job_id,omitempty"`
+	CreatedAt     *time.Time `json:"created_at,omitempty"`
+	ID            *string    `json:"id,omitempty"`
+	InterviewID   *string    `json:"interview_id,omitempty"`
+	InterviewerID *string    `json:"interviewer_id,omitempty"`
+	JobID         *string    `json:"job_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AtsScorecardMapped    `json:"mapped,omitempty"`
 	Metadata       []AtsMetadata          `json:"metadata,omitempty"`
 	Questions      []AtsScorecardQuestion `json:"questions,omitempty"`
 	Raw            map[string]any         `json:"raw,omitempty"`
@@ -124,6 +396,13 @@ func (a *AtsScorecard) GetJobID() *string {
 		return nil
 	}
 	return a.JobID
+}
+
+func (a *AtsScorecard) GetMapped() *AtsScorecardMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsScorecard) GetMetadata() []AtsMetadata {

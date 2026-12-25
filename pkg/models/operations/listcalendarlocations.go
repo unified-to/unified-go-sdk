@@ -22,6 +22,7 @@ const (
 	ListCalendarLocationsQueryParamFieldsTimezone  ListCalendarLocationsQueryParamFields = "timezone"
 	ListCalendarLocationsQueryParamFieldsMetadata  ListCalendarLocationsQueryParamFields = "metadata"
 	ListCalendarLocationsQueryParamFieldsRaw       ListCalendarLocationsQueryParamFields = "raw"
+	ListCalendarLocationsQueryParamFieldsMapped    ListCalendarLocationsQueryParamFields = "mapped"
 )
 
 func (e ListCalendarLocationsQueryParamFields) ToPointer() *ListCalendarLocationsQueryParamFields {
@@ -41,6 +42,7 @@ func ListCalendarLocationsQueryParamFieldsValues() []ListCalendarLocationsQueryP
 		ListCalendarLocationsQueryParamFieldsTimezone,
 		ListCalendarLocationsQueryParamFieldsMetadata,
 		ListCalendarLocationsQueryParamFieldsRaw,
+		ListCalendarLocationsQueryParamFieldsMapped,
 	}
 }
 func (e *ListCalendarLocationsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *ListCalendarLocationsQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCalendarLocationsQueryParamFields(v)
 		return nil
 	default:

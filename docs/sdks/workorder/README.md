@@ -40,20 +40,20 @@ func main() {
     res, err := s.Workorder.CreatePropertyWorkorder(ctx, operations.CreatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-16T13:53:57.390Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-16T19:57:39.425Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("d117096d-d821-4493-bd2c-b04d3b7669d9"),
+            ID: unifiedgosdk.Pointer("5b8053ff-1b74-4fcb-ad89-773e03645ca9"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-29T10:33:17.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-29T13:05:08.641Z"),
         },
         ConnectionID: "<id>",
     })
@@ -61,7 +61,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```
@@ -99,6 +111,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -116,7 +129,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```
@@ -222,20 +247,20 @@ func main() {
     res, err := s.Workorder.PatchPropertyWorkorder(ctx, operations.PatchPropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-16T13:53:57.391Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-16T19:57:39.426Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("90347b1e-f123-47a2-8d54-717010d8aba5"),
+            ID: unifiedgosdk.Pointer("294cef26-6aee-4f8c-8a99-b052039b3a5f"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-29T10:33:17.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-29T13:05:08.641Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -244,7 +269,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```
@@ -351,20 +388,20 @@ func main() {
     res, err := s.Workorder.UpdatePropertyWorkorder(ctx, operations.UpdatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-16T13:53:57.391Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-16T19:57:39.426Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("90347b1e-f123-47a2-8d54-717010d8aba5"),
+            ID: unifiedgosdk.Pointer("294cef26-6aee-4f8c-8a99-b052039b3a5f"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-29T10:33:17.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-29T13:05:08.641Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -373,7 +410,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```

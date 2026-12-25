@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PrintingFile1 struct {
+}
+
+func (p PrintingFile1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrintingFile1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-printingfile1
+// #endregion class-body-printingfile1
+
+type PrintingFile5Type string
+
+const (
+	PrintingFile5TypePrintingFile1 PrintingFile5Type = "PrintingFile_1"
+	PrintingFile5TypeStr           PrintingFile5Type = "str"
+	PrintingFile5TypeNumber        PrintingFile5Type = "number"
+	PrintingFile5TypeBoolean       PrintingFile5Type = "boolean"
+)
+
+type PrintingFile5 struct {
+	PrintingFile1 *PrintingFile1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type PrintingFile5Type
+}
+
+func CreatePrintingFile5PrintingFile1(printingFile1 PrintingFile1) PrintingFile5 {
+	typ := PrintingFile5TypePrintingFile1
+
+	return PrintingFile5{
+		PrintingFile1: &printingFile1,
+		Type:          typ,
+	}
+}
+
+func CreatePrintingFile5Str(str string) PrintingFile5 {
+	typ := PrintingFile5TypeStr
+
+	return PrintingFile5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingFile5Number(number float64) PrintingFile5 {
+	typ := PrintingFile5TypeNumber
+
+	return PrintingFile5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingFile5Boolean(boolean bool) PrintingFile5 {
+	typ := PrintingFile5TypeBoolean
+
+	return PrintingFile5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PrintingFile5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingFile5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var printingFile1 PrintingFile1 = PrintingFile1{}
+	if err := utils.UnmarshalJSON(data, &printingFile1, "", true, nil); err == nil {
+		u.PrintingFile1 = &printingFile1
+		u.Type = PrintingFile5TypePrintingFile1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingFile5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingFile5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingFile5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingFile5", string(data))
+}
+
+func (u PrintingFile5) MarshalJSON() ([]byte, error) {
+	if u.PrintingFile1 != nil {
+		return utils.MarshalJSON(u.PrintingFile1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingFile5: all fields are null")
+}
+
+type PrintingFileMappedType string
+
+const (
+	PrintingFileMappedTypeMapOfAny             PrintingFileMappedType = "mapOfAny"
+	PrintingFileMappedTypeStr                  PrintingFileMappedType = "str"
+	PrintingFileMappedTypeNumber               PrintingFileMappedType = "number"
+	PrintingFileMappedTypeBoolean              PrintingFileMappedType = "boolean"
+	PrintingFileMappedTypeArrayOfPrintingFile5 PrintingFileMappedType = "arrayOfPrintingFile5"
+)
+
+// PrintingFileMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PrintingFileMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfPrintingFile5 []PrintingFile5 `queryParam:"inline" union:"member"`
+
+	Type PrintingFileMappedType
+}
+
+func CreatePrintingFileMappedMapOfAny(mapOfAny map[string]any) PrintingFileMapped {
+	typ := PrintingFileMappedTypeMapOfAny
+
+	return PrintingFileMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePrintingFileMappedStr(str string) PrintingFileMapped {
+	typ := PrintingFileMappedTypeStr
+
+	return PrintingFileMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingFileMappedNumber(number float64) PrintingFileMapped {
+	typ := PrintingFileMappedTypeNumber
+
+	return PrintingFileMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingFileMappedBoolean(boolean bool) PrintingFileMapped {
+	typ := PrintingFileMappedTypeBoolean
+
+	return PrintingFileMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePrintingFileMappedArrayOfPrintingFile5(arrayOfPrintingFile5 []PrintingFile5) PrintingFileMapped {
+	typ := PrintingFileMappedTypeArrayOfPrintingFile5
+
+	return PrintingFileMapped{
+		ArrayOfPrintingFile5: arrayOfPrintingFile5,
+		Type:                 typ,
+	}
+}
+
+func (u *PrintingFileMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingFileMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PrintingFileMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingFileMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingFileMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingFileMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPrintingFile5 []PrintingFile5 = []PrintingFile5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPrintingFile5, "", true, nil); err == nil {
+		u.ArrayOfPrintingFile5 = arrayOfPrintingFile5
+		u.Type = PrintingFileMappedTypeArrayOfPrintingFile5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingFileMapped", string(data))
+}
+
+func (u PrintingFileMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPrintingFile5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPrintingFile5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingFileMapped: all fields are null")
+}
 
 // PrintingFileStatus - Processing status of the file
 type PrintingFileStatus string
@@ -49,10 +319,12 @@ type PrintingFile struct {
 	// Resolution in DPI
 	Dpi *float64 `json:"dpi,omitempty"`
 	// Height in pixels
-	Height   *float64           `json:"height,omitempty"`
-	ID       *string            `json:"id,omitempty"`
-	Metadata []PrintingMetadata `json:"metadata,omitempty"`
-	MimeType *string            `json:"mime_type,omitempty"`
+	Height *float64 `json:"height,omitempty"`
+	ID     *string  `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PrintingFileMapped `json:"mapped,omitempty"`
+	Metadata []PrintingMetadata  `json:"metadata,omitempty"`
+	MimeType *string             `json:"mime_type,omitempty"`
 	// File name
 	Name *string `json:"name,omitempty"`
 	// Preview image URL
@@ -108,6 +380,13 @@ func (p *PrintingFile) GetID() *string {
 		return nil
 	}
 	return p.ID
+}
+
+func (p *PrintingFile) GetMapped() *PrintingFileMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PrintingFile) GetMetadata() []PrintingMetadata {

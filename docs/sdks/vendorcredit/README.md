@@ -43,7 +43,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("6e7b35df-a921-4e8f-bbd6-13cc1d803404"),
+            ID: unifiedgosdk.Pointer("7858aa72-7b3d-4b91-aaae-1e34d235c66b"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -51,7 +51,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T13:09:22.122Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T16:12:16.564Z"),
         },
         ConnectionID: "<id>",
     })
@@ -59,7 +59,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingVendorcredit != nil {
-        // handle response
+        switch res.AccountingVendorcredit.Mapped.Type {
+            case shared.AccountingVendorcreditMappedTypeMapOfAny:
+                // res.AccountingVendorcredit.Mapped.MapOfAny is populated
+            case shared.AccountingVendorcreditMappedTypeStr:
+                // res.AccountingVendorcredit.Mapped.Str is populated
+            case shared.AccountingVendorcreditMappedTypeNumber:
+                // res.AccountingVendorcredit.Mapped.Number is populated
+            case shared.AccountingVendorcreditMappedTypeBoolean:
+                // res.AccountingVendorcredit.Mapped.Boolean is populated
+            case shared.AccountingVendorcreditMappedTypeArrayOfAccountingVendorcredit5:
+                // res.AccountingVendorcredit.Mapped.ArrayOfAccountingVendorcredit5 is populated
+        }
+
     }
 }
 ```
@@ -97,6 +109,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -114,7 +127,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingVendorcredit != nil {
-        // handle response
+        switch res.AccountingVendorcredit.Mapped.Type {
+            case shared.AccountingVendorcreditMappedTypeMapOfAny:
+                // res.AccountingVendorcredit.Mapped.MapOfAny is populated
+            case shared.AccountingVendorcreditMappedTypeStr:
+                // res.AccountingVendorcredit.Mapped.Str is populated
+            case shared.AccountingVendorcreditMappedTypeNumber:
+                // res.AccountingVendorcredit.Mapped.Number is populated
+            case shared.AccountingVendorcreditMappedTypeBoolean:
+                // res.AccountingVendorcredit.Mapped.Boolean is populated
+            case shared.AccountingVendorcreditMappedTypeArrayOfAccountingVendorcredit5:
+                // res.AccountingVendorcredit.Mapped.ArrayOfAccountingVendorcredit5 is populated
+        }
+
     }
 }
 ```
@@ -223,7 +248,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3ee9fe16-08c1-40a2-8d4d-3930598dae43"),
+            ID: unifiedgosdk.Pointer("8f31250c-ea2e-4c3b-8ad0-c3912f7cdc65"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -231,7 +256,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T13:09:22.124Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T16:12:16.568Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -240,7 +265,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingVendorcredit != nil {
-        // handle response
+        switch res.AccountingVendorcredit.Mapped.Type {
+            case shared.AccountingVendorcreditMappedTypeMapOfAny:
+                // res.AccountingVendorcredit.Mapped.MapOfAny is populated
+            case shared.AccountingVendorcreditMappedTypeStr:
+                // res.AccountingVendorcredit.Mapped.Str is populated
+            case shared.AccountingVendorcreditMappedTypeNumber:
+                // res.AccountingVendorcredit.Mapped.Number is populated
+            case shared.AccountingVendorcreditMappedTypeBoolean:
+                // res.AccountingVendorcredit.Mapped.Boolean is populated
+            case shared.AccountingVendorcreditMappedTypeArrayOfAccountingVendorcredit5:
+                // res.AccountingVendorcredit.Mapped.ArrayOfAccountingVendorcredit5 is populated
+        }
+
     }
 }
 ```
@@ -350,7 +387,7 @@ func main() {
             BalanceAmount: unifiedgosdk.Pointer[float64](0.0),
             CreatedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3ee9fe16-08c1-40a2-8d4d-3930598dae43"),
+            ID: unifiedgosdk.Pointer("8f31250c-ea2e-4c3b-8ad0-c3912f7cdc65"),
             IssuedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -358,7 +395,7 @@ func main() {
             PostedAt: types.MustNewTimeFromString("2023-04-15T21:14:08.197Z"),
             Status: shared.AccountingVendorcreditStatusAuthorized.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-11T13:09:22.124Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-11T16:12:16.568Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -367,7 +404,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingVendorcredit != nil {
-        // handle response
+        switch res.AccountingVendorcredit.Mapped.Type {
+            case shared.AccountingVendorcreditMappedTypeMapOfAny:
+                // res.AccountingVendorcredit.Mapped.MapOfAny is populated
+            case shared.AccountingVendorcreditMappedTypeStr:
+                // res.AccountingVendorcredit.Mapped.Str is populated
+            case shared.AccountingVendorcreditMappedTypeNumber:
+                // res.AccountingVendorcredit.Mapped.Number is populated
+            case shared.AccountingVendorcreditMappedTypeBoolean:
+                // res.AccountingVendorcredit.Mapped.Boolean is populated
+            case shared.AccountingVendorcreditMappedTypeArrayOfAccountingVendorcredit5:
+                // res.AccountingVendorcredit.Mapped.ArrayOfAccountingVendorcredit5 is populated
+        }
+
     }
 }
 ```

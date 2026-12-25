@@ -20,6 +20,7 @@ const (
 	GetHrisCompanyQueryParamFieldsAddress   GetHrisCompanyQueryParamFields = "address"
 	GetHrisCompanyQueryParamFieldsMetadata  GetHrisCompanyQueryParamFields = "metadata"
 	GetHrisCompanyQueryParamFieldsRaw       GetHrisCompanyQueryParamFields = "raw"
+	GetHrisCompanyQueryParamFieldsMapped    GetHrisCompanyQueryParamFields = "mapped"
 )
 
 func (e GetHrisCompanyQueryParamFields) ToPointer() *GetHrisCompanyQueryParamFields {
@@ -37,6 +38,7 @@ func GetHrisCompanyQueryParamFieldsValues() []GetHrisCompanyQueryParamFields {
 		GetHrisCompanyQueryParamFieldsAddress,
 		GetHrisCompanyQueryParamFieldsMetadata,
 		GetHrisCompanyQueryParamFieldsRaw,
+		GetHrisCompanyQueryParamFieldsMapped,
 	}
 }
 func (e *GetHrisCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -60,6 +62,8 @@ func (e *GetHrisCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetHrisCompanyQueryParamFields(v)
 		return nil
 	default:

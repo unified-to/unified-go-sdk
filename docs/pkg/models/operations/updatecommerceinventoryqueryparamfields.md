@@ -24,3 +24,4 @@ value := operations.UpdateCommerceInventoryQueryParamFieldsID
 | `UpdateCommerceInventoryQueryParamFieldsAvailable`     | available                                              |
 | `UpdateCommerceInventoryQueryParamFieldsMetadata`      | metadata                                               |
 | `UpdateCommerceInventoryQueryParamFieldsRaw`           | raw                                                    |
+| `UpdateCommerceInventoryQueryParamFieldsMapped`        | mapped                                                 |

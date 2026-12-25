@@ -35,3 +35,4 @@ value := operations.CreateStorageFileQueryParamFieldsID
 | `CreateStorageFileQueryParamFieldsTags`        | tags                                           |
 | `CreateStorageFileQueryParamFieldsMetadata`    | metadata                                       |
 | `CreateStorageFileQueryParamFieldsRaw`         | raw                                            |
+| `CreateStorageFileQueryParamFieldsMapped`      | mapped                                         |

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -51,6 +53,274 @@ func (e *EmploymentType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AtsJob1 struct {
+}
+
+func (a AtsJob1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsJob1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atsjob1
+// #endregion class-body-atsjob1
+
+type AtsJob5Type string
+
+const (
+	AtsJob5TypeAtsJob1 AtsJob5Type = "AtsJob_1"
+	AtsJob5TypeStr     AtsJob5Type = "str"
+	AtsJob5TypeNumber  AtsJob5Type = "number"
+	AtsJob5TypeBoolean AtsJob5Type = "boolean"
+)
+
+type AtsJob5 struct {
+	AtsJob1 *AtsJob1 `queryParam:"inline" union:"member"`
+	Str     *string  `queryParam:"inline" union:"member"`
+	Number  *float64 `queryParam:"inline" union:"member"`
+	Boolean *bool    `queryParam:"inline" union:"member"`
+
+	Type AtsJob5Type
+}
+
+func CreateAtsJob5AtsJob1(atsJob1 AtsJob1) AtsJob5 {
+	typ := AtsJob5TypeAtsJob1
+
+	return AtsJob5{
+		AtsJob1: &atsJob1,
+		Type:    typ,
+	}
+}
+
+func CreateAtsJob5Str(str string) AtsJob5 {
+	typ := AtsJob5TypeStr
+
+	return AtsJob5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsJob5Number(number float64) AtsJob5 {
+	typ := AtsJob5TypeNumber
+
+	return AtsJob5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsJob5Boolean(boolean bool) AtsJob5 {
+	typ := AtsJob5TypeBoolean
+
+	return AtsJob5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsJob5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsJob5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsJob1 AtsJob1 = AtsJob1{}
+	if err := utils.UnmarshalJSON(data, &atsJob1, "", true, nil); err == nil {
+		u.AtsJob1 = &atsJob1
+		u.Type = AtsJob5TypeAtsJob1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsJob5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsJob5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsJob5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsJob5", string(data))
+}
+
+func (u AtsJob5) MarshalJSON() ([]byte, error) {
+	if u.AtsJob1 != nil {
+		return utils.MarshalJSON(u.AtsJob1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsJob5: all fields are null")
+}
+
+type AtsJobMappedType string
+
+const (
+	AtsJobMappedTypeMapOfAny       AtsJobMappedType = "mapOfAny"
+	AtsJobMappedTypeStr            AtsJobMappedType = "str"
+	AtsJobMappedTypeNumber         AtsJobMappedType = "number"
+	AtsJobMappedTypeBoolean        AtsJobMappedType = "boolean"
+	AtsJobMappedTypeArrayOfAtsJob5 AtsJobMappedType = "arrayOfAtsJob5"
+)
+
+// AtsJobMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsJobMapped struct {
+	MapOfAny       map[string]any `queryParam:"inline" union:"member"`
+	Str            *string        `queryParam:"inline" union:"member"`
+	Number         *float64       `queryParam:"inline" union:"member"`
+	Boolean        *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAtsJob5 []AtsJob5      `queryParam:"inline" union:"member"`
+
+	Type AtsJobMappedType
+}
+
+func CreateAtsJobMappedMapOfAny(mapOfAny map[string]any) AtsJobMapped {
+	typ := AtsJobMappedTypeMapOfAny
+
+	return AtsJobMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsJobMappedStr(str string) AtsJobMapped {
+	typ := AtsJobMappedTypeStr
+
+	return AtsJobMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsJobMappedNumber(number float64) AtsJobMapped {
+	typ := AtsJobMappedTypeNumber
+
+	return AtsJobMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsJobMappedBoolean(boolean bool) AtsJobMapped {
+	typ := AtsJobMappedTypeBoolean
+
+	return AtsJobMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsJobMappedArrayOfAtsJob5(arrayOfAtsJob5 []AtsJob5) AtsJobMapped {
+	typ := AtsJobMappedTypeArrayOfAtsJob5
+
+	return AtsJobMapped{
+		ArrayOfAtsJob5: arrayOfAtsJob5,
+		Type:           typ,
+	}
+}
+
+func (u *AtsJobMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsJobMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsJobMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsJobMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsJobMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsJobMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsJob5 []AtsJob5 = []AtsJob5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsJob5, "", true, nil); err == nil {
+		u.ArrayOfAtsJob5 = arrayOfAtsJob5
+		u.Type = AtsJobMappedTypeArrayOfAtsJob5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsJobMapped", string(data))
+}
+
+func (u AtsJobMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsJob5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsJob5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsJobMapped: all fields are null")
 }
 
 type AtsJobStatus string
@@ -109,7 +379,9 @@ type AtsJob struct {
 	ID               *string        `json:"id,omitempty"`
 	Industry         *string        `json:"industry,omitempty"`
 	// Preferred language for the job, in ISO 639-1 format (e.g., U.S. English is en-us)
-	LanguageLocale         *string       `json:"language_locale,omitempty"`
+	LanguageLocale *string `json:"language_locale,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped                 *AtsJobMapped `json:"mapped,omitempty"`
 	Metadata               []AtsMetadata `json:"metadata,omitempty"`
 	MinimumDegree          *string       `json:"minimum_degree,omitempty"`
 	MinimumExperienceYears *float64      `json:"minimum_experience_years,omitempty"`
@@ -243,6 +515,13 @@ func (a *AtsJob) GetLanguageLocale() *string {
 		return nil
 	}
 	return a.LanguageLocale
+}
+
+func (a *AtsJob) GetMapped() *AtsJobMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsJob) GetMetadata() []AtsMetadata {

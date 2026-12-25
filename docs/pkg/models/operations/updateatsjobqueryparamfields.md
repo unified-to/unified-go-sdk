@@ -46,3 +46,4 @@ value := operations.UpdateAtsJobQueryParamFieldsID
 | `UpdateAtsJobQueryParamFieldsSummary`                | summary                                              |
 | `UpdateAtsJobQueryParamFieldsFees`                   | fees                                                 |
 | `UpdateAtsJobQueryParamFieldsRaw`                    | raw                                                  |
+| `UpdateAtsJobQueryParamFieldsMapped`                 | mapped                                               |

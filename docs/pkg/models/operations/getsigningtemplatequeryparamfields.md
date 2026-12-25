@@ -23,4 +23,5 @@ value := operations.GetSigningTemplateQueryParamFieldsID
 | `GetSigningTemplateQueryParamFieldsIsActive`    | is_active                                       |
 | `GetSigningTemplateQueryParamFieldsCreatorID`   | creator_id                                      |
 | `GetSigningTemplateQueryParamFieldsRaw`         | raw                                             |
+| `GetSigningTemplateQueryParamFieldsMapped`      | mapped                                          |
 | `GetSigningTemplateQueryParamFieldsMetadata`    | metadata                                        |

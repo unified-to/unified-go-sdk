@@ -23,6 +23,7 @@ const (
 	PatchCdpEventQueryParamFieldsSource      PatchCdpEventQueryParamFields = "source"
 	PatchCdpEventQueryParamFieldsSourceID    PatchCdpEventQueryParamFields = "source_id"
 	PatchCdpEventQueryParamFieldsRaw         PatchCdpEventQueryParamFields = "raw"
+	PatchCdpEventQueryParamFieldsMapped      PatchCdpEventQueryParamFields = "mapped"
 )
 
 func (e PatchCdpEventQueryParamFields) ToPointer() *PatchCdpEventQueryParamFields {
@@ -43,6 +44,7 @@ func PatchCdpEventQueryParamFieldsValues() []PatchCdpEventQueryParamFields {
 		PatchCdpEventQueryParamFieldsSource,
 		PatchCdpEventQueryParamFieldsSourceID,
 		PatchCdpEventQueryParamFieldsRaw,
+		PatchCdpEventQueryParamFieldsMapped,
 	}
 }
 func (e *PatchCdpEventQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *PatchCdpEventQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "source_id":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchCdpEventQueryParamFields(v)
 		return nil
 	default:

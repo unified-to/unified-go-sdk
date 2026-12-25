@@ -37,4 +37,5 @@ value := operations.PatchCrmLeadQueryParamFieldsID
 | `PatchCrmLeadQueryParamFieldsMetadata`         | metadata                                       |
 | `PatchCrmLeadQueryParamFieldsVehicleIds`       | vehicle_ids                                    |
 | `PatchCrmLeadQueryParamFieldsRaw`              | raw                                            |
+| `PatchCrmLeadQueryParamFieldsMapped`           | mapped                                         |
 | `PatchCrmLeadQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                           |

@@ -38,3 +38,4 @@ value := operations.PatchComputeServiceQueryParamFieldsID
 | `PatchComputeServiceQueryParamFieldsEnv`               | env                                                    |
 | `PatchComputeServiceQueryParamFieldsMetadata`          | metadata                                               |
 | `PatchComputeServiceQueryParamFieldsRaw`               | raw                                                    |
+| `PatchComputeServiceQueryParamFieldsMapped`            | mapped                                                 |

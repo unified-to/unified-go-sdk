@@ -38,6 +38,7 @@ const (
 	CreateAccountingTransactionQueryParamFieldsMetadata        CreateAccountingTransactionQueryParamFields = "metadata"
 	CreateAccountingTransactionQueryParamFieldsReconcileStatus CreateAccountingTransactionQueryParamFields = "reconcile_status"
 	CreateAccountingTransactionQueryParamFieldsRaw             CreateAccountingTransactionQueryParamFields = "raw"
+	CreateAccountingTransactionQueryParamFieldsMapped          CreateAccountingTransactionQueryParamFields = "mapped"
 )
 
 func (e CreateAccountingTransactionQueryParamFields) ToPointer() *CreateAccountingTransactionQueryParamFields {
@@ -73,6 +74,7 @@ func CreateAccountingTransactionQueryParamFieldsValues() []CreateAccountingTrans
 		CreateAccountingTransactionQueryParamFieldsMetadata,
 		CreateAccountingTransactionQueryParamFieldsReconcileStatus,
 		CreateAccountingTransactionQueryParamFieldsRaw,
+		CreateAccountingTransactionQueryParamFieldsMapped,
 	}
 }
 func (e *CreateAccountingTransactionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -132,6 +134,8 @@ func (e *CreateAccountingTransactionQueryParamFields) UnmarshalJSON(data []byte)
 	case "reconcile_status":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateAccountingTransactionQueryParamFields(v)
 		return nil
 	default:

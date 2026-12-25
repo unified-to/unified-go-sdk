@@ -27,3 +27,4 @@ value := operations.UpdateComputeSnapshotQueryParamFieldsID
 | `UpdateComputeSnapshotQueryParamFieldsExpiresAt`  | expires_at                                        |
 | `UpdateComputeSnapshotQueryParamFieldsMetadata`   | metadata                                          |
 | `UpdateComputeSnapshotQueryParamFieldsRaw`        | raw                                               |
+| `UpdateComputeSnapshotQueryParamFieldsMapped`     | mapped                                            |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceTable1 struct {
+}
+
+func (c CommerceTable1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceTable1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commercetable1
+// #endregion class-body-commercetable1
+
+type CommerceTable5Type string
+
+const (
+	CommerceTable5TypeCommerceTable1 CommerceTable5Type = "CommerceTable_1"
+	CommerceTable5TypeStr            CommerceTable5Type = "str"
+	CommerceTable5TypeNumber         CommerceTable5Type = "number"
+	CommerceTable5TypeBoolean        CommerceTable5Type = "boolean"
+)
+
+type CommerceTable5 struct {
+	CommerceTable1 *CommerceTable1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type CommerceTable5Type
+}
+
+func CreateCommerceTable5CommerceTable1(commerceTable1 CommerceTable1) CommerceTable5 {
+	typ := CommerceTable5TypeCommerceTable1
+
+	return CommerceTable5{
+		CommerceTable1: &commerceTable1,
+		Type:           typ,
+	}
+}
+
+func CreateCommerceTable5Str(str string) CommerceTable5 {
+	typ := CommerceTable5TypeStr
+
+	return CommerceTable5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceTable5Number(number float64) CommerceTable5 {
+	typ := CommerceTable5TypeNumber
+
+	return CommerceTable5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceTable5Boolean(boolean bool) CommerceTable5 {
+	typ := CommerceTable5TypeBoolean
+
+	return CommerceTable5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceTable5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceTable5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceTable1 CommerceTable1 = CommerceTable1{}
+	if err := utils.UnmarshalJSON(data, &commerceTable1, "", true, nil); err == nil {
+		u.CommerceTable1 = &commerceTable1
+		u.Type = CommerceTable5TypeCommerceTable1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceTable5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceTable5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceTable5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceTable5", string(data))
+}
+
+func (u CommerceTable5) MarshalJSON() ([]byte, error) {
+	if u.CommerceTable1 != nil {
+		return utils.MarshalJSON(u.CommerceTable1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceTable5: all fields are null")
+}
+
+type CommerceTableMappedType string
+
+const (
+	CommerceTableMappedTypeMapOfAny              CommerceTableMappedType = "mapOfAny"
+	CommerceTableMappedTypeStr                   CommerceTableMappedType = "str"
+	CommerceTableMappedTypeNumber                CommerceTableMappedType = "number"
+	CommerceTableMappedTypeBoolean               CommerceTableMappedType = "boolean"
+	CommerceTableMappedTypeArrayOfCommerceTable5 CommerceTableMappedType = "arrayOfCommerceTable5"
+)
+
+// CommerceTableMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceTableMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfCommerceTable5 []CommerceTable5 `queryParam:"inline" union:"member"`
+
+	Type CommerceTableMappedType
+}
+
+func CreateCommerceTableMappedMapOfAny(mapOfAny map[string]any) CommerceTableMapped {
+	typ := CommerceTableMappedTypeMapOfAny
+
+	return CommerceTableMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceTableMappedStr(str string) CommerceTableMapped {
+	typ := CommerceTableMappedTypeStr
+
+	return CommerceTableMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceTableMappedNumber(number float64) CommerceTableMapped {
+	typ := CommerceTableMappedTypeNumber
+
+	return CommerceTableMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceTableMappedBoolean(boolean bool) CommerceTableMapped {
+	typ := CommerceTableMappedTypeBoolean
+
+	return CommerceTableMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceTableMappedArrayOfCommerceTable5(arrayOfCommerceTable5 []CommerceTable5) CommerceTableMapped {
+	typ := CommerceTableMappedTypeArrayOfCommerceTable5
+
+	return CommerceTableMapped{
+		ArrayOfCommerceTable5: arrayOfCommerceTable5,
+		Type:                  typ,
+	}
+}
+
+func (u *CommerceTableMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceTableMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceTableMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceTableMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceTableMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceTableMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceTable5 []CommerceTable5 = []CommerceTable5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceTable5, "", true, nil); err == nil {
+		u.ArrayOfCommerceTable5 = arrayOfCommerceTable5
+		u.Type = CommerceTableMappedTypeArrayOfCommerceTable5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceTableMapped", string(data))
+}
+
+func (u CommerceTableMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceTable5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceTable5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceTableMapped: all fields are null")
+}
 
 // CommerceTableStatus - current occupancy
 type CommerceTableStatus string
@@ -61,8 +331,10 @@ type CommerceTable struct {
 	// position and shape of the table on its floorplan
 	Layout *PropertyCommerceTableLayout `json:"layout,omitempty"`
 	// reference to a commerce_location (the restaurant/site) (reference to CommerceLocation)
-	LocationID *string            `json:"location_id,omitempty"`
-	Metadata   []CommerceMetadata `json:"metadata,omitempty"`
+	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CommerceTableMapped `json:"mapped,omitempty"`
+	Metadata []CommerceMetadata   `json:"metadata,omitempty"`
 	// display label of the table, e.g. "Table 1" or "Patio 4"
 	Name *string `json:"name,omitempty"`
 	// human-facing table number shown on the POS (string, as some systems use alphanumeric labels)
@@ -157,6 +429,13 @@ func (c *CommerceTable) GetLocationID() *string {
 		return nil
 	}
 	return c.LocationID
+}
+
+func (c *CommerceTable) GetMapped() *CommerceTableMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceTable) GetMetadata() []CommerceMetadata {

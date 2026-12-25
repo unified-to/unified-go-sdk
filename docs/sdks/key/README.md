@@ -40,11 +40,11 @@ func main() {
     res, err := s.Key.CreateComputeKey(ctx, operations.CreateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("fdacf203-8016-467f-83f8-04a520ad8e0b"),
+            ID: unifiedgosdk.Pointer("cf627c21-d636-42f7-ba18-831b039b24b8"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-29T20:28:19.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-30T04:42:00.294Z"),
         },
         ConnectionID: "<id>",
     })
@@ -52,7 +52,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```
@@ -90,6 +102,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -107,7 +120,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```
@@ -213,11 +238,11 @@ func main() {
     res, err := s.Key.PatchComputeKey(ctx, operations.PatchComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("eb33a4bf-7c7f-4c9a-afa8-bac223621cdd"),
+            ID: unifiedgosdk.Pointer("6a06d881-3a9b-4edc-a38c-c50263196fb0"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-29T20:28:19.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-30T04:42:00.296Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -226,7 +251,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```
@@ -333,11 +370,11 @@ func main() {
     res, err := s.Key.UpdateComputeKey(ctx, operations.UpdateComputeKeyRequest{
         ComputeKey: shared.ComputeKey{
             CreatedAt: types.MustNewTimeFromString("2023-08-19T14:31:46.492Z"),
-            ID: unifiedgosdk.Pointer("eb33a4bf-7c7f-4c9a-afa8-bac223621cdd"),
+            ID: unifiedgosdk.Pointer("6a06d881-3a9b-4edc-a38c-c50263196fb0"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("huels-secret"),
             Type: shared.ComputeKeyTypeSecret.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-29T20:28:19.533Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-30T04:42:00.296Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -346,7 +383,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeKey != nil {
-        // handle response
+        switch res.ComputeKey.Mapped.Type {
+            case shared.ComputeKeyMappedTypeMapOfAny:
+                // res.ComputeKey.Mapped.MapOfAny is populated
+            case shared.ComputeKeyMappedTypeStr:
+                // res.ComputeKey.Mapped.Str is populated
+            case shared.ComputeKeyMappedTypeNumber:
+                // res.ComputeKey.Mapped.Number is populated
+            case shared.ComputeKeyMappedTypeBoolean:
+                // res.ComputeKey.Mapped.Boolean is populated
+            case shared.ComputeKeyMappedTypeArrayOfComputeKey5:
+                // res.ComputeKey.Mapped.ArrayOfComputeKey5 is populated
+        }
+
     }
 }
 ```

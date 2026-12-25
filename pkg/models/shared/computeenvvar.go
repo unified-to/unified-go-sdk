@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ComputeEnvvar1 struct {
+}
+
+func (c ComputeEnvvar1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeEnvvar1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computeenvvar1
+// #endregion class-body-computeenvvar1
+
+type ComputeEnvvar5Type string
+
+const (
+	ComputeEnvvar5TypeComputeEnvvar1 ComputeEnvvar5Type = "ComputeEnvvar_1"
+	ComputeEnvvar5TypeStr            ComputeEnvvar5Type = "str"
+	ComputeEnvvar5TypeNumber         ComputeEnvvar5Type = "number"
+	ComputeEnvvar5TypeBoolean        ComputeEnvvar5Type = "boolean"
+)
+
+type ComputeEnvvar5 struct {
+	ComputeEnvvar1 *ComputeEnvvar1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type ComputeEnvvar5Type
+}
+
+func CreateComputeEnvvar5ComputeEnvvar1(computeEnvvar1 ComputeEnvvar1) ComputeEnvvar5 {
+	typ := ComputeEnvvar5TypeComputeEnvvar1
+
+	return ComputeEnvvar5{
+		ComputeEnvvar1: &computeEnvvar1,
+		Type:           typ,
+	}
+}
+
+func CreateComputeEnvvar5Str(str string) ComputeEnvvar5 {
+	typ := ComputeEnvvar5TypeStr
+
+	return ComputeEnvvar5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeEnvvar5Number(number float64) ComputeEnvvar5 {
+	typ := ComputeEnvvar5TypeNumber
+
+	return ComputeEnvvar5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeEnvvar5Boolean(boolean bool) ComputeEnvvar5 {
+	typ := ComputeEnvvar5TypeBoolean
+
+	return ComputeEnvvar5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeEnvvar5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeEnvvar5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeEnvvar1 ComputeEnvvar1 = ComputeEnvvar1{}
+	if err := utils.UnmarshalJSON(data, &computeEnvvar1, "", true, nil); err == nil {
+		u.ComputeEnvvar1 = &computeEnvvar1
+		u.Type = ComputeEnvvar5TypeComputeEnvvar1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeEnvvar5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeEnvvar5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeEnvvar5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeEnvvar5", string(data))
+}
+
+func (u ComputeEnvvar5) MarshalJSON() ([]byte, error) {
+	if u.ComputeEnvvar1 != nil {
+		return utils.MarshalJSON(u.ComputeEnvvar1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeEnvvar5: all fields are null")
+}
+
+type ComputeEnvvarMappedType string
+
+const (
+	ComputeEnvvarMappedTypeMapOfAny              ComputeEnvvarMappedType = "mapOfAny"
+	ComputeEnvvarMappedTypeStr                   ComputeEnvvarMappedType = "str"
+	ComputeEnvvarMappedTypeNumber                ComputeEnvvarMappedType = "number"
+	ComputeEnvvarMappedTypeBoolean               ComputeEnvvarMappedType = "boolean"
+	ComputeEnvvarMappedTypeArrayOfComputeEnvvar5 ComputeEnvvarMappedType = "arrayOfComputeEnvvar5"
+)
+
+// ComputeEnvvarMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeEnvvarMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfComputeEnvvar5 []ComputeEnvvar5 `queryParam:"inline" union:"member"`
+
+	Type ComputeEnvvarMappedType
+}
+
+func CreateComputeEnvvarMappedMapOfAny(mapOfAny map[string]any) ComputeEnvvarMapped {
+	typ := ComputeEnvvarMappedTypeMapOfAny
+
+	return ComputeEnvvarMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeEnvvarMappedStr(str string) ComputeEnvvarMapped {
+	typ := ComputeEnvvarMappedTypeStr
+
+	return ComputeEnvvarMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeEnvvarMappedNumber(number float64) ComputeEnvvarMapped {
+	typ := ComputeEnvvarMappedTypeNumber
+
+	return ComputeEnvvarMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeEnvvarMappedBoolean(boolean bool) ComputeEnvvarMapped {
+	typ := ComputeEnvvarMappedTypeBoolean
+
+	return ComputeEnvvarMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeEnvvarMappedArrayOfComputeEnvvar5(arrayOfComputeEnvvar5 []ComputeEnvvar5) ComputeEnvvarMapped {
+	typ := ComputeEnvvarMappedTypeArrayOfComputeEnvvar5
+
+	return ComputeEnvvarMapped{
+		ArrayOfComputeEnvvar5: arrayOfComputeEnvvar5,
+		Type:                  typ,
+	}
+}
+
+func (u *ComputeEnvvarMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeEnvvarMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeEnvvarMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeEnvvarMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeEnvvarMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeEnvvarMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeEnvvar5 []ComputeEnvvar5 = []ComputeEnvvar5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeEnvvar5, "", true, nil); err == nil {
+		u.ArrayOfComputeEnvvar5 = arrayOfComputeEnvvar5
+		u.Type = ComputeEnvvarMappedTypeArrayOfComputeEnvvar5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeEnvvarMapped", string(data))
+}
+
+func (u ComputeEnvvarMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeEnvvar5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeEnvvar5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeEnvvarMapped: all fields are null")
+}
 
 type ComputeEnvvar struct {
 	// When the variable was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -15,8 +285,10 @@ type ComputeEnvvar struct {
 	// Unique identifier for the environment variable
 	ID *string `json:"id,omitempty"`
 	// Whether the vendor stores the value as a secret
-	IsSecret *bool             `json:"is_secret,omitempty"`
-	Metadata []ComputeMetadata `json:"metadata,omitempty"`
+	IsSecret *bool `json:"is_secret,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ComputeEnvvarMapped `json:"mapped,omitempty"`
+	Metadata []ComputeMetadata    `json:"metadata,omitempty"`
 	// Variable name
 	Name *string `json:"name,omitempty"`
 	// Raw data from integration
@@ -66,6 +338,13 @@ func (c *ComputeEnvvar) GetIsSecret() *bool {
 		return nil
 	}
 	return c.IsSecret
+}
+
+func (c *ComputeEnvvar) GetMapped() *ComputeEnvvarMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeEnvvar) GetMetadata() []ComputeMetadata {

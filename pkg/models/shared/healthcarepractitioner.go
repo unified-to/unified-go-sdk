@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -42,6 +44,274 @@ func (e *HealthcarePractitionerGender) IsExact() bool {
 	return false
 }
 
+type HealthcarePractitioner1 struct {
+}
+
+func (h HealthcarePractitioner1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcarePractitioner1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcarepractitioner1
+// #endregion class-body-healthcarepractitioner1
+
+type HealthcarePractitioner5Type string
+
+const (
+	HealthcarePractitioner5TypeHealthcarePractitioner1 HealthcarePractitioner5Type = "HealthcarePractitioner_1"
+	HealthcarePractitioner5TypeStr                     HealthcarePractitioner5Type = "str"
+	HealthcarePractitioner5TypeNumber                  HealthcarePractitioner5Type = "number"
+	HealthcarePractitioner5TypeBoolean                 HealthcarePractitioner5Type = "boolean"
+)
+
+type HealthcarePractitioner5 struct {
+	HealthcarePractitioner1 *HealthcarePractitioner1 `queryParam:"inline" union:"member"`
+	Str                     *string                  `queryParam:"inline" union:"member"`
+	Number                  *float64                 `queryParam:"inline" union:"member"`
+	Boolean                 *bool                    `queryParam:"inline" union:"member"`
+
+	Type HealthcarePractitioner5Type
+}
+
+func CreateHealthcarePractitioner5HealthcarePractitioner1(healthcarePractitioner1 HealthcarePractitioner1) HealthcarePractitioner5 {
+	typ := HealthcarePractitioner5TypeHealthcarePractitioner1
+
+	return HealthcarePractitioner5{
+		HealthcarePractitioner1: &healthcarePractitioner1,
+		Type:                    typ,
+	}
+}
+
+func CreateHealthcarePractitioner5Str(str string) HealthcarePractitioner5 {
+	typ := HealthcarePractitioner5TypeStr
+
+	return HealthcarePractitioner5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcarePractitioner5Number(number float64) HealthcarePractitioner5 {
+	typ := HealthcarePractitioner5TypeNumber
+
+	return HealthcarePractitioner5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcarePractitioner5Boolean(boolean bool) HealthcarePractitioner5 {
+	typ := HealthcarePractitioner5TypeBoolean
+
+	return HealthcarePractitioner5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcarePractitioner5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcarePractitioner5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcarePractitioner1 HealthcarePractitioner1 = HealthcarePractitioner1{}
+	if err := utils.UnmarshalJSON(data, &healthcarePractitioner1, "", true, nil); err == nil {
+		u.HealthcarePractitioner1 = &healthcarePractitioner1
+		u.Type = HealthcarePractitioner5TypeHealthcarePractitioner1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcarePractitioner5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcarePractitioner5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcarePractitioner5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcarePractitioner5", string(data))
+}
+
+func (u HealthcarePractitioner5) MarshalJSON() ([]byte, error) {
+	if u.HealthcarePractitioner1 != nil {
+		return utils.MarshalJSON(u.HealthcarePractitioner1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcarePractitioner5: all fields are null")
+}
+
+type HealthcarePractitionerMappedType string
+
+const (
+	HealthcarePractitionerMappedTypeMapOfAny                       HealthcarePractitionerMappedType = "mapOfAny"
+	HealthcarePractitionerMappedTypeStr                            HealthcarePractitionerMappedType = "str"
+	HealthcarePractitionerMappedTypeNumber                         HealthcarePractitionerMappedType = "number"
+	HealthcarePractitionerMappedTypeBoolean                        HealthcarePractitionerMappedType = "boolean"
+	HealthcarePractitionerMappedTypeArrayOfHealthcarePractitioner5 HealthcarePractitionerMappedType = "arrayOfHealthcarePractitioner5"
+)
+
+// HealthcarePractitionerMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcarePractitionerMapped struct {
+	MapOfAny                       map[string]any            `queryParam:"inline" union:"member"`
+	Str                            *string                   `queryParam:"inline" union:"member"`
+	Number                         *float64                  `queryParam:"inline" union:"member"`
+	Boolean                        *bool                     `queryParam:"inline" union:"member"`
+	ArrayOfHealthcarePractitioner5 []HealthcarePractitioner5 `queryParam:"inline" union:"member"`
+
+	Type HealthcarePractitionerMappedType
+}
+
+func CreateHealthcarePractitionerMappedMapOfAny(mapOfAny map[string]any) HealthcarePractitionerMapped {
+	typ := HealthcarePractitionerMappedTypeMapOfAny
+
+	return HealthcarePractitionerMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcarePractitionerMappedStr(str string) HealthcarePractitionerMapped {
+	typ := HealthcarePractitionerMappedTypeStr
+
+	return HealthcarePractitionerMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcarePractitionerMappedNumber(number float64) HealthcarePractitionerMapped {
+	typ := HealthcarePractitionerMappedTypeNumber
+
+	return HealthcarePractitionerMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcarePractitionerMappedBoolean(boolean bool) HealthcarePractitionerMapped {
+	typ := HealthcarePractitionerMappedTypeBoolean
+
+	return HealthcarePractitionerMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcarePractitionerMappedArrayOfHealthcarePractitioner5(arrayOfHealthcarePractitioner5 []HealthcarePractitioner5) HealthcarePractitionerMapped {
+	typ := HealthcarePractitionerMappedTypeArrayOfHealthcarePractitioner5
+
+	return HealthcarePractitionerMapped{
+		ArrayOfHealthcarePractitioner5: arrayOfHealthcarePractitioner5,
+		Type:                           typ,
+	}
+}
+
+func (u *HealthcarePractitionerMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcarePractitionerMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcarePractitionerMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcarePractitionerMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcarePractitionerMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcarePractitionerMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcarePractitioner5 []HealthcarePractitioner5 = []HealthcarePractitioner5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcarePractitioner5, "", true, nil); err == nil {
+		u.ArrayOfHealthcarePractitioner5 = arrayOfHealthcarePractitioner5
+		u.Type = HealthcarePractitionerMappedTypeArrayOfHealthcarePractitioner5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcarePractitionerMapped", string(data))
+}
+
+func (u HealthcarePractitionerMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcarePractitioner5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcarePractitioner5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcarePractitionerMapped: all fields are null")
+}
+
 type HealthcarePractitioner struct {
 	// Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
 	UnifiedPersonIds []string `json:"__unified_person_ids,omitempty"`
@@ -69,6 +339,8 @@ type HealthcarePractitioner struct {
 	LastName *string `json:"last_name,omitempty"`
 	// Locations where the practitioner provides care
 	LocationIds []string `json:"location_ids,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcarePractitionerMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// Full name of the practitioner
@@ -187,6 +459,13 @@ func (h *HealthcarePractitioner) GetLocationIds() []string {
 		return nil
 	}
 	return h.LocationIds
+}
+
+func (h *HealthcarePractitioner) GetMapped() *HealthcarePractitionerMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcarePractitioner) GetMetadata() []HealthcareMetadata {

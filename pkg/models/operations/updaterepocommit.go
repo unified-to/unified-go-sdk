@@ -25,6 +25,7 @@ const (
 	UpdateRepoCommitQueryParamFieldsLinesChanged   UpdateRepoCommitQueryParamFields = "lines_changed"
 	UpdateRepoCommitQueryParamFieldsMetadata       UpdateRepoCommitQueryParamFields = "metadata"
 	UpdateRepoCommitQueryParamFieldsRaw            UpdateRepoCommitQueryParamFields = "raw"
+	UpdateRepoCommitQueryParamFieldsMapped         UpdateRepoCommitQueryParamFields = "mapped"
 )
 
 func (e UpdateRepoCommitQueryParamFields) ToPointer() *UpdateRepoCommitQueryParamFields {
@@ -47,6 +48,7 @@ func UpdateRepoCommitQueryParamFieldsValues() []UpdateRepoCommitQueryParamFields
 		UpdateRepoCommitQueryParamFieldsLinesChanged,
 		UpdateRepoCommitQueryParamFieldsMetadata,
 		UpdateRepoCommitQueryParamFieldsRaw,
+		UpdateRepoCommitQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateRepoCommitQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *UpdateRepoCommitQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateRepoCommitQueryParamFields(v)
 		return nil
 	default:

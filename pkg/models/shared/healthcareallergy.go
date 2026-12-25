@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -40,6 +42,274 @@ func (e *HealthcareAllergyCriticality) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type HealthcareAllergy1 struct {
+}
+
+func (h HealthcareAllergy1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcareAllergy1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcareallergy1
+// #endregion class-body-healthcareallergy1
+
+type HealthcareAllergy5Type string
+
+const (
+	HealthcareAllergy5TypeHealthcareAllergy1 HealthcareAllergy5Type = "HealthcareAllergy_1"
+	HealthcareAllergy5TypeStr                HealthcareAllergy5Type = "str"
+	HealthcareAllergy5TypeNumber             HealthcareAllergy5Type = "number"
+	HealthcareAllergy5TypeBoolean            HealthcareAllergy5Type = "boolean"
+)
+
+type HealthcareAllergy5 struct {
+	HealthcareAllergy1 *HealthcareAllergy1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type HealthcareAllergy5Type
+}
+
+func CreateHealthcareAllergy5HealthcareAllergy1(healthcareAllergy1 HealthcareAllergy1) HealthcareAllergy5 {
+	typ := HealthcareAllergy5TypeHealthcareAllergy1
+
+	return HealthcareAllergy5{
+		HealthcareAllergy1: &healthcareAllergy1,
+		Type:               typ,
+	}
+}
+
+func CreateHealthcareAllergy5Str(str string) HealthcareAllergy5 {
+	typ := HealthcareAllergy5TypeStr
+
+	return HealthcareAllergy5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareAllergy5Number(number float64) HealthcareAllergy5 {
+	typ := HealthcareAllergy5TypeNumber
+
+	return HealthcareAllergy5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareAllergy5Boolean(boolean bool) HealthcareAllergy5 {
+	typ := HealthcareAllergy5TypeBoolean
+
+	return HealthcareAllergy5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcareAllergy5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareAllergy5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcareAllergy1 HealthcareAllergy1 = HealthcareAllergy1{}
+	if err := utils.UnmarshalJSON(data, &healthcareAllergy1, "", true, nil); err == nil {
+		u.HealthcareAllergy1 = &healthcareAllergy1
+		u.Type = HealthcareAllergy5TypeHealthcareAllergy1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareAllergy5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareAllergy5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareAllergy5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareAllergy5", string(data))
+}
+
+func (u HealthcareAllergy5) MarshalJSON() ([]byte, error) {
+	if u.HealthcareAllergy1 != nil {
+		return utils.MarshalJSON(u.HealthcareAllergy1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareAllergy5: all fields are null")
+}
+
+type HealthcareAllergyMappedType string
+
+const (
+	HealthcareAllergyMappedTypeMapOfAny                  HealthcareAllergyMappedType = "mapOfAny"
+	HealthcareAllergyMappedTypeStr                       HealthcareAllergyMappedType = "str"
+	HealthcareAllergyMappedTypeNumber                    HealthcareAllergyMappedType = "number"
+	HealthcareAllergyMappedTypeBoolean                   HealthcareAllergyMappedType = "boolean"
+	HealthcareAllergyMappedTypeArrayOfHealthcareAllergy5 HealthcareAllergyMappedType = "arrayOfHealthcareAllergy5"
+)
+
+// HealthcareAllergyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcareAllergyMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfHealthcareAllergy5 []HealthcareAllergy5 `queryParam:"inline" union:"member"`
+
+	Type HealthcareAllergyMappedType
+}
+
+func CreateHealthcareAllergyMappedMapOfAny(mapOfAny map[string]any) HealthcareAllergyMapped {
+	typ := HealthcareAllergyMappedTypeMapOfAny
+
+	return HealthcareAllergyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcareAllergyMappedStr(str string) HealthcareAllergyMapped {
+	typ := HealthcareAllergyMappedTypeStr
+
+	return HealthcareAllergyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareAllergyMappedNumber(number float64) HealthcareAllergyMapped {
+	typ := HealthcareAllergyMappedTypeNumber
+
+	return HealthcareAllergyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareAllergyMappedBoolean(boolean bool) HealthcareAllergyMapped {
+	typ := HealthcareAllergyMappedTypeBoolean
+
+	return HealthcareAllergyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcareAllergyMappedArrayOfHealthcareAllergy5(arrayOfHealthcareAllergy5 []HealthcareAllergy5) HealthcareAllergyMapped {
+	typ := HealthcareAllergyMappedTypeArrayOfHealthcareAllergy5
+
+	return HealthcareAllergyMapped{
+		ArrayOfHealthcareAllergy5: arrayOfHealthcareAllergy5,
+		Type:                      typ,
+	}
+}
+
+func (u *HealthcareAllergyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareAllergyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcareAllergyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareAllergyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareAllergyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareAllergyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcareAllergy5 []HealthcareAllergy5 = []HealthcareAllergy5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcareAllergy5, "", true, nil); err == nil {
+		u.ArrayOfHealthcareAllergy5 = arrayOfHealthcareAllergy5
+		u.Type = HealthcareAllergyMappedTypeArrayOfHealthcareAllergy5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareAllergyMapped", string(data))
+}
+
+func (u HealthcareAllergyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcareAllergy5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcareAllergy5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareAllergyMapped: all fields are null")
 }
 
 // HealthcareAllergyStatus - Clinical status of the allergy
@@ -125,6 +395,8 @@ type HealthcareAllergy struct {
 	EncounterID *string `json:"encounter_id,omitempty"`
 	// Unique identifier for the allergy/intolerance
 	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcareAllergyMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// Human-readable name of the substance
@@ -195,6 +467,13 @@ func (h *HealthcareAllergy) GetID() *string {
 		return nil
 	}
 	return h.ID
+}
+
+func (h *HealthcareAllergy) GetMapped() *HealthcareAllergyMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcareAllergy) GetMetadata() []HealthcareMetadata {

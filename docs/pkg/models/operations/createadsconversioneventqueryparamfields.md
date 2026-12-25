@@ -51,3 +51,4 @@ value := operations.CreateAdsConversioneventQueryParamFieldsID
 | `CreateAdsConversioneventQueryParamFieldsAdPersonalizationConsent` | ad_personalization_consent                                         |
 | `CreateAdsConversioneventQueryParamFieldsMetadata`                 | metadata                                                           |
 | `CreateAdsConversioneventQueryParamFieldsRaw`                      | raw                                                                |
+| `CreateAdsConversioneventQueryParamFieldsMapped`                   | mapped                                                             |

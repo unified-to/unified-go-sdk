@@ -28,3 +28,4 @@ value := operations.PatchComputeVolumeQueryParamFieldsID
 | `PatchComputeVolumeQueryParamFieldsInstanceIds`      | instance_ids                                         |
 | `PatchComputeVolumeQueryParamFieldsMetadata`         | metadata                                             |
 | `PatchComputeVolumeQueryParamFieldsRaw`              | raw                                                  |
+| `PatchComputeVolumeQueryParamFieldsMapped`           | mapped                                               |

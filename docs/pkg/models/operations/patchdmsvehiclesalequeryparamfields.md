@@ -48,3 +48,4 @@ value := operations.PatchDmsVehiclesaleQueryParamFieldsID
 | `PatchDmsVehiclesaleQueryParamFieldsNotes`                 | notes                                                      |
 | `PatchDmsVehiclesaleQueryParamFieldsMetadata`              | metadata                                                   |
 | `PatchDmsVehiclesaleQueryParamFieldsRaw`                   | raw                                                        |
+| `PatchDmsVehiclesaleQueryParamFieldsMapped`                | mapped                                                     |

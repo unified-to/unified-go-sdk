@@ -73,4 +73,5 @@ value := operations.ListHrisEmployeesQueryParamFieldsID
 | `ListHrisEmployeesQueryParamFieldsCertifications`         | certifications                                            |
 | `ListHrisEmployeesQueryParamFieldsEthnicity`              | ethnicity                                                 |
 | `ListHrisEmployeesQueryParamFieldsRaw`                    | raw                                                       |
+| `ListHrisEmployeesQueryParamFieldsMapped`                 | mapped                                                    |
 | `ListHrisEmployeesQueryParamFieldsUnifiedPersonIds`       | __unified_person_ids                                      |

@@ -27,3 +27,4 @@ value := operations.PatchAccountingCategoryQueryParamFieldsID
 | `PatchAccountingCategoryQueryParamFieldsOrganizationID` | organization_id                                         |
 | `PatchAccountingCategoryQueryParamFieldsMetadata`       | metadata                                                |
 | `PatchAccountingCategoryQueryParamFieldsRaw`            | raw                                                     |
+| `PatchAccountingCategoryQueryParamFieldsMapped`         | mapped                                                  |

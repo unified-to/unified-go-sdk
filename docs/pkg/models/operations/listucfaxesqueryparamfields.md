@@ -30,3 +30,4 @@ value := operations.ListUcFaxesQueryParamFieldsID
 | `ListUcFaxesQueryParamFieldsErrorMessage`  | error_message                              |
 | `ListUcFaxesQueryParamFieldsMetadata`      | metadata                                   |
 | `ListUcFaxesQueryParamFieldsRaw`           | raw                                        |
+| `ListUcFaxesQueryParamFieldsMapped`        | mapped                                     |

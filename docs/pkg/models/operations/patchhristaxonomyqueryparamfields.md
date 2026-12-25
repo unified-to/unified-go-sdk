@@ -31,3 +31,4 @@ value := operations.PatchHrisTaxonomyQueryParamFieldsID
 | `PatchHrisTaxonomyQueryParamFieldsIsActive`         | is_active                                           |
 | `PatchHrisTaxonomyQueryParamFieldsMetadata`         | metadata                                            |
 | `PatchHrisTaxonomyQueryParamFieldsRaw`              | raw                                                 |
+| `PatchHrisTaxonomyQueryParamFieldsMapped`           | mapped                                              |

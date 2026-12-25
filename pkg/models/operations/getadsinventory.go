@@ -22,6 +22,7 @@ const (
 	GetAdsInventoryQueryParamFieldsSizes     GetAdsInventoryQueryParamFields = "sizes"
 	GetAdsInventoryQueryParamFieldsMetadata  GetAdsInventoryQueryParamFields = "metadata"
 	GetAdsInventoryQueryParamFieldsRaw       GetAdsInventoryQueryParamFields = "raw"
+	GetAdsInventoryQueryParamFieldsMapped    GetAdsInventoryQueryParamFields = "mapped"
 )
 
 func (e GetAdsInventoryQueryParamFields) ToPointer() *GetAdsInventoryQueryParamFields {
@@ -41,6 +42,7 @@ func GetAdsInventoryQueryParamFieldsValues() []GetAdsInventoryQueryParamFields {
 		GetAdsInventoryQueryParamFieldsSizes,
 		GetAdsInventoryQueryParamFieldsMetadata,
 		GetAdsInventoryQueryParamFieldsRaw,
+		GetAdsInventoryQueryParamFieldsMapped,
 	}
 }
 func (e *GetAdsInventoryQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *GetAdsInventoryQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAdsInventoryQueryParamFields(v)
 		return nil
 	default:

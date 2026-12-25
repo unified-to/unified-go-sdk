@@ -3,21 +3,293 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type LmsCollection1 struct {
+}
+
+func (l LmsCollection1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LmsCollection1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-lmscollection1
+// #endregion class-body-lmscollection1
+
+type LmsCollection5Type string
+
+const (
+	LmsCollection5TypeLmsCollection1 LmsCollection5Type = "LmsCollection_1"
+	LmsCollection5TypeStr            LmsCollection5Type = "str"
+	LmsCollection5TypeNumber         LmsCollection5Type = "number"
+	LmsCollection5TypeBoolean        LmsCollection5Type = "boolean"
+)
+
+type LmsCollection5 struct {
+	LmsCollection1 *LmsCollection1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type LmsCollection5Type
+}
+
+func CreateLmsCollection5LmsCollection1(lmsCollection1 LmsCollection1) LmsCollection5 {
+	typ := LmsCollection5TypeLmsCollection1
+
+	return LmsCollection5{
+		LmsCollection1: &lmsCollection1,
+		Type:           typ,
+	}
+}
+
+func CreateLmsCollection5Str(str string) LmsCollection5 {
+	typ := LmsCollection5TypeStr
+
+	return LmsCollection5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsCollection5Number(number float64) LmsCollection5 {
+	typ := LmsCollection5TypeNumber
+
+	return LmsCollection5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsCollection5Boolean(boolean bool) LmsCollection5 {
+	typ := LmsCollection5TypeBoolean
+
+	return LmsCollection5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *LmsCollection5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsCollection5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var lmsCollection1 LmsCollection1 = LmsCollection1{}
+	if err := utils.UnmarshalJSON(data, &lmsCollection1, "", true, nil); err == nil {
+		u.LmsCollection1 = &lmsCollection1
+		u.Type = LmsCollection5TypeLmsCollection1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsCollection5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsCollection5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsCollection5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsCollection5", string(data))
+}
+
+func (u LmsCollection5) MarshalJSON() ([]byte, error) {
+	if u.LmsCollection1 != nil {
+		return utils.MarshalJSON(u.LmsCollection1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsCollection5: all fields are null")
+}
+
+type LmsCollectionMappedType string
+
+const (
+	LmsCollectionMappedTypeMapOfAny              LmsCollectionMappedType = "mapOfAny"
+	LmsCollectionMappedTypeStr                   LmsCollectionMappedType = "str"
+	LmsCollectionMappedTypeNumber                LmsCollectionMappedType = "number"
+	LmsCollectionMappedTypeBoolean               LmsCollectionMappedType = "boolean"
+	LmsCollectionMappedTypeArrayOfLmsCollection5 LmsCollectionMappedType = "arrayOfLmsCollection5"
+)
+
+// LmsCollectionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type LmsCollectionMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfLmsCollection5 []LmsCollection5 `queryParam:"inline" union:"member"`
+
+	Type LmsCollectionMappedType
+}
+
+func CreateLmsCollectionMappedMapOfAny(mapOfAny map[string]any) LmsCollectionMapped {
+	typ := LmsCollectionMappedTypeMapOfAny
+
+	return LmsCollectionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateLmsCollectionMappedStr(str string) LmsCollectionMapped {
+	typ := LmsCollectionMappedTypeStr
+
+	return LmsCollectionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsCollectionMappedNumber(number float64) LmsCollectionMapped {
+	typ := LmsCollectionMappedTypeNumber
+
+	return LmsCollectionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsCollectionMappedBoolean(boolean bool) LmsCollectionMapped {
+	typ := LmsCollectionMappedTypeBoolean
+
+	return LmsCollectionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateLmsCollectionMappedArrayOfLmsCollection5(arrayOfLmsCollection5 []LmsCollection5) LmsCollectionMapped {
+	typ := LmsCollectionMappedTypeArrayOfLmsCollection5
+
+	return LmsCollectionMapped{
+		ArrayOfLmsCollection5: arrayOfLmsCollection5,
+		Type:                  typ,
+	}
+}
+
+func (u *LmsCollectionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsCollectionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = LmsCollectionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsCollectionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsCollectionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsCollectionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfLmsCollection5 []LmsCollection5 = []LmsCollection5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfLmsCollection5, "", true, nil); err == nil {
+		u.ArrayOfLmsCollection5 = arrayOfLmsCollection5
+		u.Type = LmsCollectionMappedTypeArrayOfLmsCollection5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsCollectionMapped", string(data))
+}
+
+func (u LmsCollectionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfLmsCollection5 != nil {
+		return utils.MarshalJSON(u.ArrayOfLmsCollection5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsCollectionMapped: all fields are null")
+}
+
 type LmsCollection struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time     `json:"created_at,omitempty"`
-	Description *string        `json:"description,omitempty"`
-	ID          *string        `json:"id,omitempty"`
-	IsActive    *bool          `json:"is_active,omitempty"`
-	Media       []LmsMedia     `json:"media,omitempty"`
-	Metadata    []LmsMetadata  `json:"metadata,omitempty"`
-	Name        *string        `json:"name,omitempty"`
-	ParentID    *string        `json:"parent_id,omitempty"`
-	Raw         map[string]any `json:"raw,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *LmsCollectionMapped `json:"mapped,omitempty"`
+	Media    []LmsMedia           `json:"media,omitempty"`
+	Metadata []LmsMetadata        `json:"metadata,omitempty"`
+	Name     *string              `json:"name,omitempty"`
+	ParentID *string              `json:"parent_id,omitempty"`
+	Raw      map[string]any       `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -59,6 +331,13 @@ func (l *LmsCollection) GetIsActive() *bool {
 		return nil
 	}
 	return l.IsActive
+}
+
+func (l *LmsCollection) GetMapped() *LmsCollectionMapped {
+	if l == nil {
+		return nil
+	}
+	return l.Mapped
 }
 
 func (l *LmsCollection) GetMedia() []LmsMedia {

@@ -46,4 +46,5 @@ value := operations.ListAtsCandidatesQueryParamFieldsID
 | `ListAtsCandidatesQueryParamFieldsIsPrivate`          | is_private                                            |
 | `ListAtsCandidatesQueryParamFieldsHasDoNotContact`    | has_do_not_contact                                    |
 | `ListAtsCandidatesQueryParamFieldsRaw`                | raw                                                   |
+| `ListAtsCandidatesQueryParamFieldsMapped`             | mapped                                                |
 | `ListAtsCandidatesQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                  |

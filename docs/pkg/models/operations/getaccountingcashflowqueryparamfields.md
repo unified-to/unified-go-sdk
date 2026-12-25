@@ -32,3 +32,4 @@ value := operations.GetAccountingCashflowQueryParamFieldsID
 | `GetAccountingCashflowQueryParamFieldsFinancingSections`     | financing_sections                                           |
 | `GetAccountingCashflowQueryParamFieldsMetadata`              | metadata                                                     |
 | `GetAccountingCashflowQueryParamFieldsRaw`                   | raw                                                          |
+| `GetAccountingCashflowQueryParamFieldsMapped`                | mapped                                                       |

@@ -35,6 +35,7 @@ const (
 	PatchMessagingMessageQueryParamFieldsButtons                 PatchMessagingMessageQueryParamFields = "buttons"
 	PatchMessagingMessageQueryParamFieldsMetadata                PatchMessagingMessageQueryParamFields = "metadata"
 	PatchMessagingMessageQueryParamFieldsRaw                     PatchMessagingMessageQueryParamFields = "raw"
+	PatchMessagingMessageQueryParamFieldsMapped                  PatchMessagingMessageQueryParamFields = "mapped"
 )
 
 func (e PatchMessagingMessageQueryParamFields) ToPointer() *PatchMessagingMessageQueryParamFields {
@@ -67,6 +68,7 @@ func PatchMessagingMessageQueryParamFieldsValues() []PatchMessagingMessageQueryP
 		PatchMessagingMessageQueryParamFieldsButtons,
 		PatchMessagingMessageQueryParamFieldsMetadata,
 		PatchMessagingMessageQueryParamFieldsRaw,
+		PatchMessagingMessageQueryParamFieldsMapped,
 	}
 }
 func (e *PatchMessagingMessageQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *PatchMessagingMessageQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchMessagingMessageQueryParamFields(v)
 		return nil
 	default:

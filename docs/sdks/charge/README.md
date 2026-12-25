@@ -43,14 +43,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("389debd8-3314-4748-9eda-dd451cbc86eb"),
+            ID: unifiedgosdk.Pointer("3e09b4b1-f95e-4fbb-86d7-0d5fb7a0c024"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-09T03:37:01.807Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-09T08:35:53.302Z"),
         },
         ConnectionID: "<id>",
     })
@@ -58,7 +58,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```
@@ -96,6 +108,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -113,7 +126,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```
@@ -222,14 +247,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("d00de1a0-9759-43b6-987f-1f35197dc57e"),
+            ID: unifiedgosdk.Pointer("c8f5e14f-77e9-40ed-ae26-6c8e78295603"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-09T03:37:01.808Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-09T08:35:53.304Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -238,7 +263,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```
@@ -348,14 +385,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("d00de1a0-9759-43b6-987f-1f35197dc57e"),
+            ID: unifiedgosdk.Pointer("c8f5e14f-77e9-40ed-ae26-6c8e78295603"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-09T03:37:01.808Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-09T08:35:53.304Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -364,7 +401,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```

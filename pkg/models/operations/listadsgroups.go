@@ -45,6 +45,7 @@ const (
 	ListAdsGroupsQueryParamFieldsCreativeSelection    ListAdsGroupsQueryParamFields = "creative_selection"
 	ListAdsGroupsQueryParamFieldsMetadata             ListAdsGroupsQueryParamFields = "metadata"
 	ListAdsGroupsQueryParamFieldsRaw                  ListAdsGroupsQueryParamFields = "raw"
+	ListAdsGroupsQueryParamFieldsMapped               ListAdsGroupsQueryParamFields = "mapped"
 	ListAdsGroupsQueryParamFieldsDeliveryType         ListAdsGroupsQueryParamFields = "delivery_type"
 	ListAdsGroupsQueryParamFieldsPriority             ListAdsGroupsQueryParamFields = "priority"
 	ListAdsGroupsQueryParamFieldsCostType             ListAdsGroupsQueryParamFields = "cost_type"
@@ -97,6 +98,7 @@ func ListAdsGroupsQueryParamFieldsValues() []ListAdsGroupsQueryParamFields {
 		ListAdsGroupsQueryParamFieldsCreativeSelection,
 		ListAdsGroupsQueryParamFieldsMetadata,
 		ListAdsGroupsQueryParamFieldsRaw,
+		ListAdsGroupsQueryParamFieldsMapped,
 		ListAdsGroupsQueryParamFieldsDeliveryType,
 		ListAdsGroupsQueryParamFieldsPriority,
 		ListAdsGroupsQueryParamFieldsCostType,
@@ -180,6 +182,8 @@ func (e *ListAdsGroupsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "delivery_type":
 		fallthrough

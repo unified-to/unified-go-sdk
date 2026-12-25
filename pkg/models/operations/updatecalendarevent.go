@@ -39,6 +39,7 @@ const (
 	UpdateCalendarEventQueryParamFieldsMetadata          UpdateCalendarEventQueryParamFields = "metadata"
 	UpdateCalendarEventQueryParamFieldsRooms             UpdateCalendarEventQueryParamFields = "rooms"
 	UpdateCalendarEventQueryParamFieldsRaw               UpdateCalendarEventQueryParamFields = "raw"
+	UpdateCalendarEventQueryParamFieldsMapped            UpdateCalendarEventQueryParamFields = "mapped"
 )
 
 func (e UpdateCalendarEventQueryParamFields) ToPointer() *UpdateCalendarEventQueryParamFields {
@@ -75,6 +76,7 @@ func UpdateCalendarEventQueryParamFieldsValues() []UpdateCalendarEventQueryParam
 		UpdateCalendarEventQueryParamFieldsMetadata,
 		UpdateCalendarEventQueryParamFieldsRooms,
 		UpdateCalendarEventQueryParamFieldsRaw,
+		UpdateCalendarEventQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateCalendarEventQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -136,6 +138,8 @@ func (e *UpdateCalendarEventQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "rooms":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateCalendarEventQueryParamFields(v)
 		return nil
 	default:

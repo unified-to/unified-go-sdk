@@ -24,6 +24,7 @@ const (
 	PatchUcContactQueryParamFieldsTelephones       PatchUcContactQueryParamFields = "telephones"
 	PatchUcContactQueryParamFieldsMetadata         PatchUcContactQueryParamFields = "metadata"
 	PatchUcContactQueryParamFieldsRaw              PatchUcContactQueryParamFields = "raw"
+	PatchUcContactQueryParamFieldsMapped           PatchUcContactQueryParamFields = "mapped"
 	PatchUcContactQueryParamFieldsUnifiedPersonIds PatchUcContactQueryParamFields = "__unified_person_ids"
 )
 
@@ -46,6 +47,7 @@ func PatchUcContactQueryParamFieldsValues() []PatchUcContactQueryParamFields {
 		PatchUcContactQueryParamFieldsTelephones,
 		PatchUcContactQueryParamFieldsMetadata,
 		PatchUcContactQueryParamFieldsRaw,
+		PatchUcContactQueryParamFieldsMapped,
 		PatchUcContactQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -78,6 +80,8 @@ func (e *PatchUcContactQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = PatchUcContactQueryParamFields(v)

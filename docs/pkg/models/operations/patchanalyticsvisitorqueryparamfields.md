@@ -37,3 +37,4 @@ value := operations.PatchAnalyticsVisitorQueryParamFieldsID
 | `PatchAnalyticsVisitorQueryParamFieldsTotalEvents`    | total_events                                          |
 | `PatchAnalyticsVisitorQueryParamFieldsMetadata`       | metadata                                              |
 | `PatchAnalyticsVisitorQueryParamFieldsRaw`            | raw                                                   |
+| `PatchAnalyticsVisitorQueryParamFieldsMapped`         | mapped                                                |

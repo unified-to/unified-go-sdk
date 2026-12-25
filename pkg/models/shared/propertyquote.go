@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyQuote1 struct {
+}
+
+func (p PropertyQuote1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyQuote1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyquote1
+// #endregion class-body-propertyquote1
+
+type PropertyQuote5Type string
+
+const (
+	PropertyQuote5TypePropertyQuote1 PropertyQuote5Type = "PropertyQuote_1"
+	PropertyQuote5TypeStr            PropertyQuote5Type = "str"
+	PropertyQuote5TypeNumber         PropertyQuote5Type = "number"
+	PropertyQuote5TypeBoolean        PropertyQuote5Type = "boolean"
+)
+
+type PropertyQuote5 struct {
+	PropertyQuote1 *PropertyQuote1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type PropertyQuote5Type
+}
+
+func CreatePropertyQuote5PropertyQuote1(propertyQuote1 PropertyQuote1) PropertyQuote5 {
+	typ := PropertyQuote5TypePropertyQuote1
+
+	return PropertyQuote5{
+		PropertyQuote1: &propertyQuote1,
+		Type:           typ,
+	}
+}
+
+func CreatePropertyQuote5Str(str string) PropertyQuote5 {
+	typ := PropertyQuote5TypeStr
+
+	return PropertyQuote5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyQuote5Number(number float64) PropertyQuote5 {
+	typ := PropertyQuote5TypeNumber
+
+	return PropertyQuote5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyQuote5Boolean(boolean bool) PropertyQuote5 {
+	typ := PropertyQuote5TypeBoolean
+
+	return PropertyQuote5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyQuote5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyQuote5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyQuote1 PropertyQuote1 = PropertyQuote1{}
+	if err := utils.UnmarshalJSON(data, &propertyQuote1, "", true, nil); err == nil {
+		u.PropertyQuote1 = &propertyQuote1
+		u.Type = PropertyQuote5TypePropertyQuote1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyQuote5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyQuote5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyQuote5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyQuote5", string(data))
+}
+
+func (u PropertyQuote5) MarshalJSON() ([]byte, error) {
+	if u.PropertyQuote1 != nil {
+		return utils.MarshalJSON(u.PropertyQuote1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyQuote5: all fields are null")
+}
+
+type PropertyQuoteMappedType string
+
+const (
+	PropertyQuoteMappedTypeMapOfAny              PropertyQuoteMappedType = "mapOfAny"
+	PropertyQuoteMappedTypeStr                   PropertyQuoteMappedType = "str"
+	PropertyQuoteMappedTypeNumber                PropertyQuoteMappedType = "number"
+	PropertyQuoteMappedTypeBoolean               PropertyQuoteMappedType = "boolean"
+	PropertyQuoteMappedTypeArrayOfPropertyQuote5 PropertyQuoteMappedType = "arrayOfPropertyQuote5"
+)
+
+// PropertyQuoteMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyQuoteMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfPropertyQuote5 []PropertyQuote5 `queryParam:"inline" union:"member"`
+
+	Type PropertyQuoteMappedType
+}
+
+func CreatePropertyQuoteMappedMapOfAny(mapOfAny map[string]any) PropertyQuoteMapped {
+	typ := PropertyQuoteMappedTypeMapOfAny
+
+	return PropertyQuoteMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyQuoteMappedStr(str string) PropertyQuoteMapped {
+	typ := PropertyQuoteMappedTypeStr
+
+	return PropertyQuoteMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyQuoteMappedNumber(number float64) PropertyQuoteMapped {
+	typ := PropertyQuoteMappedTypeNumber
+
+	return PropertyQuoteMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyQuoteMappedBoolean(boolean bool) PropertyQuoteMapped {
+	typ := PropertyQuoteMappedTypeBoolean
+
+	return PropertyQuoteMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyQuoteMappedArrayOfPropertyQuote5(arrayOfPropertyQuote5 []PropertyQuote5) PropertyQuoteMapped {
+	typ := PropertyQuoteMappedTypeArrayOfPropertyQuote5
+
+	return PropertyQuoteMapped{
+		ArrayOfPropertyQuote5: arrayOfPropertyQuote5,
+		Type:                  typ,
+	}
+}
+
+func (u *PropertyQuoteMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyQuoteMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyQuoteMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyQuoteMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyQuoteMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyQuoteMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyQuote5 []PropertyQuote5 = []PropertyQuote5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyQuote5, "", true, nil); err == nil {
+		u.ArrayOfPropertyQuote5 = arrayOfPropertyQuote5
+		u.Type = PropertyQuoteMappedTypeArrayOfPropertyQuote5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyQuoteMapped", string(data))
+}
+
+func (u PropertyQuoteMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyQuote5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyQuote5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyQuoteMapped: all fields are null")
+}
 
 type PropertyQuote struct {
 	// number of adults
@@ -28,6 +298,8 @@ type PropertyQuote struct {
 	LineItems []PropertyLineitem `json:"line_items,omitempty"`
 	// pointer to the Property Listing to price
 	ListingID *string `json:"listing_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyQuoteMapped `json:"mapped,omitempty"`
 	// promotion or coupon code to apply
 	PromotionCode *string `json:"promotion_code,omitempty"`
 	// pointer to the Property Rateplan to price the stay with
@@ -121,6 +393,13 @@ func (p *PropertyQuote) GetListingID() *string {
 		return nil
 	}
 	return p.ListingID
+}
+
+func (p *PropertyQuote) GetMapped() *PropertyQuoteMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyQuote) GetPromotionCode() *string {

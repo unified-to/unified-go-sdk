@@ -29,3 +29,4 @@ value := operations.GetSocialReviewQueryParamFieldsID
 | `GetSocialReviewQueryParamFieldsURL`             | url                                              |
 | `GetSocialReviewQueryParamFieldsMetadata`        | metadata                                         |
 | `GetSocialReviewQueryParamFieldsRaw`             | raw                                              |
+| `GetSocialReviewQueryParamFieldsMapped`          | mapped                                           |

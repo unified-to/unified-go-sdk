@@ -46,7 +46,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("bca46396-82bc-4cc6-9eef-379a3faa4a4c"),
+            ID: unifiedgosdk.Pointer("c2eba172-3180-412a-87b6-6ee536d04ed4"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -56,7 +56,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-22T07:49:57.205Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-22T22:34:28.458Z"),
         },
         ConnectionID: "<id>",
     })
@@ -64,7 +64,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingCreditmemo != nil {
-        // handle response
+        switch res.AccountingCreditmemo.Mapped.Type {
+            case shared.AccountingCreditmemoMappedTypeMapOfAny:
+                // res.AccountingCreditmemo.Mapped.MapOfAny is populated
+            case shared.AccountingCreditmemoMappedTypeStr:
+                // res.AccountingCreditmemo.Mapped.Str is populated
+            case shared.AccountingCreditmemoMappedTypeNumber:
+                // res.AccountingCreditmemo.Mapped.Number is populated
+            case shared.AccountingCreditmemoMappedTypeBoolean:
+                // res.AccountingCreditmemo.Mapped.Boolean is populated
+            case shared.AccountingCreditmemoMappedTypeArrayOfAccountingCreditmemo5:
+                // res.AccountingCreditmemo.Mapped.ArrayOfAccountingCreditmemo5 is populated
+        }
+
     }
 }
 ```
@@ -102,6 +114,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -119,7 +132,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingCreditmemo != nil {
-        // handle response
+        switch res.AccountingCreditmemo.Mapped.Type {
+            case shared.AccountingCreditmemoMappedTypeMapOfAny:
+                // res.AccountingCreditmemo.Mapped.MapOfAny is populated
+            case shared.AccountingCreditmemoMappedTypeStr:
+                // res.AccountingCreditmemo.Mapped.Str is populated
+            case shared.AccountingCreditmemoMappedTypeNumber:
+                // res.AccountingCreditmemo.Mapped.Number is populated
+            case shared.AccountingCreditmemoMappedTypeBoolean:
+                // res.AccountingCreditmemo.Mapped.Boolean is populated
+            case shared.AccountingCreditmemoMappedTypeArrayOfAccountingCreditmemo5:
+                // res.AccountingCreditmemo.Mapped.ArrayOfAccountingCreditmemo5 is populated
+        }
+
     }
 }
 ```
@@ -231,7 +256,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("c48c345c-c934-4d0c-96f3-0fe2ded51988"),
+            ID: unifiedgosdk.Pointer("5f7c53ac-5812-49f0-afae-ca6ff86e89b8"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -241,7 +266,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-22T07:49:57.213Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-22T22:34:28.470Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -250,7 +275,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingCreditmemo != nil {
-        // handle response
+        switch res.AccountingCreditmemo.Mapped.Type {
+            case shared.AccountingCreditmemoMappedTypeMapOfAny:
+                // res.AccountingCreditmemo.Mapped.MapOfAny is populated
+            case shared.AccountingCreditmemoMappedTypeStr:
+                // res.AccountingCreditmemo.Mapped.Str is populated
+            case shared.AccountingCreditmemoMappedTypeNumber:
+                // res.AccountingCreditmemo.Mapped.Number is populated
+            case shared.AccountingCreditmemoMappedTypeBoolean:
+                // res.AccountingCreditmemo.Mapped.Boolean is populated
+            case shared.AccountingCreditmemoMappedTypeArrayOfAccountingCreditmemo5:
+                // res.AccountingCreditmemo.Mapped.ArrayOfAccountingCreditmemo5 is populated
+        }
+
     }
 }
 ```
@@ -363,7 +400,7 @@ func main() {
             CreditmemoNumber: unifiedgosdk.Pointer("CM-99537"),
             Currency: unifiedgosdk.Pointer("AUD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("c48c345c-c934-4d0c-96f3-0fe2ded51988"),
+            ID: unifiedgosdk.Pointer("5f7c53ac-5812-49f0-afae-ca6ff86e89b8"),
             IssuedAt: types.MustNewTimeFromString("2023-09-20T01:47:01.571Z"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
@@ -373,7 +410,7 @@ func main() {
             Status: shared.AccountingCreditmemoStatusAuthorized.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-22T07:49:57.213Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-22T22:34:28.470Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -382,7 +419,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingCreditmemo != nil {
-        // handle response
+        switch res.AccountingCreditmemo.Mapped.Type {
+            case shared.AccountingCreditmemoMappedTypeMapOfAny:
+                // res.AccountingCreditmemo.Mapped.MapOfAny is populated
+            case shared.AccountingCreditmemoMappedTypeStr:
+                // res.AccountingCreditmemo.Mapped.Str is populated
+            case shared.AccountingCreditmemoMappedTypeNumber:
+                // res.AccountingCreditmemo.Mapped.Number is populated
+            case shared.AccountingCreditmemoMappedTypeBoolean:
+                // res.AccountingCreditmemo.Mapped.Boolean is populated
+            case shared.AccountingCreditmemoMappedTypeArrayOfAccountingCreditmemo5:
+                // res.AccountingCreditmemo.Mapped.ArrayOfAccountingCreditmemo5 is populated
+        }
+
     }
 }
 ```

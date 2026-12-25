@@ -50,13 +50,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-10T10:33:24.626Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-10T16:16:28.545Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("7b7f1ded-bf8b-4d7e-9d3c-50cbe2d2ebef"),
+            ID: unifiedgosdk.Pointer("5b0dce1f-972a-40de-b7cc-84ea5e86c3bc"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -79,7 +79,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-10T10:33:24.626Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-10T16:16:28.545Z"),
         },
         ConnectionID: "<id>",
     })
@@ -87,7 +87,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingSalesorder != nil {
-        // handle response
+        switch res.AccountingSalesorder.Mapped.Type {
+            case shared.AccountingSalesorderMappedTypeMapOfAny:
+                // res.AccountingSalesorder.Mapped.MapOfAny is populated
+            case shared.AccountingSalesorderMappedTypeStr:
+                // res.AccountingSalesorder.Mapped.Str is populated
+            case shared.AccountingSalesorderMappedTypeNumber:
+                // res.AccountingSalesorder.Mapped.Number is populated
+            case shared.AccountingSalesorderMappedTypeBoolean:
+                // res.AccountingSalesorder.Mapped.Boolean is populated
+            case shared.AccountingSalesorderMappedTypeArrayOfAccountingSalesorder5:
+                // res.AccountingSalesorder.Mapped.ArrayOfAccountingSalesorder5 is populated
+        }
+
     }
 }
 ```
@@ -125,6 +137,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -142,7 +155,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingSalesorder != nil {
-        // handle response
+        switch res.AccountingSalesorder.Mapped.Type {
+            case shared.AccountingSalesorderMappedTypeMapOfAny:
+                // res.AccountingSalesorder.Mapped.MapOfAny is populated
+            case shared.AccountingSalesorderMappedTypeStr:
+                // res.AccountingSalesorder.Mapped.Str is populated
+            case shared.AccountingSalesorderMappedTypeNumber:
+                // res.AccountingSalesorder.Mapped.Number is populated
+            case shared.AccountingSalesorderMappedTypeBoolean:
+                // res.AccountingSalesorder.Mapped.Boolean is populated
+            case shared.AccountingSalesorderMappedTypeArrayOfAccountingSalesorder5:
+                // res.AccountingSalesorder.Mapped.ArrayOfAccountingSalesorder5 is populated
+        }
+
     }
 }
 ```
@@ -258,13 +283,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-10T10:33:24.631Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-10T16:16:28.551Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("fc5bd371-58fd-4d74-9d64-cad693a1406a"),
+            ID: unifiedgosdk.Pointer("745d58ea-a449-4605-8758-bc6fc4f16f09"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -287,7 +312,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-10T10:33:24.631Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-10T16:16:28.551Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -296,7 +321,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingSalesorder != nil {
-        // handle response
+        switch res.AccountingSalesorder.Mapped.Type {
+            case shared.AccountingSalesorderMappedTypeMapOfAny:
+                // res.AccountingSalesorder.Mapped.MapOfAny is populated
+            case shared.AccountingSalesorderMappedTypeStr:
+                // res.AccountingSalesorder.Mapped.Str is populated
+            case shared.AccountingSalesorderMappedTypeNumber:
+                // res.AccountingSalesorder.Mapped.Number is populated
+            case shared.AccountingSalesorderMappedTypeBoolean:
+                // res.AccountingSalesorder.Mapped.Boolean is populated
+            case shared.AccountingSalesorderMappedTypeArrayOfAccountingSalesorder5:
+                // res.AccountingSalesorder.Mapped.ArrayOfAccountingSalesorder5 is populated
+        }
+
     }
 }
 ```
@@ -413,13 +450,13 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("MT"),
             },
             CategoryIds: []string{},
-            ClosedAt: types.MustNewTimeFromString("2023-04-10T10:33:24.631Z"),
+            ClosedAt: types.MustNewTimeFromString("2023-04-10T16:16:28.551Z"),
             CreatedAt: types.MustNewTimeFromString("2022-01-17T16:11:50.310Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             Fees: []shared.AccountingFee{},
             FulfillmentType: shared.FulfillmentTypeOther.ToPointer(),
-            ID: unifiedgosdk.Pointer("fc5bd371-58fd-4d74-9d64-cad693a1406a"),
+            ID: unifiedgosdk.Pointer("745d58ea-a449-4605-8758-bc6fc4f16f09"),
             Lineitems: []shared.AccountingLineitem{},
             Metadata: []shared.AccountingMetadata{},
             OrderNumber: unifiedgosdk.Pointer("832663"),
@@ -442,7 +479,7 @@ func main() {
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TipAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-10T10:33:24.631Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-10T16:16:28.551Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -451,7 +488,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingSalesorder != nil {
-        // handle response
+        switch res.AccountingSalesorder.Mapped.Type {
+            case shared.AccountingSalesorderMappedTypeMapOfAny:
+                // res.AccountingSalesorder.Mapped.MapOfAny is populated
+            case shared.AccountingSalesorderMappedTypeStr:
+                // res.AccountingSalesorder.Mapped.Str is populated
+            case shared.AccountingSalesorderMappedTypeNumber:
+                // res.AccountingSalesorder.Mapped.Number is populated
+            case shared.AccountingSalesorderMappedTypeBoolean:
+                // res.AccountingSalesorder.Mapped.Boolean is populated
+            case shared.AccountingSalesorderMappedTypeArrayOfAccountingSalesorder5:
+                // res.AccountingSalesorder.Mapped.ArrayOfAccountingSalesorder5 is populated
+        }
+
     }
 }
 ```

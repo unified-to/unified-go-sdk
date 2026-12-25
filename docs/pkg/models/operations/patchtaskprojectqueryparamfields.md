@@ -27,3 +27,4 @@ value := operations.PatchTaskProjectQueryParamFieldsID
 | `PatchTaskProjectQueryParamFieldsHasChildren` | has_children                                  |
 | `PatchTaskProjectQueryParamFieldsMetadata`    | metadata                                      |
 | `PatchTaskProjectQueryParamFieldsRaw`         | raw                                           |
+| `PatchTaskProjectQueryParamFieldsMapped`      | mapped                                        |

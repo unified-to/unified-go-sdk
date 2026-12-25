@@ -34,3 +34,4 @@ value := operations.ListPerformanceGoalsQueryParamFieldsID
 | `ListPerformanceGoalsQueryParamFieldsMilestones`  | milestones                                        |
 | `ListPerformanceGoalsQueryParamFieldsMetadata`    | metadata                                          |
 | `ListPerformanceGoalsQueryParamFieldsRaw`         | raw                                               |
+| `ListPerformanceGoalsQueryParamFieldsMapped`      | mapped                                            |

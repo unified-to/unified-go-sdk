@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -50,6 +52,274 @@ func (e *HrisEarningFrequency) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type HrisEarning1 struct {
+}
+
+func (h HrisEarning1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisEarning1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisearning1
+// #endregion class-body-hrisearning1
+
+type HrisEarning5Type string
+
+const (
+	HrisEarning5TypeHrisEarning1 HrisEarning5Type = "HrisEarning_1"
+	HrisEarning5TypeStr          HrisEarning5Type = "str"
+	HrisEarning5TypeNumber       HrisEarning5Type = "number"
+	HrisEarning5TypeBoolean      HrisEarning5Type = "boolean"
+)
+
+type HrisEarning5 struct {
+	HrisEarning1 *HrisEarning1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type HrisEarning5Type
+}
+
+func CreateHrisEarning5HrisEarning1(hrisEarning1 HrisEarning1) HrisEarning5 {
+	typ := HrisEarning5TypeHrisEarning1
+
+	return HrisEarning5{
+		HrisEarning1: &hrisEarning1,
+		Type:         typ,
+	}
+}
+
+func CreateHrisEarning5Str(str string) HrisEarning5 {
+	typ := HrisEarning5TypeStr
+
+	return HrisEarning5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisEarning5Number(number float64) HrisEarning5 {
+	typ := HrisEarning5TypeNumber
+
+	return HrisEarning5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisEarning5Boolean(boolean bool) HrisEarning5 {
+	typ := HrisEarning5TypeBoolean
+
+	return HrisEarning5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisEarning5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisEarning5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisEarning1 HrisEarning1 = HrisEarning1{}
+	if err := utils.UnmarshalJSON(data, &hrisEarning1, "", true, nil); err == nil {
+		u.HrisEarning1 = &hrisEarning1
+		u.Type = HrisEarning5TypeHrisEarning1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisEarning5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisEarning5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisEarning5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisEarning5", string(data))
+}
+
+func (u HrisEarning5) MarshalJSON() ([]byte, error) {
+	if u.HrisEarning1 != nil {
+		return utils.MarshalJSON(u.HrisEarning1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisEarning5: all fields are null")
+}
+
+type HrisEarningMappedType string
+
+const (
+	HrisEarningMappedTypeMapOfAny            HrisEarningMappedType = "mapOfAny"
+	HrisEarningMappedTypeStr                 HrisEarningMappedType = "str"
+	HrisEarningMappedTypeNumber              HrisEarningMappedType = "number"
+	HrisEarningMappedTypeBoolean             HrisEarningMappedType = "boolean"
+	HrisEarningMappedTypeArrayOfHrisEarning5 HrisEarningMappedType = "arrayOfHrisEarning5"
+)
+
+// HrisEarningMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisEarningMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfHrisEarning5 []HrisEarning5 `queryParam:"inline" union:"member"`
+
+	Type HrisEarningMappedType
+}
+
+func CreateHrisEarningMappedMapOfAny(mapOfAny map[string]any) HrisEarningMapped {
+	typ := HrisEarningMappedTypeMapOfAny
+
+	return HrisEarningMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisEarningMappedStr(str string) HrisEarningMapped {
+	typ := HrisEarningMappedTypeStr
+
+	return HrisEarningMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisEarningMappedNumber(number float64) HrisEarningMapped {
+	typ := HrisEarningMappedTypeNumber
+
+	return HrisEarningMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisEarningMappedBoolean(boolean bool) HrisEarningMapped {
+	typ := HrisEarningMappedTypeBoolean
+
+	return HrisEarningMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisEarningMappedArrayOfHrisEarning5(arrayOfHrisEarning5 []HrisEarning5) HrisEarningMapped {
+	typ := HrisEarningMappedTypeArrayOfHrisEarning5
+
+	return HrisEarningMapped{
+		ArrayOfHrisEarning5: arrayOfHrisEarning5,
+		Type:                typ,
+	}
+}
+
+func (u *HrisEarningMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisEarningMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisEarningMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisEarningMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisEarningMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisEarningMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisEarning5 []HrisEarning5 = []HrisEarning5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisEarning5, "", true, nil); err == nil {
+		u.ArrayOfHrisEarning5 = arrayOfHrisEarning5
+		u.Type = HrisEarningMappedTypeArrayOfHrisEarning5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisEarningMapped", string(data))
+}
+
+func (u HrisEarningMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisEarning5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisEarning5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisEarningMapped: all fields are null")
 }
 
 type HrisEarningStatus string
@@ -104,8 +374,10 @@ type HrisEarning struct {
 	Frequency *HrisEarningFrequency `json:"frequency,omitempty"`
 	Hours     *float64              `json:"hours,omitempty"`
 	ID        *string               `json:"id,omitempty"`
-	Metadata  []HrisMetadata        `json:"metadata,omitempty"`
-	Notes     *string               `json:"notes,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisEarningMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata     `json:"metadata,omitempty"`
+	Notes    *string            `json:"notes,omitempty"`
 	// the hris_paycode (earning code) this earning is paid under
 	PaycodeID *string `json:"paycode_id,omitempty"`
 	// the hris_payroll (pay run) a ONE_TIME earning targets or was paid in
@@ -189,6 +461,13 @@ func (h *HrisEarning) GetID() *string {
 		return nil
 	}
 	return h.ID
+}
+
+func (h *HrisEarning) GetMapped() *HrisEarningMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisEarning) GetMetadata() []HrisMetadata {

@@ -27,4 +27,5 @@ value := operations.PatchLmsStudentQueryParamFieldsID
 | `PatchLmsStudentQueryParamFieldsImageURL`         | image_url                                         |
 | `PatchLmsStudentQueryParamFieldsMetadata`         | metadata                                          |
 | `PatchLmsStudentQueryParamFieldsRaw`              | raw                                               |
+| `PatchLmsStudentQueryParamFieldsMapped`           | mapped                                            |
 | `PatchLmsStudentQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                              |

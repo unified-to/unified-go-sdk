@@ -25,3 +25,4 @@ value := operations.ListGenaiConversationsQueryParamFieldsID
 | `ListGenaiConversationsQueryParamFieldsTokensUsed` | tokens_used                                        |
 | `ListGenaiConversationsQueryParamFieldsMetadata`   | metadata                                           |
 | `ListGenaiConversationsQueryParamFieldsRaw`        | raw                                                |
+| `ListGenaiConversationsQueryParamFieldsMapped`     | mapped                                             |

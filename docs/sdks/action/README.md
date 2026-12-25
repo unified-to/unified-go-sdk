@@ -43,7 +43,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("aec3fd93-2677-4b13-ae34-db0e98f36884"),
+            ID: unifiedgosdk.Pointer("6bfe463d-ea15-4a4a-90de-6783deeae678"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -54,7 +54,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-14T04:11:04.351Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-14T18:39:34.209Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -63,7 +63,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAction != nil {
-        // handle response
+        switch res.QmsAction.Mapped.Type {
+            case shared.QmsActionMappedTypeMapOfAny:
+                // res.QmsAction.Mapped.MapOfAny is populated
+            case shared.QmsActionMappedTypeStr:
+                // res.QmsAction.Mapped.Str is populated
+            case shared.QmsActionMappedTypeNumber:
+                // res.QmsAction.Mapped.Number is populated
+            case shared.QmsActionMappedTypeBoolean:
+                // res.QmsAction.Mapped.Boolean is populated
+            case shared.QmsActionMappedTypeArrayOfQmsAction5:
+                // res.QmsAction.Mapped.ArrayOfQmsAction5 is populated
+        }
+
     }
 }
 ```
@@ -101,6 +113,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -118,7 +131,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAction != nil {
-        // handle response
+        switch res.QmsAction.Mapped.Type {
+            case shared.QmsActionMappedTypeMapOfAny:
+                // res.QmsAction.Mapped.MapOfAny is populated
+            case shared.QmsActionMappedTypeStr:
+                // res.QmsAction.Mapped.Str is populated
+            case shared.QmsActionMappedTypeNumber:
+                // res.QmsAction.Mapped.Number is populated
+            case shared.QmsActionMappedTypeBoolean:
+                // res.QmsAction.Mapped.Boolean is populated
+            case shared.QmsActionMappedTypeArrayOfQmsAction5:
+                // res.QmsAction.Mapped.ArrayOfQmsAction5 is populated
+        }
+
     }
 }
 ```
@@ -228,7 +253,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("c621058f-6a29-4e46-a92a-93d35ef17897"),
+            ID: unifiedgosdk.Pointer("607cb377-99e9-433e-bf43-11cf26ffac71"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -239,7 +264,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-14T04:11:04.356Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-14T18:39:34.217Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -249,7 +274,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAction != nil {
-        // handle response
+        switch res.QmsAction.Mapped.Type {
+            case shared.QmsActionMappedTypeMapOfAny:
+                // res.QmsAction.Mapped.MapOfAny is populated
+            case shared.QmsActionMappedTypeStr:
+                // res.QmsAction.Mapped.Str is populated
+            case shared.QmsActionMappedTypeNumber:
+                // res.QmsAction.Mapped.Number is populated
+            case shared.QmsActionMappedTypeBoolean:
+                // res.QmsAction.Mapped.Boolean is populated
+            case shared.QmsActionMappedTypeArrayOfQmsAction5:
+                // res.QmsAction.Mapped.ArrayOfQmsAction5 is populated
+        }
+
     }
 }
 ```
@@ -305,7 +342,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Apparatus aegre ascisco color fugit cunctatio attollo vestrum amaritudo."),
             DueAt: types.MustNewTimeFromString("2022-04-25T11:37:43.155Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("c621058f-6a29-4e46-a92a-93d35ef17897"),
+            ID: unifiedgosdk.Pointer("607cb377-99e9-433e-bf43-11cf26ffac71"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Cancelled"),
             Metadata: []shared.QmsMetadata{},
@@ -316,7 +353,7 @@ func main() {
             RootCause: unifiedgosdk.Pointer("Worn tooling"),
             Status: shared.QmsActionStatusCancelled.ToPointer(),
             Type: shared.QmsActionTypeCorrective.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-14T04:11:04.356Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-14T18:39:34.217Z"),
             URL: unifiedgosdk.Pointer("https://scientific-kiss.biz"),
         },
         ConnectionID: "<id>",
@@ -326,7 +363,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsAction != nil {
-        // handle response
+        switch res.QmsAction.Mapped.Type {
+            case shared.QmsActionMappedTypeMapOfAny:
+                // res.QmsAction.Mapped.MapOfAny is populated
+            case shared.QmsActionMappedTypeStr:
+                // res.QmsAction.Mapped.Str is populated
+            case shared.QmsActionMappedTypeNumber:
+                // res.QmsAction.Mapped.Number is populated
+            case shared.QmsActionMappedTypeBoolean:
+                // res.QmsAction.Mapped.Boolean is populated
+            case shared.QmsActionMappedTypeArrayOfQmsAction5:
+                // res.QmsAction.Mapped.ArrayOfQmsAction5 is populated
+        }
+
     }
 }
 ```

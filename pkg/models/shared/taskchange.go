@@ -3,17 +3,289 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type TaskChange1 struct {
+}
+
+func (t TaskChange1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *TaskChange1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-taskchange1
+// #endregion class-body-taskchange1
+
+type TaskChange5Type string
+
+const (
+	TaskChange5TypeTaskChange1 TaskChange5Type = "TaskChange_1"
+	TaskChange5TypeStr         TaskChange5Type = "str"
+	TaskChange5TypeNumber      TaskChange5Type = "number"
+	TaskChange5TypeBoolean     TaskChange5Type = "boolean"
+)
+
+type TaskChange5 struct {
+	TaskChange1 *TaskChange1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type TaskChange5Type
+}
+
+func CreateTaskChange5TaskChange1(taskChange1 TaskChange1) TaskChange5 {
+	typ := TaskChange5TypeTaskChange1
+
+	return TaskChange5{
+		TaskChange1: &taskChange1,
+		Type:        typ,
+	}
+}
+
+func CreateTaskChange5Str(str string) TaskChange5 {
+	typ := TaskChange5TypeStr
+
+	return TaskChange5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskChange5Number(number float64) TaskChange5 {
+	typ := TaskChange5TypeNumber
+
+	return TaskChange5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskChange5Boolean(boolean bool) TaskChange5 {
+	typ := TaskChange5TypeBoolean
+
+	return TaskChange5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *TaskChange5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskChange5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var taskChange1 TaskChange1 = TaskChange1{}
+	if err := utils.UnmarshalJSON(data, &taskChange1, "", true, nil); err == nil {
+		u.TaskChange1 = &taskChange1
+		u.Type = TaskChange5TypeTaskChange1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskChange5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskChange5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskChange5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskChange5", string(data))
+}
+
+func (u TaskChange5) MarshalJSON() ([]byte, error) {
+	if u.TaskChange1 != nil {
+		return utils.MarshalJSON(u.TaskChange1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskChange5: all fields are null")
+}
+
+type TaskChangeMappedType string
+
+const (
+	TaskChangeMappedTypeMapOfAny           TaskChangeMappedType = "mapOfAny"
+	TaskChangeMappedTypeStr                TaskChangeMappedType = "str"
+	TaskChangeMappedTypeNumber             TaskChangeMappedType = "number"
+	TaskChangeMappedTypeBoolean            TaskChangeMappedType = "boolean"
+	TaskChangeMappedTypeArrayOfTaskChange5 TaskChangeMappedType = "arrayOfTaskChange5"
+)
+
+// TaskChangeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type TaskChangeMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfTaskChange5 []TaskChange5  `queryParam:"inline" union:"member"`
+
+	Type TaskChangeMappedType
+}
+
+func CreateTaskChangeMappedMapOfAny(mapOfAny map[string]any) TaskChangeMapped {
+	typ := TaskChangeMappedTypeMapOfAny
+
+	return TaskChangeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateTaskChangeMappedStr(str string) TaskChangeMapped {
+	typ := TaskChangeMappedTypeStr
+
+	return TaskChangeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskChangeMappedNumber(number float64) TaskChangeMapped {
+	typ := TaskChangeMappedTypeNumber
+
+	return TaskChangeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskChangeMappedBoolean(boolean bool) TaskChangeMapped {
+	typ := TaskChangeMappedTypeBoolean
+
+	return TaskChangeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateTaskChangeMappedArrayOfTaskChange5(arrayOfTaskChange5 []TaskChange5) TaskChangeMapped {
+	typ := TaskChangeMappedTypeArrayOfTaskChange5
+
+	return TaskChangeMapped{
+		ArrayOfTaskChange5: arrayOfTaskChange5,
+		Type:               typ,
+	}
+}
+
+func (u *TaskChangeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskChangeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = TaskChangeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskChangeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskChangeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskChangeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfTaskChange5 []TaskChange5 = []TaskChange5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfTaskChange5, "", true, nil); err == nil {
+		u.ArrayOfTaskChange5 = arrayOfTaskChange5
+		u.Type = TaskChangeMappedTypeArrayOfTaskChange5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskChangeMapped", string(data))
+}
+
+func (u TaskChangeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfTaskChange5 != nil {
+		return utils.MarshalJSON(u.ArrayOfTaskChange5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskChangeMapped: all fields are null")
+}
 
 type TaskChange struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time       `json:"created_at,omitempty"`
 	ID        *string          `json:"id,omitempty"`
 	Items     []TaskChangeItem `json:"items,omitempty"`
-	Metadata  []TaskMetadata   `json:"metadata,omitempty"`
-	Raw       map[string]any   `json:"raw,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *TaskChangeMapped `json:"mapped,omitempty"`
+	Metadata []TaskMetadata    `json:"metadata,omitempty"`
+	Raw      map[string]any    `json:"raw,omitempty"`
 	// (reference to TaskTask)
 	TaskID *string `json:"task_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -52,6 +324,13 @@ func (t *TaskChange) GetItems() []TaskChangeItem {
 		return nil
 	}
 	return t.Items
+}
+
+func (t *TaskChange) GetMapped() *TaskChangeMapped {
+	if t == nil {
+		return nil
+	}
+	return t.Mapped
 }
 
 func (t *TaskChange) GetMetadata() []TaskMetadata {

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -43,6 +45,274 @@ func (e *Disposition) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type QmsIssue1 struct {
+}
+
+func (q QmsIssue1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(q, "", false)
+}
+
+func (q *QmsIssue1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-qmsissue1
+// #endregion class-body-qmsissue1
+
+type QmsIssue5Type string
+
+const (
+	QmsIssue5TypeQmsIssue1 QmsIssue5Type = "QmsIssue_1"
+	QmsIssue5TypeStr       QmsIssue5Type = "str"
+	QmsIssue5TypeNumber    QmsIssue5Type = "number"
+	QmsIssue5TypeBoolean   QmsIssue5Type = "boolean"
+)
+
+type QmsIssue5 struct {
+	QmsIssue1 *QmsIssue1 `queryParam:"inline" union:"member"`
+	Str       *string    `queryParam:"inline" union:"member"`
+	Number    *float64   `queryParam:"inline" union:"member"`
+	Boolean   *bool      `queryParam:"inline" union:"member"`
+
+	Type QmsIssue5Type
+}
+
+func CreateQmsIssue5QmsIssue1(qmsIssue1 QmsIssue1) QmsIssue5 {
+	typ := QmsIssue5TypeQmsIssue1
+
+	return QmsIssue5{
+		QmsIssue1: &qmsIssue1,
+		Type:      typ,
+	}
+}
+
+func CreateQmsIssue5Str(str string) QmsIssue5 {
+	typ := QmsIssue5TypeStr
+
+	return QmsIssue5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsIssue5Number(number float64) QmsIssue5 {
+	typ := QmsIssue5TypeNumber
+
+	return QmsIssue5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsIssue5Boolean(boolean bool) QmsIssue5 {
+	typ := QmsIssue5TypeBoolean
+
+	return QmsIssue5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *QmsIssue5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsIssue5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var qmsIssue1 QmsIssue1 = QmsIssue1{}
+	if err := utils.UnmarshalJSON(data, &qmsIssue1, "", true, nil); err == nil {
+		u.QmsIssue1 = &qmsIssue1
+		u.Type = QmsIssue5TypeQmsIssue1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsIssue5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsIssue5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsIssue5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsIssue5", string(data))
+}
+
+func (u QmsIssue5) MarshalJSON() ([]byte, error) {
+	if u.QmsIssue1 != nil {
+		return utils.MarshalJSON(u.QmsIssue1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsIssue5: all fields are null")
+}
+
+type QmsIssueMappedType string
+
+const (
+	QmsIssueMappedTypeMapOfAny         QmsIssueMappedType = "mapOfAny"
+	QmsIssueMappedTypeStr              QmsIssueMappedType = "str"
+	QmsIssueMappedTypeNumber           QmsIssueMappedType = "number"
+	QmsIssueMappedTypeBoolean          QmsIssueMappedType = "boolean"
+	QmsIssueMappedTypeArrayOfQmsIssue5 QmsIssueMappedType = "arrayOfQmsIssue5"
+)
+
+// QmsIssueMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type QmsIssueMapped struct {
+	MapOfAny         map[string]any `queryParam:"inline" union:"member"`
+	Str              *string        `queryParam:"inline" union:"member"`
+	Number           *float64       `queryParam:"inline" union:"member"`
+	Boolean          *bool          `queryParam:"inline" union:"member"`
+	ArrayOfQmsIssue5 []QmsIssue5    `queryParam:"inline" union:"member"`
+
+	Type QmsIssueMappedType
+}
+
+func CreateQmsIssueMappedMapOfAny(mapOfAny map[string]any) QmsIssueMapped {
+	typ := QmsIssueMappedTypeMapOfAny
+
+	return QmsIssueMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateQmsIssueMappedStr(str string) QmsIssueMapped {
+	typ := QmsIssueMappedTypeStr
+
+	return QmsIssueMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsIssueMappedNumber(number float64) QmsIssueMapped {
+	typ := QmsIssueMappedTypeNumber
+
+	return QmsIssueMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsIssueMappedBoolean(boolean bool) QmsIssueMapped {
+	typ := QmsIssueMappedTypeBoolean
+
+	return QmsIssueMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateQmsIssueMappedArrayOfQmsIssue5(arrayOfQmsIssue5 []QmsIssue5) QmsIssueMapped {
+	typ := QmsIssueMappedTypeArrayOfQmsIssue5
+
+	return QmsIssueMapped{
+		ArrayOfQmsIssue5: arrayOfQmsIssue5,
+		Type:             typ,
+	}
+}
+
+func (u *QmsIssueMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsIssueMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = QmsIssueMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsIssueMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsIssueMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsIssueMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfQmsIssue5 []QmsIssue5 = []QmsIssue5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfQmsIssue5, "", true, nil); err == nil {
+		u.ArrayOfQmsIssue5 = arrayOfQmsIssue5
+		u.Type = QmsIssueMappedTypeArrayOfQmsIssue5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsIssueMapped", string(data))
+}
+
+func (u QmsIssueMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfQmsIssue5 != nil {
+		return utils.MarshalJSON(u.ArrayOfQmsIssue5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsIssueMapped: all fields are null")
 }
 
 type Severity string
@@ -206,9 +476,11 @@ type QmsIssue struct {
 	FileIds []string `json:"file_ids,omitempty"`
 	ID      *string  `json:"id,omitempty"`
 	// Vendor's own state or workflow step name
-	LifecycleState *string       `json:"lifecycle_state,omitempty"`
-	Metadata       []QmsMetadata `json:"metadata,omitempty"`
-	Name           *string       `json:"name,omitempty"`
+	LifecycleState *string `json:"lifecycle_state,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *QmsIssueMapped `json:"mapped,omitempty"`
+	Metadata []QmsMetadata   `json:"metadata,omitempty"`
+	Name     *string         `json:"name,omitempty"`
 	// Issue number, e.g. NCR-0042
 	Number *string `json:"number,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -320,6 +592,13 @@ func (q *QmsIssue) GetLifecycleState() *string {
 		return nil
 	}
 	return q.LifecycleState
+}
+
+func (q *QmsIssue) GetMapped() *QmsIssueMapped {
+	if q == nil {
+		return nil
+	}
+	return q.Mapped
 }
 
 func (q *QmsIssue) GetMetadata() []QmsMetadata {

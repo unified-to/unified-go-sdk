@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyUnit1 struct {
+}
+
+func (p PropertyUnit1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyUnit1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyunit1
+// #endregion class-body-propertyunit1
+
+type PropertyUnit5Type string
+
+const (
+	PropertyUnit5TypePropertyUnit1 PropertyUnit5Type = "PropertyUnit_1"
+	PropertyUnit5TypeStr           PropertyUnit5Type = "str"
+	PropertyUnit5TypeNumber        PropertyUnit5Type = "number"
+	PropertyUnit5TypeBoolean       PropertyUnit5Type = "boolean"
+)
+
+type PropertyUnit5 struct {
+	PropertyUnit1 *PropertyUnit1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type PropertyUnit5Type
+}
+
+func CreatePropertyUnit5PropertyUnit1(propertyUnit1 PropertyUnit1) PropertyUnit5 {
+	typ := PropertyUnit5TypePropertyUnit1
+
+	return PropertyUnit5{
+		PropertyUnit1: &propertyUnit1,
+		Type:          typ,
+	}
+}
+
+func CreatePropertyUnit5Str(str string) PropertyUnit5 {
+	typ := PropertyUnit5TypeStr
+
+	return PropertyUnit5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyUnit5Number(number float64) PropertyUnit5 {
+	typ := PropertyUnit5TypeNumber
+
+	return PropertyUnit5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyUnit5Boolean(boolean bool) PropertyUnit5 {
+	typ := PropertyUnit5TypeBoolean
+
+	return PropertyUnit5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyUnit5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyUnit5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyUnit1 PropertyUnit1 = PropertyUnit1{}
+	if err := utils.UnmarshalJSON(data, &propertyUnit1, "", true, nil); err == nil {
+		u.PropertyUnit1 = &propertyUnit1
+		u.Type = PropertyUnit5TypePropertyUnit1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyUnit5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyUnit5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyUnit5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyUnit5", string(data))
+}
+
+func (u PropertyUnit5) MarshalJSON() ([]byte, error) {
+	if u.PropertyUnit1 != nil {
+		return utils.MarshalJSON(u.PropertyUnit1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyUnit5: all fields are null")
+}
+
+type PropertyUnitMappedType string
+
+const (
+	PropertyUnitMappedTypeMapOfAny             PropertyUnitMappedType = "mapOfAny"
+	PropertyUnitMappedTypeStr                  PropertyUnitMappedType = "str"
+	PropertyUnitMappedTypeNumber               PropertyUnitMappedType = "number"
+	PropertyUnitMappedTypeBoolean              PropertyUnitMappedType = "boolean"
+	PropertyUnitMappedTypeArrayOfPropertyUnit5 PropertyUnitMappedType = "arrayOfPropertyUnit5"
+)
+
+// PropertyUnitMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyUnitMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfPropertyUnit5 []PropertyUnit5 `queryParam:"inline" union:"member"`
+
+	Type PropertyUnitMappedType
+}
+
+func CreatePropertyUnitMappedMapOfAny(mapOfAny map[string]any) PropertyUnitMapped {
+	typ := PropertyUnitMappedTypeMapOfAny
+
+	return PropertyUnitMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyUnitMappedStr(str string) PropertyUnitMapped {
+	typ := PropertyUnitMappedTypeStr
+
+	return PropertyUnitMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyUnitMappedNumber(number float64) PropertyUnitMapped {
+	typ := PropertyUnitMappedTypeNumber
+
+	return PropertyUnitMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyUnitMappedBoolean(boolean bool) PropertyUnitMapped {
+	typ := PropertyUnitMappedTypeBoolean
+
+	return PropertyUnitMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyUnitMappedArrayOfPropertyUnit5(arrayOfPropertyUnit5 []PropertyUnit5) PropertyUnitMapped {
+	typ := PropertyUnitMappedTypeArrayOfPropertyUnit5
+
+	return PropertyUnitMapped{
+		ArrayOfPropertyUnit5: arrayOfPropertyUnit5,
+		Type:                 typ,
+	}
+}
+
+func (u *PropertyUnitMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyUnitMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyUnitMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyUnitMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyUnitMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyUnitMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyUnit5 []PropertyUnit5 = []PropertyUnit5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyUnit5, "", true, nil); err == nil {
+		u.ArrayOfPropertyUnit5 = arrayOfPropertyUnit5
+		u.Type = PropertyUnitMappedTypeArrayOfPropertyUnit5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyUnitMapped", string(data))
+}
+
+func (u PropertyUnitMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyUnit5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyUnit5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyUnitMapped: all fields are null")
+}
 
 // PropertyUnitStatus - the occupancy status of the unit
 type PropertyUnitStatus string
@@ -73,6 +343,8 @@ type PropertyUnit struct {
 	ImageUrls []string `json:"image_urls,omitempty"`
 	// whether the unit is available to lease
 	IsAvailable *bool `json:"is_available,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyUnitMapped `json:"mapped,omitempty"`
 	// the market rent per month
 	MarketRentAmount *float64 `json:"market_rent_amount,omitempty"`
 	// custom field values
@@ -198,6 +470,13 @@ func (p *PropertyUnit) GetIsAvailable() *bool {
 		return nil
 	}
 	return p.IsAvailable
+}
+
+func (p *PropertyUnit) GetMapped() *PropertyUnitMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyUnit) GetMarketRentAmount() *float64 {

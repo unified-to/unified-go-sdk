@@ -32,3 +32,4 @@ value := operations.ListHrisJobsQueryParamFieldsID
 | `ListHrisJobsQueryParamFieldsMetadata`       | metadata                                     |
 | `ListHrisJobsQueryParamFieldsJobLevel`       | job_level                                    |
 | `ListHrisJobsQueryParamFieldsRaw`            | raw                                          |
+| `ListHrisJobsQueryParamFieldsMapped`         | mapped                                       |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type GenaiConversation1 struct {
+}
+
+func (g GenaiConversation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiConversation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaiconversation1
+// #endregion class-body-genaiconversation1
+
+type GenaiConversation5Type string
+
+const (
+	GenaiConversation5TypeGenaiConversation1 GenaiConversation5Type = "GenaiConversation_1"
+	GenaiConversation5TypeStr                GenaiConversation5Type = "str"
+	GenaiConversation5TypeNumber             GenaiConversation5Type = "number"
+	GenaiConversation5TypeBoolean            GenaiConversation5Type = "boolean"
+)
+
+type GenaiConversation5 struct {
+	GenaiConversation1 *GenaiConversation1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type GenaiConversation5Type
+}
+
+func CreateGenaiConversation5GenaiConversation1(genaiConversation1 GenaiConversation1) GenaiConversation5 {
+	typ := GenaiConversation5TypeGenaiConversation1
+
+	return GenaiConversation5{
+		GenaiConversation1: &genaiConversation1,
+		Type:               typ,
+	}
+}
+
+func CreateGenaiConversation5Str(str string) GenaiConversation5 {
+	typ := GenaiConversation5TypeStr
+
+	return GenaiConversation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiConversation5Number(number float64) GenaiConversation5 {
+	typ := GenaiConversation5TypeNumber
+
+	return GenaiConversation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiConversation5Boolean(boolean bool) GenaiConversation5 {
+	typ := GenaiConversation5TypeBoolean
+
+	return GenaiConversation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiConversation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiConversation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiConversation1 GenaiConversation1 = GenaiConversation1{}
+	if err := utils.UnmarshalJSON(data, &genaiConversation1, "", true, nil); err == nil {
+		u.GenaiConversation1 = &genaiConversation1
+		u.Type = GenaiConversation5TypeGenaiConversation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiConversation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiConversation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiConversation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiConversation5", string(data))
+}
+
+func (u GenaiConversation5) MarshalJSON() ([]byte, error) {
+	if u.GenaiConversation1 != nil {
+		return utils.MarshalJSON(u.GenaiConversation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiConversation5: all fields are null")
+}
+
+type GenaiConversationMappedType string
+
+const (
+	GenaiConversationMappedTypeMapOfAny                  GenaiConversationMappedType = "mapOfAny"
+	GenaiConversationMappedTypeStr                       GenaiConversationMappedType = "str"
+	GenaiConversationMappedTypeNumber                    GenaiConversationMappedType = "number"
+	GenaiConversationMappedTypeBoolean                   GenaiConversationMappedType = "boolean"
+	GenaiConversationMappedTypeArrayOfGenaiConversation5 GenaiConversationMappedType = "arrayOfGenaiConversation5"
+)
+
+// GenaiConversationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiConversationMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfGenaiConversation5 []GenaiConversation5 `queryParam:"inline" union:"member"`
+
+	Type GenaiConversationMappedType
+}
+
+func CreateGenaiConversationMappedMapOfAny(mapOfAny map[string]any) GenaiConversationMapped {
+	typ := GenaiConversationMappedTypeMapOfAny
+
+	return GenaiConversationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiConversationMappedStr(str string) GenaiConversationMapped {
+	typ := GenaiConversationMappedTypeStr
+
+	return GenaiConversationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiConversationMappedNumber(number float64) GenaiConversationMapped {
+	typ := GenaiConversationMappedTypeNumber
+
+	return GenaiConversationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiConversationMappedBoolean(boolean bool) GenaiConversationMapped {
+	typ := GenaiConversationMappedTypeBoolean
+
+	return GenaiConversationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiConversationMappedArrayOfGenaiConversation5(arrayOfGenaiConversation5 []GenaiConversation5) GenaiConversationMapped {
+	typ := GenaiConversationMappedTypeArrayOfGenaiConversation5
+
+	return GenaiConversationMapped{
+		ArrayOfGenaiConversation5: arrayOfGenaiConversation5,
+		Type:                      typ,
+	}
+}
+
+func (u *GenaiConversationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiConversationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiConversationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiConversationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiConversationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiConversationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiConversation5 []GenaiConversation5 = []GenaiConversation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiConversation5, "", true, nil); err == nil {
+		u.ArrayOfGenaiConversation5 = arrayOfGenaiConversation5
+		u.Type = GenaiConversationMappedTypeArrayOfGenaiConversation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiConversationMapped", string(data))
+}
+
+func (u GenaiConversationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiConversation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiConversation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiConversationMapped: all fields are null")
+}
 
 type GenaiConversation struct {
 	// id of the genai_agent that the conversation was held with.
@@ -13,6 +283,8 @@ type GenaiConversation struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiConversationMapped `json:"mapped,omitempty"`
 	// The prompts and responses, oldest first. Tool calls and their results are left out.
 	Messages []GenaiContent  `json:"messages,omitempty"`
 	Metadata []GenaiMetadata `json:"metadata,omitempty"`
@@ -57,6 +329,13 @@ func (g *GenaiConversation) GetID() *string {
 		return nil
 	}
 	return g.ID
+}
+
+func (g *GenaiConversation) GetMapped() *GenaiConversationMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiConversation) GetMessages() []GenaiContent {

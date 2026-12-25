@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type DmsAppointment1 struct {
+}
+
+func (d DmsAppointment1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DmsAppointment1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-dmsappointment1
+// #endregion class-body-dmsappointment1
+
+type DmsAppointment5Type string
+
+const (
+	DmsAppointment5TypeDmsAppointment1 DmsAppointment5Type = "DmsAppointment_1"
+	DmsAppointment5TypeStr             DmsAppointment5Type = "str"
+	DmsAppointment5TypeNumber          DmsAppointment5Type = "number"
+	DmsAppointment5TypeBoolean         DmsAppointment5Type = "boolean"
+)
+
+type DmsAppointment5 struct {
+	DmsAppointment1 *DmsAppointment1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type DmsAppointment5Type
+}
+
+func CreateDmsAppointment5DmsAppointment1(dmsAppointment1 DmsAppointment1) DmsAppointment5 {
+	typ := DmsAppointment5TypeDmsAppointment1
+
+	return DmsAppointment5{
+		DmsAppointment1: &dmsAppointment1,
+		Type:            typ,
+	}
+}
+
+func CreateDmsAppointment5Str(str string) DmsAppointment5 {
+	typ := DmsAppointment5TypeStr
+
+	return DmsAppointment5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsAppointment5Number(number float64) DmsAppointment5 {
+	typ := DmsAppointment5TypeNumber
+
+	return DmsAppointment5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsAppointment5Boolean(boolean bool) DmsAppointment5 {
+	typ := DmsAppointment5TypeBoolean
+
+	return DmsAppointment5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DmsAppointment5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsAppointment5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var dmsAppointment1 DmsAppointment1 = DmsAppointment1{}
+	if err := utils.UnmarshalJSON(data, &dmsAppointment1, "", true, nil); err == nil {
+		u.DmsAppointment1 = &dmsAppointment1
+		u.Type = DmsAppointment5TypeDmsAppointment1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsAppointment5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsAppointment5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsAppointment5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsAppointment5", string(data))
+}
+
+func (u DmsAppointment5) MarshalJSON() ([]byte, error) {
+	if u.DmsAppointment1 != nil {
+		return utils.MarshalJSON(u.DmsAppointment1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsAppointment5: all fields are null")
+}
+
+type DmsAppointmentMappedType string
+
+const (
+	DmsAppointmentMappedTypeMapOfAny               DmsAppointmentMappedType = "mapOfAny"
+	DmsAppointmentMappedTypeStr                    DmsAppointmentMappedType = "str"
+	DmsAppointmentMappedTypeNumber                 DmsAppointmentMappedType = "number"
+	DmsAppointmentMappedTypeBoolean                DmsAppointmentMappedType = "boolean"
+	DmsAppointmentMappedTypeArrayOfDmsAppointment5 DmsAppointmentMappedType = "arrayOfDmsAppointment5"
+)
+
+// DmsAppointmentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DmsAppointmentMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfDmsAppointment5 []DmsAppointment5 `queryParam:"inline" union:"member"`
+
+	Type DmsAppointmentMappedType
+}
+
+func CreateDmsAppointmentMappedMapOfAny(mapOfAny map[string]any) DmsAppointmentMapped {
+	typ := DmsAppointmentMappedTypeMapOfAny
+
+	return DmsAppointmentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDmsAppointmentMappedStr(str string) DmsAppointmentMapped {
+	typ := DmsAppointmentMappedTypeStr
+
+	return DmsAppointmentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsAppointmentMappedNumber(number float64) DmsAppointmentMapped {
+	typ := DmsAppointmentMappedTypeNumber
+
+	return DmsAppointmentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsAppointmentMappedBoolean(boolean bool) DmsAppointmentMapped {
+	typ := DmsAppointmentMappedTypeBoolean
+
+	return DmsAppointmentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDmsAppointmentMappedArrayOfDmsAppointment5(arrayOfDmsAppointment5 []DmsAppointment5) DmsAppointmentMapped {
+	typ := DmsAppointmentMappedTypeArrayOfDmsAppointment5
+
+	return DmsAppointmentMapped{
+		ArrayOfDmsAppointment5: arrayOfDmsAppointment5,
+		Type:                   typ,
+	}
+}
+
+func (u *DmsAppointmentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsAppointmentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DmsAppointmentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsAppointmentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsAppointmentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsAppointmentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDmsAppointment5 []DmsAppointment5 = []DmsAppointment5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDmsAppointment5, "", true, nil); err == nil {
+		u.ArrayOfDmsAppointment5 = arrayOfDmsAppointment5
+		u.Type = DmsAppointmentMappedTypeArrayOfDmsAppointment5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsAppointmentMapped", string(data))
+}
+
+func (u DmsAppointmentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDmsAppointment5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDmsAppointment5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsAppointmentMapped: all fields are null")
+}
 
 type OdometerUnit string
 
@@ -132,10 +402,12 @@ type DmsAppointment struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// Promised ready (due-out) time (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt    *time.Time    `json:"end_at,omitempty"`
-	ID       *string       `json:"id,omitempty"`
-	Metadata []DmsMetadata `json:"metadata,omitempty"`
-	Notes    *string       `json:"notes,omitempty"`
+	EndAt *time.Time `json:"end_at,omitempty"`
+	ID    *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *DmsAppointmentMapped `json:"mapped,omitempty"`
+	Metadata []DmsMetadata         `json:"metadata,omitempty"`
+	Notes    *string               `json:"notes,omitempty"`
 	// Dealer-visible appointment number
 	Number *string `json:"number,omitempty"`
 	// Odometer reported at booking
@@ -209,6 +481,13 @@ func (d *DmsAppointment) GetID() *string {
 		return nil
 	}
 	return d.ID
+}
+
+func (d *DmsAppointment) GetMapped() *DmsAppointmentMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DmsAppointment) GetMetadata() []DmsMetadata {

@@ -62,10 +62,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("f5873525-cd4a-4f93-8c67-8c9b2e048cbc"),
+            ID: unifiedgosdk.Pointer("a8d1d71b-c9a7-4625-a859-a7378b9f54c1"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-23T06:22:13.966Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-23T12:08:41.248Z"),
         },
         ConnectionID: "<id>",
     })
@@ -73,7 +73,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsDocument != nil {
-        // handle response
+        switch res.AtsDocument.Mapped.Type {
+            case shared.AtsDocumentMappedTypeMapOfAny:
+                // res.AtsDocument.Mapped.MapOfAny is populated
+            case shared.AtsDocumentMappedTypeStr:
+                // res.AtsDocument.Mapped.Str is populated
+            case shared.AtsDocumentMappedTypeNumber:
+                // res.AtsDocument.Mapped.Number is populated
+            case shared.AtsDocumentMappedTypeBoolean:
+                // res.AtsDocument.Mapped.Boolean is populated
+            case shared.AtsDocumentMappedTypeArrayOfAtsDocument5:
+                // res.AtsDocument.Mapped.ArrayOfAtsDocument5 is populated
+        }
+
     }
 }
 ```
@@ -135,7 +147,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-07-16T04:00:25.853Z"),
             DocumentURL: unifiedgosdk.Pointer("https://noxious-abacus.biz/"),
             Filename: unifiedgosdk.Pointer("quip.eot"),
-            ID: unifiedgosdk.Pointer("0f766128-4fad-442f-b492-af5b9a3a3b3e"),
+            ID: unifiedgosdk.Pointer("9983cf14-b24f-4de8-9395-f593cb392e32"),
             IsAiGenerated: unifiedgosdk.Pointer(false),
             IsDraft: unifiedgosdk.Pointer(false),
             Metadata: []shared.HealthcareMetadata{},
@@ -143,7 +155,7 @@ func main() {
             Name: unifiedgosdk.Pointer("History and physical"),
             Status: shared.HealthcareDocumentStatusSuperseded.ToPointer(),
             Type: shared.HealthcareDocumentTypeConsultationNote.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-24T04:05:35.262Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-24T14:18:20.676Z"),
         },
         ConnectionID: "<id>",
     })
@@ -151,7 +163,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareDocument != nil {
-        // handle response
+        switch res.HealthcareDocument.Mapped.Type {
+            case shared.HealthcareDocumentMappedTypeMapOfAny:
+                // res.HealthcareDocument.Mapped.MapOfAny is populated
+            case shared.HealthcareDocumentMappedTypeStr:
+                // res.HealthcareDocument.Mapped.Str is populated
+            case shared.HealthcareDocumentMappedTypeNumber:
+                // res.HealthcareDocument.Mapped.Number is populated
+            case shared.HealthcareDocumentMappedTypeBoolean:
+                // res.HealthcareDocument.Mapped.Boolean is populated
+            case shared.HealthcareDocumentMappedTypeArrayOfHealthcareDocument5:
+                // res.HealthcareDocument.Mapped.ArrayOfHealthcareDocument5 is populated
+        }
+
     }
 }
 ```
@@ -205,10 +229,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("80b6ffb5-6d1b-4cb5-a202-1094fd03b656"),
+            ID: unifiedgosdk.Pointer("51278316-dd5b-4c6b-890b-408fb5f28059"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-28T02:03:34.236Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-28T19:08:24.637Z"),
         },
         ConnectionID: "<id>",
     })
@@ -216,7 +240,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDocument != nil {
-        // handle response
+        switch res.HrisDocument.Mapped.Type {
+            case shared.HrisDocumentMappedTypeMapOfAny:
+                // res.HrisDocument.Mapped.MapOfAny is populated
+            case shared.HrisDocumentMappedTypeStr:
+                // res.HrisDocument.Mapped.Str is populated
+            case shared.HrisDocumentMappedTypeNumber:
+                // res.HrisDocument.Mapped.Number is populated
+            case shared.HrisDocumentMappedTypeBoolean:
+                // res.HrisDocument.Mapped.Boolean is populated
+            case shared.HrisDocumentMappedTypeArrayOfHrisDocument5:
+                // res.HrisDocument.Mapped.ArrayOfHrisDocument5 is populated
+        }
+
     }
 }
 ```
@@ -269,9 +305,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("dc0a9a02-4f6e-46b5-9803-7f799e8a6189"),
+            ID: unifiedgosdk.Pointer("57fd9046-9622-49e7-8f09-f637c16e858c"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("57912169-a06d-4d22-b5d5-fb8d5d2d51f1"),
+            MasterIdentifier: unifiedgosdk.Pointer("dc11204f-d315-4dc0-898c-040f1ec89f09"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -279,7 +315,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-16T21:39:24.991Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-17T19:57:57.885Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -288,7 +324,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -342,12 +390,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("7c80c433-0780-493c-b20f-b434d7f09fe1"),
+            ID: unifiedgosdk.Pointer("144df5b7-ead2-416e-b8b2-67efb18b08a0"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-13T01:14:49.448Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-13T06:07:08.377Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-23T16:09:55.674Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-24T10:24:39.398Z"),
         },
         ConnectionID: "<id>",
     })
@@ -355,7 +403,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningDocument != nil {
-        // handle response
+        switch res.SigningDocument.Mapped.Type {
+            case shared.SigningDocumentMappedTypeMapOfAny:
+                // res.SigningDocument.Mapped.MapOfAny is populated
+            case shared.SigningDocumentMappedTypeStr:
+                // res.SigningDocument.Mapped.Str is populated
+            case shared.SigningDocumentMappedTypeNumber:
+                // res.SigningDocument.Mapped.Number is populated
+            case shared.SigningDocumentMappedTypeBoolean:
+                // res.SigningDocument.Mapped.Boolean is populated
+            case shared.SigningDocumentMappedTypeArrayOfSigningDocument5:
+                // res.SigningDocument.Mapped.ArrayOfSigningDocument5 is populated
+        }
+
     }
 }
 ```
@@ -393,6 +453,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -410,7 +471,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsDocument != nil {
-        // handle response
+        switch res.AtsDocument.Mapped.Type {
+            case shared.AtsDocumentMappedTypeMapOfAny:
+                // res.AtsDocument.Mapped.MapOfAny is populated
+            case shared.AtsDocumentMappedTypeStr:
+                // res.AtsDocument.Mapped.Str is populated
+            case shared.AtsDocumentMappedTypeNumber:
+                // res.AtsDocument.Mapped.Number is populated
+            case shared.AtsDocumentMappedTypeBoolean:
+                // res.AtsDocument.Mapped.Boolean is populated
+            case shared.AtsDocumentMappedTypeArrayOfAtsDocument5:
+                // res.AtsDocument.Mapped.ArrayOfAtsDocument5 is populated
+        }
+
     }
 }
 ```
@@ -448,6 +521,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -465,7 +539,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareDocument != nil {
-        // handle response
+        switch res.HealthcareDocument.Mapped.Type {
+            case shared.HealthcareDocumentMappedTypeMapOfAny:
+                // res.HealthcareDocument.Mapped.MapOfAny is populated
+            case shared.HealthcareDocumentMappedTypeStr:
+                // res.HealthcareDocument.Mapped.Str is populated
+            case shared.HealthcareDocumentMappedTypeNumber:
+                // res.HealthcareDocument.Mapped.Number is populated
+            case shared.HealthcareDocumentMappedTypeBoolean:
+                // res.HealthcareDocument.Mapped.Boolean is populated
+            case shared.HealthcareDocumentMappedTypeArrayOfHealthcareDocument5:
+                // res.HealthcareDocument.Mapped.ArrayOfHealthcareDocument5 is populated
+        }
+
     }
 }
 ```
@@ -503,6 +589,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -520,7 +607,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDocument != nil {
-        // handle response
+        switch res.HrisDocument.Mapped.Type {
+            case shared.HrisDocumentMappedTypeMapOfAny:
+                // res.HrisDocument.Mapped.MapOfAny is populated
+            case shared.HrisDocumentMappedTypeStr:
+                // res.HrisDocument.Mapped.Str is populated
+            case shared.HrisDocumentMappedTypeNumber:
+                // res.HrisDocument.Mapped.Number is populated
+            case shared.HrisDocumentMappedTypeBoolean:
+                // res.HrisDocument.Mapped.Boolean is populated
+            case shared.HrisDocumentMappedTypeArrayOfHrisDocument5:
+                // res.HrisDocument.Mapped.ArrayOfHrisDocument5 is populated
+        }
+
     }
 }
 ```
@@ -558,6 +657,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -575,7 +675,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -613,6 +725,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -630,7 +743,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningDocument != nil {
-        // handle response
+        switch res.SigningDocument.Mapped.Type {
+            case shared.SigningDocumentMappedTypeMapOfAny:
+                // res.SigningDocument.Mapped.MapOfAny is populated
+            case shared.SigningDocumentMappedTypeStr:
+                // res.SigningDocument.Mapped.Str is populated
+            case shared.SigningDocumentMappedTypeNumber:
+                // res.SigningDocument.Mapped.Number is populated
+            case shared.SigningDocumentMappedTypeBoolean:
+                // res.SigningDocument.Mapped.Boolean is populated
+            case shared.SigningDocumentMappedTypeArrayOfSigningDocument5:
+                // res.SigningDocument.Mapped.ArrayOfSigningDocument5 is populated
+        }
+
     }
 }
 ```
@@ -954,10 +1079,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("ac069fc1-9e68-407d-94ca-1f75290173f4"),
+            ID: unifiedgosdk.Pointer("648adacd-34d6-4f57-8deb-40565ff537a6"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-23T06:22:13.966Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-23T12:08:41.249Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -966,7 +1091,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsDocument != nil {
-        // handle response
+        switch res.AtsDocument.Mapped.Type {
+            case shared.AtsDocumentMappedTypeMapOfAny:
+                // res.AtsDocument.Mapped.MapOfAny is populated
+            case shared.AtsDocumentMappedTypeStr:
+                // res.AtsDocument.Mapped.Str is populated
+            case shared.AtsDocumentMappedTypeNumber:
+                // res.AtsDocument.Mapped.Number is populated
+            case shared.AtsDocumentMappedTypeBoolean:
+                // res.AtsDocument.Mapped.Boolean is populated
+            case shared.AtsDocumentMappedTypeArrayOfAtsDocument5:
+                // res.AtsDocument.Mapped.ArrayOfAtsDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1020,10 +1157,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("2bdfe6b0-9e1f-48b2-980c-e42568c3385b"),
+            ID: unifiedgosdk.Pointer("3c0491c0-42d7-48a3-8686-ca2b991a11c4"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-28T02:03:34.238Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-28T19:08:24.640Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1032,7 +1169,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDocument != nil {
-        // handle response
+        switch res.HrisDocument.Mapped.Type {
+            case shared.HrisDocumentMappedTypeMapOfAny:
+                // res.HrisDocument.Mapped.MapOfAny is populated
+            case shared.HrisDocumentMappedTypeStr:
+                // res.HrisDocument.Mapped.Str is populated
+            case shared.HrisDocumentMappedTypeNumber:
+                // res.HrisDocument.Mapped.Number is populated
+            case shared.HrisDocumentMappedTypeBoolean:
+                // res.HrisDocument.Mapped.Boolean is populated
+            case shared.HrisDocumentMappedTypeArrayOfHrisDocument5:
+                // res.HrisDocument.Mapped.ArrayOfHrisDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1085,9 +1234,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("9702018e-5754-4220-b425-1d3b180d4721"),
+            ID: unifiedgosdk.Pointer("1c53881f-4ba0-4335-96fe-3aac6f6a4967"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("0d290886-f31c-4c47-aa84-e54ade40a4ba"),
+            MasterIdentifier: unifiedgosdk.Pointer("fee082e2-fa78-4138-a2fd-a58e246987b3"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1095,7 +1244,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-16T21:39:24.997Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-17T19:57:57.892Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1105,7 +1254,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1159,12 +1320,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("c05b7159-6a0f-4797-a9a2-0fbd600b7652"),
+            ID: unifiedgosdk.Pointer("7a49956c-7411-4263-a804-78d5013f56ff"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-13T01:14:49.449Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-13T06:07:08.378Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-23T16:09:55.678Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-24T10:24:39.402Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1173,7 +1334,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningDocument != nil {
-        // handle response
+        switch res.SigningDocument.Mapped.Type {
+            case shared.SigningDocumentMappedTypeMapOfAny:
+                // res.SigningDocument.Mapped.MapOfAny is populated
+            case shared.SigningDocumentMappedTypeStr:
+                // res.SigningDocument.Mapped.Str is populated
+            case shared.SigningDocumentMappedTypeNumber:
+                // res.SigningDocument.Mapped.Number is populated
+            case shared.SigningDocumentMappedTypeBoolean:
+                // res.SigningDocument.Mapped.Boolean is populated
+            case shared.SigningDocumentMappedTypeArrayOfSigningDocument5:
+                // res.SigningDocument.Mapped.ArrayOfSigningDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1392,10 +1565,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-08-20T08:00:27.437Z"),
             DocumentURL: unifiedgosdk.Pointer("https://thin-video.org/"),
             Filename: unifiedgosdk.Pointer("reggie_langosh_resume.pdf"),
-            ID: unifiedgosdk.Pointer("ac069fc1-9e68-407d-94ca-1f75290173f4"),
+            ID: unifiedgosdk.Pointer("648adacd-34d6-4f57-8deb-40565ff537a6"),
             Metadata: []shared.AtsMetadata{},
             Type: shared.AtsDocumentTypeCoverLetter.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-12-23T06:22:13.966Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-12-23T12:08:41.249Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1404,7 +1577,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsDocument != nil {
-        // handle response
+        switch res.AtsDocument.Mapped.Type {
+            case shared.AtsDocumentMappedTypeMapOfAny:
+                // res.AtsDocument.Mapped.MapOfAny is populated
+            case shared.AtsDocumentMappedTypeStr:
+                // res.AtsDocument.Mapped.Str is populated
+            case shared.AtsDocumentMappedTypeNumber:
+                // res.AtsDocument.Mapped.Number is populated
+            case shared.AtsDocumentMappedTypeBoolean:
+                // res.AtsDocument.Mapped.Boolean is populated
+            case shared.AtsDocumentMappedTypeArrayOfAtsDocument5:
+                // res.AtsDocument.Mapped.ArrayOfAtsDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1458,10 +1643,10 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-27T11:47:26.086Z"),
             DocumentURL: unifiedgosdk.Pointer("https://important-puppet.biz/"),
             Filename: unifiedgosdk.Pointer("soupy_traditionalism.map"),
-            ID: unifiedgosdk.Pointer("2bdfe6b0-9e1f-48b2-980c-e42568c3385b"),
+            ID: unifiedgosdk.Pointer("3c0491c0-42d7-48a3-8686-ca2b991a11c4"),
             Metadata: []shared.HrisMetadata{},
             Type: shared.HrisDocumentTypePolicy.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-11-28T02:03:34.238Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-11-28T19:08:24.640Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1470,7 +1655,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDocument != nil {
-        // handle response
+        switch res.HrisDocument.Mapped.Type {
+            case shared.HrisDocumentMappedTypeMapOfAny:
+                // res.HrisDocument.Mapped.MapOfAny is populated
+            case shared.HrisDocumentMappedTypeStr:
+                // res.HrisDocument.Mapped.Str is populated
+            case shared.HrisDocumentMappedTypeNumber:
+                // res.HrisDocument.Mapped.Number is populated
+            case shared.HrisDocumentMappedTypeBoolean:
+                // res.HrisDocument.Mapped.Boolean is populated
+            case shared.HrisDocumentMappedTypeArrayOfHrisDocument5:
+                // res.HrisDocument.Mapped.ArrayOfHrisDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1523,9 +1720,9 @@ func main() {
         PlmDocument: shared.PlmDocument{
             CreatedAt: types.MustNewTimeFromString("2020-10-16T01:44:30.293Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("9702018e-5754-4220-b425-1d3b180d4721"),
+            ID: unifiedgosdk.Pointer("1c53881f-4ba0-4335-96fe-3aac6f6a4967"),
             LifecycleState: unifiedgosdk.Pointer("Under Review"),
-            MasterIdentifier: unifiedgosdk.Pointer("0d290886-f31c-4c47-aa84-e54ade40a4ba"),
+            MasterIdentifier: unifiedgosdk.Pointer("fee082e2-fa78-4138-a2fd-a58e246987b3"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("Procedure going"),
             Number: unifiedgosdk.Pointer("DOC-086886"),
@@ -1533,7 +1730,7 @@ func main() {
             Revision: unifiedgosdk.Pointer("C"),
             Status: shared.PlmDocumentStatusInReview.ToPointer(),
             Type: shared.PlmDocumentTypeProcedure.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-16T21:39:24.997Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-17T19:57:57.892Z"),
             URL: unifiedgosdk.Pointer("https://young-corporation.name"),
         },
         ConnectionID: "<id>",
@@ -1543,7 +1740,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmDocument != nil {
-        // handle response
+        switch res.PlmDocument.Mapped.Type {
+            case shared.PlmDocumentMappedTypeMapOfAny:
+                // res.PlmDocument.Mapped.MapOfAny is populated
+            case shared.PlmDocumentMappedTypeStr:
+                // res.PlmDocument.Mapped.Str is populated
+            case shared.PlmDocumentMappedTypeNumber:
+                // res.PlmDocument.Mapped.Number is populated
+            case shared.PlmDocumentMappedTypeBoolean:
+                // res.PlmDocument.Mapped.Boolean is populated
+            case shared.PlmDocumentMappedTypeArrayOfPlmDocument5:
+                // res.PlmDocument.Mapped.ArrayOfPlmDocument5 is populated
+        }
+
     }
 }
 ```
@@ -1597,12 +1806,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-05-02T09:35:23.679Z"),
             Description: unifiedgosdk.Pointer("Unus ventosus caries vito spiritus patria ver."),
             ExpiresAt: types.MustNewTimeFromString("2021-06-04T01:21:34.949Z"),
-            ID: unifiedgosdk.Pointer("c05b7159-6a0f-4797-a9a2-0fbd600b7652"),
+            ID: unifiedgosdk.Pointer("7a49956c-7411-4263-a804-78d5013f56ff"),
             Metadata: []shared.SigningMetadata{},
             Name: unifiedgosdk.Pointer("Friesen, Casper and Blanda NDA"),
-            SentAt: types.MustNewTimeFromString("2022-07-13T01:14:49.449Z"),
+            SentAt: types.MustNewTimeFromString("2022-07-13T06:07:08.378Z"),
             Status: shared.SigningDocumentStatusDraft.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-23T16:09:55.678Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-24T10:24:39.402Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1611,7 +1820,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningDocument != nil {
-        // handle response
+        switch res.SigningDocument.Mapped.Type {
+            case shared.SigningDocumentMappedTypeMapOfAny:
+                // res.SigningDocument.Mapped.MapOfAny is populated
+            case shared.SigningDocumentMappedTypeStr:
+                // res.SigningDocument.Mapped.Str is populated
+            case shared.SigningDocumentMappedTypeNumber:
+                // res.SigningDocument.Mapped.Number is populated
+            case shared.SigningDocumentMappedTypeBoolean:
+                // res.SigningDocument.Mapped.Boolean is populated
+            case shared.SigningDocumentMappedTypeArrayOfSigningDocument5:
+                // res.SigningDocument.Mapped.ArrayOfSigningDocument5 is populated
+        }
+
     }
 }
 ```

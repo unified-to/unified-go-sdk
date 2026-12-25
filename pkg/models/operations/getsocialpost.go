@@ -35,6 +35,7 @@ const (
 	GetSocialPostQueryParamFieldsIsAiGenerated GetSocialPostQueryParamFields = "is_ai_generated"
 	GetSocialPostQueryParamFieldsMetadata      GetSocialPostQueryParamFields = "metadata"
 	GetSocialPostQueryParamFieldsRaw           GetSocialPostQueryParamFields = "raw"
+	GetSocialPostQueryParamFieldsMapped        GetSocialPostQueryParamFields = "mapped"
 )
 
 func (e GetSocialPostQueryParamFields) ToPointer() *GetSocialPostQueryParamFields {
@@ -67,6 +68,7 @@ func GetSocialPostQueryParamFieldsValues() []GetSocialPostQueryParamFields {
 		GetSocialPostQueryParamFieldsIsAiGenerated,
 		GetSocialPostQueryParamFieldsMetadata,
 		GetSocialPostQueryParamFieldsRaw,
+		GetSocialPostQueryParamFieldsMapped,
 	}
 }
 func (e *GetSocialPostQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *GetSocialPostQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetSocialPostQueryParamFields(v)
 		return nil
 	default:

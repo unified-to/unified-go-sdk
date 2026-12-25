@@ -21,6 +21,7 @@ const (
 	ListFormsSubmissionsQueryParamFieldsAnswers         ListFormsSubmissionsQueryParamFields = "answers"
 	ListFormsSubmissionsQueryParamFieldsMetadata        ListFormsSubmissionsQueryParamFields = "metadata"
 	ListFormsSubmissionsQueryParamFieldsRaw             ListFormsSubmissionsQueryParamFields = "raw"
+	ListFormsSubmissionsQueryParamFieldsMapped          ListFormsSubmissionsQueryParamFields = "mapped"
 )
 
 func (e ListFormsSubmissionsQueryParamFields) ToPointer() *ListFormsSubmissionsQueryParamFields {
@@ -39,6 +40,7 @@ func ListFormsSubmissionsQueryParamFieldsValues() []ListFormsSubmissionsQueryPar
 		ListFormsSubmissionsQueryParamFieldsAnswers,
 		ListFormsSubmissionsQueryParamFieldsMetadata,
 		ListFormsSubmissionsQueryParamFieldsRaw,
+		ListFormsSubmissionsQueryParamFieldsMapped,
 	}
 }
 func (e *ListFormsSubmissionsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *ListFormsSubmissionsQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListFormsSubmissionsQueryParamFields(v)
 		return nil
 	default:

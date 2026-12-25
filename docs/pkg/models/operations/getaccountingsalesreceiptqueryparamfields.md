@@ -21,6 +21,7 @@ value := operations.GetAccountingSalesreceiptQueryParamFieldsID
 | `GetAccountingSalesreceiptQueryParamFieldsOrganizationID`   | organization_id                                             |
 | `GetAccountingSalesreceiptQueryParamFieldsMetadata`         | metadata                                                    |
 | `GetAccountingSalesreceiptQueryParamFieldsRaw`              | raw                                                         |
+| `GetAccountingSalesreceiptQueryParamFieldsMapped`           | mapped                                                      |
 | `GetAccountingSalesreceiptQueryParamFieldsReceiptNumber`    | receipt_number                                              |
 | `GetAccountingSalesreceiptQueryParamFieldsReference`        | reference                                                   |
 | `GetAccountingSalesreceiptQueryParamFieldsContactID`        | contact_id                                                  |

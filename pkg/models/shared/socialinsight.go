@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type SocialInsight1 struct {
+}
+
+func (s SocialInsight1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SocialInsight1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-socialinsight1
+// #endregion class-body-socialinsight1
+
+type SocialInsight5Type string
+
+const (
+	SocialInsight5TypeSocialInsight1 SocialInsight5Type = "SocialInsight_1"
+	SocialInsight5TypeStr            SocialInsight5Type = "str"
+	SocialInsight5TypeNumber         SocialInsight5Type = "number"
+	SocialInsight5TypeBoolean        SocialInsight5Type = "boolean"
+)
+
+type SocialInsight5 struct {
+	SocialInsight1 *SocialInsight1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type SocialInsight5Type
+}
+
+func CreateSocialInsight5SocialInsight1(socialInsight1 SocialInsight1) SocialInsight5 {
+	typ := SocialInsight5TypeSocialInsight1
+
+	return SocialInsight5{
+		SocialInsight1: &socialInsight1,
+		Type:           typ,
+	}
+}
+
+func CreateSocialInsight5Str(str string) SocialInsight5 {
+	typ := SocialInsight5TypeStr
+
+	return SocialInsight5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialInsight5Number(number float64) SocialInsight5 {
+	typ := SocialInsight5TypeNumber
+
+	return SocialInsight5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialInsight5Boolean(boolean bool) SocialInsight5 {
+	typ := SocialInsight5TypeBoolean
+
+	return SocialInsight5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *SocialInsight5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialInsight5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var socialInsight1 SocialInsight1 = SocialInsight1{}
+	if err := utils.UnmarshalJSON(data, &socialInsight1, "", true, nil); err == nil {
+		u.SocialInsight1 = &socialInsight1
+		u.Type = SocialInsight5TypeSocialInsight1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialInsight5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialInsight5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialInsight5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialInsight5", string(data))
+}
+
+func (u SocialInsight5) MarshalJSON() ([]byte, error) {
+	if u.SocialInsight1 != nil {
+		return utils.MarshalJSON(u.SocialInsight1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialInsight5: all fields are null")
+}
+
+type SocialInsightMappedType string
+
+const (
+	SocialInsightMappedTypeMapOfAny              SocialInsightMappedType = "mapOfAny"
+	SocialInsightMappedTypeStr                   SocialInsightMappedType = "str"
+	SocialInsightMappedTypeNumber                SocialInsightMappedType = "number"
+	SocialInsightMappedTypeBoolean               SocialInsightMappedType = "boolean"
+	SocialInsightMappedTypeArrayOfSocialInsight5 SocialInsightMappedType = "arrayOfSocialInsight5"
+)
+
+// SocialInsightMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type SocialInsightMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfSocialInsight5 []SocialInsight5 `queryParam:"inline" union:"member"`
+
+	Type SocialInsightMappedType
+}
+
+func CreateSocialInsightMappedMapOfAny(mapOfAny map[string]any) SocialInsightMapped {
+	typ := SocialInsightMappedTypeMapOfAny
+
+	return SocialInsightMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateSocialInsightMappedStr(str string) SocialInsightMapped {
+	typ := SocialInsightMappedTypeStr
+
+	return SocialInsightMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialInsightMappedNumber(number float64) SocialInsightMapped {
+	typ := SocialInsightMappedTypeNumber
+
+	return SocialInsightMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialInsightMappedBoolean(boolean bool) SocialInsightMapped {
+	typ := SocialInsightMappedTypeBoolean
+
+	return SocialInsightMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateSocialInsightMappedArrayOfSocialInsight5(arrayOfSocialInsight5 []SocialInsight5) SocialInsightMapped {
+	typ := SocialInsightMappedTypeArrayOfSocialInsight5
+
+	return SocialInsightMapped{
+		ArrayOfSocialInsight5: arrayOfSocialInsight5,
+		Type:                  typ,
+	}
+}
+
+func (u *SocialInsightMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialInsightMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = SocialInsightMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialInsightMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialInsightMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialInsightMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfSocialInsight5 []SocialInsight5 = []SocialInsight5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfSocialInsight5, "", true, nil); err == nil {
+		u.ArrayOfSocialInsight5 = arrayOfSocialInsight5
+		u.Type = SocialInsightMappedTypeArrayOfSocialInsight5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialInsightMapped", string(data))
+}
+
+func (u SocialInsightMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfSocialInsight5 != nil {
+		return utils.MarshalJSON(u.ArrayOfSocialInsight5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialInsightMapped: all fields are null")
+}
 
 // Metric - The metric being reported
 type Metric string
@@ -107,8 +377,10 @@ type SocialInsight struct {
 	// The day/timestamp of the data point
 	Date *time.Time `json:"date,omitempty"`
 	// Unique identifier for the insight data point
-	ID       *string          `json:"id,omitempty"`
-	Metadata []SocialMetadata `json:"metadata,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *SocialInsightMapped `json:"mapped,omitempty"`
+	Metadata []SocialMetadata     `json:"metadata,omitempty"`
 	// The metric being reported
 	Metric *Metric `json:"metric,omitempty"`
 	// The aggregation period of the value
@@ -153,6 +425,13 @@ func (s *SocialInsight) GetID() *string {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *SocialInsight) GetMapped() *SocialInsightMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *SocialInsight) GetMetadata() []SocialMetadata {

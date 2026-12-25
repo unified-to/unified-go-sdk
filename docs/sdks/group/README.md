@@ -60,16 +60,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-25T03:18:37.883Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-26T01:16:21.291Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("77315fd4-19e0-42c5-b179-655f0e47d2c2"),
+            ID: unifiedgosdk.Pointer("14609c27-528b-4881-a441-fa0ce235079f"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-03-07T06:25:32.328Z"),
+            StartAt: types.MustNewTimeFromString("2026-03-08T02:55:02.818Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-02-03T22:51:56.100Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-04T06:31:00.271Z"),
         },
         ConnectionID: "<id>",
     })
@@ -77,7 +77,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsGroup != nil {
-        // handle response
+        switch res.AdsGroup.Mapped.Type {
+            case shared.AdsGroupMappedTypeMapOfAny:
+                // res.AdsGroup.Mapped.MapOfAny is populated
+            case shared.AdsGroupMappedTypeStr:
+                // res.AdsGroup.Mapped.Str is populated
+            case shared.AdsGroupMappedTypeNumber:
+                // res.AdsGroup.Mapped.Number is populated
+            case shared.AdsGroupMappedTypeBoolean:
+                // res.AdsGroup.Mapped.Boolean is populated
+            case shared.AdsGroupMappedTypeArrayOfAdsGroup5:
+                // res.AdsGroup.Mapped.ArrayOfAdsGroup5 is populated
+        }
+
     }
 }
 ```
@@ -130,12 +142,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("d28b840e-8744-4cd8-a8e4-1abb8f7a591d"),
+            ID: unifiedgosdk.Pointer("8a85f421-0d7d-4099-8132-2dc34b684c30"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T23:23:16.375Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T19:09:54.350Z"),
         },
         ConnectionID: "<id>",
     })
@@ -143,7 +155,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisGroup != nil {
-        // handle response
+        switch res.HrisGroup.Mapped.Type {
+            case shared.HrisGroupMappedTypeMapOfAny:
+                // res.HrisGroup.Mapped.MapOfAny is populated
+            case shared.HrisGroupMappedTypeStr:
+                // res.HrisGroup.Mapped.Str is populated
+            case shared.HrisGroupMappedTypeNumber:
+                // res.HrisGroup.Mapped.Number is populated
+            case shared.HrisGroupMappedTypeBoolean:
+                // res.HrisGroup.Mapped.Boolean is populated
+            case shared.HrisGroupMappedTypeArrayOfHrisGroup5:
+                // res.HrisGroup.Mapped.ArrayOfHrisGroup5 is populated
+        }
+
     }
 }
 ```
@@ -239,6 +263,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -256,7 +281,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsGroup != nil {
-        // handle response
+        switch res.AdsGroup.Mapped.Type {
+            case shared.AdsGroupMappedTypeMapOfAny:
+                // res.AdsGroup.Mapped.MapOfAny is populated
+            case shared.AdsGroupMappedTypeStr:
+                // res.AdsGroup.Mapped.Str is populated
+            case shared.AdsGroupMappedTypeNumber:
+                // res.AdsGroup.Mapped.Number is populated
+            case shared.AdsGroupMappedTypeBoolean:
+                // res.AdsGroup.Mapped.Boolean is populated
+            case shared.AdsGroupMappedTypeArrayOfAdsGroup5:
+                // res.AdsGroup.Mapped.ArrayOfAdsGroup5 is populated
+        }
+
     }
 }
 ```
@@ -294,6 +331,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -311,7 +349,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsGroup != nil {
-        // handle response
+        switch res.ClubsGroup.Mapped.Type {
+            case shared.ClubsGroupMappedTypeMapOfAny:
+                // res.ClubsGroup.Mapped.MapOfAny is populated
+            case shared.ClubsGroupMappedTypeStr:
+                // res.ClubsGroup.Mapped.Str is populated
+            case shared.ClubsGroupMappedTypeNumber:
+                // res.ClubsGroup.Mapped.Number is populated
+            case shared.ClubsGroupMappedTypeBoolean:
+                // res.ClubsGroup.Mapped.Boolean is populated
+            case shared.ClubsGroupMappedTypeArrayOfClubsGroup5:
+                // res.ClubsGroup.Mapped.ArrayOfClubsGroup5 is populated
+        }
+
     }
 }
 ```
@@ -349,6 +399,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -366,7 +417,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisGroup != nil {
-        // handle response
+        switch res.HrisGroup.Mapped.Type {
+            case shared.HrisGroupMappedTypeMapOfAny:
+                // res.HrisGroup.Mapped.MapOfAny is populated
+            case shared.HrisGroupMappedTypeStr:
+                // res.HrisGroup.Mapped.Str is populated
+            case shared.HrisGroupMappedTypeNumber:
+                // res.HrisGroup.Mapped.Number is populated
+            case shared.HrisGroupMappedTypeBoolean:
+                // res.HrisGroup.Mapped.Boolean is populated
+            case shared.HrisGroupMappedTypeArrayOfHrisGroup5:
+                // res.HrisGroup.Mapped.ArrayOfHrisGroup5 is populated
+        }
+
     }
 }
 ```
@@ -695,16 +758,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-25T03:18:37.937Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-26T01:16:21.365Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("bfc0b5cb-58ef-49aa-92a2-5ccfc588cbd2"),
+            ID: unifiedgosdk.Pointer("870f0dbc-ec84-4578-8514-d6668bba9b4c"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-03-07T06:25:32.378Z"),
+            StartAt: types.MustNewTimeFromString("2026-03-08T02:55:02.888Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-02-03T22:51:56.119Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-04T06:31:00.297Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -713,7 +776,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsGroup != nil {
-        // handle response
+        switch res.AdsGroup.Mapped.Type {
+            case shared.AdsGroupMappedTypeMapOfAny:
+                // res.AdsGroup.Mapped.MapOfAny is populated
+            case shared.AdsGroupMappedTypeStr:
+                // res.AdsGroup.Mapped.Str is populated
+            case shared.AdsGroupMappedTypeNumber:
+                // res.AdsGroup.Mapped.Number is populated
+            case shared.AdsGroupMappedTypeBoolean:
+                // res.AdsGroup.Mapped.Boolean is populated
+            case shared.AdsGroupMappedTypeArrayOfAdsGroup5:
+                // res.AdsGroup.Mapped.ArrayOfAdsGroup5 is populated
+        }
+
     }
 }
 ```
@@ -766,12 +841,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("871d92ec-1d91-466c-bf66-f3d10a2e4825"),
+            ID: unifiedgosdk.Pointer("4d261f07-058f-4faa-9610-6690370ea6af"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T23:23:16.379Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T19:09:54.354Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -780,7 +855,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisGroup != nil {
-        // handle response
+        switch res.HrisGroup.Mapped.Type {
+            case shared.HrisGroupMappedTypeMapOfAny:
+                // res.HrisGroup.Mapped.MapOfAny is populated
+            case shared.HrisGroupMappedTypeStr:
+                // res.HrisGroup.Mapped.Str is populated
+            case shared.HrisGroupMappedTypeNumber:
+                // res.HrisGroup.Mapped.Number is populated
+            case shared.HrisGroupMappedTypeBoolean:
+                // res.HrisGroup.Mapped.Boolean is populated
+            case shared.HrisGroupMappedTypeArrayOfHrisGroup5:
+                // res.HrisGroup.Mapped.ArrayOfHrisGroup5 is populated
+        }
+
     }
 }
 ```
@@ -1062,16 +1149,16 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-08-29T17:59:41.045Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EffectiveStatus: shared.AdsGroupEffectiveStatusPaused.ToPointer(),
-            EndAt: types.MustNewTimeFromString("2026-08-25T03:18:37.937Z"),
+            EndAt: types.MustNewTimeFromString("2026-08-26T01:16:21.365Z"),
             FinalURL: unifiedgosdk.Pointer("https://extra-large-fort.info"),
-            ID: unifiedgosdk.Pointer("bfc0b5cb-58ef-49aa-92a2-5ccfc588cbd2"),
+            ID: unifiedgosdk.Pointer("870f0dbc-ec84-4578-8514-d6668bba9b4c"),
             LanguageLocale: unifiedgosdk.Pointer("fr-FR"),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Shanahan, Schumm and Emard"),
-            StartAt: types.MustNewTimeFromString("2026-03-07T06:25:32.378Z"),
+            StartAt: types.MustNewTimeFromString("2026-03-08T02:55:02.888Z"),
             Status: shared.AdsGroupStatusProcessing.ToPointer(),
             Targeting: &shared.PropertyAdsGroupTargeting{},
-            UpdatedAt: types.MustNewTimeFromString("2022-02-03T22:51:56.119Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-04T06:31:00.297Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1080,7 +1167,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsGroup != nil {
-        // handle response
+        switch res.AdsGroup.Mapped.Type {
+            case shared.AdsGroupMappedTypeMapOfAny:
+                // res.AdsGroup.Mapped.MapOfAny is populated
+            case shared.AdsGroupMappedTypeStr:
+                // res.AdsGroup.Mapped.Str is populated
+            case shared.AdsGroupMappedTypeNumber:
+                // res.AdsGroup.Mapped.Number is populated
+            case shared.AdsGroupMappedTypeBoolean:
+                // res.AdsGroup.Mapped.Boolean is populated
+            case shared.AdsGroupMappedTypeArrayOfAdsGroup5:
+                // res.AdsGroup.Mapped.ArrayOfAdsGroup5 is populated
+        }
+
     }
 }
 ```
@@ -1133,12 +1232,12 @@ func main() {
         HrisGroup: shared.HrisGroup{
             CreatedAt: types.MustNewTimeFromString("2023-11-01T13:13:40.714Z"),
             Description: unifiedgosdk.Pointer("Umbra comptus temporibus."),
-            ID: unifiedgosdk.Pointer("871d92ec-1d91-466c-bf66-f3d10a2e4825"),
+            ID: unifiedgosdk.Pointer("4d261f07-058f-4faa-9610-6690370ea6af"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Computers"),
             Type: shared.HrisGroupTypeBranch.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T23:23:16.379Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T19:09:54.354Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1147,7 +1246,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisGroup != nil {
-        // handle response
+        switch res.HrisGroup.Mapped.Type {
+            case shared.HrisGroupMappedTypeMapOfAny:
+                // res.HrisGroup.Mapped.MapOfAny is populated
+            case shared.HrisGroupMappedTypeStr:
+                // res.HrisGroup.Mapped.Str is populated
+            case shared.HrisGroupMappedTypeNumber:
+                // res.HrisGroup.Mapped.Number is populated
+            case shared.HrisGroupMappedTypeBoolean:
+                // res.HrisGroup.Mapped.Boolean is populated
+            case shared.HrisGroupMappedTypeArrayOfHrisGroup5:
+                // res.HrisGroup.Mapped.ArrayOfHrisGroup5 is populated
+        }
+
     }
 }
 ```

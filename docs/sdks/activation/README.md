@@ -44,7 +44,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpActivation != nil {
-        // handle response
+        switch res.CdpActivation.Mapped.Type {
+            case shared.CdpActivationMappedTypeMapOfAny:
+                // res.CdpActivation.Mapped.MapOfAny is populated
+            case shared.CdpActivationMappedTypeStr:
+                // res.CdpActivation.Mapped.Str is populated
+            case shared.CdpActivationMappedTypeNumber:
+                // res.CdpActivation.Mapped.Number is populated
+            case shared.CdpActivationMappedTypeBoolean:
+                // res.CdpActivation.Mapped.Boolean is populated
+            case shared.CdpActivationMappedTypeArrayOfCdpActivation5:
+                // res.CdpActivation.Mapped.ArrayOfCdpActivation5 is populated
+        }
+
     }
 }
 ```
@@ -82,6 +94,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -99,7 +112,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpActivation != nil {
-        // handle response
+        switch res.CdpActivation.Mapped.Type {
+            case shared.CdpActivationMappedTypeMapOfAny:
+                // res.CdpActivation.Mapped.MapOfAny is populated
+            case shared.CdpActivationMappedTypeStr:
+                // res.CdpActivation.Mapped.Str is populated
+            case shared.CdpActivationMappedTypeNumber:
+                // res.CdpActivation.Mapped.Number is populated
+            case shared.CdpActivationMappedTypeBoolean:
+                // res.CdpActivation.Mapped.Boolean is populated
+            case shared.CdpActivationMappedTypeArrayOfCdpActivation5:
+                // res.CdpActivation.Mapped.ArrayOfCdpActivation5 is populated
+        }
+
     }
 }
 ```
@@ -210,7 +235,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpActivation != nil {
-        // handle response
+        switch res.CdpActivation.Mapped.Type {
+            case shared.CdpActivationMappedTypeMapOfAny:
+                // res.CdpActivation.Mapped.MapOfAny is populated
+            case shared.CdpActivationMappedTypeStr:
+                // res.CdpActivation.Mapped.Str is populated
+            case shared.CdpActivationMappedTypeNumber:
+                // res.CdpActivation.Mapped.Number is populated
+            case shared.CdpActivationMappedTypeBoolean:
+                // res.CdpActivation.Mapped.Boolean is populated
+            case shared.CdpActivationMappedTypeArrayOfCdpActivation5:
+                // res.CdpActivation.Mapped.ArrayOfCdpActivation5 is populated
+        }
+
     }
 }
 ```
@@ -322,7 +359,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpActivation != nil {
-        // handle response
+        switch res.CdpActivation.Mapped.Type {
+            case shared.CdpActivationMappedTypeMapOfAny:
+                // res.CdpActivation.Mapped.MapOfAny is populated
+            case shared.CdpActivationMappedTypeStr:
+                // res.CdpActivation.Mapped.Str is populated
+            case shared.CdpActivationMappedTypeNumber:
+                // res.CdpActivation.Mapped.Number is populated
+            case shared.CdpActivationMappedTypeBoolean:
+                // res.CdpActivation.Mapped.Boolean is populated
+            case shared.CdpActivationMappedTypeArrayOfCdpActivation5:
+                // res.CdpActivation.Mapped.ArrayOfCdpActivation5 is populated
+        }
+
     }
 }
 ```

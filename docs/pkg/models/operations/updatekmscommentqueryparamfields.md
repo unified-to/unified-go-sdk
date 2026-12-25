@@ -26,3 +26,4 @@ value := operations.UpdateKmsCommentQueryParamFieldsID
 | `UpdateKmsCommentQueryParamFieldsParentID`    | parent_id                                     |
 | `UpdateKmsCommentQueryParamFieldsMetadata`    | metadata                                      |
 | `UpdateKmsCommentQueryParamFieldsRaw`         | raw                                           |
+| `UpdateKmsCommentQueryParamFieldsMapped`      | mapped                                        |

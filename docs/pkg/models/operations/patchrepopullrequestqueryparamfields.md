@@ -30,3 +30,4 @@ value := operations.PatchRepoPullrequestQueryParamFieldsID
 | `PatchRepoPullrequestQueryParamFieldsCommitIds`      | commit_ids                                           |
 | `PatchRepoPullrequestQueryParamFieldsMetadata`       | metadata                                             |
 | `PatchRepoPullrequestQueryParamFieldsRaw`            | raw                                                  |
+| `PatchRepoPullrequestQueryParamFieldsMapped`         | mapped                                               |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AtsCandidate1 struct {
+}
+
+func (a AtsCandidate1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsCandidate1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atscandidate1
+// #endregion class-body-atscandidate1
+
+type AtsCandidate5Type string
+
+const (
+	AtsCandidate5TypeAtsCandidate1 AtsCandidate5Type = "AtsCandidate_1"
+	AtsCandidate5TypeStr           AtsCandidate5Type = "str"
+	AtsCandidate5TypeNumber        AtsCandidate5Type = "number"
+	AtsCandidate5TypeBoolean       AtsCandidate5Type = "boolean"
+)
+
+type AtsCandidate5 struct {
+	AtsCandidate1 *AtsCandidate1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type AtsCandidate5Type
+}
+
+func CreateAtsCandidate5AtsCandidate1(atsCandidate1 AtsCandidate1) AtsCandidate5 {
+	typ := AtsCandidate5TypeAtsCandidate1
+
+	return AtsCandidate5{
+		AtsCandidate1: &atsCandidate1,
+		Type:          typ,
+	}
+}
+
+func CreateAtsCandidate5Str(str string) AtsCandidate5 {
+	typ := AtsCandidate5TypeStr
+
+	return AtsCandidate5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsCandidate5Number(number float64) AtsCandidate5 {
+	typ := AtsCandidate5TypeNumber
+
+	return AtsCandidate5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsCandidate5Boolean(boolean bool) AtsCandidate5 {
+	typ := AtsCandidate5TypeBoolean
+
+	return AtsCandidate5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsCandidate5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsCandidate5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsCandidate1 AtsCandidate1 = AtsCandidate1{}
+	if err := utils.UnmarshalJSON(data, &atsCandidate1, "", true, nil); err == nil {
+		u.AtsCandidate1 = &atsCandidate1
+		u.Type = AtsCandidate5TypeAtsCandidate1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsCandidate5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsCandidate5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsCandidate5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsCandidate5", string(data))
+}
+
+func (u AtsCandidate5) MarshalJSON() ([]byte, error) {
+	if u.AtsCandidate1 != nil {
+		return utils.MarshalJSON(u.AtsCandidate1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsCandidate5: all fields are null")
+}
+
+type AtsCandidateMappedType string
+
+const (
+	AtsCandidateMappedTypeMapOfAny             AtsCandidateMappedType = "mapOfAny"
+	AtsCandidateMappedTypeStr                  AtsCandidateMappedType = "str"
+	AtsCandidateMappedTypeNumber               AtsCandidateMappedType = "number"
+	AtsCandidateMappedTypeBoolean              AtsCandidateMappedType = "boolean"
+	AtsCandidateMappedTypeArrayOfAtsCandidate5 AtsCandidateMappedType = "arrayOfAtsCandidate5"
+)
+
+// AtsCandidateMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsCandidateMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfAtsCandidate5 []AtsCandidate5 `queryParam:"inline" union:"member"`
+
+	Type AtsCandidateMappedType
+}
+
+func CreateAtsCandidateMappedMapOfAny(mapOfAny map[string]any) AtsCandidateMapped {
+	typ := AtsCandidateMappedTypeMapOfAny
+
+	return AtsCandidateMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsCandidateMappedStr(str string) AtsCandidateMapped {
+	typ := AtsCandidateMappedTypeStr
+
+	return AtsCandidateMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsCandidateMappedNumber(number float64) AtsCandidateMapped {
+	typ := AtsCandidateMappedTypeNumber
+
+	return AtsCandidateMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsCandidateMappedBoolean(boolean bool) AtsCandidateMapped {
+	typ := AtsCandidateMappedTypeBoolean
+
+	return AtsCandidateMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsCandidateMappedArrayOfAtsCandidate5(arrayOfAtsCandidate5 []AtsCandidate5) AtsCandidateMapped {
+	typ := AtsCandidateMappedTypeArrayOfAtsCandidate5
+
+	return AtsCandidateMapped{
+		ArrayOfAtsCandidate5: arrayOfAtsCandidate5,
+		Type:                 typ,
+	}
+}
+
+func (u *AtsCandidateMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsCandidateMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsCandidateMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsCandidateMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsCandidateMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsCandidateMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsCandidate5 []AtsCandidate5 = []AtsCandidate5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsCandidate5, "", true, nil); err == nil {
+		u.ArrayOfAtsCandidate5 = arrayOfAtsCandidate5
+		u.Type = AtsCandidateMappedTypeArrayOfAtsCandidate5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsCandidateMapped", string(data))
+}
+
+func (u AtsCandidateMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsCandidate5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsCandidate5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsCandidateMapped: all fields are null")
+}
 
 type Origin string
 
@@ -71,8 +341,10 @@ type AtsCandidate struct {
 	JobIds    []string `json:"job_ids,omitempty"`
 	LastName  *string  `json:"last_name,omitempty"`
 	// URLs for web pages containing additional material about the candidate (LinkedIn, other social media, articles, etc.)
-	LinkUrls []string      `json:"link_urls,omitempty"`
-	Metadata []AtsMetadata `json:"metadata,omitempty"`
+	LinkUrls []string `json:"link_urls,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AtsCandidateMapped `json:"mapped,omitempty"`
+	Metadata []AtsMetadata       `json:"metadata,omitempty"`
 	// The candidate's full name
 	Name    *string        `json:"name,omitempty"`
 	Origin  *Origin        `json:"origin,omitempty"`
@@ -229,6 +501,13 @@ func (a *AtsCandidate) GetLinkUrls() []string {
 		return nil
 	}
 	return a.LinkUrls
+}
+
+func (a *AtsCandidate) GetMapped() *AtsCandidateMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsCandidate) GetMetadata() []AtsMetadata {

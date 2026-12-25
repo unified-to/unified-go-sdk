@@ -25,3 +25,4 @@ value := operations.ListShippingCarriersQueryParamFieldsID
 | `ListShippingCarriersQueryParamFieldsWebsiteURL` | website_url                                      |
 | `ListShippingCarriersQueryParamFieldsMetadata`   | metadata                                         |
 | `ListShippingCarriersQueryParamFieldsRaw`        | raw                                              |
+| `ListShippingCarriersQueryParamFieldsMapped`     | mapped                                           |

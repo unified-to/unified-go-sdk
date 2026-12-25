@@ -34,3 +34,4 @@ value := operations.ListAtsApplicationsQueryParamFieldsID
 | `ListAtsApplicationsQueryParamFieldsOriginalSubstatus` | original_substatus                                     |
 | `ListAtsApplicationsQueryParamFieldsSummary`           | summary                                                |
 | `ListAtsApplicationsQueryParamFieldsRaw`               | raw                                                    |
+| `ListAtsApplicationsQueryParamFieldsMapped`            | mapped                                                 |

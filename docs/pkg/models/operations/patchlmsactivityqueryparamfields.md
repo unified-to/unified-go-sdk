@@ -29,3 +29,4 @@ value := operations.PatchLmsActivityQueryParamFieldsID
 | `PatchLmsActivityQueryParamFieldsCompletedAt`        | completed_at                                         |
 | `PatchLmsActivityQueryParamFieldsMetadata`           | metadata                                             |
 | `PatchLmsActivityQueryParamFieldsRaw`                | raw                                                  |
+| `PatchLmsActivityQueryParamFieldsMapped`             | mapped                                               |

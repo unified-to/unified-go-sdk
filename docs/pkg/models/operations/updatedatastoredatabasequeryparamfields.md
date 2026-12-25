@@ -26,3 +26,4 @@ value := operations.UpdateDatastoreDatabaseQueryParamFieldsID
 | `UpdateDatastoreDatabaseQueryParamFieldsRegion`      | region                                               |
 | `UpdateDatastoreDatabaseQueryParamFieldsMetadata`    | metadata                                             |
 | `UpdateDatastoreDatabaseQueryParamFieldsRaw`         | raw                                                  |
+| `UpdateDatastoreDatabaseQueryParamFieldsMapped`      | mapped                                               |

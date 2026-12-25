@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -42,6 +44,274 @@ func (e *GroupType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type ClubsGroup1 struct {
+}
+
+func (c ClubsGroup1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ClubsGroup1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-clubsgroup1
+// #endregion class-body-clubsgroup1
+
+type ClubsGroup5Type string
+
+const (
+	ClubsGroup5TypeClubsGroup1 ClubsGroup5Type = "ClubsGroup_1"
+	ClubsGroup5TypeStr         ClubsGroup5Type = "str"
+	ClubsGroup5TypeNumber      ClubsGroup5Type = "number"
+	ClubsGroup5TypeBoolean     ClubsGroup5Type = "boolean"
+)
+
+type ClubsGroup5 struct {
+	ClubsGroup1 *ClubsGroup1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type ClubsGroup5Type
+}
+
+func CreateClubsGroup5ClubsGroup1(clubsGroup1 ClubsGroup1) ClubsGroup5 {
+	typ := ClubsGroup5TypeClubsGroup1
+
+	return ClubsGroup5{
+		ClubsGroup1: &clubsGroup1,
+		Type:        typ,
+	}
+}
+
+func CreateClubsGroup5Str(str string) ClubsGroup5 {
+	typ := ClubsGroup5TypeStr
+
+	return ClubsGroup5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsGroup5Number(number float64) ClubsGroup5 {
+	typ := ClubsGroup5TypeNumber
+
+	return ClubsGroup5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsGroup5Boolean(boolean bool) ClubsGroup5 {
+	typ := ClubsGroup5TypeBoolean
+
+	return ClubsGroup5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ClubsGroup5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsGroup5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var clubsGroup1 ClubsGroup1 = ClubsGroup1{}
+	if err := utils.UnmarshalJSON(data, &clubsGroup1, "", true, nil); err == nil {
+		u.ClubsGroup1 = &clubsGroup1
+		u.Type = ClubsGroup5TypeClubsGroup1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsGroup5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsGroup5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsGroup5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsGroup5", string(data))
+}
+
+func (u ClubsGroup5) MarshalJSON() ([]byte, error) {
+	if u.ClubsGroup1 != nil {
+		return utils.MarshalJSON(u.ClubsGroup1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsGroup5: all fields are null")
+}
+
+type ClubsGroupMappedType string
+
+const (
+	ClubsGroupMappedTypeMapOfAny           ClubsGroupMappedType = "mapOfAny"
+	ClubsGroupMappedTypeStr                ClubsGroupMappedType = "str"
+	ClubsGroupMappedTypeNumber             ClubsGroupMappedType = "number"
+	ClubsGroupMappedTypeBoolean            ClubsGroupMappedType = "boolean"
+	ClubsGroupMappedTypeArrayOfClubsGroup5 ClubsGroupMappedType = "arrayOfClubsGroup5"
+)
+
+// ClubsGroupMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ClubsGroupMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfClubsGroup5 []ClubsGroup5  `queryParam:"inline" union:"member"`
+
+	Type ClubsGroupMappedType
+}
+
+func CreateClubsGroupMappedMapOfAny(mapOfAny map[string]any) ClubsGroupMapped {
+	typ := ClubsGroupMappedTypeMapOfAny
+
+	return ClubsGroupMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateClubsGroupMappedStr(str string) ClubsGroupMapped {
+	typ := ClubsGroupMappedTypeStr
+
+	return ClubsGroupMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsGroupMappedNumber(number float64) ClubsGroupMapped {
+	typ := ClubsGroupMappedTypeNumber
+
+	return ClubsGroupMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsGroupMappedBoolean(boolean bool) ClubsGroupMapped {
+	typ := ClubsGroupMappedTypeBoolean
+
+	return ClubsGroupMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateClubsGroupMappedArrayOfClubsGroup5(arrayOfClubsGroup5 []ClubsGroup5) ClubsGroupMapped {
+	typ := ClubsGroupMappedTypeArrayOfClubsGroup5
+
+	return ClubsGroupMapped{
+		ArrayOfClubsGroup5: arrayOfClubsGroup5,
+		Type:               typ,
+	}
+}
+
+func (u *ClubsGroupMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsGroupMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ClubsGroupMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsGroupMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsGroupMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsGroupMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfClubsGroup5 []ClubsGroup5 = []ClubsGroup5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfClubsGroup5, "", true, nil); err == nil {
+		u.ArrayOfClubsGroup5 = arrayOfClubsGroup5
+		u.Type = ClubsGroupMappedTypeArrayOfClubsGroup5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsGroupMapped", string(data))
+}
+
+func (u ClubsGroupMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfClubsGroup5 != nil {
+		return utils.MarshalJSON(u.ArrayOfClubsGroup5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsGroupMapped: all fields are null")
 }
 
 // MembershipStatus - The authenticated user's membership status
@@ -146,6 +416,8 @@ type ClubsGroup struct {
 	IsPrivate *bool `json:"is_private,omitempty"`
 	// Whether the group is verified
 	IsVerified *bool `json:"is_verified,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ClubsGroupMapped `json:"mapped,omitempty"`
 	// The number of members in the group
 	MemberCount *float64 `json:"member_count,omitempty"`
 	// The authenticated user's membership status
@@ -267,6 +539,13 @@ func (c *ClubsGroup) GetIsVerified() *bool {
 		return nil
 	}
 	return c.IsVerified
+}
+
+func (c *ClubsGroup) GetMapped() *ClubsGroupMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ClubsGroup) GetMemberCount() *float64 {

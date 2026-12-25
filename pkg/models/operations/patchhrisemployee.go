@@ -70,6 +70,7 @@ const (
 	PatchHrisEmployeeQueryParamFieldsCertifications         PatchHrisEmployeeQueryParamFields = "certifications"
 	PatchHrisEmployeeQueryParamFieldsEthnicity              PatchHrisEmployeeQueryParamFields = "ethnicity"
 	PatchHrisEmployeeQueryParamFieldsRaw                    PatchHrisEmployeeQueryParamFields = "raw"
+	PatchHrisEmployeeQueryParamFieldsMapped                 PatchHrisEmployeeQueryParamFields = "mapped"
 	PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds       PatchHrisEmployeeQueryParamFields = "__unified_person_ids"
 )
 
@@ -138,6 +139,7 @@ func PatchHrisEmployeeQueryParamFieldsValues() []PatchHrisEmployeeQueryParamFiel
 		PatchHrisEmployeeQueryParamFieldsCertifications,
 		PatchHrisEmployeeQueryParamFieldsEthnicity,
 		PatchHrisEmployeeQueryParamFieldsRaw,
+		PatchHrisEmployeeQueryParamFieldsMapped,
 		PatchHrisEmployeeQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -262,6 +264,8 @@ func (e *PatchHrisEmployeeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "ethnicity":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = PatchHrisEmployeeQueryParamFields(v)

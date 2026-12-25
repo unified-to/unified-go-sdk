@@ -34,6 +34,7 @@ const (
 	CreatePlmPartQueryParamFieldsURL              CreatePlmPartQueryParamFields = "url"
 	CreatePlmPartQueryParamFieldsMetadata         CreatePlmPartQueryParamFields = "metadata"
 	CreatePlmPartQueryParamFieldsRaw              CreatePlmPartQueryParamFields = "raw"
+	CreatePlmPartQueryParamFieldsMapped           CreatePlmPartQueryParamFields = "mapped"
 )
 
 func (e CreatePlmPartQueryParamFields) ToPointer() *CreatePlmPartQueryParamFields {
@@ -65,6 +66,7 @@ func CreatePlmPartQueryParamFieldsValues() []CreatePlmPartQueryParamFields {
 		CreatePlmPartQueryParamFieldsURL,
 		CreatePlmPartQueryParamFieldsMetadata,
 		CreatePlmPartQueryParamFieldsRaw,
+		CreatePlmPartQueryParamFieldsMapped,
 	}
 }
 func (e *CreatePlmPartQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *CreatePlmPartQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreatePlmPartQueryParamFields(v)
 		return nil
 	default:

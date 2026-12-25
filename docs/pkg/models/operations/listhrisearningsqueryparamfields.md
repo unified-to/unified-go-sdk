@@ -34,3 +34,4 @@ value := operations.ListHrisEarningsQueryParamFieldsID
 | `ListHrisEarningsQueryParamFieldsNotes`      | notes                                        |
 | `ListHrisEarningsQueryParamFieldsMetadata`   | metadata                                     |
 | `ListHrisEarningsQueryParamFieldsRaw`        | raw                                          |
+| `ListHrisEarningsQueryParamFieldsMapped`     | mapped                                       |

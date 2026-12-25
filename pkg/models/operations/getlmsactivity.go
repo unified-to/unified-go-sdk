@@ -26,6 +26,7 @@ const (
 	GetLmsActivityQueryParamFieldsCompletedAt        GetLmsActivityQueryParamFields = "completed_at"
 	GetLmsActivityQueryParamFieldsMetadata           GetLmsActivityQueryParamFields = "metadata"
 	GetLmsActivityQueryParamFieldsRaw                GetLmsActivityQueryParamFields = "raw"
+	GetLmsActivityQueryParamFieldsMapped             GetLmsActivityQueryParamFields = "mapped"
 )
 
 func (e GetLmsActivityQueryParamFields) ToPointer() *GetLmsActivityQueryParamFields {
@@ -49,6 +50,7 @@ func GetLmsActivityQueryParamFieldsValues() []GetLmsActivityQueryParamFields {
 		GetLmsActivityQueryParamFieldsCompletedAt,
 		GetLmsActivityQueryParamFieldsMetadata,
 		GetLmsActivityQueryParamFieldsRaw,
+		GetLmsActivityQueryParamFieldsMapped,
 	}
 }
 func (e *GetLmsActivityQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -84,6 +86,8 @@ func (e *GetLmsActivityQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetLmsActivityQueryParamFields(v)
 		return nil
 	default:

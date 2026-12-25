@@ -28,3 +28,4 @@ value := operations.UpdateAtsScorecardQueryParamFieldsID
 | `UpdateAtsScorecardQueryParamFieldsQuestions`      | questions                                          |
 | `UpdateAtsScorecardQueryParamFieldsMetadata`       | metadata                                           |
 | `UpdateAtsScorecardQueryParamFieldsRaw`            | raw                                                |
+| `UpdateAtsScorecardQueryParamFieldsMapped`         | mapped                                             |

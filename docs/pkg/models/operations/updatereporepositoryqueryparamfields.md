@@ -26,3 +26,4 @@ value := operations.UpdateRepoRepositoryQueryParamFieldsID
 | `UpdateRepoRepositoryQueryParamFieldsOrgID`       | org_id                                            |
 | `UpdateRepoRepositoryQueryParamFieldsMetadata`    | metadata                                          |
 | `UpdateRepoRepositoryQueryParamFieldsRaw`         | raw                                               |
+| `UpdateRepoRepositoryQueryParamFieldsMapped`      | mapped                                            |

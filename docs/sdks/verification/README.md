@@ -42,7 +42,7 @@ func main() {
     res, err := s.Verification.CreateVerificationRequest(ctx, operations.CreateVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("e6b2b2c7-0cdc-4755-8393-c5120d884a0b"),
+            ID: unifiedgosdk.Pointer("54c4c741-00b7-44fd-ac10-9a45b4f08f17"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -52,7 +52,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T12:14:34.204Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T13:02:25.151Z"),
         },
         ConnectionID: "<id>",
     })
@@ -60,7 +60,19 @@ func main() {
         log.Fatal(err)
     }
     if res.VerificationRequest != nil {
-        // handle response
+        switch res.VerificationRequest.Mapped.Type {
+            case shared.VerificationRequestMappedTypeMapOfAny:
+                // res.VerificationRequest.Mapped.MapOfAny is populated
+            case shared.VerificationRequestMappedTypeStr:
+                // res.VerificationRequest.Mapped.Str is populated
+            case shared.VerificationRequestMappedTypeNumber:
+                // res.VerificationRequest.Mapped.Number is populated
+            case shared.VerificationRequestMappedTypeBoolean:
+                // res.VerificationRequest.Mapped.Boolean is populated
+            case shared.VerificationRequestMappedTypeArrayOfVerificationRequest5:
+                // res.VerificationRequest.Mapped.ArrayOfVerificationRequest5 is populated
+        }
+
     }
 }
 ```
@@ -98,6 +110,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -115,7 +128,19 @@ func main() {
         log.Fatal(err)
     }
     if res.VerificationPackage != nil {
-        // handle response
+        switch res.VerificationPackage.Mapped.Type {
+            case shared.VerificationPackageMappedTypeMapOfAny:
+                // res.VerificationPackage.Mapped.MapOfAny is populated
+            case shared.VerificationPackageMappedTypeStr:
+                // res.VerificationPackage.Mapped.Str is populated
+            case shared.VerificationPackageMappedTypeNumber:
+                // res.VerificationPackage.Mapped.Number is populated
+            case shared.VerificationPackageMappedTypeBoolean:
+                // res.VerificationPackage.Mapped.Boolean is populated
+            case shared.VerificationPackageMappedTypeArrayOfVerificationPackage5:
+                // res.VerificationPackage.Mapped.ArrayOfVerificationPackage5 is populated
+        }
+
     }
 }
 ```
@@ -153,6 +178,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -170,7 +196,19 @@ func main() {
         log.Fatal(err)
     }
     if res.VerificationRequest != nil {
-        // handle response
+        switch res.VerificationRequest.Mapped.Type {
+            case shared.VerificationRequestMappedTypeMapOfAny:
+                // res.VerificationRequest.Mapped.MapOfAny is populated
+            case shared.VerificationRequestMappedTypeStr:
+                // res.VerificationRequest.Mapped.Str is populated
+            case shared.VerificationRequestMappedTypeNumber:
+                // res.VerificationRequest.Mapped.Number is populated
+            case shared.VerificationRequestMappedTypeBoolean:
+                // res.VerificationRequest.Mapped.Boolean is populated
+            case shared.VerificationRequestMappedTypeArrayOfVerificationRequest5:
+                // res.VerificationRequest.Mapped.ArrayOfVerificationRequest5 is populated
+        }
+
     }
 }
 ```
@@ -330,7 +368,7 @@ func main() {
     res, err := s.Verification.PatchVerificationRequest(ctx, operations.PatchVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("57c996ae-a8d9-4db4-9de6-1bfae9f446a6"),
+            ID: unifiedgosdk.Pointer("5bb2e72f-15eb-4ef3-8f50-c4f6dd45910c"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -340,7 +378,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T12:14:34.205Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T13:02:25.152Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -349,7 +387,19 @@ func main() {
         log.Fatal(err)
     }
     if res.VerificationRequest != nil {
-        // handle response
+        switch res.VerificationRequest.Mapped.Type {
+            case shared.VerificationRequestMappedTypeMapOfAny:
+                // res.VerificationRequest.Mapped.MapOfAny is populated
+            case shared.VerificationRequestMappedTypeStr:
+                // res.VerificationRequest.Mapped.Str is populated
+            case shared.VerificationRequestMappedTypeNumber:
+                // res.VerificationRequest.Mapped.Number is populated
+            case shared.VerificationRequestMappedTypeBoolean:
+                // res.VerificationRequest.Mapped.Boolean is populated
+            case shared.VerificationRequestMappedTypeArrayOfVerificationRequest5:
+                // res.VerificationRequest.Mapped.ArrayOfVerificationRequest5 is populated
+        }
+
     }
 }
 ```
@@ -456,7 +506,7 @@ func main() {
     res, err := s.Verification.UpdateVerificationRequest(ctx, operations.UpdateVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("57c996ae-a8d9-4db4-9de6-1bfae9f446a6"),
+            ID: unifiedgosdk.Pointer("5bb2e72f-15eb-4ef3-8f50-c4f6dd45910c"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -466,7 +516,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T12:14:34.205Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T13:02:25.152Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -475,7 +525,19 @@ func main() {
         log.Fatal(err)
     }
     if res.VerificationRequest != nil {
-        // handle response
+        switch res.VerificationRequest.Mapped.Type {
+            case shared.VerificationRequestMappedTypeMapOfAny:
+                // res.VerificationRequest.Mapped.MapOfAny is populated
+            case shared.VerificationRequestMappedTypeStr:
+                // res.VerificationRequest.Mapped.Str is populated
+            case shared.VerificationRequestMappedTypeNumber:
+                // res.VerificationRequest.Mapped.Number is populated
+            case shared.VerificationRequestMappedTypeBoolean:
+                // res.VerificationRequest.Mapped.Boolean is populated
+            case shared.VerificationRequestMappedTypeArrayOfVerificationRequest5:
+                // res.VerificationRequest.Mapped.ArrayOfVerificationRequest5 is populated
+        }
+
     }
 }
 ```

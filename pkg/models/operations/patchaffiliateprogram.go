@@ -28,6 +28,7 @@ const (
 	PatchAffiliateProgramQueryParamFieldsMetrics        PatchAffiliateProgramQueryParamFields = "metrics"
 	PatchAffiliateProgramQueryParamFieldsMetadata       PatchAffiliateProgramQueryParamFields = "metadata"
 	PatchAffiliateProgramQueryParamFieldsRaw            PatchAffiliateProgramQueryParamFields = "raw"
+	PatchAffiliateProgramQueryParamFieldsMapped         PatchAffiliateProgramQueryParamFields = "mapped"
 )
 
 func (e PatchAffiliateProgramQueryParamFields) ToPointer() *PatchAffiliateProgramQueryParamFields {
@@ -53,6 +54,7 @@ func PatchAffiliateProgramQueryParamFieldsValues() []PatchAffiliateProgramQueryP
 		PatchAffiliateProgramQueryParamFieldsMetrics,
 		PatchAffiliateProgramQueryParamFieldsMetadata,
 		PatchAffiliateProgramQueryParamFieldsRaw,
+		PatchAffiliateProgramQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAffiliateProgramQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *PatchAffiliateProgramQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAffiliateProgramQueryParamFields(v)
 		return nil
 	default:

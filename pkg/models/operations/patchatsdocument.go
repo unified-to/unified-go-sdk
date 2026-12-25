@@ -25,6 +25,7 @@ const (
 	PatchAtsDocumentQueryParamFieldsUserID        PatchAtsDocumentQueryParamFields = "user_id"
 	PatchAtsDocumentQueryParamFieldsMetadata      PatchAtsDocumentQueryParamFields = "metadata"
 	PatchAtsDocumentQueryParamFieldsRaw           PatchAtsDocumentQueryParamFields = "raw"
+	PatchAtsDocumentQueryParamFieldsMapped        PatchAtsDocumentQueryParamFields = "mapped"
 )
 
 func (e PatchAtsDocumentQueryParamFields) ToPointer() *PatchAtsDocumentQueryParamFields {
@@ -47,6 +48,7 @@ func PatchAtsDocumentQueryParamFieldsValues() []PatchAtsDocumentQueryParamFields
 		PatchAtsDocumentQueryParamFieldsUserID,
 		PatchAtsDocumentQueryParamFieldsMetadata,
 		PatchAtsDocumentQueryParamFieldsRaw,
+		PatchAtsDocumentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAtsDocumentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *PatchAtsDocumentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAtsDocumentQueryParamFields(v)
 		return nil
 	default:

@@ -42,3 +42,4 @@ value := operations.GetCalendarEventQueryParamFieldsID
 | `GetCalendarEventQueryParamFieldsMetadata`          | metadata                                            |
 | `GetCalendarEventQueryParamFieldsRooms`             | rooms                                               |
 | `GetCalendarEventQueryParamFieldsRaw`               | raw                                                 |
+| `GetCalendarEventQueryParamFieldsMapped`            | mapped                                              |

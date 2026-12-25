@@ -26,3 +26,4 @@ value := operations.ListHrisDocumentsQueryParamFieldsID
 | `ListHrisDocumentsQueryParamFieldsCompanyID`    | company_id                                      |
 | `ListHrisDocumentsQueryParamFieldsMetadata`     | metadata                                        |
 | `ListHrisDocumentsQueryParamFieldsRaw`          | raw                                             |
+| `ListHrisDocumentsQueryParamFieldsMapped`       | mapped                                          |

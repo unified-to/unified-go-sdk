@@ -80,7 +80,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("2db2583a-daed-4117-9c1b-8082c6bd4df7"),
+            ID: unifiedgosdk.Pointer("8c387fc2-cc29-4cc2-835a-6e20b14293b5"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -96,7 +96,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-23T18:22:28.371Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.647Z"),
         },
         ConnectionID: "<id>",
     })
@@ -104,7 +104,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -166,7 +178,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-07-16T04:00:25.853Z"),
             DocumentURL: unifiedgosdk.Pointer("https://noxious-abacus.biz/"),
             Filename: unifiedgosdk.Pointer("quip.eot"),
-            ID: unifiedgosdk.Pointer("0f766128-4fad-442f-b492-af5b9a3a3b3e"),
+            ID: unifiedgosdk.Pointer("9983cf14-b24f-4de8-9395-f593cb392e32"),
             IsAiGenerated: unifiedgosdk.Pointer(false),
             IsDraft: unifiedgosdk.Pointer(false),
             Metadata: []shared.HealthcareMetadata{},
@@ -174,7 +186,7 @@ func main() {
             Name: unifiedgosdk.Pointer("History and physical"),
             Status: shared.HealthcareDocumentStatusSuperseded.ToPointer(),
             Type: shared.HealthcareDocumentTypeConsultationNote.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-24T04:05:35.262Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-24T14:18:20.676Z"),
         },
         ConnectionID: "<id>",
     })
@@ -182,7 +194,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareDocument != nil {
-        // handle response
+        switch res.HealthcareDocument.Mapped.Type {
+            case shared.HealthcareDocumentMappedTypeMapOfAny:
+                // res.HealthcareDocument.Mapped.MapOfAny is populated
+            case shared.HealthcareDocumentMappedTypeStr:
+                // res.HealthcareDocument.Mapped.Str is populated
+            case shared.HealthcareDocumentMappedTypeNumber:
+                // res.HealthcareDocument.Mapped.Number is populated
+            case shared.HealthcareDocumentMappedTypeBoolean:
+                // res.HealthcareDocument.Mapped.Boolean is populated
+            case shared.HealthcareDocumentMappedTypeArrayOfHealthcareDocument5:
+                // res.HealthcareDocument.Mapped.ArrayOfHealthcareDocument5 is populated
+        }
+
     }
 }
 ```
@@ -265,15 +289,15 @@ func main() {
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2022-12-06T21:34:04.293Z"),
-            ID: unifiedgosdk.Pointer("63625b57-61c7-4a79-8f83-528b1429fb73"),
+            ID: unifiedgosdk.Pointer("a3a4529c-20da-47f8-8626-80ae1166ae03"),
             Interpretation: shared.InterpretationCriticalHigh.ToPointer(),
-            IssuedAt: types.MustNewTimeFromString("2025-06-20T12:54:03.335Z"),
+            IssuedAt: types.MustNewTimeFromString("2025-06-21T03:19:17.239Z"),
             Metadata: []shared.HealthcareMetadata{},
             Name: unifiedgosdk.Pointer("Blood pressure panel"),
-            ObservedAt: types.MustNewTimeFromString("2025-02-24T05:37:16.875Z"),
+            ObservedAt: types.MustNewTimeFromString("2025-02-24T18:13:55.016Z"),
             Status: shared.HealthcareObservationStatusCorrected.ToPointer(),
             Type: shared.HealthcareObservationTypeVitalSigns.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-17T16:45:53.779Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-18T12:20:20.607Z"),
         },
         ConnectionID: "<id>",
     })
@@ -281,7 +305,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareObservation != nil {
-        // handle response
+        switch res.HealthcareObservation.Mapped.Type {
+            case shared.HealthcareObservationMappedTypeMapOfAny:
+                // res.HealthcareObservation.Mapped.MapOfAny is populated
+            case shared.HealthcareObservationMappedTypeStr:
+                // res.HealthcareObservation.Mapped.Str is populated
+            case shared.HealthcareObservationMappedTypeNumber:
+                // res.HealthcareObservation.Mapped.Number is populated
+            case shared.HealthcareObservationMappedTypeBoolean:
+                // res.HealthcareObservation.Mapped.Boolean is populated
+            case shared.HealthcareObservationMappedTypeArrayOfHealthcareObservation5:
+                // res.HealthcareObservation.Mapped.ArrayOfHealthcareObservation5 is populated
+        }
+
     }
 }
 ```
@@ -339,7 +375,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-22"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-23"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -362,7 +398,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("d084078d-8583-45de-9129-cdd2dd0201ed"),
+            ID: unifiedgosdk.Pointer("7baa0a81-26bb-4da8-a466-aa439dc8e5ac"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -382,7 +418,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-21T21:28:04.930Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-22T19:03:43.362Z"),
         },
         ConnectionID: "<id>",
     })
@@ -390,7 +426,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcarePatient != nil {
-        // handle response
+        switch res.HealthcarePatient.Mapped.Type {
+            case shared.HealthcarePatientMappedTypeMapOfAny:
+                // res.HealthcarePatient.Mapped.MapOfAny is populated
+            case shared.HealthcarePatientMappedTypeStr:
+                // res.HealthcarePatient.Mapped.Str is populated
+            case shared.HealthcarePatientMappedTypeNumber:
+                // res.HealthcarePatient.Mapped.Number is populated
+            case shared.HealthcarePatientMappedTypeBoolean:
+                // res.HealthcarePatient.Mapped.Boolean is populated
+            case shared.HealthcarePatientMappedTypeArrayOfHealthcarePatient5:
+                // res.HealthcarePatient.Mapped.ArrayOfHealthcarePatient5 is populated
+        }
+
     }
 }
 ```
@@ -428,6 +476,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -445,7 +494,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAllergy != nil {
-        // handle response
+        switch res.HealthcareAllergy.Mapped.Type {
+            case shared.HealthcareAllergyMappedTypeMapOfAny:
+                // res.HealthcareAllergy.Mapped.MapOfAny is populated
+            case shared.HealthcareAllergyMappedTypeStr:
+                // res.HealthcareAllergy.Mapped.Str is populated
+            case shared.HealthcareAllergyMappedTypeNumber:
+                // res.HealthcareAllergy.Mapped.Number is populated
+            case shared.HealthcareAllergyMappedTypeBoolean:
+                // res.HealthcareAllergy.Mapped.Boolean is populated
+            case shared.HealthcareAllergyMappedTypeArrayOfHealthcareAllergy5:
+                // res.HealthcareAllergy.Mapped.ArrayOfHealthcareAllergy5 is populated
+        }
+
     }
 }
 ```
@@ -483,6 +544,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -500,7 +562,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -538,6 +612,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -555,7 +630,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareCareplan != nil {
-        // handle response
+        switch res.HealthcareCareplan.Mapped.Type {
+            case shared.HealthcareCareplanMappedTypeMapOfAny:
+                // res.HealthcareCareplan.Mapped.MapOfAny is populated
+            case shared.HealthcareCareplanMappedTypeStr:
+                // res.HealthcareCareplan.Mapped.Str is populated
+            case shared.HealthcareCareplanMappedTypeNumber:
+                // res.HealthcareCareplan.Mapped.Number is populated
+            case shared.HealthcareCareplanMappedTypeBoolean:
+                // res.HealthcareCareplan.Mapped.Boolean is populated
+            case shared.HealthcareCareplanMappedTypeArrayOfHealthcareCareplan5:
+                // res.HealthcareCareplan.Mapped.ArrayOfHealthcareCareplan5 is populated
+        }
+
     }
 }
 ```
@@ -593,6 +680,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -610,7 +698,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareCondition != nil {
-        // handle response
+        switch res.HealthcareCondition.Mapped.Type {
+            case shared.HealthcareConditionMappedTypeMapOfAny:
+                // res.HealthcareCondition.Mapped.MapOfAny is populated
+            case shared.HealthcareConditionMappedTypeStr:
+                // res.HealthcareCondition.Mapped.Str is populated
+            case shared.HealthcareConditionMappedTypeNumber:
+                // res.HealthcareCondition.Mapped.Number is populated
+            case shared.HealthcareConditionMappedTypeBoolean:
+                // res.HealthcareCondition.Mapped.Boolean is populated
+            case shared.HealthcareConditionMappedTypeArrayOfHealthcareCondition5:
+                // res.HealthcareCondition.Mapped.ArrayOfHealthcareCondition5 is populated
+        }
+
     }
 }
 ```
@@ -648,6 +748,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -665,7 +766,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareCoverage != nil {
-        // handle response
+        switch res.HealthcareCoverage.Mapped.Type {
+            case shared.HealthcareCoverageMappedTypeMapOfAny:
+                // res.HealthcareCoverage.Mapped.MapOfAny is populated
+            case shared.HealthcareCoverageMappedTypeStr:
+                // res.HealthcareCoverage.Mapped.Str is populated
+            case shared.HealthcareCoverageMappedTypeNumber:
+                // res.HealthcareCoverage.Mapped.Number is populated
+            case shared.HealthcareCoverageMappedTypeBoolean:
+                // res.HealthcareCoverage.Mapped.Boolean is populated
+            case shared.HealthcareCoverageMappedTypeArrayOfHealthcareCoverage5:
+                // res.HealthcareCoverage.Mapped.ArrayOfHealthcareCoverage5 is populated
+        }
+
     }
 }
 ```
@@ -703,6 +816,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -720,7 +834,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareDocument != nil {
-        // handle response
+        switch res.HealthcareDocument.Mapped.Type {
+            case shared.HealthcareDocumentMappedTypeMapOfAny:
+                // res.HealthcareDocument.Mapped.MapOfAny is populated
+            case shared.HealthcareDocumentMappedTypeStr:
+                // res.HealthcareDocument.Mapped.Str is populated
+            case shared.HealthcareDocumentMappedTypeNumber:
+                // res.HealthcareDocument.Mapped.Number is populated
+            case shared.HealthcareDocumentMappedTypeBoolean:
+                // res.HealthcareDocument.Mapped.Boolean is populated
+            case shared.HealthcareDocumentMappedTypeArrayOfHealthcareDocument5:
+                // res.HealthcareDocument.Mapped.ArrayOfHealthcareDocument5 is populated
+        }
+
     }
 }
 ```
@@ -758,6 +884,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -775,7 +902,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareEncounter != nil {
-        // handle response
+        switch res.HealthcareEncounter.Mapped.Type {
+            case shared.HealthcareEncounterMappedTypeMapOfAny:
+                // res.HealthcareEncounter.Mapped.MapOfAny is populated
+            case shared.HealthcareEncounterMappedTypeStr:
+                // res.HealthcareEncounter.Mapped.Str is populated
+            case shared.HealthcareEncounterMappedTypeNumber:
+                // res.HealthcareEncounter.Mapped.Number is populated
+            case shared.HealthcareEncounterMappedTypeBoolean:
+                // res.HealthcareEncounter.Mapped.Boolean is populated
+            case shared.HealthcareEncounterMappedTypeArrayOfHealthcareEncounter5:
+                // res.HealthcareEncounter.Mapped.ArrayOfHealthcareEncounter5 is populated
+        }
+
     }
 }
 ```
@@ -813,6 +952,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -830,7 +970,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareGoal != nil {
-        // handle response
+        switch res.HealthcareGoal.Mapped.Type {
+            case shared.HealthcareGoalMappedTypeMapOfAny:
+                // res.HealthcareGoal.Mapped.MapOfAny is populated
+            case shared.HealthcareGoalMappedTypeStr:
+                // res.HealthcareGoal.Mapped.Str is populated
+            case shared.HealthcareGoalMappedTypeNumber:
+                // res.HealthcareGoal.Mapped.Number is populated
+            case shared.HealthcareGoalMappedTypeBoolean:
+                // res.HealthcareGoal.Mapped.Boolean is populated
+            case shared.HealthcareGoalMappedTypeArrayOfHealthcareGoal5:
+                // res.HealthcareGoal.Mapped.ArrayOfHealthcareGoal5 is populated
+        }
+
     }
 }
 ```
@@ -868,6 +1020,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -885,7 +1038,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareImmunization != nil {
-        // handle response
+        switch res.HealthcareImmunization.Mapped.Type {
+            case shared.HealthcareImmunizationMappedTypeMapOfAny:
+                // res.HealthcareImmunization.Mapped.MapOfAny is populated
+            case shared.HealthcareImmunizationMappedTypeStr:
+                // res.HealthcareImmunization.Mapped.Str is populated
+            case shared.HealthcareImmunizationMappedTypeNumber:
+                // res.HealthcareImmunization.Mapped.Number is populated
+            case shared.HealthcareImmunizationMappedTypeBoolean:
+                // res.HealthcareImmunization.Mapped.Boolean is populated
+            case shared.HealthcareImmunizationMappedTypeArrayOfHealthcareImmunization5:
+                // res.HealthcareImmunization.Mapped.ArrayOfHealthcareImmunization5 is populated
+        }
+
     }
 }
 ```
@@ -923,6 +1088,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -940,7 +1106,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareLocation != nil {
-        // handle response
+        switch res.HealthcareLocation.Mapped.Type {
+            case shared.HealthcareLocationMappedTypeMapOfAny:
+                // res.HealthcareLocation.Mapped.MapOfAny is populated
+            case shared.HealthcareLocationMappedTypeStr:
+                // res.HealthcareLocation.Mapped.Str is populated
+            case shared.HealthcareLocationMappedTypeNumber:
+                // res.HealthcareLocation.Mapped.Number is populated
+            case shared.HealthcareLocationMappedTypeBoolean:
+                // res.HealthcareLocation.Mapped.Boolean is populated
+            case shared.HealthcareLocationMappedTypeArrayOfHealthcareLocation5:
+                // res.HealthcareLocation.Mapped.ArrayOfHealthcareLocation5 is populated
+        }
+
     }
 }
 ```
@@ -978,6 +1156,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -995,7 +1174,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareMedication != nil {
-        // handle response
+        switch res.HealthcareMedication.Mapped.Type {
+            case shared.HealthcareMedicationMappedTypeMapOfAny:
+                // res.HealthcareMedication.Mapped.MapOfAny is populated
+            case shared.HealthcareMedicationMappedTypeStr:
+                // res.HealthcareMedication.Mapped.Str is populated
+            case shared.HealthcareMedicationMappedTypeNumber:
+                // res.HealthcareMedication.Mapped.Number is populated
+            case shared.HealthcareMedicationMappedTypeBoolean:
+                // res.HealthcareMedication.Mapped.Boolean is populated
+            case shared.HealthcareMedicationMappedTypeArrayOfHealthcareMedication5:
+                // res.HealthcareMedication.Mapped.ArrayOfHealthcareMedication5 is populated
+        }
+
     }
 }
 ```
@@ -1033,6 +1224,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1050,7 +1242,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareObservation != nil {
-        // handle response
+        switch res.HealthcareObservation.Mapped.Type {
+            case shared.HealthcareObservationMappedTypeMapOfAny:
+                // res.HealthcareObservation.Mapped.MapOfAny is populated
+            case shared.HealthcareObservationMappedTypeStr:
+                // res.HealthcareObservation.Mapped.Str is populated
+            case shared.HealthcareObservationMappedTypeNumber:
+                // res.HealthcareObservation.Mapped.Number is populated
+            case shared.HealthcareObservationMappedTypeBoolean:
+                // res.HealthcareObservation.Mapped.Boolean is populated
+            case shared.HealthcareObservationMappedTypeArrayOfHealthcareObservation5:
+                // res.HealthcareObservation.Mapped.ArrayOfHealthcareObservation5 is populated
+        }
+
     }
 }
 ```
@@ -1088,6 +1292,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1105,7 +1310,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcarePatient != nil {
-        // handle response
+        switch res.HealthcarePatient.Mapped.Type {
+            case shared.HealthcarePatientMappedTypeMapOfAny:
+                // res.HealthcarePatient.Mapped.MapOfAny is populated
+            case shared.HealthcarePatientMappedTypeStr:
+                // res.HealthcarePatient.Mapped.Str is populated
+            case shared.HealthcarePatientMappedTypeNumber:
+                // res.HealthcarePatient.Mapped.Number is populated
+            case shared.HealthcarePatientMappedTypeBoolean:
+                // res.HealthcarePatient.Mapped.Boolean is populated
+            case shared.HealthcarePatientMappedTypeArrayOfHealthcarePatient5:
+                // res.HealthcarePatient.Mapped.ArrayOfHealthcarePatient5 is populated
+        }
+
     }
 }
 ```
@@ -1198,6 +1415,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1215,7 +1433,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcarePractitioner != nil {
-        // handle response
+        switch res.HealthcarePractitioner.Mapped.Type {
+            case shared.HealthcarePractitionerMappedTypeMapOfAny:
+                // res.HealthcarePractitioner.Mapped.MapOfAny is populated
+            case shared.HealthcarePractitionerMappedTypeStr:
+                // res.HealthcarePractitioner.Mapped.Str is populated
+            case shared.HealthcarePractitionerMappedTypeNumber:
+                // res.HealthcarePractitioner.Mapped.Number is populated
+            case shared.HealthcarePractitionerMappedTypeBoolean:
+                // res.HealthcarePractitioner.Mapped.Boolean is populated
+            case shared.HealthcarePractitionerMappedTypeArrayOfHealthcarePractitioner5:
+                // res.HealthcarePractitioner.Mapped.ArrayOfHealthcarePractitioner5 is populated
+        }
+
     }
 }
 ```
@@ -1253,6 +1483,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1270,7 +1501,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareProcedure != nil {
-        // handle response
+        switch res.HealthcareProcedure.Mapped.Type {
+            case shared.HealthcareProcedureMappedTypeMapOfAny:
+                // res.HealthcareProcedure.Mapped.MapOfAny is populated
+            case shared.HealthcareProcedureMappedTypeStr:
+                // res.HealthcareProcedure.Mapped.Str is populated
+            case shared.HealthcareProcedureMappedTypeNumber:
+                // res.HealthcareProcedure.Mapped.Number is populated
+            case shared.HealthcareProcedureMappedTypeBoolean:
+                // res.HealthcareProcedure.Mapped.Boolean is populated
+            case shared.HealthcareProcedureMappedTypeArrayOfHealthcareProcedure5:
+                // res.HealthcareProcedure.Mapped.ArrayOfHealthcareProcedure5 is populated
+        }
+
     }
 }
 ```
@@ -1308,6 +1551,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1325,7 +1569,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareReport != nil {
-        // handle response
+        switch res.HealthcareReport.Mapped.Type {
+            case shared.HealthcareReportMappedTypeMapOfAny:
+                // res.HealthcareReport.Mapped.MapOfAny is populated
+            case shared.HealthcareReportMappedTypeStr:
+                // res.HealthcareReport.Mapped.Str is populated
+            case shared.HealthcareReportMappedTypeNumber:
+                // res.HealthcareReport.Mapped.Number is populated
+            case shared.HealthcareReportMappedTypeBoolean:
+                // res.HealthcareReport.Mapped.Boolean is populated
+            case shared.HealthcareReportMappedTypeArrayOfHealthcareReport5:
+                // res.HealthcareReport.Mapped.ArrayOfHealthcareReport5 is populated
+        }
+
     }
 }
 ```
@@ -1363,6 +1619,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1380,7 +1637,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareSlot != nil {
-        // handle response
+        switch res.HealthcareSlot.Mapped.Type {
+            case shared.HealthcareSlotMappedTypeMapOfAny:
+                // res.HealthcareSlot.Mapped.MapOfAny is populated
+            case shared.HealthcareSlotMappedTypeStr:
+                // res.HealthcareSlot.Mapped.Str is populated
+            case shared.HealthcareSlotMappedTypeNumber:
+                // res.HealthcareSlot.Mapped.Number is populated
+            case shared.HealthcareSlotMappedTypeBoolean:
+                // res.HealthcareSlot.Mapped.Boolean is populated
+            case shared.HealthcareSlotMappedTypeArrayOfHealthcareSlot5:
+                // res.HealthcareSlot.Mapped.ArrayOfHealthcareSlot5 is populated
+        }
+
     }
 }
 ```
@@ -2352,7 +2621,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("67a11092-3c6c-474e-838c-5913aab508f9"),
+            ID: unifiedgosdk.Pointer("b01d3f0f-ddf4-4be9-a7e8-3fb1443f14c6"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -2368,7 +2637,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-23T18:22:28.377Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.656Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2377,7 +2646,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -2435,7 +2716,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-22"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-23"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -2458,7 +2739,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("663ea630-f2b2-4668-a144-199d952bcf2e"),
+            ID: unifiedgosdk.Pointer("2d07d5af-b902-42d0-a79b-2d702f81aa53"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -2478,7 +2759,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-21T21:28:04.942Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-22T19:03:43.379Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2487,7 +2768,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcarePatient != nil {
-        // handle response
+        switch res.HealthcarePatient.Mapped.Type {
+            case shared.HealthcarePatientMappedTypeMapOfAny:
+                // res.HealthcarePatient.Mapped.MapOfAny is populated
+            case shared.HealthcarePatientMappedTypeStr:
+                // res.HealthcarePatient.Mapped.Str is populated
+            case shared.HealthcarePatientMappedTypeNumber:
+                // res.HealthcarePatient.Mapped.Number is populated
+            case shared.HealthcarePatientMappedTypeBoolean:
+                // res.HealthcarePatient.Mapped.Boolean is populated
+            case shared.HealthcarePatientMappedTypeArrayOfHealthcarePatient5:
+                // res.HealthcarePatient.Mapped.ArrayOfHealthcarePatient5 is populated
+        }
+
     }
 }
 ```
@@ -2596,7 +2889,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("67a11092-3c6c-474e-838c-5913aab508f9"),
+            ID: unifiedgosdk.Pointer("b01d3f0f-ddf4-4be9-a7e8-3fb1443f14c6"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -2612,7 +2905,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-23T18:22:28.377Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.656Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2621,7 +2914,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -2679,7 +2984,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-22"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-23"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -2702,7 +3007,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("663ea630-f2b2-4668-a144-199d952bcf2e"),
+            ID: unifiedgosdk.Pointer("2d07d5af-b902-42d0-a79b-2d702f81aa53"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -2722,7 +3027,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-21T21:28:04.942Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-22T19:03:43.379Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2731,7 +3036,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcarePatient != nil {
-        // handle response
+        switch res.HealthcarePatient.Mapped.Type {
+            case shared.HealthcarePatientMappedTypeMapOfAny:
+                // res.HealthcarePatient.Mapped.MapOfAny is populated
+            case shared.HealthcarePatientMappedTypeStr:
+                // res.HealthcarePatient.Mapped.Str is populated
+            case shared.HealthcarePatientMappedTypeNumber:
+                // res.HealthcarePatient.Mapped.Number is populated
+            case shared.HealthcarePatientMappedTypeBoolean:
+                // res.HealthcarePatient.Mapped.Boolean is populated
+            case shared.HealthcarePatientMappedTypeArrayOfHealthcarePatient5:
+                // res.HealthcarePatient.Mapped.ArrayOfHealthcarePatient5 is populated
+        }
+
     }
 }
 ```

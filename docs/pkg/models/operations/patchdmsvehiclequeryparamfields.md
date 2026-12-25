@@ -60,3 +60,4 @@ value := operations.PatchDmsVehicleQueryParamFieldsID
 | `PatchDmsVehicleQueryParamFieldsMetadata`            | metadata                                             |
 | `PatchDmsVehicleQueryParamFieldsVinDecoded`          | vin_decoded                                          |
 | `PatchDmsVehicleQueryParamFieldsRaw`                 | raw                                                  |
+| `PatchDmsVehicleQueryParamFieldsMapped`              | mapped                                               |

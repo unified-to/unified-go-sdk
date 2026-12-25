@@ -33,3 +33,4 @@ value := operations.ListPropertyRateplansQueryParamFieldsID
 | `ListPropertyRateplansQueryParamFieldsMaxNights`          | max_nights                                                |
 | `ListPropertyRateplansQueryParamFieldsMetadata`           | metadata                                                  |
 | `ListPropertyRateplansQueryParamFieldsRaw`                | raw                                                       |
+| `ListPropertyRateplansQueryParamFieldsMapped`             | mapped                                                    |

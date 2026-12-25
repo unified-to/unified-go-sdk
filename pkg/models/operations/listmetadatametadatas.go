@@ -24,6 +24,7 @@ const (
 	ListMetadataMetadatasQueryParamFieldsObjects        ListMetadataMetadatasQueryParamFields = "objects"
 	ListMetadataMetadatasQueryParamFieldsIsRequired     ListMetadataMetadatasQueryParamFields = "is_required"
 	ListMetadataMetadatasQueryParamFieldsRaw            ListMetadataMetadatasQueryParamFields = "raw"
+	ListMetadataMetadatasQueryParamFieldsMapped         ListMetadataMetadatasQueryParamFields = "mapped"
 )
 
 func (e ListMetadataMetadatasQueryParamFields) ToPointer() *ListMetadataMetadatasQueryParamFields {
@@ -45,6 +46,7 @@ func ListMetadataMetadatasQueryParamFieldsValues() []ListMetadataMetadatasQueryP
 		ListMetadataMetadatasQueryParamFieldsObjects,
 		ListMetadataMetadatasQueryParamFieldsIsRequired,
 		ListMetadataMetadatasQueryParamFieldsRaw,
+		ListMetadataMetadatasQueryParamFieldsMapped,
 	}
 }
 func (e *ListMetadataMetadatasQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *ListMetadataMetadatasQueryParamFields) UnmarshalJSON(data []byte) error
 	case "is_required":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListMetadataMetadatasQueryParamFields(v)
 		return nil
 	default:

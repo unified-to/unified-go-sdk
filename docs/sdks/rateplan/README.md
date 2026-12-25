@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyRateplan != nil {
-        // handle response
+        switch res.PropertyRateplan.Mapped.Type {
+            case shared.PropertyRateplanMappedTypeMapOfAny:
+                // res.PropertyRateplan.Mapped.MapOfAny is populated
+            case shared.PropertyRateplanMappedTypeStr:
+                // res.PropertyRateplan.Mapped.Str is populated
+            case shared.PropertyRateplanMappedTypeNumber:
+                // res.PropertyRateplan.Mapped.Number is populated
+            case shared.PropertyRateplanMappedTypeBoolean:
+                // res.PropertyRateplan.Mapped.Boolean is populated
+            case shared.PropertyRateplanMappedTypeArrayOfPropertyRateplan5:
+                // res.PropertyRateplan.Mapped.ArrayOfPropertyRateplan5 is populated
+        }
+
     }
 }
 ```

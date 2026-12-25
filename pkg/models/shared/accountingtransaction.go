@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingTransaction1 struct {
+}
+
+func (a AccountingTransaction1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingTransaction1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingtransaction1
+// #endregion class-body-accountingtransaction1
+
+type AccountingTransaction5Type string
+
+const (
+	AccountingTransaction5TypeAccountingTransaction1 AccountingTransaction5Type = "AccountingTransaction_1"
+	AccountingTransaction5TypeStr                    AccountingTransaction5Type = "str"
+	AccountingTransaction5TypeNumber                 AccountingTransaction5Type = "number"
+	AccountingTransaction5TypeBoolean                AccountingTransaction5Type = "boolean"
+)
+
+type AccountingTransaction5 struct {
+	AccountingTransaction1 *AccountingTransaction1 `queryParam:"inline" union:"member"`
+	Str                    *string                 `queryParam:"inline" union:"member"`
+	Number                 *float64                `queryParam:"inline" union:"member"`
+	Boolean                *bool                   `queryParam:"inline" union:"member"`
+
+	Type AccountingTransaction5Type
+}
+
+func CreateAccountingTransaction5AccountingTransaction1(accountingTransaction1 AccountingTransaction1) AccountingTransaction5 {
+	typ := AccountingTransaction5TypeAccountingTransaction1
+
+	return AccountingTransaction5{
+		AccountingTransaction1: &accountingTransaction1,
+		Type:                   typ,
+	}
+}
+
+func CreateAccountingTransaction5Str(str string) AccountingTransaction5 {
+	typ := AccountingTransaction5TypeStr
+
+	return AccountingTransaction5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingTransaction5Number(number float64) AccountingTransaction5 {
+	typ := AccountingTransaction5TypeNumber
+
+	return AccountingTransaction5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingTransaction5Boolean(boolean bool) AccountingTransaction5 {
+	typ := AccountingTransaction5TypeBoolean
+
+	return AccountingTransaction5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingTransaction5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingTransaction5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingTransaction1 AccountingTransaction1 = AccountingTransaction1{}
+	if err := utils.UnmarshalJSON(data, &accountingTransaction1, "", true, nil); err == nil {
+		u.AccountingTransaction1 = &accountingTransaction1
+		u.Type = AccountingTransaction5TypeAccountingTransaction1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingTransaction5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingTransaction5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingTransaction5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingTransaction5", string(data))
+}
+
+func (u AccountingTransaction5) MarshalJSON() ([]byte, error) {
+	if u.AccountingTransaction1 != nil {
+		return utils.MarshalJSON(u.AccountingTransaction1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingTransaction5: all fields are null")
+}
+
+type AccountingTransactionMappedType string
+
+const (
+	AccountingTransactionMappedTypeMapOfAny                      AccountingTransactionMappedType = "mapOfAny"
+	AccountingTransactionMappedTypeStr                           AccountingTransactionMappedType = "str"
+	AccountingTransactionMappedTypeNumber                        AccountingTransactionMappedType = "number"
+	AccountingTransactionMappedTypeBoolean                       AccountingTransactionMappedType = "boolean"
+	AccountingTransactionMappedTypeArrayOfAccountingTransaction5 AccountingTransactionMappedType = "arrayOfAccountingTransaction5"
+)
+
+// AccountingTransactionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingTransactionMapped struct {
+	MapOfAny                      map[string]any           `queryParam:"inline" union:"member"`
+	Str                           *string                  `queryParam:"inline" union:"member"`
+	Number                        *float64                 `queryParam:"inline" union:"member"`
+	Boolean                       *bool                    `queryParam:"inline" union:"member"`
+	ArrayOfAccountingTransaction5 []AccountingTransaction5 `queryParam:"inline" union:"member"`
+
+	Type AccountingTransactionMappedType
+}
+
+func CreateAccountingTransactionMappedMapOfAny(mapOfAny map[string]any) AccountingTransactionMapped {
+	typ := AccountingTransactionMappedTypeMapOfAny
+
+	return AccountingTransactionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingTransactionMappedStr(str string) AccountingTransactionMapped {
+	typ := AccountingTransactionMappedTypeStr
+
+	return AccountingTransactionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingTransactionMappedNumber(number float64) AccountingTransactionMapped {
+	typ := AccountingTransactionMappedTypeNumber
+
+	return AccountingTransactionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingTransactionMappedBoolean(boolean bool) AccountingTransactionMapped {
+	typ := AccountingTransactionMappedTypeBoolean
+
+	return AccountingTransactionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingTransactionMappedArrayOfAccountingTransaction5(arrayOfAccountingTransaction5 []AccountingTransaction5) AccountingTransactionMapped {
+	typ := AccountingTransactionMappedTypeArrayOfAccountingTransaction5
+
+	return AccountingTransactionMapped{
+		ArrayOfAccountingTransaction5: arrayOfAccountingTransaction5,
+		Type:                          typ,
+	}
+}
+
+func (u *AccountingTransactionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingTransactionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingTransactionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingTransactionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingTransactionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingTransactionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingTransaction5 []AccountingTransaction5 = []AccountingTransaction5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingTransaction5, "", true, nil); err == nil {
+		u.ArrayOfAccountingTransaction5 = arrayOfAccountingTransaction5
+		u.Type = AccountingTransactionMappedTypeArrayOfAccountingTransaction5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingTransactionMapped", string(data))
+}
+
+func (u AccountingTransactionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingTransaction5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingTransaction5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingTransactionMapped: all fields are null")
+}
 
 // ReconcileStatus - Bank reconciliation state of the transaction
 type ReconcileStatus string
@@ -85,14 +355,16 @@ type AccountingTransaction struct {
 	Currency        *string    `json:"currency,omitempty"`
 	CustomerMessage *string    `json:"customer_message,omitempty"`
 	// Exchange rate to the base/home currency at the transaction date; base/home-currency units per 1 unit of the record currency (e.g. 0.92 for USD when the base currency is EUR)
-	ExchangeRate   *float64                        `json:"exchange_rate,omitempty"`
-	ID             *string                         `json:"id,omitempty"`
-	Lineitems      []AccountingTransactionLineItem `json:"lineitems,omitempty"`
-	Memo           *string                         `json:"memo,omitempty"`
-	Metadata       []AccountingMetadata            `json:"metadata,omitempty"`
-	OrganizationID *string                         `json:"organization_id,omitempty"`
-	PaymentMethod  *string                         `json:"payment_method,omitempty"`
-	PaymentTerms   *string                         `json:"payment_terms,omitempty"`
+	ExchangeRate *float64                        `json:"exchange_rate,omitempty"`
+	ID           *string                         `json:"id,omitempty"`
+	Lineitems    []AccountingTransactionLineItem `json:"lineitems,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingTransactionMapped `json:"mapped,omitempty"`
+	Memo           *string                      `json:"memo,omitempty"`
+	Metadata       []AccountingMetadata         `json:"metadata,omitempty"`
+	OrganizationID *string                      `json:"organization_id,omitempty"`
+	PaymentMethod  *string                      `json:"payment_method,omitempty"`
+	PaymentTerms   *string                      `json:"payment_terms,omitempty"`
 	// (reference to TaskProject)
 	ProjectID *string        `json:"project_id,omitempty"`
 	Raw       map[string]any `json:"raw,omitempty"`
@@ -187,6 +459,13 @@ func (a *AccountingTransaction) GetLineitems() []AccountingTransactionLineItem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingTransaction) GetMapped() *AccountingTransactionMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingTransaction) GetMemo() *string {

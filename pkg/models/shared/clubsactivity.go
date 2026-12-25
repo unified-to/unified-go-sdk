@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ClubsActivity1 struct {
+}
+
+func (c ClubsActivity1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ClubsActivity1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-clubsactivity1
+// #endregion class-body-clubsactivity1
+
+type ClubsActivity5Type string
+
+const (
+	ClubsActivity5TypeClubsActivity1 ClubsActivity5Type = "ClubsActivity_1"
+	ClubsActivity5TypeStr            ClubsActivity5Type = "str"
+	ClubsActivity5TypeNumber         ClubsActivity5Type = "number"
+	ClubsActivity5TypeBoolean        ClubsActivity5Type = "boolean"
+)
+
+type ClubsActivity5 struct {
+	ClubsActivity1 *ClubsActivity1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type ClubsActivity5Type
+}
+
+func CreateClubsActivity5ClubsActivity1(clubsActivity1 ClubsActivity1) ClubsActivity5 {
+	typ := ClubsActivity5TypeClubsActivity1
+
+	return ClubsActivity5{
+		ClubsActivity1: &clubsActivity1,
+		Type:           typ,
+	}
+}
+
+func CreateClubsActivity5Str(str string) ClubsActivity5 {
+	typ := ClubsActivity5TypeStr
+
+	return ClubsActivity5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsActivity5Number(number float64) ClubsActivity5 {
+	typ := ClubsActivity5TypeNumber
+
+	return ClubsActivity5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsActivity5Boolean(boolean bool) ClubsActivity5 {
+	typ := ClubsActivity5TypeBoolean
+
+	return ClubsActivity5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ClubsActivity5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsActivity5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var clubsActivity1 ClubsActivity1 = ClubsActivity1{}
+	if err := utils.UnmarshalJSON(data, &clubsActivity1, "", true, nil); err == nil {
+		u.ClubsActivity1 = &clubsActivity1
+		u.Type = ClubsActivity5TypeClubsActivity1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsActivity5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsActivity5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsActivity5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsActivity5", string(data))
+}
+
+func (u ClubsActivity5) MarshalJSON() ([]byte, error) {
+	if u.ClubsActivity1 != nil {
+		return utils.MarshalJSON(u.ClubsActivity1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsActivity5: all fields are null")
+}
+
+type ClubsActivityMappedType string
+
+const (
+	ClubsActivityMappedTypeMapOfAny              ClubsActivityMappedType = "mapOfAny"
+	ClubsActivityMappedTypeStr                   ClubsActivityMappedType = "str"
+	ClubsActivityMappedTypeNumber                ClubsActivityMappedType = "number"
+	ClubsActivityMappedTypeBoolean               ClubsActivityMappedType = "boolean"
+	ClubsActivityMappedTypeArrayOfClubsActivity5 ClubsActivityMappedType = "arrayOfClubsActivity5"
+)
+
+// ClubsActivityMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ClubsActivityMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfClubsActivity5 []ClubsActivity5 `queryParam:"inline" union:"member"`
+
+	Type ClubsActivityMappedType
+}
+
+func CreateClubsActivityMappedMapOfAny(mapOfAny map[string]any) ClubsActivityMapped {
+	typ := ClubsActivityMappedTypeMapOfAny
+
+	return ClubsActivityMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateClubsActivityMappedStr(str string) ClubsActivityMapped {
+	typ := ClubsActivityMappedTypeStr
+
+	return ClubsActivityMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsActivityMappedNumber(number float64) ClubsActivityMapped {
+	typ := ClubsActivityMappedTypeNumber
+
+	return ClubsActivityMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsActivityMappedBoolean(boolean bool) ClubsActivityMapped {
+	typ := ClubsActivityMappedTypeBoolean
+
+	return ClubsActivityMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateClubsActivityMappedArrayOfClubsActivity5(arrayOfClubsActivity5 []ClubsActivity5) ClubsActivityMapped {
+	typ := ClubsActivityMappedTypeArrayOfClubsActivity5
+
+	return ClubsActivityMapped{
+		ArrayOfClubsActivity5: arrayOfClubsActivity5,
+		Type:                  typ,
+	}
+}
+
+func (u *ClubsActivityMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsActivityMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ClubsActivityMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsActivityMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsActivityMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsActivityMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfClubsActivity5 []ClubsActivity5 = []ClubsActivity5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfClubsActivity5, "", true, nil); err == nil {
+		u.ArrayOfClubsActivity5 = arrayOfClubsActivity5
+		u.Type = ClubsActivityMappedTypeArrayOfClubsActivity5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsActivityMapped", string(data))
+}
+
+func (u ClubsActivityMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfClubsActivity5 != nil {
+		return utils.MarshalJSON(u.ArrayOfClubsActivity5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsActivityMapped: all fields are null")
+}
 
 // ClubsActivityType - The activity type
 type ClubsActivityType string
@@ -104,6 +374,8 @@ type ClubsActivity struct {
 	MapPolyline *string `json:"map_polyline,omitempty"`
 	// The summary polyline of the activity's map
 	MapSummaryPolyline *string `json:"map_summary_polyline,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ClubsActivityMapped `json:"mapped,omitempty"`
 	// The activity's max heart rate, in beats per minute
 	MaxHeartrate *float64 `json:"max_heartrate,omitempty"`
 	// The activity's max speed, in meters per second
@@ -337,6 +609,13 @@ func (c *ClubsActivity) GetMapSummaryPolyline() *string {
 		return nil
 	}
 	return c.MapSummaryPolyline
+}
+
+func (c *ClubsActivity) GetMapped() *ClubsActivityMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ClubsActivity) GetMaxHeartrate() *float64 {

@@ -21,6 +21,7 @@ const (
 	PatchGenaiAgentQueryParamFieldsModelID      PatchGenaiAgentQueryParamFields = "model_id"
 	PatchGenaiAgentQueryParamFieldsIsActive     PatchGenaiAgentQueryParamFields = "is_active"
 	PatchGenaiAgentQueryParamFieldsRaw          PatchGenaiAgentQueryParamFields = "raw"
+	PatchGenaiAgentQueryParamFieldsMapped       PatchGenaiAgentQueryParamFields = "mapped"
 )
 
 func (e PatchGenaiAgentQueryParamFields) ToPointer() *PatchGenaiAgentQueryParamFields {
@@ -39,6 +40,7 @@ func PatchGenaiAgentQueryParamFieldsValues() []PatchGenaiAgentQueryParamFields {
 		PatchGenaiAgentQueryParamFieldsModelID,
 		PatchGenaiAgentQueryParamFieldsIsActive,
 		PatchGenaiAgentQueryParamFieldsRaw,
+		PatchGenaiAgentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchGenaiAgentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *PatchGenaiAgentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "is_active":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchGenaiAgentQueryParamFields(v)
 		return nil
 	default:

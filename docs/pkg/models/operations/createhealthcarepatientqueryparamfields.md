@@ -38,4 +38,5 @@ value := operations.CreateHealthcarePatientQueryParamFieldsID
 | `CreateHealthcarePatientQueryParamFieldsContacts`         | contacts                                                  |
 | `CreateHealthcarePatientQueryParamFieldsMetadata`         | metadata                                                  |
 | `CreateHealthcarePatientQueryParamFieldsRaw`              | raw                                                       |
+| `CreateHealthcarePatientQueryParamFieldsMapped`           | mapped                                                    |
 | `CreateHealthcarePatientQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                                      |

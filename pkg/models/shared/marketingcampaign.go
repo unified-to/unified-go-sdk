@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type MarketingCampaign1 struct {
+}
+
+func (m MarketingCampaign1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MarketingCampaign1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-marketingcampaign1
+// #endregion class-body-marketingcampaign1
+
+type MarketingCampaign5Type string
+
+const (
+	MarketingCampaign5TypeMarketingCampaign1 MarketingCampaign5Type = "MarketingCampaign_1"
+	MarketingCampaign5TypeStr                MarketingCampaign5Type = "str"
+	MarketingCampaign5TypeNumber             MarketingCampaign5Type = "number"
+	MarketingCampaign5TypeBoolean            MarketingCampaign5Type = "boolean"
+)
+
+type MarketingCampaign5 struct {
+	MarketingCampaign1 *MarketingCampaign1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type MarketingCampaign5Type
+}
+
+func CreateMarketingCampaign5MarketingCampaign1(marketingCampaign1 MarketingCampaign1) MarketingCampaign5 {
+	typ := MarketingCampaign5TypeMarketingCampaign1
+
+	return MarketingCampaign5{
+		MarketingCampaign1: &marketingCampaign1,
+		Type:               typ,
+	}
+}
+
+func CreateMarketingCampaign5Str(str string) MarketingCampaign5 {
+	typ := MarketingCampaign5TypeStr
+
+	return MarketingCampaign5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMarketingCampaign5Number(number float64) MarketingCampaign5 {
+	typ := MarketingCampaign5TypeNumber
+
+	return MarketingCampaign5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMarketingCampaign5Boolean(boolean bool) MarketingCampaign5 {
+	typ := MarketingCampaign5TypeBoolean
+
+	return MarketingCampaign5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *MarketingCampaign5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MarketingCampaign5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var marketingCampaign1 MarketingCampaign1 = MarketingCampaign1{}
+	if err := utils.UnmarshalJSON(data, &marketingCampaign1, "", true, nil); err == nil {
+		u.MarketingCampaign1 = &marketingCampaign1
+		u.Type = MarketingCampaign5TypeMarketingCampaign1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MarketingCampaign5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MarketingCampaign5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MarketingCampaign5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MarketingCampaign5", string(data))
+}
+
+func (u MarketingCampaign5) MarshalJSON() ([]byte, error) {
+	if u.MarketingCampaign1 != nil {
+		return utils.MarshalJSON(u.MarketingCampaign1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MarketingCampaign5: all fields are null")
+}
+
+type MarketingCampaignMappedType string
+
+const (
+	MarketingCampaignMappedTypeMapOfAny                  MarketingCampaignMappedType = "mapOfAny"
+	MarketingCampaignMappedTypeStr                       MarketingCampaignMappedType = "str"
+	MarketingCampaignMappedTypeNumber                    MarketingCampaignMappedType = "number"
+	MarketingCampaignMappedTypeBoolean                   MarketingCampaignMappedType = "boolean"
+	MarketingCampaignMappedTypeArrayOfMarketingCampaign5 MarketingCampaignMappedType = "arrayOfMarketingCampaign5"
+)
+
+// MarketingCampaignMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type MarketingCampaignMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfMarketingCampaign5 []MarketingCampaign5 `queryParam:"inline" union:"member"`
+
+	Type MarketingCampaignMappedType
+}
+
+func CreateMarketingCampaignMappedMapOfAny(mapOfAny map[string]any) MarketingCampaignMapped {
+	typ := MarketingCampaignMappedTypeMapOfAny
+
+	return MarketingCampaignMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateMarketingCampaignMappedStr(str string) MarketingCampaignMapped {
+	typ := MarketingCampaignMappedTypeStr
+
+	return MarketingCampaignMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMarketingCampaignMappedNumber(number float64) MarketingCampaignMapped {
+	typ := MarketingCampaignMappedTypeNumber
+
+	return MarketingCampaignMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMarketingCampaignMappedBoolean(boolean bool) MarketingCampaignMapped {
+	typ := MarketingCampaignMappedTypeBoolean
+
+	return MarketingCampaignMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateMarketingCampaignMappedArrayOfMarketingCampaign5(arrayOfMarketingCampaign5 []MarketingCampaign5) MarketingCampaignMapped {
+	typ := MarketingCampaignMappedTypeArrayOfMarketingCampaign5
+
+	return MarketingCampaignMapped{
+		ArrayOfMarketingCampaign5: arrayOfMarketingCampaign5,
+		Type:                      typ,
+	}
+}
+
+func (u *MarketingCampaignMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MarketingCampaignMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = MarketingCampaignMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MarketingCampaignMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MarketingCampaignMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MarketingCampaignMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfMarketingCampaign5 []MarketingCampaign5 = []MarketingCampaign5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfMarketingCampaign5, "", true, nil); err == nil {
+		u.ArrayOfMarketingCampaign5 = arrayOfMarketingCampaign5
+		u.Type = MarketingCampaignMappedTypeArrayOfMarketingCampaign5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MarketingCampaignMapped", string(data))
+}
+
+func (u MarketingCampaignMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfMarketingCampaign5 != nil {
+		return utils.MarshalJSON(u.ArrayOfMarketingCampaign5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MarketingCampaignMapped: all fields are null")
+}
 
 // MarketingCampaignStatus - Campaign status
 type MarketingCampaignStatus string
@@ -60,8 +330,10 @@ type MarketingCampaign struct {
 	// Unique identifier for the campaign
 	ID *string `json:"id,omitempty"`
 	// Associated listaudience IDs
-	ListIds  []string            `json:"list_ids,omitempty"`
-	Metadata []MarketingMetadata `json:"metadata,omitempty"`
+	ListIds []string `json:"list_ids,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *MarketingCampaignMapped `json:"mapped,omitempty"`
+	Metadata []MarketingMetadata      `json:"metadata,omitempty"`
 	// Campaign nametitle
 	Name *string `json:"name,omitempty"`
 	// Email preview text
@@ -126,6 +398,13 @@ func (m *MarketingCampaign) GetListIds() []string {
 		return nil
 	}
 	return m.ListIds
+}
+
+func (m *MarketingCampaign) GetMapped() *MarketingCampaignMapped {
+	if m == nil {
+		return nil
+	}
+	return m.Mapped
 }
 
 func (m *MarketingCampaign) GetMetadata() []MarketingMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HrisDevice1 struct {
+}
+
+func (h HrisDevice1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisDevice1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisdevice1
+// #endregion class-body-hrisdevice1
+
+type HrisDevice5Type string
+
+const (
+	HrisDevice5TypeHrisDevice1 HrisDevice5Type = "HrisDevice_1"
+	HrisDevice5TypeStr         HrisDevice5Type = "str"
+	HrisDevice5TypeNumber      HrisDevice5Type = "number"
+	HrisDevice5TypeBoolean     HrisDevice5Type = "boolean"
+)
+
+type HrisDevice5 struct {
+	HrisDevice1 *HrisDevice1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type HrisDevice5Type
+}
+
+func CreateHrisDevice5HrisDevice1(hrisDevice1 HrisDevice1) HrisDevice5 {
+	typ := HrisDevice5TypeHrisDevice1
+
+	return HrisDevice5{
+		HrisDevice1: &hrisDevice1,
+		Type:        typ,
+	}
+}
+
+func CreateHrisDevice5Str(str string) HrisDevice5 {
+	typ := HrisDevice5TypeStr
+
+	return HrisDevice5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisDevice5Number(number float64) HrisDevice5 {
+	typ := HrisDevice5TypeNumber
+
+	return HrisDevice5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisDevice5Boolean(boolean bool) HrisDevice5 {
+	typ := HrisDevice5TypeBoolean
+
+	return HrisDevice5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisDevice5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisDevice5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisDevice1 HrisDevice1 = HrisDevice1{}
+	if err := utils.UnmarshalJSON(data, &hrisDevice1, "", true, nil); err == nil {
+		u.HrisDevice1 = &hrisDevice1
+		u.Type = HrisDevice5TypeHrisDevice1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisDevice5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisDevice5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisDevice5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisDevice5", string(data))
+}
+
+func (u HrisDevice5) MarshalJSON() ([]byte, error) {
+	if u.HrisDevice1 != nil {
+		return utils.MarshalJSON(u.HrisDevice1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisDevice5: all fields are null")
+}
+
+type HrisDeviceMappedType string
+
+const (
+	HrisDeviceMappedTypeMapOfAny           HrisDeviceMappedType = "mapOfAny"
+	HrisDeviceMappedTypeStr                HrisDeviceMappedType = "str"
+	HrisDeviceMappedTypeNumber             HrisDeviceMappedType = "number"
+	HrisDeviceMappedTypeBoolean            HrisDeviceMappedType = "boolean"
+	HrisDeviceMappedTypeArrayOfHrisDevice5 HrisDeviceMappedType = "arrayOfHrisDevice5"
+)
+
+// HrisDeviceMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisDeviceMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfHrisDevice5 []HrisDevice5  `queryParam:"inline" union:"member"`
+
+	Type HrisDeviceMappedType
+}
+
+func CreateHrisDeviceMappedMapOfAny(mapOfAny map[string]any) HrisDeviceMapped {
+	typ := HrisDeviceMappedTypeMapOfAny
+
+	return HrisDeviceMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisDeviceMappedStr(str string) HrisDeviceMapped {
+	typ := HrisDeviceMappedTypeStr
+
+	return HrisDeviceMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisDeviceMappedNumber(number float64) HrisDeviceMapped {
+	typ := HrisDeviceMappedTypeNumber
+
+	return HrisDeviceMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisDeviceMappedBoolean(boolean bool) HrisDeviceMapped {
+	typ := HrisDeviceMappedTypeBoolean
+
+	return HrisDeviceMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisDeviceMappedArrayOfHrisDevice5(arrayOfHrisDevice5 []HrisDevice5) HrisDeviceMapped {
+	typ := HrisDeviceMappedTypeArrayOfHrisDevice5
+
+	return HrisDeviceMapped{
+		ArrayOfHrisDevice5: arrayOfHrisDevice5,
+		Type:               typ,
+	}
+}
+
+func (u *HrisDeviceMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisDeviceMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisDeviceMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisDeviceMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisDeviceMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisDeviceMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisDevice5 []HrisDevice5 = []HrisDevice5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisDevice5, "", true, nil); err == nil {
+		u.ArrayOfHrisDevice5 = arrayOfHrisDevice5
+		u.Type = HrisDeviceMappedTypeArrayOfHrisDevice5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisDeviceMapped", string(data))
+}
+
+func (u HrisDeviceMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisDevice5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisDevice5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisDeviceMapped: all fields are null")
+}
 
 type HrisDevice struct {
 	AdminUserIds []string `json:"admin_user_ids,omitempty"`
@@ -22,8 +292,10 @@ type HrisDevice struct {
 	// pointer to HR Location object (reference to HrisLocation)
 	LocationID *string `json:"location_id,omitempty"`
 	// device manufacturer
-	Manufacturer *string        `json:"manufacturer,omitempty"`
-	Metadata     []HrisMetadata `json:"metadata,omitempty"`
+	Manufacturer *string `json:"manufacturer,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisDeviceMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata    `json:"metadata,omitempty"`
 	// device model
 	Model *string `json:"model,omitempty"`
 	Name  *string `json:"name,omitempty"`
@@ -132,6 +404,13 @@ func (h *HrisDevice) GetManufacturer() *string {
 		return nil
 	}
 	return h.Manufacturer
+}
+
+func (h *HrisDevice) GetMapped() *HrisDeviceMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisDevice) GetMetadata() []HrisMetadata {

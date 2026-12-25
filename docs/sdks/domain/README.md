@@ -40,12 +40,12 @@ func main() {
     res, err := s.Domain.CreateComputeDomain(ctx, operations.CreateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("96b6556e-ee2e-407b-bdb8-61fd7227aa19"),
+            ID: unifiedgosdk.Pointer("4fbca816-bc1d-4632-943d-eeafadbf9e82"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T04:05:18.304Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.223Z"),
         },
         ConnectionID: "<id>",
     })
@@ -53,7 +53,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```
@@ -91,6 +103,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -108,7 +121,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```
@@ -214,12 +239,12 @@ func main() {
     res, err := s.Domain.PatchComputeDomain(ctx, operations.PatchComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("c2e4559d-959d-458a-a57d-106185055c4b"),
+            ID: unifiedgosdk.Pointer("5a86ca40-a5e6-4c92-bec2-fde2d949305d"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T04:05:18.307Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.225Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -228,7 +253,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```
@@ -335,12 +372,12 @@ func main() {
     res, err := s.Domain.UpdateComputeDomain(ctx, operations.UpdateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("c2e4559d-959d-458a-a57d-106185055c4b"),
+            ID: unifiedgosdk.Pointer("5a86ca40-a5e6-4c92-bec2-fde2d949305d"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T04:05:18.307Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.225Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -349,7 +386,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDomain != nil {
-        // handle response
+        switch res.ComputeDomain.Mapped.Type {
+            case shared.ComputeDomainMappedTypeMapOfAny:
+                // res.ComputeDomain.Mapped.MapOfAny is populated
+            case shared.ComputeDomainMappedTypeStr:
+                // res.ComputeDomain.Mapped.Str is populated
+            case shared.ComputeDomainMappedTypeNumber:
+                // res.ComputeDomain.Mapped.Number is populated
+            case shared.ComputeDomainMappedTypeBoolean:
+                // res.ComputeDomain.Mapped.Boolean is populated
+            case shared.ComputeDomainMappedTypeArrayOfComputeDomain5:
+                // res.ComputeDomain.Mapped.ArrayOfComputeDomain5 is populated
+        }
+
     }
 }
 ```

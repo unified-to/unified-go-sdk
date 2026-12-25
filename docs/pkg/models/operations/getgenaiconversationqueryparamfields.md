@@ -25,3 +25,4 @@ value := operations.GetGenaiConversationQueryParamFieldsID
 | `GetGenaiConversationQueryParamFieldsTokensUsed` | tokens_used                                      |
 | `GetGenaiConversationQueryParamFieldsMetadata`   | metadata                                         |
 | `GetGenaiConversationQueryParamFieldsRaw`        | raw                                              |
+| `GetGenaiConversationQueryParamFieldsMapped`     | mapped                                           |

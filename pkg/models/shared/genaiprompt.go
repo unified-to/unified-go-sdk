@@ -2,11 +2,287 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type GenaiPrompt1 struct {
+}
+
+func (g GenaiPrompt1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiPrompt1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaiprompt1
+// #endregion class-body-genaiprompt1
+
+type GenaiPrompt5Type string
+
+const (
+	GenaiPrompt5TypeGenaiPrompt1 GenaiPrompt5Type = "GenaiPrompt_1"
+	GenaiPrompt5TypeStr          GenaiPrompt5Type = "str"
+	GenaiPrompt5TypeNumber       GenaiPrompt5Type = "number"
+	GenaiPrompt5TypeBoolean      GenaiPrompt5Type = "boolean"
+)
+
+type GenaiPrompt5 struct {
+	GenaiPrompt1 *GenaiPrompt1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type GenaiPrompt5Type
+}
+
+func CreateGenaiPrompt5GenaiPrompt1(genaiPrompt1 GenaiPrompt1) GenaiPrompt5 {
+	typ := GenaiPrompt5TypeGenaiPrompt1
+
+	return GenaiPrompt5{
+		GenaiPrompt1: &genaiPrompt1,
+		Type:         typ,
+	}
+}
+
+func CreateGenaiPrompt5Str(str string) GenaiPrompt5 {
+	typ := GenaiPrompt5TypeStr
+
+	return GenaiPrompt5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiPrompt5Number(number float64) GenaiPrompt5 {
+	typ := GenaiPrompt5TypeNumber
+
+	return GenaiPrompt5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiPrompt5Boolean(boolean bool) GenaiPrompt5 {
+	typ := GenaiPrompt5TypeBoolean
+
+	return GenaiPrompt5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiPrompt5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiPrompt5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiPrompt1 GenaiPrompt1 = GenaiPrompt1{}
+	if err := utils.UnmarshalJSON(data, &genaiPrompt1, "", true, nil); err == nil {
+		u.GenaiPrompt1 = &genaiPrompt1
+		u.Type = GenaiPrompt5TypeGenaiPrompt1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiPrompt5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiPrompt5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiPrompt5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiPrompt5", string(data))
+}
+
+func (u GenaiPrompt5) MarshalJSON() ([]byte, error) {
+	if u.GenaiPrompt1 != nil {
+		return utils.MarshalJSON(u.GenaiPrompt1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiPrompt5: all fields are null")
+}
+
+type GenaiPromptMappedType string
+
+const (
+	GenaiPromptMappedTypeMapOfAny            GenaiPromptMappedType = "mapOfAny"
+	GenaiPromptMappedTypeStr                 GenaiPromptMappedType = "str"
+	GenaiPromptMappedTypeNumber              GenaiPromptMappedType = "number"
+	GenaiPromptMappedTypeBoolean             GenaiPromptMappedType = "boolean"
+	GenaiPromptMappedTypeArrayOfGenaiPrompt5 GenaiPromptMappedType = "arrayOfGenaiPrompt5"
+)
+
+// GenaiPromptMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiPromptMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfGenaiPrompt5 []GenaiPrompt5 `queryParam:"inline" union:"member"`
+
+	Type GenaiPromptMappedType
+}
+
+func CreateGenaiPromptMappedMapOfAny(mapOfAny map[string]any) GenaiPromptMapped {
+	typ := GenaiPromptMappedTypeMapOfAny
+
+	return GenaiPromptMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiPromptMappedStr(str string) GenaiPromptMapped {
+	typ := GenaiPromptMappedTypeStr
+
+	return GenaiPromptMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiPromptMappedNumber(number float64) GenaiPromptMapped {
+	typ := GenaiPromptMappedTypeNumber
+
+	return GenaiPromptMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiPromptMappedBoolean(boolean bool) GenaiPromptMapped {
+	typ := GenaiPromptMappedTypeBoolean
+
+	return GenaiPromptMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiPromptMappedArrayOfGenaiPrompt5(arrayOfGenaiPrompt5 []GenaiPrompt5) GenaiPromptMapped {
+	typ := GenaiPromptMappedTypeArrayOfGenaiPrompt5
+
+	return GenaiPromptMapped{
+		ArrayOfGenaiPrompt5: arrayOfGenaiPrompt5,
+		Type:                typ,
+	}
+}
+
+func (u *GenaiPromptMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiPromptMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiPromptMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiPromptMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiPromptMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiPromptMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiPrompt5 []GenaiPrompt5 = []GenaiPrompt5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiPrompt5, "", true, nil); err == nil {
+		u.ArrayOfGenaiPrompt5 = arrayOfGenaiPrompt5
+		u.Type = GenaiPromptMappedTypeArrayOfGenaiPrompt5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiPromptMapped", string(data))
+}
+
+func (u GenaiPromptMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiPrompt5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiPrompt5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiPromptMapped: all fields are null")
+}
+
 type GenaiPrompt struct {
 	// Ask the LLM API to keep this conversation so that a later prompt can continue it with parent_id (eg. Anthropic message threads, which are kept for about 5 minutes).
 	HasThread *bool `json:"has_thread,omitempty"`
 	// The id of this prompt, returned by the LLM API. Send it as parent_id on the next prompt to continue the conversation.
 	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiPromptMapped `json:"mapped,omitempty"`
 	// a float between 0-1
 	MaxTokens *float64 `json:"max_tokens,omitempty"`
 	// OAuth Bearer token for MCP servers that require authentication.
@@ -41,6 +317,13 @@ func (g *GenaiPrompt) GetID() *string {
 		return nil
 	}
 	return g.ID
+}
+
+func (g *GenaiPrompt) GetMapped() *GenaiPromptMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiPrompt) GetMaxTokens() *float64 {

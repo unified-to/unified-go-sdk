@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ComputeVolume1 struct {
+}
+
+func (c ComputeVolume1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeVolume1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computevolume1
+// #endregion class-body-computevolume1
+
+type ComputeVolume5Type string
+
+const (
+	ComputeVolume5TypeComputeVolume1 ComputeVolume5Type = "ComputeVolume_1"
+	ComputeVolume5TypeStr            ComputeVolume5Type = "str"
+	ComputeVolume5TypeNumber         ComputeVolume5Type = "number"
+	ComputeVolume5TypeBoolean        ComputeVolume5Type = "boolean"
+)
+
+type ComputeVolume5 struct {
+	ComputeVolume1 *ComputeVolume1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type ComputeVolume5Type
+}
+
+func CreateComputeVolume5ComputeVolume1(computeVolume1 ComputeVolume1) ComputeVolume5 {
+	typ := ComputeVolume5TypeComputeVolume1
+
+	return ComputeVolume5{
+		ComputeVolume1: &computeVolume1,
+		Type:           typ,
+	}
+}
+
+func CreateComputeVolume5Str(str string) ComputeVolume5 {
+	typ := ComputeVolume5TypeStr
+
+	return ComputeVolume5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeVolume5Number(number float64) ComputeVolume5 {
+	typ := ComputeVolume5TypeNumber
+
+	return ComputeVolume5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeVolume5Boolean(boolean bool) ComputeVolume5 {
+	typ := ComputeVolume5TypeBoolean
+
+	return ComputeVolume5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeVolume5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeVolume5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeVolume1 ComputeVolume1 = ComputeVolume1{}
+	if err := utils.UnmarshalJSON(data, &computeVolume1, "", true, nil); err == nil {
+		u.ComputeVolume1 = &computeVolume1
+		u.Type = ComputeVolume5TypeComputeVolume1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeVolume5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeVolume5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeVolume5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeVolume5", string(data))
+}
+
+func (u ComputeVolume5) MarshalJSON() ([]byte, error) {
+	if u.ComputeVolume1 != nil {
+		return utils.MarshalJSON(u.ComputeVolume1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeVolume5: all fields are null")
+}
+
+type ComputeVolumeMappedType string
+
+const (
+	ComputeVolumeMappedTypeMapOfAny              ComputeVolumeMappedType = "mapOfAny"
+	ComputeVolumeMappedTypeStr                   ComputeVolumeMappedType = "str"
+	ComputeVolumeMappedTypeNumber                ComputeVolumeMappedType = "number"
+	ComputeVolumeMappedTypeBoolean               ComputeVolumeMappedType = "boolean"
+	ComputeVolumeMappedTypeArrayOfComputeVolume5 ComputeVolumeMappedType = "arrayOfComputeVolume5"
+)
+
+// ComputeVolumeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeVolumeMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfComputeVolume5 []ComputeVolume5 `queryParam:"inline" union:"member"`
+
+	Type ComputeVolumeMappedType
+}
+
+func CreateComputeVolumeMappedMapOfAny(mapOfAny map[string]any) ComputeVolumeMapped {
+	typ := ComputeVolumeMappedTypeMapOfAny
+
+	return ComputeVolumeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeVolumeMappedStr(str string) ComputeVolumeMapped {
+	typ := ComputeVolumeMappedTypeStr
+
+	return ComputeVolumeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeVolumeMappedNumber(number float64) ComputeVolumeMapped {
+	typ := ComputeVolumeMappedTypeNumber
+
+	return ComputeVolumeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeVolumeMappedBoolean(boolean bool) ComputeVolumeMapped {
+	typ := ComputeVolumeMappedTypeBoolean
+
+	return ComputeVolumeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeVolumeMappedArrayOfComputeVolume5(arrayOfComputeVolume5 []ComputeVolume5) ComputeVolumeMapped {
+	typ := ComputeVolumeMappedTypeArrayOfComputeVolume5
+
+	return ComputeVolumeMapped{
+		ArrayOfComputeVolume5: arrayOfComputeVolume5,
+		Type:                  typ,
+	}
+}
+
+func (u *ComputeVolumeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeVolumeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeVolumeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeVolumeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeVolumeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeVolumeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeVolume5 []ComputeVolume5 = []ComputeVolume5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeVolume5, "", true, nil); err == nil {
+		u.ArrayOfComputeVolume5 = arrayOfComputeVolume5
+		u.Type = ComputeVolumeMappedTypeArrayOfComputeVolume5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeVolumeMapped", string(data))
+}
+
+func (u ComputeVolumeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeVolume5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeVolume5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeVolumeMapped: all fields are null")
+}
 
 // ComputeVolumeStatus - Normalized volume status
 type ComputeVolumeStatus string
@@ -92,6 +362,8 @@ type ComputeVolume struct {
 	ID *string `json:"id,omitempty"`
 	// Instances the volume is mounted on
 	InstanceIds []string `json:"instance_ids,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ComputeVolumeMapped `json:"mapped,omitempty"`
 	// Vendor labels, tags and metadata
 	Metadata []ComputeMetadata `json:"metadata,omitempty"`
 	// Display name of the volume
@@ -149,6 +421,13 @@ func (c *ComputeVolume) GetInstanceIds() []string {
 		return nil
 	}
 	return c.InstanceIds
+}
+
+func (c *ComputeVolume) GetMapped() *ComputeVolumeMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeVolume) GetMetadata() []ComputeMetadata {

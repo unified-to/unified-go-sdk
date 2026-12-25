@@ -34,6 +34,7 @@ const (
 	PatchLmsCourseQueryParamFieldsTimeEstimateMinutes PatchLmsCourseQueryParamFields = "time_estimate_minutes"
 	PatchLmsCourseQueryParamFieldsMetadata            PatchLmsCourseQueryParamFields = "metadata"
 	PatchLmsCourseQueryParamFieldsRaw                 PatchLmsCourseQueryParamFields = "raw"
+	PatchLmsCourseQueryParamFieldsMapped              PatchLmsCourseQueryParamFields = "mapped"
 )
 
 func (e PatchLmsCourseQueryParamFields) ToPointer() *PatchLmsCourseQueryParamFields {
@@ -65,6 +66,7 @@ func PatchLmsCourseQueryParamFieldsValues() []PatchLmsCourseQueryParamFields {
 		PatchLmsCourseQueryParamFieldsTimeEstimateMinutes,
 		PatchLmsCourseQueryParamFieldsMetadata,
 		PatchLmsCourseQueryParamFieldsRaw,
+		PatchLmsCourseQueryParamFieldsMapped,
 	}
 }
 func (e *PatchLmsCourseQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *PatchLmsCourseQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchLmsCourseQueryParamFields(v)
 		return nil
 	default:

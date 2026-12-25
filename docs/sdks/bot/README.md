@@ -44,7 +44,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarBot != nil {
-        // handle response
+        switch res.CalendarBot.Mapped.Type {
+            case shared.CalendarBotMappedTypeMapOfAny:
+                // res.CalendarBot.Mapped.MapOfAny is populated
+            case shared.CalendarBotMappedTypeStr:
+                // res.CalendarBot.Mapped.Str is populated
+            case shared.CalendarBotMappedTypeNumber:
+                // res.CalendarBot.Mapped.Number is populated
+            case shared.CalendarBotMappedTypeBoolean:
+                // res.CalendarBot.Mapped.Boolean is populated
+            case shared.CalendarBotMappedTypeArrayOfCalendarBot5:
+                // res.CalendarBot.Mapped.ArrayOfCalendarBot5 is populated
+        }
+
     }
 }
 ```
@@ -82,6 +94,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -99,7 +112,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarBot != nil {
-        // handle response
+        switch res.CalendarBot.Mapped.Type {
+            case shared.CalendarBotMappedTypeMapOfAny:
+                // res.CalendarBot.Mapped.MapOfAny is populated
+            case shared.CalendarBotMappedTypeStr:
+                // res.CalendarBot.Mapped.Str is populated
+            case shared.CalendarBotMappedTypeNumber:
+                // res.CalendarBot.Mapped.Number is populated
+            case shared.CalendarBotMappedTypeBoolean:
+                // res.CalendarBot.Mapped.Boolean is populated
+            case shared.CalendarBotMappedTypeArrayOfCalendarBot5:
+                // res.CalendarBot.Mapped.ArrayOfCalendarBot5 is populated
+        }
+
     }
 }
 ```
@@ -210,7 +235,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarBot != nil {
-        // handle response
+        switch res.CalendarBot.Mapped.Type {
+            case shared.CalendarBotMappedTypeMapOfAny:
+                // res.CalendarBot.Mapped.MapOfAny is populated
+            case shared.CalendarBotMappedTypeStr:
+                // res.CalendarBot.Mapped.Str is populated
+            case shared.CalendarBotMappedTypeNumber:
+                // res.CalendarBot.Mapped.Number is populated
+            case shared.CalendarBotMappedTypeBoolean:
+                // res.CalendarBot.Mapped.Boolean is populated
+            case shared.CalendarBotMappedTypeArrayOfCalendarBot5:
+                // res.CalendarBot.Mapped.ArrayOfCalendarBot5 is populated
+        }
+
     }
 }
 ```
@@ -322,7 +359,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarBot != nil {
-        // handle response
+        switch res.CalendarBot.Mapped.Type {
+            case shared.CalendarBotMappedTypeMapOfAny:
+                // res.CalendarBot.Mapped.MapOfAny is populated
+            case shared.CalendarBotMappedTypeStr:
+                // res.CalendarBot.Mapped.Str is populated
+            case shared.CalendarBotMappedTypeNumber:
+                // res.CalendarBot.Mapped.Number is populated
+            case shared.CalendarBotMappedTypeBoolean:
+                // res.CalendarBot.Mapped.Boolean is populated
+            case shared.CalendarBotMappedTypeArrayOfCalendarBot5:
+                // res.CalendarBot.Mapped.ArrayOfCalendarBot5 is populated
+        }
+
     }
 }
 ```

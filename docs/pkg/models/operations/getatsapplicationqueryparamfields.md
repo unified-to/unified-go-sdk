@@ -34,3 +34,4 @@ value := operations.GetAtsApplicationQueryParamFieldsID
 | `GetAtsApplicationQueryParamFieldsOriginalSubstatus` | original_substatus                                   |
 | `GetAtsApplicationQueryParamFieldsSummary`           | summary                                              |
 | `GetAtsApplicationQueryParamFieldsRaw`               | raw                                                  |
+| `GetAtsApplicationQueryParamFieldsMapped`            | mapped                                               |

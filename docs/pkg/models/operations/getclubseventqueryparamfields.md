@@ -41,3 +41,4 @@ value := operations.GetClubsEventQueryParamFieldsID
 | `GetClubsEventQueryParamFieldsURL`             | url                                            |
 | `GetClubsEventQueryParamFieldsMetadata`        | metadata                                       |
 | `GetClubsEventQueryParamFieldsRaw`             | raw                                            |
+| `GetClubsEventQueryParamFieldsMapped`          | mapped                                         |

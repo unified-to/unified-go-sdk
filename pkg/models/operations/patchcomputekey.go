@@ -27,6 +27,7 @@ const (
 	PatchComputeKeyQueryParamFieldsExpiresAt   PatchComputeKeyQueryParamFields = "expires_at"
 	PatchComputeKeyQueryParamFieldsMetadata    PatchComputeKeyQueryParamFields = "metadata"
 	PatchComputeKeyQueryParamFieldsRaw         PatchComputeKeyQueryParamFields = "raw"
+	PatchComputeKeyQueryParamFieldsMapped      PatchComputeKeyQueryParamFields = "mapped"
 )
 
 func (e PatchComputeKeyQueryParamFields) ToPointer() *PatchComputeKeyQueryParamFields {
@@ -51,6 +52,7 @@ func PatchComputeKeyQueryParamFieldsValues() []PatchComputeKeyQueryParamFields {
 		PatchComputeKeyQueryParamFieldsExpiresAt,
 		PatchComputeKeyQueryParamFieldsMetadata,
 		PatchComputeKeyQueryParamFieldsRaw,
+		PatchComputeKeyQueryParamFieldsMapped,
 	}
 }
 func (e *PatchComputeKeyQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *PatchComputeKeyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchComputeKeyQueryParamFields(v)
 		return nil
 	default:

@@ -24,3 +24,4 @@ value := operations.UpdateDatastoreRecordQueryParamFieldsID
 | `UpdateDatastoreRecordQueryParamFieldsRowNumber`  | row_number                                        |
 | `UpdateDatastoreRecordQueryParamFieldsMetadata`   | metadata                                          |
 | `UpdateDatastoreRecordQueryParamFieldsRaw`        | raw                                               |
+| `UpdateDatastoreRecordQueryParamFieldsMapped`     | mapped                                            |

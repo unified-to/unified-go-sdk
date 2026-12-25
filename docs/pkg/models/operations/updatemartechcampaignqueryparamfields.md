@@ -30,3 +30,4 @@ value := operations.UpdateMartechCampaignQueryParamFieldsID
 | `UpdateMartechCampaignQueryParamFieldsSendAt`       | send_at                                             |
 | `UpdateMartechCampaignQueryParamFieldsMetadata`     | metadata                                            |
 | `UpdateMartechCampaignQueryParamFieldsRaw`          | raw                                                 |
+| `UpdateMartechCampaignQueryParamFieldsMapped`       | mapped                                              |

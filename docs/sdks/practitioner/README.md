@@ -79,6 +79,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -96,7 +97,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcarePractitioner != nil {
-        // handle response
+        switch res.HealthcarePractitioner.Mapped.Type {
+            case shared.HealthcarePractitionerMappedTypeMapOfAny:
+                // res.HealthcarePractitioner.Mapped.MapOfAny is populated
+            case shared.HealthcarePractitionerMappedTypeStr:
+                // res.HealthcarePractitioner.Mapped.Str is populated
+            case shared.HealthcarePractitionerMappedTypeNumber:
+                // res.HealthcarePractitioner.Mapped.Number is populated
+            case shared.HealthcarePractitionerMappedTypeBoolean:
+                // res.HealthcarePractitioner.Mapped.Boolean is populated
+            case shared.HealthcarePractitionerMappedTypeArrayOfHealthcarePractitioner5:
+                // res.HealthcarePractitioner.Mapped.ArrayOfHealthcarePractitioner5 is populated
+        }
+
     }
 }
 ```

@@ -34,3 +34,4 @@ value := operations.GetPerformanceReviewQueryParamFieldsID
 | `GetPerformanceReviewQueryParamFieldsCompletedAt`        | completed_at                                             |
 | `GetPerformanceReviewQueryParamFieldsMetadata`           | metadata                                                 |
 | `GetPerformanceReviewQueryParamFieldsRaw`                | raw                                                      |
+| `GetPerformanceReviewQueryParamFieldsMapped`             | mapped                                                   |

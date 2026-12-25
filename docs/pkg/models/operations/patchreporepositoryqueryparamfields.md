@@ -26,3 +26,4 @@ value := operations.PatchRepoRepositoryQueryParamFieldsID
 | `PatchRepoRepositoryQueryParamFieldsOrgID`       | org_id                                           |
 | `PatchRepoRepositoryQueryParamFieldsMetadata`    | metadata                                         |
 | `PatchRepoRepositoryQueryParamFieldsRaw`         | raw                                              |
+| `PatchRepoRepositoryQueryParamFieldsMapped`      | mapped                                           |

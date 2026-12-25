@@ -33,6 +33,7 @@ const (
 	PatchHrisDeviceQueryParamFieldsIsMissing          PatchHrisDeviceQueryParamFields = "is_missing"
 	PatchHrisDeviceQueryParamFieldsMetadata           PatchHrisDeviceQueryParamFields = "metadata"
 	PatchHrisDeviceQueryParamFieldsRaw                PatchHrisDeviceQueryParamFields = "raw"
+	PatchHrisDeviceQueryParamFieldsMapped             PatchHrisDeviceQueryParamFields = "mapped"
 )
 
 func (e PatchHrisDeviceQueryParamFields) ToPointer() *PatchHrisDeviceQueryParamFields {
@@ -63,6 +64,7 @@ func PatchHrisDeviceQueryParamFieldsValues() []PatchHrisDeviceQueryParamFields {
 		PatchHrisDeviceQueryParamFieldsIsMissing,
 		PatchHrisDeviceQueryParamFieldsMetadata,
 		PatchHrisDeviceQueryParamFieldsRaw,
+		PatchHrisDeviceQueryParamFieldsMapped,
 	}
 }
 func (e *PatchHrisDeviceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -112,6 +114,8 @@ func (e *PatchHrisDeviceQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchHrisDeviceQueryParamFields(v)
 		return nil
 	default:

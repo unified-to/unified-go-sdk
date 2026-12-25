@@ -34,6 +34,7 @@ const (
 	ListPaymentSubscriptionsQueryParamFieldsLineitems            ListPaymentSubscriptionsQueryParamFields = "lineitems"
 	ListPaymentSubscriptionsQueryParamFieldsMetadata             ListPaymentSubscriptionsQueryParamFields = "metadata"
 	ListPaymentSubscriptionsQueryParamFieldsRaw                  ListPaymentSubscriptionsQueryParamFields = "raw"
+	ListPaymentSubscriptionsQueryParamFieldsMapped               ListPaymentSubscriptionsQueryParamFields = "mapped"
 )
 
 func (e ListPaymentSubscriptionsQueryParamFields) ToPointer() *ListPaymentSubscriptionsQueryParamFields {
@@ -65,6 +66,7 @@ func ListPaymentSubscriptionsQueryParamFieldsValues() []ListPaymentSubscriptions
 		ListPaymentSubscriptionsQueryParamFieldsLineitems,
 		ListPaymentSubscriptionsQueryParamFieldsMetadata,
 		ListPaymentSubscriptionsQueryParamFieldsRaw,
+		ListPaymentSubscriptionsQueryParamFieldsMapped,
 	}
 }
 func (e *ListPaymentSubscriptionsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *ListPaymentSubscriptionsQueryParamFields) UnmarshalJSON(data []byte) er
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListPaymentSubscriptionsQueryParamFields(v)
 		return nil
 	default:

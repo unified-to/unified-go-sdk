@@ -32,3 +32,4 @@ value := operations.PatchHrisJobQueryParamFieldsID
 | `PatchHrisJobQueryParamFieldsMetadata`       | metadata                                     |
 | `PatchHrisJobQueryParamFieldsJobLevel`       | job_level                                    |
 | `PatchHrisJobQueryParamFieldsRaw`            | raw                                          |
+| `PatchHrisJobQueryParamFieldsMapped`         | mapped                                       |

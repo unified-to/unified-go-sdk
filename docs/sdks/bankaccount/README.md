@@ -47,7 +47,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("9648d8ba-452b-45a4-88c6-6bcdb3dc5bb8"),
+            ID: unifiedgosdk.Pointer("b7afa271-731d-449f-abef-c9a4913cde48"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -55,7 +55,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-22T04:14:21.211Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-22T22:54:25.329Z"),
         },
         ConnectionID: "<id>",
     })
@@ -63,7 +63,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBankaccount != nil {
-        // handle response
+        switch res.HrisBankaccount.Mapped.Type {
+            case shared.HrisBankaccountMappedTypeMapOfAny:
+                // res.HrisBankaccount.Mapped.MapOfAny is populated
+            case shared.HrisBankaccountMappedTypeStr:
+                // res.HrisBankaccount.Mapped.Str is populated
+            case shared.HrisBankaccountMappedTypeNumber:
+                // res.HrisBankaccount.Mapped.Number is populated
+            case shared.HrisBankaccountMappedTypeBoolean:
+                // res.HrisBankaccount.Mapped.Boolean is populated
+            case shared.HrisBankaccountMappedTypeArrayOfHrisBankaccount5:
+                // res.HrisBankaccount.Mapped.ArrayOfHrisBankaccount5 is populated
+        }
+
     }
 }
 ```
@@ -101,6 +113,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -118,7 +131,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBankaccount != nil {
-        // handle response
+        switch res.HrisBankaccount.Mapped.Type {
+            case shared.HrisBankaccountMappedTypeMapOfAny:
+                // res.HrisBankaccount.Mapped.MapOfAny is populated
+            case shared.HrisBankaccountMappedTypeStr:
+                // res.HrisBankaccount.Mapped.Str is populated
+            case shared.HrisBankaccountMappedTypeNumber:
+                // res.HrisBankaccount.Mapped.Number is populated
+            case shared.HrisBankaccountMappedTypeBoolean:
+                // res.HrisBankaccount.Mapped.Boolean is populated
+            case shared.HrisBankaccountMappedTypeArrayOfHrisBankaccount5:
+                // res.HrisBankaccount.Mapped.ArrayOfHrisBankaccount5 is populated
+        }
+
     }
 }
 ```
@@ -231,7 +256,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("894c232a-40ad-40c1-8544-1fe5f5a15575"),
+            ID: unifiedgosdk.Pointer("f5ba604f-4a0b-493f-b935-42a8274811ee"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -239,7 +264,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-22T04:14:21.214Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-22T22:54:25.333Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -248,7 +273,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBankaccount != nil {
-        // handle response
+        switch res.HrisBankaccount.Mapped.Type {
+            case shared.HrisBankaccountMappedTypeMapOfAny:
+                // res.HrisBankaccount.Mapped.MapOfAny is populated
+            case shared.HrisBankaccountMappedTypeStr:
+                // res.HrisBankaccount.Mapped.Str is populated
+            case shared.HrisBankaccountMappedTypeNumber:
+                // res.HrisBankaccount.Mapped.Number is populated
+            case shared.HrisBankaccountMappedTypeBoolean:
+                // res.HrisBankaccount.Mapped.Boolean is populated
+            case shared.HrisBankaccountMappedTypeArrayOfHrisBankaccount5:
+                // res.HrisBankaccount.Mapped.ArrayOfHrisBankaccount5 is populated
+        }
+
     }
 }
 ```
@@ -362,7 +399,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-11-16T16:43:45.976Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             HolderName: unifiedgosdk.Pointer("Rafaela Romaguera"),
-            ID: unifiedgosdk.Pointer("894c232a-40ad-40c1-8544-1fe5f5a15575"),
+            ID: unifiedgosdk.Pointer("f5ba604f-4a0b-493f-b935-42a8274811ee"),
             IsPrimary: unifiedgosdk.Pointer(true),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Rafaela Romaguera - Checking"),
@@ -370,7 +407,7 @@ func main() {
             RoutingNumber: unifiedgosdk.Pointer("021172195"),
             SplitAmount: unifiedgosdk.Pointer[float64](98.0),
             SplitType: shared.SplitTypePercentage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-22T04:14:21.214Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-22T22:54:25.333Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -379,7 +416,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBankaccount != nil {
-        // handle response
+        switch res.HrisBankaccount.Mapped.Type {
+            case shared.HrisBankaccountMappedTypeMapOfAny:
+                // res.HrisBankaccount.Mapped.MapOfAny is populated
+            case shared.HrisBankaccountMappedTypeStr:
+                // res.HrisBankaccount.Mapped.Str is populated
+            case shared.HrisBankaccountMappedTypeNumber:
+                // res.HrisBankaccount.Mapped.Number is populated
+            case shared.HrisBankaccountMappedTypeBoolean:
+                // res.HrisBankaccount.Mapped.Boolean is populated
+            case shared.HrisBankaccountMappedTypeArrayOfHrisBankaccount5:
+                // res.HrisBankaccount.Mapped.ArrayOfHrisBankaccount5 is populated
+        }
+
     }
 }
 ```

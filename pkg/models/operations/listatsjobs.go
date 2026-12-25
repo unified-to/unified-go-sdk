@@ -43,6 +43,7 @@ const (
 	ListAtsJobsQueryParamFieldsSummary                ListAtsJobsQueryParamFields = "summary"
 	ListAtsJobsQueryParamFieldsFees                   ListAtsJobsQueryParamFields = "fees"
 	ListAtsJobsQueryParamFieldsRaw                    ListAtsJobsQueryParamFields = "raw"
+	ListAtsJobsQueryParamFieldsMapped                 ListAtsJobsQueryParamFields = "mapped"
 )
 
 func (e ListAtsJobsQueryParamFields) ToPointer() *ListAtsJobsQueryParamFields {
@@ -83,6 +84,7 @@ func ListAtsJobsQueryParamFieldsValues() []ListAtsJobsQueryParamFields {
 		ListAtsJobsQueryParamFieldsSummary,
 		ListAtsJobsQueryParamFieldsFees,
 		ListAtsJobsQueryParamFieldsRaw,
+		ListAtsJobsQueryParamFieldsMapped,
 	}
 }
 func (e *ListAtsJobsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -152,6 +154,8 @@ func (e *ListAtsJobsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "fees":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListAtsJobsQueryParamFields(v)
 		return nil
 	default:

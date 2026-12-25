@@ -3,21 +3,293 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type CrmPipeline1 struct {
+}
+
+func (c CrmPipeline1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CrmPipeline1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-crmpipeline1
+// #endregion class-body-crmpipeline1
+
+type CrmPipeline5Type string
+
+const (
+	CrmPipeline5TypeCrmPipeline1 CrmPipeline5Type = "CrmPipeline_1"
+	CrmPipeline5TypeStr          CrmPipeline5Type = "str"
+	CrmPipeline5TypeNumber       CrmPipeline5Type = "number"
+	CrmPipeline5TypeBoolean      CrmPipeline5Type = "boolean"
+)
+
+type CrmPipeline5 struct {
+	CrmPipeline1 *CrmPipeline1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type CrmPipeline5Type
+}
+
+func CreateCrmPipeline5CrmPipeline1(crmPipeline1 CrmPipeline1) CrmPipeline5 {
+	typ := CrmPipeline5TypeCrmPipeline1
+
+	return CrmPipeline5{
+		CrmPipeline1: &crmPipeline1,
+		Type:         typ,
+	}
+}
+
+func CreateCrmPipeline5Str(str string) CrmPipeline5 {
+	typ := CrmPipeline5TypeStr
+
+	return CrmPipeline5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmPipeline5Number(number float64) CrmPipeline5 {
+	typ := CrmPipeline5TypeNumber
+
+	return CrmPipeline5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmPipeline5Boolean(boolean bool) CrmPipeline5 {
+	typ := CrmPipeline5TypeBoolean
+
+	return CrmPipeline5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CrmPipeline5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmPipeline5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var crmPipeline1 CrmPipeline1 = CrmPipeline1{}
+	if err := utils.UnmarshalJSON(data, &crmPipeline1, "", true, nil); err == nil {
+		u.CrmPipeline1 = &crmPipeline1
+		u.Type = CrmPipeline5TypeCrmPipeline1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmPipeline5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmPipeline5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmPipeline5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmPipeline5", string(data))
+}
+
+func (u CrmPipeline5) MarshalJSON() ([]byte, error) {
+	if u.CrmPipeline1 != nil {
+		return utils.MarshalJSON(u.CrmPipeline1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmPipeline5: all fields are null")
+}
+
+type CrmPipelineMappedType string
+
+const (
+	CrmPipelineMappedTypeMapOfAny            CrmPipelineMappedType = "mapOfAny"
+	CrmPipelineMappedTypeStr                 CrmPipelineMappedType = "str"
+	CrmPipelineMappedTypeNumber              CrmPipelineMappedType = "number"
+	CrmPipelineMappedTypeBoolean             CrmPipelineMappedType = "boolean"
+	CrmPipelineMappedTypeArrayOfCrmPipeline5 CrmPipelineMappedType = "arrayOfCrmPipeline5"
+)
+
+// CrmPipelineMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CrmPipelineMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCrmPipeline5 []CrmPipeline5 `queryParam:"inline" union:"member"`
+
+	Type CrmPipelineMappedType
+}
+
+func CreateCrmPipelineMappedMapOfAny(mapOfAny map[string]any) CrmPipelineMapped {
+	typ := CrmPipelineMappedTypeMapOfAny
+
+	return CrmPipelineMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCrmPipelineMappedStr(str string) CrmPipelineMapped {
+	typ := CrmPipelineMappedTypeStr
+
+	return CrmPipelineMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmPipelineMappedNumber(number float64) CrmPipelineMapped {
+	typ := CrmPipelineMappedTypeNumber
+
+	return CrmPipelineMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmPipelineMappedBoolean(boolean bool) CrmPipelineMapped {
+	typ := CrmPipelineMappedTypeBoolean
+
+	return CrmPipelineMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCrmPipelineMappedArrayOfCrmPipeline5(arrayOfCrmPipeline5 []CrmPipeline5) CrmPipelineMapped {
+	typ := CrmPipelineMappedTypeArrayOfCrmPipeline5
+
+	return CrmPipelineMapped{
+		ArrayOfCrmPipeline5: arrayOfCrmPipeline5,
+		Type:                typ,
+	}
+}
+
+func (u *CrmPipelineMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmPipelineMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CrmPipelineMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmPipelineMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmPipelineMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmPipelineMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCrmPipeline5 []CrmPipeline5 = []CrmPipeline5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCrmPipeline5, "", true, nil); err == nil {
+		u.ArrayOfCrmPipeline5 = arrayOfCrmPipeline5
+		u.Type = CrmPipelineMappedTypeArrayOfCrmPipeline5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmPipelineMapped", string(data))
+}
+
+func (u CrmPipelineMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCrmPipeline5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCrmPipeline5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmPipelineMapped: all fields are null")
+}
+
 type CrmPipeline struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt       *time.Time     `json:"created_at,omitempty"`
-	DealProbability *float64       `json:"deal_probability,omitempty"`
-	DisplayOrder    *float64       `json:"display_order,omitempty"`
-	ID              *string        `json:"id,omitempty"`
-	IsActive        *bool          `json:"is_active,omitempty"`
-	Metadata        []CrmMetadata  `json:"metadata,omitempty"`
-	Name            *string        `json:"name,omitempty"`
-	Raw             map[string]any `json:"raw,omitempty"`
-	Stages          []CrmStage     `json:"stages,omitempty"`
+	CreatedAt       *time.Time `json:"created_at,omitempty"`
+	DealProbability *float64   `json:"deal_probability,omitempty"`
+	DisplayOrder    *float64   `json:"display_order,omitempty"`
+	ID              *string    `json:"id,omitempty"`
+	IsActive        *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CrmPipelineMapped `json:"mapped,omitempty"`
+	Metadata []CrmMetadata      `json:"metadata,omitempty"`
+	Name     *string            `json:"name,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
+	Stages   []CrmStage         `json:"stages,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -66,6 +338,13 @@ func (c *CrmPipeline) GetIsActive() *bool {
 		return nil
 	}
 	return c.IsActive
+}
+
+func (c *CrmPipeline) GetMapped() *CrmPipelineMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CrmPipeline) GetMetadata() []CrmMetadata {

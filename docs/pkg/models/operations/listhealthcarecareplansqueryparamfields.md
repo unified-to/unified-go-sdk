@@ -32,3 +32,4 @@ value := operations.ListHealthcareCareplansQueryParamFieldsID
 | `ListHealthcareCareplansQueryParamFieldsNotes`           | notes                                                    |
 | `ListHealthcareCareplansQueryParamFieldsMetadata`        | metadata                                                 |
 | `ListHealthcareCareplansQueryParamFieldsRaw`             | raw                                                      |
+| `ListHealthcareCareplansQueryParamFieldsMapped`          | mapped                                                   |

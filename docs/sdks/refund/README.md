@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentRefund != nil {
-        // handle response
+        switch res.PaymentRefund.Mapped.Type {
+            case shared.PaymentRefundMappedTypeMapOfAny:
+                // res.PaymentRefund.Mapped.MapOfAny is populated
+            case shared.PaymentRefundMappedTypeStr:
+                // res.PaymentRefund.Mapped.Str is populated
+            case shared.PaymentRefundMappedTypeNumber:
+                // res.PaymentRefund.Mapped.Number is populated
+            case shared.PaymentRefundMappedTypeBoolean:
+                // res.PaymentRefund.Mapped.Boolean is populated
+            case shared.PaymentRefundMappedTypeArrayOfPaymentRefund5:
+                // res.PaymentRefund.Mapped.ArrayOfPaymentRefund5 is populated
+        }
+
     }
 }
 ```

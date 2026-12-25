@@ -28,3 +28,4 @@ value := operations.ListCdpActivationsQueryParamFieldsID
 | `ListCdpActivationsQueryParamFieldsIsEnabled`     | is_enabled                                        |
 | `ListCdpActivationsQueryParamFieldsMetadata`      | metadata                                          |
 | `ListCdpActivationsQueryParamFieldsRaw`           | raw                                               |
+| `ListCdpActivationsQueryParamFieldsMapped`        | mapped                                            |

@@ -24,6 +24,7 @@ const (
 	PatchSigningSignatoryQueryParamFieldsSignedAt      PatchSigningSignatoryQueryParamFields = "signed_at"
 	PatchSigningSignatoryQueryParamFieldsDeclineReason PatchSigningSignatoryQueryParamFields = "decline_reason"
 	PatchSigningSignatoryQueryParamFieldsRaw           PatchSigningSignatoryQueryParamFields = "raw"
+	PatchSigningSignatoryQueryParamFieldsMapped        PatchSigningSignatoryQueryParamFields = "mapped"
 	PatchSigningSignatoryQueryParamFieldsMetadata      PatchSigningSignatoryQueryParamFields = "metadata"
 )
 
@@ -46,6 +47,7 @@ func PatchSigningSignatoryQueryParamFieldsValues() []PatchSigningSignatoryQueryP
 		PatchSigningSignatoryQueryParamFieldsSignedAt,
 		PatchSigningSignatoryQueryParamFieldsDeclineReason,
 		PatchSigningSignatoryQueryParamFieldsRaw,
+		PatchSigningSignatoryQueryParamFieldsMapped,
 		PatchSigningSignatoryQueryParamFieldsMetadata,
 	}
 }
@@ -78,6 +80,8 @@ func (e *PatchSigningSignatoryQueryParamFields) UnmarshalJSON(data []byte) error
 	case "decline_reason":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "metadata":
 		*e = PatchSigningSignatoryQueryParamFields(v)

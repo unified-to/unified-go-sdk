@@ -44,13 +44,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("02417ce0-9642-4ed0-b315-276d1c5861a5"),
+            ID: unifiedgosdk.Pointer("356e3ace-6440-4609-9dc4-39fda409fcea"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T18:12:18.590Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T19:11:40.728Z"),
         },
         ConnectionID: "<id>",
     })
@@ -58,7 +58,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAsset != nil {
-        // handle response
+        switch res.AdsAsset.Mapped.Type {
+            case shared.AdsAssetMappedTypeMapOfAny:
+                // res.AdsAsset.Mapped.MapOfAny is populated
+            case shared.AdsAssetMappedTypeStr:
+                // res.AdsAsset.Mapped.Str is populated
+            case shared.AdsAssetMappedTypeNumber:
+                // res.AdsAsset.Mapped.Number is populated
+            case shared.AdsAssetMappedTypeBoolean:
+                // res.AdsAsset.Mapped.Boolean is populated
+            case shared.AdsAssetMappedTypeArrayOfAdsAsset5:
+                // res.AdsAsset.Mapped.ArrayOfAdsAsset5 is populated
+        }
+
     }
 }
 ```
@@ -96,6 +108,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -113,7 +126,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAsset != nil {
-        // handle response
+        switch res.AdsAsset.Mapped.Type {
+            case shared.AdsAssetMappedTypeMapOfAny:
+                // res.AdsAsset.Mapped.MapOfAny is populated
+            case shared.AdsAssetMappedTypeStr:
+                // res.AdsAsset.Mapped.Str is populated
+            case shared.AdsAssetMappedTypeNumber:
+                // res.AdsAsset.Mapped.Number is populated
+            case shared.AdsAssetMappedTypeBoolean:
+                // res.AdsAsset.Mapped.Boolean is populated
+            case shared.AdsAssetMappedTypeArrayOfAdsAsset5:
+                // res.AdsAsset.Mapped.ArrayOfAdsAsset5 is populated
+        }
+
     }
 }
 ```
@@ -224,13 +249,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("b81b4f28-a3d5-495f-8b2e-61e61e86bc34"),
+            ID: unifiedgosdk.Pointer("ca2806b6-95f1-4f40-b44a-332eedc0cb81"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T18:12:18.590Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T19:11:40.729Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -239,7 +264,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAsset != nil {
-        // handle response
+        switch res.AdsAsset.Mapped.Type {
+            case shared.AdsAssetMappedTypeMapOfAny:
+                // res.AdsAsset.Mapped.MapOfAny is populated
+            case shared.AdsAssetMappedTypeStr:
+                // res.AdsAsset.Mapped.Str is populated
+            case shared.AdsAssetMappedTypeNumber:
+                // res.AdsAsset.Mapped.Number is populated
+            case shared.AdsAssetMappedTypeBoolean:
+                // res.AdsAsset.Mapped.Boolean is populated
+            case shared.AdsAssetMappedTypeArrayOfAdsAsset5:
+                // res.AdsAsset.Mapped.ArrayOfAdsAsset5 is populated
+        }
+
     }
 }
 ```
@@ -296,13 +333,13 @@ func main() {
                 "talus coma alienus",
             },
             FinalURL: unifiedgosdk.Pointer("https://distant-rosemary.org/"),
-            ID: unifiedgosdk.Pointer("b81b4f28-a3d5-495f-8b2e-61e61e86bc34"),
+            ID: unifiedgosdk.Pointer("ca2806b6-95f1-4f40-b44a-332eedc0cb81"),
             IsOrganizationLevel: unifiedgosdk.Pointer(false),
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Gibson and Sons"),
             Text: unifiedgosdk.Pointer("Shop now"),
             Type: shared.AdsAssetTypeSitelink.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-07-11T18:12:18.590Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-07-11T19:11:40.729Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -311,7 +348,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsAsset != nil {
-        // handle response
+        switch res.AdsAsset.Mapped.Type {
+            case shared.AdsAssetMappedTypeMapOfAny:
+                // res.AdsAsset.Mapped.MapOfAny is populated
+            case shared.AdsAssetMappedTypeStr:
+                // res.AdsAsset.Mapped.Str is populated
+            case shared.AdsAssetMappedTypeNumber:
+                // res.AdsAsset.Mapped.Number is populated
+            case shared.AdsAssetMappedTypeBoolean:
+                // res.AdsAsset.Mapped.Boolean is populated
+            case shared.AdsAssetMappedTypeArrayOfAdsAsset5:
+                // res.AdsAsset.Mapped.ArrayOfAdsAsset5 is populated
+        }
+
     }
 }
 ```

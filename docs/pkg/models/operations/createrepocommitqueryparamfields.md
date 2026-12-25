@@ -28,3 +28,4 @@ value := operations.CreateRepoCommitQueryParamFieldsID
 | `CreateRepoCommitQueryParamFieldsLinesChanged`   | lines_changed                                    |
 | `CreateRepoCommitQueryParamFieldsMetadata`       | metadata                                         |
 | `CreateRepoCommitQueryParamFieldsRaw`            | raw                                              |
+| `CreateRepoCommitQueryParamFieldsMapped`         | mapped                                           |

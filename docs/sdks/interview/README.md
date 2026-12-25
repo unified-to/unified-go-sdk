@@ -41,13 +41,13 @@ func main() {
         AtsInterview: shared.AtsInterview{
             CreatedAt: types.MustNewTimeFromString("2021-11-28T03:14:47.774Z"),
             EndAt: types.MustNewTimeFromString("2021-12-08T06:33:19.583Z"),
-            ID: unifiedgosdk.Pointer("0cf5ef58-528d-4498-a9a1-abc02d595d32"),
+            ID: unifiedgosdk.Pointer("91a49150-5cd8-45f9-8e2e-aba548c47ad0"),
             Location: unifiedgosdk.Pointer("9604 S Pine Street"),
             MeetingURL: unifiedgosdk.Pointer("https://gummy-battle.name/"),
             Metadata: []shared.AtsMetadata{},
             StartAt: types.MustNewTimeFromString("2021-12-08T06:03:19.583Z"),
             Status: shared.AtsInterviewStatusScheduled.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:15:53.649Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T19:48:52.917Z"),
         },
         ConnectionID: "<id>",
     })
@@ -55,7 +55,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsInterview != nil {
-        // handle response
+        switch res.AtsInterview.Mapped.Type {
+            case shared.AtsInterviewMappedTypeMapOfAny:
+                // res.AtsInterview.Mapped.MapOfAny is populated
+            case shared.AtsInterviewMappedTypeStr:
+                // res.AtsInterview.Mapped.Str is populated
+            case shared.AtsInterviewMappedTypeNumber:
+                // res.AtsInterview.Mapped.Number is populated
+            case shared.AtsInterviewMappedTypeBoolean:
+                // res.AtsInterview.Mapped.Boolean is populated
+            case shared.AtsInterviewMappedTypeArrayOfAtsInterview5:
+                // res.AtsInterview.Mapped.ArrayOfAtsInterview5 is populated
+        }
+
     }
 }
 ```
@@ -93,6 +105,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -110,7 +123,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsInterview != nil {
-        // handle response
+        switch res.AtsInterview.Mapped.Type {
+            case shared.AtsInterviewMappedTypeMapOfAny:
+                // res.AtsInterview.Mapped.MapOfAny is populated
+            case shared.AtsInterviewMappedTypeStr:
+                // res.AtsInterview.Mapped.Str is populated
+            case shared.AtsInterviewMappedTypeNumber:
+                // res.AtsInterview.Mapped.Number is populated
+            case shared.AtsInterviewMappedTypeBoolean:
+                // res.AtsInterview.Mapped.Boolean is populated
+            case shared.AtsInterviewMappedTypeArrayOfAtsInterview5:
+                // res.AtsInterview.Mapped.ArrayOfAtsInterview5 is populated
+        }
+
     }
 }
 ```
@@ -217,13 +242,13 @@ func main() {
         AtsInterview: shared.AtsInterview{
             CreatedAt: types.MustNewTimeFromString("2021-11-28T03:14:47.774Z"),
             EndAt: types.MustNewTimeFromString("2021-12-08T06:33:19.583Z"),
-            ID: unifiedgosdk.Pointer("86a56ee6-0ddb-4a86-925d-54c64f65592d"),
+            ID: unifiedgosdk.Pointer("22e2b6f9-ec29-4886-a1e9-6dfed7754201"),
             Location: unifiedgosdk.Pointer("9604 S Pine Street"),
             MeetingURL: unifiedgosdk.Pointer("https://gummy-battle.name/"),
             Metadata: []shared.AtsMetadata{},
             StartAt: types.MustNewTimeFromString("2021-12-08T06:03:19.583Z"),
             Status: shared.AtsInterviewStatusScheduled.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:15:53.650Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T19:48:52.920Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -232,7 +257,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsInterview != nil {
-        // handle response
+        switch res.AtsInterview.Mapped.Type {
+            case shared.AtsInterviewMappedTypeMapOfAny:
+                // res.AtsInterview.Mapped.MapOfAny is populated
+            case shared.AtsInterviewMappedTypeStr:
+                // res.AtsInterview.Mapped.Str is populated
+            case shared.AtsInterviewMappedTypeNumber:
+                // res.AtsInterview.Mapped.Number is populated
+            case shared.AtsInterviewMappedTypeBoolean:
+                // res.AtsInterview.Mapped.Boolean is populated
+            case shared.AtsInterviewMappedTypeArrayOfAtsInterview5:
+                // res.AtsInterview.Mapped.ArrayOfAtsInterview5 is populated
+        }
+
     }
 }
 ```
@@ -340,13 +377,13 @@ func main() {
         AtsInterview: shared.AtsInterview{
             CreatedAt: types.MustNewTimeFromString("2021-11-28T03:14:47.774Z"),
             EndAt: types.MustNewTimeFromString("2021-12-08T06:33:19.583Z"),
-            ID: unifiedgosdk.Pointer("86a56ee6-0ddb-4a86-925d-54c64f65592d"),
+            ID: unifiedgosdk.Pointer("22e2b6f9-ec29-4886-a1e9-6dfed7754201"),
             Location: unifiedgosdk.Pointer("9604 S Pine Street"),
             MeetingURL: unifiedgosdk.Pointer("https://gummy-battle.name/"),
             Metadata: []shared.AtsMetadata{},
             StartAt: types.MustNewTimeFromString("2021-12-08T06:03:19.583Z"),
             Status: shared.AtsInterviewStatusScheduled.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:15:53.650Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T19:48:52.920Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -355,7 +392,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsInterview != nil {
-        // handle response
+        switch res.AtsInterview.Mapped.Type {
+            case shared.AtsInterviewMappedTypeMapOfAny:
+                // res.AtsInterview.Mapped.MapOfAny is populated
+            case shared.AtsInterviewMappedTypeStr:
+                // res.AtsInterview.Mapped.Str is populated
+            case shared.AtsInterviewMappedTypeNumber:
+                // res.AtsInterview.Mapped.Number is populated
+            case shared.AtsInterviewMappedTypeBoolean:
+                // res.AtsInterview.Mapped.Boolean is populated
+            case shared.AtsInterviewMappedTypeArrayOfAtsInterview5:
+                // res.AtsInterview.Mapped.ArrayOfAtsInterview5 is populated
+        }
+
     }
 }
 ```

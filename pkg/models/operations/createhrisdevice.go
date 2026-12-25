@@ -33,6 +33,7 @@ const (
 	CreateHrisDeviceQueryParamFieldsIsMissing          CreateHrisDeviceQueryParamFields = "is_missing"
 	CreateHrisDeviceQueryParamFieldsMetadata           CreateHrisDeviceQueryParamFields = "metadata"
 	CreateHrisDeviceQueryParamFieldsRaw                CreateHrisDeviceQueryParamFields = "raw"
+	CreateHrisDeviceQueryParamFieldsMapped             CreateHrisDeviceQueryParamFields = "mapped"
 )
 
 func (e CreateHrisDeviceQueryParamFields) ToPointer() *CreateHrisDeviceQueryParamFields {
@@ -63,6 +64,7 @@ func CreateHrisDeviceQueryParamFieldsValues() []CreateHrisDeviceQueryParamFields
 		CreateHrisDeviceQueryParamFieldsIsMissing,
 		CreateHrisDeviceQueryParamFieldsMetadata,
 		CreateHrisDeviceQueryParamFieldsRaw,
+		CreateHrisDeviceQueryParamFieldsMapped,
 	}
 }
 func (e *CreateHrisDeviceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -112,6 +114,8 @@ func (e *CreateHrisDeviceQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateHrisDeviceQueryParamFields(v)
 		return nil
 	default:

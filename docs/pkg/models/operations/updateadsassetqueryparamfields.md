@@ -53,3 +53,4 @@ value := operations.UpdateAdsAssetQueryParamFieldsID
 | `UpdateAdsAssetQueryParamFieldsIsOrganizationLevel`     | is_organization_level                                   |
 | `UpdateAdsAssetQueryParamFieldsMetadata`                | metadata                                                |
 | `UpdateAdsAssetQueryParamFieldsRaw`                     | raw                                                     |
+| `UpdateAdsAssetQueryParamFieldsMapped`                  | mapped                                                  |

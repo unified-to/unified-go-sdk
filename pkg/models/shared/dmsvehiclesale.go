@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -41,6 +43,274 @@ func (e *FinanceType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type DmsVehiclesale1 struct {
+}
+
+func (d DmsVehiclesale1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DmsVehiclesale1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-dmsvehiclesale1
+// #endregion class-body-dmsvehiclesale1
+
+type DmsVehiclesale5Type string
+
+const (
+	DmsVehiclesale5TypeDmsVehiclesale1 DmsVehiclesale5Type = "DmsVehiclesale_1"
+	DmsVehiclesale5TypeStr             DmsVehiclesale5Type = "str"
+	DmsVehiclesale5TypeNumber          DmsVehiclesale5Type = "number"
+	DmsVehiclesale5TypeBoolean         DmsVehiclesale5Type = "boolean"
+)
+
+type DmsVehiclesale5 struct {
+	DmsVehiclesale1 *DmsVehiclesale1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type DmsVehiclesale5Type
+}
+
+func CreateDmsVehiclesale5DmsVehiclesale1(dmsVehiclesale1 DmsVehiclesale1) DmsVehiclesale5 {
+	typ := DmsVehiclesale5TypeDmsVehiclesale1
+
+	return DmsVehiclesale5{
+		DmsVehiclesale1: &dmsVehiclesale1,
+		Type:            typ,
+	}
+}
+
+func CreateDmsVehiclesale5Str(str string) DmsVehiclesale5 {
+	typ := DmsVehiclesale5TypeStr
+
+	return DmsVehiclesale5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsVehiclesale5Number(number float64) DmsVehiclesale5 {
+	typ := DmsVehiclesale5TypeNumber
+
+	return DmsVehiclesale5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsVehiclesale5Boolean(boolean bool) DmsVehiclesale5 {
+	typ := DmsVehiclesale5TypeBoolean
+
+	return DmsVehiclesale5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DmsVehiclesale5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsVehiclesale5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var dmsVehiclesale1 DmsVehiclesale1 = DmsVehiclesale1{}
+	if err := utils.UnmarshalJSON(data, &dmsVehiclesale1, "", true, nil); err == nil {
+		u.DmsVehiclesale1 = &dmsVehiclesale1
+		u.Type = DmsVehiclesale5TypeDmsVehiclesale1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsVehiclesale5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsVehiclesale5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsVehiclesale5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsVehiclesale5", string(data))
+}
+
+func (u DmsVehiclesale5) MarshalJSON() ([]byte, error) {
+	if u.DmsVehiclesale1 != nil {
+		return utils.MarshalJSON(u.DmsVehiclesale1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsVehiclesale5: all fields are null")
+}
+
+type DmsVehiclesaleMappedType string
+
+const (
+	DmsVehiclesaleMappedTypeMapOfAny               DmsVehiclesaleMappedType = "mapOfAny"
+	DmsVehiclesaleMappedTypeStr                    DmsVehiclesaleMappedType = "str"
+	DmsVehiclesaleMappedTypeNumber                 DmsVehiclesaleMappedType = "number"
+	DmsVehiclesaleMappedTypeBoolean                DmsVehiclesaleMappedType = "boolean"
+	DmsVehiclesaleMappedTypeArrayOfDmsVehiclesale5 DmsVehiclesaleMappedType = "arrayOfDmsVehiclesale5"
+)
+
+// DmsVehiclesaleMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DmsVehiclesaleMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfDmsVehiclesale5 []DmsVehiclesale5 `queryParam:"inline" union:"member"`
+
+	Type DmsVehiclesaleMappedType
+}
+
+func CreateDmsVehiclesaleMappedMapOfAny(mapOfAny map[string]any) DmsVehiclesaleMapped {
+	typ := DmsVehiclesaleMappedTypeMapOfAny
+
+	return DmsVehiclesaleMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDmsVehiclesaleMappedStr(str string) DmsVehiclesaleMapped {
+	typ := DmsVehiclesaleMappedTypeStr
+
+	return DmsVehiclesaleMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsVehiclesaleMappedNumber(number float64) DmsVehiclesaleMapped {
+	typ := DmsVehiclesaleMappedTypeNumber
+
+	return DmsVehiclesaleMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsVehiclesaleMappedBoolean(boolean bool) DmsVehiclesaleMapped {
+	typ := DmsVehiclesaleMappedTypeBoolean
+
+	return DmsVehiclesaleMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDmsVehiclesaleMappedArrayOfDmsVehiclesale5(arrayOfDmsVehiclesale5 []DmsVehiclesale5) DmsVehiclesaleMapped {
+	typ := DmsVehiclesaleMappedTypeArrayOfDmsVehiclesale5
+
+	return DmsVehiclesaleMapped{
+		ArrayOfDmsVehiclesale5: arrayOfDmsVehiclesale5,
+		Type:                   typ,
+	}
+}
+
+func (u *DmsVehiclesaleMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsVehiclesaleMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DmsVehiclesaleMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsVehiclesaleMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsVehiclesaleMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsVehiclesaleMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDmsVehiclesale5 []DmsVehiclesale5 = []DmsVehiclesale5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDmsVehiclesale5, "", true, nil); err == nil {
+		u.ArrayOfDmsVehiclesale5 = arrayOfDmsVehiclesale5
+		u.Type = DmsVehiclesaleMappedTypeArrayOfDmsVehiclesale5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsVehiclesaleMapped", string(data))
+}
+
+func (u DmsVehiclesaleMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDmsVehiclesale5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDmsVehiclesale5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsVehiclesaleMapped: all fields are null")
 }
 
 type DmsVehiclesaleStatus string
@@ -146,9 +416,11 @@ type DmsVehiclesale struct {
 	FrontGrossAmount *float64 `json:"front_gross_amount,omitempty"`
 	ID               *string  `json:"id,omitempty"`
 	// The CRM Lead this sale came from (reference to CrmLead)
-	LeadID   *string       `json:"lead_id,omitempty"`
-	Metadata []DmsMetadata `json:"metadata,omitempty"`
-	Notes    *string       `json:"notes,omitempty"`
+	LeadID *string `json:"lead_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *DmsVehiclesaleMapped `json:"mapped,omitempty"`
+	Metadata []DmsMetadata         `json:"metadata,omitempty"`
+	Notes    *string               `json:"notes,omitempty"`
 	// Dealer-visible deal number
 	Number *string `json:"number,omitempty"`
 	// When the sale was finalized or posted to accounting (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -289,6 +561,13 @@ func (d *DmsVehiclesale) GetLeadID() *string {
 		return nil
 	}
 	return d.LeadID
+}
+
+func (d *DmsVehiclesale) GetMapped() *DmsVehiclesaleMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DmsVehiclesale) GetMetadata() []DmsMetadata {

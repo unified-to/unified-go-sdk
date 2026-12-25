@@ -27,4 +27,5 @@ value := operations.PatchUcContactQueryParamFieldsID
 | `PatchUcContactQueryParamFieldsTelephones`       | telephones                                       |
 | `PatchUcContactQueryParamFieldsMetadata`         | metadata                                         |
 | `PatchUcContactQueryParamFieldsRaw`              | raw                                              |
+| `PatchUcContactQueryParamFieldsMapped`           | mapped                                           |
 | `PatchUcContactQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                             |

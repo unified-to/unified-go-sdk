@@ -47,3 +47,4 @@ value := operations.CreateAdsCampaignQueryParamFieldsID
 | `CreateAdsCampaignQueryParamFieldsOptimizationScore`        | optimization_score                                          |
 | `CreateAdsCampaignQueryParamFieldsMetadata`                 | metadata                                                    |
 | `CreateAdsCampaignQueryParamFieldsRaw`                      | raw                                                         |
+| `CreateAdsCampaignQueryParamFieldsMapped`                   | mapped                                                      |

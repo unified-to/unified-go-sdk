@@ -30,6 +30,7 @@ value := operations.ListPaymentLinksQueryParamFieldsID
 | `ListPaymentLinksQueryParamFieldsSuccessURL`      | success_url                                       |
 | `ListPaymentLinksQueryParamFieldsMetadata`        | metadata                                          |
 | `ListPaymentLinksQueryParamFieldsRaw`             | raw                                               |
+| `ListPaymentLinksQueryParamFieldsMapped`          | mapped                                            |
 | `ListPaymentLinksQueryParamFieldsContactName`     | contact_name                                      |
 | `ListPaymentLinksQueryParamFieldsContactEmail`    | contact_email                                     |
 | `ListPaymentLinksQueryParamFieldsContactPhone`    | contact_phone                                     |

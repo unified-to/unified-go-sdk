@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -46,6 +48,274 @@ func (e *Interpretation) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type HealthcareObservation1 struct {
+}
+
+func (h HealthcareObservation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcareObservation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcareobservation1
+// #endregion class-body-healthcareobservation1
+
+type HealthcareObservation5Type string
+
+const (
+	HealthcareObservation5TypeHealthcareObservation1 HealthcareObservation5Type = "HealthcareObservation_1"
+	HealthcareObservation5TypeStr                    HealthcareObservation5Type = "str"
+	HealthcareObservation5TypeNumber                 HealthcareObservation5Type = "number"
+	HealthcareObservation5TypeBoolean                HealthcareObservation5Type = "boolean"
+)
+
+type HealthcareObservation5 struct {
+	HealthcareObservation1 *HealthcareObservation1 `queryParam:"inline" union:"member"`
+	Str                    *string                 `queryParam:"inline" union:"member"`
+	Number                 *float64                `queryParam:"inline" union:"member"`
+	Boolean                *bool                   `queryParam:"inline" union:"member"`
+
+	Type HealthcareObservation5Type
+}
+
+func CreateHealthcareObservation5HealthcareObservation1(healthcareObservation1 HealthcareObservation1) HealthcareObservation5 {
+	typ := HealthcareObservation5TypeHealthcareObservation1
+
+	return HealthcareObservation5{
+		HealthcareObservation1: &healthcareObservation1,
+		Type:                   typ,
+	}
+}
+
+func CreateHealthcareObservation5Str(str string) HealthcareObservation5 {
+	typ := HealthcareObservation5TypeStr
+
+	return HealthcareObservation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareObservation5Number(number float64) HealthcareObservation5 {
+	typ := HealthcareObservation5TypeNumber
+
+	return HealthcareObservation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareObservation5Boolean(boolean bool) HealthcareObservation5 {
+	typ := HealthcareObservation5TypeBoolean
+
+	return HealthcareObservation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcareObservation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareObservation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcareObservation1 HealthcareObservation1 = HealthcareObservation1{}
+	if err := utils.UnmarshalJSON(data, &healthcareObservation1, "", true, nil); err == nil {
+		u.HealthcareObservation1 = &healthcareObservation1
+		u.Type = HealthcareObservation5TypeHealthcareObservation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareObservation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareObservation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareObservation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareObservation5", string(data))
+}
+
+func (u HealthcareObservation5) MarshalJSON() ([]byte, error) {
+	if u.HealthcareObservation1 != nil {
+		return utils.MarshalJSON(u.HealthcareObservation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareObservation5: all fields are null")
+}
+
+type HealthcareObservationMappedType string
+
+const (
+	HealthcareObservationMappedTypeMapOfAny                      HealthcareObservationMappedType = "mapOfAny"
+	HealthcareObservationMappedTypeStr                           HealthcareObservationMappedType = "str"
+	HealthcareObservationMappedTypeNumber                        HealthcareObservationMappedType = "number"
+	HealthcareObservationMappedTypeBoolean                       HealthcareObservationMappedType = "boolean"
+	HealthcareObservationMappedTypeArrayOfHealthcareObservation5 HealthcareObservationMappedType = "arrayOfHealthcareObservation5"
+)
+
+// HealthcareObservationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcareObservationMapped struct {
+	MapOfAny                      map[string]any           `queryParam:"inline" union:"member"`
+	Str                           *string                  `queryParam:"inline" union:"member"`
+	Number                        *float64                 `queryParam:"inline" union:"member"`
+	Boolean                       *bool                    `queryParam:"inline" union:"member"`
+	ArrayOfHealthcareObservation5 []HealthcareObservation5 `queryParam:"inline" union:"member"`
+
+	Type HealthcareObservationMappedType
+}
+
+func CreateHealthcareObservationMappedMapOfAny(mapOfAny map[string]any) HealthcareObservationMapped {
+	typ := HealthcareObservationMappedTypeMapOfAny
+
+	return HealthcareObservationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcareObservationMappedStr(str string) HealthcareObservationMapped {
+	typ := HealthcareObservationMappedTypeStr
+
+	return HealthcareObservationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareObservationMappedNumber(number float64) HealthcareObservationMapped {
+	typ := HealthcareObservationMappedTypeNumber
+
+	return HealthcareObservationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareObservationMappedBoolean(boolean bool) HealthcareObservationMapped {
+	typ := HealthcareObservationMappedTypeBoolean
+
+	return HealthcareObservationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcareObservationMappedArrayOfHealthcareObservation5(arrayOfHealthcareObservation5 []HealthcareObservation5) HealthcareObservationMapped {
+	typ := HealthcareObservationMappedTypeArrayOfHealthcareObservation5
+
+	return HealthcareObservationMapped{
+		ArrayOfHealthcareObservation5: arrayOfHealthcareObservation5,
+		Type:                          typ,
+	}
+}
+
+func (u *HealthcareObservationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareObservationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcareObservationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareObservationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareObservationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareObservationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcareObservation5 []HealthcareObservation5 = []HealthcareObservation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcareObservation5, "", true, nil); err == nil {
+		u.ArrayOfHealthcareObservation5 = arrayOfHealthcareObservation5
+		u.Type = HealthcareObservationMappedTypeArrayOfHealthcareObservation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareObservationMapped", string(data))
+}
+
+func (u HealthcareObservationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcareObservation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcareObservation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareObservationMapped: all fields are null")
 }
 
 // HealthcareObservationStatus - Status of the observation result
@@ -155,6 +425,8 @@ type HealthcareObservation struct {
 	Interpretation *Interpretation `json:"interpretation,omitempty"`
 	// When the result was released (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	IssuedAt *time.Time `json:"issued_at,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcareObservationMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// Human-readable name of what was observed
@@ -243,6 +515,13 @@ func (h *HealthcareObservation) GetIssuedAt() *time.Time {
 		return nil
 	}
 	return h.IssuedAt
+}
+
+func (h *HealthcareObservation) GetMapped() *HealthcareObservationMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcareObservation) GetMetadata() []HealthcareMetadata {

@@ -52,20 +52,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-13T14:07:54.243Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-14T04:43:39.426Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("3e98dcfe-d67c-40ea-a315-54b8073006a4"),
+            ID: unifiedgosdk.Pointer("d51c3a1d-9643-498b-8ca8-9f6e7bf10a0d"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-08-03T08:46:04.214Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-08-03T23:21:49.397Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T21:39:38.960Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-18T00:21:53.139Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -74,7 +74,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsIssue != nil {
-        // handle response
+        switch res.QmsIssue.Mapped.Type {
+            case shared.QmsIssueMappedTypeMapOfAny:
+                // res.QmsIssue.Mapped.MapOfAny is populated
+            case shared.QmsIssueMappedTypeStr:
+                // res.QmsIssue.Mapped.Str is populated
+            case shared.QmsIssueMappedTypeNumber:
+                // res.QmsIssue.Mapped.Number is populated
+            case shared.QmsIssueMappedTypeBoolean:
+                // res.QmsIssue.Mapped.Boolean is populated
+            case shared.QmsIssueMappedTypeArrayOfQmsIssue5:
+                // res.QmsIssue.Mapped.ArrayOfQmsIssue5 is populated
+        }
+
     }
 }
 ```
@@ -112,6 +124,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -129,7 +142,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsIssue != nil {
-        // handle response
+        switch res.QmsIssue.Mapped.Type {
+            case shared.QmsIssueMappedTypeMapOfAny:
+                // res.QmsIssue.Mapped.MapOfAny is populated
+            case shared.QmsIssueMappedTypeStr:
+                // res.QmsIssue.Mapped.Str is populated
+            case shared.QmsIssueMappedTypeNumber:
+                // res.QmsIssue.Mapped.Number is populated
+            case shared.QmsIssueMappedTypeBoolean:
+                // res.QmsIssue.Mapped.Boolean is populated
+            case shared.QmsIssueMappedTypeArrayOfQmsIssue5:
+                // res.QmsIssue.Mapped.ArrayOfQmsIssue5 is populated
+        }
+
     }
 }
 ```
@@ -352,20 +377,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-13T14:07:54.247Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-14T04:43:39.445Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("ed75f652-83e5-4016-a2d4-5b43e7df6514"),
+            ID: unifiedgosdk.Pointer("5d5e70e6-6e29-4ec1-8fde-6cf80f9fadeb"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-08-03T08:46:04.218Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-08-03T23:21:49.416Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T21:39:38.960Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-18T00:21:53.142Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -375,7 +400,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsIssue != nil {
-        // handle response
+        switch res.QmsIssue.Mapped.Type {
+            case shared.QmsIssueMappedTypeMapOfAny:
+                // res.QmsIssue.Mapped.MapOfAny is populated
+            case shared.QmsIssueMappedTypeStr:
+                // res.QmsIssue.Mapped.Str is populated
+            case shared.QmsIssueMappedTypeNumber:
+                // res.QmsIssue.Mapped.Number is populated
+            case shared.QmsIssueMappedTypeBoolean:
+                // res.QmsIssue.Mapped.Boolean is populated
+            case shared.QmsIssueMappedTypeArrayOfQmsIssue5:
+                // res.QmsIssue.Mapped.ArrayOfQmsIssue5 is populated
+        }
+
     }
 }
 ```
@@ -438,20 +475,20 @@ func main() {
             ChangeIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-06-10T05:10:42.904Z"),
             Description: unifiedgosdk.Pointer("Contabesco convoco uxor avaritia volaticus dens casso."),
-            DueAt: types.MustNewTimeFromString("2024-08-13T14:07:54.247Z"),
+            DueAt: types.MustNewTimeFromString("2024-08-14T04:43:39.445Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("ed75f652-83e5-4016-a2d4-5b43e7df6514"),
+            ID: unifiedgosdk.Pointer("5d5e70e6-6e29-4ec1-8fde-6cf80f9fadeb"),
             LifecycleState: unifiedgosdk.Pointer("In Progress"),
             Metadata: []shared.QmsMetadata{},
             Name: unifiedgosdk.Pointer("Labeling error on individual"),
             Number: unifiedgosdk.Pointer("CMP-5154"),
-            OpenedAt: types.MustNewTimeFromString("2024-08-03T08:46:04.218Z"),
+            OpenedAt: types.MustNewTimeFromString("2024-08-03T23:21:49.416Z"),
             OriginalType: unifiedgosdk.Pointer("Customer Complaint"),
             Severity: shared.SeverityMedium.ToPointer(),
             Source: shared.QmsIssueSourceCustomer.ToPointer(),
             Status: shared.QmsIssueStatusInProgress.ToPointer(),
             Type: shared.QmsIssueTypeComplaint.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-03-17T21:39:38.960Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-03-18T00:21:53.142Z"),
             URL: unifiedgosdk.Pointer("https://edible-vicinity.com/"),
         },
         ConnectionID: "<id>",
@@ -461,7 +498,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsIssue != nil {
-        // handle response
+        switch res.QmsIssue.Mapped.Type {
+            case shared.QmsIssueMappedTypeMapOfAny:
+                // res.QmsIssue.Mapped.MapOfAny is populated
+            case shared.QmsIssueMappedTypeStr:
+                // res.QmsIssue.Mapped.Str is populated
+            case shared.QmsIssueMappedTypeNumber:
+                // res.QmsIssue.Mapped.Number is populated
+            case shared.QmsIssueMappedTypeBoolean:
+                // res.QmsIssue.Mapped.Boolean is populated
+            case shared.QmsIssueMappedTypeArrayOfQmsIssue5:
+                // res.QmsIssue.Mapped.ArrayOfQmsIssue5 is populated
+        }
+
     }
 }
 ```

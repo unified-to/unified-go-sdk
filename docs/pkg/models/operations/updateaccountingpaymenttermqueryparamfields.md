@@ -32,3 +32,4 @@ value := operations.UpdateAccountingPaymenttermQueryParamFieldsID
 | `UpdateAccountingPaymenttermQueryParamFieldsOrganizationID`     | organization_id                                                 |
 | `UpdateAccountingPaymenttermQueryParamFieldsMetadata`           | metadata                                                        |
 | `UpdateAccountingPaymenttermQueryParamFieldsRaw`                | raw                                                             |
+| `UpdateAccountingPaymenttermQueryParamFieldsMapped`             | mapped                                                          |

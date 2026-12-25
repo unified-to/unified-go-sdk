@@ -30,3 +30,4 @@ value := operations.PatchShippingLabelQueryParamFieldsID
 | `PatchShippingLabelQueryParamFieldsServiceCode`       | service_code                                          |
 | `PatchShippingLabelQueryParamFieldsMetadata`          | metadata                                              |
 | `PatchShippingLabelQueryParamFieldsRaw`               | raw                                                   |
+| `PatchShippingLabelQueryParamFieldsMapped`            | mapped                                                |

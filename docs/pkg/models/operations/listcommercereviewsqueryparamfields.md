@@ -40,3 +40,4 @@ value := operations.ListCommerceReviewsQueryParamFieldsID
 | `ListCommerceReviewsQueryParamFieldsMetadata`         | metadata                                              |
 | `ListCommerceReviewsQueryParamFieldsURL`              | url                                                   |
 | `ListCommerceReviewsQueryParamFieldsRaw`              | raw                                                   |
+| `ListCommerceReviewsQueryParamFieldsMapped`           | mapped                                                |

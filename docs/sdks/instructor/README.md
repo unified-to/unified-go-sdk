@@ -44,7 +44,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("03f35b16-2231-4c81-8992-be7b11a33283"),
+            ID: unifiedgosdk.Pointer("8986349f-76a9-4345-ac82-b69c60036c6f"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -60,7 +60,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-10T13:51:32.416Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-11T07:10:23.219Z"),
         },
         ConnectionID: "<id>",
     })
@@ -68,7 +68,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```
@@ -106,6 +118,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -123,7 +136,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```
@@ -233,7 +258,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("d5440d33-02e8-494a-8e65-a71591a59060"),
+            ID: unifiedgosdk.Pointer("dd07b2b5-c8a5-4c60-a382-420096b958de"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -249,7 +274,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-10T13:51:32.419Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-11T07:10:23.222Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -258,7 +283,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```
@@ -369,7 +406,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("d5440d33-02e8-494a-8e65-a71591a59060"),
+            ID: unifiedgosdk.Pointer("dd07b2b5-c8a5-4c60-a382-420096b958de"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -385,7 +422,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-10T13:51:32.419Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-11T07:10:23.222Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -394,7 +431,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```

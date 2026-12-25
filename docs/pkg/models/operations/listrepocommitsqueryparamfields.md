@@ -28,3 +28,4 @@ value := operations.ListRepoCommitsQueryParamFieldsID
 | `ListRepoCommitsQueryParamFieldsLinesChanged`   | lines_changed                                   |
 | `ListRepoCommitsQueryParamFieldsMetadata`       | metadata                                        |
 | `ListRepoCommitsQueryParamFieldsRaw`            | raw                                             |
+| `ListRepoCommitsQueryParamFieldsMapped`         | mapped                                          |

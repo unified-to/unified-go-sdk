@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceReview1 struct {
+}
+
+func (c CommerceReview1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceReview1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commercereview1
+// #endregion class-body-commercereview1
+
+type CommerceReview5Type string
+
+const (
+	CommerceReview5TypeCommerceReview1 CommerceReview5Type = "CommerceReview_1"
+	CommerceReview5TypeStr             CommerceReview5Type = "str"
+	CommerceReview5TypeNumber          CommerceReview5Type = "number"
+	CommerceReview5TypeBoolean         CommerceReview5Type = "boolean"
+)
+
+type CommerceReview5 struct {
+	CommerceReview1 *CommerceReview1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type CommerceReview5Type
+}
+
+func CreateCommerceReview5CommerceReview1(commerceReview1 CommerceReview1) CommerceReview5 {
+	typ := CommerceReview5TypeCommerceReview1
+
+	return CommerceReview5{
+		CommerceReview1: &commerceReview1,
+		Type:            typ,
+	}
+}
+
+func CreateCommerceReview5Str(str string) CommerceReview5 {
+	typ := CommerceReview5TypeStr
+
+	return CommerceReview5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceReview5Number(number float64) CommerceReview5 {
+	typ := CommerceReview5TypeNumber
+
+	return CommerceReview5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceReview5Boolean(boolean bool) CommerceReview5 {
+	typ := CommerceReview5TypeBoolean
+
+	return CommerceReview5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceReview5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceReview5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceReview1 CommerceReview1 = CommerceReview1{}
+	if err := utils.UnmarshalJSON(data, &commerceReview1, "", true, nil); err == nil {
+		u.CommerceReview1 = &commerceReview1
+		u.Type = CommerceReview5TypeCommerceReview1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceReview5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceReview5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceReview5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceReview5", string(data))
+}
+
+func (u CommerceReview5) MarshalJSON() ([]byte, error) {
+	if u.CommerceReview1 != nil {
+		return utils.MarshalJSON(u.CommerceReview1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceReview5: all fields are null")
+}
+
+type CommerceReviewMappedType string
+
+const (
+	CommerceReviewMappedTypeMapOfAny               CommerceReviewMappedType = "mapOfAny"
+	CommerceReviewMappedTypeStr                    CommerceReviewMappedType = "str"
+	CommerceReviewMappedTypeNumber                 CommerceReviewMappedType = "number"
+	CommerceReviewMappedTypeBoolean                CommerceReviewMappedType = "boolean"
+	CommerceReviewMappedTypeArrayOfCommerceReview5 CommerceReviewMappedType = "arrayOfCommerceReview5"
+)
+
+// CommerceReviewMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceReviewMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfCommerceReview5 []CommerceReview5 `queryParam:"inline" union:"member"`
+
+	Type CommerceReviewMappedType
+}
+
+func CreateCommerceReviewMappedMapOfAny(mapOfAny map[string]any) CommerceReviewMapped {
+	typ := CommerceReviewMappedTypeMapOfAny
+
+	return CommerceReviewMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceReviewMappedStr(str string) CommerceReviewMapped {
+	typ := CommerceReviewMappedTypeStr
+
+	return CommerceReviewMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceReviewMappedNumber(number float64) CommerceReviewMapped {
+	typ := CommerceReviewMappedTypeNumber
+
+	return CommerceReviewMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceReviewMappedBoolean(boolean bool) CommerceReviewMapped {
+	typ := CommerceReviewMappedTypeBoolean
+
+	return CommerceReviewMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceReviewMappedArrayOfCommerceReview5(arrayOfCommerceReview5 []CommerceReview5) CommerceReviewMapped {
+	typ := CommerceReviewMappedTypeArrayOfCommerceReview5
+
+	return CommerceReviewMapped{
+		ArrayOfCommerceReview5: arrayOfCommerceReview5,
+		Type:                   typ,
+	}
+}
+
+func (u *CommerceReviewMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceReviewMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceReviewMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceReviewMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceReviewMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceReviewMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceReview5 []CommerceReview5 = []CommerceReview5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceReview5, "", true, nil); err == nil {
+		u.ArrayOfCommerceReview5 = arrayOfCommerceReview5
+		u.Type = CommerceReviewMappedTypeArrayOfCommerceReview5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceReviewMapped", string(data))
+}
+
+func (u CommerceReviewMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceReview5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceReview5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceReviewMapped: all fields are null")
+}
 
 type CommerceReviewStatus string
 
@@ -61,6 +331,8 @@ type CommerceReview struct {
 	ItemVariantID *string `json:"item_variant_id,omitempty"`
 	// (reference to CommerceLocation)
 	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *CommerceReviewMapped `json:"mapped,omitempty"`
 	// Photosvideos attached to the review
 	Media    []CommerceItemMedia `json:"media,omitempty"`
 	Metadata []CommerceMetadata  `json:"metadata,omitempty"`
@@ -191,6 +463,13 @@ func (c *CommerceReview) GetLocationID() *string {
 		return nil
 	}
 	return c.LocationID
+}
+
+func (c *CommerceReview) GetMapped() *CommerceReviewMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceReview) GetMedia() []CommerceItemMedia {

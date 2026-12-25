@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CdpActivation1 struct {
+}
+
+func (c CdpActivation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CdpActivation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-cdpactivation1
+// #endregion class-body-cdpactivation1
+
+type CdpActivation5Type string
+
+const (
+	CdpActivation5TypeCdpActivation1 CdpActivation5Type = "CdpActivation_1"
+	CdpActivation5TypeStr            CdpActivation5Type = "str"
+	CdpActivation5TypeNumber         CdpActivation5Type = "number"
+	CdpActivation5TypeBoolean        CdpActivation5Type = "boolean"
+)
+
+type CdpActivation5 struct {
+	CdpActivation1 *CdpActivation1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type CdpActivation5Type
+}
+
+func CreateCdpActivation5CdpActivation1(cdpActivation1 CdpActivation1) CdpActivation5 {
+	typ := CdpActivation5TypeCdpActivation1
+
+	return CdpActivation5{
+		CdpActivation1: &cdpActivation1,
+		Type:           typ,
+	}
+}
+
+func CreateCdpActivation5Str(str string) CdpActivation5 {
+	typ := CdpActivation5TypeStr
+
+	return CdpActivation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpActivation5Number(number float64) CdpActivation5 {
+	typ := CdpActivation5TypeNumber
+
+	return CdpActivation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpActivation5Boolean(boolean bool) CdpActivation5 {
+	typ := CdpActivation5TypeBoolean
+
+	return CdpActivation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CdpActivation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpActivation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var cdpActivation1 CdpActivation1 = CdpActivation1{}
+	if err := utils.UnmarshalJSON(data, &cdpActivation1, "", true, nil); err == nil {
+		u.CdpActivation1 = &cdpActivation1
+		u.Type = CdpActivation5TypeCdpActivation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpActivation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpActivation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpActivation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpActivation5", string(data))
+}
+
+func (u CdpActivation5) MarshalJSON() ([]byte, error) {
+	if u.CdpActivation1 != nil {
+		return utils.MarshalJSON(u.CdpActivation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpActivation5: all fields are null")
+}
+
+type CdpActivationMappedType string
+
+const (
+	CdpActivationMappedTypeMapOfAny              CdpActivationMappedType = "mapOfAny"
+	CdpActivationMappedTypeStr                   CdpActivationMappedType = "str"
+	CdpActivationMappedTypeNumber                CdpActivationMappedType = "number"
+	CdpActivationMappedTypeBoolean               CdpActivationMappedType = "boolean"
+	CdpActivationMappedTypeArrayOfCdpActivation5 CdpActivationMappedType = "arrayOfCdpActivation5"
+)
+
+// CdpActivationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CdpActivationMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfCdpActivation5 []CdpActivation5 `queryParam:"inline" union:"member"`
+
+	Type CdpActivationMappedType
+}
+
+func CreateCdpActivationMappedMapOfAny(mapOfAny map[string]any) CdpActivationMapped {
+	typ := CdpActivationMappedTypeMapOfAny
+
+	return CdpActivationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCdpActivationMappedStr(str string) CdpActivationMapped {
+	typ := CdpActivationMappedTypeStr
+
+	return CdpActivationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpActivationMappedNumber(number float64) CdpActivationMapped {
+	typ := CdpActivationMappedTypeNumber
+
+	return CdpActivationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpActivationMappedBoolean(boolean bool) CdpActivationMapped {
+	typ := CdpActivationMappedTypeBoolean
+
+	return CdpActivationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCdpActivationMappedArrayOfCdpActivation5(arrayOfCdpActivation5 []CdpActivation5) CdpActivationMapped {
+	typ := CdpActivationMappedTypeArrayOfCdpActivation5
+
+	return CdpActivationMapped{
+		ArrayOfCdpActivation5: arrayOfCdpActivation5,
+		Type:                  typ,
+	}
+}
+
+func (u *CdpActivationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpActivationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CdpActivationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpActivationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpActivationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpActivationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCdpActivation5 []CdpActivation5 = []CdpActivation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCdpActivation5, "", true, nil); err == nil {
+		u.ArrayOfCdpActivation5 = arrayOfCdpActivation5
+		u.Type = CdpActivationMappedTypeArrayOfCdpActivation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpActivationMapped", string(data))
+}
+
+func (u CdpActivationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCdpActivation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCdpActivation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpActivationMapped: all fields are null")
+}
 
 // CdpActivationStatus - The current status of the activation
 type CdpActivationStatus string
@@ -52,8 +322,10 @@ type CdpActivation struct {
 	// Whether the activation is active/enabled
 	IsEnabled *bool `json:"is_enabled,omitempty"`
 	// When the activation last ran (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	LastRunAt *time.Time    `json:"last_run_at,omitempty"`
-	Metadata  []CdpMetadata `json:"metadata,omitempty"`
+	LastRunAt *time.Time `json:"last_run_at,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CdpActivationMapped `json:"mapped,omitempty"`
+	Metadata []CdpMetadata        `json:"metadata,omitempty"`
 	// The name of the activation/sync job
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this activation
@@ -114,6 +386,13 @@ func (c *CdpActivation) GetLastRunAt() *time.Time {
 		return nil
 	}
 	return c.LastRunAt
+}
+
+func (c *CdpActivation) GetMapped() *CdpActivationMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CdpActivation) GetMetadata() []CdpMetadata {

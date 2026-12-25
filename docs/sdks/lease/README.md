@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("a83ca04c-29ca-427a-abbf-fd86def627f5"),
+            ID: unifiedgosdk.Pointer("eba63745-f259-450c-a04d-f0877472ac87"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -51,7 +51,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-27T12:21:51.441Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-27T16:21:16.755Z"),
         },
         ConnectionID: "<id>",
     })
@@ -59,7 +59,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```
@@ -97,6 +109,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -114,7 +127,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```
@@ -223,7 +248,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("664fac25-c1ac-4726-9a83-4b4e1413df77"),
+            ID: unifiedgosdk.Pointer("5a5ec5d6-dee4-4c2b-98d2-57c7646e541e"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -231,7 +256,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-27T12:21:51.442Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-27T16:21:16.756Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -240,7 +265,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```
@@ -350,7 +387,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("664fac25-c1ac-4726-9a83-4b4e1413df77"),
+            ID: unifiedgosdk.Pointer("5a5ec5d6-dee4-4c2b-98d2-57c7646e541e"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -358,7 +395,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-27T12:21:51.442Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-27T16:21:16.756Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -367,7 +404,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```

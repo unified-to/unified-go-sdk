@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HealthcareDocument1 struct {
+}
+
+func (h HealthcareDocument1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcareDocument1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcaredocument1
+// #endregion class-body-healthcaredocument1
+
+type HealthcareDocument5Type string
+
+const (
+	HealthcareDocument5TypeHealthcareDocument1 HealthcareDocument5Type = "HealthcareDocument_1"
+	HealthcareDocument5TypeStr                 HealthcareDocument5Type = "str"
+	HealthcareDocument5TypeNumber              HealthcareDocument5Type = "number"
+	HealthcareDocument5TypeBoolean             HealthcareDocument5Type = "boolean"
+)
+
+type HealthcareDocument5 struct {
+	HealthcareDocument1 *HealthcareDocument1 `queryParam:"inline" union:"member"`
+	Str                 *string              `queryParam:"inline" union:"member"`
+	Number              *float64             `queryParam:"inline" union:"member"`
+	Boolean             *bool                `queryParam:"inline" union:"member"`
+
+	Type HealthcareDocument5Type
+}
+
+func CreateHealthcareDocument5HealthcareDocument1(healthcareDocument1 HealthcareDocument1) HealthcareDocument5 {
+	typ := HealthcareDocument5TypeHealthcareDocument1
+
+	return HealthcareDocument5{
+		HealthcareDocument1: &healthcareDocument1,
+		Type:                typ,
+	}
+}
+
+func CreateHealthcareDocument5Str(str string) HealthcareDocument5 {
+	typ := HealthcareDocument5TypeStr
+
+	return HealthcareDocument5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareDocument5Number(number float64) HealthcareDocument5 {
+	typ := HealthcareDocument5TypeNumber
+
+	return HealthcareDocument5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareDocument5Boolean(boolean bool) HealthcareDocument5 {
+	typ := HealthcareDocument5TypeBoolean
+
+	return HealthcareDocument5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcareDocument5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareDocument5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcareDocument1 HealthcareDocument1 = HealthcareDocument1{}
+	if err := utils.UnmarshalJSON(data, &healthcareDocument1, "", true, nil); err == nil {
+		u.HealthcareDocument1 = &healthcareDocument1
+		u.Type = HealthcareDocument5TypeHealthcareDocument1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareDocument5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareDocument5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareDocument5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareDocument5", string(data))
+}
+
+func (u HealthcareDocument5) MarshalJSON() ([]byte, error) {
+	if u.HealthcareDocument1 != nil {
+		return utils.MarshalJSON(u.HealthcareDocument1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareDocument5: all fields are null")
+}
+
+type HealthcareDocumentMappedType string
+
+const (
+	HealthcareDocumentMappedTypeMapOfAny                   HealthcareDocumentMappedType = "mapOfAny"
+	HealthcareDocumentMappedTypeStr                        HealthcareDocumentMappedType = "str"
+	HealthcareDocumentMappedTypeNumber                     HealthcareDocumentMappedType = "number"
+	HealthcareDocumentMappedTypeBoolean                    HealthcareDocumentMappedType = "boolean"
+	HealthcareDocumentMappedTypeArrayOfHealthcareDocument5 HealthcareDocumentMappedType = "arrayOfHealthcareDocument5"
+)
+
+// HealthcareDocumentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcareDocumentMapped struct {
+	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
+	Str                        *string               `queryParam:"inline" union:"member"`
+	Number                     *float64              `queryParam:"inline" union:"member"`
+	Boolean                    *bool                 `queryParam:"inline" union:"member"`
+	ArrayOfHealthcareDocument5 []HealthcareDocument5 `queryParam:"inline" union:"member"`
+
+	Type HealthcareDocumentMappedType
+}
+
+func CreateHealthcareDocumentMappedMapOfAny(mapOfAny map[string]any) HealthcareDocumentMapped {
+	typ := HealthcareDocumentMappedTypeMapOfAny
+
+	return HealthcareDocumentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcareDocumentMappedStr(str string) HealthcareDocumentMapped {
+	typ := HealthcareDocumentMappedTypeStr
+
+	return HealthcareDocumentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareDocumentMappedNumber(number float64) HealthcareDocumentMapped {
+	typ := HealthcareDocumentMappedTypeNumber
+
+	return HealthcareDocumentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareDocumentMappedBoolean(boolean bool) HealthcareDocumentMapped {
+	typ := HealthcareDocumentMappedTypeBoolean
+
+	return HealthcareDocumentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcareDocumentMappedArrayOfHealthcareDocument5(arrayOfHealthcareDocument5 []HealthcareDocument5) HealthcareDocumentMapped {
+	typ := HealthcareDocumentMappedTypeArrayOfHealthcareDocument5
+
+	return HealthcareDocumentMapped{
+		ArrayOfHealthcareDocument5: arrayOfHealthcareDocument5,
+		Type:                       typ,
+	}
+}
+
+func (u *HealthcareDocumentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareDocumentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcareDocumentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareDocumentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareDocumentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareDocumentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcareDocument5 []HealthcareDocument5 = []HealthcareDocument5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcareDocument5, "", true, nil); err == nil {
+		u.ArrayOfHealthcareDocument5 = arrayOfHealthcareDocument5
+		u.Type = HealthcareDocumentMappedTypeArrayOfHealthcareDocument5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareDocumentMapped", string(data))
+}
+
+func (u HealthcareDocumentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcareDocument5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcareDocument5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareDocumentMapped: all fields are null")
+}
 
 // HealthcareDocumentStatus - Status of the document
 type HealthcareDocumentStatus string
@@ -112,6 +382,8 @@ type HealthcareDocument struct {
 	IsAiGenerated *bool `json:"is_ai_generated,omitempty"`
 	// Whether the document is an unsigned draft awaiting clinician review and sign-off (e.g. FHIR docStatus preliminary)
 	IsDraft *bool `json:"is_draft,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcareDocumentMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// MIME type of the document content (e.g. text/plain, application/pdf)
@@ -213,6 +485,13 @@ func (h *HealthcareDocument) GetIsDraft() *bool {
 		return nil
 	}
 	return h.IsDraft
+}
+
+func (h *HealthcareDocument) GetMapped() *HealthcareDocumentMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcareDocument) GetMetadata() []HealthcareMetadata {

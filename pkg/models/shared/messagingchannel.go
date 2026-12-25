@@ -3,23 +3,295 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type MessagingChannel1 struct {
+}
+
+func (m MessagingChannel1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MessagingChannel1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-messagingchannel1
+// #endregion class-body-messagingchannel1
+
+type MessagingChannel5Type string
+
+const (
+	MessagingChannel5TypeMessagingChannel1 MessagingChannel5Type = "MessagingChannel_1"
+	MessagingChannel5TypeStr               MessagingChannel5Type = "str"
+	MessagingChannel5TypeNumber            MessagingChannel5Type = "number"
+	MessagingChannel5TypeBoolean           MessagingChannel5Type = "boolean"
+)
+
+type MessagingChannel5 struct {
+	MessagingChannel1 *MessagingChannel1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type MessagingChannel5Type
+}
+
+func CreateMessagingChannel5MessagingChannel1(messagingChannel1 MessagingChannel1) MessagingChannel5 {
+	typ := MessagingChannel5TypeMessagingChannel1
+
+	return MessagingChannel5{
+		MessagingChannel1: &messagingChannel1,
+		Type:              typ,
+	}
+}
+
+func CreateMessagingChannel5Str(str string) MessagingChannel5 {
+	typ := MessagingChannel5TypeStr
+
+	return MessagingChannel5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMessagingChannel5Number(number float64) MessagingChannel5 {
+	typ := MessagingChannel5TypeNumber
+
+	return MessagingChannel5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMessagingChannel5Boolean(boolean bool) MessagingChannel5 {
+	typ := MessagingChannel5TypeBoolean
+
+	return MessagingChannel5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *MessagingChannel5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MessagingChannel5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var messagingChannel1 MessagingChannel1 = MessagingChannel1{}
+	if err := utils.UnmarshalJSON(data, &messagingChannel1, "", true, nil); err == nil {
+		u.MessagingChannel1 = &messagingChannel1
+		u.Type = MessagingChannel5TypeMessagingChannel1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MessagingChannel5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MessagingChannel5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MessagingChannel5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MessagingChannel5", string(data))
+}
+
+func (u MessagingChannel5) MarshalJSON() ([]byte, error) {
+	if u.MessagingChannel1 != nil {
+		return utils.MarshalJSON(u.MessagingChannel1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MessagingChannel5: all fields are null")
+}
+
+type MessagingChannelMappedType string
+
+const (
+	MessagingChannelMappedTypeMapOfAny                 MessagingChannelMappedType = "mapOfAny"
+	MessagingChannelMappedTypeStr                      MessagingChannelMappedType = "str"
+	MessagingChannelMappedTypeNumber                   MessagingChannelMappedType = "number"
+	MessagingChannelMappedTypeBoolean                  MessagingChannelMappedType = "boolean"
+	MessagingChannelMappedTypeArrayOfMessagingChannel5 MessagingChannelMappedType = "arrayOfMessagingChannel5"
+)
+
+// MessagingChannelMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type MessagingChannelMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfMessagingChannel5 []MessagingChannel5 `queryParam:"inline" union:"member"`
+
+	Type MessagingChannelMappedType
+}
+
+func CreateMessagingChannelMappedMapOfAny(mapOfAny map[string]any) MessagingChannelMapped {
+	typ := MessagingChannelMappedTypeMapOfAny
+
+	return MessagingChannelMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateMessagingChannelMappedStr(str string) MessagingChannelMapped {
+	typ := MessagingChannelMappedTypeStr
+
+	return MessagingChannelMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMessagingChannelMappedNumber(number float64) MessagingChannelMapped {
+	typ := MessagingChannelMappedTypeNumber
+
+	return MessagingChannelMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMessagingChannelMappedBoolean(boolean bool) MessagingChannelMapped {
+	typ := MessagingChannelMappedTypeBoolean
+
+	return MessagingChannelMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateMessagingChannelMappedArrayOfMessagingChannel5(arrayOfMessagingChannel5 []MessagingChannel5) MessagingChannelMapped {
+	typ := MessagingChannelMappedTypeArrayOfMessagingChannel5
+
+	return MessagingChannelMapped{
+		ArrayOfMessagingChannel5: arrayOfMessagingChannel5,
+		Type:                     typ,
+	}
+}
+
+func (u *MessagingChannelMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MessagingChannelMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = MessagingChannelMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MessagingChannelMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MessagingChannelMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MessagingChannelMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfMessagingChannel5 []MessagingChannel5 = []MessagingChannel5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfMessagingChannel5, "", true, nil); err == nil {
+		u.ArrayOfMessagingChannel5 = arrayOfMessagingChannel5
+		u.Type = MessagingChannelMappedTypeArrayOfMessagingChannel5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MessagingChannelMapped", string(data))
+}
+
+func (u MessagingChannelMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfMessagingChannel5 != nil {
+		return utils.MarshalJSON(u.ArrayOfMessagingChannel5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MessagingChannelMapped: all fields are null")
+}
+
 type MessagingChannel struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time          `json:"created_at,omitempty"`
-	Description    *string             `json:"description,omitempty"`
-	HasSubchannels *bool               `json:"has_subchannels,omitempty"`
-	ID             *string             `json:"id,omitempty"`
-	IsActive       *bool               `json:"is_active,omitempty"`
-	IsPrivate      *bool               `json:"is_private,omitempty"`
-	Members        []MessagingMember   `json:"members,omitempty"`
-	Metadata       []MessagingMetadata `json:"metadata,omitempty"`
-	Name           *string             `json:"name,omitempty"`
-	ParentID       *string             `json:"parent_id,omitempty"`
-	Raw            map[string]any      `json:"raw,omitempty"`
+	CreatedAt      *time.Time `json:"created_at,omitempty"`
+	Description    *string    `json:"description,omitempty"`
+	HasSubchannels *bool      `json:"has_subchannels,omitempty"`
+	ID             *string    `json:"id,omitempty"`
+	IsActive       *bool      `json:"is_active,omitempty"`
+	IsPrivate      *bool      `json:"is_private,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *MessagingChannelMapped `json:"mapped,omitempty"`
+	Members  []MessagingMember       `json:"members,omitempty"`
+	Metadata []MessagingMetadata     `json:"metadata,omitempty"`
+	Name     *string                 `json:"name,omitempty"`
+	ParentID *string                 `json:"parent_id,omitempty"`
+	Raw      map[string]any          `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	WebURL    *string    `json:"web_url,omitempty"`
@@ -76,6 +348,13 @@ func (m *MessagingChannel) GetIsPrivate() *bool {
 		return nil
 	}
 	return m.IsPrivate
+}
+
+func (m *MessagingChannel) GetMapped() *MessagingChannelMapped {
+	if m == nil {
+		return nil
+	}
+	return m.Mapped
 }
 
 func (m *MessagingChannel) GetMembers() []MessagingMember {

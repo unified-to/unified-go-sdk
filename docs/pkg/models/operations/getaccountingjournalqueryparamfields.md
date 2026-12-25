@@ -36,3 +36,4 @@ value := operations.GetAccountingJournalQueryParamFieldsID
 | `GetAccountingJournalQueryParamFieldsIsInclusiveOfTax` | is_inclusive_of_tax                                    |
 | `GetAccountingJournalQueryParamFieldsMetadata`         | metadata                                               |
 | `GetAccountingJournalQueryParamFieldsRaw`              | raw                                                    |
+| `GetAccountingJournalQueryParamFieldsMapped`           | mapped                                                 |

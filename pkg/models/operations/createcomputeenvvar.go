@@ -22,6 +22,7 @@ const (
 	CreateComputeEnvvarQueryParamFieldsIsSecret     CreateComputeEnvvarQueryParamFields = "is_secret"
 	CreateComputeEnvvarQueryParamFieldsMetadata     CreateComputeEnvvarQueryParamFields = "metadata"
 	CreateComputeEnvvarQueryParamFieldsRaw          CreateComputeEnvvarQueryParamFields = "raw"
+	CreateComputeEnvvarQueryParamFieldsMapped       CreateComputeEnvvarQueryParamFields = "mapped"
 )
 
 func (e CreateComputeEnvvarQueryParamFields) ToPointer() *CreateComputeEnvvarQueryParamFields {
@@ -41,6 +42,7 @@ func CreateComputeEnvvarQueryParamFieldsValues() []CreateComputeEnvvarQueryParam
 		CreateComputeEnvvarQueryParamFieldsIsSecret,
 		CreateComputeEnvvarQueryParamFieldsMetadata,
 		CreateComputeEnvvarQueryParamFieldsRaw,
+		CreateComputeEnvvarQueryParamFieldsMapped,
 	}
 }
 func (e *CreateComputeEnvvarQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *CreateComputeEnvvarQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateComputeEnvvarQueryParamFields(v)
 		return nil
 	default:

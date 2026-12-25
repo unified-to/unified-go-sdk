@@ -28,6 +28,7 @@ const (
 	QueryParamFieldsOrganizationID      QueryParamFields = "organization_id"
 	QueryParamFieldsMetadata            QueryParamFields = "metadata"
 	QueryParamFieldsRaw                 QueryParamFields = "raw"
+	QueryParamFieldsMapped              QueryParamFields = "mapped"
 )
 
 func (e QueryParamFields) ToPointer() *QueryParamFields {
@@ -53,6 +54,7 @@ func QueryParamFieldsValues() []QueryParamFields {
 		QueryParamFieldsOrganizationID,
 		QueryParamFieldsMetadata,
 		QueryParamFieldsRaw,
+		QueryParamFieldsMapped,
 	}
 }
 func (e *QueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *QueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = QueryParamFields(v)
 		return nil
 	default:

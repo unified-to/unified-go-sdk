@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeGputype != nil {
-        // handle response
+        switch res.ComputeGputype.Mapped.Type {
+            case shared.ComputeGputypeMappedTypeMapOfAny:
+                // res.ComputeGputype.Mapped.MapOfAny is populated
+            case shared.ComputeGputypeMappedTypeStr:
+                // res.ComputeGputype.Mapped.Str is populated
+            case shared.ComputeGputypeMappedTypeNumber:
+                // res.ComputeGputype.Mapped.Number is populated
+            case shared.ComputeGputypeMappedTypeBoolean:
+                // res.ComputeGputype.Mapped.Boolean is populated
+            case shared.ComputeGputypeMappedTypeArrayOfComputeGputype5:
+                // res.ComputeGputype.Mapped.ArrayOfComputeGputype5 is populated
+        }
+
     }
 }
 ```

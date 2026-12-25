@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PlmChange1 struct {
+}
+
+func (p PlmChange1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlmChange1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-plmchange1
+// #endregion class-body-plmchange1
+
+type PlmChange5Type string
+
+const (
+	PlmChange5TypePlmChange1 PlmChange5Type = "PlmChange_1"
+	PlmChange5TypeStr        PlmChange5Type = "str"
+	PlmChange5TypeNumber     PlmChange5Type = "number"
+	PlmChange5TypeBoolean    PlmChange5Type = "boolean"
+)
+
+type PlmChange5 struct {
+	PlmChange1 *PlmChange1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type PlmChange5Type
+}
+
+func CreatePlmChange5PlmChange1(plmChange1 PlmChange1) PlmChange5 {
+	typ := PlmChange5TypePlmChange1
+
+	return PlmChange5{
+		PlmChange1: &plmChange1,
+		Type:       typ,
+	}
+}
+
+func CreatePlmChange5Str(str string) PlmChange5 {
+	typ := PlmChange5TypeStr
+
+	return PlmChange5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmChange5Number(number float64) PlmChange5 {
+	typ := PlmChange5TypeNumber
+
+	return PlmChange5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmChange5Boolean(boolean bool) PlmChange5 {
+	typ := PlmChange5TypeBoolean
+
+	return PlmChange5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PlmChange5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmChange5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var plmChange1 PlmChange1 = PlmChange1{}
+	if err := utils.UnmarshalJSON(data, &plmChange1, "", true, nil); err == nil {
+		u.PlmChange1 = &plmChange1
+		u.Type = PlmChange5TypePlmChange1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmChange5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmChange5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmChange5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmChange5", string(data))
+}
+
+func (u PlmChange5) MarshalJSON() ([]byte, error) {
+	if u.PlmChange1 != nil {
+		return utils.MarshalJSON(u.PlmChange1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmChange5: all fields are null")
+}
+
+type PlmChangeMappedType string
+
+const (
+	PlmChangeMappedTypeMapOfAny          PlmChangeMappedType = "mapOfAny"
+	PlmChangeMappedTypeStr               PlmChangeMappedType = "str"
+	PlmChangeMappedTypeNumber            PlmChangeMappedType = "number"
+	PlmChangeMappedTypeBoolean           PlmChangeMappedType = "boolean"
+	PlmChangeMappedTypeArrayOfPlmChange5 PlmChangeMappedType = "arrayOfPlmChange5"
+)
+
+// PlmChangeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PlmChangeMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfPlmChange5 []PlmChange5   `queryParam:"inline" union:"member"`
+
+	Type PlmChangeMappedType
+}
+
+func CreatePlmChangeMappedMapOfAny(mapOfAny map[string]any) PlmChangeMapped {
+	typ := PlmChangeMappedTypeMapOfAny
+
+	return PlmChangeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePlmChangeMappedStr(str string) PlmChangeMapped {
+	typ := PlmChangeMappedTypeStr
+
+	return PlmChangeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmChangeMappedNumber(number float64) PlmChangeMapped {
+	typ := PlmChangeMappedTypeNumber
+
+	return PlmChangeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmChangeMappedBoolean(boolean bool) PlmChangeMapped {
+	typ := PlmChangeMappedTypeBoolean
+
+	return PlmChangeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePlmChangeMappedArrayOfPlmChange5(arrayOfPlmChange5 []PlmChange5) PlmChangeMapped {
+	typ := PlmChangeMappedTypeArrayOfPlmChange5
+
+	return PlmChangeMapped{
+		ArrayOfPlmChange5: arrayOfPlmChange5,
+		Type:              typ,
+	}
+}
+
+func (u *PlmChangeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmChangeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PlmChangeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmChangeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmChangeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmChangeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPlmChange5 []PlmChange5 = []PlmChange5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPlmChange5, "", true, nil); err == nil {
+		u.ArrayOfPlmChange5 = arrayOfPlmChange5
+		u.Type = PlmChangeMappedTypeArrayOfPlmChange5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmChangeMapped", string(data))
+}
+
+func (u PlmChangeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPlmChange5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPlmChange5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmChangeMapped: all fields are null")
+}
 
 type PlmChangeStatus string
 
@@ -97,9 +367,11 @@ type PlmChange struct {
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 	ID        *string    `json:"id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	ImplementedAt *time.Time    `json:"implemented_at,omitempty"`
-	Metadata      []PlmMetadata `json:"metadata,omitempty"`
-	Name          *string       `json:"name,omitempty"`
+	ImplementedAt *time.Time `json:"implemented_at,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PlmChangeMapped `json:"mapped,omitempty"`
+	Metadata []PlmMetadata    `json:"metadata,omitempty"`
+	Name     *string          `json:"name,omitempty"`
 	// Change number, e.g. ECO-0042
 	Number *string `json:"number,omitempty"`
 	// Vendor priority value
@@ -187,6 +459,13 @@ func (p *PlmChange) GetImplementedAt() *time.Time {
 		return nil
 	}
 	return p.ImplementedAt
+}
+
+func (p *PlmChange) GetMapped() *PlmChangeMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PlmChange) GetMetadata() []PlmMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AssessmentPackage1 struct {
+}
+
+func (a AssessmentPackage1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AssessmentPackage1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-assessmentpackage1
+// #endregion class-body-assessmentpackage1
+
+type AssessmentPackage5Type string
+
+const (
+	AssessmentPackage5TypeAssessmentPackage1 AssessmentPackage5Type = "AssessmentPackage_1"
+	AssessmentPackage5TypeStr                AssessmentPackage5Type = "str"
+	AssessmentPackage5TypeNumber             AssessmentPackage5Type = "number"
+	AssessmentPackage5TypeBoolean            AssessmentPackage5Type = "boolean"
+)
+
+type AssessmentPackage5 struct {
+	AssessmentPackage1 *AssessmentPackage1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type AssessmentPackage5Type
+}
+
+func CreateAssessmentPackage5AssessmentPackage1(assessmentPackage1 AssessmentPackage1) AssessmentPackage5 {
+	typ := AssessmentPackage5TypeAssessmentPackage1
+
+	return AssessmentPackage5{
+		AssessmentPackage1: &assessmentPackage1,
+		Type:               typ,
+	}
+}
+
+func CreateAssessmentPackage5Str(str string) AssessmentPackage5 {
+	typ := AssessmentPackage5TypeStr
+
+	return AssessmentPackage5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAssessmentPackage5Number(number float64) AssessmentPackage5 {
+	typ := AssessmentPackage5TypeNumber
+
+	return AssessmentPackage5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAssessmentPackage5Boolean(boolean bool) AssessmentPackage5 {
+	typ := AssessmentPackage5TypeBoolean
+
+	return AssessmentPackage5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AssessmentPackage5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AssessmentPackage5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var assessmentPackage1 AssessmentPackage1 = AssessmentPackage1{}
+	if err := utils.UnmarshalJSON(data, &assessmentPackage1, "", true, nil); err == nil {
+		u.AssessmentPackage1 = &assessmentPackage1
+		u.Type = AssessmentPackage5TypeAssessmentPackage1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AssessmentPackage5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AssessmentPackage5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AssessmentPackage5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AssessmentPackage5", string(data))
+}
+
+func (u AssessmentPackage5) MarshalJSON() ([]byte, error) {
+	if u.AssessmentPackage1 != nil {
+		return utils.MarshalJSON(u.AssessmentPackage1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AssessmentPackage5: all fields are null")
+}
+
+type AssessmentPackageMappedType string
+
+const (
+	AssessmentPackageMappedTypeMapOfAny                  AssessmentPackageMappedType = "mapOfAny"
+	AssessmentPackageMappedTypeStr                       AssessmentPackageMappedType = "str"
+	AssessmentPackageMappedTypeNumber                    AssessmentPackageMappedType = "number"
+	AssessmentPackageMappedTypeBoolean                   AssessmentPackageMappedType = "boolean"
+	AssessmentPackageMappedTypeArrayOfAssessmentPackage5 AssessmentPackageMappedType = "arrayOfAssessmentPackage5"
+)
+
+// AssessmentPackageMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AssessmentPackageMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfAssessmentPackage5 []AssessmentPackage5 `queryParam:"inline" union:"member"`
+
+	Type AssessmentPackageMappedType
+}
+
+func CreateAssessmentPackageMappedMapOfAny(mapOfAny map[string]any) AssessmentPackageMapped {
+	typ := AssessmentPackageMappedTypeMapOfAny
+
+	return AssessmentPackageMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAssessmentPackageMappedStr(str string) AssessmentPackageMapped {
+	typ := AssessmentPackageMappedTypeStr
+
+	return AssessmentPackageMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAssessmentPackageMappedNumber(number float64) AssessmentPackageMapped {
+	typ := AssessmentPackageMappedTypeNumber
+
+	return AssessmentPackageMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAssessmentPackageMappedBoolean(boolean bool) AssessmentPackageMapped {
+	typ := AssessmentPackageMappedTypeBoolean
+
+	return AssessmentPackageMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAssessmentPackageMappedArrayOfAssessmentPackage5(arrayOfAssessmentPackage5 []AssessmentPackage5) AssessmentPackageMapped {
+	typ := AssessmentPackageMappedTypeArrayOfAssessmentPackage5
+
+	return AssessmentPackageMapped{
+		ArrayOfAssessmentPackage5: arrayOfAssessmentPackage5,
+		Type:                      typ,
+	}
+}
+
+func (u *AssessmentPackageMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AssessmentPackageMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AssessmentPackageMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AssessmentPackageMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AssessmentPackageMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AssessmentPackageMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAssessmentPackage5 []AssessmentPackage5 = []AssessmentPackage5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAssessmentPackage5, "", true, nil); err == nil {
+		u.ArrayOfAssessmentPackage5 = arrayOfAssessmentPackage5
+		u.Type = AssessmentPackageMappedTypeArrayOfAssessmentPackage5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AssessmentPackageMapped", string(data))
+}
+
+func (u AssessmentPackageMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAssessmentPackage5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAssessmentPackage5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AssessmentPackageMapped: all fields are null")
+}
 
 type AssessmentPackageType string
 
@@ -65,6 +335,8 @@ type AssessmentPackage struct {
 	InfoURL *string `json:"info_url,omitempty"`
 	// Integration types that support this package
 	IntegrationTypes []string `json:"integration_types,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *AssessmentPackageMapped `json:"mapped,omitempty"`
 	// Maximum possible score if this assessment returns a score
 	MaxScore *float64             `json:"max_score,omitempty"`
 	Metadata []AssessmentMetadata `json:"metadata,omitempty"`
@@ -157,6 +429,13 @@ func (a *AssessmentPackage) GetIntegrationTypes() []string {
 		return nil
 	}
 	return a.IntegrationTypes
+}
+
+func (a *AssessmentPackage) GetMapped() *AssessmentPackageMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AssessmentPackage) GetMaxScore() *float64 {

@@ -41,3 +41,4 @@ value := operations.ListVerificationRequestsQueryParamFieldsID
 | `ListVerificationRequestsQueryParamFieldsResponseSource`            | response_source                                                     |
 | `ListVerificationRequestsQueryParamFieldsMetadata`                  | metadata                                                            |
 | `ListVerificationRequestsQueryParamFieldsRaw`                       | raw                                                                 |
+| `ListVerificationRequestsQueryParamFieldsMapped`                    | mapped                                                              |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HrisTimeshift1 struct {
+}
+
+func (h HrisTimeshift1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisTimeshift1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hristimeshift1
+// #endregion class-body-hristimeshift1
+
+type HrisTimeshift5Type string
+
+const (
+	HrisTimeshift5TypeHrisTimeshift1 HrisTimeshift5Type = "HrisTimeshift_1"
+	HrisTimeshift5TypeStr            HrisTimeshift5Type = "str"
+	HrisTimeshift5TypeNumber         HrisTimeshift5Type = "number"
+	HrisTimeshift5TypeBoolean        HrisTimeshift5Type = "boolean"
+)
+
+type HrisTimeshift5 struct {
+	HrisTimeshift1 *HrisTimeshift1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type HrisTimeshift5Type
+}
+
+func CreateHrisTimeshift5HrisTimeshift1(hrisTimeshift1 HrisTimeshift1) HrisTimeshift5 {
+	typ := HrisTimeshift5TypeHrisTimeshift1
+
+	return HrisTimeshift5{
+		HrisTimeshift1: &hrisTimeshift1,
+		Type:           typ,
+	}
+}
+
+func CreateHrisTimeshift5Str(str string) HrisTimeshift5 {
+	typ := HrisTimeshift5TypeStr
+
+	return HrisTimeshift5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisTimeshift5Number(number float64) HrisTimeshift5 {
+	typ := HrisTimeshift5TypeNumber
+
+	return HrisTimeshift5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisTimeshift5Boolean(boolean bool) HrisTimeshift5 {
+	typ := HrisTimeshift5TypeBoolean
+
+	return HrisTimeshift5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisTimeshift5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisTimeshift5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisTimeshift1 HrisTimeshift1 = HrisTimeshift1{}
+	if err := utils.UnmarshalJSON(data, &hrisTimeshift1, "", true, nil); err == nil {
+		u.HrisTimeshift1 = &hrisTimeshift1
+		u.Type = HrisTimeshift5TypeHrisTimeshift1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisTimeshift5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisTimeshift5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisTimeshift5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisTimeshift5", string(data))
+}
+
+func (u HrisTimeshift5) MarshalJSON() ([]byte, error) {
+	if u.HrisTimeshift1 != nil {
+		return utils.MarshalJSON(u.HrisTimeshift1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisTimeshift5: all fields are null")
+}
+
+type HrisTimeshiftMappedType string
+
+const (
+	HrisTimeshiftMappedTypeMapOfAny              HrisTimeshiftMappedType = "mapOfAny"
+	HrisTimeshiftMappedTypeStr                   HrisTimeshiftMappedType = "str"
+	HrisTimeshiftMappedTypeNumber                HrisTimeshiftMappedType = "number"
+	HrisTimeshiftMappedTypeBoolean               HrisTimeshiftMappedType = "boolean"
+	HrisTimeshiftMappedTypeArrayOfHrisTimeshift5 HrisTimeshiftMappedType = "arrayOfHrisTimeshift5"
+)
+
+// HrisTimeshiftMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisTimeshiftMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfHrisTimeshift5 []HrisTimeshift5 `queryParam:"inline" union:"member"`
+
+	Type HrisTimeshiftMappedType
+}
+
+func CreateHrisTimeshiftMappedMapOfAny(mapOfAny map[string]any) HrisTimeshiftMapped {
+	typ := HrisTimeshiftMappedTypeMapOfAny
+
+	return HrisTimeshiftMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisTimeshiftMappedStr(str string) HrisTimeshiftMapped {
+	typ := HrisTimeshiftMappedTypeStr
+
+	return HrisTimeshiftMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisTimeshiftMappedNumber(number float64) HrisTimeshiftMapped {
+	typ := HrisTimeshiftMappedTypeNumber
+
+	return HrisTimeshiftMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisTimeshiftMappedBoolean(boolean bool) HrisTimeshiftMapped {
+	typ := HrisTimeshiftMappedTypeBoolean
+
+	return HrisTimeshiftMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisTimeshiftMappedArrayOfHrisTimeshift5(arrayOfHrisTimeshift5 []HrisTimeshift5) HrisTimeshiftMapped {
+	typ := HrisTimeshiftMappedTypeArrayOfHrisTimeshift5
+
+	return HrisTimeshiftMapped{
+		ArrayOfHrisTimeshift5: arrayOfHrisTimeshift5,
+		Type:                  typ,
+	}
+}
+
+func (u *HrisTimeshiftMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisTimeshiftMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisTimeshiftMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisTimeshiftMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisTimeshiftMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisTimeshiftMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisTimeshift5 []HrisTimeshift5 = []HrisTimeshift5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisTimeshift5, "", true, nil); err == nil {
+		u.ArrayOfHrisTimeshift5 = arrayOfHrisTimeshift5
+		u.Type = HrisTimeshiftMappedTypeArrayOfHrisTimeshift5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisTimeshiftMapped", string(data))
+}
+
+func (u HrisTimeshiftMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisTimeshift5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisTimeshift5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisTimeshiftMapped: all fields are null")
+}
 
 type HrisTimeshift struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -27,9 +297,11 @@ type HrisTimeshift struct {
 	ID         *string  `json:"id,omitempty"`
 	IsApproved *bool    `json:"is_approved,omitempty"`
 	// (reference to HrisLocation)
-	LocationID *string        `json:"location_id,omitempty"`
-	Metadata   []HrisMetadata `json:"metadata,omitempty"`
-	Raw        map[string]any `json:"raw,omitempty"`
+	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisTimeshiftMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata       `json:"metadata,omitempty"`
+	Raw      map[string]any       `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time `json:"start_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -129,6 +401,13 @@ func (h *HrisTimeshift) GetLocationID() *string {
 		return nil
 	}
 	return h.LocationID
+}
+
+func (h *HrisTimeshift) GetMapped() *HrisTimeshiftMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisTimeshift) GetMetadata() []HrisMetadata {

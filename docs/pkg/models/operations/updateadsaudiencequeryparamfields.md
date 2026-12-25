@@ -33,3 +33,4 @@ value := operations.UpdateAdsAudienceQueryParamFieldsID
 | `UpdateAdsAudienceQueryParamFieldsTargeting`              | targeting                                                 |
 | `UpdateAdsAudienceQueryParamFieldsMetadata`               | metadata                                                  |
 | `UpdateAdsAudienceQueryParamFieldsRaw`                    | raw                                                       |
+| `UpdateAdsAudienceQueryParamFieldsMapped`                 | mapped                                                    |

@@ -27,3 +27,4 @@ value := operations.PatchLmsClassQueryParamFieldsID
 | `PatchLmsClassQueryParamFieldsStudents`    | students                                   |
 | `PatchLmsClassQueryParamFieldsMetadata`    | metadata                                   |
 | `PatchLmsClassQueryParamFieldsRaw`         | raw                                        |
+| `PatchLmsClassQueryParamFieldsMapped`      | mapped                                     |

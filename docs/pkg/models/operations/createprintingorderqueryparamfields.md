@@ -33,3 +33,4 @@ value := operations.CreatePrintingOrderQueryParamFieldsID
 | `CreatePrintingOrderQueryParamFieldsShipments`          | shipments                                               |
 | `CreatePrintingOrderQueryParamFieldsMetadata`           | metadata                                                |
 | `CreatePrintingOrderQueryParamFieldsRaw`                | raw                                                     |
+| `CreatePrintingOrderQueryParamFieldsMapped`             | mapped                                                  |

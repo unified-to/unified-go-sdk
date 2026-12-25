@@ -26,3 +26,4 @@ value := operations.CreateKmsCommentQueryParamFieldsID
 | `CreateKmsCommentQueryParamFieldsParentID`    | parent_id                                     |
 | `CreateKmsCommentQueryParamFieldsMetadata`    | metadata                                      |
 | `CreateKmsCommentQueryParamFieldsRaw`         | raw                                           |
+| `CreateKmsCommentQueryParamFieldsMapped`      | mapped                                        |

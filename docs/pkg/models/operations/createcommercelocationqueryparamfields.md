@@ -37,4 +37,5 @@ value := operations.CreateCommerceLocationQueryParamFieldsID
 | `CreateCommerceLocationQueryParamFieldsMedia`          | media                                                  |
 | `CreateCommerceLocationQueryParamFieldsMetadata`       | metadata                                               |
 | `CreateCommerceLocationQueryParamFieldsRaw`            | raw                                                    |
+| `CreateCommerceLocationQueryParamFieldsMapped`         | mapped                                                 |
 | `CreateCommerceLocationQueryParamFieldsCategories`     | categories                                             |

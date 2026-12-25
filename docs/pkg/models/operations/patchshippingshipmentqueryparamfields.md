@@ -56,3 +56,4 @@ value := operations.PatchShippingShipmentQueryParamFieldsID
 | `PatchShippingShipmentQueryParamFieldsLineitems`                 | lineitems                                                        |
 | `PatchShippingShipmentQueryParamFieldsMetadata`                  | metadata                                                         |
 | `PatchShippingShipmentQueryParamFieldsRaw`                       | raw                                                              |
+| `PatchShippingShipmentQueryParamFieldsMapped`                    | mapped                                                           |

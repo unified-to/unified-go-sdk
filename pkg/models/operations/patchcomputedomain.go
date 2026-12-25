@@ -22,6 +22,7 @@ const (
 	PatchComputeDomainQueryParamFieldsRedirectURL PatchComputeDomainQueryParamFields = "redirect_url"
 	PatchComputeDomainQueryParamFieldsMetadata    PatchComputeDomainQueryParamFields = "metadata"
 	PatchComputeDomainQueryParamFieldsRaw         PatchComputeDomainQueryParamFields = "raw"
+	PatchComputeDomainQueryParamFieldsMapped      PatchComputeDomainQueryParamFields = "mapped"
 )
 
 func (e PatchComputeDomainQueryParamFields) ToPointer() *PatchComputeDomainQueryParamFields {
@@ -41,6 +42,7 @@ func PatchComputeDomainQueryParamFieldsValues() []PatchComputeDomainQueryParamFi
 		PatchComputeDomainQueryParamFieldsRedirectURL,
 		PatchComputeDomainQueryParamFieldsMetadata,
 		PatchComputeDomainQueryParamFieldsRaw,
+		PatchComputeDomainQueryParamFieldsMapped,
 	}
 }
 func (e *PatchComputeDomainQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *PatchComputeDomainQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchComputeDomainQueryParamFields(v)
 		return nil
 	default:

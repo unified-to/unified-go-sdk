@@ -25,6 +25,7 @@ const (
 	UpdateAtsCompanyQueryParamFieldsFees         UpdateAtsCompanyQueryParamFields = "fees"
 	UpdateAtsCompanyQueryParamFieldsLogoURL      UpdateAtsCompanyQueryParamFields = "logo_url"
 	UpdateAtsCompanyQueryParamFieldsRaw          UpdateAtsCompanyQueryParamFields = "raw"
+	UpdateAtsCompanyQueryParamFieldsMapped       UpdateAtsCompanyQueryParamFields = "mapped"
 )
 
 func (e UpdateAtsCompanyQueryParamFields) ToPointer() *UpdateAtsCompanyQueryParamFields {
@@ -47,6 +48,7 @@ func UpdateAtsCompanyQueryParamFieldsValues() []UpdateAtsCompanyQueryParamFields
 		UpdateAtsCompanyQueryParamFieldsFees,
 		UpdateAtsCompanyQueryParamFieldsLogoURL,
 		UpdateAtsCompanyQueryParamFieldsRaw,
+		UpdateAtsCompanyQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateAtsCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *UpdateAtsCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "logo_url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateAtsCompanyQueryParamFields(v)
 		return nil
 	default:

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingExpensereport1 struct {
+}
+
+func (a AccountingExpensereport1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingExpensereport1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingexpensereport1
+// #endregion class-body-accountingexpensereport1
+
+type AccountingExpensereport5Type string
+
+const (
+	AccountingExpensereport5TypeAccountingExpensereport1 AccountingExpensereport5Type = "AccountingExpensereport_1"
+	AccountingExpensereport5TypeStr                      AccountingExpensereport5Type = "str"
+	AccountingExpensereport5TypeNumber                   AccountingExpensereport5Type = "number"
+	AccountingExpensereport5TypeBoolean                  AccountingExpensereport5Type = "boolean"
+)
+
+type AccountingExpensereport5 struct {
+	AccountingExpensereport1 *AccountingExpensereport1 `queryParam:"inline" union:"member"`
+	Str                      *string                   `queryParam:"inline" union:"member"`
+	Number                   *float64                  `queryParam:"inline" union:"member"`
+	Boolean                  *bool                     `queryParam:"inline" union:"member"`
+
+	Type AccountingExpensereport5Type
+}
+
+func CreateAccountingExpensereport5AccountingExpensereport1(accountingExpensereport1 AccountingExpensereport1) AccountingExpensereport5 {
+	typ := AccountingExpensereport5TypeAccountingExpensereport1
+
+	return AccountingExpensereport5{
+		AccountingExpensereport1: &accountingExpensereport1,
+		Type:                     typ,
+	}
+}
+
+func CreateAccountingExpensereport5Str(str string) AccountingExpensereport5 {
+	typ := AccountingExpensereport5TypeStr
+
+	return AccountingExpensereport5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingExpensereport5Number(number float64) AccountingExpensereport5 {
+	typ := AccountingExpensereport5TypeNumber
+
+	return AccountingExpensereport5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingExpensereport5Boolean(boolean bool) AccountingExpensereport5 {
+	typ := AccountingExpensereport5TypeBoolean
+
+	return AccountingExpensereport5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingExpensereport5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingExpensereport5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingExpensereport1 AccountingExpensereport1 = AccountingExpensereport1{}
+	if err := utils.UnmarshalJSON(data, &accountingExpensereport1, "", true, nil); err == nil {
+		u.AccountingExpensereport1 = &accountingExpensereport1
+		u.Type = AccountingExpensereport5TypeAccountingExpensereport1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingExpensereport5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingExpensereport5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingExpensereport5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingExpensereport5", string(data))
+}
+
+func (u AccountingExpensereport5) MarshalJSON() ([]byte, error) {
+	if u.AccountingExpensereport1 != nil {
+		return utils.MarshalJSON(u.AccountingExpensereport1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingExpensereport5: all fields are null")
+}
+
+type AccountingExpensereportMappedType string
+
+const (
+	AccountingExpensereportMappedTypeMapOfAny                        AccountingExpensereportMappedType = "mapOfAny"
+	AccountingExpensereportMappedTypeStr                             AccountingExpensereportMappedType = "str"
+	AccountingExpensereportMappedTypeNumber                          AccountingExpensereportMappedType = "number"
+	AccountingExpensereportMappedTypeBoolean                         AccountingExpensereportMappedType = "boolean"
+	AccountingExpensereportMappedTypeArrayOfAccountingExpensereport5 AccountingExpensereportMappedType = "arrayOfAccountingExpensereport5"
+)
+
+// AccountingExpensereportMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingExpensereportMapped struct {
+	MapOfAny                        map[string]any             `queryParam:"inline" union:"member"`
+	Str                             *string                    `queryParam:"inline" union:"member"`
+	Number                          *float64                   `queryParam:"inline" union:"member"`
+	Boolean                         *bool                      `queryParam:"inline" union:"member"`
+	ArrayOfAccountingExpensereport5 []AccountingExpensereport5 `queryParam:"inline" union:"member"`
+
+	Type AccountingExpensereportMappedType
+}
+
+func CreateAccountingExpensereportMappedMapOfAny(mapOfAny map[string]any) AccountingExpensereportMapped {
+	typ := AccountingExpensereportMappedTypeMapOfAny
+
+	return AccountingExpensereportMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingExpensereportMappedStr(str string) AccountingExpensereportMapped {
+	typ := AccountingExpensereportMappedTypeStr
+
+	return AccountingExpensereportMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingExpensereportMappedNumber(number float64) AccountingExpensereportMapped {
+	typ := AccountingExpensereportMappedTypeNumber
+
+	return AccountingExpensereportMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingExpensereportMappedBoolean(boolean bool) AccountingExpensereportMapped {
+	typ := AccountingExpensereportMappedTypeBoolean
+
+	return AccountingExpensereportMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingExpensereportMappedArrayOfAccountingExpensereport5(arrayOfAccountingExpensereport5 []AccountingExpensereport5) AccountingExpensereportMapped {
+	typ := AccountingExpensereportMappedTypeArrayOfAccountingExpensereport5
+
+	return AccountingExpensereportMapped{
+		ArrayOfAccountingExpensereport5: arrayOfAccountingExpensereport5,
+		Type:                            typ,
+	}
+}
+
+func (u *AccountingExpensereportMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingExpensereportMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingExpensereportMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingExpensereportMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingExpensereportMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingExpensereportMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingExpensereport5 []AccountingExpensereport5 = []AccountingExpensereport5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingExpensereport5, "", true, nil); err == nil {
+		u.ArrayOfAccountingExpensereport5 = arrayOfAccountingExpensereport5
+		u.Type = AccountingExpensereportMappedTypeArrayOfAccountingExpensereport5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingExpensereportMapped", string(data))
+}
+
+func (u AccountingExpensereportMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingExpensereport5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingExpensereport5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingExpensereportMapped: all fields are null")
+}
 
 type AccountingExpensereportStatus string
 
@@ -60,9 +330,11 @@ type AccountingExpensereport struct {
 	ExternalNumber *string              `json:"external_number,omitempty"`
 	ID             *string              `json:"id,omitempty"`
 	Lineitems      []AccountingLineitem `json:"lineitems,omitempty"`
-	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
-	Name           *string              `json:"name,omitempty"`
-	OrganizationID *string              `json:"organization_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingExpensereportMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata           `json:"metadata,omitempty"`
+	Name           *string                        `json:"name,omitempty"`
+	OrganizationID *string                        `json:"organization_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	PostedAt *time.Time `json:"posted_at,omitempty"`
 	// (reference to TaskProject)
@@ -160,6 +432,13 @@ func (a *AccountingExpensereport) GetLineitems() []AccountingLineitem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingExpensereport) GetMapped() *AccountingExpensereportMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingExpensereport) GetMetadata() []AccountingMetadata {

@@ -29,3 +29,4 @@ value := operations.GetPaymentPayoutQueryParamFieldsID
 | `GetPaymentPayoutQueryParamFieldsLineitems`   | lineitems                                     |
 | `GetPaymentPayoutQueryParamFieldsMetadata`    | metadata                                      |
 | `GetPaymentPayoutQueryParamFieldsRaw`         | raw                                           |
+| `GetPaymentPayoutQueryParamFieldsMapped`      | mapped                                        |

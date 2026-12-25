@@ -32,3 +32,4 @@ value := operations.ListCommerceCollectionsQueryParamFieldsID
 | `ListCommerceCollectionsQueryParamFieldsMetadata`          | metadata                                                   |
 | `ListCommerceCollectionsQueryParamFieldsItemMetadata`      | item_metadata                                              |
 | `ListCommerceCollectionsQueryParamFieldsRaw`               | raw                                                        |
+| `ListCommerceCollectionsQueryParamFieldsMapped`            | mapped                                                     |

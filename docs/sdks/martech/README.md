@@ -55,7 +55,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("68c0559f-f78e-42c4-a891-abcf28052f3f"),
+            ID: unifiedgosdk.Pointer("a3ad4ff8-84b3-4670-b654-c5c57ba59a97"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -64,7 +64,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-18T18:22:57.236Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-19T03:57:54.654Z"),
         },
         ConnectionID: "<id>",
     })
@@ -72,7 +72,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingCampaign != nil {
-        // handle response
+        switch res.MarketingCampaign.Mapped.Type {
+            case shared.MarketingCampaignMappedTypeMapOfAny:
+                // res.MarketingCampaign.Mapped.MapOfAny is populated
+            case shared.MarketingCampaignMappedTypeStr:
+                // res.MarketingCampaign.Mapped.Str is populated
+            case shared.MarketingCampaignMappedTypeNumber:
+                // res.MarketingCampaign.Mapped.Number is populated
+            case shared.MarketingCampaignMappedTypeBoolean:
+                // res.MarketingCampaign.Mapped.Boolean is populated
+            case shared.MarketingCampaignMappedTypeArrayOfMarketingCampaign5:
+                // res.MarketingCampaign.Mapped.ArrayOfMarketingCampaign5 is populated
+        }
+
     }
 }
 ```
@@ -133,7 +145,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("871ecae3-f674-4299-9831-55a27381bb5d"),
+            ID: unifiedgosdk.Pointer("91f364ed-bfed-40c4-90c5-e9696c9b2494"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -143,7 +155,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-10T09:00:43.362Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-10T18:42:15.832Z"),
         },
         ConnectionID: "<id>",
     })
@@ -151,7 +163,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingList != nil {
-        // handle response
+        switch res.MarketingList.Mapped.Type {
+            case shared.MarketingListMappedTypeMapOfAny:
+                // res.MarketingList.Mapped.MapOfAny is populated
+            case shared.MarketingListMappedTypeStr:
+                // res.MarketingList.Mapped.Str is populated
+            case shared.MarketingListMappedTypeNumber:
+                // res.MarketingList.Mapped.Number is populated
+            case shared.MarketingListMappedTypeBoolean:
+                // res.MarketingList.Mapped.Boolean is populated
+            case shared.MarketingListMappedTypeArrayOfMarketingList5:
+                // res.MarketingList.Mapped.ArrayOfMarketingList5 is populated
+        }
+
     }
 }
 ```
@@ -211,7 +235,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("669806ee-fcbb-49b8-98cd-93cb0e15108c"),
+            ID: unifiedgosdk.Pointer("6918caec-f18d-4d25-8249-f93b802b90fc"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -220,7 +244,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-23T14:19:00.571Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-24T06:46:31.385Z"),
         },
         ConnectionID: "<id>",
     })
@@ -228,7 +252,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingMember != nil {
-        // handle response
+        switch res.MarketingMember.Mapped.Type {
+            case shared.MarketingMemberMappedTypeMapOfAny:
+                // res.MarketingMember.Mapped.MapOfAny is populated
+            case shared.MarketingMemberMappedTypeStr:
+                // res.MarketingMember.Mapped.Str is populated
+            case shared.MarketingMemberMappedTypeNumber:
+                // res.MarketingMember.Mapped.Number is populated
+            case shared.MarketingMemberMappedTypeBoolean:
+                // res.MarketingMember.Mapped.Boolean is populated
+            case shared.MarketingMemberMappedTypeArrayOfMarketingMember5:
+                // res.MarketingMember.Mapped.ArrayOfMarketingMember5 is populated
+        }
+
     }
 }
 ```
@@ -266,6 +302,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -283,7 +320,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingCampaign != nil {
-        // handle response
+        switch res.MarketingCampaign.Mapped.Type {
+            case shared.MarketingCampaignMappedTypeMapOfAny:
+                // res.MarketingCampaign.Mapped.MapOfAny is populated
+            case shared.MarketingCampaignMappedTypeStr:
+                // res.MarketingCampaign.Mapped.Str is populated
+            case shared.MarketingCampaignMappedTypeNumber:
+                // res.MarketingCampaign.Mapped.Number is populated
+            case shared.MarketingCampaignMappedTypeBoolean:
+                // res.MarketingCampaign.Mapped.Boolean is populated
+            case shared.MarketingCampaignMappedTypeArrayOfMarketingCampaign5:
+                // res.MarketingCampaign.Mapped.ArrayOfMarketingCampaign5 is populated
+        }
+
     }
 }
 ```
@@ -321,6 +370,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -338,7 +388,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingList != nil {
-        // handle response
+        switch res.MarketingList.Mapped.Type {
+            case shared.MarketingListMappedTypeMapOfAny:
+                // res.MarketingList.Mapped.MapOfAny is populated
+            case shared.MarketingListMappedTypeStr:
+                // res.MarketingList.Mapped.Str is populated
+            case shared.MarketingListMappedTypeNumber:
+                // res.MarketingList.Mapped.Number is populated
+            case shared.MarketingListMappedTypeBoolean:
+                // res.MarketingList.Mapped.Boolean is populated
+            case shared.MarketingListMappedTypeArrayOfMarketingList5:
+                // res.MarketingList.Mapped.ArrayOfMarketingList5 is populated
+        }
+
     }
 }
 ```
@@ -376,6 +438,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -393,7 +456,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingMember != nil {
-        // handle response
+        switch res.MarketingMember.Mapped.Type {
+            case shared.MarketingMemberMappedTypeMapOfAny:
+                // res.MarketingMember.Mapped.MapOfAny is populated
+            case shared.MarketingMemberMappedTypeStr:
+                // res.MarketingMember.Mapped.Str is populated
+            case shared.MarketingMemberMappedTypeNumber:
+                // res.MarketingMember.Mapped.Number is populated
+            case shared.MarketingMemberMappedTypeBoolean:
+                // res.MarketingMember.Mapped.Boolean is populated
+            case shared.MarketingMemberMappedTypeArrayOfMarketingMember5:
+                // res.MarketingMember.Mapped.ArrayOfMarketingMember5 is populated
+        }
+
     }
 }
 ```
@@ -663,7 +738,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("698df6c3-33c1-431d-8bd1-6f10146057f9"),
+            ID: unifiedgosdk.Pointer("8768a4ae-2ea5-4aa1-aebc-0633d6368ecd"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -672,7 +747,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-18T18:22:57.237Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-19T03:57:54.657Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -681,7 +756,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingCampaign != nil {
-        // handle response
+        switch res.MarketingCampaign.Mapped.Type {
+            case shared.MarketingCampaignMappedTypeMapOfAny:
+                // res.MarketingCampaign.Mapped.MapOfAny is populated
+            case shared.MarketingCampaignMappedTypeStr:
+                // res.MarketingCampaign.Mapped.Str is populated
+            case shared.MarketingCampaignMappedTypeNumber:
+                // res.MarketingCampaign.Mapped.Number is populated
+            case shared.MarketingCampaignMappedTypeBoolean:
+                // res.MarketingCampaign.Mapped.Boolean is populated
+            case shared.MarketingCampaignMappedTypeArrayOfMarketingCampaign5:
+                // res.MarketingCampaign.Mapped.ArrayOfMarketingCampaign5 is populated
+        }
+
     }
 }
 ```
@@ -742,7 +829,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("d60ed54c-5b19-4e04-9218-0bfdae8e6581"),
+            ID: unifiedgosdk.Pointer("0e397313-6229-40df-820c-c5b2dcf478a9"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -752,7 +839,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-10T09:00:43.365Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-10T18:42:15.837Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -761,7 +848,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingList != nil {
-        // handle response
+        switch res.MarketingList.Mapped.Type {
+            case shared.MarketingListMappedTypeMapOfAny:
+                // res.MarketingList.Mapped.MapOfAny is populated
+            case shared.MarketingListMappedTypeStr:
+                // res.MarketingList.Mapped.Str is populated
+            case shared.MarketingListMappedTypeNumber:
+                // res.MarketingList.Mapped.Number is populated
+            case shared.MarketingListMappedTypeBoolean:
+                // res.MarketingList.Mapped.Boolean is populated
+            case shared.MarketingListMappedTypeArrayOfMarketingList5:
+                // res.MarketingList.Mapped.ArrayOfMarketingList5 is populated
+        }
+
     }
 }
 ```
@@ -821,7 +920,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("fc59e423-ed83-4065-8335-a3dcac6a508c"),
+            ID: unifiedgosdk.Pointer("082f6032-aa7e-415e-b9ab-721fde47cbc3"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -830,7 +929,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-23T14:19:00.574Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-24T06:46:31.391Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -839,7 +938,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingMember != nil {
-        // handle response
+        switch res.MarketingMember.Mapped.Type {
+            case shared.MarketingMemberMappedTypeMapOfAny:
+                // res.MarketingMember.Mapped.MapOfAny is populated
+            case shared.MarketingMemberMappedTypeStr:
+                // res.MarketingMember.Mapped.Str is populated
+            case shared.MarketingMemberMappedTypeNumber:
+                // res.MarketingMember.Mapped.Number is populated
+            case shared.MarketingMemberMappedTypeBoolean:
+                // res.MarketingMember.Mapped.Boolean is populated
+            case shared.MarketingMemberMappedTypeArrayOfMarketingMember5:
+                // res.MarketingMember.Mapped.ArrayOfMarketingMember5 is populated
+        }
+
     }
 }
 ```
@@ -1058,7 +1169,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-19T11:18:15.589Z"),
             FromEmail: unifiedgosdk.Pointer("liana.dare@gmail.com"),
             FromName: unifiedgosdk.Pointer("Liana Dare"),
-            ID: unifiedgosdk.Pointer("698df6c3-33c1-431d-8bd1-6f10146057f9"),
+            ID: unifiedgosdk.Pointer("8768a4ae-2ea5-4aa1-aebc-0633d6368ecd"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Sumo trepide utpote conculco tibi solio supplanto."),
             PreviewText: unifiedgosdk.Pointer("Spoliatio tamen strues auxilium benigne tempus error eaque suasoria soleo tergeo contra solutio vilitas."),
@@ -1067,7 +1178,7 @@ func main() {
             Status: shared.MarketingCampaignStatusScheduled.ToPointer(),
             SubjectLine: unifiedgosdk.Pointer("Tibi volo auctus votum ver umbra corroboro."),
             Type: unifiedgosdk.Pointer("absplit"),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-18T18:22:57.237Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-19T03:57:54.657Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1076,7 +1187,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingCampaign != nil {
-        // handle response
+        switch res.MarketingCampaign.Mapped.Type {
+            case shared.MarketingCampaignMappedTypeMapOfAny:
+                // res.MarketingCampaign.Mapped.MapOfAny is populated
+            case shared.MarketingCampaignMappedTypeStr:
+                // res.MarketingCampaign.Mapped.Str is populated
+            case shared.MarketingCampaignMappedTypeNumber:
+                // res.MarketingCampaign.Mapped.Number is populated
+            case shared.MarketingCampaignMappedTypeBoolean:
+                // res.MarketingCampaign.Mapped.Boolean is populated
+            case shared.MarketingCampaignMappedTypeArrayOfMarketingCampaign5:
+                // res.MarketingCampaign.Mapped.ArrayOfMarketingCampaign5 is populated
+        }
+
     }
 }
 ```
@@ -1137,7 +1260,7 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-09-18T02:01:36.950Z"),
             Description: unifiedgosdk.Pointer("Adamo currus at tutamen cubo."),
-            ID: unifiedgosdk.Pointer("d60ed54c-5b19-4e04-9218-0bfdae8e6581"),
+            ID: unifiedgosdk.Pointer("0e397313-6229-40df-820c-c5b2dcf478a9"),
             IsActive: unifiedgosdk.Pointer(true),
             Language: unifiedgosdk.Pointer("pl"),
             Metadata: []shared.MarketingMetadata{},
@@ -1147,7 +1270,7 @@ func main() {
             SenderName: unifiedgosdk.Pointer("Kaci Weissnat"),
             SenderPhone: unifiedgosdk.Pointer("595.823.3882 x724"),
             Subject: unifiedgosdk.Pointer("Celo calco contra asporto vallum solutio deficio paens demergo."),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-10T09:00:43.365Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-10T18:42:15.837Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1156,7 +1279,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingList != nil {
-        // handle response
+        switch res.MarketingList.Mapped.Type {
+            case shared.MarketingListMappedTypeMapOfAny:
+                // res.MarketingList.Mapped.MapOfAny is populated
+            case shared.MarketingListMappedTypeStr:
+                // res.MarketingList.Mapped.Str is populated
+            case shared.MarketingListMappedTypeNumber:
+                // res.MarketingList.Mapped.Number is populated
+            case shared.MarketingListMappedTypeBoolean:
+                // res.MarketingList.Mapped.Boolean is populated
+            case shared.MarketingListMappedTypeArrayOfMarketingList5:
+                // res.MarketingList.Mapped.ArrayOfMarketingList5 is populated
+        }
+
     }
 }
 ```
@@ -1216,7 +1351,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Jeremy"),
-            ID: unifiedgosdk.Pointer("fc59e423-ed83-4065-8335-a3dcac6a508c"),
+            ID: unifiedgosdk.Pointer("082f6032-aa7e-415e-b9ab-721fde47cbc3"),
             LastName: unifiedgosdk.Pointer("Franecki"),
             Metadata: []shared.MarketingMetadata{},
             Name: unifiedgosdk.Pointer("Jeremy Franecki"),
@@ -1225,7 +1360,7 @@ func main() {
                 "deleniti",
                 "subvenio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-23T14:19:00.574Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-24T06:46:31.391Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1234,7 +1369,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MarketingMember != nil {
-        // handle response
+        switch res.MarketingMember.Mapped.Type {
+            case shared.MarketingMemberMappedTypeMapOfAny:
+                // res.MarketingMember.Mapped.MapOfAny is populated
+            case shared.MarketingMemberMappedTypeStr:
+                // res.MarketingMember.Mapped.Str is populated
+            case shared.MarketingMemberMappedTypeNumber:
+                // res.MarketingMember.Mapped.Number is populated
+            case shared.MarketingMemberMappedTypeBoolean:
+                // res.MarketingMember.Mapped.Boolean is populated
+            case shared.MarketingMemberMappedTypeArrayOfMarketingMember5:
+                // res.MarketingMember.Mapped.ArrayOfMarketingMember5 is populated
+        }
+
     }
 }
 ```

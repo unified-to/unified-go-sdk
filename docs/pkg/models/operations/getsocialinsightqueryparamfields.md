@@ -25,3 +25,4 @@ value := operations.GetSocialInsightQueryParamFieldsID
 | `GetSocialInsightQueryParamFieldsValue`     | value                                       |
 | `GetSocialInsightQueryParamFieldsMetadata`  | metadata                                    |
 | `GetSocialInsightQueryParamFieldsRaw`       | raw                                         |
+| `GetSocialInsightQueryParamFieldsMapped`    | mapped                                      |

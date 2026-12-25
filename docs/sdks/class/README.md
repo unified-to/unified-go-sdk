@@ -41,7 +41,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("47cfc157-70d2-4415-b5f3-f182ee0878e0"),
+            ID: unifiedgosdk.Pointer("db167928-d3e7-4061-9437-0a110fb32eaf"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -63,7 +63,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-25T05:12:25.855Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-26T00:01:19.759Z"),
         },
         ConnectionID: "<id>",
     })
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```
@@ -109,6 +121,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -126,7 +139,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```
@@ -233,7 +258,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("bbaaba2b-ff1a-49fa-a457-da252ee72210"),
+            ID: unifiedgosdk.Pointer("059e8d2c-e436-431d-8613-ec58006d0d76"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -255,7 +280,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-25T05:12:25.860Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-26T00:01:19.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -264,7 +289,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```
@@ -372,7 +409,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("bbaaba2b-ff1a-49fa-a457-da252ee72210"),
+            ID: unifiedgosdk.Pointer("059e8d2c-e436-431d-8613-ec58006d0d76"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -394,7 +431,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-25T05:12:25.860Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-26T00:01:19.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -403,7 +440,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```

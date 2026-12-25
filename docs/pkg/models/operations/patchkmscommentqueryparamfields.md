@@ -26,3 +26,4 @@ value := operations.PatchKmsCommentQueryParamFieldsID
 | `PatchKmsCommentQueryParamFieldsParentID`    | parent_id                                    |
 | `PatchKmsCommentQueryParamFieldsMetadata`    | metadata                                     |
 | `PatchKmsCommentQueryParamFieldsRaw`         | raw                                          |
+| `PatchKmsCommentQueryParamFieldsMapped`      | mapped                                       |

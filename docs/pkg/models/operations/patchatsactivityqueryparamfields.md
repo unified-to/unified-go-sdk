@@ -36,3 +36,4 @@ value := operations.PatchAtsActivityQueryParamFieldsID
 | `PatchAtsActivityQueryParamFieldsCompanyID`     | company_id                                      |
 | `PatchAtsActivityQueryParamFieldsMetadata`      | metadata                                        |
 | `PatchAtsActivityQueryParamFieldsRaw`           | raw                                             |
+| `PatchAtsActivityQueryParamFieldsMapped`        | mapped                                          |

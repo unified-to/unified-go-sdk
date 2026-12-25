@@ -46,6 +46,7 @@ const (
 	PatchAccountingQuoteQueryParamFieldsOrganizationID  PatchAccountingQuoteQueryParamFields = "organization_id"
 	PatchAccountingQuoteQueryParamFieldsMetadata        PatchAccountingQuoteQueryParamFields = "metadata"
 	PatchAccountingQuoteQueryParamFieldsRaw             PatchAccountingQuoteQueryParamFields = "raw"
+	PatchAccountingQuoteQueryParamFieldsMapped          PatchAccountingQuoteQueryParamFields = "mapped"
 )
 
 func (e PatchAccountingQuoteQueryParamFields) ToPointer() *PatchAccountingQuoteQueryParamFields {
@@ -89,6 +90,7 @@ func PatchAccountingQuoteQueryParamFieldsValues() []PatchAccountingQuoteQueryPar
 		PatchAccountingQuoteQueryParamFieldsOrganizationID,
 		PatchAccountingQuoteQueryParamFieldsMetadata,
 		PatchAccountingQuoteQueryParamFieldsRaw,
+		PatchAccountingQuoteQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAccountingQuoteQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -164,6 +166,8 @@ func (e *PatchAccountingQuoteQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAccountingQuoteQueryParamFields(v)
 		return nil
 	default:

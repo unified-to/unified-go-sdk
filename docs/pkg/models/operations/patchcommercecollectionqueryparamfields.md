@@ -32,3 +32,4 @@ value := operations.PatchCommerceCollectionQueryParamFieldsID
 | `PatchCommerceCollectionQueryParamFieldsMetadata`          | metadata                                                   |
 | `PatchCommerceCollectionQueryParamFieldsItemMetadata`      | item_metadata                                              |
 | `PatchCommerceCollectionQueryParamFieldsRaw`               | raw                                                        |
+| `PatchCommerceCollectionQueryParamFieldsMapped`            | mapped                                                     |

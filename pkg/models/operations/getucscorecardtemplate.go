@@ -21,6 +21,7 @@ const (
 	GetUcScorecardtemplateQueryParamFieldsQuestions   GetUcScorecardtemplateQueryParamFields = "questions"
 	GetUcScorecardtemplateQueryParamFieldsMetadata    GetUcScorecardtemplateQueryParamFields = "metadata"
 	GetUcScorecardtemplateQueryParamFieldsRaw         GetUcScorecardtemplateQueryParamFields = "raw"
+	GetUcScorecardtemplateQueryParamFieldsMapped      GetUcScorecardtemplateQueryParamFields = "mapped"
 )
 
 func (e GetUcScorecardtemplateQueryParamFields) ToPointer() *GetUcScorecardtemplateQueryParamFields {
@@ -39,6 +40,7 @@ func GetUcScorecardtemplateQueryParamFieldsValues() []GetUcScorecardtemplateQuer
 		GetUcScorecardtemplateQueryParamFieldsQuestions,
 		GetUcScorecardtemplateQueryParamFieldsMetadata,
 		GetUcScorecardtemplateQueryParamFieldsRaw,
+		GetUcScorecardtemplateQueryParamFieldsMapped,
 	}
 }
 func (e *GetUcScorecardtemplateQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *GetUcScorecardtemplateQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetUcScorecardtemplateQueryParamFields(v)
 		return nil
 	default:

@@ -42,3 +42,4 @@ value := operations.PatchQmsIssueQueryParamFieldsID
 | `PatchQmsIssueQueryParamFieldsURL`                 | url                                                |
 | `PatchQmsIssueQueryParamFieldsMetadata`            | metadata                                           |
 | `PatchQmsIssueQueryParamFieldsRaw`                 | raw                                                |
+| `PatchQmsIssueQueryParamFieldsMapped`              | mapped                                             |

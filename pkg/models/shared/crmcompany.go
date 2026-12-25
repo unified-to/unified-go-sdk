@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CrmCompany1 struct {
+}
+
+func (c CrmCompany1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CrmCompany1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-crmcompany1
+// #endregion class-body-crmcompany1
+
+type CrmCompany5Type string
+
+const (
+	CrmCompany5TypeCrmCompany1 CrmCompany5Type = "CrmCompany_1"
+	CrmCompany5TypeStr         CrmCompany5Type = "str"
+	CrmCompany5TypeNumber      CrmCompany5Type = "number"
+	CrmCompany5TypeBoolean     CrmCompany5Type = "boolean"
+)
+
+type CrmCompany5 struct {
+	CrmCompany1 *CrmCompany1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type CrmCompany5Type
+}
+
+func CreateCrmCompany5CrmCompany1(crmCompany1 CrmCompany1) CrmCompany5 {
+	typ := CrmCompany5TypeCrmCompany1
+
+	return CrmCompany5{
+		CrmCompany1: &crmCompany1,
+		Type:        typ,
+	}
+}
+
+func CreateCrmCompany5Str(str string) CrmCompany5 {
+	typ := CrmCompany5TypeStr
+
+	return CrmCompany5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmCompany5Number(number float64) CrmCompany5 {
+	typ := CrmCompany5TypeNumber
+
+	return CrmCompany5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmCompany5Boolean(boolean bool) CrmCompany5 {
+	typ := CrmCompany5TypeBoolean
+
+	return CrmCompany5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CrmCompany5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmCompany5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var crmCompany1 CrmCompany1 = CrmCompany1{}
+	if err := utils.UnmarshalJSON(data, &crmCompany1, "", true, nil); err == nil {
+		u.CrmCompany1 = &crmCompany1
+		u.Type = CrmCompany5TypeCrmCompany1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmCompany5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmCompany5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmCompany5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmCompany5", string(data))
+}
+
+func (u CrmCompany5) MarshalJSON() ([]byte, error) {
+	if u.CrmCompany1 != nil {
+		return utils.MarshalJSON(u.CrmCompany1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmCompany5: all fields are null")
+}
+
+type CrmCompanyMappedType string
+
+const (
+	CrmCompanyMappedTypeMapOfAny           CrmCompanyMappedType = "mapOfAny"
+	CrmCompanyMappedTypeStr                CrmCompanyMappedType = "str"
+	CrmCompanyMappedTypeNumber             CrmCompanyMappedType = "number"
+	CrmCompanyMappedTypeBoolean            CrmCompanyMappedType = "boolean"
+	CrmCompanyMappedTypeArrayOfCrmCompany5 CrmCompanyMappedType = "arrayOfCrmCompany5"
+)
+
+// CrmCompanyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CrmCompanyMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCrmCompany5 []CrmCompany5  `queryParam:"inline" union:"member"`
+
+	Type CrmCompanyMappedType
+}
+
+func CreateCrmCompanyMappedMapOfAny(mapOfAny map[string]any) CrmCompanyMapped {
+	typ := CrmCompanyMappedTypeMapOfAny
+
+	return CrmCompanyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCrmCompanyMappedStr(str string) CrmCompanyMapped {
+	typ := CrmCompanyMappedTypeStr
+
+	return CrmCompanyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmCompanyMappedNumber(number float64) CrmCompanyMapped {
+	typ := CrmCompanyMappedTypeNumber
+
+	return CrmCompanyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmCompanyMappedBoolean(boolean bool) CrmCompanyMapped {
+	typ := CrmCompanyMappedTypeBoolean
+
+	return CrmCompanyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCrmCompanyMappedArrayOfCrmCompany5(arrayOfCrmCompany5 []CrmCompany5) CrmCompanyMapped {
+	typ := CrmCompanyMappedTypeArrayOfCrmCompany5
+
+	return CrmCompanyMapped{
+		ArrayOfCrmCompany5: arrayOfCrmCompany5,
+		Type:               typ,
+	}
+}
+
+func (u *CrmCompanyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmCompanyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CrmCompanyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmCompanyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmCompanyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmCompanyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCrmCompany5 []CrmCompany5 = []CrmCompany5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCrmCompany5, "", true, nil); err == nil {
+		u.ArrayOfCrmCompany5 = arrayOfCrmCompany5
+		u.Type = CrmCompanyMappedTypeArrayOfCrmCompany5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmCompanyMapped", string(data))
+}
+
+func (u CrmCompanyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCrmCompany5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCrmCompany5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmCompanyMapped: all fields are null")
+}
 
 // CrmCompany - A company represents an organization that optionally is associated with a deal and/or contacts
 type CrmCompany struct {
@@ -27,8 +297,10 @@ type CrmCompany struct {
 	// Additional URLs associated with the contact e.g., LinkedIn, website, etc
 	LinkUrls []string `json:"link_urls,omitempty"`
 	// The URL of the company's logo
-	LogoURL  *string       `json:"logo_url,omitempty"`
-	Metadata []CrmMetadata `json:"metadata,omitempty"`
+	LogoURL *string `json:"logo_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CrmCompanyMapped `json:"mapped,omitempty"`
+	Metadata []CrmMetadata     `json:"metadata,omitempty"`
 	// The name of the company
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this company
@@ -143,6 +415,13 @@ func (c *CrmCompany) GetLogoURL() *string {
 		return nil
 	}
 	return c.LogoURL
+}
+
+func (c *CrmCompany) GetMapped() *CrmCompanyMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CrmCompany) GetMetadata() []CrmMetadata {

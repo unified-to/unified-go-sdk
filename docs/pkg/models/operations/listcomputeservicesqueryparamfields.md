@@ -38,3 +38,4 @@ value := operations.ListComputeServicesQueryParamFieldsID
 | `ListComputeServicesQueryParamFieldsEnv`               | env                                                    |
 | `ListComputeServicesQueryParamFieldsMetadata`          | metadata                                               |
 | `ListComputeServicesQueryParamFieldsRaw`               | raw                                                    |
+| `ListComputeServicesQueryParamFieldsMapped`            | mapped                                                 |

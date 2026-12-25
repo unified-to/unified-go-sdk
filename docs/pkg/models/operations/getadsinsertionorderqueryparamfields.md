@@ -31,3 +31,4 @@ value := operations.GetAdsInsertionorderQueryParamFieldsID
 | `GetAdsInsertionorderQueryParamFieldsReference`      | reference                                            |
 | `GetAdsInsertionorderQueryParamFieldsMetadata`       | metadata                                             |
 | `GetAdsInsertionorderQueryParamFieldsRaw`            | raw                                                  |
+| `GetAdsInsertionorderQueryParamFieldsMapped`         | mapped                                               |

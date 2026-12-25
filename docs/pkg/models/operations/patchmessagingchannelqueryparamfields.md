@@ -28,3 +28,4 @@ value := operations.PatchMessagingChannelQueryParamFieldsID
 | `PatchMessagingChannelQueryParamFieldsWebURL`         | web_url                                               |
 | `PatchMessagingChannelQueryParamFieldsMetadata`       | metadata                                              |
 | `PatchMessagingChannelQueryParamFieldsRaw`            | raw                                                   |
+| `PatchMessagingChannelQueryParamFieldsMapped`         | mapped                                                |

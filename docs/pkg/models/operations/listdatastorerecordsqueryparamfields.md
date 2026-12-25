@@ -24,3 +24,4 @@ value := operations.ListDatastoreRecordsQueryParamFieldsID
 | `ListDatastoreRecordsQueryParamFieldsRowNumber`  | row_number                                       |
 | `ListDatastoreRecordsQueryParamFieldsMetadata`   | metadata                                         |
 | `ListDatastoreRecordsQueryParamFieldsRaw`        | raw                                              |
+| `ListDatastoreRecordsQueryParamFieldsMapped`     | mapped                                           |

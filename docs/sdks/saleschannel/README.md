@@ -42,11 +42,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("65408160-f5a1-4d20-b097-0ea47934beea"),
+            ID: unifiedgosdk.Pointer("1e808b61-1ffb-4ac3-a6cd-794a4e1bece4"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T05:02:19.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-10T19:51:27.182Z"),
         },
         ConnectionID: "<id>",
     })
@@ -54,7 +54,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceSaleschannel != nil {
-        // handle response
+        switch res.CommerceSaleschannel.Mapped.Type {
+            case shared.CommerceSaleschannelMappedTypeMapOfAny:
+                // res.CommerceSaleschannel.Mapped.MapOfAny is populated
+            case shared.CommerceSaleschannelMappedTypeStr:
+                // res.CommerceSaleschannel.Mapped.Str is populated
+            case shared.CommerceSaleschannelMappedTypeNumber:
+                // res.CommerceSaleschannel.Mapped.Number is populated
+            case shared.CommerceSaleschannelMappedTypeBoolean:
+                // res.CommerceSaleschannel.Mapped.Boolean is populated
+            case shared.CommerceSaleschannelMappedTypeArrayOfCommerceSaleschannel5:
+                // res.CommerceSaleschannel.Mapped.ArrayOfCommerceSaleschannel5 is populated
+        }
+
     }
 }
 ```
@@ -92,6 +104,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -109,7 +122,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceSaleschannel != nil {
-        // handle response
+        switch res.CommerceSaleschannel.Mapped.Type {
+            case shared.CommerceSaleschannelMappedTypeMapOfAny:
+                // res.CommerceSaleschannel.Mapped.MapOfAny is populated
+            case shared.CommerceSaleschannelMappedTypeStr:
+                // res.CommerceSaleschannel.Mapped.Str is populated
+            case shared.CommerceSaleschannelMappedTypeNumber:
+                // res.CommerceSaleschannel.Mapped.Number is populated
+            case shared.CommerceSaleschannelMappedTypeBoolean:
+                // res.CommerceSaleschannel.Mapped.Boolean is populated
+            case shared.CommerceSaleschannelMappedTypeArrayOfCommerceSaleschannel5:
+                // res.CommerceSaleschannel.Mapped.ArrayOfCommerceSaleschannel5 is populated
+        }
+
     }
 }
 ```
@@ -217,11 +242,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("ed993643-319f-4673-a96e-c0b05c822410"),
+            ID: unifiedgosdk.Pointer("093a2fef-da2c-45df-9c0d-1ad52aa6a13c"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T05:02:19.044Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-10T19:51:27.186Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -230,7 +255,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceSaleschannel != nil {
-        // handle response
+        switch res.CommerceSaleschannel.Mapped.Type {
+            case shared.CommerceSaleschannelMappedTypeMapOfAny:
+                // res.CommerceSaleschannel.Mapped.MapOfAny is populated
+            case shared.CommerceSaleschannelMappedTypeStr:
+                // res.CommerceSaleschannel.Mapped.Str is populated
+            case shared.CommerceSaleschannelMappedTypeNumber:
+                // res.CommerceSaleschannel.Mapped.Number is populated
+            case shared.CommerceSaleschannelMappedTypeBoolean:
+                // res.CommerceSaleschannel.Mapped.Boolean is populated
+            case shared.CommerceSaleschannelMappedTypeArrayOfCommerceSaleschannel5:
+                // res.CommerceSaleschannel.Mapped.ArrayOfCommerceSaleschannel5 is populated
+        }
+
     }
 }
 ```
@@ -339,11 +376,11 @@ func main() {
             Collections: []shared.CommerceReference{},
             CreatedAt: types.MustNewTimeFromString("2021-12-12T06:19:55.421Z"),
             Description: unifiedgosdk.Pointer("Solus speciosus caveo aegrus."),
-            ID: unifiedgosdk.Pointer("ed993643-319f-4673-a96e-c0b05c822410"),
+            ID: unifiedgosdk.Pointer("093a2fef-da2c-45df-9c0d-1ad52aa6a13c"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.CommerceMetadata{},
             Slug: unifiedgosdk.Pointer("dapifer-utroque-denuncio"),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-10T05:02:19.044Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-10T19:51:27.186Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -352,7 +389,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceSaleschannel != nil {
-        // handle response
+        switch res.CommerceSaleschannel.Mapped.Type {
+            case shared.CommerceSaleschannelMappedTypeMapOfAny:
+                // res.CommerceSaleschannel.Mapped.MapOfAny is populated
+            case shared.CommerceSaleschannelMappedTypeStr:
+                // res.CommerceSaleschannel.Mapped.Str is populated
+            case shared.CommerceSaleschannelMappedTypeNumber:
+                // res.CommerceSaleschannel.Mapped.Number is populated
+            case shared.CommerceSaleschannelMappedTypeBoolean:
+                // res.CommerceSaleschannel.Mapped.Boolean is populated
+            case shared.CommerceSaleschannelMappedTypeArrayOfCommerceSaleschannel5:
+                // res.CommerceSaleschannel.Mapped.ArrayOfCommerceSaleschannel5 is populated
+        }
+
     }
 }
 ```

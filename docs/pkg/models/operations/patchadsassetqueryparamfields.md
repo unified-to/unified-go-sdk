@@ -53,3 +53,4 @@ value := operations.PatchAdsAssetQueryParamFieldsID
 | `PatchAdsAssetQueryParamFieldsIsOrganizationLevel`     | is_organization_level                                  |
 | `PatchAdsAssetQueryParamFieldsMetadata`                | metadata                                               |
 | `PatchAdsAssetQueryParamFieldsRaw`                     | raw                                                    |
+| `PatchAdsAssetQueryParamFieldsMapped`                  | mapped                                                 |

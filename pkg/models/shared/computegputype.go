@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -166,6 +168,274 @@ func (e *GpuModel) IsExact() bool {
 	return false
 }
 
+type ComputeGputype1 struct {
+}
+
+func (c ComputeGputype1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeGputype1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computegputype1
+// #endregion class-body-computegputype1
+
+type ComputeGputype5Type string
+
+const (
+	ComputeGputype5TypeComputeGputype1 ComputeGputype5Type = "ComputeGputype_1"
+	ComputeGputype5TypeStr             ComputeGputype5Type = "str"
+	ComputeGputype5TypeNumber          ComputeGputype5Type = "number"
+	ComputeGputype5TypeBoolean         ComputeGputype5Type = "boolean"
+)
+
+type ComputeGputype5 struct {
+	ComputeGputype1 *ComputeGputype1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type ComputeGputype5Type
+}
+
+func CreateComputeGputype5ComputeGputype1(computeGputype1 ComputeGputype1) ComputeGputype5 {
+	typ := ComputeGputype5TypeComputeGputype1
+
+	return ComputeGputype5{
+		ComputeGputype1: &computeGputype1,
+		Type:            typ,
+	}
+}
+
+func CreateComputeGputype5Str(str string) ComputeGputype5 {
+	typ := ComputeGputype5TypeStr
+
+	return ComputeGputype5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeGputype5Number(number float64) ComputeGputype5 {
+	typ := ComputeGputype5TypeNumber
+
+	return ComputeGputype5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeGputype5Boolean(boolean bool) ComputeGputype5 {
+	typ := ComputeGputype5TypeBoolean
+
+	return ComputeGputype5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeGputype5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeGputype5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeGputype1 ComputeGputype1 = ComputeGputype1{}
+	if err := utils.UnmarshalJSON(data, &computeGputype1, "", true, nil); err == nil {
+		u.ComputeGputype1 = &computeGputype1
+		u.Type = ComputeGputype5TypeComputeGputype1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeGputype5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeGputype5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeGputype5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeGputype5", string(data))
+}
+
+func (u ComputeGputype5) MarshalJSON() ([]byte, error) {
+	if u.ComputeGputype1 != nil {
+		return utils.MarshalJSON(u.ComputeGputype1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeGputype5: all fields are null")
+}
+
+type ComputeGputypeMappedType string
+
+const (
+	ComputeGputypeMappedTypeMapOfAny               ComputeGputypeMappedType = "mapOfAny"
+	ComputeGputypeMappedTypeStr                    ComputeGputypeMappedType = "str"
+	ComputeGputypeMappedTypeNumber                 ComputeGputypeMappedType = "number"
+	ComputeGputypeMappedTypeBoolean                ComputeGputypeMappedType = "boolean"
+	ComputeGputypeMappedTypeArrayOfComputeGputype5 ComputeGputypeMappedType = "arrayOfComputeGputype5"
+)
+
+// ComputeGputypeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeGputypeMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfComputeGputype5 []ComputeGputype5 `queryParam:"inline" union:"member"`
+
+	Type ComputeGputypeMappedType
+}
+
+func CreateComputeGputypeMappedMapOfAny(mapOfAny map[string]any) ComputeGputypeMapped {
+	typ := ComputeGputypeMappedTypeMapOfAny
+
+	return ComputeGputypeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeGputypeMappedStr(str string) ComputeGputypeMapped {
+	typ := ComputeGputypeMappedTypeStr
+
+	return ComputeGputypeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeGputypeMappedNumber(number float64) ComputeGputypeMapped {
+	typ := ComputeGputypeMappedTypeNumber
+
+	return ComputeGputypeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeGputypeMappedBoolean(boolean bool) ComputeGputypeMapped {
+	typ := ComputeGputypeMappedTypeBoolean
+
+	return ComputeGputypeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeGputypeMappedArrayOfComputeGputype5(arrayOfComputeGputype5 []ComputeGputype5) ComputeGputypeMapped {
+	typ := ComputeGputypeMappedTypeArrayOfComputeGputype5
+
+	return ComputeGputypeMapped{
+		ArrayOfComputeGputype5: arrayOfComputeGputype5,
+		Type:                   typ,
+	}
+}
+
+func (u *ComputeGputypeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeGputypeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeGputypeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeGputypeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeGputypeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeGputypeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeGputype5 []ComputeGputype5 = []ComputeGputype5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeGputype5, "", true, nil); err == nil {
+		u.ArrayOfComputeGputype5 = arrayOfComputeGputype5
+		u.Type = ComputeGputypeMappedTypeArrayOfComputeGputype5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeGputypeMapped", string(data))
+}
+
+func (u ComputeGputypeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeGputype5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeGputype5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeGputypeMapped: all fields are null")
+}
+
 type ComputeGputype struct {
 	// CPU architecture
 	Architecture *Architecture `json:"architecture,omitempty"`
@@ -187,6 +457,8 @@ type ComputeGputype struct {
 	GpuModel *GpuModel `json:"gpu_model,omitempty"`
 	// Unique identifier for the GPU or instance type (vendor SKU)
 	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ComputeGputypeMapped `json:"mapped,omitempty"`
 	// System memory in MiB
 	MemoryMb *float64          `json:"memory_mb,omitempty"`
 	Metadata []ComputeMetadata `json:"metadata,omitempty"`
@@ -281,6 +553,13 @@ func (c *ComputeGputype) GetID() *string {
 		return nil
 	}
 	return c.ID
+}
+
+func (c *ComputeGputype) GetMapped() *ComputeGputypeMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeGputype) GetMemoryMb() *float64 {

@@ -30,6 +30,7 @@ value := operations.PatchUcCallQueryParamFieldsID
 | `PatchUcCallQueryParamFieldsType`                   | type                                                |
 | `PatchUcCallQueryParamFieldsMetadata`               | metadata                                            |
 | `PatchUcCallQueryParamFieldsRaw`                    | raw                                                 |
+| `PatchUcCallQueryParamFieldsMapped`                 | mapped                                              |
 | `PatchUcCallQueryParamFieldsConversationIdentifier` | conversation_identifier                             |
 | `PatchUcCallQueryParamFieldsStatus`                 | status                                              |
 | `PatchUcCallQueryParamFieldsAnswerAt`               | answer_at                                           |

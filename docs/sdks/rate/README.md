@@ -35,7 +35,7 @@ func main() {
     res, err := s.Rate.CreateShippingRate(ctx, operations.CreateShippingRateRequest{
         ShippingRate: shared.ShippingRate{
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("a584600a-a2d5-4e54-8fb0-482fe286c759"),
+            ID: unifiedgosdk.Pointer("a759f15b-1bd2-4478-b035-bad00be1df3b"),
             Metadata: []shared.ShippingMetadata{},
             Rates: []shared.ShippingRateRate{
                 shared.ShippingRateRate{
@@ -59,7 +59,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingRate != nil {
-        // handle response
+        switch res.ShippingRate.Mapped.Type {
+            case shared.ShippingRateMappedTypeMapOfAny:
+                // res.ShippingRate.Mapped.MapOfAny is populated
+            case shared.ShippingRateMappedTypeStr:
+                // res.ShippingRate.Mapped.Str is populated
+            case shared.ShippingRateMappedTypeNumber:
+                // res.ShippingRate.Mapped.Number is populated
+            case shared.ShippingRateMappedTypeBoolean:
+                // res.ShippingRate.Mapped.Boolean is populated
+            case shared.ShippingRateMappedTypeArrayOfShippingRate5:
+                // res.ShippingRate.Mapped.ArrayOfShippingRate5 is populated
+        }
+
     }
 }
 ```

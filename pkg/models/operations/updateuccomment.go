@@ -20,6 +20,7 @@ const (
 	UpdateUcCommentQueryParamFieldsCallID    UpdateUcCommentQueryParamFields = "call_id"
 	UpdateUcCommentQueryParamFieldsMetadata  UpdateUcCommentQueryParamFields = "metadata"
 	UpdateUcCommentQueryParamFieldsRaw       UpdateUcCommentQueryParamFields = "raw"
+	UpdateUcCommentQueryParamFieldsMapped    UpdateUcCommentQueryParamFields = "mapped"
 )
 
 func (e UpdateUcCommentQueryParamFields) ToPointer() *UpdateUcCommentQueryParamFields {
@@ -37,6 +38,7 @@ func UpdateUcCommentQueryParamFieldsValues() []UpdateUcCommentQueryParamFields {
 		UpdateUcCommentQueryParamFieldsCallID,
 		UpdateUcCommentQueryParamFieldsMetadata,
 		UpdateUcCommentQueryParamFieldsRaw,
+		UpdateUcCommentQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateUcCommentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -60,6 +62,8 @@ func (e *UpdateUcCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateUcCommentQueryParamFields(v)
 		return nil
 	default:

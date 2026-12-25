@@ -42,9 +42,9 @@ func main() {
     res, err := s.Inventory.CreateCommerceInventory(ctx, operations.CreateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("99bd18b3-4fdd-415c-82b9-748399caf2e1"),
+            ID: unifiedgosdk.Pointer("bf819378-dd04-4c2b-be56-ad4e04c0ad2b"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-10T22:42:24.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-11T17:14:23.534Z"),
         },
         ConnectionID: "<id>",
     })
@@ -52,7 +52,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceInventory != nil {
-        // handle response
+        switch res.CommerceInventory.Mapped.Type {
+            case shared.CommerceInventoryMappedTypeMapOfAny:
+                // res.CommerceInventory.Mapped.MapOfAny is populated
+            case shared.CommerceInventoryMappedTypeStr:
+                // res.CommerceInventory.Mapped.Str is populated
+            case shared.CommerceInventoryMappedTypeNumber:
+                // res.CommerceInventory.Mapped.Number is populated
+            case shared.CommerceInventoryMappedTypeBoolean:
+                // res.CommerceInventory.Mapped.Boolean is populated
+            case shared.CommerceInventoryMappedTypeArrayOfCommerceInventory5:
+                // res.CommerceInventory.Mapped.ArrayOfCommerceInventory5 is populated
+        }
+
     }
 }
 ```
@@ -90,6 +102,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -107,7 +120,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsInventory != nil {
-        // handle response
+        switch res.AdsInventory.Mapped.Type {
+            case shared.AdsInventoryMappedTypeMapOfAny:
+                // res.AdsInventory.Mapped.MapOfAny is populated
+            case shared.AdsInventoryMappedTypeStr:
+                // res.AdsInventory.Mapped.Str is populated
+            case shared.AdsInventoryMappedTypeNumber:
+                // res.AdsInventory.Mapped.Number is populated
+            case shared.AdsInventoryMappedTypeBoolean:
+                // res.AdsInventory.Mapped.Boolean is populated
+            case shared.AdsInventoryMappedTypeArrayOfAdsInventory5:
+                // res.AdsInventory.Mapped.ArrayOfAdsInventory5 is populated
+        }
+
     }
 }
 ```
@@ -145,6 +170,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -162,7 +188,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceInventory != nil {
-        // handle response
+        switch res.CommerceInventory.Mapped.Type {
+            case shared.CommerceInventoryMappedTypeMapOfAny:
+                // res.CommerceInventory.Mapped.MapOfAny is populated
+            case shared.CommerceInventoryMappedTypeStr:
+                // res.CommerceInventory.Mapped.Str is populated
+            case shared.CommerceInventoryMappedTypeNumber:
+                // res.CommerceInventory.Mapped.Number is populated
+            case shared.CommerceInventoryMappedTypeBoolean:
+                // res.CommerceInventory.Mapped.Boolean is populated
+            case shared.CommerceInventoryMappedTypeArrayOfCommerceInventory5:
+                // res.CommerceInventory.Mapped.ArrayOfCommerceInventory5 is populated
+        }
+
     }
 }
 ```
@@ -322,9 +360,9 @@ func main() {
     res, err := s.Inventory.PatchCommerceInventory(ctx, operations.PatchCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("4911794b-15f6-48b2-88da-0b41e0eacdb6"),
+            ID: unifiedgosdk.Pointer("780fcc14-9ad9-436d-8d41-fb461de65518"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-10T22:42:24.012Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-11T17:14:23.537Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -333,7 +371,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceInventory != nil {
-        // handle response
+        switch res.CommerceInventory.Mapped.Type {
+            case shared.CommerceInventoryMappedTypeMapOfAny:
+                // res.CommerceInventory.Mapped.MapOfAny is populated
+            case shared.CommerceInventoryMappedTypeStr:
+                // res.CommerceInventory.Mapped.Str is populated
+            case shared.CommerceInventoryMappedTypeNumber:
+                // res.CommerceInventory.Mapped.Number is populated
+            case shared.CommerceInventoryMappedTypeBoolean:
+                // res.CommerceInventory.Mapped.Boolean is populated
+            case shared.CommerceInventoryMappedTypeArrayOfCommerceInventory5:
+                // res.CommerceInventory.Mapped.ArrayOfCommerceInventory5 is populated
+        }
+
     }
 }
 ```
@@ -440,9 +490,9 @@ func main() {
     res, err := s.Inventory.UpdateCommerceInventory(ctx, operations.UpdateCommerceInventoryRequest{
         CommerceInventory: shared.CommerceInventory{
             Available: unifiedgosdk.Pointer[float64](337.0),
-            ID: unifiedgosdk.Pointer("4911794b-15f6-48b2-88da-0b41e0eacdb6"),
+            ID: unifiedgosdk.Pointer("780fcc14-9ad9-436d-8d41-fb461de65518"),
             Metadata: []shared.CommerceMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2026-01-10T22:42:24.012Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-01-11T17:14:23.537Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -451,7 +501,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceInventory != nil {
-        // handle response
+        switch res.CommerceInventory.Mapped.Type {
+            case shared.CommerceInventoryMappedTypeMapOfAny:
+                // res.CommerceInventory.Mapped.MapOfAny is populated
+            case shared.CommerceInventoryMappedTypeStr:
+                // res.CommerceInventory.Mapped.Str is populated
+            case shared.CommerceInventoryMappedTypeNumber:
+                // res.CommerceInventory.Mapped.Number is populated
+            case shared.CommerceInventoryMappedTypeBoolean:
+                // res.CommerceInventory.Mapped.Boolean is populated
+            case shared.CommerceInventoryMappedTypeArrayOfCommerceInventory5:
+                // res.CommerceInventory.Mapped.ArrayOfCommerceInventory5 is populated
+        }
+
     }
 }
 ```

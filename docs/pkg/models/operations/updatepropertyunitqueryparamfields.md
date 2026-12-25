@@ -37,3 +37,4 @@ value := operations.UpdatePropertyUnitQueryParamFieldsID
 | `UpdatePropertyUnitQueryParamFieldsImageUrls`        | image_urls                                           |
 | `UpdatePropertyUnitQueryParamFieldsMetadata`         | metadata                                             |
 | `UpdatePropertyUnitQueryParamFieldsRaw`              | raw                                                  |
+| `UpdatePropertyUnitQueryParamFieldsMapped`           | mapped                                               |

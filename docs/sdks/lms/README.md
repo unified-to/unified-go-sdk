@@ -76,15 +76,15 @@ func main() {
     res, err := s.Lms.CreateLmsActivity(ctx, operations.CreateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-08T08:25:35.774Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-08T20:25:29.269Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("b7048e6a-5188-4fa8-861d-839688b7ced8"),
+            ID: unifiedgosdk.Pointer("2d41e2ec-443d-459e-a024-2abf02fc313f"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-30T17:21:45.856Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-13T17:03:02.038Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T19:21:18.459Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-13T21:59:08.246Z"),
         },
         ConnectionID: "<id>",
     })
@@ -92,7 +92,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -145,7 +157,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("47cfc157-70d2-4415-b5f3-f182ee0878e0"),
+            ID: unifiedgosdk.Pointer("db167928-d3e7-4061-9437-0a110fb32eaf"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -167,7 +179,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-25T05:12:25.855Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-26T00:01:19.759Z"),
         },
         ConnectionID: "<id>",
     })
@@ -175,7 +187,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```
@@ -228,7 +252,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("d0472b86-73cf-471f-b7d5-e9806d940340"),
+            ID: unifiedgosdk.Pointer("59e2d982-a543-4734-9fcb-ddae1b2c11b8"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -245,7 +269,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T05:43:37.054Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T04:00:08.705Z"),
         },
         ConnectionID: "<id>",
     })
@@ -253,7 +277,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```
@@ -311,7 +347,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("474e1dc4-00e1-497a-8e07-7e21a1e2fd04"),
+            ID: unifiedgosdk.Pointer("754b5982-bfdd-4b38-9897-c23ef92c6030"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -371,7 +407,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-23T03:23:54.823Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-23T10:32:49.662Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -386,7 +422,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-24T23:21:33.513Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-25T06:49:58.274Z"),
         },
         ConnectionID: "<id>",
     })
@@ -394,7 +430,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsContent != nil {
-        // handle response
+        switch res.LmsContent.Mapped.Type {
+            case shared.LmsContentMappedTypeMapOfAny:
+                // res.LmsContent.Mapped.MapOfAny is populated
+            case shared.LmsContentMappedTypeStr:
+                // res.LmsContent.Mapped.Str is populated
+            case shared.LmsContentMappedTypeNumber:
+                // res.LmsContent.Mapped.Number is populated
+            case shared.LmsContentMappedTypeBoolean:
+                // res.LmsContent.Mapped.Boolean is populated
+            case shared.LmsContentMappedTypeArrayOfLmsContent5:
+                // res.LmsContent.Mapped.ArrayOfLmsContent5 is populated
+        }
+
     }
 }
 ```
@@ -453,7 +501,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("e1aa387a-f040-4e90-9313-990d8a76130d"),
+            ID: unifiedgosdk.Pointer("3983e26d-d089-41bc-a18b-a1c932cce554"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -480,14 +528,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-07T01:45:03.871Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-07T02:13:26.586Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-15T05:46:54.074Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-15T07:45:04.448Z"),
         },
         ConnectionID: "<id>",
     })
@@ -495,7 +543,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```
@@ -551,7 +611,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("03f35b16-2231-4c81-8992-be7b11a33283"),
+            ID: unifiedgosdk.Pointer("8986349f-76a9-4345-ac82-b69c60036c6f"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -567,7 +627,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-10T13:51:32.416Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-11T07:10:23.219Z"),
         },
         ConnectionID: "<id>",
     })
@@ -575,7 +635,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```
@@ -639,7 +711,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("d829e4f1-5b08-4f01-a28f-8797830a0b75"),
+            ID: unifiedgosdk.Pointer("c61d9ff0-db9d-4057-940c-b841573c6838"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -658,7 +730,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-23T01:32:28.288Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-23T09:29:02.317Z"),
         },
         ConnectionID: "<id>",
     })
@@ -666,7 +738,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```
@@ -704,6 +788,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -721,7 +806,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -759,6 +856,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -776,7 +874,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```
@@ -814,6 +924,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -831,7 +942,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```
@@ -869,6 +992,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -886,7 +1010,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsContent != nil {
-        // handle response
+        switch res.LmsContent.Mapped.Type {
+            case shared.LmsContentMappedTypeMapOfAny:
+                // res.LmsContent.Mapped.MapOfAny is populated
+            case shared.LmsContentMappedTypeStr:
+                // res.LmsContent.Mapped.Str is populated
+            case shared.LmsContentMappedTypeNumber:
+                // res.LmsContent.Mapped.Number is populated
+            case shared.LmsContentMappedTypeBoolean:
+                // res.LmsContent.Mapped.Boolean is populated
+            case shared.LmsContentMappedTypeArrayOfLmsContent5:
+                // res.LmsContent.Mapped.ArrayOfLmsContent5 is populated
+        }
+
     }
 }
 ```
@@ -924,6 +1060,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -941,7 +1078,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```
@@ -979,6 +1128,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -996,7 +1146,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```
@@ -1034,6 +1196,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1051,7 +1214,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```
@@ -1481,15 +1656,15 @@ func main() {
     res, err := s.Lms.PatchLmsActivity(ctx, operations.PatchLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-08T08:25:35.775Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-08T20:25:29.272Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("8692922c-b41f-4ced-b0f9-6efad813995e"),
+            ID: unifiedgosdk.Pointer("571f67c2-731b-4d2b-8de4-474ed1a3f0c4"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-30T17:21:45.856Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-13T17:03:02.039Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T19:21:18.459Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-13T21:59:08.247Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1498,7 +1673,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -1551,7 +1738,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("bbaaba2b-ff1a-49fa-a457-da252ee72210"),
+            ID: unifiedgosdk.Pointer("059e8d2c-e436-431d-8613-ec58006d0d76"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -1573,7 +1760,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-25T05:12:25.860Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-26T00:01:19.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1582,7 +1769,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```
@@ -1635,7 +1834,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("8f47ce1d-06fa-453c-8acb-3b90f775ea34"),
+            ID: unifiedgosdk.Pointer("5049d017-a5da-4762-98a0-83b4590fa7b7"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -1652,7 +1851,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T05:43:37.058Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T04:00:08.710Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1661,7 +1860,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```
@@ -1719,7 +1930,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("bf2d289c-9f7f-4540-aff7-2d6655a0e1f5"),
+            ID: unifiedgosdk.Pointer("f5483f38-9775-4c7b-8370-7b8a76208834"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -1779,7 +1990,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-23T03:23:54.826Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-23T10:32:49.665Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -1794,7 +2005,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-24T23:21:33.515Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-25T06:49:58.277Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1803,7 +2014,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsContent != nil {
-        // handle response
+        switch res.LmsContent.Mapped.Type {
+            case shared.LmsContentMappedTypeMapOfAny:
+                // res.LmsContent.Mapped.MapOfAny is populated
+            case shared.LmsContentMappedTypeStr:
+                // res.LmsContent.Mapped.Str is populated
+            case shared.LmsContentMappedTypeNumber:
+                // res.LmsContent.Mapped.Number is populated
+            case shared.LmsContentMappedTypeBoolean:
+                // res.LmsContent.Mapped.Boolean is populated
+            case shared.LmsContentMappedTypeArrayOfLmsContent5:
+                // res.LmsContent.Mapped.ArrayOfLmsContent5 is populated
+        }
+
     }
 }
 ```
@@ -1862,7 +2085,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("6cd2e65c-a35f-40bb-8623-7107638fa3d5"),
+            ID: unifiedgosdk.Pointer("7dbcba07-e757-46ba-8a54-9a592e4315e3"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -1889,14 +2112,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-07T01:45:03.871Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-07T02:13:26.586Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-15T05:46:54.074Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-15T07:45:04.448Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1905,7 +2128,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```
@@ -1961,7 +2196,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("d5440d33-02e8-494a-8e65-a71591a59060"),
+            ID: unifiedgosdk.Pointer("dd07b2b5-c8a5-4c60-a382-420096b958de"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -1977,7 +2212,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-10T13:51:32.419Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-11T07:10:23.222Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1986,7 +2221,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```
@@ -2050,7 +2297,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("49ad0a5c-197d-413f-bf92-799d45db3f08"),
+            ID: unifiedgosdk.Pointer("5a3c2f7f-12c3-4189-9e0e-843b5b885fe1"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -2069,7 +2316,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-23T01:32:28.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-23T09:29:02.319Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2078,7 +2325,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```
@@ -2515,15 +2774,15 @@ func main() {
     res, err := s.Lms.UpdateLmsActivity(ctx, operations.UpdateLmsActivityRequest{
         LmsActivity: shared.LmsActivity{
             AssignedGrade: unifiedgosdk.Pointer("deserunt"),
-            CompletedAt: types.MustNewTimeFromString("2024-01-08T08:25:35.775Z"),
+            CompletedAt: types.MustNewTimeFromString("2024-01-08T20:25:29.272Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-17T01:25:21.745Z"),
             DurationMinutes: unifiedgosdk.Pointer[float64](55.0),
-            ID: unifiedgosdk.Pointer("8692922c-b41f-4ced-b0f9-6efad813995e"),
+            ID: unifiedgosdk.Pointer("571f67c2-731b-4d2b-8de4-474ed1a3f0c4"),
             IsCompleted: unifiedgosdk.Pointer(true),
             Metadata: []shared.LmsMetadata{},
             ProgressPercentage: unifiedgosdk.Pointer[float64](100.0),
-            StartedAt: types.MustNewTimeFromString("2021-04-30T17:21:45.856Z"),
-            UpdatedAt: types.MustNewTimeFromString("2022-02-13T17:03:02.039Z"),
+            StartedAt: types.MustNewTimeFromString("2021-04-30T19:21:18.459Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-02-13T21:59:08.247Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2532,7 +2791,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsActivity != nil {
-        // handle response
+        switch res.LmsActivity.Mapped.Type {
+            case shared.LmsActivityMappedTypeMapOfAny:
+                // res.LmsActivity.Mapped.MapOfAny is populated
+            case shared.LmsActivityMappedTypeStr:
+                // res.LmsActivity.Mapped.Str is populated
+            case shared.LmsActivityMappedTypeNumber:
+                // res.LmsActivity.Mapped.Number is populated
+            case shared.LmsActivityMappedTypeBoolean:
+                // res.LmsActivity.Mapped.Boolean is populated
+            case shared.LmsActivityMappedTypeArrayOfLmsActivity5:
+                // res.LmsActivity.Mapped.ArrayOfLmsActivity5 is populated
+        }
+
     }
 }
 ```
@@ -2585,7 +2856,7 @@ func main() {
         LmsClass: shared.LmsClass{
             CreatedAt: types.MustNewTimeFromString("2020-02-20T14:48:51.845Z"),
             Description: unifiedgosdk.Pointer("Animus callide corpus."),
-            ID: unifiedgosdk.Pointer("bbaaba2b-ff1a-49fa-a457-da252ee72210"),
+            ID: unifiedgosdk.Pointer("059e8d2c-e436-431d-8613-ec58006d0d76"),
             Instructors: []shared.LmsReference{},
             Languages: []string{
                 "in",
@@ -2607,7 +2878,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("sperno"),
             Students: []shared.LmsReference{},
-            UpdatedAt: types.MustNewTimeFromString("2025-09-25T05:12:25.860Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-26T00:01:19.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2616,7 +2887,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsClass != nil {
-        // handle response
+        switch res.LmsClass.Mapped.Type {
+            case shared.LmsClassMappedTypeMapOfAny:
+                // res.LmsClass.Mapped.MapOfAny is populated
+            case shared.LmsClassMappedTypeStr:
+                // res.LmsClass.Mapped.Str is populated
+            case shared.LmsClassMappedTypeNumber:
+                // res.LmsClass.Mapped.Number is populated
+            case shared.LmsClassMappedTypeBoolean:
+                // res.LmsClass.Mapped.Boolean is populated
+            case shared.LmsClassMappedTypeArrayOfLmsClass5:
+                // res.LmsClass.Mapped.ArrayOfLmsClass5 is populated
+        }
+
     }
 }
 ```
@@ -2669,7 +2952,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("8f47ce1d-06fa-453c-8acb-3b90f775ea34"),
+            ID: unifiedgosdk.Pointer("5049d017-a5da-4762-98a0-83b4590fa7b7"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -2686,7 +2969,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T05:43:37.058Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T04:00:08.710Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2695,7 +2978,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```
@@ -2753,7 +3048,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("bf2d289c-9f7f-4540-aff7-2d6655a0e1f5"),
+            ID: unifiedgosdk.Pointer("f5483f38-9775-4c7b-8370-7b8a76208834"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -2813,7 +3108,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-23T03:23:54.826Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-23T10:32:49.665Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -2828,7 +3123,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-24T23:21:33.515Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-25T06:49:58.277Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2837,7 +3132,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsContent != nil {
-        // handle response
+        switch res.LmsContent.Mapped.Type {
+            case shared.LmsContentMappedTypeMapOfAny:
+                // res.LmsContent.Mapped.MapOfAny is populated
+            case shared.LmsContentMappedTypeStr:
+                // res.LmsContent.Mapped.Str is populated
+            case shared.LmsContentMappedTypeNumber:
+                // res.LmsContent.Mapped.Number is populated
+            case shared.LmsContentMappedTypeBoolean:
+                // res.LmsContent.Mapped.Boolean is populated
+            case shared.LmsContentMappedTypeArrayOfLmsContent5:
+                // res.LmsContent.Mapped.ArrayOfLmsContent5 is populated
+        }
+
     }
 }
 ```
@@ -2896,7 +3203,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("6cd2e65c-a35f-40bb-8623-7107638fa3d5"),
+            ID: unifiedgosdk.Pointer("7dbcba07-e757-46ba-8a54-9a592e4315e3"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -2923,14 +3230,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-07T01:45:03.871Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-07T02:13:26.586Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-15T05:46:54.074Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-15T07:45:04.448Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2939,7 +3246,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```
@@ -2995,7 +3314,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Miranda"),
-            ID: unifiedgosdk.Pointer("d5440d33-02e8-494a-8e65-a71591a59060"),
+            ID: unifiedgosdk.Pointer("dd07b2b5-c8a5-4c60-a382-420096b958de"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/96902788"),
             LastName: unifiedgosdk.Pointer("Turcotte"),
             Metadata: []shared.LmsMetadata{},
@@ -3011,7 +3330,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Customer Brand Planner"),
-            UpdatedAt: types.MustNewTimeFromString("2025-09-10T13:51:32.419Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-09-11T07:10:23.222Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3020,7 +3339,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsInstructor != nil {
-        // handle response
+        switch res.LmsInstructor.Mapped.Type {
+            case shared.LmsInstructorMappedTypeMapOfAny:
+                // res.LmsInstructor.Mapped.MapOfAny is populated
+            case shared.LmsInstructorMappedTypeStr:
+                // res.LmsInstructor.Mapped.Str is populated
+            case shared.LmsInstructorMappedTypeNumber:
+                // res.LmsInstructor.Mapped.Number is populated
+            case shared.LmsInstructorMappedTypeBoolean:
+                // res.LmsInstructor.Mapped.Boolean is populated
+            case shared.LmsInstructorMappedTypeArrayOfLmsInstructor5:
+                // res.LmsInstructor.Mapped.ArrayOfLmsInstructor5 is populated
+        }
+
     }
 }
 ```
@@ -3084,7 +3415,7 @@ func main() {
                 shared.LmsEmail{},
             },
             FirstName: unifiedgosdk.Pointer("Lazaro"),
-            ID: unifiedgosdk.Pointer("49ad0a5c-197d-413f-bf92-799d45db3f08"),
+            ID: unifiedgosdk.Pointer("5a3c2f7f-12c3-4189-9e0e-843b5b885fe1"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/3245424"),
             LastName: unifiedgosdk.Pointer("Zulauf-Schowalter"),
             Metadata: []shared.LmsMetadata{},
@@ -3103,7 +3434,7 @@ func main() {
                     Type: shared.LmsTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-07-23T01:32:28.290Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-23T09:29:02.319Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3112,7 +3443,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsStudent != nil {
-        // handle response
+        switch res.LmsStudent.Mapped.Type {
+            case shared.LmsStudentMappedTypeMapOfAny:
+                // res.LmsStudent.Mapped.MapOfAny is populated
+            case shared.LmsStudentMappedTypeStr:
+                // res.LmsStudent.Mapped.Str is populated
+            case shared.LmsStudentMappedTypeNumber:
+                // res.LmsStudent.Mapped.Number is populated
+            case shared.LmsStudentMappedTypeBoolean:
+                // res.LmsStudent.Mapped.Boolean is populated
+            case shared.LmsStudentMappedTypeArrayOfLmsStudent5:
+                // res.LmsStudent.Mapped.ArrayOfLmsStudent5 is populated
+        }
+
     }
 }
 ```

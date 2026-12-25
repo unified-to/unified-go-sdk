@@ -31,6 +31,7 @@ const (
 	GetPerformanceGoalQueryParamFieldsMilestones  GetPerformanceGoalQueryParamFields = "milestones"
 	GetPerformanceGoalQueryParamFieldsMetadata    GetPerformanceGoalQueryParamFields = "metadata"
 	GetPerformanceGoalQueryParamFieldsRaw         GetPerformanceGoalQueryParamFields = "raw"
+	GetPerformanceGoalQueryParamFieldsMapped      GetPerformanceGoalQueryParamFields = "mapped"
 )
 
 func (e GetPerformanceGoalQueryParamFields) ToPointer() *GetPerformanceGoalQueryParamFields {
@@ -59,6 +60,7 @@ func GetPerformanceGoalQueryParamFieldsValues() []GetPerformanceGoalQueryParamFi
 		GetPerformanceGoalQueryParamFieldsMilestones,
 		GetPerformanceGoalQueryParamFieldsMetadata,
 		GetPerformanceGoalQueryParamFieldsRaw,
+		GetPerformanceGoalQueryParamFieldsMapped,
 	}
 }
 func (e *GetPerformanceGoalQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *GetPerformanceGoalQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPerformanceGoalQueryParamFields(v)
 		return nil
 	default:

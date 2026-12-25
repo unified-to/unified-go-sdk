@@ -61,7 +61,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("0493af3b-23e1-4060-a407-4a090f714adb"),
+            ID: unifiedgosdk.Pointer("d5aa997d-17fa-4410-bf8c-8391d3993a43"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -69,7 +69,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-06T10:37:01.390Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-06T23:43:54.480Z"),
         },
         ConnectionID: "<id>",
     })
@@ -77,7 +77,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalExpense != nil {
-        // handle response
+        switch res.LegalExpense.Mapped.Type {
+            case shared.LegalExpenseMappedTypeMapOfAny:
+                // res.LegalExpense.Mapped.MapOfAny is populated
+            case shared.LegalExpenseMappedTypeStr:
+                // res.LegalExpense.Mapped.Str is populated
+            case shared.LegalExpenseMappedTypeNumber:
+                // res.LegalExpense.Mapped.Number is populated
+            case shared.LegalExpenseMappedTypeBoolean:
+                // res.LegalExpense.Mapped.Boolean is populated
+            case shared.LegalExpenseMappedTypeArrayOfLegalExpense5:
+                // res.LegalExpense.Mapped.ArrayOfLegalExpense5 is populated
+        }
+
     }
 }
 ```
@@ -135,11 +147,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("cfc8cbe7-0d5a-451b-984b-6e014d88e4fb"),
+            ID: unifiedgosdk.Pointer("dd627381-4915-42fb-b33f-906a4870f16c"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-07T05:23:48.936Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-07T06:06:08.765Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -148,8 +160,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-13T06:33:40.570Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-20T00:12:13.194Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-14T05:33:46.570Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-20T01:08:03.699Z"),
         },
         ConnectionID: "<id>",
     })
@@ -157,7 +169,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalMatter != nil {
-        // handle response
+        switch res.LegalMatter.Mapped.Type {
+            case shared.LegalMatterMappedTypeMapOfAny:
+                // res.LegalMatter.Mapped.MapOfAny is populated
+            case shared.LegalMatterMappedTypeStr:
+                // res.LegalMatter.Mapped.Str is populated
+            case shared.LegalMatterMappedTypeNumber:
+                // res.LegalMatter.Mapped.Number is populated
+            case shared.LegalMatterMappedTypeBoolean:
+                // res.LegalMatter.Mapped.Boolean is populated
+            case shared.LegalMatterMappedTypeArrayOfLegalMatter5:
+                // res.LegalMatter.Mapped.ArrayOfLegalMatter5 is populated
+        }
+
     }
 }
 ```
@@ -210,11 +234,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("4e4dd8ca-e44c-4e93-b233-f80802677562"),
+            ID: unifiedgosdk.Pointer("625371a7-90bc-4727-a64c-946028685328"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-10T23:22:56.982Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-11T15:17:55.718Z"),
         },
         ConnectionID: "<id>",
     })
@@ -222,7 +246,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```
@@ -277,13 +313,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("354bf71d-4ad0-44f4-8444-7bd4aeaa70b2"),
+            ID: unifiedgosdk.Pointer("9347055a-e94c-4bbc-a169-f8e9003e5b66"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T05:35:44.321Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T06:22:16.963Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -292,7 +328,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```
@@ -330,6 +378,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -347,7 +396,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalExpense != nil {
-        // handle response
+        switch res.LegalExpense.Mapped.Type {
+            case shared.LegalExpenseMappedTypeMapOfAny:
+                // res.LegalExpense.Mapped.MapOfAny is populated
+            case shared.LegalExpenseMappedTypeStr:
+                // res.LegalExpense.Mapped.Str is populated
+            case shared.LegalExpenseMappedTypeNumber:
+                // res.LegalExpense.Mapped.Number is populated
+            case shared.LegalExpenseMappedTypeBoolean:
+                // res.LegalExpense.Mapped.Boolean is populated
+            case shared.LegalExpenseMappedTypeArrayOfLegalExpense5:
+                // res.LegalExpense.Mapped.ArrayOfLegalExpense5 is populated
+        }
+
     }
 }
 ```
@@ -385,6 +446,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -402,7 +464,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalMatter != nil {
-        // handle response
+        switch res.LegalMatter.Mapped.Type {
+            case shared.LegalMatterMappedTypeMapOfAny:
+                // res.LegalMatter.Mapped.MapOfAny is populated
+            case shared.LegalMatterMappedTypeStr:
+                // res.LegalMatter.Mapped.Str is populated
+            case shared.LegalMatterMappedTypeNumber:
+                // res.LegalMatter.Mapped.Number is populated
+            case shared.LegalMatterMappedTypeBoolean:
+                // res.LegalMatter.Mapped.Boolean is populated
+            case shared.LegalMatterMappedTypeArrayOfLegalMatter5:
+                // res.LegalMatter.Mapped.ArrayOfLegalMatter5 is populated
+        }
+
     }
 }
 ```
@@ -440,6 +514,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -457,7 +532,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```
@@ -495,6 +582,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -512,7 +600,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```
@@ -783,7 +883,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("25fb5859-0d0b-426a-9ff5-214d18583580"),
+            ID: unifiedgosdk.Pointer("7e561ebb-b63e-4f99-87e7-edb3007db5d7"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -791,7 +891,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-06T10:37:01.392Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-06T23:43:54.483Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -800,7 +900,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalExpense != nil {
-        // handle response
+        switch res.LegalExpense.Mapped.Type {
+            case shared.LegalExpenseMappedTypeMapOfAny:
+                // res.LegalExpense.Mapped.MapOfAny is populated
+            case shared.LegalExpenseMappedTypeStr:
+                // res.LegalExpense.Mapped.Str is populated
+            case shared.LegalExpenseMappedTypeNumber:
+                // res.LegalExpense.Mapped.Number is populated
+            case shared.LegalExpenseMappedTypeBoolean:
+                // res.LegalExpense.Mapped.Boolean is populated
+            case shared.LegalExpenseMappedTypeArrayOfLegalExpense5:
+                // res.LegalExpense.Mapped.ArrayOfLegalExpense5 is populated
+        }
+
     }
 }
 ```
@@ -858,11 +970,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("6781520f-7aa3-4381-807e-b7c80f85c66c"),
+            ID: unifiedgosdk.Pointer("82fef62b-0254-47f4-857d-82da36362365"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-07T05:23:48.937Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-07T06:06:08.765Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -871,8 +983,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-13T06:33:40.580Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-20T00:12:13.195Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-14T05:33:46.582Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-20T01:08:03.699Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -881,7 +993,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalMatter != nil {
-        // handle response
+        switch res.LegalMatter.Mapped.Type {
+            case shared.LegalMatterMappedTypeMapOfAny:
+                // res.LegalMatter.Mapped.MapOfAny is populated
+            case shared.LegalMatterMappedTypeStr:
+                // res.LegalMatter.Mapped.Str is populated
+            case shared.LegalMatterMappedTypeNumber:
+                // res.LegalMatter.Mapped.Number is populated
+            case shared.LegalMatterMappedTypeBoolean:
+                // res.LegalMatter.Mapped.Boolean is populated
+            case shared.LegalMatterMappedTypeArrayOfLegalMatter5:
+                // res.LegalMatter.Mapped.ArrayOfLegalMatter5 is populated
+        }
+
     }
 }
 ```
@@ -934,11 +1058,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("34e50dae-580c-41ec-8233-e3d49c544105"),
+            ID: unifiedgosdk.Pointer("df66882d-3e95-4c2f-9d12-dea0e9eb490d"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-10T23:22:56.984Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-11T15:17:55.722Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -947,7 +1071,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```
@@ -1002,13 +1138,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("fd1bd10d-ec5b-4fe7-8dc2-acf41536af2e"),
+            ID: unifiedgosdk.Pointer("c09ad45d-2b25-464e-8c1a-f37667963758"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T05:35:44.321Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T06:22:16.963Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -1018,7 +1154,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```
@@ -1293,7 +1441,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             Description: unifiedgosdk.Pointer("Nihil sono villa voluptate cohibeo quas volo succurro."),
-            ID: unifiedgosdk.Pointer("25fb5859-0d0b-426a-9ff5-214d18583580"),
+            ID: unifiedgosdk.Pointer("7e561ebb-b63e-4f99-87e7-edb3007db5d7"),
             IncurredAt: types.MustNewTimeFromString("2020-11-08T00:41:42.356Z"),
             IsBilled: unifiedgosdk.Pointer(false),
             Metadata: []shared.LegalMetadata{},
@@ -1301,7 +1449,7 @@ func main() {
             Quantity: unifiedgosdk.Pointer[float64](3.0),
             TotalAmount: unifiedgosdk.Pointer[float64](300.0),
             Type: shared.LegalExpenseTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-06T10:37:01.392Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-06T23:43:54.483Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1310,7 +1458,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalExpense != nil {
-        // handle response
+        switch res.LegalExpense.Mapped.Type {
+            case shared.LegalExpenseMappedTypeMapOfAny:
+                // res.LegalExpense.Mapped.MapOfAny is populated
+            case shared.LegalExpenseMappedTypeStr:
+                // res.LegalExpense.Mapped.Str is populated
+            case shared.LegalExpenseMappedTypeNumber:
+                // res.LegalExpense.Mapped.Number is populated
+            case shared.LegalExpenseMappedTypeBoolean:
+                // res.LegalExpense.Mapped.Boolean is populated
+            case shared.LegalExpenseMappedTypeArrayOfLegalExpense5:
+                // res.LegalExpense.Mapped.ArrayOfLegalExpense5 is populated
+        }
+
     }
 }
 ```
@@ -1368,11 +1528,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-05-28T04:10:42.375Z"),
             Currency: unifiedgosdk.Pointer("CRC"),
             Description: unifiedgosdk.Pointer("Arma currus curiositas utilis decor color summa peior occaecati."),
-            ID: unifiedgosdk.Pointer("6781520f-7aa3-4381-807e-b7c80f85c66c"),
+            ID: unifiedgosdk.Pointer("82fef62b-0254-47f4-857d-82da36362365"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("Spinka v. Dickinson Inc"),
             Number: unifiedgosdk.Pointer("2023-3062"),
-            OpenedAt: types.MustNewTimeFromString("2023-07-07T05:23:48.937Z"),
+            OpenedAt: types.MustNewTimeFromString("2023-07-07T06:06:08.765Z"),
             Parties: []shared.LegalParty{
                 shared.LegalParty{
                     Description: unifiedgosdk.Pointer("Tremayne Spinka"),
@@ -1381,8 +1541,8 @@ func main() {
             },
             Stage: unifiedgosdk.Pointer("recusandae"),
             Status: shared.LegalMatterStatusOpen.ToPointer(),
-            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-13T06:33:40.580Z"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-20T00:12:13.195Z"),
+            StatuteOfLimitationsAt: types.MustNewTimeFromString("2029-10-14T05:33:46.582Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-20T01:08:03.699Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1391,7 +1551,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalMatter != nil {
-        // handle response
+        switch res.LegalMatter.Mapped.Type {
+            case shared.LegalMatterMappedTypeMapOfAny:
+                // res.LegalMatter.Mapped.MapOfAny is populated
+            case shared.LegalMatterMappedTypeStr:
+                // res.LegalMatter.Mapped.Str is populated
+            case shared.LegalMatterMappedTypeNumber:
+                // res.LegalMatter.Mapped.Number is populated
+            case shared.LegalMatterMappedTypeBoolean:
+                // res.LegalMatter.Mapped.Boolean is populated
+            case shared.LegalMatterMappedTypeArrayOfLegalMatter5:
+                // res.LegalMatter.Mapped.ArrayOfLegalMatter5 is populated
+        }
+
     }
 }
 ```
@@ -1444,11 +1616,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("34e50dae-580c-41ec-8233-e3d49c544105"),
+            ID: unifiedgosdk.Pointer("df66882d-3e95-4c2f-9d12-dea0e9eb490d"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-10T23:22:56.984Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-11T15:17:55.722Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1457,7 +1629,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```
@@ -1512,13 +1696,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("fd1bd10d-ec5b-4fe7-8dc2-acf41536af2e"),
+            ID: unifiedgosdk.Pointer("c09ad45d-2b25-464e-8c1a-f37667963758"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T05:35:44.321Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T06:22:16.963Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -1528,7 +1712,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```

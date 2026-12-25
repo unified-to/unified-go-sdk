@@ -23,3 +23,4 @@ value := operations.GetTaskChangeQueryParamFieldsID
 | `GetTaskChangeQueryParamFieldsItems`     | items                                    |
 | `GetTaskChangeQueryParamFieldsMetadata`  | metadata                                 |
 | `GetTaskChangeQueryParamFieldsRaw`       | raw                                      |
+| `GetTaskChangeQueryParamFieldsMapped`    | mapped                                   |

@@ -27,6 +27,7 @@ const (
 	GetPaymentLinkQueryParamFieldsSuccessURL      GetPaymentLinkQueryParamFields = "success_url"
 	GetPaymentLinkQueryParamFieldsMetadata        GetPaymentLinkQueryParamFields = "metadata"
 	GetPaymentLinkQueryParamFieldsRaw             GetPaymentLinkQueryParamFields = "raw"
+	GetPaymentLinkQueryParamFieldsMapped          GetPaymentLinkQueryParamFields = "mapped"
 	GetPaymentLinkQueryParamFieldsContactName     GetPaymentLinkQueryParamFields = "contact_name"
 	GetPaymentLinkQueryParamFieldsContactEmail    GetPaymentLinkQueryParamFields = "contact_email"
 	GetPaymentLinkQueryParamFieldsContactPhone    GetPaymentLinkQueryParamFields = "contact_phone"
@@ -54,6 +55,7 @@ func GetPaymentLinkQueryParamFieldsValues() []GetPaymentLinkQueryParamFields {
 		GetPaymentLinkQueryParamFieldsSuccessURL,
 		GetPaymentLinkQueryParamFieldsMetadata,
 		GetPaymentLinkQueryParamFieldsRaw,
+		GetPaymentLinkQueryParamFieldsMapped,
 		GetPaymentLinkQueryParamFieldsContactName,
 		GetPaymentLinkQueryParamFieldsContactEmail,
 		GetPaymentLinkQueryParamFieldsContactPhone,
@@ -94,6 +96,8 @@ func (e *GetPaymentLinkQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "contact_name":
 		fallthrough

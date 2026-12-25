@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -40,6 +42,274 @@ func (e *CdpSourceDirection) IsExact() bool {
 	return false
 }
 
+type CdpSource1 struct {
+}
+
+func (c CdpSource1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CdpSource1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-cdpsource1
+// #endregion class-body-cdpsource1
+
+type CdpSource5Type string
+
+const (
+	CdpSource5TypeCdpSource1 CdpSource5Type = "CdpSource_1"
+	CdpSource5TypeStr        CdpSource5Type = "str"
+	CdpSource5TypeNumber     CdpSource5Type = "number"
+	CdpSource5TypeBoolean    CdpSource5Type = "boolean"
+)
+
+type CdpSource5 struct {
+	CdpSource1 *CdpSource1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type CdpSource5Type
+}
+
+func CreateCdpSource5CdpSource1(cdpSource1 CdpSource1) CdpSource5 {
+	typ := CdpSource5TypeCdpSource1
+
+	return CdpSource5{
+		CdpSource1: &cdpSource1,
+		Type:       typ,
+	}
+}
+
+func CreateCdpSource5Str(str string) CdpSource5 {
+	typ := CdpSource5TypeStr
+
+	return CdpSource5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpSource5Number(number float64) CdpSource5 {
+	typ := CdpSource5TypeNumber
+
+	return CdpSource5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpSource5Boolean(boolean bool) CdpSource5 {
+	typ := CdpSource5TypeBoolean
+
+	return CdpSource5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CdpSource5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpSource5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var cdpSource1 CdpSource1 = CdpSource1{}
+	if err := utils.UnmarshalJSON(data, &cdpSource1, "", true, nil); err == nil {
+		u.CdpSource1 = &cdpSource1
+		u.Type = CdpSource5TypeCdpSource1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpSource5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpSource5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpSource5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpSource5", string(data))
+}
+
+func (u CdpSource5) MarshalJSON() ([]byte, error) {
+	if u.CdpSource1 != nil {
+		return utils.MarshalJSON(u.CdpSource1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpSource5: all fields are null")
+}
+
+type CdpSourceMappedType string
+
+const (
+	CdpSourceMappedTypeMapOfAny          CdpSourceMappedType = "mapOfAny"
+	CdpSourceMappedTypeStr               CdpSourceMappedType = "str"
+	CdpSourceMappedTypeNumber            CdpSourceMappedType = "number"
+	CdpSourceMappedTypeBoolean           CdpSourceMappedType = "boolean"
+	CdpSourceMappedTypeArrayOfCdpSource5 CdpSourceMappedType = "arrayOfCdpSource5"
+)
+
+// CdpSourceMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CdpSourceMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCdpSource5 []CdpSource5   `queryParam:"inline" union:"member"`
+
+	Type CdpSourceMappedType
+}
+
+func CreateCdpSourceMappedMapOfAny(mapOfAny map[string]any) CdpSourceMapped {
+	typ := CdpSourceMappedTypeMapOfAny
+
+	return CdpSourceMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCdpSourceMappedStr(str string) CdpSourceMapped {
+	typ := CdpSourceMappedTypeStr
+
+	return CdpSourceMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpSourceMappedNumber(number float64) CdpSourceMapped {
+	typ := CdpSourceMappedTypeNumber
+
+	return CdpSourceMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpSourceMappedBoolean(boolean bool) CdpSourceMapped {
+	typ := CdpSourceMappedTypeBoolean
+
+	return CdpSourceMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCdpSourceMappedArrayOfCdpSource5(arrayOfCdpSource5 []CdpSource5) CdpSourceMapped {
+	typ := CdpSourceMappedTypeArrayOfCdpSource5
+
+	return CdpSourceMapped{
+		ArrayOfCdpSource5: arrayOfCdpSource5,
+		Type:              typ,
+	}
+}
+
+func (u *CdpSourceMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpSourceMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CdpSourceMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpSourceMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpSourceMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpSourceMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCdpSource5 []CdpSource5 = []CdpSource5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCdpSource5, "", true, nil); err == nil {
+		u.ArrayOfCdpSource5 = arrayOfCdpSource5
+		u.Type = CdpSourceMappedTypeArrayOfCdpSource5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpSourceMapped", string(data))
+}
+
+func (u CdpSourceMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCdpSource5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCdpSource5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpSourceMapped: all fields are null")
+}
+
 type CdpSource struct {
 	// The date that this source object was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -48,8 +318,10 @@ type CdpSource struct {
 	// Unique identifier for this source object
 	ID *string `json:"id,omitempty"`
 	// Whether the source is active/enabled
-	IsEnabled *bool         `json:"is_enabled,omitempty"`
-	Metadata  []CdpMetadata `json:"metadata,omitempty"`
+	IsEnabled *bool `json:"is_enabled,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CdpSourceMapped `json:"mapped,omitempty"`
+	Metadata []CdpMetadata    `json:"metadata,omitempty"`
 	// The name of the inbound data source
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this source
@@ -99,6 +371,13 @@ func (c *CdpSource) GetIsEnabled() *bool {
 		return nil
 	}
 	return c.IsEnabled
+}
+
+func (c *CdpSource) GetMapped() *CdpSourceMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CdpSource) GetMetadata() []CdpMetadata {

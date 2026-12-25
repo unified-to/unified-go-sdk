@@ -35,3 +35,4 @@ value := operations.CreateDmsOpcodeQueryParamFieldsID
 | `CreateDmsOpcodeQueryParamFieldsParts`           | parts                                            |
 | `CreateDmsOpcodeQueryParamFieldsMetadata`        | metadata                                         |
 | `CreateDmsOpcodeQueryParamFieldsRaw`             | raw                                              |
+| `CreateDmsOpcodeQueryParamFieldsMapped`          | mapped                                           |

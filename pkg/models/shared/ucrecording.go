@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type UcRecording1 struct {
+}
+
+func (u UcRecording1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UcRecording1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-ucrecording1
+// #endregion class-body-ucrecording1
+
+type UcRecording5Type string
+
+const (
+	UcRecording5TypeUcRecording1 UcRecording5Type = "UcRecording_1"
+	UcRecording5TypeStr          UcRecording5Type = "str"
+	UcRecording5TypeNumber       UcRecording5Type = "number"
+	UcRecording5TypeBoolean      UcRecording5Type = "boolean"
+)
+
+type UcRecording5 struct {
+	UcRecording1 *UcRecording1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type UcRecording5Type
+}
+
+func CreateUcRecording5UcRecording1(ucRecording1 UcRecording1) UcRecording5 {
+	typ := UcRecording5TypeUcRecording1
+
+	return UcRecording5{
+		UcRecording1: &ucRecording1,
+		Type:         typ,
+	}
+}
+
+func CreateUcRecording5Str(str string) UcRecording5 {
+	typ := UcRecording5TypeStr
+
+	return UcRecording5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcRecording5Number(number float64) UcRecording5 {
+	typ := UcRecording5TypeNumber
+
+	return UcRecording5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcRecording5Boolean(boolean bool) UcRecording5 {
+	typ := UcRecording5TypeBoolean
+
+	return UcRecording5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *UcRecording5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcRecording5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ucRecording1 UcRecording1 = UcRecording1{}
+	if err := utils.UnmarshalJSON(data, &ucRecording1, "", true, nil); err == nil {
+		u.UcRecording1 = &ucRecording1
+		u.Type = UcRecording5TypeUcRecording1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcRecording5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcRecording5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcRecording5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcRecording5", string(data))
+}
+
+func (u UcRecording5) MarshalJSON() ([]byte, error) {
+	if u.UcRecording1 != nil {
+		return utils.MarshalJSON(u.UcRecording1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcRecording5: all fields are null")
+}
+
+type UcRecordingMappedType string
+
+const (
+	UcRecordingMappedTypeMapOfAny            UcRecordingMappedType = "mapOfAny"
+	UcRecordingMappedTypeStr                 UcRecordingMappedType = "str"
+	UcRecordingMappedTypeNumber              UcRecordingMappedType = "number"
+	UcRecordingMappedTypeBoolean             UcRecordingMappedType = "boolean"
+	UcRecordingMappedTypeArrayOfUcRecording5 UcRecordingMappedType = "arrayOfUcRecording5"
+)
+
+// UcRecordingMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type UcRecordingMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfUcRecording5 []UcRecording5 `queryParam:"inline" union:"member"`
+
+	Type UcRecordingMappedType
+}
+
+func CreateUcRecordingMappedMapOfAny(mapOfAny map[string]any) UcRecordingMapped {
+	typ := UcRecordingMappedTypeMapOfAny
+
+	return UcRecordingMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateUcRecordingMappedStr(str string) UcRecordingMapped {
+	typ := UcRecordingMappedTypeStr
+
+	return UcRecordingMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcRecordingMappedNumber(number float64) UcRecordingMapped {
+	typ := UcRecordingMappedTypeNumber
+
+	return UcRecordingMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcRecordingMappedBoolean(boolean bool) UcRecordingMapped {
+	typ := UcRecordingMappedTypeBoolean
+
+	return UcRecordingMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateUcRecordingMappedArrayOfUcRecording5(arrayOfUcRecording5 []UcRecording5) UcRecordingMapped {
+	typ := UcRecordingMappedTypeArrayOfUcRecording5
+
+	return UcRecordingMapped{
+		ArrayOfUcRecording5: arrayOfUcRecording5,
+		Type:                typ,
+	}
+}
+
+func (u *UcRecordingMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcRecordingMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = UcRecordingMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcRecordingMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcRecordingMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcRecordingMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfUcRecording5 []UcRecording5 = []UcRecording5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfUcRecording5, "", true, nil); err == nil {
+		u.ArrayOfUcRecording5 = arrayOfUcRecording5
+		u.Type = UcRecordingMappedTypeArrayOfUcRecording5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcRecordingMapped", string(data))
+}
+
+func (u UcRecordingMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfUcRecording5 != nil {
+		return utils.MarshalJSON(u.ArrayOfUcRecording5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcRecordingMapped: all fields are null")
+}
 
 type UcRecordingType string
 
@@ -47,11 +317,13 @@ type UcRecording struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	EndAt *time.Time `json:"end_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	ExpiresAt *time.Time         `json:"expires_at,omitempty"`
-	ID        *string            `json:"id,omitempty"`
-	Media     []UcRecordingMedia `json:"media,omitempty"`
-	Metadata  []UcMetadata       `json:"metadata,omitempty"`
-	Raw       map[string]any     `json:"raw,omitempty"`
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *UcRecordingMapped `json:"mapped,omitempty"`
+	Media    []UcRecordingMedia `json:"media,omitempty"`
+	Metadata []UcMetadata       `json:"metadata,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time       `json:"start_at,omitempty"`
 	Type    *UcRecordingType `json:"type,omitempty"`
@@ -122,6 +394,13 @@ func (u *UcRecording) GetID() *string {
 		return nil
 	}
 	return u.ID
+}
+
+func (u *UcRecording) GetMapped() *UcRecordingMapped {
+	if u == nil {
+		return nil
+	}
+	return u.Mapped
 }
 
 func (u *UcRecording) GetMedia() []UcRecordingMedia {

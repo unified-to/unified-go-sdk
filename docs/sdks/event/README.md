@@ -60,13 +60,13 @@ func main() {
         AnalyticsEvent: shared.AnalyticsEvent{
             CreatedAt: types.MustNewTimeFromString("2023-06-21T03:13:22.954Z"),
             EventType: shared.EventTypeScreenView.ToPointer(),
-            ID: unifiedgosdk.Pointer("f8428e8d-7656-4b36-87bb-78bd8292b3a9"),
+            ID: unifiedgosdk.Pointer("311ac4dd-c5c3-4f21-bc93-a599c63b16c2"),
             Metadata: map[string]shared.PropertyAnalyticsEventMetadata{
                 "key": shared.PropertyAnalyticsEventMetadata{},
             },
             Name: unifiedgosdk.Pointer("page_view"),
             PageURL: unifiedgosdk.Pointer("https://colossal-intellect.info/"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-29T16:49:24.179Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-29T18:37:40.841Z"),
         },
         ConnectionID: "<id>",
     })
@@ -74,7 +74,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsEvent != nil {
-        // handle response
+        switch res.AnalyticsEvent.Mapped.Type {
+            case shared.AnalyticsEventMappedTypeMapOfAny:
+                // res.AnalyticsEvent.Mapped.MapOfAny is populated
+            case shared.AnalyticsEventMappedTypeStr:
+                // res.AnalyticsEvent.Mapped.Str is populated
+            case shared.AnalyticsEventMappedTypeNumber:
+                // res.AnalyticsEvent.Mapped.Number is populated
+            case shared.AnalyticsEventMappedTypeBoolean:
+                // res.AnalyticsEvent.Mapped.Boolean is populated
+            case shared.AnalyticsEventMappedTypeArrayOfAnalyticsEvent5:
+                // res.AnalyticsEvent.Mapped.ArrayOfAnalyticsEvent5 is populated
+        }
+
     }
 }
 ```
@@ -128,9 +140,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-31T10:09:20.825Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-31T12:43:12.135Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("59943da8-305e-40b9-bf38-aa36400b8d5f"),
+            ID: unifiedgosdk.Pointer("72b13af7-79f9-4971-bb13-af0aae31b6e5"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -140,15 +152,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-13T15:31:58.482Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-14T09:30:39.725Z"),
                     ExcludedDates: []string{
-                        "2024-03-13T16:16:17.660Z",
+                        "2024-03-14T06:37:06.958Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-10T20:11:22.453Z",
-                        "2025-03-13T10:42:15.140Z",
-                        "2024-05-13T07:41:53.866Z",
+                        "2023-08-11T08:41:48.253Z",
+                        "2025-03-14T04:09:38.268Z",
+                        "2024-05-13T22:33:44.141Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -485,11 +497,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-31T00:42:17.083Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-31T03:15:56.309Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-08T06:03:13.784Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-08T08:56:25.975Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -498,7 +510,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarEvent != nil {
-        // handle response
+        switch res.CalendarEvent.Mapped.Type {
+            case shared.CalendarEventMappedTypeMapOfAny:
+                // res.CalendarEvent.Mapped.MapOfAny is populated
+            case shared.CalendarEventMappedTypeStr:
+                // res.CalendarEvent.Mapped.Str is populated
+            case shared.CalendarEventMappedTypeNumber:
+                // res.CalendarEvent.Mapped.Number is populated
+            case shared.CalendarEventMappedTypeBoolean:
+                // res.CalendarEvent.Mapped.Boolean is populated
+            case shared.CalendarEventMappedTypeArrayOfCalendarEvent5:
+                // res.CalendarEvent.Mapped.ArrayOfCalendarEvent5 is populated
+        }
+
     }
 }
 ```
@@ -554,7 +578,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpEvent != nil {
-        // handle response
+        switch res.CdpEvent.Mapped.Type {
+            case shared.CdpEventMappedTypeMapOfAny:
+                // res.CdpEvent.Mapped.MapOfAny is populated
+            case shared.CdpEventMappedTypeStr:
+                // res.CdpEvent.Mapped.Str is populated
+            case shared.CdpEventMappedTypeNumber:
+                // res.CdpEvent.Mapped.Number is populated
+            case shared.CdpEventMappedTypeBoolean:
+                // res.CdpEvent.Mapped.Boolean is populated
+            case shared.CdpEventMappedTypeArrayOfCdpEvent5:
+                // res.CdpEvent.Mapped.ArrayOfCdpEvent5 is populated
+        }
+
     }
 }
 ```
@@ -608,13 +644,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-25T00:43:55.850Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-25T16:54:47.860Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("75faa902-1dc7-4fb4-9a68-41613cd1c4b0"),
+            ID: unifiedgosdk.Pointer("9d64d41b-4512-4acc-9b2d-636ab7f6dcd8"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-14T05:42:09.577Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-15T04:36:32.723Z"),
         },
         ConnectionID: "<id>",
     })
@@ -622,7 +658,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmEvent != nil {
-        // handle response
+        switch res.CrmEvent.Mapped.Type {
+            case shared.CrmEventMappedTypeMapOfAny:
+                // res.CrmEvent.Mapped.MapOfAny is populated
+            case shared.CrmEventMappedTypeStr:
+                // res.CrmEvent.Mapped.Str is populated
+            case shared.CrmEventMappedTypeNumber:
+                // res.CrmEvent.Mapped.Number is populated
+            case shared.CrmEventMappedTypeBoolean:
+                // res.CrmEvent.Mapped.Boolean is populated
+            case shared.CrmEventMappedTypeArrayOfCrmEvent5:
+                // res.CrmEvent.Mapped.ArrayOfCrmEvent5 is populated
+        }
+
     }
 }
 ```
@@ -660,6 +708,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -677,7 +726,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsEvent != nil {
-        // handle response
+        switch res.AnalyticsEvent.Mapped.Type {
+            case shared.AnalyticsEventMappedTypeMapOfAny:
+                // res.AnalyticsEvent.Mapped.MapOfAny is populated
+            case shared.AnalyticsEventMappedTypeStr:
+                // res.AnalyticsEvent.Mapped.Str is populated
+            case shared.AnalyticsEventMappedTypeNumber:
+                // res.AnalyticsEvent.Mapped.Number is populated
+            case shared.AnalyticsEventMappedTypeBoolean:
+                // res.AnalyticsEvent.Mapped.Boolean is populated
+            case shared.AnalyticsEventMappedTypeArrayOfAnalyticsEvent5:
+                // res.AnalyticsEvent.Mapped.ArrayOfAnalyticsEvent5 is populated
+        }
+
     }
 }
 ```
@@ -715,6 +776,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -732,7 +794,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarEvent != nil {
-        // handle response
+        switch res.CalendarEvent.Mapped.Type {
+            case shared.CalendarEventMappedTypeMapOfAny:
+                // res.CalendarEvent.Mapped.MapOfAny is populated
+            case shared.CalendarEventMappedTypeStr:
+                // res.CalendarEvent.Mapped.Str is populated
+            case shared.CalendarEventMappedTypeNumber:
+                // res.CalendarEvent.Mapped.Number is populated
+            case shared.CalendarEventMappedTypeBoolean:
+                // res.CalendarEvent.Mapped.Boolean is populated
+            case shared.CalendarEventMappedTypeArrayOfCalendarEvent5:
+                // res.CalendarEvent.Mapped.ArrayOfCalendarEvent5 is populated
+        }
+
     }
 }
 ```
@@ -770,6 +844,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -787,7 +862,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpEvent != nil {
-        // handle response
+        switch res.CdpEvent.Mapped.Type {
+            case shared.CdpEventMappedTypeMapOfAny:
+                // res.CdpEvent.Mapped.MapOfAny is populated
+            case shared.CdpEventMappedTypeStr:
+                // res.CdpEvent.Mapped.Str is populated
+            case shared.CdpEventMappedTypeNumber:
+                // res.CdpEvent.Mapped.Number is populated
+            case shared.CdpEventMappedTypeBoolean:
+                // res.CdpEvent.Mapped.Boolean is populated
+            case shared.CdpEventMappedTypeArrayOfCdpEvent5:
+                // res.CdpEvent.Mapped.ArrayOfCdpEvent5 is populated
+        }
+
     }
 }
 ```
@@ -825,6 +912,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -842,7 +930,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsEvent != nil {
-        // handle response
+        switch res.ClubsEvent.Mapped.Type {
+            case shared.ClubsEventMappedTypeMapOfAny:
+                // res.ClubsEvent.Mapped.MapOfAny is populated
+            case shared.ClubsEventMappedTypeStr:
+                // res.ClubsEvent.Mapped.Str is populated
+            case shared.ClubsEventMappedTypeNumber:
+                // res.ClubsEvent.Mapped.Number is populated
+            case shared.ClubsEventMappedTypeBoolean:
+                // res.ClubsEvent.Mapped.Boolean is populated
+            case shared.ClubsEventMappedTypeArrayOfClubsEvent5:
+                // res.ClubsEvent.Mapped.ArrayOfClubsEvent5 is populated
+        }
+
     }
 }
 ```
@@ -880,6 +980,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -897,7 +998,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmEvent != nil {
-        // handle response
+        switch res.CrmEvent.Mapped.Type {
+            case shared.CrmEventMappedTypeMapOfAny:
+                // res.CrmEvent.Mapped.MapOfAny is populated
+            case shared.CrmEventMappedTypeStr:
+                // res.CrmEvent.Mapped.Str is populated
+            case shared.CrmEventMappedTypeNumber:
+                // res.CrmEvent.Mapped.Number is populated
+            case shared.CrmEventMappedTypeBoolean:
+                // res.CrmEvent.Mapped.Boolean is populated
+            case shared.CrmEventMappedTypeArrayOfCrmEvent5:
+                // res.CrmEvent.Mapped.ArrayOfCrmEvent5 is populated
+        }
+
     }
 }
 ```
@@ -1221,9 +1334,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-31T10:09:20.826Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-31T12:43:12.137Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("581f8fa5-c28d-44e3-8d63-e3363af01764"),
+            ID: unifiedgosdk.Pointer("c5bdea2a-e2b2-424a-b097-9faa04c2d6f6"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -1233,15 +1346,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-13T15:31:58.491Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-14T09:30:39.736Z"),
                     ExcludedDates: []string{
-                        "2024-03-13T16:16:17.666Z",
+                        "2024-03-14T06:37:06.967Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-10T20:11:22.458Z",
-                        "2025-03-13T10:42:15.148Z",
-                        "2024-05-13T07:41:53.872Z",
+                        "2023-08-11T08:41:48.262Z",
+                        "2025-03-14T04:09:38.279Z",
+                        "2024-05-13T22:33:44.150Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -1578,11 +1691,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-31T00:42:17.084Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-31T03:15:56.310Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-08T06:03:13.786Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-08T08:56:25.977Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -1592,7 +1705,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarEvent != nil {
-        // handle response
+        switch res.CalendarEvent.Mapped.Type {
+            case shared.CalendarEventMappedTypeMapOfAny:
+                // res.CalendarEvent.Mapped.MapOfAny is populated
+            case shared.CalendarEventMappedTypeStr:
+                // res.CalendarEvent.Mapped.Str is populated
+            case shared.CalendarEventMappedTypeNumber:
+                // res.CalendarEvent.Mapped.Number is populated
+            case shared.CalendarEventMappedTypeBoolean:
+                // res.CalendarEvent.Mapped.Boolean is populated
+            case shared.CalendarEventMappedTypeArrayOfCalendarEvent5:
+                // res.CalendarEvent.Mapped.ArrayOfCalendarEvent5 is populated
+        }
+
     }
 }
 ```
@@ -1649,7 +1774,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpEvent != nil {
-        // handle response
+        switch res.CdpEvent.Mapped.Type {
+            case shared.CdpEventMappedTypeMapOfAny:
+                // res.CdpEvent.Mapped.MapOfAny is populated
+            case shared.CdpEventMappedTypeStr:
+                // res.CdpEvent.Mapped.Str is populated
+            case shared.CdpEventMappedTypeNumber:
+                // res.CdpEvent.Mapped.Number is populated
+            case shared.CdpEventMappedTypeBoolean:
+                // res.CdpEvent.Mapped.Boolean is populated
+            case shared.CdpEventMappedTypeArrayOfCdpEvent5:
+                // res.CdpEvent.Mapped.ArrayOfCdpEvent5 is populated
+        }
+
     }
 }
 ```
@@ -1703,13 +1840,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-25T00:43:55.858Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-25T16:54:47.873Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("bf0de729-8997-4cb0-8001-185e6a45d26e"),
+            ID: unifiedgosdk.Pointer("d0116b9e-7851-435c-a704-6c9a2809a7b3"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-14T05:42:09.589Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-15T04:36:32.742Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1718,7 +1855,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmEvent != nil {
-        // handle response
+        switch res.CrmEvent.Mapped.Type {
+            case shared.CrmEventMappedTypeMapOfAny:
+                // res.CrmEvent.Mapped.MapOfAny is populated
+            case shared.CrmEventMappedTypeStr:
+                // res.CrmEvent.Mapped.Str is populated
+            case shared.CrmEventMappedTypeNumber:
+                // res.CrmEvent.Mapped.Number is populated
+            case shared.CrmEventMappedTypeBoolean:
+                // res.CrmEvent.Mapped.Boolean is populated
+            case shared.CrmEventMappedTypeArrayOfCrmEvent5:
+                // res.CrmEvent.Mapped.ArrayOfCrmEvent5 is populated
+        }
+
     }
 }
 ```
@@ -1774,7 +1923,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("695948f4-4ea8-49df-a74b-2868d9813a9e"),
+            ID: unifiedgosdk.Pointer("8423abd6-27fc-4f31-9bda-1e4c3f775f56"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -1786,7 +1935,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingEvent != nil {
-        // handle response
+        switch res.MessagingEvent.Mapped.Type {
+            case shared.MessagingEventMappedTypeMapOfAny:
+                // res.MessagingEvent.Mapped.MapOfAny is populated
+            case shared.MessagingEventMappedTypeStr:
+                // res.MessagingEvent.Mapped.Str is populated
+            case shared.MessagingEventMappedTypeNumber:
+                // res.MessagingEvent.Mapped.Number is populated
+            case shared.MessagingEventMappedTypeBoolean:
+                // res.MessagingEvent.Mapped.Boolean is populated
+            case shared.MessagingEventMappedTypeArrayOfMessagingEvent5:
+                // res.MessagingEvent.Mapped.ArrayOfMessagingEvent5 is populated
+        }
+
     }
 }
 ```
@@ -2005,9 +2166,9 @@ func main() {
             Attachments: []shared.CalendarAttachment{},
             Conference: []shared.CalendarConference{},
             CreatedAt: unifiedgosdk.Pointer("2019-08-04T14:33:51.814Z"),
-            EndAt: unifiedgosdk.Pointer("2020-05-31T10:09:20.826Z"),
+            EndAt: unifiedgosdk.Pointer("2020-05-31T12:43:12.137Z"),
             HasConference: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("581f8fa5-c28d-44e3-8d63-e3363af01764"),
+            ID: unifiedgosdk.Pointer("c5bdea2a-e2b2-424a-b097-9faa04c2d6f6"),
             IsAllDay: unifiedgosdk.Pointer(false),
             IsFree: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -2017,15 +2178,15 @@ func main() {
             Recurrence: []shared.CalendarEventRecurrence{
                 shared.CalendarEventRecurrence{
                     Count: unifiedgosdk.Pointer[float64](4.0),
-                    EndAt: types.MustNewTimeFromString("2025-05-13T15:31:58.491Z"),
+                    EndAt: types.MustNewTimeFromString("2025-05-14T09:30:39.736Z"),
                     ExcludedDates: []string{
-                        "2024-03-13T16:16:17.666Z",
+                        "2024-03-14T06:37:06.967Z",
                     },
                     Frequency: shared.CalendarEventRecurrenceFrequencyYearly.ToPointer(),
                     IncludedDates: []string{
-                        "2023-08-10T20:11:22.458Z",
-                        "2025-03-13T10:42:15.148Z",
-                        "2024-05-13T07:41:53.872Z",
+                        "2023-08-11T08:41:48.262Z",
+                        "2025-03-14T04:09:38.279Z",
+                        "2024-05-13T22:33:44.150Z",
                     },
                     Interval: unifiedgosdk.Pointer[float64](7.0),
                     OnDays: []shared.PropertyCalendarEventRecurrenceOnDays{
@@ -2362,11 +2523,11 @@ func main() {
                     WeekStart: shared.WeekStartTu.ToPointer(),
                 },
             },
-            StartAt: unifiedgosdk.Pointer("2020-05-31T00:42:17.084Z"),
+            StartAt: unifiedgosdk.Pointer("2020-05-31T03:15:56.310Z"),
             Status: shared.CalendarEventStatusConfirmed.ToPointer(),
             Subject: unifiedgosdk.Pointer("Bestia vigor credo coadunatio appello error centum aegre."),
             Timezone: unifiedgosdk.Pointer("Europe/Moscow"),
-            UpdatedAt: unifiedgosdk.Pointer("2020-07-08T06:03:13.786Z"),
+            UpdatedAt: unifiedgosdk.Pointer("2020-07-08T08:56:25.977Z"),
             WebURL: unifiedgosdk.Pointer("https://good-natured-numeracy.net"),
         },
         ConnectionID: "<id>",
@@ -2376,7 +2537,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarEvent != nil {
-        // handle response
+        switch res.CalendarEvent.Mapped.Type {
+            case shared.CalendarEventMappedTypeMapOfAny:
+                // res.CalendarEvent.Mapped.MapOfAny is populated
+            case shared.CalendarEventMappedTypeStr:
+                // res.CalendarEvent.Mapped.Str is populated
+            case shared.CalendarEventMappedTypeNumber:
+                // res.CalendarEvent.Mapped.Number is populated
+            case shared.CalendarEventMappedTypeBoolean:
+                // res.CalendarEvent.Mapped.Boolean is populated
+            case shared.CalendarEventMappedTypeArrayOfCalendarEvent5:
+                // res.CalendarEvent.Mapped.ArrayOfCalendarEvent5 is populated
+        }
+
     }
 }
 ```
@@ -2433,7 +2606,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpEvent != nil {
-        // handle response
+        switch res.CdpEvent.Mapped.Type {
+            case shared.CdpEventMappedTypeMapOfAny:
+                // res.CdpEvent.Mapped.MapOfAny is populated
+            case shared.CdpEventMappedTypeStr:
+                // res.CdpEvent.Mapped.Str is populated
+            case shared.CdpEventMappedTypeNumber:
+                // res.CdpEvent.Mapped.Number is populated
+            case shared.CdpEventMappedTypeBoolean:
+                // res.CdpEvent.Mapped.Boolean is populated
+            case shared.CdpEventMappedTypeArrayOfCdpEvent5:
+                // res.CdpEvent.Mapped.ArrayOfCdpEvent5 is populated
+        }
+
     }
 }
 ```
@@ -2487,13 +2672,13 @@ func main() {
             Call: &shared.PropertyCrmEventCall{
                 Description: unifiedgosdk.Pointer("Accusantium attero deludo."),
                 Duration: unifiedgosdk.Pointer[float64](64.0),
-                StartAt: types.MustNewTimeFromString("2025-01-25T00:43:55.858Z"),
+                StartAt: types.MustNewTimeFromString("2025-01-25T16:54:47.873Z"),
             },
             CreatedAt: types.MustNewTimeFromString("2020-07-14T04:53:23.784Z"),
-            ID: unifiedgosdk.Pointer("bf0de729-8997-4cb0-8001-185e6a45d26e"),
+            ID: unifiedgosdk.Pointer("d0116b9e-7851-435c-a704-6c9a2809a7b3"),
             Metadata: []shared.CrmMetadata{},
             Type: shared.CrmEventTypeCall.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-14T05:42:09.589Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-15T04:36:32.742Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2502,7 +2687,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmEvent != nil {
-        // handle response
+        switch res.CrmEvent.Mapped.Type {
+            case shared.CrmEventMappedTypeMapOfAny:
+                // res.CrmEvent.Mapped.MapOfAny is populated
+            case shared.CrmEventMappedTypeStr:
+                // res.CrmEvent.Mapped.Str is populated
+            case shared.CrmEventMappedTypeNumber:
+                // res.CrmEvent.Mapped.Number is populated
+            case shared.CrmEventMappedTypeBoolean:
+                // res.CrmEvent.Mapped.Boolean is populated
+            case shared.CrmEventMappedTypeArrayOfCrmEvent5:
+                // res.CrmEvent.Mapped.ArrayOfCrmEvent5 is populated
+        }
+
     }
 }
 ```
@@ -2558,7 +2755,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("695948f4-4ea8-49df-a74b-2868d9813a9e"),
+            ID: unifiedgosdk.Pointer("8423abd6-27fc-4f31-9bda-1e4c3f775f56"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -2570,7 +2767,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingEvent != nil {
-        // handle response
+        switch res.MessagingEvent.Mapped.Type {
+            case shared.MessagingEventMappedTypeMapOfAny:
+                // res.MessagingEvent.Mapped.MapOfAny is populated
+            case shared.MessagingEventMappedTypeStr:
+                // res.MessagingEvent.Mapped.Str is populated
+            case shared.MessagingEventMappedTypeNumber:
+                // res.MessagingEvent.Mapped.Number is populated
+            case shared.MessagingEventMappedTypeBoolean:
+                // res.MessagingEvent.Mapped.Boolean is populated
+            case shared.MessagingEventMappedTypeArrayOfMessagingEvent5:
+                // res.MessagingEvent.Mapped.ArrayOfMessagingEvent5 is populated
+        }
+
     }
 }
 ```

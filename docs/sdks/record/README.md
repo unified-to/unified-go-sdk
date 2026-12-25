@@ -43,10 +43,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("c30c5a88-7c28-41fd-b6b5-8684541e3f63"),
+            ID: unifiedgosdk.Pointer("40e3dd6c-416c-459d-8042-2559117557a1"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T18:20:14.103Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T08:35:21.203Z"),
         },
         ConnectionID: "<id>",
     })
@@ -54,7 +54,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```
@@ -92,6 +104,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -109,7 +122,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```
@@ -218,10 +243,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("35e9126f-d352-41d1-8095-3f53063f3e01"),
+            ID: unifiedgosdk.Pointer("acab207f-4779-4b35-86b4-ba45d78c8863"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T18:20:14.105Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T08:35:21.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -230,7 +255,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```
@@ -340,10 +377,10 @@ func main() {
             Fields: map[string]shared.DatastoreFieldValue{
 
             },
-            ID: unifiedgosdk.Pointer("35e9126f-d352-41d1-8095-3f53063f3e01"),
+            ID: unifiedgosdk.Pointer("acab207f-4779-4b35-86b4-ba45d78c8863"),
             Metadata: []shared.DatastoreMetadata{},
             RowNumber: unifiedgosdk.Pointer[float64](33.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-13T18:20:14.105Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-14T08:35:21.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -352,7 +389,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreRecord != nil {
-        // handle response
+        switch res.DatastoreRecord.Mapped.Type {
+            case shared.DatastoreRecordMappedTypeMapOfAny:
+                // res.DatastoreRecord.Mapped.MapOfAny is populated
+            case shared.DatastoreRecordMappedTypeStr:
+                // res.DatastoreRecord.Mapped.Str is populated
+            case shared.DatastoreRecordMappedTypeNumber:
+                // res.DatastoreRecord.Mapped.Number is populated
+            case shared.DatastoreRecordMappedTypeBoolean:
+                // res.DatastoreRecord.Mapped.Boolean is populated
+            case shared.DatastoreRecordMappedTypeArrayOfDatastoreRecord5:
+                // res.DatastoreRecord.Mapped.ArrayOfDatastoreRecord5 is populated
+        }
+
     }
 }
 ```

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -52,6 +54,274 @@ func (e *AchievementStatus) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type HealthcareGoal1 struct {
+}
+
+func (h HealthcareGoal1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcareGoal1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcaregoal1
+// #endregion class-body-healthcaregoal1
+
+type HealthcareGoal5Type string
+
+const (
+	HealthcareGoal5TypeHealthcareGoal1 HealthcareGoal5Type = "HealthcareGoal_1"
+	HealthcareGoal5TypeStr             HealthcareGoal5Type = "str"
+	HealthcareGoal5TypeNumber          HealthcareGoal5Type = "number"
+	HealthcareGoal5TypeBoolean         HealthcareGoal5Type = "boolean"
+)
+
+type HealthcareGoal5 struct {
+	HealthcareGoal1 *HealthcareGoal1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type HealthcareGoal5Type
+}
+
+func CreateHealthcareGoal5HealthcareGoal1(healthcareGoal1 HealthcareGoal1) HealthcareGoal5 {
+	typ := HealthcareGoal5TypeHealthcareGoal1
+
+	return HealthcareGoal5{
+		HealthcareGoal1: &healthcareGoal1,
+		Type:            typ,
+	}
+}
+
+func CreateHealthcareGoal5Str(str string) HealthcareGoal5 {
+	typ := HealthcareGoal5TypeStr
+
+	return HealthcareGoal5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareGoal5Number(number float64) HealthcareGoal5 {
+	typ := HealthcareGoal5TypeNumber
+
+	return HealthcareGoal5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareGoal5Boolean(boolean bool) HealthcareGoal5 {
+	typ := HealthcareGoal5TypeBoolean
+
+	return HealthcareGoal5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcareGoal5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareGoal5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcareGoal1 HealthcareGoal1 = HealthcareGoal1{}
+	if err := utils.UnmarshalJSON(data, &healthcareGoal1, "", true, nil); err == nil {
+		u.HealthcareGoal1 = &healthcareGoal1
+		u.Type = HealthcareGoal5TypeHealthcareGoal1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareGoal5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareGoal5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareGoal5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareGoal5", string(data))
+}
+
+func (u HealthcareGoal5) MarshalJSON() ([]byte, error) {
+	if u.HealthcareGoal1 != nil {
+		return utils.MarshalJSON(u.HealthcareGoal1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareGoal5: all fields are null")
+}
+
+type HealthcareGoalMappedType string
+
+const (
+	HealthcareGoalMappedTypeMapOfAny               HealthcareGoalMappedType = "mapOfAny"
+	HealthcareGoalMappedTypeStr                    HealthcareGoalMappedType = "str"
+	HealthcareGoalMappedTypeNumber                 HealthcareGoalMappedType = "number"
+	HealthcareGoalMappedTypeBoolean                HealthcareGoalMappedType = "boolean"
+	HealthcareGoalMappedTypeArrayOfHealthcareGoal5 HealthcareGoalMappedType = "arrayOfHealthcareGoal5"
+)
+
+// HealthcareGoalMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcareGoalMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfHealthcareGoal5 []HealthcareGoal5 `queryParam:"inline" union:"member"`
+
+	Type HealthcareGoalMappedType
+}
+
+func CreateHealthcareGoalMappedMapOfAny(mapOfAny map[string]any) HealthcareGoalMapped {
+	typ := HealthcareGoalMappedTypeMapOfAny
+
+	return HealthcareGoalMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcareGoalMappedStr(str string) HealthcareGoalMapped {
+	typ := HealthcareGoalMappedTypeStr
+
+	return HealthcareGoalMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareGoalMappedNumber(number float64) HealthcareGoalMapped {
+	typ := HealthcareGoalMappedTypeNumber
+
+	return HealthcareGoalMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareGoalMappedBoolean(boolean bool) HealthcareGoalMapped {
+	typ := HealthcareGoalMappedTypeBoolean
+
+	return HealthcareGoalMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcareGoalMappedArrayOfHealthcareGoal5(arrayOfHealthcareGoal5 []HealthcareGoal5) HealthcareGoalMapped {
+	typ := HealthcareGoalMappedTypeArrayOfHealthcareGoal5
+
+	return HealthcareGoalMapped{
+		ArrayOfHealthcareGoal5: arrayOfHealthcareGoal5,
+		Type:                   typ,
+	}
+}
+
+func (u *HealthcareGoalMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareGoalMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcareGoalMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareGoalMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareGoalMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareGoalMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcareGoal5 []HealthcareGoal5 = []HealthcareGoal5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcareGoal5, "", true, nil); err == nil {
+		u.ArrayOfHealthcareGoal5 = arrayOfHealthcareGoal5
+		u.Type = HealthcareGoalMappedTypeArrayOfHealthcareGoal5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareGoalMapped", string(data))
+}
+
+func (u HealthcareGoalMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcareGoal5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcareGoal5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareGoalMapped: all fields are null")
 }
 
 // HealthcareGoalStatus - Lifecycle status of the goal
@@ -114,6 +384,8 @@ type HealthcareGoal struct {
 	DueAt *time.Time `json:"due_at,omitempty"`
 	// Unique identifier for the goal
 	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcareGoalMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// Human-readable description of the goal
@@ -185,6 +457,13 @@ func (h *HealthcareGoal) GetID() *string {
 		return nil
 	}
 	return h.ID
+}
+
+func (h *HealthcareGoal) GetMapped() *HealthcareGoalMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcareGoal) GetMetadata() []HealthcareMetadata {

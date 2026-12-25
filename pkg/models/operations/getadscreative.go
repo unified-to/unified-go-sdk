@@ -44,6 +44,7 @@ const (
 	GetAdsCreativeQueryParamFieldsLabels                     GetAdsCreativeQueryParamFields = "labels"
 	GetAdsCreativeQueryParamFieldsMetadata                   GetAdsCreativeQueryParamFields = "metadata"
 	GetAdsCreativeQueryParamFieldsRaw                        GetAdsCreativeQueryParamFields = "raw"
+	GetAdsCreativeQueryParamFieldsMapped                     GetAdsCreativeQueryParamFields = "mapped"
 	GetAdsCreativeQueryParamFieldsHeadlines                  GetAdsCreativeQueryParamFields = "headlines"
 	GetAdsCreativeQueryParamFieldsDescriptions               GetAdsCreativeQueryParamFields = "descriptions"
 	GetAdsCreativeQueryParamFieldsHasEndCard                 GetAdsCreativeQueryParamFields = "has_end_card"
@@ -89,6 +90,7 @@ func GetAdsCreativeQueryParamFieldsValues() []GetAdsCreativeQueryParamFields {
 		GetAdsCreativeQueryParamFieldsLabels,
 		GetAdsCreativeQueryParamFieldsMetadata,
 		GetAdsCreativeQueryParamFieldsRaw,
+		GetAdsCreativeQueryParamFieldsMapped,
 		GetAdsCreativeQueryParamFieldsHeadlines,
 		GetAdsCreativeQueryParamFieldsDescriptions,
 		GetAdsCreativeQueryParamFieldsHasEndCard,
@@ -164,6 +166,8 @@ func (e *GetAdsCreativeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "headlines":
 		fallthrough

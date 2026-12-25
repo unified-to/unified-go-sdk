@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HealthcareImmunization1 struct {
+}
+
+func (h HealthcareImmunization1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcareImmunization1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcareimmunization1
+// #endregion class-body-healthcareimmunization1
+
+type HealthcareImmunization5Type string
+
+const (
+	HealthcareImmunization5TypeHealthcareImmunization1 HealthcareImmunization5Type = "HealthcareImmunization_1"
+	HealthcareImmunization5TypeStr                     HealthcareImmunization5Type = "str"
+	HealthcareImmunization5TypeNumber                  HealthcareImmunization5Type = "number"
+	HealthcareImmunization5TypeBoolean                 HealthcareImmunization5Type = "boolean"
+)
+
+type HealthcareImmunization5 struct {
+	HealthcareImmunization1 *HealthcareImmunization1 `queryParam:"inline" union:"member"`
+	Str                     *string                  `queryParam:"inline" union:"member"`
+	Number                  *float64                 `queryParam:"inline" union:"member"`
+	Boolean                 *bool                    `queryParam:"inline" union:"member"`
+
+	Type HealthcareImmunization5Type
+}
+
+func CreateHealthcareImmunization5HealthcareImmunization1(healthcareImmunization1 HealthcareImmunization1) HealthcareImmunization5 {
+	typ := HealthcareImmunization5TypeHealthcareImmunization1
+
+	return HealthcareImmunization5{
+		HealthcareImmunization1: &healthcareImmunization1,
+		Type:                    typ,
+	}
+}
+
+func CreateHealthcareImmunization5Str(str string) HealthcareImmunization5 {
+	typ := HealthcareImmunization5TypeStr
+
+	return HealthcareImmunization5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareImmunization5Number(number float64) HealthcareImmunization5 {
+	typ := HealthcareImmunization5TypeNumber
+
+	return HealthcareImmunization5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareImmunization5Boolean(boolean bool) HealthcareImmunization5 {
+	typ := HealthcareImmunization5TypeBoolean
+
+	return HealthcareImmunization5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcareImmunization5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareImmunization5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcareImmunization1 HealthcareImmunization1 = HealthcareImmunization1{}
+	if err := utils.UnmarshalJSON(data, &healthcareImmunization1, "", true, nil); err == nil {
+		u.HealthcareImmunization1 = &healthcareImmunization1
+		u.Type = HealthcareImmunization5TypeHealthcareImmunization1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareImmunization5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareImmunization5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareImmunization5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareImmunization5", string(data))
+}
+
+func (u HealthcareImmunization5) MarshalJSON() ([]byte, error) {
+	if u.HealthcareImmunization1 != nil {
+		return utils.MarshalJSON(u.HealthcareImmunization1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareImmunization5: all fields are null")
+}
+
+type HealthcareImmunizationMappedType string
+
+const (
+	HealthcareImmunizationMappedTypeMapOfAny                       HealthcareImmunizationMappedType = "mapOfAny"
+	HealthcareImmunizationMappedTypeStr                            HealthcareImmunizationMappedType = "str"
+	HealthcareImmunizationMappedTypeNumber                         HealthcareImmunizationMappedType = "number"
+	HealthcareImmunizationMappedTypeBoolean                        HealthcareImmunizationMappedType = "boolean"
+	HealthcareImmunizationMappedTypeArrayOfHealthcareImmunization5 HealthcareImmunizationMappedType = "arrayOfHealthcareImmunization5"
+)
+
+// HealthcareImmunizationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcareImmunizationMapped struct {
+	MapOfAny                       map[string]any            `queryParam:"inline" union:"member"`
+	Str                            *string                   `queryParam:"inline" union:"member"`
+	Number                         *float64                  `queryParam:"inline" union:"member"`
+	Boolean                        *bool                     `queryParam:"inline" union:"member"`
+	ArrayOfHealthcareImmunization5 []HealthcareImmunization5 `queryParam:"inline" union:"member"`
+
+	Type HealthcareImmunizationMappedType
+}
+
+func CreateHealthcareImmunizationMappedMapOfAny(mapOfAny map[string]any) HealthcareImmunizationMapped {
+	typ := HealthcareImmunizationMappedTypeMapOfAny
+
+	return HealthcareImmunizationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcareImmunizationMappedStr(str string) HealthcareImmunizationMapped {
+	typ := HealthcareImmunizationMappedTypeStr
+
+	return HealthcareImmunizationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareImmunizationMappedNumber(number float64) HealthcareImmunizationMapped {
+	typ := HealthcareImmunizationMappedTypeNumber
+
+	return HealthcareImmunizationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareImmunizationMappedBoolean(boolean bool) HealthcareImmunizationMapped {
+	typ := HealthcareImmunizationMappedTypeBoolean
+
+	return HealthcareImmunizationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcareImmunizationMappedArrayOfHealthcareImmunization5(arrayOfHealthcareImmunization5 []HealthcareImmunization5) HealthcareImmunizationMapped {
+	typ := HealthcareImmunizationMappedTypeArrayOfHealthcareImmunization5
+
+	return HealthcareImmunizationMapped{
+		ArrayOfHealthcareImmunization5: arrayOfHealthcareImmunization5,
+		Type:                           typ,
+	}
+}
+
+func (u *HealthcareImmunizationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareImmunizationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcareImmunizationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareImmunizationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareImmunizationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareImmunizationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcareImmunization5 []HealthcareImmunization5 = []HealthcareImmunization5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcareImmunization5, "", true, nil); err == nil {
+		u.ArrayOfHealthcareImmunization5 = arrayOfHealthcareImmunization5
+		u.Type = HealthcareImmunizationMappedTypeArrayOfHealthcareImmunization5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareImmunizationMapped", string(data))
+}
+
+func (u HealthcareImmunizationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcareImmunization5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcareImmunization5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareImmunizationMapped: all fields are null")
+}
 
 // HealthcareImmunizationStatus - Status of the immunization
 type HealthcareImmunizationStatus string
@@ -59,6 +329,8 @@ type HealthcareImmunization struct {
 	LocationID *string `json:"location_id,omitempty"`
 	// Vaccine lot number
 	LotNumber *string `json:"lot_number,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcareImmunizationMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// Human-readable name of the vaccine
@@ -142,6 +414,13 @@ func (h *HealthcareImmunization) GetLotNumber() *string {
 		return nil
 	}
 	return h.LotNumber
+}
+
+func (h *HealthcareImmunization) GetMapped() *HealthcareImmunizationMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcareImmunization) GetMetadata() []HealthcareMetadata {

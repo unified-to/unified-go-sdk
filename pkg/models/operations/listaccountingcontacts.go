@@ -42,6 +42,7 @@ const (
 	ListAccountingContactsQueryParamFieldsMetadata           ListAccountingContactsQueryParamFields = "metadata"
 	ListAccountingContactsQueryParamFieldsRegistrationNumber ListAccountingContactsQueryParamFields = "registration_number"
 	ListAccountingContactsQueryParamFieldsRaw                ListAccountingContactsQueryParamFields = "raw"
+	ListAccountingContactsQueryParamFieldsMapped             ListAccountingContactsQueryParamFields = "mapped"
 	ListAccountingContactsQueryParamFieldsUnifiedPersonIds   ListAccountingContactsQueryParamFields = "__unified_person_ids"
 )
 
@@ -82,6 +83,7 @@ func ListAccountingContactsQueryParamFieldsValues() []ListAccountingContactsQuer
 		ListAccountingContactsQueryParamFieldsMetadata,
 		ListAccountingContactsQueryParamFieldsRegistrationNumber,
 		ListAccountingContactsQueryParamFieldsRaw,
+		ListAccountingContactsQueryParamFieldsMapped,
 		ListAccountingContactsQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -150,6 +152,8 @@ func (e *ListAccountingContactsQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "registration_number":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = ListAccountingContactsQueryParamFields(v)

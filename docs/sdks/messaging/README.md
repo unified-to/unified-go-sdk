@@ -50,13 +50,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("d817907f-2cb6-430c-a399-0ee7f544d2ee"),
+            ID: unifiedgosdk.Pointer("0aa387b4-8e2a-4e69-874d-ef71b3a35bb8"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T18:35:02.565Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T14:25:57.299Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -65,7 +65,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```
@@ -118,17 +130,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("b96a47c6-f59b-4102-93fb-bed12a7d8bac"),
+                    ContentIdentifier: unifiedgosdk.Pointer("772d02e9-6749-4a70-b893-a21270f94834"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("ad3ca189-6bb8-4fd1-aacb-1c252750f048"),
+                    MessageID: unifiedgosdk.Pointer("f72e5120-65fe-47d1-9efc-42951e7bf636"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "7fadd17a-5075-4f5a-8473-b9ab6889d72b",
+                    ID: "7e63c798-cb2a-49b2-8f97-3377e576e680",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -136,7 +148,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("ad3ca189-6bb8-4fd1-aacb-1c252750f048"),
+            ID: unifiedgosdk.Pointer("f72e5120-65fe-47d1-9efc-42951e7bf636"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -145,7 +157,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-07T20:59:42.223Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T04:40:56.606Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",
@@ -154,7 +166,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingMessage != nil {
-        // handle response
+        switch res.MessagingMessage.Mapped.Type {
+            case shared.MessagingMessageMappedTypeMapOfAny:
+                // res.MessagingMessage.Mapped.MapOfAny is populated
+            case shared.MessagingMessageMappedTypeStr:
+                // res.MessagingMessage.Mapped.Str is populated
+            case shared.MessagingMessageMappedTypeNumber:
+                // res.MessagingMessage.Mapped.Number is populated
+            case shared.MessagingMessageMappedTypeBoolean:
+                // res.MessagingMessage.Mapped.Boolean is populated
+            case shared.MessagingMessageMappedTypeArrayOfMessagingMessage5:
+                // res.MessagingMessage.Mapped.ArrayOfMessagingMessage5 is populated
+        }
+
     }
 }
 ```
@@ -192,6 +216,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -209,7 +234,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```
@@ -247,6 +284,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -264,7 +302,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingMessage != nil {
-        // handle response
+        switch res.MessagingMessage.Mapped.Type {
+            case shared.MessagingMessageMappedTypeMapOfAny:
+                // res.MessagingMessage.Mapped.MapOfAny is populated
+            case shared.MessagingMessageMappedTypeStr:
+                // res.MessagingMessage.Mapped.Str is populated
+            case shared.MessagingMessageMappedTypeNumber:
+                // res.MessagingMessage.Mapped.Number is populated
+            case shared.MessagingMessageMappedTypeBoolean:
+                // res.MessagingMessage.Mapped.Boolean is populated
+            case shared.MessagingMessageMappedTypeArrayOfMessagingMessage5:
+                // res.MessagingMessage.Mapped.ArrayOfMessagingMessage5 is populated
+        }
+
     }
 }
 ```
@@ -426,13 +476,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("ee09b084-7744-4f01-a060-107d399cdbce"),
+            ID: unifiedgosdk.Pointer("db1ea7b5-eeb5-49e2-bb15-50f132e4181f"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T18:35:02.568Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T14:25:57.304Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -442,7 +492,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```
@@ -498,7 +560,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("695948f4-4ea8-49df-a74b-2868d9813a9e"),
+            ID: unifiedgosdk.Pointer("8423abd6-27fc-4f31-9bda-1e4c3f775f56"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -510,7 +572,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingEvent != nil {
-        // handle response
+        switch res.MessagingEvent.Mapped.Type {
+            case shared.MessagingEventMappedTypeMapOfAny:
+                // res.MessagingEvent.Mapped.MapOfAny is populated
+            case shared.MessagingEventMappedTypeStr:
+                // res.MessagingEvent.Mapped.Str is populated
+            case shared.MessagingEventMappedTypeNumber:
+                // res.MessagingEvent.Mapped.Number is populated
+            case shared.MessagingEventMappedTypeBoolean:
+                // res.MessagingEvent.Mapped.Boolean is populated
+            case shared.MessagingEventMappedTypeArrayOfMessagingEvent5:
+                // res.MessagingEvent.Mapped.ArrayOfMessagingEvent5 is populated
+        }
+
     }
 }
 ```
@@ -563,17 +637,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("4f128619-a91e-467b-9977-8a192cdf84e7"),
+                    ContentIdentifier: unifiedgosdk.Pointer("5901e4de-cb34-4518-b096-54051fe9493c"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("df1afe8e-6007-4f63-bd8a-3cc0cc63fbe8"),
+                    MessageID: unifiedgosdk.Pointer("5c44382f-3e6b-445b-ba3c-571b916047a4"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "5e21c5ca-a991-4795-8121-ced9b698507b",
+                    ID: "340e367e-318c-4878-b307-53e88b2b384c",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -581,7 +655,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("df1afe8e-6007-4f63-bd8a-3cc0cc63fbe8"),
+            ID: unifiedgosdk.Pointer("5c44382f-3e6b-445b-ba3c-571b916047a4"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -590,7 +664,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-07T20:59:42.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T04:40:56.610Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",
@@ -600,7 +674,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingMessage != nil {
-        // handle response
+        switch res.MessagingMessage.Mapped.Type {
+            case shared.MessagingMessageMappedTypeMapOfAny:
+                // res.MessagingMessage.Mapped.MapOfAny is populated
+            case shared.MessagingMessageMappedTypeStr:
+                // res.MessagingMessage.Mapped.Str is populated
+            case shared.MessagingMessageMappedTypeNumber:
+                // res.MessagingMessage.Mapped.Number is populated
+            case shared.MessagingMessageMappedTypeBoolean:
+                // res.MessagingMessage.Mapped.Boolean is populated
+            case shared.MessagingMessageMappedTypeArrayOfMessagingMessage5:
+                // res.MessagingMessage.Mapped.ArrayOfMessagingMessage5 is populated
+        }
+
     }
 }
 ```
@@ -764,13 +850,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("ee09b084-7744-4f01-a060-107d399cdbce"),
+            ID: unifiedgosdk.Pointer("db1ea7b5-eeb5-49e2-bb15-50f132e4181f"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T18:35:02.568Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T14:25:57.304Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -780,7 +866,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```
@@ -836,7 +934,7 @@ func main() {
                 Name: unifiedgosdk.Pointer(""),
             },
             CreatedAt: types.MustNewTimeFromString("2019-05-30T19:44:46.461Z"),
-            ID: unifiedgosdk.Pointer("695948f4-4ea8-49df-a74b-2868d9813a9e"),
+            ID: unifiedgosdk.Pointer("8423abd6-27fc-4f31-9bda-1e4c3f775f56"),
             IsReplacingOriginal: unifiedgosdk.Pointer(false),
             Metadata: []shared.MessagingMetadata{},
             Type: shared.MessagingEventTypeButtonClick.ToPointer(),
@@ -848,7 +946,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingEvent != nil {
-        // handle response
+        switch res.MessagingEvent.Mapped.Type {
+            case shared.MessagingEventMappedTypeMapOfAny:
+                // res.MessagingEvent.Mapped.MapOfAny is populated
+            case shared.MessagingEventMappedTypeStr:
+                // res.MessagingEvent.Mapped.Str is populated
+            case shared.MessagingEventMappedTypeNumber:
+                // res.MessagingEvent.Mapped.Number is populated
+            case shared.MessagingEventMappedTypeBoolean:
+                // res.MessagingEvent.Mapped.Boolean is populated
+            case shared.MessagingEventMappedTypeArrayOfMessagingEvent5:
+                // res.MessagingEvent.Mapped.ArrayOfMessagingEvent5 is populated
+        }
+
     }
 }
 ```
@@ -901,17 +1011,17 @@ func main() {
         MessagingMessage: shared.MessagingMessage{
             Attachments: []shared.MessagingAttachment{
                 shared.MessagingAttachment{
-                    ContentIdentifier: unifiedgosdk.Pointer("4f128619-a91e-467b-9977-8a192cdf84e7"),
+                    ContentIdentifier: unifiedgosdk.Pointer("5901e4de-cb34-4518-b096-54051fe9493c"),
                     ContentType: unifiedgosdk.Pointer("coaegresco"),
                     DownloadURL: unifiedgosdk.Pointer("https://rotating-advertisement.org"),
                     Filename: unifiedgosdk.Pointer("super"),
-                    MessageID: unifiedgosdk.Pointer("df1afe8e-6007-4f63-bd8a-3cc0cc63fbe8"),
+                    MessageID: unifiedgosdk.Pointer("5c44382f-3e6b-445b-ba3c-571b916047a4"),
                     Size: unifiedgosdk.Pointer[float64](327.0),
                 },
             },
             Buttons: []shared.MessagingButton{
                 shared.MessagingButton{
-                    ID: "5e21c5ca-a991-4795-8121-ced9b698507b",
+                    ID: "340e367e-318c-4878-b307-53e88b2b384c",
                     Text: unifiedgosdk.Pointer("comparo"),
                 },
             },
@@ -919,7 +1029,7 @@ func main() {
             DestinationMembers: []shared.MessagingMember{},
             HasChildren: unifiedgosdk.Pointer(true),
             HiddenMembers: []shared.MessagingMember{},
-            ID: unifiedgosdk.Pointer("df1afe8e-6007-4f63-bd8a-3cc0cc63fbe8"),
+            ID: unifiedgosdk.Pointer("5c44382f-3e6b-445b-ba3c-571b916047a4"),
             IsUnread: unifiedgosdk.Pointer(false),
             MentionedMembers: []shared.MessagingMember{},
             Message: unifiedgosdk.Pointer("Sum utique aliquid."),
@@ -928,7 +1038,7 @@ func main() {
             Metadata: []shared.MessagingMetadata{},
             Reactions: []shared.MessagingReaction{},
             Subject: unifiedgosdk.Pointer("Summisse in."),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-07T20:59:42.227Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T04:40:56.610Z"),
             WebURL: unifiedgosdk.Pointer("https://grumpy-kit.net"),
         },
         ConnectionID: "<id>",
@@ -938,7 +1048,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingMessage != nil {
-        // handle response
+        switch res.MessagingMessage.Mapped.Type {
+            case shared.MessagingMessageMappedTypeMapOfAny:
+                // res.MessagingMessage.Mapped.MapOfAny is populated
+            case shared.MessagingMessageMappedTypeStr:
+                // res.MessagingMessage.Mapped.Str is populated
+            case shared.MessagingMessageMappedTypeNumber:
+                // res.MessagingMessage.Mapped.Number is populated
+            case shared.MessagingMessageMappedTypeBoolean:
+                // res.MessagingMessage.Mapped.Boolean is populated
+            case shared.MessagingMessageMappedTypeArrayOfMessagingMessage5:
+                // res.MessagingMessage.Mapped.ArrayOfMessagingMessage5 is populated
+        }
+
     }
 }
 ```

@@ -36,3 +36,4 @@ value := operations.GetPropertyLeaseQueryParamFieldsID
 | `GetPropertyLeaseQueryParamFieldsNotes`          | notes                                            |
 | `GetPropertyLeaseQueryParamFieldsMetadata`       | metadata                                         |
 | `GetPropertyLeaseQueryParamFieldsRaw`            | raw                                              |
+| `GetPropertyLeaseQueryParamFieldsMapped`         | mapped                                           |

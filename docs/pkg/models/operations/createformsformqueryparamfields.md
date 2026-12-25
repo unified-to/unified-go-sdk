@@ -31,3 +31,4 @@ value := operations.CreateFormsFormQueryParamFieldsID
 | `CreateFormsFormQueryParamFieldsConfirmationRedirectURL` | confirmation_redirect_url                                |
 | `CreateFormsFormQueryParamFieldsMetadata`                | metadata                                                 |
 | `CreateFormsFormQueryParamFieldsRaw`                     | raw                                                      |
+| `CreateFormsFormQueryParamFieldsMapped`                  | mapped                                                   |

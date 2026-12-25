@@ -28,6 +28,7 @@ const (
 	CreateSocialCommentQueryParamFieldsIsFromProfile    CreateSocialCommentQueryParamFields = "is_from_profile"
 	CreateSocialCommentQueryParamFieldsMetrics          CreateSocialCommentQueryParamFields = "metrics"
 	CreateSocialCommentQueryParamFieldsRaw              CreateSocialCommentQueryParamFields = "raw"
+	CreateSocialCommentQueryParamFieldsMapped           CreateSocialCommentQueryParamFields = "mapped"
 )
 
 func (e CreateSocialCommentQueryParamFields) ToPointer() *CreateSocialCommentQueryParamFields {
@@ -53,6 +54,7 @@ func CreateSocialCommentQueryParamFieldsValues() []CreateSocialCommentQueryParam
 		CreateSocialCommentQueryParamFieldsIsFromProfile,
 		CreateSocialCommentQueryParamFieldsMetrics,
 		CreateSocialCommentQueryParamFieldsRaw,
+		CreateSocialCommentQueryParamFieldsMapped,
 	}
 }
 func (e *CreateSocialCommentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *CreateSocialCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metrics":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateSocialCommentQueryParamFields(v)
 		return nil
 	default:

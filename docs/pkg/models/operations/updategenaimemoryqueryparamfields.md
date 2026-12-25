@@ -26,3 +26,4 @@ value := operations.UpdateGenaiMemoryQueryParamFieldsID
 | `UpdateGenaiMemoryQueryParamFieldsDescription`    | description                                       |
 | `UpdateGenaiMemoryQueryParamFieldsMetadata`       | metadata                                          |
 | `UpdateGenaiMemoryQueryParamFieldsRaw`            | raw                                               |
+| `UpdateGenaiMemoryQueryParamFieldsMapped`         | mapped                                            |

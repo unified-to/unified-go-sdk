@@ -47,7 +47,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("e1aa387a-f040-4e90-9313-990d8a76130d"),
+            ID: unifiedgosdk.Pointer("3983e26d-d089-41bc-a18b-a1c932cce554"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -74,14 +74,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-07T01:45:03.871Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-07T02:13:26.586Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-15T05:46:54.074Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-15T07:45:04.448Z"),
         },
         ConnectionID: "<id>",
     })
@@ -89,7 +89,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```
@@ -127,6 +139,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -144,7 +157,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```
@@ -257,7 +282,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("6cd2e65c-a35f-40bb-8623-7107638fa3d5"),
+            ID: unifiedgosdk.Pointer("7dbcba07-e757-46ba-8a54-9a592e4315e3"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -284,14 +309,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-07T01:45:03.871Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-07T02:13:26.586Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-15T05:46:54.074Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-15T07:45:04.448Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -300,7 +325,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```
@@ -414,7 +451,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("DZD"),
             Description: unifiedgosdk.Pointer("Aut."),
             DurationMinutes: unifiedgosdk.Pointer[float64](148.0),
-            ID: unifiedgosdk.Pointer("6cd2e65c-a35f-40bb-8623-7107638fa3d5"),
+            ID: unifiedgosdk.Pointer("7dbcba07-e757-46ba-8a54-9a592e4315e3"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             IsPrivate: unifiedgosdk.Pointer(false),
@@ -441,14 +478,14 @@ func main() {
             Name: unifiedgosdk.Pointer("vinco"),
             PriceAmount: unifiedgosdk.Pointer[float64](84.0),
             ProviderName: unifiedgosdk.Pointer("Roberts Group"),
-            PublishedAt: types.MustNewTimeFromString("2022-11-07T01:45:03.871Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-11-07T02:13:26.586Z"),
             Skills: []string{
                 "aveho",
                 "via",
             },
             Students: []shared.LmsReference{},
             TimeEstimateMinutes: unifiedgosdk.Pointer[float64](100.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-15T05:46:54.074Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-15T07:45:04.448Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -457,7 +494,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCourse != nil {
-        // handle response
+        switch res.LmsCourse.Mapped.Type {
+            case shared.LmsCourseMappedTypeMapOfAny:
+                // res.LmsCourse.Mapped.MapOfAny is populated
+            case shared.LmsCourseMappedTypeStr:
+                // res.LmsCourse.Mapped.Str is populated
+            case shared.LmsCourseMappedTypeNumber:
+                // res.LmsCourse.Mapped.Number is populated
+            case shared.LmsCourseMappedTypeBoolean:
+                // res.LmsCourse.Mapped.Boolean is populated
+            case shared.LmsCourseMappedTypeArrayOfLmsCourse5:
+                // res.LmsCourse.Mapped.ArrayOfLmsCourse5 is populated
+        }
+
     }
 }
 ```

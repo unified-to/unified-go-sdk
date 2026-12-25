@@ -38,6 +38,7 @@ const (
 	PatchVerificationRequestQueryParamFieldsResponseSource            PatchVerificationRequestQueryParamFields = "response_source"
 	PatchVerificationRequestQueryParamFieldsMetadata                  PatchVerificationRequestQueryParamFields = "metadata"
 	PatchVerificationRequestQueryParamFieldsRaw                       PatchVerificationRequestQueryParamFields = "raw"
+	PatchVerificationRequestQueryParamFieldsMapped                    PatchVerificationRequestQueryParamFields = "mapped"
 )
 
 func (e PatchVerificationRequestQueryParamFields) ToPointer() *PatchVerificationRequestQueryParamFields {
@@ -73,6 +74,7 @@ func PatchVerificationRequestQueryParamFieldsValues() []PatchVerificationRequest
 		PatchVerificationRequestQueryParamFieldsResponseSource,
 		PatchVerificationRequestQueryParamFieldsMetadata,
 		PatchVerificationRequestQueryParamFieldsRaw,
+		PatchVerificationRequestQueryParamFieldsMapped,
 	}
 }
 func (e *PatchVerificationRequestQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -132,6 +134,8 @@ func (e *PatchVerificationRequestQueryParamFields) UnmarshalJSON(data []byte) er
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchVerificationRequestQueryParamFields(v)
 		return nil
 	default:

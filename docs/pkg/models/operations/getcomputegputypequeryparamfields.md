@@ -32,3 +32,4 @@ value := operations.GetComputeGputypeQueryParamFieldsID
 | `GetComputeGputypeQueryParamFieldsAvailability`    | availability                                       |
 | `GetComputeGputypeQueryParamFieldsMetadata`        | metadata                                           |
 | `GetComputeGputypeQueryParamFieldsRaw`             | raw                                                |
+| `GetComputeGputypeQueryParamFieldsMapped`          | mapped                                             |

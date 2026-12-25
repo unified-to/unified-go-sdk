@@ -25,3 +25,4 @@ value := operations.CreateComputeEnvvarQueryParamFieldsID
 | `CreateComputeEnvvarQueryParamFieldsIsSecret`     | is_secret                                         |
 | `CreateComputeEnvvarQueryParamFieldsMetadata`     | metadata                                          |
 | `CreateComputeEnvvarQueryParamFieldsRaw`          | raw                                               |
+| `CreateComputeEnvvarQueryParamFieldsMapped`       | mapped                                            |

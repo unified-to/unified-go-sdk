@@ -60,3 +60,4 @@ value := operations.PatchAccountingInvoiceQueryParamFieldsID
 | `PatchAccountingInvoiceQueryParamFieldsServiceStartAt`          | service_start_at                                                |
 | `PatchAccountingInvoiceQueryParamFieldsServiceEndAt`            | service_end_at                                                  |
 | `PatchAccountingInvoiceQueryParamFieldsRaw`                     | raw                                                             |
+| `PatchAccountingInvoiceQueryParamFieldsMapped`                  | mapped                                                          |

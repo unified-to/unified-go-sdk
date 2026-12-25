@@ -26,6 +26,7 @@ const (
 	GetPropertyConversationQueryParamFieldsMessages      GetPropertyConversationQueryParamFields = "messages"
 	GetPropertyConversationQueryParamFieldsMetadata      GetPropertyConversationQueryParamFields = "metadata"
 	GetPropertyConversationQueryParamFieldsRaw           GetPropertyConversationQueryParamFields = "raw"
+	GetPropertyConversationQueryParamFieldsMapped        GetPropertyConversationQueryParamFields = "mapped"
 )
 
 func (e GetPropertyConversationQueryParamFields) ToPointer() *GetPropertyConversationQueryParamFields {
@@ -49,6 +50,7 @@ func GetPropertyConversationQueryParamFieldsValues() []GetPropertyConversationQu
 		GetPropertyConversationQueryParamFieldsMessages,
 		GetPropertyConversationQueryParamFieldsMetadata,
 		GetPropertyConversationQueryParamFieldsRaw,
+		GetPropertyConversationQueryParamFieldsMapped,
 	}
 }
 func (e *GetPropertyConversationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -84,6 +86,8 @@ func (e *GetPropertyConversationQueryParamFields) UnmarshalJSON(data []byte) err
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPropertyConversationQueryParamFields(v)
 		return nil
 	default:

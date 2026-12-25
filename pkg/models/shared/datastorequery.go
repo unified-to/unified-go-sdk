@@ -2,9 +2,285 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type DatastoreQuery1 struct {
+}
+
+func (d DatastoreQuery1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DatastoreQuery1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-datastorequery1
+// #endregion class-body-datastorequery1
+
+type DatastoreQuery5Type string
+
+const (
+	DatastoreQuery5TypeDatastoreQuery1 DatastoreQuery5Type = "DatastoreQuery_1"
+	DatastoreQuery5TypeStr             DatastoreQuery5Type = "str"
+	DatastoreQuery5TypeNumber          DatastoreQuery5Type = "number"
+	DatastoreQuery5TypeBoolean         DatastoreQuery5Type = "boolean"
+)
+
+type DatastoreQuery5 struct {
+	DatastoreQuery1 *DatastoreQuery1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type DatastoreQuery5Type
+}
+
+func CreateDatastoreQuery5DatastoreQuery1(datastoreQuery1 DatastoreQuery1) DatastoreQuery5 {
+	typ := DatastoreQuery5TypeDatastoreQuery1
+
+	return DatastoreQuery5{
+		DatastoreQuery1: &datastoreQuery1,
+		Type:            typ,
+	}
+}
+
+func CreateDatastoreQuery5Str(str string) DatastoreQuery5 {
+	typ := DatastoreQuery5TypeStr
+
+	return DatastoreQuery5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDatastoreQuery5Number(number float64) DatastoreQuery5 {
+	typ := DatastoreQuery5TypeNumber
+
+	return DatastoreQuery5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDatastoreQuery5Boolean(boolean bool) DatastoreQuery5 {
+	typ := DatastoreQuery5TypeBoolean
+
+	return DatastoreQuery5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DatastoreQuery5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DatastoreQuery5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var datastoreQuery1 DatastoreQuery1 = DatastoreQuery1{}
+	if err := utils.UnmarshalJSON(data, &datastoreQuery1, "", true, nil); err == nil {
+		u.DatastoreQuery1 = &datastoreQuery1
+		u.Type = DatastoreQuery5TypeDatastoreQuery1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DatastoreQuery5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DatastoreQuery5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DatastoreQuery5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DatastoreQuery5", string(data))
+}
+
+func (u DatastoreQuery5) MarshalJSON() ([]byte, error) {
+	if u.DatastoreQuery1 != nil {
+		return utils.MarshalJSON(u.DatastoreQuery1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DatastoreQuery5: all fields are null")
+}
+
+type DatastoreQueryMappedType string
+
+const (
+	DatastoreQueryMappedTypeMapOfAny               DatastoreQueryMappedType = "mapOfAny"
+	DatastoreQueryMappedTypeStr                    DatastoreQueryMappedType = "str"
+	DatastoreQueryMappedTypeNumber                 DatastoreQueryMappedType = "number"
+	DatastoreQueryMappedTypeBoolean                DatastoreQueryMappedType = "boolean"
+	DatastoreQueryMappedTypeArrayOfDatastoreQuery5 DatastoreQueryMappedType = "arrayOfDatastoreQuery5"
+)
+
+// DatastoreQueryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DatastoreQueryMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfDatastoreQuery5 []DatastoreQuery5 `queryParam:"inline" union:"member"`
+
+	Type DatastoreQueryMappedType
+}
+
+func CreateDatastoreQueryMappedMapOfAny(mapOfAny map[string]any) DatastoreQueryMapped {
+	typ := DatastoreQueryMappedTypeMapOfAny
+
+	return DatastoreQueryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDatastoreQueryMappedStr(str string) DatastoreQueryMapped {
+	typ := DatastoreQueryMappedTypeStr
+
+	return DatastoreQueryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDatastoreQueryMappedNumber(number float64) DatastoreQueryMapped {
+	typ := DatastoreQueryMappedTypeNumber
+
+	return DatastoreQueryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDatastoreQueryMappedBoolean(boolean bool) DatastoreQueryMapped {
+	typ := DatastoreQueryMappedTypeBoolean
+
+	return DatastoreQueryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDatastoreQueryMappedArrayOfDatastoreQuery5(arrayOfDatastoreQuery5 []DatastoreQuery5) DatastoreQueryMapped {
+	typ := DatastoreQueryMappedTypeArrayOfDatastoreQuery5
+
+	return DatastoreQueryMapped{
+		ArrayOfDatastoreQuery5: arrayOfDatastoreQuery5,
+		Type:                   typ,
+	}
+}
+
+func (u *DatastoreQueryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DatastoreQueryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DatastoreQueryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DatastoreQueryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DatastoreQueryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DatastoreQueryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDatastoreQuery5 []DatastoreQuery5 = []DatastoreQuery5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDatastoreQuery5, "", true, nil); err == nil {
+		u.ArrayOfDatastoreQuery5 = arrayOfDatastoreQuery5
+		u.Type = DatastoreQueryMappedTypeArrayOfDatastoreQuery5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DatastoreQueryMapped", string(data))
+}
+
+func (u DatastoreQueryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDatastoreQuery5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDatastoreQuery5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DatastoreQueryMapped: all fields are null")
+}
+
 type DatastoreQuery struct {
-	DatabaseID *string             `json:"database_id,omitempty"`
-	Metadata   []DatastoreMetadata `json:"metadata,omitempty"`
+	DatabaseID *string `json:"database_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *DatastoreQueryMapped `json:"mapped,omitempty"`
+	Metadata []DatastoreMetadata   `json:"metadata,omitempty"`
 	// What to run: a raw `sql` statement, or a structured query (select, filter, sort, limit/offset, aggregate)
 	Query    *PropertyDatastoreQueryQuery    `json:"query,omitempty"`
 	Raw      map[string]any                  `json:"raw,omitempty"`
@@ -17,6 +293,13 @@ func (d *DatastoreQuery) GetDatabaseID() *string {
 		return nil
 	}
 	return d.DatabaseID
+}
+
+func (d *DatastoreQuery) GetMapped() *DatastoreQueryMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DatastoreQuery) GetMetadata() []DatastoreMetadata {

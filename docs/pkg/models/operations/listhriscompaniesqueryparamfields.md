@@ -23,3 +23,4 @@ value := operations.ListHrisCompaniesQueryParamFieldsID
 | `ListHrisCompaniesQueryParamFieldsAddress`   | address                                      |
 | `ListHrisCompaniesQueryParamFieldsMetadata`  | metadata                                     |
 | `ListHrisCompaniesQueryParamFieldsRaw`       | raw                                          |
+| `ListHrisCompaniesQueryParamFieldsMapped`    | mapped                                       |

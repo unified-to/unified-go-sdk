@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -43,29 +45,299 @@ func (e *LocationType) IsExact() bool {
 	return false
 }
 
+type CommerceLocation1 struct {
+}
+
+func (c CommerceLocation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceLocation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commercelocation1
+// #endregion class-body-commercelocation1
+
+type CommerceLocation5Type string
+
+const (
+	CommerceLocation5TypeCommerceLocation1 CommerceLocation5Type = "CommerceLocation_1"
+	CommerceLocation5TypeStr               CommerceLocation5Type = "str"
+	CommerceLocation5TypeNumber            CommerceLocation5Type = "number"
+	CommerceLocation5TypeBoolean           CommerceLocation5Type = "boolean"
+)
+
+type CommerceLocation5 struct {
+	CommerceLocation1 *CommerceLocation1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type CommerceLocation5Type
+}
+
+func CreateCommerceLocation5CommerceLocation1(commerceLocation1 CommerceLocation1) CommerceLocation5 {
+	typ := CommerceLocation5TypeCommerceLocation1
+
+	return CommerceLocation5{
+		CommerceLocation1: &commerceLocation1,
+		Type:              typ,
+	}
+}
+
+func CreateCommerceLocation5Str(str string) CommerceLocation5 {
+	typ := CommerceLocation5TypeStr
+
+	return CommerceLocation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceLocation5Number(number float64) CommerceLocation5 {
+	typ := CommerceLocation5TypeNumber
+
+	return CommerceLocation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceLocation5Boolean(boolean bool) CommerceLocation5 {
+	typ := CommerceLocation5TypeBoolean
+
+	return CommerceLocation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceLocation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceLocation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceLocation1 CommerceLocation1 = CommerceLocation1{}
+	if err := utils.UnmarshalJSON(data, &commerceLocation1, "", true, nil); err == nil {
+		u.CommerceLocation1 = &commerceLocation1
+		u.Type = CommerceLocation5TypeCommerceLocation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceLocation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceLocation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceLocation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceLocation5", string(data))
+}
+
+func (u CommerceLocation5) MarshalJSON() ([]byte, error) {
+	if u.CommerceLocation1 != nil {
+		return utils.MarshalJSON(u.CommerceLocation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceLocation5: all fields are null")
+}
+
+type CommerceLocationMappedType string
+
+const (
+	CommerceLocationMappedTypeMapOfAny                 CommerceLocationMappedType = "mapOfAny"
+	CommerceLocationMappedTypeStr                      CommerceLocationMappedType = "str"
+	CommerceLocationMappedTypeNumber                   CommerceLocationMappedType = "number"
+	CommerceLocationMappedTypeBoolean                  CommerceLocationMappedType = "boolean"
+	CommerceLocationMappedTypeArrayOfCommerceLocation5 CommerceLocationMappedType = "arrayOfCommerceLocation5"
+)
+
+// CommerceLocationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceLocationMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfCommerceLocation5 []CommerceLocation5 `queryParam:"inline" union:"member"`
+
+	Type CommerceLocationMappedType
+}
+
+func CreateCommerceLocationMappedMapOfAny(mapOfAny map[string]any) CommerceLocationMapped {
+	typ := CommerceLocationMappedTypeMapOfAny
+
+	return CommerceLocationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceLocationMappedStr(str string) CommerceLocationMapped {
+	typ := CommerceLocationMappedTypeStr
+
+	return CommerceLocationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceLocationMappedNumber(number float64) CommerceLocationMapped {
+	typ := CommerceLocationMappedTypeNumber
+
+	return CommerceLocationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceLocationMappedBoolean(boolean bool) CommerceLocationMapped {
+	typ := CommerceLocationMappedTypeBoolean
+
+	return CommerceLocationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceLocationMappedArrayOfCommerceLocation5(arrayOfCommerceLocation5 []CommerceLocation5) CommerceLocationMapped {
+	typ := CommerceLocationMappedTypeArrayOfCommerceLocation5
+
+	return CommerceLocationMapped{
+		ArrayOfCommerceLocation5: arrayOfCommerceLocation5,
+		Type:                     typ,
+	}
+}
+
+func (u *CommerceLocationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceLocationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceLocationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceLocationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceLocationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceLocationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceLocation5 []CommerceLocation5 = []CommerceLocation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceLocation5, "", true, nil); err == nil {
+		u.ArrayOfCommerceLocation5 = arrayOfCommerceLocation5
+		u.Type = CommerceLocationMappedTypeArrayOfCommerceLocation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceLocationMapped", string(data))
+}
+
+func (u CommerceLocationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceLocation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceLocation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceLocationMapped: all fields are null")
+}
+
 type CommerceLocation struct {
 	Address    *PropertyCommerceLocationAddress `json:"address,omitempty"`
 	Categories []string                         `json:"categories,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time          `json:"created_at,omitempty"`
-	Currency       *string             `json:"currency,omitempty"`
-	Description    *string             `json:"description,omitempty"`
-	ID             *string             `json:"id,omitempty"`
-	ImageURL       *string             `json:"image_url,omitempty"`
-	IsActive       *bool               `json:"is_active,omitempty"`
-	LanguageLocale *string             `json:"language_locale,omitempty"`
-	Latitude       *float64            `json:"latitude,omitempty"`
-	LocationType   *LocationType       `json:"location_type,omitempty"`
-	Longitude      *float64            `json:"longitude,omitempty"`
-	Media          []CommerceItemMedia `json:"media,omitempty"`
-	Metadata       []CommerceMetadata  `json:"metadata,omitempty"`
-	Name           *string             `json:"name,omitempty"`
-	ParentID       *string             `json:"parent_id,omitempty"`
-	PriceLevel     *string             `json:"price_level,omitempty"`
-	Rating         *float64            `json:"rating,omitempty"`
-	Raw            map[string]any      `json:"raw,omitempty"`
-	ReviewCount    *float64            `json:"review_count,omitempty"`
-	Telephones     []CommerceTelephone `json:"telephones,omitempty"`
+	CreatedAt      *time.Time    `json:"created_at,omitempty"`
+	Currency       *string       `json:"currency,omitempty"`
+	Description    *string       `json:"description,omitempty"`
+	ID             *string       `json:"id,omitempty"`
+	ImageURL       *string       `json:"image_url,omitempty"`
+	IsActive       *bool         `json:"is_active,omitempty"`
+	LanguageLocale *string       `json:"language_locale,omitempty"`
+	Latitude       *float64      `json:"latitude,omitempty"`
+	LocationType   *LocationType `json:"location_type,omitempty"`
+	Longitude      *float64      `json:"longitude,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped      *CommerceLocationMapped `json:"mapped,omitempty"`
+	Media       []CommerceItemMedia     `json:"media,omitempty"`
+	Metadata    []CommerceMetadata      `json:"metadata,omitempty"`
+	Name        *string                 `json:"name,omitempty"`
+	ParentID    *string                 `json:"parent_id,omitempty"`
+	PriceLevel  *string                 `json:"price_level,omitempty"`
+	Rating      *float64                `json:"rating,omitempty"`
+	Raw         map[string]any          `json:"raw,omitempty"`
+	ReviewCount *float64                `json:"review_count,omitempty"`
+	Telephones  []CommerceTelephone     `json:"telephones,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	WebURL    *string    `json:"web_url,omitempty"`
@@ -164,6 +436,13 @@ func (c *CommerceLocation) GetLongitude() *float64 {
 		return nil
 	}
 	return c.Longitude
+}
+
+func (c *CommerceLocation) GetMapped() *CommerceLocationMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceLocation) GetMedia() []CommerceItemMedia {

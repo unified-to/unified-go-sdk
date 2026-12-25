@@ -42,6 +42,7 @@ const (
 	CreateCommerceItemQueryParamFieldsLocationID        CreateCommerceItemQueryParamFields = "location_id"
 	CreateCommerceItemQueryParamFieldsDuration          CreateCommerceItemQueryParamFields = "duration"
 	CreateCommerceItemQueryParamFieldsRaw               CreateCommerceItemQueryParamFields = "raw"
+	CreateCommerceItemQueryParamFieldsMapped            CreateCommerceItemQueryParamFields = "mapped"
 )
 
 func (e CreateCommerceItemQueryParamFields) ToPointer() *CreateCommerceItemQueryParamFields {
@@ -81,6 +82,7 @@ func CreateCommerceItemQueryParamFieldsValues() []CreateCommerceItemQueryParamFi
 		CreateCommerceItemQueryParamFieldsLocationID,
 		CreateCommerceItemQueryParamFieldsDuration,
 		CreateCommerceItemQueryParamFieldsRaw,
+		CreateCommerceItemQueryParamFieldsMapped,
 	}
 }
 func (e *CreateCommerceItemQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -148,6 +150,8 @@ func (e *CreateCommerceItemQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "duration":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateCommerceItemQueryParamFields(v)
 		return nil
 	default:

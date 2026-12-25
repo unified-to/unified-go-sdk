@@ -26,3 +26,4 @@ value := operations.GetTaskCommentQueryParamFieldsID
 | `GetTaskCommentQueryParamFieldsHasChildren` | has_children                                |
 | `GetTaskCommentQueryParamFieldsMetadata`    | metadata                                    |
 | `GetTaskCommentQueryParamFieldsRaw`         | raw                                         |
+| `GetTaskCommentQueryParamFieldsMapped`      | mapped                                      |

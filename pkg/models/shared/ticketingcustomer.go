@@ -3,22 +3,294 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type TicketingCustomer1 struct {
+}
+
+func (t TicketingCustomer1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *TicketingCustomer1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-ticketingcustomer1
+// #endregion class-body-ticketingcustomer1
+
+type TicketingCustomer5Type string
+
+const (
+	TicketingCustomer5TypeTicketingCustomer1 TicketingCustomer5Type = "TicketingCustomer_1"
+	TicketingCustomer5TypeStr                TicketingCustomer5Type = "str"
+	TicketingCustomer5TypeNumber             TicketingCustomer5Type = "number"
+	TicketingCustomer5TypeBoolean            TicketingCustomer5Type = "boolean"
+)
+
+type TicketingCustomer5 struct {
+	TicketingCustomer1 *TicketingCustomer1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type TicketingCustomer5Type
+}
+
+func CreateTicketingCustomer5TicketingCustomer1(ticketingCustomer1 TicketingCustomer1) TicketingCustomer5 {
+	typ := TicketingCustomer5TypeTicketingCustomer1
+
+	return TicketingCustomer5{
+		TicketingCustomer1: &ticketingCustomer1,
+		Type:               typ,
+	}
+}
+
+func CreateTicketingCustomer5Str(str string) TicketingCustomer5 {
+	typ := TicketingCustomer5TypeStr
+
+	return TicketingCustomer5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTicketingCustomer5Number(number float64) TicketingCustomer5 {
+	typ := TicketingCustomer5TypeNumber
+
+	return TicketingCustomer5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTicketingCustomer5Boolean(boolean bool) TicketingCustomer5 {
+	typ := TicketingCustomer5TypeBoolean
+
+	return TicketingCustomer5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *TicketingCustomer5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TicketingCustomer5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ticketingCustomer1 TicketingCustomer1 = TicketingCustomer1{}
+	if err := utils.UnmarshalJSON(data, &ticketingCustomer1, "", true, nil); err == nil {
+		u.TicketingCustomer1 = &ticketingCustomer1
+		u.Type = TicketingCustomer5TypeTicketingCustomer1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TicketingCustomer5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TicketingCustomer5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TicketingCustomer5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TicketingCustomer5", string(data))
+}
+
+func (u TicketingCustomer5) MarshalJSON() ([]byte, error) {
+	if u.TicketingCustomer1 != nil {
+		return utils.MarshalJSON(u.TicketingCustomer1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TicketingCustomer5: all fields are null")
+}
+
+type TicketingCustomerMappedType string
+
+const (
+	TicketingCustomerMappedTypeMapOfAny                  TicketingCustomerMappedType = "mapOfAny"
+	TicketingCustomerMappedTypeStr                       TicketingCustomerMappedType = "str"
+	TicketingCustomerMappedTypeNumber                    TicketingCustomerMappedType = "number"
+	TicketingCustomerMappedTypeBoolean                   TicketingCustomerMappedType = "boolean"
+	TicketingCustomerMappedTypeArrayOfTicketingCustomer5 TicketingCustomerMappedType = "arrayOfTicketingCustomer5"
+)
+
+// TicketingCustomerMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type TicketingCustomerMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfTicketingCustomer5 []TicketingCustomer5 `queryParam:"inline" union:"member"`
+
+	Type TicketingCustomerMappedType
+}
+
+func CreateTicketingCustomerMappedMapOfAny(mapOfAny map[string]any) TicketingCustomerMapped {
+	typ := TicketingCustomerMappedTypeMapOfAny
+
+	return TicketingCustomerMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateTicketingCustomerMappedStr(str string) TicketingCustomerMapped {
+	typ := TicketingCustomerMappedTypeStr
+
+	return TicketingCustomerMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTicketingCustomerMappedNumber(number float64) TicketingCustomerMapped {
+	typ := TicketingCustomerMappedTypeNumber
+
+	return TicketingCustomerMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTicketingCustomerMappedBoolean(boolean bool) TicketingCustomerMapped {
+	typ := TicketingCustomerMappedTypeBoolean
+
+	return TicketingCustomerMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateTicketingCustomerMappedArrayOfTicketingCustomer5(arrayOfTicketingCustomer5 []TicketingCustomer5) TicketingCustomerMapped {
+	typ := TicketingCustomerMappedTypeArrayOfTicketingCustomer5
+
+	return TicketingCustomerMapped{
+		ArrayOfTicketingCustomer5: arrayOfTicketingCustomer5,
+		Type:                      typ,
+	}
+}
+
+func (u *TicketingCustomerMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TicketingCustomerMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = TicketingCustomerMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TicketingCustomerMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TicketingCustomerMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TicketingCustomerMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfTicketingCustomer5 []TicketingCustomer5 = []TicketingCustomer5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfTicketingCustomer5, "", true, nil); err == nil {
+		u.ArrayOfTicketingCustomer5 = arrayOfTicketingCustomer5
+		u.Type = TicketingCustomerMappedTypeArrayOfTicketingCustomer5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TicketingCustomerMapped", string(data))
+}
+
+func (u TicketingCustomerMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfTicketingCustomer5 != nil {
+		return utils.MarshalJSON(u.ArrayOfTicketingCustomer5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TicketingCustomerMapped: all fields are null")
+}
 
 type TicketingCustomer struct {
 	// Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
 	UnifiedPersonIds []string `json:"__unified_person_ids,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt  *time.Time           `json:"created_at,omitempty"`
-	Emails     []TicketingEmail     `json:"emails,omitempty"`
-	ID         *string              `json:"id,omitempty"`
-	Metadata   []TicketingMetadata  `json:"metadata,omitempty"`
-	Name       *string              `json:"name,omitempty"`
-	Raw        map[string]any       `json:"raw,omitempty"`
-	Tags       []string             `json:"tags,omitempty"`
-	Telephones []TicketingTelephone `json:"telephones,omitempty"`
+	CreatedAt *time.Time       `json:"created_at,omitempty"`
+	Emails    []TicketingEmail `json:"emails,omitempty"`
+	ID        *string          `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped     *TicketingCustomerMapped `json:"mapped,omitempty"`
+	Metadata   []TicketingMetadata      `json:"metadata,omitempty"`
+	Name       *string                  `json:"name,omitempty"`
+	Raw        map[string]any           `json:"raw,omitempty"`
+	Tags       []string                 `json:"tags,omitempty"`
+	Telephones []TicketingTelephone     `json:"telephones,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -60,6 +332,13 @@ func (t *TicketingCustomer) GetID() *string {
 		return nil
 	}
 	return t.ID
+}
+
+func (t *TicketingCustomer) GetMapped() *TicketingCustomerMapped {
+	if t == nil {
+		return nil
+	}
+	return t.Mapped
 }
 
 func (t *TicketingCustomer) GetMetadata() []TicketingMetadata {

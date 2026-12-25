@@ -3,23 +3,295 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type RepoCommit1 struct {
+}
+
+func (r RepoCommit1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *RepoCommit1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-repocommit1
+// #endregion class-body-repocommit1
+
+type RepoCommit5Type string
+
+const (
+	RepoCommit5TypeRepoCommit1 RepoCommit5Type = "RepoCommit_1"
+	RepoCommit5TypeStr         RepoCommit5Type = "str"
+	RepoCommit5TypeNumber      RepoCommit5Type = "number"
+	RepoCommit5TypeBoolean     RepoCommit5Type = "boolean"
+)
+
+type RepoCommit5 struct {
+	RepoCommit1 *RepoCommit1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type RepoCommit5Type
+}
+
+func CreateRepoCommit5RepoCommit1(repoCommit1 RepoCommit1) RepoCommit5 {
+	typ := RepoCommit5TypeRepoCommit1
+
+	return RepoCommit5{
+		RepoCommit1: &repoCommit1,
+		Type:        typ,
+	}
+}
+
+func CreateRepoCommit5Str(str string) RepoCommit5 {
+	typ := RepoCommit5TypeStr
+
+	return RepoCommit5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoCommit5Number(number float64) RepoCommit5 {
+	typ := RepoCommit5TypeNumber
+
+	return RepoCommit5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoCommit5Boolean(boolean bool) RepoCommit5 {
+	typ := RepoCommit5TypeBoolean
+
+	return RepoCommit5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *RepoCommit5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoCommit5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var repoCommit1 RepoCommit1 = RepoCommit1{}
+	if err := utils.UnmarshalJSON(data, &repoCommit1, "", true, nil); err == nil {
+		u.RepoCommit1 = &repoCommit1
+		u.Type = RepoCommit5TypeRepoCommit1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoCommit5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoCommit5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoCommit5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoCommit5", string(data))
+}
+
+func (u RepoCommit5) MarshalJSON() ([]byte, error) {
+	if u.RepoCommit1 != nil {
+		return utils.MarshalJSON(u.RepoCommit1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoCommit5: all fields are null")
+}
+
+type RepoCommitMappedType string
+
+const (
+	RepoCommitMappedTypeMapOfAny           RepoCommitMappedType = "mapOfAny"
+	RepoCommitMappedTypeStr                RepoCommitMappedType = "str"
+	RepoCommitMappedTypeNumber             RepoCommitMappedType = "number"
+	RepoCommitMappedTypeBoolean            RepoCommitMappedType = "boolean"
+	RepoCommitMappedTypeArrayOfRepoCommit5 RepoCommitMappedType = "arrayOfRepoCommit5"
+)
+
+// RepoCommitMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type RepoCommitMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfRepoCommit5 []RepoCommit5  `queryParam:"inline" union:"member"`
+
+	Type RepoCommitMappedType
+}
+
+func CreateRepoCommitMappedMapOfAny(mapOfAny map[string]any) RepoCommitMapped {
+	typ := RepoCommitMappedTypeMapOfAny
+
+	return RepoCommitMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateRepoCommitMappedStr(str string) RepoCommitMapped {
+	typ := RepoCommitMappedTypeStr
+
+	return RepoCommitMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoCommitMappedNumber(number float64) RepoCommitMapped {
+	typ := RepoCommitMappedTypeNumber
+
+	return RepoCommitMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoCommitMappedBoolean(boolean bool) RepoCommitMapped {
+	typ := RepoCommitMappedTypeBoolean
+
+	return RepoCommitMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateRepoCommitMappedArrayOfRepoCommit5(arrayOfRepoCommit5 []RepoCommit5) RepoCommitMapped {
+	typ := RepoCommitMappedTypeArrayOfRepoCommit5
+
+	return RepoCommitMapped{
+		ArrayOfRepoCommit5: arrayOfRepoCommit5,
+		Type:               typ,
+	}
+}
+
+func (u *RepoCommitMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoCommitMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = RepoCommitMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoCommitMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoCommitMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoCommitMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfRepoCommit5 []RepoCommit5 = []RepoCommit5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfRepoCommit5, "", true, nil); err == nil {
+		u.ArrayOfRepoCommit5 = arrayOfRepoCommit5
+		u.Type = RepoCommitMappedTypeArrayOfRepoCommit5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoCommitMapped", string(data))
+}
+
+func (u RepoCommitMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfRepoCommit5 != nil {
+		return utils.MarshalJSON(u.ArrayOfRepoCommit5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoCommitMapped: all fields are null")
+}
 
 type RepoCommit struct {
 	// (reference to RepoBranch)
 	BranchID *string `json:"branch_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time     `json:"created_at,omitempty"`
-	ID             *string        `json:"id,omitempty"`
-	LinesAdded     *float64       `json:"lines_added,omitempty"`
-	LinesChanged   *float64       `json:"lines_changed,omitempty"`
-	LinesDeleted   *float64       `json:"lines_deleted,omitempty"`
-	Message        *string        `json:"message,omitempty"`
-	Metadata       []RepoMetadata `json:"metadata,omitempty"`
-	PullrequestIds []string       `json:"pullrequest_ids,omitempty"`
-	Raw            map[string]any `json:"raw,omitempty"`
+	CreatedAt    *time.Time `json:"created_at,omitempty"`
+	ID           *string    `json:"id,omitempty"`
+	LinesAdded   *float64   `json:"lines_added,omitempty"`
+	LinesChanged *float64   `json:"lines_changed,omitempty"`
+	LinesDeleted *float64   `json:"lines_deleted,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *RepoCommitMapped `json:"mapped,omitempty"`
+	Message        *string           `json:"message,omitempty"`
+	Metadata       []RepoMetadata    `json:"metadata,omitempty"`
+	PullrequestIds []string          `json:"pullrequest_ids,omitempty"`
+	Raw            map[string]any    `json:"raw,omitempty"`
 	// (reference to RepoRepository)
 	RepoID string `json:"repo_id"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -79,6 +351,13 @@ func (r *RepoCommit) GetLinesDeleted() *float64 {
 		return nil
 	}
 	return r.LinesDeleted
+}
+
+func (r *RepoCommit) GetMapped() *RepoCommitMapped {
+	if r == nil {
+		return nil
+	}
+	return r.Mapped
 }
 
 func (r *RepoCommit) GetMessage() *string {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ComputeRegion1 struct {
+}
+
+func (c ComputeRegion1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeRegion1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computeregion1
+// #endregion class-body-computeregion1
+
+type ComputeRegion5Type string
+
+const (
+	ComputeRegion5TypeComputeRegion1 ComputeRegion5Type = "ComputeRegion_1"
+	ComputeRegion5TypeStr            ComputeRegion5Type = "str"
+	ComputeRegion5TypeNumber         ComputeRegion5Type = "number"
+	ComputeRegion5TypeBoolean        ComputeRegion5Type = "boolean"
+)
+
+type ComputeRegion5 struct {
+	ComputeRegion1 *ComputeRegion1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type ComputeRegion5Type
+}
+
+func CreateComputeRegion5ComputeRegion1(computeRegion1 ComputeRegion1) ComputeRegion5 {
+	typ := ComputeRegion5TypeComputeRegion1
+
+	return ComputeRegion5{
+		ComputeRegion1: &computeRegion1,
+		Type:           typ,
+	}
+}
+
+func CreateComputeRegion5Str(str string) ComputeRegion5 {
+	typ := ComputeRegion5TypeStr
+
+	return ComputeRegion5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeRegion5Number(number float64) ComputeRegion5 {
+	typ := ComputeRegion5TypeNumber
+
+	return ComputeRegion5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeRegion5Boolean(boolean bool) ComputeRegion5 {
+	typ := ComputeRegion5TypeBoolean
+
+	return ComputeRegion5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeRegion5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeRegion5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeRegion1 ComputeRegion1 = ComputeRegion1{}
+	if err := utils.UnmarshalJSON(data, &computeRegion1, "", true, nil); err == nil {
+		u.ComputeRegion1 = &computeRegion1
+		u.Type = ComputeRegion5TypeComputeRegion1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeRegion5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeRegion5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeRegion5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeRegion5", string(data))
+}
+
+func (u ComputeRegion5) MarshalJSON() ([]byte, error) {
+	if u.ComputeRegion1 != nil {
+		return utils.MarshalJSON(u.ComputeRegion1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeRegion5: all fields are null")
+}
+
+type ComputeRegionMappedType string
+
+const (
+	ComputeRegionMappedTypeMapOfAny              ComputeRegionMappedType = "mapOfAny"
+	ComputeRegionMappedTypeStr                   ComputeRegionMappedType = "str"
+	ComputeRegionMappedTypeNumber                ComputeRegionMappedType = "number"
+	ComputeRegionMappedTypeBoolean               ComputeRegionMappedType = "boolean"
+	ComputeRegionMappedTypeArrayOfComputeRegion5 ComputeRegionMappedType = "arrayOfComputeRegion5"
+)
+
+// ComputeRegionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeRegionMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfComputeRegion5 []ComputeRegion5 `queryParam:"inline" union:"member"`
+
+	Type ComputeRegionMappedType
+}
+
+func CreateComputeRegionMappedMapOfAny(mapOfAny map[string]any) ComputeRegionMapped {
+	typ := ComputeRegionMappedTypeMapOfAny
+
+	return ComputeRegionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeRegionMappedStr(str string) ComputeRegionMapped {
+	typ := ComputeRegionMappedTypeStr
+
+	return ComputeRegionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeRegionMappedNumber(number float64) ComputeRegionMapped {
+	typ := ComputeRegionMappedTypeNumber
+
+	return ComputeRegionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeRegionMappedBoolean(boolean bool) ComputeRegionMapped {
+	typ := ComputeRegionMappedTypeBoolean
+
+	return ComputeRegionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeRegionMappedArrayOfComputeRegion5(arrayOfComputeRegion5 []ComputeRegion5) ComputeRegionMapped {
+	typ := ComputeRegionMappedTypeArrayOfComputeRegion5
+
+	return ComputeRegionMapped{
+		ArrayOfComputeRegion5: arrayOfComputeRegion5,
+		Type:                  typ,
+	}
+}
+
+func (u *ComputeRegionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeRegionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeRegionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeRegionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeRegionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeRegionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeRegion5 []ComputeRegion5 = []ComputeRegion5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeRegion5, "", true, nil); err == nil {
+		u.ArrayOfComputeRegion5 = arrayOfComputeRegion5
+		u.Type = ComputeRegionMappedTypeArrayOfComputeRegion5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeRegionMapped", string(data))
+}
+
+func (u ComputeRegionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeRegion5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeRegion5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeRegionMapped: all fields are null")
+}
 
 type ComputeRegion struct {
 	// Country code
@@ -17,8 +287,10 @@ type ComputeRegion struct {
 	// Unique identifier for the region or data center
 	ID *string `json:"id,omitempty"`
 	// Free-text location (eg. city or state)
-	Location *string           `json:"location,omitempty"`
-	Metadata []ComputeMetadata `json:"metadata,omitempty"`
+	Location *string `json:"location,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ComputeRegionMapped `json:"mapped,omitempty"`
+	Metadata []ComputeMetadata    `json:"metadata,omitempty"`
 	// Display name of the region
 	Name *string `json:"name,omitempty"`
 	// Raw data from integration
@@ -71,6 +343,13 @@ func (c *ComputeRegion) GetLocation() *string {
 		return nil
 	}
 	return c.Location
+}
+
+func (c *ComputeRegion) GetMapped() *ComputeRegionMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeRegion) GetMetadata() []ComputeMetadata {

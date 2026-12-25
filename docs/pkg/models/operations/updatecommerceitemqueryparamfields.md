@@ -45,3 +45,4 @@ value := operations.UpdateCommerceItemQueryParamFieldsID
 | `UpdateCommerceItemQueryParamFieldsLocationID`        | location_id                                           |
 | `UpdateCommerceItemQueryParamFieldsDuration`          | duration                                              |
 | `UpdateCommerceItemQueryParamFieldsRaw`               | raw                                                   |
+| `UpdateCommerceItemQueryParamFieldsMapped`            | mapped                                                |

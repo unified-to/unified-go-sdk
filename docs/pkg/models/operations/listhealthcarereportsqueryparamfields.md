@@ -31,3 +31,4 @@ value := operations.ListHealthcareReportsQueryParamFieldsID
 | `ListHealthcareReportsQueryParamFieldsIssuedAt`        | issued_at                                              |
 | `ListHealthcareReportsQueryParamFieldsMetadata`        | metadata                                               |
 | `ListHealthcareReportsQueryParamFieldsRaw`             | raw                                                    |
+| `ListHealthcareReportsQueryParamFieldsMapped`          | mapped                                                 |

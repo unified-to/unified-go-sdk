@@ -32,3 +32,4 @@ value := operations.CreateHrisLocationQueryParamFieldsID
 | `CreateHrisLocationQueryParamFieldsCompanyID`          | company_id                                             |
 | `CreateHrisLocationQueryParamFieldsMetadata`           | metadata                                               |
 | `CreateHrisLocationQueryParamFieldsRaw`                | raw                                                    |
+| `CreateHrisLocationQueryParamFieldsMapped`             | mapped                                                 |

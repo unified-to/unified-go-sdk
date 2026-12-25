@@ -24,3 +24,4 @@ value := operations.ListAnalyticsReportsQueryParamFieldsID
 | `ListAnalyticsReportsQueryParamFieldsMetrics`    | metrics                                          |
 | `ListAnalyticsReportsQueryParamFieldsMetadata`   | metadata                                         |
 | `ListAnalyticsReportsQueryParamFieldsRaw`        | raw                                              |
+| `ListAnalyticsReportsQueryParamFieldsMapped`     | mapped                                           |

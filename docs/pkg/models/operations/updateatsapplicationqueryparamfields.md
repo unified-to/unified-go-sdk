@@ -34,3 +34,4 @@ value := operations.UpdateAtsApplicationQueryParamFieldsID
 | `UpdateAtsApplicationQueryParamFieldsOriginalSubstatus` | original_substatus                                      |
 | `UpdateAtsApplicationQueryParamFieldsSummary`           | summary                                                 |
 | `UpdateAtsApplicationQueryParamFieldsRaw`               | raw                                                     |
+| `UpdateAtsApplicationQueryParamFieldsMapped`            | mapped                                                  |

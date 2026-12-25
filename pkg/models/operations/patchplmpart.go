@@ -34,6 +34,7 @@ const (
 	PatchPlmPartQueryParamFieldsURL              PatchPlmPartQueryParamFields = "url"
 	PatchPlmPartQueryParamFieldsMetadata         PatchPlmPartQueryParamFields = "metadata"
 	PatchPlmPartQueryParamFieldsRaw              PatchPlmPartQueryParamFields = "raw"
+	PatchPlmPartQueryParamFieldsMapped           PatchPlmPartQueryParamFields = "mapped"
 )
 
 func (e PatchPlmPartQueryParamFields) ToPointer() *PatchPlmPartQueryParamFields {
@@ -65,6 +66,7 @@ func PatchPlmPartQueryParamFieldsValues() []PatchPlmPartQueryParamFields {
 		PatchPlmPartQueryParamFieldsURL,
 		PatchPlmPartQueryParamFieldsMetadata,
 		PatchPlmPartQueryParamFieldsRaw,
+		PatchPlmPartQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPlmPartQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *PatchPlmPartQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPlmPartQueryParamFields(v)
 		return nil
 	default:

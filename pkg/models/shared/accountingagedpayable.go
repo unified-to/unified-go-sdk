@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingAgedpayable1 struct {
+}
+
+func (a AccountingAgedpayable1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingAgedpayable1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingagedpayable1
+// #endregion class-body-accountingagedpayable1
+
+type AccountingAgedpayable5Type string
+
+const (
+	AccountingAgedpayable5TypeAccountingAgedpayable1 AccountingAgedpayable5Type = "AccountingAgedpayable_1"
+	AccountingAgedpayable5TypeStr                    AccountingAgedpayable5Type = "str"
+	AccountingAgedpayable5TypeNumber                 AccountingAgedpayable5Type = "number"
+	AccountingAgedpayable5TypeBoolean                AccountingAgedpayable5Type = "boolean"
+)
+
+type AccountingAgedpayable5 struct {
+	AccountingAgedpayable1 *AccountingAgedpayable1 `queryParam:"inline" union:"member"`
+	Str                    *string                 `queryParam:"inline" union:"member"`
+	Number                 *float64                `queryParam:"inline" union:"member"`
+	Boolean                *bool                   `queryParam:"inline" union:"member"`
+
+	Type AccountingAgedpayable5Type
+}
+
+func CreateAccountingAgedpayable5AccountingAgedpayable1(accountingAgedpayable1 AccountingAgedpayable1) AccountingAgedpayable5 {
+	typ := AccountingAgedpayable5TypeAccountingAgedpayable1
+
+	return AccountingAgedpayable5{
+		AccountingAgedpayable1: &accountingAgedpayable1,
+		Type:                   typ,
+	}
+}
+
+func CreateAccountingAgedpayable5Str(str string) AccountingAgedpayable5 {
+	typ := AccountingAgedpayable5TypeStr
+
+	return AccountingAgedpayable5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingAgedpayable5Number(number float64) AccountingAgedpayable5 {
+	typ := AccountingAgedpayable5TypeNumber
+
+	return AccountingAgedpayable5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingAgedpayable5Boolean(boolean bool) AccountingAgedpayable5 {
+	typ := AccountingAgedpayable5TypeBoolean
+
+	return AccountingAgedpayable5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingAgedpayable5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingAgedpayable5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingAgedpayable1 AccountingAgedpayable1 = AccountingAgedpayable1{}
+	if err := utils.UnmarshalJSON(data, &accountingAgedpayable1, "", true, nil); err == nil {
+		u.AccountingAgedpayable1 = &accountingAgedpayable1
+		u.Type = AccountingAgedpayable5TypeAccountingAgedpayable1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingAgedpayable5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingAgedpayable5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingAgedpayable5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingAgedpayable5", string(data))
+}
+
+func (u AccountingAgedpayable5) MarshalJSON() ([]byte, error) {
+	if u.AccountingAgedpayable1 != nil {
+		return utils.MarshalJSON(u.AccountingAgedpayable1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingAgedpayable5: all fields are null")
+}
+
+type AccountingAgedpayableMappedType string
+
+const (
+	AccountingAgedpayableMappedTypeMapOfAny                      AccountingAgedpayableMappedType = "mapOfAny"
+	AccountingAgedpayableMappedTypeStr                           AccountingAgedpayableMappedType = "str"
+	AccountingAgedpayableMappedTypeNumber                        AccountingAgedpayableMappedType = "number"
+	AccountingAgedpayableMappedTypeBoolean                       AccountingAgedpayableMappedType = "boolean"
+	AccountingAgedpayableMappedTypeArrayOfAccountingAgedpayable5 AccountingAgedpayableMappedType = "arrayOfAccountingAgedpayable5"
+)
+
+// AccountingAgedpayableMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingAgedpayableMapped struct {
+	MapOfAny                      map[string]any           `queryParam:"inline" union:"member"`
+	Str                           *string                  `queryParam:"inline" union:"member"`
+	Number                        *float64                 `queryParam:"inline" union:"member"`
+	Boolean                       *bool                    `queryParam:"inline" union:"member"`
+	ArrayOfAccountingAgedpayable5 []AccountingAgedpayable5 `queryParam:"inline" union:"member"`
+
+	Type AccountingAgedpayableMappedType
+}
+
+func CreateAccountingAgedpayableMappedMapOfAny(mapOfAny map[string]any) AccountingAgedpayableMapped {
+	typ := AccountingAgedpayableMappedTypeMapOfAny
+
+	return AccountingAgedpayableMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingAgedpayableMappedStr(str string) AccountingAgedpayableMapped {
+	typ := AccountingAgedpayableMappedTypeStr
+
+	return AccountingAgedpayableMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingAgedpayableMappedNumber(number float64) AccountingAgedpayableMapped {
+	typ := AccountingAgedpayableMappedTypeNumber
+
+	return AccountingAgedpayableMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingAgedpayableMappedBoolean(boolean bool) AccountingAgedpayableMapped {
+	typ := AccountingAgedpayableMappedTypeBoolean
+
+	return AccountingAgedpayableMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingAgedpayableMappedArrayOfAccountingAgedpayable5(arrayOfAccountingAgedpayable5 []AccountingAgedpayable5) AccountingAgedpayableMapped {
+	typ := AccountingAgedpayableMappedTypeArrayOfAccountingAgedpayable5
+
+	return AccountingAgedpayableMapped{
+		ArrayOfAccountingAgedpayable5: arrayOfAccountingAgedpayable5,
+		Type:                          typ,
+	}
+}
+
+func (u *AccountingAgedpayableMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingAgedpayableMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingAgedpayableMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingAgedpayableMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingAgedpayableMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingAgedpayableMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingAgedpayable5 []AccountingAgedpayable5 = []AccountingAgedpayable5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingAgedpayable5, "", true, nil); err == nil {
+		u.ArrayOfAccountingAgedpayable5 = arrayOfAccountingAgedpayable5
+		u.Type = AccountingAgedpayableMappedTypeArrayOfAccountingAgedpayable5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingAgedpayableMapped", string(data))
+}
+
+func (u AccountingAgedpayableMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingAgedpayable5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingAgedpayable5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingAgedpayableMapped: all fields are null")
+}
 
 type AccountingAgedpayable struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -15,11 +285,13 @@ type AccountingAgedpayable struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	EndAt *time.Time `json:"end_at,omitempty"`
 	// synthetic, one row per currency / date window
-	ID             *string                `json:"id,omitempty"`
-	Metadata       []AccountingMetadata   `json:"metadata,omitempty"`
-	OrganizationID *string                `json:"organization_id,omitempty"`
-	Periods        []AccountingAgedPeriod `json:"periods,omitempty"`
-	Raw            map[string]any         `json:"raw,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingAgedpayableMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata         `json:"metadata,omitempty"`
+	OrganizationID *string                      `json:"organization_id,omitempty"`
+	Periods        []AccountingAgedPeriod       `json:"periods,omitempty"`
+	Raw            map[string]any               `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt     *time.Time `json:"start_at,omitempty"`
 	TotalAmount *float64   `json:"total_amount,omitempty"`
@@ -68,6 +340,13 @@ func (a *AccountingAgedpayable) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AccountingAgedpayable) GetMapped() *AccountingAgedpayableMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingAgedpayable) GetMetadata() []AccountingMetadata {

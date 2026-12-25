@@ -46,3 +46,4 @@ value := operations.GetAtsJobQueryParamFieldsID
 | `GetAtsJobQueryParamFieldsSummary`                | summary                                           |
 | `GetAtsJobQueryParamFieldsFees`                   | fees                                              |
 | `GetAtsJobQueryParamFieldsRaw`                    | raw                                               |
+| `GetAtsJobQueryParamFieldsMapped`                 | mapped                                            |

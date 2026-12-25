@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PaymentPayout1 struct {
+}
+
+func (p PaymentPayout1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PaymentPayout1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-paymentpayout1
+// #endregion class-body-paymentpayout1
+
+type PaymentPayout5Type string
+
+const (
+	PaymentPayout5TypePaymentPayout1 PaymentPayout5Type = "PaymentPayout_1"
+	PaymentPayout5TypeStr            PaymentPayout5Type = "str"
+	PaymentPayout5TypeNumber         PaymentPayout5Type = "number"
+	PaymentPayout5TypeBoolean        PaymentPayout5Type = "boolean"
+)
+
+type PaymentPayout5 struct {
+	PaymentPayout1 *PaymentPayout1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type PaymentPayout5Type
+}
+
+func CreatePaymentPayout5PaymentPayout1(paymentPayout1 PaymentPayout1) PaymentPayout5 {
+	typ := PaymentPayout5TypePaymentPayout1
+
+	return PaymentPayout5{
+		PaymentPayout1: &paymentPayout1,
+		Type:           typ,
+	}
+}
+
+func CreatePaymentPayout5Str(str string) PaymentPayout5 {
+	typ := PaymentPayout5TypeStr
+
+	return PaymentPayout5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePaymentPayout5Number(number float64) PaymentPayout5 {
+	typ := PaymentPayout5TypeNumber
+
+	return PaymentPayout5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePaymentPayout5Boolean(boolean bool) PaymentPayout5 {
+	typ := PaymentPayout5TypeBoolean
+
+	return PaymentPayout5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PaymentPayout5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PaymentPayout5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var paymentPayout1 PaymentPayout1 = PaymentPayout1{}
+	if err := utils.UnmarshalJSON(data, &paymentPayout1, "", true, nil); err == nil {
+		u.PaymentPayout1 = &paymentPayout1
+		u.Type = PaymentPayout5TypePaymentPayout1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PaymentPayout5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PaymentPayout5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PaymentPayout5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PaymentPayout5", string(data))
+}
+
+func (u PaymentPayout5) MarshalJSON() ([]byte, error) {
+	if u.PaymentPayout1 != nil {
+		return utils.MarshalJSON(u.PaymentPayout1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PaymentPayout5: all fields are null")
+}
+
+type PaymentPayoutMappedType string
+
+const (
+	PaymentPayoutMappedTypeMapOfAny              PaymentPayoutMappedType = "mapOfAny"
+	PaymentPayoutMappedTypeStr                   PaymentPayoutMappedType = "str"
+	PaymentPayoutMappedTypeNumber                PaymentPayoutMappedType = "number"
+	PaymentPayoutMappedTypeBoolean               PaymentPayoutMappedType = "boolean"
+	PaymentPayoutMappedTypeArrayOfPaymentPayout5 PaymentPayoutMappedType = "arrayOfPaymentPayout5"
+)
+
+// PaymentPayoutMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PaymentPayoutMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfPaymentPayout5 []PaymentPayout5 `queryParam:"inline" union:"member"`
+
+	Type PaymentPayoutMappedType
+}
+
+func CreatePaymentPayoutMappedMapOfAny(mapOfAny map[string]any) PaymentPayoutMapped {
+	typ := PaymentPayoutMappedTypeMapOfAny
+
+	return PaymentPayoutMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePaymentPayoutMappedStr(str string) PaymentPayoutMapped {
+	typ := PaymentPayoutMappedTypeStr
+
+	return PaymentPayoutMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePaymentPayoutMappedNumber(number float64) PaymentPayoutMapped {
+	typ := PaymentPayoutMappedTypeNumber
+
+	return PaymentPayoutMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePaymentPayoutMappedBoolean(boolean bool) PaymentPayoutMapped {
+	typ := PaymentPayoutMappedTypeBoolean
+
+	return PaymentPayoutMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePaymentPayoutMappedArrayOfPaymentPayout5(arrayOfPaymentPayout5 []PaymentPayout5) PaymentPayoutMapped {
+	typ := PaymentPayoutMappedTypeArrayOfPaymentPayout5
+
+	return PaymentPayoutMapped{
+		ArrayOfPaymentPayout5: arrayOfPaymentPayout5,
+		Type:                  typ,
+	}
+}
+
+func (u *PaymentPayoutMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PaymentPayoutMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PaymentPayoutMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PaymentPayoutMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PaymentPayoutMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PaymentPayoutMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPaymentPayout5 []PaymentPayout5 = []PaymentPayout5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPaymentPayout5, "", true, nil); err == nil {
+		u.ArrayOfPaymentPayout5 = arrayOfPaymentPayout5
+		u.Type = PaymentPayoutMappedTypeArrayOfPaymentPayout5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PaymentPayoutMapped", string(data))
+}
+
+func (u PaymentPayoutMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPaymentPayout5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPaymentPayout5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PaymentPayoutMapped: all fields are null")
+}
 
 type PaymentPayoutStatus string
 
@@ -54,7 +324,9 @@ type PaymentPayout struct {
 	ID        *string  `json:"id,omitempty"`
 	// The transactions included in this payout
 	Lineitems []PaymentPayoutLineitem `json:"lineitems,omitempty"`
-	Metadata  []PaymentMetadata       `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PaymentPayoutMapped `json:"mapped,omitempty"`
+	Metadata []PaymentMetadata    `json:"metadata,omitempty"`
 	// total_amount minus fee_amount
 	NetAmount   *float64             `json:"net_amount,omitempty"`
 	Notes       *string              `json:"notes,omitempty"`
@@ -123,6 +395,13 @@ func (p *PaymentPayout) GetLineitems() []PaymentPayoutLineitem {
 		return nil
 	}
 	return p.Lineitems
+}
+
+func (p *PaymentPayout) GetMapped() *PaymentPayoutMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PaymentPayout) GetMetadata() []PaymentMetadata {

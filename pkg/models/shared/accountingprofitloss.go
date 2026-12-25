@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingProfitloss1 struct {
+}
+
+func (a AccountingProfitloss1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingProfitloss1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingprofitloss1
+// #endregion class-body-accountingprofitloss1
+
+type AccountingProfitloss5Type string
+
+const (
+	AccountingProfitloss5TypeAccountingProfitloss1 AccountingProfitloss5Type = "AccountingProfitloss_1"
+	AccountingProfitloss5TypeStr                   AccountingProfitloss5Type = "str"
+	AccountingProfitloss5TypeNumber                AccountingProfitloss5Type = "number"
+	AccountingProfitloss5TypeBoolean               AccountingProfitloss5Type = "boolean"
+)
+
+type AccountingProfitloss5 struct {
+	AccountingProfitloss1 *AccountingProfitloss1 `queryParam:"inline" union:"member"`
+	Str                   *string                `queryParam:"inline" union:"member"`
+	Number                *float64               `queryParam:"inline" union:"member"`
+	Boolean               *bool                  `queryParam:"inline" union:"member"`
+
+	Type AccountingProfitloss5Type
+}
+
+func CreateAccountingProfitloss5AccountingProfitloss1(accountingProfitloss1 AccountingProfitloss1) AccountingProfitloss5 {
+	typ := AccountingProfitloss5TypeAccountingProfitloss1
+
+	return AccountingProfitloss5{
+		AccountingProfitloss1: &accountingProfitloss1,
+		Type:                  typ,
+	}
+}
+
+func CreateAccountingProfitloss5Str(str string) AccountingProfitloss5 {
+	typ := AccountingProfitloss5TypeStr
+
+	return AccountingProfitloss5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingProfitloss5Number(number float64) AccountingProfitloss5 {
+	typ := AccountingProfitloss5TypeNumber
+
+	return AccountingProfitloss5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingProfitloss5Boolean(boolean bool) AccountingProfitloss5 {
+	typ := AccountingProfitloss5TypeBoolean
+
+	return AccountingProfitloss5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingProfitloss5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingProfitloss5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingProfitloss1 AccountingProfitloss1 = AccountingProfitloss1{}
+	if err := utils.UnmarshalJSON(data, &accountingProfitloss1, "", true, nil); err == nil {
+		u.AccountingProfitloss1 = &accountingProfitloss1
+		u.Type = AccountingProfitloss5TypeAccountingProfitloss1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingProfitloss5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingProfitloss5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingProfitloss5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingProfitloss5", string(data))
+}
+
+func (u AccountingProfitloss5) MarshalJSON() ([]byte, error) {
+	if u.AccountingProfitloss1 != nil {
+		return utils.MarshalJSON(u.AccountingProfitloss1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingProfitloss5: all fields are null")
+}
+
+type AccountingProfitlossMappedType string
+
+const (
+	AccountingProfitlossMappedTypeMapOfAny                     AccountingProfitlossMappedType = "mapOfAny"
+	AccountingProfitlossMappedTypeStr                          AccountingProfitlossMappedType = "str"
+	AccountingProfitlossMappedTypeNumber                       AccountingProfitlossMappedType = "number"
+	AccountingProfitlossMappedTypeBoolean                      AccountingProfitlossMappedType = "boolean"
+	AccountingProfitlossMappedTypeArrayOfAccountingProfitloss5 AccountingProfitlossMappedType = "arrayOfAccountingProfitloss5"
+)
+
+// AccountingProfitlossMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingProfitlossMapped struct {
+	MapOfAny                     map[string]any          `queryParam:"inline" union:"member"`
+	Str                          *string                 `queryParam:"inline" union:"member"`
+	Number                       *float64                `queryParam:"inline" union:"member"`
+	Boolean                      *bool                   `queryParam:"inline" union:"member"`
+	ArrayOfAccountingProfitloss5 []AccountingProfitloss5 `queryParam:"inline" union:"member"`
+
+	Type AccountingProfitlossMappedType
+}
+
+func CreateAccountingProfitlossMappedMapOfAny(mapOfAny map[string]any) AccountingProfitlossMapped {
+	typ := AccountingProfitlossMappedTypeMapOfAny
+
+	return AccountingProfitlossMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingProfitlossMappedStr(str string) AccountingProfitlossMapped {
+	typ := AccountingProfitlossMappedTypeStr
+
+	return AccountingProfitlossMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingProfitlossMappedNumber(number float64) AccountingProfitlossMapped {
+	typ := AccountingProfitlossMappedTypeNumber
+
+	return AccountingProfitlossMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingProfitlossMappedBoolean(boolean bool) AccountingProfitlossMapped {
+	typ := AccountingProfitlossMappedTypeBoolean
+
+	return AccountingProfitlossMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingProfitlossMappedArrayOfAccountingProfitloss5(arrayOfAccountingProfitloss5 []AccountingProfitloss5) AccountingProfitlossMapped {
+	typ := AccountingProfitlossMappedTypeArrayOfAccountingProfitloss5
+
+	return AccountingProfitlossMapped{
+		ArrayOfAccountingProfitloss5: arrayOfAccountingProfitloss5,
+		Type:                         typ,
+	}
+}
+
+func (u *AccountingProfitlossMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingProfitlossMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingProfitlossMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingProfitlossMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingProfitlossMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingProfitlossMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingProfitloss5 []AccountingProfitloss5 = []AccountingProfitloss5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingProfitloss5, "", true, nil); err == nil {
+		u.ArrayOfAccountingProfitloss5 = arrayOfAccountingProfitloss5
+		u.Type = AccountingProfitlossMappedTypeArrayOfAccountingProfitloss5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingProfitlossMapped", string(data))
+}
+
+func (u AccountingProfitlossMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingProfitloss5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingProfitloss5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingProfitlossMapped: all fields are null")
+}
 
 type AccountingProfitloss struct {
 	CategoryIds                []string                      `json:"category_ids,omitempty"`
@@ -21,10 +291,12 @@ type AccountingProfitloss struct {
 	ID                  *string                       `json:"id,omitempty"`
 	IncomeSections      []AccountingProfitlossSection `json:"income_sections,omitempty"`
 	IncomeTotalAmount   *float64                      `json:"income_total_amount,omitempty"`
-	Metadata            []AccountingMetadata          `json:"metadata,omitempty"`
-	Name                *string                       `json:"name,omitempty"`
-	NetIncomeAmount     *float64                      `json:"net_income_amount,omitempty"`
-	Raw                 map[string]any                `json:"raw,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped          *AccountingProfitlossMapped `json:"mapped,omitempty"`
+	Metadata        []AccountingMetadata        `json:"metadata,omitempty"`
+	Name            *string                     `json:"name,omitempty"`
+	NetIncomeAmount *float64                    `json:"net_income_amount,omitempty"`
+	Raw             map[string]any              `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time `json:"start_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -117,6 +389,13 @@ func (a *AccountingProfitloss) GetIncomeTotalAmount() *float64 {
 		return nil
 	}
 	return a.IncomeTotalAmount
+}
+
+func (a *AccountingProfitloss) GetMapped() *AccountingProfitlossMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingProfitloss) GetMetadata() []AccountingMetadata {

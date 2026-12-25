@@ -43,12 +43,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("b5e201f0-8326-4f4b-b6a3-81e1c84f2a4e"),
+            ID: unifiedgosdk.Pointer("fbd3167d-7e67-41d6-812e-7bb43ae0da4d"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-23T09:18:18.936Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-23T19:41:46.515Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-17T10:10:10.485Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-17T13:15:01.907Z"),
         },
         ConnectionID: "<id>",
     })
@@ -56,7 +56,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEarning != nil {
-        // handle response
+        switch res.HrisEarning.Mapped.Type {
+            case shared.HrisEarningMappedTypeMapOfAny:
+                // res.HrisEarning.Mapped.MapOfAny is populated
+            case shared.HrisEarningMappedTypeStr:
+                // res.HrisEarning.Mapped.Str is populated
+            case shared.HrisEarningMappedTypeNumber:
+                // res.HrisEarning.Mapped.Number is populated
+            case shared.HrisEarningMappedTypeBoolean:
+                // res.HrisEarning.Mapped.Boolean is populated
+            case shared.HrisEarningMappedTypeArrayOfHrisEarning5:
+                // res.HrisEarning.Mapped.ArrayOfHrisEarning5 is populated
+        }
+
     }
 }
 ```
@@ -94,6 +106,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -111,7 +124,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEarning != nil {
-        // handle response
+        switch res.HrisEarning.Mapped.Type {
+            case shared.HrisEarningMappedTypeMapOfAny:
+                // res.HrisEarning.Mapped.MapOfAny is populated
+            case shared.HrisEarningMappedTypeStr:
+                // res.HrisEarning.Mapped.Str is populated
+            case shared.HrisEarningMappedTypeNumber:
+                // res.HrisEarning.Mapped.Number is populated
+            case shared.HrisEarningMappedTypeBoolean:
+                // res.HrisEarning.Mapped.Boolean is populated
+            case shared.HrisEarningMappedTypeArrayOfHrisEarning5:
+                // res.HrisEarning.Mapped.ArrayOfHrisEarning5 is populated
+        }
+
     }
 }
 ```
@@ -220,12 +245,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("5d10149b-03a2-416f-af73-2d08e6271f32"),
+            ID: unifiedgosdk.Pointer("7cf62feb-d12e-4595-9633-584d95c0a44a"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-23T09:18:18.938Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-23T19:41:46.517Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-17T10:10:10.485Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-17T13:15:01.907Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -234,7 +259,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEarning != nil {
-        // handle response
+        switch res.HrisEarning.Mapped.Type {
+            case shared.HrisEarningMappedTypeMapOfAny:
+                // res.HrisEarning.Mapped.MapOfAny is populated
+            case shared.HrisEarningMappedTypeStr:
+                // res.HrisEarning.Mapped.Str is populated
+            case shared.HrisEarningMappedTypeNumber:
+                // res.HrisEarning.Mapped.Number is populated
+            case shared.HrisEarningMappedTypeBoolean:
+                // res.HrisEarning.Mapped.Boolean is populated
+            case shared.HrisEarningMappedTypeArrayOfHrisEarning5:
+                // res.HrisEarning.Mapped.ArrayOfHrisEarning5 is populated
+        }
+
     }
 }
 ```
@@ -344,12 +381,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-26T12:44:52.326Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Frequency: shared.HrisEarningFrequencySemimonthly.ToPointer(),
-            ID: unifiedgosdk.Pointer("5d10149b-03a2-416f-af73-2d08e6271f32"),
+            ID: unifiedgosdk.Pointer("7cf62feb-d12e-4595-9633-584d95c0a44a"),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Beatae degusto decipio volo sum."),
-            StartAt: types.MustNewTimeFromString("2022-08-23T09:18:18.938Z"),
+            StartAt: types.MustNewTimeFromString("2022-08-23T19:41:46.517Z"),
             Status: shared.HrisEarningStatusEnded.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-17T10:10:10.485Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-17T13:15:01.907Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -358,7 +395,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEarning != nil {
-        // handle response
+        switch res.HrisEarning.Mapped.Type {
+            case shared.HrisEarningMappedTypeMapOfAny:
+                // res.HrisEarning.Mapped.MapOfAny is populated
+            case shared.HrisEarningMappedTypeStr:
+                // res.HrisEarning.Mapped.Str is populated
+            case shared.HrisEarningMappedTypeNumber:
+                // res.HrisEarning.Mapped.Number is populated
+            case shared.HrisEarningMappedTypeBoolean:
+                // res.HrisEarning.Mapped.Boolean is populated
+            case shared.HrisEarningMappedTypeArrayOfHrisEarning5:
+                // res.HrisEarning.Mapped.ArrayOfHrisEarning5 is populated
+        }
+
     }
 }
 ```

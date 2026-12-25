@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiModel != nil {
-        // handle response
+        switch res.GenaiModel.Mapped.Type {
+            case shared.GenaiModelMappedTypeMapOfAny:
+                // res.GenaiModel.Mapped.MapOfAny is populated
+            case shared.GenaiModelMappedTypeStr:
+                // res.GenaiModel.Mapped.Str is populated
+            case shared.GenaiModelMappedTypeNumber:
+                // res.GenaiModel.Mapped.Number is populated
+            case shared.GenaiModelMappedTypeBoolean:
+                // res.GenaiModel.Mapped.Boolean is populated
+            case shared.GenaiModelMappedTypeArrayOfGenaiModel5:
+                // res.GenaiModel.Mapped.ArrayOfGenaiModel5 is populated
+        }
+
     }
 }
 ```

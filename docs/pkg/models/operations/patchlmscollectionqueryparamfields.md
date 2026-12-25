@@ -25,3 +25,4 @@ value := operations.PatchLmsCollectionQueryParamFieldsID
 | `PatchLmsCollectionQueryParamFieldsParentID`    | parent_id                                       |
 | `PatchLmsCollectionQueryParamFieldsMetadata`    | metadata                                        |
 | `PatchLmsCollectionQueryParamFieldsRaw`         | raw                                             |
+| `PatchLmsCollectionQueryParamFieldsMapped`      | mapped                                          |

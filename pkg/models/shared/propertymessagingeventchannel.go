@@ -3,23 +3,295 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type PropertyMessagingEventChannel1 struct {
+}
+
+func (p PropertyMessagingEventChannel1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyMessagingEventChannel1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertymessagingeventchannel1
+// #endregion class-body-propertymessagingeventchannel1
+
+type PropertyMessagingEventChannel5Type string
+
+const (
+	PropertyMessagingEventChannel5TypePropertyMessagingEventChannel1 PropertyMessagingEventChannel5Type = "property_MessagingEvent_channel_1"
+	PropertyMessagingEventChannel5TypeStr                            PropertyMessagingEventChannel5Type = "str"
+	PropertyMessagingEventChannel5TypeNumber                         PropertyMessagingEventChannel5Type = "number"
+	PropertyMessagingEventChannel5TypeBoolean                        PropertyMessagingEventChannel5Type = "boolean"
+)
+
+type PropertyMessagingEventChannel5 struct {
+	PropertyMessagingEventChannel1 *PropertyMessagingEventChannel1 `queryParam:"inline" union:"member"`
+	Str                            *string                         `queryParam:"inline" union:"member"`
+	Number                         *float64                        `queryParam:"inline" union:"member"`
+	Boolean                        *bool                           `queryParam:"inline" union:"member"`
+
+	Type PropertyMessagingEventChannel5Type
+}
+
+func CreatePropertyMessagingEventChannel5PropertyMessagingEventChannel1(propertyMessagingEventChannel1 PropertyMessagingEventChannel1) PropertyMessagingEventChannel5 {
+	typ := PropertyMessagingEventChannel5TypePropertyMessagingEventChannel1
+
+	return PropertyMessagingEventChannel5{
+		PropertyMessagingEventChannel1: &propertyMessagingEventChannel1,
+		Type:                           typ,
+	}
+}
+
+func CreatePropertyMessagingEventChannel5Str(str string) PropertyMessagingEventChannel5 {
+	typ := PropertyMessagingEventChannel5TypeStr
+
+	return PropertyMessagingEventChannel5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyMessagingEventChannel5Number(number float64) PropertyMessagingEventChannel5 {
+	typ := PropertyMessagingEventChannel5TypeNumber
+
+	return PropertyMessagingEventChannel5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyMessagingEventChannel5Boolean(boolean bool) PropertyMessagingEventChannel5 {
+	typ := PropertyMessagingEventChannel5TypeBoolean
+
+	return PropertyMessagingEventChannel5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyMessagingEventChannel5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyMessagingEventChannel5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyMessagingEventChannel1 PropertyMessagingEventChannel1 = PropertyMessagingEventChannel1{}
+	if err := utils.UnmarshalJSON(data, &propertyMessagingEventChannel1, "", true, nil); err == nil {
+		u.PropertyMessagingEventChannel1 = &propertyMessagingEventChannel1
+		u.Type = PropertyMessagingEventChannel5TypePropertyMessagingEventChannel1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyMessagingEventChannel5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyMessagingEventChannel5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyMessagingEventChannel5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyMessagingEventChannel5", string(data))
+}
+
+func (u PropertyMessagingEventChannel5) MarshalJSON() ([]byte, error) {
+	if u.PropertyMessagingEventChannel1 != nil {
+		return utils.MarshalJSON(u.PropertyMessagingEventChannel1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyMessagingEventChannel5: all fields are null")
+}
+
+type PropertyMessagingEventChannelMappedType string
+
+const (
+	PropertyMessagingEventChannelMappedTypeMapOfAny                              PropertyMessagingEventChannelMappedType = "mapOfAny"
+	PropertyMessagingEventChannelMappedTypeStr                                   PropertyMessagingEventChannelMappedType = "str"
+	PropertyMessagingEventChannelMappedTypeNumber                                PropertyMessagingEventChannelMappedType = "number"
+	PropertyMessagingEventChannelMappedTypeBoolean                               PropertyMessagingEventChannelMappedType = "boolean"
+	PropertyMessagingEventChannelMappedTypeArrayOfPropertyMessagingEventChannel5 PropertyMessagingEventChannelMappedType = "arrayOfPropertyMessagingEventChannel5"
+)
+
+// PropertyMessagingEventChannelMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyMessagingEventChannelMapped struct {
+	MapOfAny                              map[string]any                   `queryParam:"inline" union:"member"`
+	Str                                   *string                          `queryParam:"inline" union:"member"`
+	Number                                *float64                         `queryParam:"inline" union:"member"`
+	Boolean                               *bool                            `queryParam:"inline" union:"member"`
+	ArrayOfPropertyMessagingEventChannel5 []PropertyMessagingEventChannel5 `queryParam:"inline" union:"member"`
+
+	Type PropertyMessagingEventChannelMappedType
+}
+
+func CreatePropertyMessagingEventChannelMappedMapOfAny(mapOfAny map[string]any) PropertyMessagingEventChannelMapped {
+	typ := PropertyMessagingEventChannelMappedTypeMapOfAny
+
+	return PropertyMessagingEventChannelMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyMessagingEventChannelMappedStr(str string) PropertyMessagingEventChannelMapped {
+	typ := PropertyMessagingEventChannelMappedTypeStr
+
+	return PropertyMessagingEventChannelMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyMessagingEventChannelMappedNumber(number float64) PropertyMessagingEventChannelMapped {
+	typ := PropertyMessagingEventChannelMappedTypeNumber
+
+	return PropertyMessagingEventChannelMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyMessagingEventChannelMappedBoolean(boolean bool) PropertyMessagingEventChannelMapped {
+	typ := PropertyMessagingEventChannelMappedTypeBoolean
+
+	return PropertyMessagingEventChannelMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyMessagingEventChannelMappedArrayOfPropertyMessagingEventChannel5(arrayOfPropertyMessagingEventChannel5 []PropertyMessagingEventChannel5) PropertyMessagingEventChannelMapped {
+	typ := PropertyMessagingEventChannelMappedTypeArrayOfPropertyMessagingEventChannel5
+
+	return PropertyMessagingEventChannelMapped{
+		ArrayOfPropertyMessagingEventChannel5: arrayOfPropertyMessagingEventChannel5,
+		Type:                                  typ,
+	}
+}
+
+func (u *PropertyMessagingEventChannelMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyMessagingEventChannelMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyMessagingEventChannelMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyMessagingEventChannelMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyMessagingEventChannelMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyMessagingEventChannelMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyMessagingEventChannel5 []PropertyMessagingEventChannel5 = []PropertyMessagingEventChannel5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyMessagingEventChannel5, "", true, nil); err == nil {
+		u.ArrayOfPropertyMessagingEventChannel5 = arrayOfPropertyMessagingEventChannel5
+		u.Type = PropertyMessagingEventChannelMappedTypeArrayOfPropertyMessagingEventChannel5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyMessagingEventChannelMapped", string(data))
+}
+
+func (u PropertyMessagingEventChannelMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyMessagingEventChannel5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyMessagingEventChannel5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyMessagingEventChannelMapped: all fields are null")
+}
+
 type PropertyMessagingEventChannel struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time          `json:"created_at,omitempty"`
-	Description    *string             `json:"description,omitempty"`
-	HasSubchannels *bool               `json:"has_subchannels,omitempty"`
-	ID             *string             `json:"id,omitempty"`
-	IsActive       *bool               `json:"is_active,omitempty"`
-	IsPrivate      *bool               `json:"is_private,omitempty"`
-	Members        []MessagingMember   `json:"members,omitempty"`
-	Metadata       []MessagingMetadata `json:"metadata,omitempty"`
-	Name           *string             `json:"name,omitempty"`
-	ParentID       *string             `json:"parent_id,omitempty"`
-	Raw            map[string]any      `json:"raw,omitempty"`
+	CreatedAt      *time.Time `json:"created_at,omitempty"`
+	Description    *string    `json:"description,omitempty"`
+	HasSubchannels *bool      `json:"has_subchannels,omitempty"`
+	ID             *string    `json:"id,omitempty"`
+	IsActive       *bool      `json:"is_active,omitempty"`
+	IsPrivate      *bool      `json:"is_private,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PropertyMessagingEventChannelMapped `json:"mapped,omitempty"`
+	Members  []MessagingMember                    `json:"members,omitempty"`
+	Metadata []MessagingMetadata                  `json:"metadata,omitempty"`
+	Name     *string                              `json:"name,omitempty"`
+	ParentID *string                              `json:"parent_id,omitempty"`
+	Raw      map[string]any                       `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	WebURL    *string    `json:"web_url,omitempty"`
@@ -76,6 +348,13 @@ func (p *PropertyMessagingEventChannel) GetIsPrivate() *bool {
 		return nil
 	}
 	return p.IsPrivate
+}
+
+func (p *PropertyMessagingEventChannel) GetMapped() *PropertyMessagingEventChannelMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyMessagingEventChannel) GetMembers() []MessagingMember {

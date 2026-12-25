@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeRegion != nil {
-        // handle response
+        switch res.ComputeRegion.Mapped.Type {
+            case shared.ComputeRegionMappedTypeMapOfAny:
+                // res.ComputeRegion.Mapped.MapOfAny is populated
+            case shared.ComputeRegionMappedTypeStr:
+                // res.ComputeRegion.Mapped.Str is populated
+            case shared.ComputeRegionMappedTypeNumber:
+                // res.ComputeRegion.Mapped.Number is populated
+            case shared.ComputeRegionMappedTypeBoolean:
+                // res.ComputeRegion.Mapped.Boolean is populated
+            case shared.ComputeRegionMappedTypeArrayOfComputeRegion5:
+                // res.ComputeRegion.Mapped.ArrayOfComputeRegion5 is populated
+        }
+
     }
 }
 ```

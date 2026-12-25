@@ -31,3 +31,4 @@ value := operations.UpdateSocialCommentQueryParamFieldsID
 | `UpdateSocialCommentQueryParamFieldsIsFromProfile`    | is_from_profile                                       |
 | `UpdateSocialCommentQueryParamFieldsMetrics`          | metrics                                               |
 | `UpdateSocialCommentQueryParamFieldsRaw`              | raw                                                   |
+| `UpdateSocialCommentQueryParamFieldsMapped`           | mapped                                                |

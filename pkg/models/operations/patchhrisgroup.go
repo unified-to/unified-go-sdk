@@ -27,6 +27,7 @@ const (
 	PatchHrisGroupQueryParamFieldsNextPaidAt   PatchHrisGroupQueryParamFields = "next_paid_at"
 	PatchHrisGroupQueryParamFieldsMetadata     PatchHrisGroupQueryParamFields = "metadata"
 	PatchHrisGroupQueryParamFieldsRaw          PatchHrisGroupQueryParamFields = "raw"
+	PatchHrisGroupQueryParamFieldsMapped       PatchHrisGroupQueryParamFields = "mapped"
 )
 
 func (e PatchHrisGroupQueryParamFields) ToPointer() *PatchHrisGroupQueryParamFields {
@@ -51,6 +52,7 @@ func PatchHrisGroupQueryParamFieldsValues() []PatchHrisGroupQueryParamFields {
 		PatchHrisGroupQueryParamFieldsNextPaidAt,
 		PatchHrisGroupQueryParamFieldsMetadata,
 		PatchHrisGroupQueryParamFieldsRaw,
+		PatchHrisGroupQueryParamFieldsMapped,
 	}
 }
 func (e *PatchHrisGroupQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *PatchHrisGroupQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchHrisGroupQueryParamFields(v)
 		return nil
 	default:

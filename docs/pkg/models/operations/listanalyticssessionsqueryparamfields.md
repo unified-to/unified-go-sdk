@@ -39,3 +39,4 @@ value := operations.ListAnalyticsSessionsQueryParamFieldsID
 | `ListAnalyticsSessionsQueryParamFieldsIsConversion`    | is_conversion                                          |
 | `ListAnalyticsSessionsQueryParamFieldsMetadata`        | metadata                                               |
 | `ListAnalyticsSessionsQueryParamFieldsRaw`             | raw                                                    |
+| `ListAnalyticsSessionsQueryParamFieldsMapped`          | mapped                                                 |

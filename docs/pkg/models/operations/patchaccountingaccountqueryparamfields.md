@@ -31,3 +31,4 @@ value := operations.PatchAccountingAccountQueryParamFieldsID
 | `PatchAccountingAccountQueryParamFieldsOrganizationID`      | organization_id                                             |
 | `PatchAccountingAccountQueryParamFieldsMetadata`            | metadata                                                    |
 | `PatchAccountingAccountQueryParamFieldsRaw`                 | raw                                                         |
+| `PatchAccountingAccountQueryParamFieldsMapped`              | mapped                                                      |

@@ -27,3 +27,4 @@ value := operations.CreateAffiliatePartnerQueryParamFieldsID
 | `CreateAffiliatePartnerQueryParamFieldsMetrics`         | metrics                                                 |
 | `CreateAffiliatePartnerQueryParamFieldsMetadata`        | metadata                                                |
 | `CreateAffiliatePartnerQueryParamFieldsRaw`             | raw                                                     |
+| `CreateAffiliatePartnerQueryParamFieldsMapped`          | mapped                                                  |

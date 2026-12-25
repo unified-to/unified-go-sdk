@@ -25,6 +25,7 @@ const (
 	UpdateMessagingChannelQueryParamFieldsWebURL         UpdateMessagingChannelQueryParamFields = "web_url"
 	UpdateMessagingChannelQueryParamFieldsMetadata       UpdateMessagingChannelQueryParamFields = "metadata"
 	UpdateMessagingChannelQueryParamFieldsRaw            UpdateMessagingChannelQueryParamFields = "raw"
+	UpdateMessagingChannelQueryParamFieldsMapped         UpdateMessagingChannelQueryParamFields = "mapped"
 )
 
 func (e UpdateMessagingChannelQueryParamFields) ToPointer() *UpdateMessagingChannelQueryParamFields {
@@ -47,6 +48,7 @@ func UpdateMessagingChannelQueryParamFieldsValues() []UpdateMessagingChannelQuer
 		UpdateMessagingChannelQueryParamFieldsWebURL,
 		UpdateMessagingChannelQueryParamFieldsMetadata,
 		UpdateMessagingChannelQueryParamFieldsRaw,
+		UpdateMessagingChannelQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateMessagingChannelQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *UpdateMessagingChannelQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateMessagingChannelQueryParamFields(v)
 		return nil
 	default:

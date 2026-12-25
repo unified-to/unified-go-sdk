@@ -46,3 +46,4 @@ value := operations.PatchPaymentPaymentQueryParamFieldsID
 | `PatchPaymentPaymentQueryParamFieldsNetAmount`      | net_amount                                          |
 | `PatchPaymentPaymentQueryParamFieldsMetadata`       | metadata                                            |
 | `PatchPaymentPaymentQueryParamFieldsRaw`            | raw                                                 |
+| `PatchPaymentPaymentQueryParamFieldsMapped`         | mapped                                              |

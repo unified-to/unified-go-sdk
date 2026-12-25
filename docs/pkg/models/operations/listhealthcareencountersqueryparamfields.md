@@ -30,3 +30,4 @@ value := operations.ListHealthcareEncountersQueryParamFieldsID
 | `ListHealthcareEncountersQueryParamFieldsEndAt`           | end_at                                                    |
 | `ListHealthcareEncountersQueryParamFieldsMetadata`        | metadata                                                  |
 | `ListHealthcareEncountersQueryParamFieldsRaw`             | raw                                                       |
+| `ListHealthcareEncountersQueryParamFieldsMapped`          | mapped                                                    |

@@ -26,3 +26,4 @@ value := operations.PatchTaskCommentQueryParamFieldsID
 | `PatchTaskCommentQueryParamFieldsHasChildren` | has_children                                  |
 | `PatchTaskCommentQueryParamFieldsMetadata`    | metadata                                      |
 | `PatchTaskCommentQueryParamFieldsRaw`         | raw                                           |
+| `PatchTaskCommentQueryParamFieldsMapped`      | mapped                                        |

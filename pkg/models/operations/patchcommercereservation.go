@@ -31,6 +31,7 @@ const (
 	PatchCommerceReservationQueryParamFieldsURL         PatchCommerceReservationQueryParamFields = "url"
 	PatchCommerceReservationQueryParamFieldsMetadata    PatchCommerceReservationQueryParamFields = "metadata"
 	PatchCommerceReservationQueryParamFieldsRaw         PatchCommerceReservationQueryParamFields = "raw"
+	PatchCommerceReservationQueryParamFieldsMapped      PatchCommerceReservationQueryParamFields = "mapped"
 )
 
 func (e PatchCommerceReservationQueryParamFields) ToPointer() *PatchCommerceReservationQueryParamFields {
@@ -59,6 +60,7 @@ func PatchCommerceReservationQueryParamFieldsValues() []PatchCommerceReservation
 		PatchCommerceReservationQueryParamFieldsURL,
 		PatchCommerceReservationQueryParamFieldsMetadata,
 		PatchCommerceReservationQueryParamFieldsRaw,
+		PatchCommerceReservationQueryParamFieldsMapped,
 	}
 }
 func (e *PatchCommerceReservationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *PatchCommerceReservationQueryParamFields) UnmarshalJSON(data []byte) er
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchCommerceReservationQueryParamFields(v)
 		return nil
 	default:

@@ -45,7 +45,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Oil and filter change"),
             EstimatedHours: unifiedgosdk.Pointer[float64](3.2),
             FlatRateHours: unifiedgosdk.Pointer[float64](3.5),
-            ID: unifiedgosdk.Pointer("485bd522-3af7-4137-8155-efdbfa418870"),
+            ID: unifiedgosdk.Pointer("d96dc441-312c-4514-8e8c-6137936c5446"),
             IsActive: unifiedgosdk.Pointer(true),
             LaborRateAmount: unifiedgosdk.Pointer[float64](216.0),
             Metadata: []shared.DmsMetadata{},
@@ -54,7 +54,7 @@ func main() {
             PayType: shared.DmsOpcodePayTypeCustomer.ToPointer(),
             SkillCode: unifiedgosdk.Pointer("A"),
             Type: shared.DmsOpcodeTypeLabor.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-11-07T08:44:55.877Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-11-07T11:54:43.154Z"),
         },
         ConnectionID: "<id>",
     })
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsOpcode != nil {
-        // handle response
+        switch res.DmsOpcode.Mapped.Type {
+            case shared.DmsOpcodeMappedTypeMapOfAny:
+                // res.DmsOpcode.Mapped.MapOfAny is populated
+            case shared.DmsOpcodeMappedTypeStr:
+                // res.DmsOpcode.Mapped.Str is populated
+            case shared.DmsOpcodeMappedTypeNumber:
+                // res.DmsOpcode.Mapped.Number is populated
+            case shared.DmsOpcodeMappedTypeBoolean:
+                // res.DmsOpcode.Mapped.Boolean is populated
+            case shared.DmsOpcodeMappedTypeArrayOfDmsOpcode5:
+                // res.DmsOpcode.Mapped.ArrayOfDmsOpcode5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsOpcode != nil {
-        // handle response
+        switch res.DmsOpcode.Mapped.Type {
+            case shared.DmsOpcodeMappedTypeMapOfAny:
+                // res.DmsOpcode.Mapped.MapOfAny is populated
+            case shared.DmsOpcodeMappedTypeStr:
+                // res.DmsOpcode.Mapped.Str is populated
+            case shared.DmsOpcodeMappedTypeNumber:
+                // res.DmsOpcode.Mapped.Number is populated
+            case shared.DmsOpcodeMappedTypeBoolean:
+                // res.DmsOpcode.Mapped.Boolean is populated
+            case shared.DmsOpcodeMappedTypeArrayOfDmsOpcode5:
+                // res.DmsOpcode.Mapped.ArrayOfDmsOpcode5 is populated
+        }
+
     }
 }
 ```
@@ -229,7 +254,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Oil and filter change"),
             EstimatedHours: unifiedgosdk.Pointer[float64](3.2),
             FlatRateHours: unifiedgosdk.Pointer[float64](3.5),
-            ID: unifiedgosdk.Pointer("d33b6f54-c46f-4d55-a332-7bb259a94c9f"),
+            ID: unifiedgosdk.Pointer("c69f666c-bc64-4770-a5de-b48aa8411fa3"),
             IsActive: unifiedgosdk.Pointer(true),
             LaborRateAmount: unifiedgosdk.Pointer[float64](216.0),
             Metadata: []shared.DmsMetadata{},
@@ -238,7 +263,7 @@ func main() {
             PayType: shared.DmsOpcodePayTypeCustomer.ToPointer(),
             SkillCode: unifiedgosdk.Pointer("A"),
             Type: shared.DmsOpcodeTypeLabor.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-11-07T08:44:55.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-11-07T11:54:43.155Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -247,7 +272,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsOpcode != nil {
-        // handle response
+        switch res.DmsOpcode.Mapped.Type {
+            case shared.DmsOpcodeMappedTypeMapOfAny:
+                // res.DmsOpcode.Mapped.MapOfAny is populated
+            case shared.DmsOpcodeMappedTypeStr:
+                // res.DmsOpcode.Mapped.Str is populated
+            case shared.DmsOpcodeMappedTypeNumber:
+                // res.DmsOpcode.Mapped.Number is populated
+            case shared.DmsOpcodeMappedTypeBoolean:
+                // res.DmsOpcode.Mapped.Boolean is populated
+            case shared.DmsOpcodeMappedTypeArrayOfDmsOpcode5:
+                // res.DmsOpcode.Mapped.ArrayOfDmsOpcode5 is populated
+        }
+
     }
 }
 ```
@@ -305,7 +342,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Oil and filter change"),
             EstimatedHours: unifiedgosdk.Pointer[float64](3.2),
             FlatRateHours: unifiedgosdk.Pointer[float64](3.5),
-            ID: unifiedgosdk.Pointer("d33b6f54-c46f-4d55-a332-7bb259a94c9f"),
+            ID: unifiedgosdk.Pointer("c69f666c-bc64-4770-a5de-b48aa8411fa3"),
             IsActive: unifiedgosdk.Pointer(true),
             LaborRateAmount: unifiedgosdk.Pointer[float64](216.0),
             Metadata: []shared.DmsMetadata{},
@@ -314,7 +351,7 @@ func main() {
             PayType: shared.DmsOpcodePayTypeCustomer.ToPointer(),
             SkillCode: unifiedgosdk.Pointer("A"),
             Type: shared.DmsOpcodeTypeLabor.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-11-07T08:44:55.878Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-11-07T11:54:43.155Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -323,7 +360,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsOpcode != nil {
-        // handle response
+        switch res.DmsOpcode.Mapped.Type {
+            case shared.DmsOpcodeMappedTypeMapOfAny:
+                // res.DmsOpcode.Mapped.MapOfAny is populated
+            case shared.DmsOpcodeMappedTypeStr:
+                // res.DmsOpcode.Mapped.Str is populated
+            case shared.DmsOpcodeMappedTypeNumber:
+                // res.DmsOpcode.Mapped.Number is populated
+            case shared.DmsOpcodeMappedTypeBoolean:
+                // res.DmsOpcode.Mapped.Boolean is populated
+            case shared.DmsOpcodeMappedTypeArrayOfDmsOpcode5:
+                // res.DmsOpcode.Mapped.ArrayOfDmsOpcode5 is populated
+        }
+
     }
 }
 ```

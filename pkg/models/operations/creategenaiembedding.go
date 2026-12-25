@@ -21,6 +21,7 @@ const (
 	CreateGenaiEmbeddingQueryParamFieldsEmbeddings     CreateGenaiEmbeddingQueryParamFields = "embeddings"
 	CreateGenaiEmbeddingQueryParamFieldsTokensUsed     CreateGenaiEmbeddingQueryParamFields = "tokens_used"
 	CreateGenaiEmbeddingQueryParamFieldsRaw            CreateGenaiEmbeddingQueryParamFields = "raw"
+	CreateGenaiEmbeddingQueryParamFieldsMapped         CreateGenaiEmbeddingQueryParamFields = "mapped"
 	CreateGenaiEmbeddingQueryParamFieldsID             CreateGenaiEmbeddingQueryParamFields = "id"
 )
 
@@ -40,6 +41,7 @@ func CreateGenaiEmbeddingQueryParamFieldsValues() []CreateGenaiEmbeddingQueryPar
 		CreateGenaiEmbeddingQueryParamFieldsEmbeddings,
 		CreateGenaiEmbeddingQueryParamFieldsTokensUsed,
 		CreateGenaiEmbeddingQueryParamFieldsRaw,
+		CreateGenaiEmbeddingQueryParamFieldsMapped,
 		CreateGenaiEmbeddingQueryParamFieldsID,
 	}
 }
@@ -66,6 +68,8 @@ func (e *CreateGenaiEmbeddingQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "tokens_used":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "id":
 		*e = CreateGenaiEmbeddingQueryParamFields(v)

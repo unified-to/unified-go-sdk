@@ -29,3 +29,4 @@ value := operations.ListCommerceReturnsQueryParamFieldsID
 | `ListCommerceReturnsQueryParamFieldsLineitems`         | lineitems                                              |
 | `ListCommerceReturnsQueryParamFieldsMetadata`          | metadata                                               |
 | `ListCommerceReturnsQueryParamFieldsRaw`               | raw                                                    |
+| `ListCommerceReturnsQueryParamFieldsMapped`            | mapped                                                 |

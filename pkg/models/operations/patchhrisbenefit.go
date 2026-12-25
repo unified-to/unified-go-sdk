@@ -32,6 +32,7 @@ const (
 	PatchHrisBenefitQueryParamFieldsEmployerContributionCategory  PatchHrisBenefitQueryParamFields = "employer_contribution_category"
 	PatchHrisBenefitQueryParamFieldsMetadata                      PatchHrisBenefitQueryParamFields = "metadata"
 	PatchHrisBenefitQueryParamFieldsRaw                           PatchHrisBenefitQueryParamFields = "raw"
+	PatchHrisBenefitQueryParamFieldsMapped                        PatchHrisBenefitQueryParamFields = "mapped"
 )
 
 func (e PatchHrisBenefitQueryParamFields) ToPointer() *PatchHrisBenefitQueryParamFields {
@@ -61,6 +62,7 @@ func PatchHrisBenefitQueryParamFieldsValues() []PatchHrisBenefitQueryParamFields
 		PatchHrisBenefitQueryParamFieldsEmployerContributionCategory,
 		PatchHrisBenefitQueryParamFieldsMetadata,
 		PatchHrisBenefitQueryParamFieldsRaw,
+		PatchHrisBenefitQueryParamFieldsMapped,
 	}
 }
 func (e *PatchHrisBenefitQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *PatchHrisBenefitQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchHrisBenefitQueryParamFields(v)
 		return nil
 	default:

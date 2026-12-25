@@ -32,6 +32,7 @@ const (
 	GetVerificationPackageQueryParamFieldsValidRegions           GetVerificationPackageQueryParamFields = "valid_regions"
 	GetVerificationPackageQueryParamFieldsMetadata               GetVerificationPackageQueryParamFields = "metadata"
 	GetVerificationPackageQueryParamFieldsRaw                    GetVerificationPackageQueryParamFields = "raw"
+	GetVerificationPackageQueryParamFieldsMapped                 GetVerificationPackageQueryParamFields = "mapped"
 )
 
 func (e GetVerificationPackageQueryParamFields) ToPointer() *GetVerificationPackageQueryParamFields {
@@ -61,6 +62,7 @@ func GetVerificationPackageQueryParamFieldsValues() []GetVerificationPackageQuer
 		GetVerificationPackageQueryParamFieldsValidRegions,
 		GetVerificationPackageQueryParamFieldsMetadata,
 		GetVerificationPackageQueryParamFieldsRaw,
+		GetVerificationPackageQueryParamFieldsMapped,
 	}
 }
 func (e *GetVerificationPackageQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *GetVerificationPackageQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetVerificationPackageQueryParamFields(v)
 		return nil
 	default:

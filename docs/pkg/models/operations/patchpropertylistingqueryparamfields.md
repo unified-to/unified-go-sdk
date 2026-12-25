@@ -51,3 +51,4 @@ value := operations.PatchPropertyListingQueryParamFieldsID
 | `PatchPropertyListingQueryParamFieldsWebURL`             | web_url                                                  |
 | `PatchPropertyListingQueryParamFieldsMetadata`           | metadata                                                 |
 | `PatchPropertyListingQueryParamFieldsRaw`                | raw                                                      |
+| `PatchPropertyListingQueryParamFieldsMapped`             | mapped                                                   |

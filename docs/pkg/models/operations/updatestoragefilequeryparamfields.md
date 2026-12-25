@@ -35,3 +35,4 @@ value := operations.UpdateStorageFileQueryParamFieldsID
 | `UpdateStorageFileQueryParamFieldsTags`        | tags                                           |
 | `UpdateStorageFileQueryParamFieldsMetadata`    | metadata                                       |
 | `UpdateStorageFileQueryParamFieldsRaw`         | raw                                            |
+| `UpdateStorageFileQueryParamFieldsMapped`      | mapped                                         |

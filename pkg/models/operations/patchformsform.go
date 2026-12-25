@@ -28,6 +28,7 @@ const (
 	PatchFormsFormQueryParamFieldsConfirmationRedirectURL PatchFormsFormQueryParamFields = "confirmation_redirect_url"
 	PatchFormsFormQueryParamFieldsMetadata                PatchFormsFormQueryParamFields = "metadata"
 	PatchFormsFormQueryParamFieldsRaw                     PatchFormsFormQueryParamFields = "raw"
+	PatchFormsFormQueryParamFieldsMapped                  PatchFormsFormQueryParamFields = "mapped"
 )
 
 func (e PatchFormsFormQueryParamFields) ToPointer() *PatchFormsFormQueryParamFields {
@@ -53,6 +54,7 @@ func PatchFormsFormQueryParamFieldsValues() []PatchFormsFormQueryParamFields {
 		PatchFormsFormQueryParamFieldsConfirmationRedirectURL,
 		PatchFormsFormQueryParamFieldsMetadata,
 		PatchFormsFormQueryParamFieldsRaw,
+		PatchFormsFormQueryParamFieldsMapped,
 	}
 }
 func (e *PatchFormsFormQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *PatchFormsFormQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchFormsFormQueryParamFields(v)
 		return nil
 	default:

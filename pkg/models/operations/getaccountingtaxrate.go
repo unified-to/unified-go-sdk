@@ -29,6 +29,7 @@ const (
 	GetAccountingTaxrateQueryParamFieldsCountry        GetAccountingTaxrateQueryParamFields = "country"
 	GetAccountingTaxrateQueryParamFieldsRegion         GetAccountingTaxrateQueryParamFields = "region"
 	GetAccountingTaxrateQueryParamFieldsRaw            GetAccountingTaxrateQueryParamFields = "raw"
+	GetAccountingTaxrateQueryParamFieldsMapped         GetAccountingTaxrateQueryParamFields = "mapped"
 )
 
 func (e GetAccountingTaxrateQueryParamFields) ToPointer() *GetAccountingTaxrateQueryParamFields {
@@ -55,6 +56,7 @@ func GetAccountingTaxrateQueryParamFieldsValues() []GetAccountingTaxrateQueryPar
 		GetAccountingTaxrateQueryParamFieldsCountry,
 		GetAccountingTaxrateQueryParamFieldsRegion,
 		GetAccountingTaxrateQueryParamFieldsRaw,
+		GetAccountingTaxrateQueryParamFieldsMapped,
 	}
 }
 func (e *GetAccountingTaxrateQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *GetAccountingTaxrateQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "region":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAccountingTaxrateQueryParamFields(v)
 		return nil
 	default:

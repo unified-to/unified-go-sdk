@@ -41,13 +41,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("c1a900a8-bb95-4236-87f9-1abdc44ce634"),
+            ID: unifiedgosdk.Pointer("f0099ae6-6558-4a70-83e4-694299ad94dd"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T01:18:15.464Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T14:19:57.084Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -56,7 +56,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```
@@ -94,6 +106,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -111,7 +124,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```
@@ -218,13 +243,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("214a0a39-f6c6-462a-84fa-a8d93ab21215"),
+            ID: unifiedgosdk.Pointer("3e5dfc72-bfeb-41df-ae65-d98edd556606"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T01:18:15.465Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T14:19:57.086Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -234,7 +259,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```
@@ -342,13 +379,13 @@ func main() {
         DatastoreDatabase: shared.DatastoreDatabase{
             CreatedAt: types.MustNewTimeFromString("2019-03-05T14:31:00.223Z"),
             Description: unifiedgosdk.Pointer("Coerceo amet vito vorago subseco natus tonsor eius."),
-            ID: unifiedgosdk.Pointer("214a0a39-f6c6-462a-84fa-a8d93ab21215"),
+            ID: unifiedgosdk.Pointer("3e5dfc72-bfeb-41df-ae65-d98edd556606"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.DatastoreMetadata{},
             Name: unifiedgosdk.Pointer("Aufderhar - Wiza"),
             Password: unifiedgosdk.Pointer("hYwOHm0NLDvI_ch"),
             Region: unifiedgosdk.Pointer("Greece"),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-06T01:18:15.465Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-06T14:19:57.086Z"),
             WebURL: unifiedgosdk.Pointer("https://dependable-government.org/"),
         },
         ConnectionID: "<id>",
@@ -358,7 +395,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DatastoreDatabase != nil {
-        // handle response
+        switch res.DatastoreDatabase.Mapped.Type {
+            case shared.DatastoreDatabaseMappedTypeMapOfAny:
+                // res.DatastoreDatabase.Mapped.MapOfAny is populated
+            case shared.DatastoreDatabaseMappedTypeStr:
+                // res.DatastoreDatabase.Mapped.Str is populated
+            case shared.DatastoreDatabaseMappedTypeNumber:
+                // res.DatastoreDatabase.Mapped.Number is populated
+            case shared.DatastoreDatabaseMappedTypeBoolean:
+                // res.DatastoreDatabase.Mapped.Boolean is populated
+            case shared.DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5:
+                // res.DatastoreDatabase.Mapped.ArrayOfDatastoreDatabase5 is populated
+        }
+
     }
 }
 ```

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -93,6 +95,274 @@ func (e *PropertyAdsReportMetricsCreativeHostingSource) IsExact() bool {
 	return false
 }
 
+type PropertyAdsReportMetricsCreative1 struct {
+}
+
+func (p PropertyAdsReportMetricsCreative1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyAdsReportMetricsCreative1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyadsreportmetricscreative1
+// #endregion class-body-propertyadsreportmetricscreative1
+
+type PropertyAdsReportMetricsCreative5Type string
+
+const (
+	PropertyAdsReportMetricsCreative5TypePropertyAdsReportMetricsCreative1 PropertyAdsReportMetricsCreative5Type = "property_AdsReportMetrics_creative_1"
+	PropertyAdsReportMetricsCreative5TypeStr                               PropertyAdsReportMetricsCreative5Type = "str"
+	PropertyAdsReportMetricsCreative5TypeNumber                            PropertyAdsReportMetricsCreative5Type = "number"
+	PropertyAdsReportMetricsCreative5TypeBoolean                           PropertyAdsReportMetricsCreative5Type = "boolean"
+)
+
+type PropertyAdsReportMetricsCreative5 struct {
+	PropertyAdsReportMetricsCreative1 *PropertyAdsReportMetricsCreative1 `queryParam:"inline" union:"member"`
+	Str                               *string                            `queryParam:"inline" union:"member"`
+	Number                            *float64                           `queryParam:"inline" union:"member"`
+	Boolean                           *bool                              `queryParam:"inline" union:"member"`
+
+	Type PropertyAdsReportMetricsCreative5Type
+}
+
+func CreatePropertyAdsReportMetricsCreative5PropertyAdsReportMetricsCreative1(propertyAdsReportMetricsCreative1 PropertyAdsReportMetricsCreative1) PropertyAdsReportMetricsCreative5 {
+	typ := PropertyAdsReportMetricsCreative5TypePropertyAdsReportMetricsCreative1
+
+	return PropertyAdsReportMetricsCreative5{
+		PropertyAdsReportMetricsCreative1: &propertyAdsReportMetricsCreative1,
+		Type:                              typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsCreative5Str(str string) PropertyAdsReportMetricsCreative5 {
+	typ := PropertyAdsReportMetricsCreative5TypeStr
+
+	return PropertyAdsReportMetricsCreative5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsCreative5Number(number float64) PropertyAdsReportMetricsCreative5 {
+	typ := PropertyAdsReportMetricsCreative5TypeNumber
+
+	return PropertyAdsReportMetricsCreative5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsCreative5Boolean(boolean bool) PropertyAdsReportMetricsCreative5 {
+	typ := PropertyAdsReportMetricsCreative5TypeBoolean
+
+	return PropertyAdsReportMetricsCreative5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyAdsReportMetricsCreative5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyAdsReportMetricsCreative5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyAdsReportMetricsCreative1 PropertyAdsReportMetricsCreative1 = PropertyAdsReportMetricsCreative1{}
+	if err := utils.UnmarshalJSON(data, &propertyAdsReportMetricsCreative1, "", true, nil); err == nil {
+		u.PropertyAdsReportMetricsCreative1 = &propertyAdsReportMetricsCreative1
+		u.Type = PropertyAdsReportMetricsCreative5TypePropertyAdsReportMetricsCreative1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyAdsReportMetricsCreative5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyAdsReportMetricsCreative5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyAdsReportMetricsCreative5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyAdsReportMetricsCreative5", string(data))
+}
+
+func (u PropertyAdsReportMetricsCreative5) MarshalJSON() ([]byte, error) {
+	if u.PropertyAdsReportMetricsCreative1 != nil {
+		return utils.MarshalJSON(u.PropertyAdsReportMetricsCreative1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyAdsReportMetricsCreative5: all fields are null")
+}
+
+type PropertyAdsReportMetricsCreativeMappedType string
+
+const (
+	PropertyAdsReportMetricsCreativeMappedTypeMapOfAny                                 PropertyAdsReportMetricsCreativeMappedType = "mapOfAny"
+	PropertyAdsReportMetricsCreativeMappedTypeStr                                      PropertyAdsReportMetricsCreativeMappedType = "str"
+	PropertyAdsReportMetricsCreativeMappedTypeNumber                                   PropertyAdsReportMetricsCreativeMappedType = "number"
+	PropertyAdsReportMetricsCreativeMappedTypeBoolean                                  PropertyAdsReportMetricsCreativeMappedType = "boolean"
+	PropertyAdsReportMetricsCreativeMappedTypeArrayOfPropertyAdsReportMetricsCreative5 PropertyAdsReportMetricsCreativeMappedType = "arrayOfPropertyAdsReportMetricsCreative5"
+)
+
+// PropertyAdsReportMetricsCreativeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyAdsReportMetricsCreativeMapped struct {
+	MapOfAny                                 map[string]any                      `queryParam:"inline" union:"member"`
+	Str                                      *string                             `queryParam:"inline" union:"member"`
+	Number                                   *float64                            `queryParam:"inline" union:"member"`
+	Boolean                                  *bool                               `queryParam:"inline" union:"member"`
+	ArrayOfPropertyAdsReportMetricsCreative5 []PropertyAdsReportMetricsCreative5 `queryParam:"inline" union:"member"`
+
+	Type PropertyAdsReportMetricsCreativeMappedType
+}
+
+func CreatePropertyAdsReportMetricsCreativeMappedMapOfAny(mapOfAny map[string]any) PropertyAdsReportMetricsCreativeMapped {
+	typ := PropertyAdsReportMetricsCreativeMappedTypeMapOfAny
+
+	return PropertyAdsReportMetricsCreativeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsCreativeMappedStr(str string) PropertyAdsReportMetricsCreativeMapped {
+	typ := PropertyAdsReportMetricsCreativeMappedTypeStr
+
+	return PropertyAdsReportMetricsCreativeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsCreativeMappedNumber(number float64) PropertyAdsReportMetricsCreativeMapped {
+	typ := PropertyAdsReportMetricsCreativeMappedTypeNumber
+
+	return PropertyAdsReportMetricsCreativeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsCreativeMappedBoolean(boolean bool) PropertyAdsReportMetricsCreativeMapped {
+	typ := PropertyAdsReportMetricsCreativeMappedTypeBoolean
+
+	return PropertyAdsReportMetricsCreativeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsCreativeMappedArrayOfPropertyAdsReportMetricsCreative5(arrayOfPropertyAdsReportMetricsCreative5 []PropertyAdsReportMetricsCreative5) PropertyAdsReportMetricsCreativeMapped {
+	typ := PropertyAdsReportMetricsCreativeMappedTypeArrayOfPropertyAdsReportMetricsCreative5
+
+	return PropertyAdsReportMetricsCreativeMapped{
+		ArrayOfPropertyAdsReportMetricsCreative5: arrayOfPropertyAdsReportMetricsCreative5,
+		Type:                                     typ,
+	}
+}
+
+func (u *PropertyAdsReportMetricsCreativeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyAdsReportMetricsCreativeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyAdsReportMetricsCreativeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyAdsReportMetricsCreativeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyAdsReportMetricsCreativeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyAdsReportMetricsCreativeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyAdsReportMetricsCreative5 []PropertyAdsReportMetricsCreative5 = []PropertyAdsReportMetricsCreative5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyAdsReportMetricsCreative5, "", true, nil); err == nil {
+		u.ArrayOfPropertyAdsReportMetricsCreative5 = arrayOfPropertyAdsReportMetricsCreative5
+		u.Type = PropertyAdsReportMetricsCreativeMappedTypeArrayOfPropertyAdsReportMetricsCreative5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyAdsReportMetricsCreativeMapped", string(data))
+}
+
+func (u PropertyAdsReportMetricsCreativeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyAdsReportMetricsCreative5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyAdsReportMetricsCreative5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyAdsReportMetricsCreativeMapped: all fields are null")
+}
+
 type PropertyAdsReportMetricsCreativeStatus string
 
 const (
@@ -167,8 +437,10 @@ type PropertyAdsReportMetricsCreative struct {
 	ItemID *string  `json:"item_id,omitempty"`
 	Labels []string `json:"labels,omitempty"`
 	// Destination URL for creatives with links
-	LinkURL  *string       `json:"link_url,omitempty"`
-	Metadata []AdsMetadata `json:"metadata,omitempty"`
+	LinkURL *string `json:"link_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PropertyAdsReportMetricsCreativeMapped `json:"mapped,omitempty"`
+	Metadata []AdsMetadata                           `json:"metadata,omitempty"`
 	// The creative's name
 	Name           *string `json:"name,omitempty"`
 	OrganizationID *string `json:"organization_id,omitempty"`
@@ -352,6 +624,13 @@ func (p *PropertyAdsReportMetricsCreative) GetLinkURL() *string {
 		return nil
 	}
 	return p.LinkURL
+}
+
+func (p *PropertyAdsReportMetricsCreative) GetMapped() *PropertyAdsReportMetricsCreativeMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyAdsReportMetricsCreative) GetMetadata() []AdsMetadata {

@@ -34,4 +34,5 @@ value := operations.PatchCrmContactQueryParamFieldsID
 | `PatchCrmContactQueryParamFieldsDepartment`       | department                                        |
 | `PatchCrmContactQueryParamFieldsImageURL`         | image_url                                         |
 | `PatchCrmContactQueryParamFieldsRaw`              | raw                                               |
+| `PatchCrmContactQueryParamFieldsMapped`           | mapped                                            |
 | `PatchCrmContactQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                              |

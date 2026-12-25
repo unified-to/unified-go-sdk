@@ -32,3 +32,4 @@ value := operations.CreatePropertyPaymentQueryParamFieldsID
 | `CreatePropertyPaymentQueryParamFieldsNotes`       | notes                                              |
 | `CreatePropertyPaymentQueryParamFieldsMetadata`    | metadata                                           |
 | `CreatePropertyPaymentQueryParamFieldsRaw`         | raw                                                |
+| `CreatePropertyPaymentQueryParamFieldsMapped`      | mapped                                             |

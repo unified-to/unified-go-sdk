@@ -41,3 +41,4 @@ value := operations.PatchAccountingTransactionQueryParamFieldsID
 | `PatchAccountingTransactionQueryParamFieldsMetadata`        | metadata                                                    |
 | `PatchAccountingTransactionQueryParamFieldsReconcileStatus` | reconcile_status                                            |
 | `PatchAccountingTransactionQueryParamFieldsRaw`             | raw                                                         |
+| `PatchAccountingTransactionQueryParamFieldsMapped`          | mapped                                                      |

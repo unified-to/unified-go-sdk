@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AtsDocument1 struct {
+}
+
+func (a AtsDocument1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsDocument1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atsdocument1
+// #endregion class-body-atsdocument1
+
+type AtsDocument5Type string
+
+const (
+	AtsDocument5TypeAtsDocument1 AtsDocument5Type = "AtsDocument_1"
+	AtsDocument5TypeStr          AtsDocument5Type = "str"
+	AtsDocument5TypeNumber       AtsDocument5Type = "number"
+	AtsDocument5TypeBoolean      AtsDocument5Type = "boolean"
+)
+
+type AtsDocument5 struct {
+	AtsDocument1 *AtsDocument1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type AtsDocument5Type
+}
+
+func CreateAtsDocument5AtsDocument1(atsDocument1 AtsDocument1) AtsDocument5 {
+	typ := AtsDocument5TypeAtsDocument1
+
+	return AtsDocument5{
+		AtsDocument1: &atsDocument1,
+		Type:         typ,
+	}
+}
+
+func CreateAtsDocument5Str(str string) AtsDocument5 {
+	typ := AtsDocument5TypeStr
+
+	return AtsDocument5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsDocument5Number(number float64) AtsDocument5 {
+	typ := AtsDocument5TypeNumber
+
+	return AtsDocument5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsDocument5Boolean(boolean bool) AtsDocument5 {
+	typ := AtsDocument5TypeBoolean
+
+	return AtsDocument5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsDocument5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsDocument5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsDocument1 AtsDocument1 = AtsDocument1{}
+	if err := utils.UnmarshalJSON(data, &atsDocument1, "", true, nil); err == nil {
+		u.AtsDocument1 = &atsDocument1
+		u.Type = AtsDocument5TypeAtsDocument1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsDocument5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsDocument5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsDocument5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsDocument5", string(data))
+}
+
+func (u AtsDocument5) MarshalJSON() ([]byte, error) {
+	if u.AtsDocument1 != nil {
+		return utils.MarshalJSON(u.AtsDocument1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsDocument5: all fields are null")
+}
+
+type AtsDocumentMappedType string
+
+const (
+	AtsDocumentMappedTypeMapOfAny            AtsDocumentMappedType = "mapOfAny"
+	AtsDocumentMappedTypeStr                 AtsDocumentMappedType = "str"
+	AtsDocumentMappedTypeNumber              AtsDocumentMappedType = "number"
+	AtsDocumentMappedTypeBoolean             AtsDocumentMappedType = "boolean"
+	AtsDocumentMappedTypeArrayOfAtsDocument5 AtsDocumentMappedType = "arrayOfAtsDocument5"
+)
+
+// AtsDocumentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsDocumentMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAtsDocument5 []AtsDocument5 `queryParam:"inline" union:"member"`
+
+	Type AtsDocumentMappedType
+}
+
+func CreateAtsDocumentMappedMapOfAny(mapOfAny map[string]any) AtsDocumentMapped {
+	typ := AtsDocumentMappedTypeMapOfAny
+
+	return AtsDocumentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsDocumentMappedStr(str string) AtsDocumentMapped {
+	typ := AtsDocumentMappedTypeStr
+
+	return AtsDocumentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsDocumentMappedNumber(number float64) AtsDocumentMapped {
+	typ := AtsDocumentMappedTypeNumber
+
+	return AtsDocumentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsDocumentMappedBoolean(boolean bool) AtsDocumentMapped {
+	typ := AtsDocumentMappedTypeBoolean
+
+	return AtsDocumentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsDocumentMappedArrayOfAtsDocument5(arrayOfAtsDocument5 []AtsDocument5) AtsDocumentMapped {
+	typ := AtsDocumentMappedTypeArrayOfAtsDocument5
+
+	return AtsDocumentMapped{
+		ArrayOfAtsDocument5: arrayOfAtsDocument5,
+		Type:                typ,
+	}
+}
+
+func (u *AtsDocumentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsDocumentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsDocumentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsDocumentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsDocumentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsDocumentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsDocument5 []AtsDocument5 = []AtsDocument5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsDocument5, "", true, nil); err == nil {
+		u.ArrayOfAtsDocument5 = arrayOfAtsDocument5
+		u.Type = AtsDocumentMappedTypeArrayOfAtsDocument5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsDocumentMapped", string(data))
+}
+
+func (u AtsDocumentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsDocument5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsDocument5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsDocumentMapped: all fields are null")
+}
 
 // AtsDocumentType - The kind of document
 type AtsDocumentType string
@@ -57,11 +327,13 @@ type AtsDocument struct {
 	// This link expires after 1 hour.
 	DocumentURL *string `json:"document_url,omitempty"`
 	// The document's file name, including its extension (e.g. resume.pdf)
-	Filename *string        `json:"filename,omitempty"`
-	ID       *string        `json:"id,omitempty"`
-	JobID    *string        `json:"job_id,omitempty"`
-	Metadata []AtsMetadata  `json:"metadata,omitempty"`
-	Raw      map[string]any `json:"raw,omitempty"`
+	Filename *string `json:"filename,omitempty"`
+	ID       *string `json:"id,omitempty"`
+	JobID    *string `json:"job_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AtsDocumentMapped `json:"mapped,omitempty"`
+	Metadata []AtsMetadata      `json:"metadata,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
 	// The kind of document
 	Type *AtsDocumentType `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -135,6 +407,13 @@ func (a *AtsDocument) GetJobID() *string {
 		return nil
 	}
 	return a.JobID
+}
+
+func (a *AtsDocument) GetMapped() *AtsDocumentMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsDocument) GetMetadata() []AtsMetadata {

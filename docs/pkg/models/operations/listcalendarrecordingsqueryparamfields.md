@@ -26,3 +26,4 @@ value := operations.ListCalendarRecordingsQueryParamFieldsID
 | `ListCalendarRecordingsQueryParamFieldsMedia`     | media                                             |
 | `ListCalendarRecordingsQueryParamFieldsMetadata`  | metadata                                          |
 | `ListCalendarRecordingsQueryParamFieldsRaw`       | raw                                               |
+| `ListCalendarRecordingsQueryParamFieldsMapped`    | mapped                                            |

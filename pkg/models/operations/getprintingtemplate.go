@@ -23,6 +23,7 @@ const (
 	GetPrintingTemplateQueryParamFieldsPlacements         GetPrintingTemplateQueryParamFields = "placements"
 	GetPrintingTemplateQueryParamFieldsMetadata           GetPrintingTemplateQueryParamFields = "metadata"
 	GetPrintingTemplateQueryParamFieldsRaw                GetPrintingTemplateQueryParamFields = "raw"
+	GetPrintingTemplateQueryParamFieldsMapped             GetPrintingTemplateQueryParamFields = "mapped"
 )
 
 func (e GetPrintingTemplateQueryParamFields) ToPointer() *GetPrintingTemplateQueryParamFields {
@@ -43,6 +44,7 @@ func GetPrintingTemplateQueryParamFieldsValues() []GetPrintingTemplateQueryParam
 		GetPrintingTemplateQueryParamFieldsPlacements,
 		GetPrintingTemplateQueryParamFieldsMetadata,
 		GetPrintingTemplateQueryParamFieldsRaw,
+		GetPrintingTemplateQueryParamFieldsMapped,
 	}
 }
 func (e *GetPrintingTemplateQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *GetPrintingTemplateQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPrintingTemplateQueryParamFields(v)
 		return nil
 	default:

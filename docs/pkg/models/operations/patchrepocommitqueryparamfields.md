@@ -28,3 +28,4 @@ value := operations.PatchRepoCommitQueryParamFieldsID
 | `PatchRepoCommitQueryParamFieldsLinesChanged`   | lines_changed                                   |
 | `PatchRepoCommitQueryParamFieldsMetadata`       | metadata                                        |
 | `PatchRepoCommitQueryParamFieldsRaw`            | raw                                             |
+| `PatchRepoCommitQueryParamFieldsMapped`         | mapped                                          |

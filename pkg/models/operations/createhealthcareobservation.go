@@ -33,6 +33,7 @@ const (
 	CreateHealthcareObservationQueryParamFieldsNotes          CreateHealthcareObservationQueryParamFields = "notes"
 	CreateHealthcareObservationQueryParamFieldsMetadata       CreateHealthcareObservationQueryParamFields = "metadata"
 	CreateHealthcareObservationQueryParamFieldsRaw            CreateHealthcareObservationQueryParamFields = "raw"
+	CreateHealthcareObservationQueryParamFieldsMapped         CreateHealthcareObservationQueryParamFields = "mapped"
 )
 
 func (e CreateHealthcareObservationQueryParamFields) ToPointer() *CreateHealthcareObservationQueryParamFields {
@@ -63,6 +64,7 @@ func CreateHealthcareObservationQueryParamFieldsValues() []CreateHealthcareObser
 		CreateHealthcareObservationQueryParamFieldsNotes,
 		CreateHealthcareObservationQueryParamFieldsMetadata,
 		CreateHealthcareObservationQueryParamFieldsRaw,
+		CreateHealthcareObservationQueryParamFieldsMapped,
 	}
 }
 func (e *CreateHealthcareObservationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -112,6 +114,8 @@ func (e *CreateHealthcareObservationQueryParamFields) UnmarshalJSON(data []byte)
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateHealthcareObservationQueryParamFields(v)
 		return nil
 	default:

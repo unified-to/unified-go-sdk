@@ -27,3 +27,4 @@ value := operations.ListTaskProjectsQueryParamFieldsID
 | `ListTaskProjectsQueryParamFieldsHasChildren` | has_children                                  |
 | `ListTaskProjectsQueryParamFieldsMetadata`    | metadata                                      |
 | `ListTaskProjectsQueryParamFieldsRaw`         | raw                                           |
+| `ListTaskProjectsQueryParamFieldsMapped`      | mapped                                        |

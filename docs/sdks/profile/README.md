@@ -46,7 +46,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpProfile != nil {
-        // handle response
+        switch res.CdpProfile.Mapped.Type {
+            case shared.CdpProfileMappedTypeMapOfAny:
+                // res.CdpProfile.Mapped.MapOfAny is populated
+            case shared.CdpProfileMappedTypeStr:
+                // res.CdpProfile.Mapped.Str is populated
+            case shared.CdpProfileMappedTypeNumber:
+                // res.CdpProfile.Mapped.Number is populated
+            case shared.CdpProfileMappedTypeBoolean:
+                // res.CdpProfile.Mapped.Boolean is populated
+            case shared.CdpProfileMappedTypeArrayOfCdpProfile5:
+                // res.CdpProfile.Mapped.ArrayOfCdpProfile5 is populated
+        }
+
     }
 }
 ```
@@ -84,6 +96,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -101,7 +114,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpProfile != nil {
-        // handle response
+        switch res.CdpProfile.Mapped.Type {
+            case shared.CdpProfileMappedTypeMapOfAny:
+                // res.CdpProfile.Mapped.MapOfAny is populated
+            case shared.CdpProfileMappedTypeStr:
+                // res.CdpProfile.Mapped.Str is populated
+            case shared.CdpProfileMappedTypeNumber:
+                // res.CdpProfile.Mapped.Number is populated
+            case shared.CdpProfileMappedTypeBoolean:
+                // res.CdpProfile.Mapped.Boolean is populated
+            case shared.CdpProfileMappedTypeArrayOfCdpProfile5:
+                // res.CdpProfile.Mapped.ArrayOfCdpProfile5 is populated
+        }
+
     }
 }
 ```
@@ -139,6 +164,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -156,7 +182,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialProfile != nil {
-        // handle response
+        switch res.SocialProfile.Mapped.Type {
+            case shared.SocialProfileMappedTypeMapOfAny:
+                // res.SocialProfile.Mapped.MapOfAny is populated
+            case shared.SocialProfileMappedTypeStr:
+                // res.SocialProfile.Mapped.Str is populated
+            case shared.SocialProfileMappedTypeNumber:
+                // res.SocialProfile.Mapped.Number is populated
+            case shared.SocialProfileMappedTypeBoolean:
+                // res.SocialProfile.Mapped.Boolean is populated
+            case shared.SocialProfileMappedTypeArrayOfSocialProfile5:
+                // res.SocialProfile.Mapped.ArrayOfSocialProfile5 is populated
+        }
+
     }
 }
 ```
@@ -321,7 +359,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpProfile != nil {
-        // handle response
+        switch res.CdpProfile.Mapped.Type {
+            case shared.CdpProfileMappedTypeMapOfAny:
+                // res.CdpProfile.Mapped.MapOfAny is populated
+            case shared.CdpProfileMappedTypeStr:
+                // res.CdpProfile.Mapped.Str is populated
+            case shared.CdpProfileMappedTypeNumber:
+                // res.CdpProfile.Mapped.Number is populated
+            case shared.CdpProfileMappedTypeBoolean:
+                // res.CdpProfile.Mapped.Boolean is populated
+            case shared.CdpProfileMappedTypeArrayOfCdpProfile5:
+                // res.CdpProfile.Mapped.ArrayOfCdpProfile5 is populated
+        }
+
     }
 }
 ```
@@ -433,7 +483,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpProfile != nil {
-        // handle response
+        switch res.CdpProfile.Mapped.Type {
+            case shared.CdpProfileMappedTypeMapOfAny:
+                // res.CdpProfile.Mapped.MapOfAny is populated
+            case shared.CdpProfileMappedTypeStr:
+                // res.CdpProfile.Mapped.Str is populated
+            case shared.CdpProfileMappedTypeNumber:
+                // res.CdpProfile.Mapped.Number is populated
+            case shared.CdpProfileMappedTypeBoolean:
+                // res.CdpProfile.Mapped.Boolean is populated
+            case shared.CdpProfileMappedTypeArrayOfCdpProfile5:
+                // res.CdpProfile.Mapped.ArrayOfCdpProfile5 is populated
+        }
+
     }
 }
 ```

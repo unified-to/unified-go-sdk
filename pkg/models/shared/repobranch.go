@@ -3,17 +3,289 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type RepoBranch1 struct {
+}
+
+func (r RepoBranch1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *RepoBranch1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-repobranch1
+// #endregion class-body-repobranch1
+
+type RepoBranch5Type string
+
+const (
+	RepoBranch5TypeRepoBranch1 RepoBranch5Type = "RepoBranch_1"
+	RepoBranch5TypeStr         RepoBranch5Type = "str"
+	RepoBranch5TypeNumber      RepoBranch5Type = "number"
+	RepoBranch5TypeBoolean     RepoBranch5Type = "boolean"
+)
+
+type RepoBranch5 struct {
+	RepoBranch1 *RepoBranch1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type RepoBranch5Type
+}
+
+func CreateRepoBranch5RepoBranch1(repoBranch1 RepoBranch1) RepoBranch5 {
+	typ := RepoBranch5TypeRepoBranch1
+
+	return RepoBranch5{
+		RepoBranch1: &repoBranch1,
+		Type:        typ,
+	}
+}
+
+func CreateRepoBranch5Str(str string) RepoBranch5 {
+	typ := RepoBranch5TypeStr
+
+	return RepoBranch5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoBranch5Number(number float64) RepoBranch5 {
+	typ := RepoBranch5TypeNumber
+
+	return RepoBranch5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoBranch5Boolean(boolean bool) RepoBranch5 {
+	typ := RepoBranch5TypeBoolean
+
+	return RepoBranch5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *RepoBranch5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoBranch5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var repoBranch1 RepoBranch1 = RepoBranch1{}
+	if err := utils.UnmarshalJSON(data, &repoBranch1, "", true, nil); err == nil {
+		u.RepoBranch1 = &repoBranch1
+		u.Type = RepoBranch5TypeRepoBranch1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoBranch5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoBranch5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoBranch5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoBranch5", string(data))
+}
+
+func (u RepoBranch5) MarshalJSON() ([]byte, error) {
+	if u.RepoBranch1 != nil {
+		return utils.MarshalJSON(u.RepoBranch1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoBranch5: all fields are null")
+}
+
+type RepoBranchMappedType string
+
+const (
+	RepoBranchMappedTypeMapOfAny           RepoBranchMappedType = "mapOfAny"
+	RepoBranchMappedTypeStr                RepoBranchMappedType = "str"
+	RepoBranchMappedTypeNumber             RepoBranchMappedType = "number"
+	RepoBranchMappedTypeBoolean            RepoBranchMappedType = "boolean"
+	RepoBranchMappedTypeArrayOfRepoBranch5 RepoBranchMappedType = "arrayOfRepoBranch5"
+)
+
+// RepoBranchMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type RepoBranchMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfRepoBranch5 []RepoBranch5  `queryParam:"inline" union:"member"`
+
+	Type RepoBranchMappedType
+}
+
+func CreateRepoBranchMappedMapOfAny(mapOfAny map[string]any) RepoBranchMapped {
+	typ := RepoBranchMappedTypeMapOfAny
+
+	return RepoBranchMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateRepoBranchMappedStr(str string) RepoBranchMapped {
+	typ := RepoBranchMappedTypeStr
+
+	return RepoBranchMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoBranchMappedNumber(number float64) RepoBranchMapped {
+	typ := RepoBranchMappedTypeNumber
+
+	return RepoBranchMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoBranchMappedBoolean(boolean bool) RepoBranchMapped {
+	typ := RepoBranchMappedTypeBoolean
+
+	return RepoBranchMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateRepoBranchMappedArrayOfRepoBranch5(arrayOfRepoBranch5 []RepoBranch5) RepoBranchMapped {
+	typ := RepoBranchMappedTypeArrayOfRepoBranch5
+
+	return RepoBranchMapped{
+		ArrayOfRepoBranch5: arrayOfRepoBranch5,
+		Type:               typ,
+	}
+}
+
+func (u *RepoBranchMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoBranchMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = RepoBranchMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoBranchMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoBranchMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoBranchMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfRepoBranch5 []RepoBranch5 = []RepoBranch5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfRepoBranch5, "", true, nil); err == nil {
+		u.ArrayOfRepoBranch5 = arrayOfRepoBranch5
+		u.Type = RepoBranchMappedTypeArrayOfRepoBranch5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoBranchMapped", string(data))
+}
+
+func (u RepoBranchMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfRepoBranch5 != nil {
+		return utils.MarshalJSON(u.ArrayOfRepoBranch5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoBranchMapped: all fields are null")
+}
+
 type RepoBranch struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time     `json:"created_at,omitempty"`
-	ID        *string        `json:"id,omitempty"`
-	Metadata  []RepoMetadata `json:"metadata,omitempty"`
-	Name      string         `json:"name"`
-	Raw       map[string]any `json:"raw,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *RepoBranchMapped `json:"mapped,omitempty"`
+	Metadata []RepoMetadata    `json:"metadata,omitempty"`
+	Name     string            `json:"name"`
+	Raw      map[string]any    `json:"raw,omitempty"`
 	// (reference to RepoRepository)
 	RepoID string `json:"repo_id"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -43,6 +315,13 @@ func (r *RepoBranch) GetID() *string {
 		return nil
 	}
 	return r.ID
+}
+
+func (r *RepoBranch) GetMapped() *RepoBranchMapped {
+	if r == nil {
+		return nil
+	}
+	return r.Mapped
 }
 
 func (r *RepoBranch) GetMetadata() []RepoMetadata {

@@ -36,3 +36,4 @@ value := operations.PatchPropertyProspectQueryParamFieldsID
 | `PatchPropertyProspectQueryParamFieldsNotes`           | notes                                                  |
 | `PatchPropertyProspectQueryParamFieldsMetadata`        | metadata                                               |
 | `PatchPropertyProspectQueryParamFieldsRaw`             | raw                                                    |
+| `PatchPropertyProspectQueryParamFieldsMapped`          | mapped                                                 |

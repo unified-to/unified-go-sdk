@@ -32,6 +32,7 @@ const (
 	UpdateCdpProfileQueryParamFieldsConsent     UpdateCdpProfileQueryParamFields = "consent"
 	UpdateCdpProfileQueryParamFieldsSourceID    UpdateCdpProfileQueryParamFields = "source_id"
 	UpdateCdpProfileQueryParamFieldsRaw         UpdateCdpProfileQueryParamFields = "raw"
+	UpdateCdpProfileQueryParamFieldsMapped      UpdateCdpProfileQueryParamFields = "mapped"
 )
 
 func (e UpdateCdpProfileQueryParamFields) ToPointer() *UpdateCdpProfileQueryParamFields {
@@ -61,6 +62,7 @@ func UpdateCdpProfileQueryParamFieldsValues() []UpdateCdpProfileQueryParamFields
 		UpdateCdpProfileQueryParamFieldsConsent,
 		UpdateCdpProfileQueryParamFieldsSourceID,
 		UpdateCdpProfileQueryParamFieldsRaw,
+		UpdateCdpProfileQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateCdpProfileQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *UpdateCdpProfileQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "source_id":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateCdpProfileQueryParamFields(v)
 		return nil
 	default:

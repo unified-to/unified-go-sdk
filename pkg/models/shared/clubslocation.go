@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ClubsLocation1 struct {
+}
+
+func (c ClubsLocation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ClubsLocation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-clubslocation1
+// #endregion class-body-clubslocation1
+
+type ClubsLocation5Type string
+
+const (
+	ClubsLocation5TypeClubsLocation1 ClubsLocation5Type = "ClubsLocation_1"
+	ClubsLocation5TypeStr            ClubsLocation5Type = "str"
+	ClubsLocation5TypeNumber         ClubsLocation5Type = "number"
+	ClubsLocation5TypeBoolean        ClubsLocation5Type = "boolean"
+)
+
+type ClubsLocation5 struct {
+	ClubsLocation1 *ClubsLocation1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type ClubsLocation5Type
+}
+
+func CreateClubsLocation5ClubsLocation1(clubsLocation1 ClubsLocation1) ClubsLocation5 {
+	typ := ClubsLocation5TypeClubsLocation1
+
+	return ClubsLocation5{
+		ClubsLocation1: &clubsLocation1,
+		Type:           typ,
+	}
+}
+
+func CreateClubsLocation5Str(str string) ClubsLocation5 {
+	typ := ClubsLocation5TypeStr
+
+	return ClubsLocation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsLocation5Number(number float64) ClubsLocation5 {
+	typ := ClubsLocation5TypeNumber
+
+	return ClubsLocation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsLocation5Boolean(boolean bool) ClubsLocation5 {
+	typ := ClubsLocation5TypeBoolean
+
+	return ClubsLocation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ClubsLocation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsLocation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var clubsLocation1 ClubsLocation1 = ClubsLocation1{}
+	if err := utils.UnmarshalJSON(data, &clubsLocation1, "", true, nil); err == nil {
+		u.ClubsLocation1 = &clubsLocation1
+		u.Type = ClubsLocation5TypeClubsLocation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsLocation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsLocation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsLocation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsLocation5", string(data))
+}
+
+func (u ClubsLocation5) MarshalJSON() ([]byte, error) {
+	if u.ClubsLocation1 != nil {
+		return utils.MarshalJSON(u.ClubsLocation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsLocation5: all fields are null")
+}
+
+type ClubsLocationMappedType string
+
+const (
+	ClubsLocationMappedTypeMapOfAny              ClubsLocationMappedType = "mapOfAny"
+	ClubsLocationMappedTypeStr                   ClubsLocationMappedType = "str"
+	ClubsLocationMappedTypeNumber                ClubsLocationMappedType = "number"
+	ClubsLocationMappedTypeBoolean               ClubsLocationMappedType = "boolean"
+	ClubsLocationMappedTypeArrayOfClubsLocation5 ClubsLocationMappedType = "arrayOfClubsLocation5"
+)
+
+// ClubsLocationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ClubsLocationMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfClubsLocation5 []ClubsLocation5 `queryParam:"inline" union:"member"`
+
+	Type ClubsLocationMappedType
+}
+
+func CreateClubsLocationMappedMapOfAny(mapOfAny map[string]any) ClubsLocationMapped {
+	typ := ClubsLocationMappedTypeMapOfAny
+
+	return ClubsLocationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateClubsLocationMappedStr(str string) ClubsLocationMapped {
+	typ := ClubsLocationMappedTypeStr
+
+	return ClubsLocationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsLocationMappedNumber(number float64) ClubsLocationMapped {
+	typ := ClubsLocationMappedTypeNumber
+
+	return ClubsLocationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsLocationMappedBoolean(boolean bool) ClubsLocationMapped {
+	typ := ClubsLocationMappedTypeBoolean
+
+	return ClubsLocationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateClubsLocationMappedArrayOfClubsLocation5(arrayOfClubsLocation5 []ClubsLocation5) ClubsLocationMapped {
+	typ := ClubsLocationMappedTypeArrayOfClubsLocation5
+
+	return ClubsLocationMapped{
+		ArrayOfClubsLocation5: arrayOfClubsLocation5,
+		Type:                  typ,
+	}
+}
+
+func (u *ClubsLocationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsLocationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ClubsLocationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsLocationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsLocationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsLocationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfClubsLocation5 []ClubsLocation5 = []ClubsLocation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfClubsLocation5, "", true, nil); err == nil {
+		u.ArrayOfClubsLocation5 = arrayOfClubsLocation5
+		u.Type = ClubsLocationMappedTypeArrayOfClubsLocation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsLocationMapped", string(data))
+}
+
+func (u ClubsLocationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfClubsLocation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfClubsLocation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsLocationMapped: all fields are null")
+}
 
 // ClubsLocation - formatted address string + lat/long) and PlayHQ venues (structured address parts).
 type ClubsLocation struct {
@@ -19,8 +289,10 @@ type ClubsLocation struct {
 	// The latitude
 	Latitude *float64 `json:"latitude,omitempty"`
 	// The longitude
-	Longitude *float64        `json:"longitude,omitempty"`
-	Metadata  []ClubsMetadata `json:"metadata,omitempty"`
+	Longitude *float64 `json:"longitude,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ClubsLocationMapped `json:"mapped,omitempty"`
+	Metadata []ClubsMetadata      `json:"metadata,omitempty"`
 	// The location name
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this location
@@ -84,6 +356,13 @@ func (c *ClubsLocation) GetLongitude() *float64 {
 		return nil
 	}
 	return c.Longitude
+}
+
+func (c *ClubsLocation) GetMapped() *ClubsLocationMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ClubsLocation) GetMetadata() []ClubsMetadata {

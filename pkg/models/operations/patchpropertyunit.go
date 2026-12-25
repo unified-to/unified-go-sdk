@@ -34,6 +34,7 @@ const (
 	PatchPropertyUnitQueryParamFieldsImageUrls        PatchPropertyUnitQueryParamFields = "image_urls"
 	PatchPropertyUnitQueryParamFieldsMetadata         PatchPropertyUnitQueryParamFields = "metadata"
 	PatchPropertyUnitQueryParamFieldsRaw              PatchPropertyUnitQueryParamFields = "raw"
+	PatchPropertyUnitQueryParamFieldsMapped           PatchPropertyUnitQueryParamFields = "mapped"
 )
 
 func (e PatchPropertyUnitQueryParamFields) ToPointer() *PatchPropertyUnitQueryParamFields {
@@ -65,6 +66,7 @@ func PatchPropertyUnitQueryParamFieldsValues() []PatchPropertyUnitQueryParamFiel
 		PatchPropertyUnitQueryParamFieldsImageUrls,
 		PatchPropertyUnitQueryParamFieldsMetadata,
 		PatchPropertyUnitQueryParamFieldsRaw,
+		PatchPropertyUnitQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPropertyUnitQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *PatchPropertyUnitQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPropertyUnitQueryParamFields(v)
 		return nil
 	default:

@@ -26,3 +26,4 @@ value := operations.UpdateKmsSpaceQueryParamFieldsID
 | `UpdateKmsSpaceQueryParamFieldsParentPageID` | parent_page_id                               |
 | `UpdateKmsSpaceQueryParamFieldsMetadata`     | metadata                                     |
 | `UpdateKmsSpaceQueryParamFieldsRaw`          | raw                                          |
+| `UpdateKmsSpaceQueryParamFieldsMapped`       | mapped                                       |

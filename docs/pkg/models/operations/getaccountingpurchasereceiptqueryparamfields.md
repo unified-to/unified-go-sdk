@@ -21,6 +21,7 @@ value := operations.GetAccountingPurchasereceiptQueryParamFieldsID
 | `GetAccountingPurchasereceiptQueryParamFieldsOrganizationID`  | organization_id                                               |
 | `GetAccountingPurchasereceiptQueryParamFieldsMetadata`        | metadata                                                      |
 | `GetAccountingPurchasereceiptQueryParamFieldsRaw`             | raw                                                           |
+| `GetAccountingPurchasereceiptQueryParamFieldsMapped`          | mapped                                                        |
 | `GetAccountingPurchasereceiptQueryParamFieldsReceiptNumber`   | receipt_number                                                |
 | `GetAccountingPurchasereceiptQueryParamFieldsContactID`       | contact_id                                                    |
 | `GetAccountingPurchasereceiptQueryParamFieldsPurchaseorderID` | purchaseorder_id                                              |

@@ -39,7 +39,7 @@ func main() {
 
     res, err := s.Timeshift.CreateHrisTimeshift(ctx, operations.CreateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-13T17:43:14.430Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-14T03:18:29.541Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -51,13 +51,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-29T10:47:12.908Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-30T09:34:55.392Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("278462c6-2324-4f54-ae72-61ec7fdd1272"),
+            ID: unifiedgosdk.Pointer("518fd268-a4f0-4fd9-9927-3d9c937bdc80"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-17T07:29:00.043Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-19T10:26:16.341Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-17T20:10:26.554Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-19T16:44:21.420Z"),
         },
         ConnectionID: "<id>",
     })
@@ -65,7 +65,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeshift != nil {
-        // handle response
+        switch res.HrisTimeshift.Mapped.Type {
+            case shared.HrisTimeshiftMappedTypeMapOfAny:
+                // res.HrisTimeshift.Mapped.MapOfAny is populated
+            case shared.HrisTimeshiftMappedTypeStr:
+                // res.HrisTimeshift.Mapped.Str is populated
+            case shared.HrisTimeshiftMappedTypeNumber:
+                // res.HrisTimeshift.Mapped.Number is populated
+            case shared.HrisTimeshiftMappedTypeBoolean:
+                // res.HrisTimeshift.Mapped.Boolean is populated
+            case shared.HrisTimeshiftMappedTypeArrayOfHrisTimeshift5:
+                // res.HrisTimeshift.Mapped.ArrayOfHrisTimeshift5 is populated
+        }
+
     }
 }
 ```
@@ -103,6 +115,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -120,7 +133,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeshift != nil {
-        // handle response
+        switch res.HrisTimeshift.Mapped.Type {
+            case shared.HrisTimeshiftMappedTypeMapOfAny:
+                // res.HrisTimeshift.Mapped.MapOfAny is populated
+            case shared.HrisTimeshiftMappedTypeStr:
+                // res.HrisTimeshift.Mapped.Str is populated
+            case shared.HrisTimeshiftMappedTypeNumber:
+                // res.HrisTimeshift.Mapped.Number is populated
+            case shared.HrisTimeshiftMappedTypeBoolean:
+                // res.HrisTimeshift.Mapped.Boolean is populated
+            case shared.HrisTimeshiftMappedTypeArrayOfHrisTimeshift5:
+                // res.HrisTimeshift.Mapped.ArrayOfHrisTimeshift5 is populated
+        }
+
     }
 }
 ```
@@ -225,7 +250,7 @@ func main() {
 
     res, err := s.Timeshift.PatchHrisTimeshift(ctx, operations.PatchHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-13T17:43:14.431Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-14T03:18:29.546Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -237,13 +262,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-29T10:47:12.912Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-30T09:34:55.402Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("d4ceb361-ed01-4701-b0a4-4ca68e80a121"),
+            ID: unifiedgosdk.Pointer("f4ef7462-9794-4bcd-9a6b-03272af19c9a"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-17T07:29:00.045Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-19T10:26:16.342Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-17T20:10:26.560Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-19T16:44:21.423Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -252,7 +277,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeshift != nil {
-        // handle response
+        switch res.HrisTimeshift.Mapped.Type {
+            case shared.HrisTimeshiftMappedTypeMapOfAny:
+                // res.HrisTimeshift.Mapped.MapOfAny is populated
+            case shared.HrisTimeshiftMappedTypeStr:
+                // res.HrisTimeshift.Mapped.Str is populated
+            case shared.HrisTimeshiftMappedTypeNumber:
+                // res.HrisTimeshift.Mapped.Number is populated
+            case shared.HrisTimeshiftMappedTypeBoolean:
+                // res.HrisTimeshift.Mapped.Boolean is populated
+            case shared.HrisTimeshiftMappedTypeArrayOfHrisTimeshift5:
+                // res.HrisTimeshift.Mapped.ArrayOfHrisTimeshift5 is populated
+        }
+
     }
 }
 ```
@@ -358,7 +395,7 @@ func main() {
 
     res, err := s.Timeshift.UpdateHrisTimeshift(ctx, operations.UpdateHrisTimeshiftRequest{
         HrisTimeshift: shared.HrisTimeshift{
-            ApprovedAt: types.MustNewTimeFromString("2022-08-13T17:43:14.431Z"),
+            ApprovedAt: types.MustNewTimeFromString("2022-08-14T03:18:29.546Z"),
             Compensation: []shared.HrisCompensation{
                 shared.HrisCompensation{
                     Amount: unifiedgosdk.Pointer[float64](76761.0),
@@ -370,13 +407,13 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2019-07-01T23:53:15.738Z"),
             EmployeeUserID: "<id>",
-            EndAt: types.MustNewTimeFromString("2026-11-29T10:47:12.912Z"),
+            EndAt: types.MustNewTimeFromString("2026-11-30T09:34:55.402Z"),
             Hours: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("d4ceb361-ed01-4701-b0a4-4ca68e80a121"),
+            ID: unifiedgosdk.Pointer("f4ef7462-9794-4bcd-9a6b-03272af19c9a"),
             IsApproved: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
-            StartAt: types.MustNewTimeFromString("2023-08-17T07:29:00.045Z"),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-19T10:26:16.342Z"),
+            StartAt: types.MustNewTimeFromString("2023-08-17T20:10:26.560Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-19T16:44:21.423Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -385,7 +422,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTimeshift != nil {
-        // handle response
+        switch res.HrisTimeshift.Mapped.Type {
+            case shared.HrisTimeshiftMappedTypeMapOfAny:
+                // res.HrisTimeshift.Mapped.MapOfAny is populated
+            case shared.HrisTimeshiftMappedTypeStr:
+                // res.HrisTimeshift.Mapped.Str is populated
+            case shared.HrisTimeshiftMappedTypeNumber:
+                // res.HrisTimeshift.Mapped.Number is populated
+            case shared.HrisTimeshiftMappedTypeBoolean:
+                // res.HrisTimeshift.Mapped.Boolean is populated
+            case shared.HrisTimeshiftMappedTypeArrayOfHrisTimeshift5:
+                // res.HrisTimeshift.Mapped.ArrayOfHrisTimeshift5 is populated
+        }
+
     }
 }
 ```

@@ -47,6 +47,7 @@ const (
 	PatchAccountingCreditmemoQueryParamFieldsServiceStartAt          PatchAccountingCreditmemoQueryParamFields = "service_start_at"
 	PatchAccountingCreditmemoQueryParamFieldsServiceEndAt            PatchAccountingCreditmemoQueryParamFields = "service_end_at"
 	PatchAccountingCreditmemoQueryParamFieldsRaw                     PatchAccountingCreditmemoQueryParamFields = "raw"
+	PatchAccountingCreditmemoQueryParamFieldsMapped                  PatchAccountingCreditmemoQueryParamFields = "mapped"
 )
 
 func (e PatchAccountingCreditmemoQueryParamFields) ToPointer() *PatchAccountingCreditmemoQueryParamFields {
@@ -91,6 +92,7 @@ func PatchAccountingCreditmemoQueryParamFieldsValues() []PatchAccountingCreditme
 		PatchAccountingCreditmemoQueryParamFieldsServiceStartAt,
 		PatchAccountingCreditmemoQueryParamFieldsServiceEndAt,
 		PatchAccountingCreditmemoQueryParamFieldsRaw,
+		PatchAccountingCreditmemoQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAccountingCreditmemoQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -168,6 +170,8 @@ func (e *PatchAccountingCreditmemoQueryParamFields) UnmarshalJSON(data []byte) e
 	case "service_end_at":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAccountingCreditmemoQueryParamFields(v)
 		return nil
 	default:

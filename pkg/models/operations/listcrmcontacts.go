@@ -31,6 +31,7 @@ const (
 	ListCrmContactsQueryParamFieldsDepartment       ListCrmContactsQueryParamFields = "department"
 	ListCrmContactsQueryParamFieldsImageURL         ListCrmContactsQueryParamFields = "image_url"
 	ListCrmContactsQueryParamFieldsRaw              ListCrmContactsQueryParamFields = "raw"
+	ListCrmContactsQueryParamFieldsMapped           ListCrmContactsQueryParamFields = "mapped"
 	ListCrmContactsQueryParamFieldsUnifiedPersonIds ListCrmContactsQueryParamFields = "__unified_person_ids"
 )
 
@@ -60,6 +61,7 @@ func ListCrmContactsQueryParamFieldsValues() []ListCrmContactsQueryParamFields {
 		ListCrmContactsQueryParamFieldsDepartment,
 		ListCrmContactsQueryParamFieldsImageURL,
 		ListCrmContactsQueryParamFieldsRaw,
+		ListCrmContactsQueryParamFieldsMapped,
 		ListCrmContactsQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -106,6 +108,8 @@ func (e *ListCrmContactsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "image_url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = ListCrmContactsQueryParamFields(v)

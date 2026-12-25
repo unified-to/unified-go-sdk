@@ -31,3 +31,4 @@ value := operations.GetHealthcareReportQueryParamFieldsID
 | `GetHealthcareReportQueryParamFieldsIssuedAt`        | issued_at                                            |
 | `GetHealthcareReportQueryParamFieldsMetadata`        | metadata                                             |
 | `GetHealthcareReportQueryParamFieldsRaw`             | raw                                                  |
+| `GetHealthcareReportQueryParamFieldsMapped`          | mapped                                               |

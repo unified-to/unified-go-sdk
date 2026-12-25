@@ -46,7 +46,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("97a5f444-ce62-4983-bb1a-5dbc20873252"),
+            ID: unifiedgosdk.Pointer("47ef5cec-69cf-4ec4-bc8d-2e96ee505064"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -67,7 +67,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T16:47:51.527Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T14:14:13.202Z"),
         },
         ConnectionID: "<id>",
     })
@@ -75,7 +75,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```
@@ -113,6 +125,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -130,7 +143,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```
@@ -242,7 +267,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("fefa0879-4265-4a13-bafb-9aff8b83828c"),
+            ID: unifiedgosdk.Pointer("967ee2e6-2512-44bb-bdb0-29e877271423"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -263,7 +288,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T16:47:51.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T14:14:13.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -272,7 +297,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```
@@ -385,7 +422,7 @@ func main() {
                     Type: shared.TicketingEmailTypeHome.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("fefa0879-4265-4a13-bafb-9aff8b83828c"),
+            ID: unifiedgosdk.Pointer("967ee2e6-2512-44bb-bdb0-29e877271423"),
             Metadata: []shared.TicketingMetadata{},
             Name: unifiedgosdk.Pointer("Veronica Waters"),
             Tags: []string{
@@ -406,7 +443,7 @@ func main() {
                     Type: shared.TicketingTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-02T16:47:51.532Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-03T14:14:13.206Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -415,7 +452,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingCustomer != nil {
-        // handle response
+        switch res.TicketingCustomer.Mapped.Type {
+            case shared.TicketingCustomerMappedTypeMapOfAny:
+                // res.TicketingCustomer.Mapped.MapOfAny is populated
+            case shared.TicketingCustomerMappedTypeStr:
+                // res.TicketingCustomer.Mapped.Str is populated
+            case shared.TicketingCustomerMappedTypeNumber:
+                // res.TicketingCustomer.Mapped.Number is populated
+            case shared.TicketingCustomerMappedTypeBoolean:
+                // res.TicketingCustomer.Mapped.Boolean is populated
+            case shared.TicketingCustomerMappedTypeArrayOfTicketingCustomer5:
+                // res.TicketingCustomer.Mapped.ArrayOfTicketingCustomer5 is populated
+        }
+
     }
 }
 ```

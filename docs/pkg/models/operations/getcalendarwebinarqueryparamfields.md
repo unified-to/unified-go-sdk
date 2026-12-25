@@ -50,3 +50,4 @@ value := operations.GetCalendarWebinarQueryParamFieldsID
 | `GetCalendarWebinarQueryParamFieldsHasRecording`       | has_recording                                          |
 | `GetCalendarWebinarQueryParamFieldsMetadata`           | metadata                                               |
 | `GetCalendarWebinarQueryParamFieldsRaw`                | raw                                                    |
+| `GetCalendarWebinarQueryParamFieldsMapped`             | mapped                                                 |

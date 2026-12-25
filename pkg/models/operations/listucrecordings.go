@@ -29,6 +29,7 @@ const (
 	ListUcRecordingsQueryParamFieldsConversationIdentifier ListUcRecordingsQueryParamFields = "conversation_identifier"
 	ListUcRecordingsQueryParamFieldsMetadata               ListUcRecordingsQueryParamFields = "metadata"
 	ListUcRecordingsQueryParamFieldsRaw                    ListUcRecordingsQueryParamFields = "raw"
+	ListUcRecordingsQueryParamFieldsMapped                 ListUcRecordingsQueryParamFields = "mapped"
 )
 
 func (e ListUcRecordingsQueryParamFields) ToPointer() *ListUcRecordingsQueryParamFields {
@@ -55,6 +56,7 @@ func ListUcRecordingsQueryParamFieldsValues() []ListUcRecordingsQueryParamFields
 		ListUcRecordingsQueryParamFieldsConversationIdentifier,
 		ListUcRecordingsQueryParamFieldsMetadata,
 		ListUcRecordingsQueryParamFieldsRaw,
+		ListUcRecordingsQueryParamFieldsMapped,
 	}
 }
 func (e *ListUcRecordingsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *ListUcRecordingsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListUcRecordingsQueryParamFields(v)
 		return nil
 	default:

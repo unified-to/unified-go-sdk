@@ -26,3 +26,4 @@ value := operations.ListTaskCommentsQueryParamFieldsID
 | `ListTaskCommentsQueryParamFieldsHasChildren` | has_children                                  |
 | `ListTaskCommentsQueryParamFieldsMetadata`    | metadata                                      |
 | `ListTaskCommentsQueryParamFieldsRaw`         | raw                                           |
+| `ListTaskCommentsQueryParamFieldsMapped`      | mapped                                        |

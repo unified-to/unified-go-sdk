@@ -30,3 +30,4 @@ value := operations.CreateUcFaxQueryParamFieldsID
 | `CreateUcFaxQueryParamFieldsErrorMessage`  | error_message                              |
 | `CreateUcFaxQueryParamFieldsMetadata`      | metadata                                   |
 | `CreateUcFaxQueryParamFieldsRaw`           | raw                                        |
+| `CreateUcFaxQueryParamFieldsMapped`        | mapped                                     |

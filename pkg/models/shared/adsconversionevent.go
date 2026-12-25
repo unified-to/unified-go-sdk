@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -162,6 +164,274 @@ func (e *ClickIdentifierType) IsExact() bool {
 	return false
 }
 
+type AdsConversionevent1 struct {
+}
+
+func (a AdsConversionevent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsConversionevent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adsconversionevent1
+// #endregion class-body-adsconversionevent1
+
+type AdsConversionevent5Type string
+
+const (
+	AdsConversionevent5TypeAdsConversionevent1 AdsConversionevent5Type = "AdsConversionevent_1"
+	AdsConversionevent5TypeStr                 AdsConversionevent5Type = "str"
+	AdsConversionevent5TypeNumber              AdsConversionevent5Type = "number"
+	AdsConversionevent5TypeBoolean             AdsConversionevent5Type = "boolean"
+)
+
+type AdsConversionevent5 struct {
+	AdsConversionevent1 *AdsConversionevent1 `queryParam:"inline" union:"member"`
+	Str                 *string              `queryParam:"inline" union:"member"`
+	Number              *float64             `queryParam:"inline" union:"member"`
+	Boolean             *bool                `queryParam:"inline" union:"member"`
+
+	Type AdsConversionevent5Type
+}
+
+func CreateAdsConversionevent5AdsConversionevent1(adsConversionevent1 AdsConversionevent1) AdsConversionevent5 {
+	typ := AdsConversionevent5TypeAdsConversionevent1
+
+	return AdsConversionevent5{
+		AdsConversionevent1: &adsConversionevent1,
+		Type:                typ,
+	}
+}
+
+func CreateAdsConversionevent5Str(str string) AdsConversionevent5 {
+	typ := AdsConversionevent5TypeStr
+
+	return AdsConversionevent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsConversionevent5Number(number float64) AdsConversionevent5 {
+	typ := AdsConversionevent5TypeNumber
+
+	return AdsConversionevent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsConversionevent5Boolean(boolean bool) AdsConversionevent5 {
+	typ := AdsConversionevent5TypeBoolean
+
+	return AdsConversionevent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsConversionevent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsConversionevent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsConversionevent1 AdsConversionevent1 = AdsConversionevent1{}
+	if err := utils.UnmarshalJSON(data, &adsConversionevent1, "", true, nil); err == nil {
+		u.AdsConversionevent1 = &adsConversionevent1
+		u.Type = AdsConversionevent5TypeAdsConversionevent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsConversionevent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsConversionevent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsConversionevent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsConversionevent5", string(data))
+}
+
+func (u AdsConversionevent5) MarshalJSON() ([]byte, error) {
+	if u.AdsConversionevent1 != nil {
+		return utils.MarshalJSON(u.AdsConversionevent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsConversionevent5: all fields are null")
+}
+
+type AdsConversioneventMappedType string
+
+const (
+	AdsConversioneventMappedTypeMapOfAny                   AdsConversioneventMappedType = "mapOfAny"
+	AdsConversioneventMappedTypeStr                        AdsConversioneventMappedType = "str"
+	AdsConversioneventMappedTypeNumber                     AdsConversioneventMappedType = "number"
+	AdsConversioneventMappedTypeBoolean                    AdsConversioneventMappedType = "boolean"
+	AdsConversioneventMappedTypeArrayOfAdsConversionevent5 AdsConversioneventMappedType = "arrayOfAdsConversionevent5"
+)
+
+// AdsConversioneventMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsConversioneventMapped struct {
+	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
+	Str                        *string               `queryParam:"inline" union:"member"`
+	Number                     *float64              `queryParam:"inline" union:"member"`
+	Boolean                    *bool                 `queryParam:"inline" union:"member"`
+	ArrayOfAdsConversionevent5 []AdsConversionevent5 `queryParam:"inline" union:"member"`
+
+	Type AdsConversioneventMappedType
+}
+
+func CreateAdsConversioneventMappedMapOfAny(mapOfAny map[string]any) AdsConversioneventMapped {
+	typ := AdsConversioneventMappedTypeMapOfAny
+
+	return AdsConversioneventMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsConversioneventMappedStr(str string) AdsConversioneventMapped {
+	typ := AdsConversioneventMappedTypeStr
+
+	return AdsConversioneventMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsConversioneventMappedNumber(number float64) AdsConversioneventMapped {
+	typ := AdsConversioneventMappedTypeNumber
+
+	return AdsConversioneventMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsConversioneventMappedBoolean(boolean bool) AdsConversioneventMapped {
+	typ := AdsConversioneventMappedTypeBoolean
+
+	return AdsConversioneventMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsConversioneventMappedArrayOfAdsConversionevent5(arrayOfAdsConversionevent5 []AdsConversionevent5) AdsConversioneventMapped {
+	typ := AdsConversioneventMappedTypeArrayOfAdsConversionevent5
+
+	return AdsConversioneventMapped{
+		ArrayOfAdsConversionevent5: arrayOfAdsConversionevent5,
+		Type:                       typ,
+	}
+}
+
+func (u *AdsConversioneventMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsConversioneventMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsConversioneventMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsConversioneventMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsConversioneventMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsConversioneventMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsConversionevent5 []AdsConversionevent5 = []AdsConversionevent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsConversionevent5, "", true, nil); err == nil {
+		u.ArrayOfAdsConversionevent5 = arrayOfAdsConversionevent5
+		u.Type = AdsConversioneventMappedTypeArrayOfAdsConversionevent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsConversioneventMapped", string(data))
+}
+
+func (u AdsConversioneventMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsConversionevent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsConversionevent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsConversioneventMapped: all fields are null")
+}
+
 // Source - Where the conversion happened (Meta action_source)
 type Source string
 
@@ -280,8 +550,10 @@ type AdsConversionevent struct {
 	// Plain value; integrations normalize and hash it as the platform requires
 	LastName *string `json:"last_name,omitempty"`
 	// Platform lead-form response the conversion came from (LinkedIn leadGenFormResponse, Meta lead_id) (reference to CrmLead)
-	LeadIdentifier *string       `json:"lead_identifier,omitempty"`
-	Metadata       []AdsMetadata `json:"metadata,omitempty"`
+	LeadIdentifier *string `json:"lead_identifier,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AdsConversioneventMapped `json:"mapped,omitempty"`
+	Metadata []AdsMetadata             `json:"metadata,omitempty"`
 	// Platform event name, for custom events or when no category fits (e.g. Meta custom event name); overrides category
 	Name *string `json:"name,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -469,6 +741,13 @@ func (a *AdsConversionevent) GetLeadIdentifier() *string {
 		return nil
 	}
 	return a.LeadIdentifier
+}
+
+func (a *AdsConversionevent) GetMapped() *AdsConversioneventMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsConversionevent) GetMetadata() []AdsMetadata {

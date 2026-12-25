@@ -34,3 +34,4 @@ value := operations.ListAccountingOrganizationsQueryParamFieldsID
 | `ListAccountingOrganizationsQueryParamFieldsMetadata`           | metadata                                                        |
 | `ListAccountingOrganizationsQueryParamFieldsRegistrationNumber` | registration_number                                             |
 | `ListAccountingOrganizationsQueryParamFieldsRaw`                | raw                                                             |
+| `ListAccountingOrganizationsQueryParamFieldsMapped`             | mapped                                                          |

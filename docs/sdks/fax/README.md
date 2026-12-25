@@ -41,14 +41,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-25T13:37:51.431Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             FromTelephone: unifiedgosdk.Pointer("+15108540908"),
-            ID: unifiedgosdk.Pointer("42648748-223c-4fe2-a8e1-4e83b5358e49"),
+            ID: unifiedgosdk.Pointer("4498064b-be1c-4cef-af81-dd99fa218fca"),
             MediaURL: unifiedgosdk.Pointer("https://pitiful-stranger.net/"),
             Metadata: []shared.UcMetadata{},
             Pages: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.UcFaxStatusDelivered.ToPointer(),
             ToTelephone: unifiedgosdk.Pointer("+13999866972"),
             Type: shared.UcFaxTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-21T06:28:10.276Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-21T09:09:28.485Z"),
         },
         ConnectionID: "<id>",
     })
@@ -56,7 +56,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcFax != nil {
-        // handle response
+        switch res.UcFax.Mapped.Type {
+            case shared.UcFaxMappedTypeMapOfAny:
+                // res.UcFax.Mapped.MapOfAny is populated
+            case shared.UcFaxMappedTypeStr:
+                // res.UcFax.Mapped.Str is populated
+            case shared.UcFaxMappedTypeNumber:
+                // res.UcFax.Mapped.Number is populated
+            case shared.UcFaxMappedTypeBoolean:
+                // res.UcFax.Mapped.Boolean is populated
+            case shared.UcFaxMappedTypeArrayOfUcFax5:
+                // res.UcFax.Mapped.ArrayOfUcFax5 is populated
+        }
+
     }
 }
 ```
@@ -94,6 +106,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -111,7 +124,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcFax != nil {
-        // handle response
+        switch res.UcFax.Mapped.Type {
+            case shared.UcFaxMappedTypeMapOfAny:
+                // res.UcFax.Mapped.MapOfAny is populated
+            case shared.UcFaxMappedTypeStr:
+                // res.UcFax.Mapped.Str is populated
+            case shared.UcFaxMappedTypeNumber:
+                // res.UcFax.Mapped.Number is populated
+            case shared.UcFaxMappedTypeBoolean:
+                // res.UcFax.Mapped.Boolean is populated
+            case shared.UcFaxMappedTypeArrayOfUcFax5:
+                // res.UcFax.Mapped.ArrayOfUcFax5 is populated
+        }
+
     }
 }
 ```

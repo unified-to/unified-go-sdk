@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -162,6 +164,274 @@ func (e *GarnishmentType) IsExact() bool {
 	return false
 }
 
+type HrisDeduction1 struct {
+}
+
+func (h HrisDeduction1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisDeduction1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisdeduction1
+// #endregion class-body-hrisdeduction1
+
+type HrisDeduction5Type string
+
+const (
+	HrisDeduction5TypeHrisDeduction1 HrisDeduction5Type = "HrisDeduction_1"
+	HrisDeduction5TypeStr            HrisDeduction5Type = "str"
+	HrisDeduction5TypeNumber         HrisDeduction5Type = "number"
+	HrisDeduction5TypeBoolean        HrisDeduction5Type = "boolean"
+)
+
+type HrisDeduction5 struct {
+	HrisDeduction1 *HrisDeduction1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type HrisDeduction5Type
+}
+
+func CreateHrisDeduction5HrisDeduction1(hrisDeduction1 HrisDeduction1) HrisDeduction5 {
+	typ := HrisDeduction5TypeHrisDeduction1
+
+	return HrisDeduction5{
+		HrisDeduction1: &hrisDeduction1,
+		Type:           typ,
+	}
+}
+
+func CreateHrisDeduction5Str(str string) HrisDeduction5 {
+	typ := HrisDeduction5TypeStr
+
+	return HrisDeduction5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisDeduction5Number(number float64) HrisDeduction5 {
+	typ := HrisDeduction5TypeNumber
+
+	return HrisDeduction5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisDeduction5Boolean(boolean bool) HrisDeduction5 {
+	typ := HrisDeduction5TypeBoolean
+
+	return HrisDeduction5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisDeduction5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisDeduction5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisDeduction1 HrisDeduction1 = HrisDeduction1{}
+	if err := utils.UnmarshalJSON(data, &hrisDeduction1, "", true, nil); err == nil {
+		u.HrisDeduction1 = &hrisDeduction1
+		u.Type = HrisDeduction5TypeHrisDeduction1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisDeduction5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisDeduction5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisDeduction5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisDeduction5", string(data))
+}
+
+func (u HrisDeduction5) MarshalJSON() ([]byte, error) {
+	if u.HrisDeduction1 != nil {
+		return utils.MarshalJSON(u.HrisDeduction1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisDeduction5: all fields are null")
+}
+
+type HrisDeductionMappedType string
+
+const (
+	HrisDeductionMappedTypeMapOfAny              HrisDeductionMappedType = "mapOfAny"
+	HrisDeductionMappedTypeStr                   HrisDeductionMappedType = "str"
+	HrisDeductionMappedTypeNumber                HrisDeductionMappedType = "number"
+	HrisDeductionMappedTypeBoolean               HrisDeductionMappedType = "boolean"
+	HrisDeductionMappedTypeArrayOfHrisDeduction5 HrisDeductionMappedType = "arrayOfHrisDeduction5"
+)
+
+// HrisDeductionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisDeductionMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfHrisDeduction5 []HrisDeduction5 `queryParam:"inline" union:"member"`
+
+	Type HrisDeductionMappedType
+}
+
+func CreateHrisDeductionMappedMapOfAny(mapOfAny map[string]any) HrisDeductionMapped {
+	typ := HrisDeductionMappedTypeMapOfAny
+
+	return HrisDeductionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisDeductionMappedStr(str string) HrisDeductionMapped {
+	typ := HrisDeductionMappedTypeStr
+
+	return HrisDeductionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisDeductionMappedNumber(number float64) HrisDeductionMapped {
+	typ := HrisDeductionMappedTypeNumber
+
+	return HrisDeductionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisDeductionMappedBoolean(boolean bool) HrisDeductionMapped {
+	typ := HrisDeductionMappedTypeBoolean
+
+	return HrisDeductionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisDeductionMappedArrayOfHrisDeduction5(arrayOfHrisDeduction5 []HrisDeduction5) HrisDeductionMapped {
+	typ := HrisDeductionMappedTypeArrayOfHrisDeduction5
+
+	return HrisDeductionMapped{
+		ArrayOfHrisDeduction5: arrayOfHrisDeduction5,
+		Type:                  typ,
+	}
+}
+
+func (u *HrisDeductionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisDeductionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisDeductionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisDeductionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisDeductionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisDeductionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisDeduction5 []HrisDeduction5 = []HrisDeduction5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisDeduction5, "", true, nil); err == nil {
+		u.ArrayOfHrisDeduction5 = arrayOfHrisDeduction5
+		u.Type = HrisDeductionMappedTypeArrayOfHrisDeduction5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisDeductionMapped", string(data))
+}
+
+func (u HrisDeductionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisDeduction5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisDeduction5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisDeductionMapped: all fields are null")
+}
+
 type HrisDeductionType string
 
 const (
@@ -216,6 +486,8 @@ type HrisDeduction struct {
 	IsActive        *bool            `json:"is_active,omitempty"`
 	// the payroll system's identifier for the retirement-plan loan this deduction repays
 	LoanIdentifier *string `json:"loan_identifier,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HrisDeductionMapped `json:"mapped,omitempty"`
 	// annual maximum employee amount (always money)
 	MaxAmount *float64       `json:"max_amount,omitempty"`
 	Metadata  []HrisMetadata `json:"metadata,omitempty"`
@@ -332,6 +604,13 @@ func (h *HrisDeduction) GetLoanIdentifier() *string {
 		return nil
 	}
 	return h.LoanIdentifier
+}
+
+func (h *HrisDeduction) GetMapped() *HrisDeductionMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisDeduction) GetMaxAmount() *float64 {

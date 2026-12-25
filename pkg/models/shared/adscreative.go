@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -93,6 +95,274 @@ func (e *HostingSource) IsExact() bool {
 	return false
 }
 
+type AdsCreative1 struct {
+}
+
+func (a AdsCreative1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsCreative1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adscreative1
+// #endregion class-body-adscreative1
+
+type AdsCreative5Type string
+
+const (
+	AdsCreative5TypeAdsCreative1 AdsCreative5Type = "AdsCreative_1"
+	AdsCreative5TypeStr          AdsCreative5Type = "str"
+	AdsCreative5TypeNumber       AdsCreative5Type = "number"
+	AdsCreative5TypeBoolean      AdsCreative5Type = "boolean"
+)
+
+type AdsCreative5 struct {
+	AdsCreative1 *AdsCreative1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type AdsCreative5Type
+}
+
+func CreateAdsCreative5AdsCreative1(adsCreative1 AdsCreative1) AdsCreative5 {
+	typ := AdsCreative5TypeAdsCreative1
+
+	return AdsCreative5{
+		AdsCreative1: &adsCreative1,
+		Type:         typ,
+	}
+}
+
+func CreateAdsCreative5Str(str string) AdsCreative5 {
+	typ := AdsCreative5TypeStr
+
+	return AdsCreative5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsCreative5Number(number float64) AdsCreative5 {
+	typ := AdsCreative5TypeNumber
+
+	return AdsCreative5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsCreative5Boolean(boolean bool) AdsCreative5 {
+	typ := AdsCreative5TypeBoolean
+
+	return AdsCreative5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsCreative5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsCreative5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsCreative1 AdsCreative1 = AdsCreative1{}
+	if err := utils.UnmarshalJSON(data, &adsCreative1, "", true, nil); err == nil {
+		u.AdsCreative1 = &adsCreative1
+		u.Type = AdsCreative5TypeAdsCreative1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsCreative5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsCreative5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsCreative5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsCreative5", string(data))
+}
+
+func (u AdsCreative5) MarshalJSON() ([]byte, error) {
+	if u.AdsCreative1 != nil {
+		return utils.MarshalJSON(u.AdsCreative1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsCreative5: all fields are null")
+}
+
+type AdsCreativeMappedType string
+
+const (
+	AdsCreativeMappedTypeMapOfAny            AdsCreativeMappedType = "mapOfAny"
+	AdsCreativeMappedTypeStr                 AdsCreativeMappedType = "str"
+	AdsCreativeMappedTypeNumber              AdsCreativeMappedType = "number"
+	AdsCreativeMappedTypeBoolean             AdsCreativeMappedType = "boolean"
+	AdsCreativeMappedTypeArrayOfAdsCreative5 AdsCreativeMappedType = "arrayOfAdsCreative5"
+)
+
+// AdsCreativeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsCreativeMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAdsCreative5 []AdsCreative5 `queryParam:"inline" union:"member"`
+
+	Type AdsCreativeMappedType
+}
+
+func CreateAdsCreativeMappedMapOfAny(mapOfAny map[string]any) AdsCreativeMapped {
+	typ := AdsCreativeMappedTypeMapOfAny
+
+	return AdsCreativeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsCreativeMappedStr(str string) AdsCreativeMapped {
+	typ := AdsCreativeMappedTypeStr
+
+	return AdsCreativeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsCreativeMappedNumber(number float64) AdsCreativeMapped {
+	typ := AdsCreativeMappedTypeNumber
+
+	return AdsCreativeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsCreativeMappedBoolean(boolean bool) AdsCreativeMapped {
+	typ := AdsCreativeMappedTypeBoolean
+
+	return AdsCreativeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsCreativeMappedArrayOfAdsCreative5(arrayOfAdsCreative5 []AdsCreative5) AdsCreativeMapped {
+	typ := AdsCreativeMappedTypeArrayOfAdsCreative5
+
+	return AdsCreativeMapped{
+		ArrayOfAdsCreative5: arrayOfAdsCreative5,
+		Type:                typ,
+	}
+}
+
+func (u *AdsCreativeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsCreativeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsCreativeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsCreativeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsCreativeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsCreativeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsCreative5 []AdsCreative5 = []AdsCreative5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsCreative5, "", true, nil); err == nil {
+		u.ArrayOfAdsCreative5 = arrayOfAdsCreative5
+		u.Type = AdsCreativeMappedTypeArrayOfAdsCreative5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsCreativeMapped", string(data))
+}
+
+func (u AdsCreativeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsCreative5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsCreative5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsCreativeMapped: all fields are null")
+}
+
 type AdsCreativeStatus string
 
 const (
@@ -167,8 +437,10 @@ type AdsCreative struct {
 	ItemID *string  `json:"item_id,omitempty"`
 	Labels []string `json:"labels,omitempty"`
 	// Destination URL for creatives with links
-	LinkURL  *string       `json:"link_url,omitempty"`
-	Metadata []AdsMetadata `json:"metadata,omitempty"`
+	LinkURL *string `json:"link_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AdsCreativeMapped `json:"mapped,omitempty"`
+	Metadata []AdsMetadata      `json:"metadata,omitempty"`
 	// The creative's name
 	Name           *string `json:"name,omitempty"`
 	OrganizationID *string `json:"organization_id,omitempty"`
@@ -352,6 +624,13 @@ func (a *AdsCreative) GetLinkURL() *string {
 		return nil
 	}
 	return a.LinkURL
+}
+
+func (a *AdsCreative) GetMapped() *AdsCreativeMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsCreative) GetMetadata() []AdsMetadata {

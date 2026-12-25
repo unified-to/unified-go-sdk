@@ -22,6 +22,7 @@ const (
 	PatchLmsCollectionQueryParamFieldsParentID    PatchLmsCollectionQueryParamFields = "parent_id"
 	PatchLmsCollectionQueryParamFieldsMetadata    PatchLmsCollectionQueryParamFields = "metadata"
 	PatchLmsCollectionQueryParamFieldsRaw         PatchLmsCollectionQueryParamFields = "raw"
+	PatchLmsCollectionQueryParamFieldsMapped      PatchLmsCollectionQueryParamFields = "mapped"
 )
 
 func (e PatchLmsCollectionQueryParamFields) ToPointer() *PatchLmsCollectionQueryParamFields {
@@ -41,6 +42,7 @@ func PatchLmsCollectionQueryParamFieldsValues() []PatchLmsCollectionQueryParamFi
 		PatchLmsCollectionQueryParamFieldsParentID,
 		PatchLmsCollectionQueryParamFieldsMetadata,
 		PatchLmsCollectionQueryParamFieldsRaw,
+		PatchLmsCollectionQueryParamFieldsMapped,
 	}
 }
 func (e *PatchLmsCollectionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *PatchLmsCollectionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchLmsCollectionQueryParamFields(v)
 		return nil
 	default:

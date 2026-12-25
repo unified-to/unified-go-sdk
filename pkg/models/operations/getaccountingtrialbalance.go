@@ -24,6 +24,7 @@ const (
 	GetAccountingTrialbalanceQueryParamFieldsSubItems          GetAccountingTrialbalanceQueryParamFields = "sub_items"
 	GetAccountingTrialbalanceQueryParamFieldsMetadata          GetAccountingTrialbalanceQueryParamFields = "metadata"
 	GetAccountingTrialbalanceQueryParamFieldsRaw               GetAccountingTrialbalanceQueryParamFields = "raw"
+	GetAccountingTrialbalanceQueryParamFieldsMapped            GetAccountingTrialbalanceQueryParamFields = "mapped"
 )
 
 func (e GetAccountingTrialbalanceQueryParamFields) ToPointer() *GetAccountingTrialbalanceQueryParamFields {
@@ -45,6 +46,7 @@ func GetAccountingTrialbalanceQueryParamFieldsValues() []GetAccountingTrialbalan
 		GetAccountingTrialbalanceQueryParamFieldsSubItems,
 		GetAccountingTrialbalanceQueryParamFieldsMetadata,
 		GetAccountingTrialbalanceQueryParamFieldsRaw,
+		GetAccountingTrialbalanceQueryParamFieldsMapped,
 	}
 }
 func (e *GetAccountingTrialbalanceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *GetAccountingTrialbalanceQueryParamFields) UnmarshalJSON(data []byte) e
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAccountingTrialbalanceQueryParamFields(v)
 		return nil
 	default:

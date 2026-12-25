@@ -25,3 +25,4 @@ value := operations.ListComputeDomainsQueryParamFieldsID
 | `ListComputeDomainsQueryParamFieldsRedirectURL` | redirect_url                                    |
 | `ListComputeDomainsQueryParamFieldsMetadata`    | metadata                                        |
 | `ListComputeDomainsQueryParamFieldsRaw`         | raw                                             |
+| `ListComputeDomainsQueryParamFieldsMapped`      | mapped                                          |

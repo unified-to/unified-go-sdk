@@ -31,3 +31,4 @@ value := operations.CreatePropertyQuoteQueryParamFieldsID
 | `CreatePropertyQuoteQueryParamFieldsLineItems`     | line_items                                         |
 | `CreatePropertyQuoteQueryParamFieldsRateplanID`    | rateplan_id                                        |
 | `CreatePropertyQuoteQueryParamFieldsRaw`           | raw                                                |
+| `CreatePropertyQuoteQueryParamFieldsMapped`        | mapped                                             |

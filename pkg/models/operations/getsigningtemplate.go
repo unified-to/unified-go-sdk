@@ -20,6 +20,7 @@ const (
 	GetSigningTemplateQueryParamFieldsIsActive    GetSigningTemplateQueryParamFields = "is_active"
 	GetSigningTemplateQueryParamFieldsCreatorID   GetSigningTemplateQueryParamFields = "creator_id"
 	GetSigningTemplateQueryParamFieldsRaw         GetSigningTemplateQueryParamFields = "raw"
+	GetSigningTemplateQueryParamFieldsMapped      GetSigningTemplateQueryParamFields = "mapped"
 	GetSigningTemplateQueryParamFieldsMetadata    GetSigningTemplateQueryParamFields = "metadata"
 )
 
@@ -38,6 +39,7 @@ func GetSigningTemplateQueryParamFieldsValues() []GetSigningTemplateQueryParamFi
 		GetSigningTemplateQueryParamFieldsIsActive,
 		GetSigningTemplateQueryParamFieldsCreatorID,
 		GetSigningTemplateQueryParamFieldsRaw,
+		GetSigningTemplateQueryParamFieldsMapped,
 		GetSigningTemplateQueryParamFieldsMetadata,
 	}
 }
@@ -62,6 +64,8 @@ func (e *GetSigningTemplateQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "creator_id":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "metadata":
 		*e = GetSigningTemplateQueryParamFields(v)

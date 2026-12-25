@@ -24,3 +24,4 @@ value := operations.GetCalendarCalendarQueryParamFieldsID
 | `GetCalendarCalendarQueryParamFieldsIsPrimary`   | is_primary                                       |
 | `GetCalendarCalendarQueryParamFieldsMetadata`    | metadata                                         |
 | `GetCalendarCalendarQueryParamFieldsRaw`         | raw                                              |
+| `GetCalendarCalendarQueryParamFieldsMapped`      | mapped                                           |

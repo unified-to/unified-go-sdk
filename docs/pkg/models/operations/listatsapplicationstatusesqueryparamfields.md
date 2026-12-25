@@ -22,3 +22,4 @@ value := operations.ListAtsApplicationstatusesQueryParamFieldsID
 | `ListAtsApplicationstatusesQueryParamFieldsDescription`    | description                                                |
 | `ListAtsApplicationstatusesQueryParamFieldsMetadata`       | metadata                                                   |
 | `ListAtsApplicationstatusesQueryParamFieldsRaw`            | raw                                                        |
+| `ListAtsApplicationstatusesQueryParamFieldsMapped`         | mapped                                                     |

@@ -31,3 +31,4 @@ value := operations.UpdateAffiliateProgramQueryParamFieldsID
 | `UpdateAffiliateProgramQueryParamFieldsMetrics`        | metrics                                                |
 | `UpdateAffiliateProgramQueryParamFieldsMetadata`       | metadata                                               |
 | `UpdateAffiliateProgramQueryParamFieldsRaw`            | raw                                                    |
+| `UpdateAffiliateProgramQueryParamFieldsMapped`         | mapped                                                 |

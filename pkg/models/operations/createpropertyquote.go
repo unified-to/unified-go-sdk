@@ -28,6 +28,7 @@ const (
 	CreatePropertyQuoteQueryParamFieldsLineItems     CreatePropertyQuoteQueryParamFields = "line_items"
 	CreatePropertyQuoteQueryParamFieldsRateplanID    CreatePropertyQuoteQueryParamFields = "rateplan_id"
 	CreatePropertyQuoteQueryParamFieldsRaw           CreatePropertyQuoteQueryParamFields = "raw"
+	CreatePropertyQuoteQueryParamFieldsMapped        CreatePropertyQuoteQueryParamFields = "mapped"
 )
 
 func (e CreatePropertyQuoteQueryParamFields) ToPointer() *CreatePropertyQuoteQueryParamFields {
@@ -53,6 +54,7 @@ func CreatePropertyQuoteQueryParamFieldsValues() []CreatePropertyQuoteQueryParam
 		CreatePropertyQuoteQueryParamFieldsLineItems,
 		CreatePropertyQuoteQueryParamFieldsRateplanID,
 		CreatePropertyQuoteQueryParamFieldsRaw,
+		CreatePropertyQuoteQueryParamFieldsMapped,
 	}
 }
 func (e *CreatePropertyQuoteQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *CreatePropertyQuoteQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "rateplan_id":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreatePropertyQuoteQueryParamFields(v)
 		return nil
 	default:

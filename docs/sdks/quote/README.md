@@ -46,7 +46,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingQuote != nil {
-        // handle response
+        switch res.AccountingQuote.Mapped.Type {
+            case shared.AccountingQuoteMappedTypeMapOfAny:
+                // res.AccountingQuote.Mapped.MapOfAny is populated
+            case shared.AccountingQuoteMappedTypeStr:
+                // res.AccountingQuote.Mapped.Str is populated
+            case shared.AccountingQuoteMappedTypeNumber:
+                // res.AccountingQuote.Mapped.Number is populated
+            case shared.AccountingQuoteMappedTypeBoolean:
+                // res.AccountingQuote.Mapped.Boolean is populated
+            case shared.AccountingQuoteMappedTypeArrayOfAccountingQuote5:
+                // res.AccountingQuote.Mapped.ArrayOfAccountingQuote5 is populated
+        }
+
     }
 }
 ```
@@ -100,7 +112,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-01-02T03:42:06.944Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("cf2389d4-5f9d-4c31-b339-e07edeec40c6"),
+            ID: unifiedgosdk.Pointer("2535e097-5d78-48de-a79e-28dad195556a"),
             Lineitems: []shared.PrintingLineitem{
                 shared.PrintingLineitem{
                     Files: []shared.PrintingLineitemFile{
@@ -176,7 +188,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingQuote != nil {
-        // handle response
+        switch res.PrintingQuote.Mapped.Type {
+            case shared.PrintingQuoteMappedTypeMapOfAny:
+                // res.PrintingQuote.Mapped.MapOfAny is populated
+            case shared.PrintingQuoteMappedTypeStr:
+                // res.PrintingQuote.Mapped.Str is populated
+            case shared.PrintingQuoteMappedTypeNumber:
+                // res.PrintingQuote.Mapped.Number is populated
+            case shared.PrintingQuoteMappedTypeBoolean:
+                // res.PrintingQuote.Mapped.Boolean is populated
+            case shared.PrintingQuoteMappedTypeArrayOfPrintingQuote5:
+                // res.PrintingQuote.Mapped.ArrayOfPrintingQuote5 is populated
+        }
+
     }
 }
 ```
@@ -232,9 +256,9 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-12-18T19:14:11.415Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DepositAmount: unifiedgosdk.Pointer[float64](594.54),
-            EndAt: types.MustNewTimeFromString("2027-01-07"),
+            EndAt: types.MustNewTimeFromString("2027-01-08"),
             Guests: unifiedgosdk.Pointer[float64](2.0),
-            ID: unifiedgosdk.Pointer("945a8d91-7c27-41bf-a141-a9f82ae41742"),
+            ID: unifiedgosdk.Pointer("4b39ee0c-85ab-419e-a2c5-b3188423444b"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1665.0),
@@ -256,7 +280,7 @@ func main() {
                     Type: shared.PropertyLineitemTypeTax.ToPointer(),
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-12-29"),
+            StartAt: types.MustNewTimeFromString("2026-12-30"),
             TotalAmount: unifiedgosdk.Pointer[float64](1981.8),
         },
         ConnectionID: "<id>",
@@ -265,7 +289,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyQuote != nil {
-        // handle response
+        switch res.PropertyQuote.Mapped.Type {
+            case shared.PropertyQuoteMappedTypeMapOfAny:
+                // res.PropertyQuote.Mapped.MapOfAny is populated
+            case shared.PropertyQuoteMappedTypeStr:
+                // res.PropertyQuote.Mapped.Str is populated
+            case shared.PropertyQuoteMappedTypeNumber:
+                // res.PropertyQuote.Mapped.Number is populated
+            case shared.PropertyQuoteMappedTypeBoolean:
+                // res.PropertyQuote.Mapped.Boolean is populated
+            case shared.PropertyQuoteMappedTypeArrayOfPropertyQuote5:
+                // res.PropertyQuote.Mapped.ArrayOfPropertyQuote5 is populated
+        }
+
     }
 }
 ```
@@ -303,6 +339,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -320,7 +357,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingQuote != nil {
-        // handle response
+        switch res.AccountingQuote.Mapped.Type {
+            case shared.AccountingQuoteMappedTypeMapOfAny:
+                // res.AccountingQuote.Mapped.MapOfAny is populated
+            case shared.AccountingQuoteMappedTypeStr:
+                // res.AccountingQuote.Mapped.Str is populated
+            case shared.AccountingQuoteMappedTypeNumber:
+                // res.AccountingQuote.Mapped.Number is populated
+            case shared.AccountingQuoteMappedTypeBoolean:
+                // res.AccountingQuote.Mapped.Boolean is populated
+            case shared.AccountingQuoteMappedTypeArrayOfAccountingQuote5:
+                // res.AccountingQuote.Mapped.ArrayOfAccountingQuote5 is populated
+        }
+
     }
 }
 ```
@@ -431,7 +480,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingQuote != nil {
-        // handle response
+        switch res.AccountingQuote.Mapped.Type {
+            case shared.AccountingQuoteMappedTypeMapOfAny:
+                // res.AccountingQuote.Mapped.MapOfAny is populated
+            case shared.AccountingQuoteMappedTypeStr:
+                // res.AccountingQuote.Mapped.Str is populated
+            case shared.AccountingQuoteMappedTypeNumber:
+                // res.AccountingQuote.Mapped.Number is populated
+            case shared.AccountingQuoteMappedTypeBoolean:
+                // res.AccountingQuote.Mapped.Boolean is populated
+            case shared.AccountingQuoteMappedTypeArrayOfAccountingQuote5:
+                // res.AccountingQuote.Mapped.ArrayOfAccountingQuote5 is populated
+        }
+
     }
 }
 ```
@@ -543,7 +604,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingQuote != nil {
-        // handle response
+        switch res.AccountingQuote.Mapped.Type {
+            case shared.AccountingQuoteMappedTypeMapOfAny:
+                // res.AccountingQuote.Mapped.MapOfAny is populated
+            case shared.AccountingQuoteMappedTypeStr:
+                // res.AccountingQuote.Mapped.Str is populated
+            case shared.AccountingQuoteMappedTypeNumber:
+                // res.AccountingQuote.Mapped.Number is populated
+            case shared.AccountingQuoteMappedTypeBoolean:
+                // res.AccountingQuote.Mapped.Boolean is populated
+            case shared.AccountingQuoteMappedTypeArrayOfAccountingQuote5:
+                // res.AccountingQuote.Mapped.ArrayOfAccountingQuote5 is populated
+        }
+
     }
 }
 ```

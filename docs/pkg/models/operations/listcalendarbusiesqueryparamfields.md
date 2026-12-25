@@ -22,3 +22,4 @@ value := operations.ListCalendarBusiesQueryParamFieldsID
 | `ListCalendarBusiesQueryParamFieldsDescription` | description                                     |
 | `ListCalendarBusiesQueryParamFieldsMetadata`    | metadata                                        |
 | `ListCalendarBusiesQueryParamFieldsRaw`         | raw                                             |
+| `ListCalendarBusiesQueryParamFieldsMapped`      | mapped                                          |

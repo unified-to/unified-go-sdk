@@ -37,7 +37,7 @@ func main() {
     res, err := s.Feedback.CreatePerformanceFeedback(ctx, operations.CreatePerformanceFeedbackRequest{
         PerformanceFeedback: shared.PerformanceFeedback{
             CreatedAt: types.MustNewTimeFromString("2023-04-11T16:21:53.862Z"),
-            ID: unifiedgosdk.Pointer("0fd8c52d-c2ae-4f2d-a331-cf96bc63d2f2"),
+            ID: unifiedgosdk.Pointer("bb28091f-8ebc-497b-8aa9-d99b5df4a597"),
             IsVisible: unifiedgosdk.Pointer(true),
             Message: unifiedgosdk.Pointer("Aestus viscus curo iure cernuus contigo damno decor carpo succedo est tergiversatio."),
             Metadata: []shared.PerformanceMetadata{},
@@ -46,7 +46,7 @@ func main() {
                 "mathematics",
             },
             Type: shared.PerformanceFeedbackTypePraise.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-17T14:47:06.100Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-18T06:25:58.199Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -55,7 +55,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceFeedback != nil {
-        // handle response
+        switch res.PerformanceFeedback.Mapped.Type {
+            case shared.PerformanceFeedbackMappedTypeMapOfAny:
+                // res.PerformanceFeedback.Mapped.MapOfAny is populated
+            case shared.PerformanceFeedbackMappedTypeStr:
+                // res.PerformanceFeedback.Mapped.Str is populated
+            case shared.PerformanceFeedbackMappedTypeNumber:
+                // res.PerformanceFeedback.Mapped.Number is populated
+            case shared.PerformanceFeedbackMappedTypeBoolean:
+                // res.PerformanceFeedback.Mapped.Boolean is populated
+            case shared.PerformanceFeedbackMappedTypeArrayOfPerformanceFeedback5:
+                // res.PerformanceFeedback.Mapped.ArrayOfPerformanceFeedback5 is populated
+        }
+
     }
 }
 ```
@@ -93,6 +105,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -110,7 +123,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceFeedback != nil {
-        // handle response
+        switch res.PerformanceFeedback.Mapped.Type {
+            case shared.PerformanceFeedbackMappedTypeMapOfAny:
+                // res.PerformanceFeedback.Mapped.MapOfAny is populated
+            case shared.PerformanceFeedbackMappedTypeStr:
+                // res.PerformanceFeedback.Mapped.Str is populated
+            case shared.PerformanceFeedbackMappedTypeNumber:
+                // res.PerformanceFeedback.Mapped.Number is populated
+            case shared.PerformanceFeedbackMappedTypeBoolean:
+                // res.PerformanceFeedback.Mapped.Boolean is populated
+            case shared.PerformanceFeedbackMappedTypeArrayOfPerformanceFeedback5:
+                // res.PerformanceFeedback.Mapped.ArrayOfPerformanceFeedback5 is populated
+        }
+
     }
 }
 ```

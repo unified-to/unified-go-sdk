@@ -26,6 +26,7 @@ const (
 	GetPrintingFileQueryParamFieldsStatus     GetPrintingFileQueryParamFields = "status"
 	GetPrintingFileQueryParamFieldsMetadata   GetPrintingFileQueryParamFields = "metadata"
 	GetPrintingFileQueryParamFieldsRaw        GetPrintingFileQueryParamFields = "raw"
+	GetPrintingFileQueryParamFieldsMapped     GetPrintingFileQueryParamFields = "mapped"
 )
 
 func (e GetPrintingFileQueryParamFields) ToPointer() *GetPrintingFileQueryParamFields {
@@ -49,6 +50,7 @@ func GetPrintingFileQueryParamFieldsValues() []GetPrintingFileQueryParamFields {
 		GetPrintingFileQueryParamFieldsStatus,
 		GetPrintingFileQueryParamFieldsMetadata,
 		GetPrintingFileQueryParamFieldsRaw,
+		GetPrintingFileQueryParamFieldsMapped,
 	}
 }
 func (e *GetPrintingFileQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -84,6 +86,8 @@ func (e *GetPrintingFileQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPrintingFileQueryParamFields(v)
 		return nil
 	default:

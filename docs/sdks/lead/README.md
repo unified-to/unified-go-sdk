@@ -56,7 +56,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("f6fe12f3-6590-45a7-b95e-c65e1c29db88"),
+            ID: unifiedgosdk.Pointer("d24a40b9-ce92-470a-86ec-01f50264b6ee"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -70,7 +70,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d9412c11-9867-4b31-a197-921fcfb4578d"),
+                    ID: unifiedgosdk.Pointer("82584e0a-6d10-41cb-82ec-58b3eb954f8e"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -96,7 +96,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-23T08:16:33.773Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-23T10:14:03.582Z"),
         },
         ConnectionID: "<id>",
     })
@@ -104,7 +104,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmLead != nil {
-        // handle response
+        switch res.CrmLead.Mapped.Type {
+            case shared.CrmLeadMappedTypeMapOfAny:
+                // res.CrmLead.Mapped.MapOfAny is populated
+            case shared.CrmLeadMappedTypeStr:
+                // res.CrmLead.Mapped.Str is populated
+            case shared.CrmLeadMappedTypeNumber:
+                // res.CrmLead.Mapped.Number is populated
+            case shared.CrmLeadMappedTypeBoolean:
+                // res.CrmLead.Mapped.Boolean is populated
+            case shared.CrmLeadMappedTypeArrayOfCrmLead5:
+                // res.CrmLead.Mapped.ArrayOfCrmLead5 is populated
+        }
+
     }
 }
 ```
@@ -142,6 +154,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -159,7 +172,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmLead != nil {
-        // handle response
+        switch res.CrmLead.Mapped.Type {
+            case shared.CrmLeadMappedTypeMapOfAny:
+                // res.CrmLead.Mapped.MapOfAny is populated
+            case shared.CrmLeadMappedTypeStr:
+                // res.CrmLead.Mapped.Str is populated
+            case shared.CrmLeadMappedTypeNumber:
+                // res.CrmLead.Mapped.Number is populated
+            case shared.CrmLeadMappedTypeBoolean:
+                // res.CrmLead.Mapped.Boolean is populated
+            case shared.CrmLeadMappedTypeArrayOfCrmLead5:
+                // res.CrmLead.Mapped.ArrayOfCrmLead5 is populated
+        }
+
     }
 }
 ```
@@ -281,7 +306,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("aed5937d-9354-46ec-84c7-d2bc5d9d24c2"),
+            ID: unifiedgosdk.Pointer("153a575d-740d-411c-8c18-420bc7c20e48"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -295,7 +320,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("849adfa8-03f4-40e9-9570-a79589b10fcb"),
+                    ID: unifiedgosdk.Pointer("1886bae0-4021-4c8c-81e9-0fed578241ab"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -321,7 +346,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-23T08:16:33.774Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-23T10:14:03.583Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -330,7 +355,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmLead != nil {
-        // handle response
+        switch res.CrmLead.Mapped.Type {
+            case shared.CrmLeadMappedTypeMapOfAny:
+                // res.CrmLead.Mapped.MapOfAny is populated
+            case shared.CrmLeadMappedTypeStr:
+                // res.CrmLead.Mapped.Str is populated
+            case shared.CrmLeadMappedTypeNumber:
+                // res.CrmLead.Mapped.Number is populated
+            case shared.CrmLeadMappedTypeBoolean:
+                // res.CrmLead.Mapped.Boolean is populated
+            case shared.CrmLeadMappedTypeArrayOfCrmLead5:
+                // res.CrmLead.Mapped.ArrayOfCrmLead5 is populated
+        }
+
     }
 }
 ```
@@ -453,7 +490,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Robbie"),
-            ID: unifiedgosdk.Pointer("aed5937d-9354-46ec-84c7-d2bc5d9d24c2"),
+            ID: unifiedgosdk.Pointer("153a575d-740d-411c-8c18-420bc7c20e48"),
             IsActive: unifiedgosdk.Pointer(true),
             LastName: unifiedgosdk.Pointer("Wiegand"),
             LinkUrls: []string{
@@ -467,7 +504,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("849adfa8-03f4-40e9-9570-a79589b10fcb"),
+                    ID: unifiedgosdk.Pointer("1886bae0-4021-4c8c-81e9-0fed578241ab"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -493,7 +530,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Future Response Specialist"),
-            UpdatedAt: types.MustNewTimeFromString("2020-05-23T08:16:33.774Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-05-23T10:14:03.583Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -502,7 +539,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmLead != nil {
-        // handle response
+        switch res.CrmLead.Mapped.Type {
+            case shared.CrmLeadMappedTypeMapOfAny:
+                // res.CrmLead.Mapped.MapOfAny is populated
+            case shared.CrmLeadMappedTypeStr:
+                // res.CrmLead.Mapped.Str is populated
+            case shared.CrmLeadMappedTypeNumber:
+                // res.CrmLead.Mapped.Number is populated
+            case shared.CrmLeadMappedTypeBoolean:
+                // res.CrmLead.Mapped.Boolean is populated
+            case shared.CrmLeadMappedTypeArrayOfCrmLead5:
+                // res.CrmLead.Mapped.ArrayOfCrmLead5 is populated
+        }
+
     }
 }
 ```

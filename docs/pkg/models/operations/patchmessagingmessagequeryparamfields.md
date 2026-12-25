@@ -38,3 +38,4 @@ value := operations.PatchMessagingMessageQueryParamFieldsID
 | `PatchMessagingMessageQueryParamFieldsButtons`                 | buttons                                                        |
 | `PatchMessagingMessageQueryParamFieldsMetadata`                | metadata                                                       |
 | `PatchMessagingMessageQueryParamFieldsRaw`                     | raw                                                            |
+| `PatchMessagingMessageQueryParamFieldsMapped`                  | mapped                                                         |

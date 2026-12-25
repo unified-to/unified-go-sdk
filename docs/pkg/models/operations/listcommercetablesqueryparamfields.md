@@ -33,3 +33,4 @@ value := operations.ListCommerceTablesQueryParamFieldsID
 | `ListCommerceTablesQueryParamFieldsSalesorderIds`       | salesorder_ids                                          |
 | `ListCommerceTablesQueryParamFieldsMetadata`            | metadata                                                |
 | `ListCommerceTablesQueryParamFieldsRaw`                 | raw                                                     |
+| `ListCommerceTablesQueryParamFieldsMapped`              | mapped                                                  |

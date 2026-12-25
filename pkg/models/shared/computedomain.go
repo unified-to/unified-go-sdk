@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ComputeDomain1 struct {
+}
+
+func (c ComputeDomain1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeDomain1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computedomain1
+// #endregion class-body-computedomain1
+
+type ComputeDomain5Type string
+
+const (
+	ComputeDomain5TypeComputeDomain1 ComputeDomain5Type = "ComputeDomain_1"
+	ComputeDomain5TypeStr            ComputeDomain5Type = "str"
+	ComputeDomain5TypeNumber         ComputeDomain5Type = "number"
+	ComputeDomain5TypeBoolean        ComputeDomain5Type = "boolean"
+)
+
+type ComputeDomain5 struct {
+	ComputeDomain1 *ComputeDomain1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type ComputeDomain5Type
+}
+
+func CreateComputeDomain5ComputeDomain1(computeDomain1 ComputeDomain1) ComputeDomain5 {
+	typ := ComputeDomain5TypeComputeDomain1
+
+	return ComputeDomain5{
+		ComputeDomain1: &computeDomain1,
+		Type:           typ,
+	}
+}
+
+func CreateComputeDomain5Str(str string) ComputeDomain5 {
+	typ := ComputeDomain5TypeStr
+
+	return ComputeDomain5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeDomain5Number(number float64) ComputeDomain5 {
+	typ := ComputeDomain5TypeNumber
+
+	return ComputeDomain5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeDomain5Boolean(boolean bool) ComputeDomain5 {
+	typ := ComputeDomain5TypeBoolean
+
+	return ComputeDomain5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeDomain5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeDomain5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeDomain1 ComputeDomain1 = ComputeDomain1{}
+	if err := utils.UnmarshalJSON(data, &computeDomain1, "", true, nil); err == nil {
+		u.ComputeDomain1 = &computeDomain1
+		u.Type = ComputeDomain5TypeComputeDomain1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeDomain5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeDomain5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeDomain5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeDomain5", string(data))
+}
+
+func (u ComputeDomain5) MarshalJSON() ([]byte, error) {
+	if u.ComputeDomain1 != nil {
+		return utils.MarshalJSON(u.ComputeDomain1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeDomain5: all fields are null")
+}
+
+type ComputeDomainMappedType string
+
+const (
+	ComputeDomainMappedTypeMapOfAny              ComputeDomainMappedType = "mapOfAny"
+	ComputeDomainMappedTypeStr                   ComputeDomainMappedType = "str"
+	ComputeDomainMappedTypeNumber                ComputeDomainMappedType = "number"
+	ComputeDomainMappedTypeBoolean               ComputeDomainMappedType = "boolean"
+	ComputeDomainMappedTypeArrayOfComputeDomain5 ComputeDomainMappedType = "arrayOfComputeDomain5"
+)
+
+// ComputeDomainMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeDomainMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfComputeDomain5 []ComputeDomain5 `queryParam:"inline" union:"member"`
+
+	Type ComputeDomainMappedType
+}
+
+func CreateComputeDomainMappedMapOfAny(mapOfAny map[string]any) ComputeDomainMapped {
+	typ := ComputeDomainMappedTypeMapOfAny
+
+	return ComputeDomainMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeDomainMappedStr(str string) ComputeDomainMapped {
+	typ := ComputeDomainMappedTypeStr
+
+	return ComputeDomainMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeDomainMappedNumber(number float64) ComputeDomainMapped {
+	typ := ComputeDomainMappedTypeNumber
+
+	return ComputeDomainMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeDomainMappedBoolean(boolean bool) ComputeDomainMapped {
+	typ := ComputeDomainMappedTypeBoolean
+
+	return ComputeDomainMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeDomainMappedArrayOfComputeDomain5(arrayOfComputeDomain5 []ComputeDomain5) ComputeDomainMapped {
+	typ := ComputeDomainMappedTypeArrayOfComputeDomain5
+
+	return ComputeDomainMapped{
+		ArrayOfComputeDomain5: arrayOfComputeDomain5,
+		Type:                  typ,
+	}
+}
+
+func (u *ComputeDomainMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeDomainMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeDomainMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeDomainMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeDomainMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeDomainMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeDomain5 []ComputeDomain5 = []ComputeDomain5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeDomain5, "", true, nil); err == nil {
+		u.ArrayOfComputeDomain5 = arrayOfComputeDomain5
+		u.Type = ComputeDomainMappedTypeArrayOfComputeDomain5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeDomainMapped", string(data))
+}
+
+func (u ComputeDomainMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeDomain5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeDomain5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeDomainMapped: all fields are null")
+}
 
 // ComputeDomainStatus - DNS/ownership verification status
 type ComputeDomainStatus string
@@ -48,8 +318,10 @@ type ComputeDomain struct {
 	// Unique identifier for the domain
 	ID *string `json:"id,omitempty"`
 	// Whether this is the service's primary domain
-	IsPrimary *bool             `json:"is_primary,omitempty"`
-	Metadata  []ComputeMetadata `json:"metadata,omitempty"`
+	IsPrimary *bool `json:"is_primary,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ComputeDomainMapped `json:"mapped,omitempty"`
+	Metadata []ComputeMetadata    `json:"metadata,omitempty"`
 	// The hostname (eg. app.example.com)
 	Name *string `json:"name,omitempty"`
 	// Raw data from integration
@@ -94,6 +366,13 @@ func (c *ComputeDomain) GetIsPrimary() *bool {
 		return nil
 	}
 	return c.IsPrimary
+}
+
+func (c *ComputeDomain) GetMapped() *ComputeDomainMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeDomain) GetMetadata() []ComputeMetadata {

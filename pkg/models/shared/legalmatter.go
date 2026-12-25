@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -40,6 +42,274 @@ func (e *BillingMethod) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type LegalMatter1 struct {
+}
+
+func (l LegalMatter1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LegalMatter1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-legalmatter1
+// #endregion class-body-legalmatter1
+
+type LegalMatter5Type string
+
+const (
+	LegalMatter5TypeLegalMatter1 LegalMatter5Type = "LegalMatter_1"
+	LegalMatter5TypeStr          LegalMatter5Type = "str"
+	LegalMatter5TypeNumber       LegalMatter5Type = "number"
+	LegalMatter5TypeBoolean      LegalMatter5Type = "boolean"
+)
+
+type LegalMatter5 struct {
+	LegalMatter1 *LegalMatter1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type LegalMatter5Type
+}
+
+func CreateLegalMatter5LegalMatter1(legalMatter1 LegalMatter1) LegalMatter5 {
+	typ := LegalMatter5TypeLegalMatter1
+
+	return LegalMatter5{
+		LegalMatter1: &legalMatter1,
+		Type:         typ,
+	}
+}
+
+func CreateLegalMatter5Str(str string) LegalMatter5 {
+	typ := LegalMatter5TypeStr
+
+	return LegalMatter5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLegalMatter5Number(number float64) LegalMatter5 {
+	typ := LegalMatter5TypeNumber
+
+	return LegalMatter5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLegalMatter5Boolean(boolean bool) LegalMatter5 {
+	typ := LegalMatter5TypeBoolean
+
+	return LegalMatter5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *LegalMatter5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LegalMatter5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var legalMatter1 LegalMatter1 = LegalMatter1{}
+	if err := utils.UnmarshalJSON(data, &legalMatter1, "", true, nil); err == nil {
+		u.LegalMatter1 = &legalMatter1
+		u.Type = LegalMatter5TypeLegalMatter1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LegalMatter5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LegalMatter5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LegalMatter5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LegalMatter5", string(data))
+}
+
+func (u LegalMatter5) MarshalJSON() ([]byte, error) {
+	if u.LegalMatter1 != nil {
+		return utils.MarshalJSON(u.LegalMatter1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LegalMatter5: all fields are null")
+}
+
+type LegalMatterMappedType string
+
+const (
+	LegalMatterMappedTypeMapOfAny            LegalMatterMappedType = "mapOfAny"
+	LegalMatterMappedTypeStr                 LegalMatterMappedType = "str"
+	LegalMatterMappedTypeNumber              LegalMatterMappedType = "number"
+	LegalMatterMappedTypeBoolean             LegalMatterMappedType = "boolean"
+	LegalMatterMappedTypeArrayOfLegalMatter5 LegalMatterMappedType = "arrayOfLegalMatter5"
+)
+
+// LegalMatterMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type LegalMatterMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfLegalMatter5 []LegalMatter5 `queryParam:"inline" union:"member"`
+
+	Type LegalMatterMappedType
+}
+
+func CreateLegalMatterMappedMapOfAny(mapOfAny map[string]any) LegalMatterMapped {
+	typ := LegalMatterMappedTypeMapOfAny
+
+	return LegalMatterMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateLegalMatterMappedStr(str string) LegalMatterMapped {
+	typ := LegalMatterMappedTypeStr
+
+	return LegalMatterMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLegalMatterMappedNumber(number float64) LegalMatterMapped {
+	typ := LegalMatterMappedTypeNumber
+
+	return LegalMatterMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLegalMatterMappedBoolean(boolean bool) LegalMatterMapped {
+	typ := LegalMatterMappedTypeBoolean
+
+	return LegalMatterMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateLegalMatterMappedArrayOfLegalMatter5(arrayOfLegalMatter5 []LegalMatter5) LegalMatterMapped {
+	typ := LegalMatterMappedTypeArrayOfLegalMatter5
+
+	return LegalMatterMapped{
+		ArrayOfLegalMatter5: arrayOfLegalMatter5,
+		Type:                typ,
+	}
+}
+
+func (u *LegalMatterMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LegalMatterMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = LegalMatterMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LegalMatterMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LegalMatterMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LegalMatterMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfLegalMatter5 []LegalMatter5 = []LegalMatter5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfLegalMatter5, "", true, nil); err == nil {
+		u.ArrayOfLegalMatter5 = arrayOfLegalMatter5
+		u.Type = LegalMatterMappedTypeArrayOfLegalMatter5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LegalMatterMapped", string(data))
+}
+
+func (u LegalMatterMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfLegalMatter5 != nil {
+		return utils.MarshalJSON(u.ArrayOfLegalMatter5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LegalMatterMapped: all fields are null")
 }
 
 // LegalMatterStatus - the matter status
@@ -98,6 +368,8 @@ type LegalMatter struct {
 	ID *string `json:"id,omitempty"`
 	// whether the matter is billable
 	IsBillable *bool `json:"is_billable,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *LegalMatterMapped `json:"mapped,omitempty"`
 	// custom field values
 	Metadata []LegalMetadata `json:"metadata,omitempty"`
 	// the matter name
@@ -209,6 +481,13 @@ func (l *LegalMatter) GetIsBillable() *bool {
 		return nil
 	}
 	return l.IsBillable
+}
+
+func (l *LegalMatter) GetMapped() *LegalMatterMapped {
+	if l == nil {
+		return nil
+	}
+	return l.Mapped
 }
 
 func (l *LegalMatter) GetMetadata() []LegalMetadata {

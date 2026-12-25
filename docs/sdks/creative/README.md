@@ -40,7 +40,7 @@ func main() {
     res, err := s.Creative.CreateAdsCreative(ctx, operations.CreateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("da1959d9-d51d-404d-87e7-6c7eb32f0216"),
+            ID: unifiedgosdk.Pointer("cd997d14-e274-42f1-96cb-adf6fdd63e50"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -49,7 +49,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-10T18:50:45.209Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-10T23:31:44.749Z"),
         },
         ConnectionID: "<id>",
     })
@@ -57,7 +57,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsCreative != nil {
-        // handle response
+        switch res.AdsCreative.Mapped.Type {
+            case shared.AdsCreativeMappedTypeMapOfAny:
+                // res.AdsCreative.Mapped.MapOfAny is populated
+            case shared.AdsCreativeMappedTypeStr:
+                // res.AdsCreative.Mapped.Str is populated
+            case shared.AdsCreativeMappedTypeNumber:
+                // res.AdsCreative.Mapped.Number is populated
+            case shared.AdsCreativeMappedTypeBoolean:
+                // res.AdsCreative.Mapped.Boolean is populated
+            case shared.AdsCreativeMappedTypeArrayOfAdsCreative5:
+                // res.AdsCreative.Mapped.ArrayOfAdsCreative5 is populated
+        }
+
     }
 }
 ```
@@ -95,6 +107,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -112,7 +125,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsCreative != nil {
-        // handle response
+        switch res.AdsCreative.Mapped.Type {
+            case shared.AdsCreativeMappedTypeMapOfAny:
+                // res.AdsCreative.Mapped.MapOfAny is populated
+            case shared.AdsCreativeMappedTypeStr:
+                // res.AdsCreative.Mapped.Str is populated
+            case shared.AdsCreativeMappedTypeNumber:
+                // res.AdsCreative.Mapped.Number is populated
+            case shared.AdsCreativeMappedTypeBoolean:
+                // res.AdsCreative.Mapped.Boolean is populated
+            case shared.AdsCreativeMappedTypeArrayOfAdsCreative5:
+                // res.AdsCreative.Mapped.ArrayOfAdsCreative5 is populated
+        }
+
     }
 }
 ```
@@ -218,7 +243,7 @@ func main() {
     res, err := s.Creative.PatchAdsCreative(ctx, operations.PatchAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("0ebef381-3d32-4991-9279-4c6ddb54b5f6"),
+            ID: unifiedgosdk.Pointer("b7020af4-75d3-4c0d-89ab-c10966651fa1"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -227,7 +252,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-10T18:50:45.211Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-10T23:31:44.753Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -236,7 +261,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsCreative != nil {
-        // handle response
+        switch res.AdsCreative.Mapped.Type {
+            case shared.AdsCreativeMappedTypeMapOfAny:
+                // res.AdsCreative.Mapped.MapOfAny is populated
+            case shared.AdsCreativeMappedTypeStr:
+                // res.AdsCreative.Mapped.Str is populated
+            case shared.AdsCreativeMappedTypeNumber:
+                // res.AdsCreative.Mapped.Number is populated
+            case shared.AdsCreativeMappedTypeBoolean:
+                // res.AdsCreative.Mapped.Boolean is populated
+            case shared.AdsCreativeMappedTypeArrayOfAdsCreative5:
+                // res.AdsCreative.Mapped.ArrayOfAdsCreative5 is populated
+        }
+
     }
 }
 ```
@@ -343,7 +380,7 @@ func main() {
     res, err := s.Creative.UpdateAdsCreative(ctx, operations.UpdateAdsCreativeRequest{
         AdsCreative: shared.AdsCreative{
             CreatedAt: types.MustNewTimeFromString("2020-02-17T11:24:51.093Z"),
-            ID: unifiedgosdk.Pointer("0ebef381-3d32-4991-9279-4c6ddb54b5f6"),
+            ID: unifiedgosdk.Pointer("b7020af4-75d3-4c0d-89ab-c10966651fa1"),
             Labels: []string{
                 "ventosus",
                 "in",
@@ -352,7 +389,7 @@ func main() {
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Sauer, Stiedemann and Bauch"),
             Status: shared.AdsCreativeStatusPaused.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-07-10T18:50:45.211Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-07-10T23:31:44.753Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -361,7 +398,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsCreative != nil {
-        // handle response
+        switch res.AdsCreative.Mapped.Type {
+            case shared.AdsCreativeMappedTypeMapOfAny:
+                // res.AdsCreative.Mapped.MapOfAny is populated
+            case shared.AdsCreativeMappedTypeStr:
+                // res.AdsCreative.Mapped.Str is populated
+            case shared.AdsCreativeMappedTypeNumber:
+                // res.AdsCreative.Mapped.Number is populated
+            case shared.AdsCreativeMappedTypeBoolean:
+                // res.AdsCreative.Mapped.Boolean is populated
+            case shared.AdsCreativeMappedTypeArrayOfAdsCreative5:
+                // res.AdsCreative.Mapped.ArrayOfAdsCreative5 is populated
+        }
+
     }
 }
 ```

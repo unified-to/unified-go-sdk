@@ -35,3 +35,4 @@ value := operations.GetSocialProfileQueryParamFieldsID
 | `GetSocialProfileQueryParamFieldsPlatform`    | platform                                      |
 | `GetSocialProfileQueryParamFieldsMetadata`    | metadata                                      |
 | `GetSocialProfileQueryParamFieldsRaw`         | raw                                           |
+| `GetSocialProfileQueryParamFieldsMapped`      | mapped                                        |

@@ -29,3 +29,4 @@ value := operations.CreatePropertyConversationQueryParamFieldsID
 | `CreatePropertyConversationQueryParamFieldsMessages`      | messages                                                  |
 | `CreatePropertyConversationQueryParamFieldsMetadata`      | metadata                                                  |
 | `CreatePropertyConversationQueryParamFieldsRaw`           | raw                                                       |
+| `CreatePropertyConversationQueryParamFieldsMapped`        | mapped                                                    |

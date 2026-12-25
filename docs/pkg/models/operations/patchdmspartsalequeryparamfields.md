@@ -40,3 +40,4 @@ value := operations.PatchDmsPartsaleQueryParamFieldsID
 | `PatchDmsPartsaleQueryParamFieldsLines`               | lines                                                 |
 | `PatchDmsPartsaleQueryParamFieldsMetadata`            | metadata                                              |
 | `PatchDmsPartsaleQueryParamFieldsRaw`                 | raw                                                   |
+| `PatchDmsPartsaleQueryParamFieldsMapped`              | mapped                                                |

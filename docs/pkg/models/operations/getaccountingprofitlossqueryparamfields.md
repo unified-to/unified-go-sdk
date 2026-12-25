@@ -32,3 +32,4 @@ value := operations.GetAccountingProfitlossQueryParamFieldsID
 | `GetAccountingProfitlossQueryParamFieldsCostOfGoodsSoldSections`    | cost_of_goods_sold_sections                                         |
 | `GetAccountingProfitlossQueryParamFieldsMetadata`                   | metadata                                                            |
 | `GetAccountingProfitlossQueryParamFieldsRaw`                        | raw                                                                 |
+| `GetAccountingProfitlossQueryParamFieldsMapped`                     | mapped                                                              |

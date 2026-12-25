@@ -60,3 +60,4 @@ value := operations.UpdateAccountingInvoiceQueryParamFieldsID
 | `UpdateAccountingInvoiceQueryParamFieldsServiceStartAt`          | service_start_at                                                 |
 | `UpdateAccountingInvoiceQueryParamFieldsServiceEndAt`            | service_end_at                                                   |
 | `UpdateAccountingInvoiceQueryParamFieldsRaw`                     | raw                                                              |
+| `UpdateAccountingInvoiceQueryParamFieldsMapped`                  | mapped                                                           |

@@ -25,6 +25,7 @@ const (
 	PatchRepoCommitQueryParamFieldsLinesChanged   PatchRepoCommitQueryParamFields = "lines_changed"
 	PatchRepoCommitQueryParamFieldsMetadata       PatchRepoCommitQueryParamFields = "metadata"
 	PatchRepoCommitQueryParamFieldsRaw            PatchRepoCommitQueryParamFields = "raw"
+	PatchRepoCommitQueryParamFieldsMapped         PatchRepoCommitQueryParamFields = "mapped"
 )
 
 func (e PatchRepoCommitQueryParamFields) ToPointer() *PatchRepoCommitQueryParamFields {
@@ -47,6 +48,7 @@ func PatchRepoCommitQueryParamFieldsValues() []PatchRepoCommitQueryParamFields {
 		PatchRepoCommitQueryParamFieldsLinesChanged,
 		PatchRepoCommitQueryParamFieldsMetadata,
 		PatchRepoCommitQueryParamFieldsRaw,
+		PatchRepoCommitQueryParamFieldsMapped,
 	}
 }
 func (e *PatchRepoCommitQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *PatchRepoCommitQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchRepoCommitQueryParamFields(v)
 		return nil
 	default:

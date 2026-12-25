@@ -42,13 +42,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("d817907f-2cb6-430c-a399-0ee7f544d2ee"),
+            ID: unifiedgosdk.Pointer("0aa387b4-8e2a-4e69-874d-ef71b3a35bb8"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T18:35:02.565Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T14:25:57.299Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -57,7 +57,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```
@@ -95,6 +107,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -112,7 +125,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```
@@ -220,13 +245,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("ee09b084-7744-4f01-a060-107d399cdbce"),
+            ID: unifiedgosdk.Pointer("db1ea7b5-eeb5-49e2-bb15-50f132e4181f"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T18:35:02.568Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T14:25:57.304Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -236,7 +261,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```
@@ -345,13 +382,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-10-05T02:09:22.795Z"),
             Description: unifiedgosdk.Pointer("Triduana tenuis."),
             HasSubchannels: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("ee09b084-7744-4f01-a060-107d399cdbce"),
+            ID: unifiedgosdk.Pointer("db1ea7b5-eeb5-49e2-bb15-50f132e4181f"),
             IsActive: unifiedgosdk.Pointer(false),
             IsPrivate: unifiedgosdk.Pointer(true),
             Members: []shared.MessagingMember{},
             Metadata: []shared.MessagingMetadata{},
             Name: unifiedgosdk.Pointer("tutis"),
-            UpdatedAt: types.MustNewTimeFromString("2026-07-15T18:35:02.568Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-07-16T14:25:57.304Z"),
             WebURL: unifiedgosdk.Pointer("https://blue-intent.biz"),
         },
         ConnectionID: "<id>",
@@ -361,7 +398,19 @@ func main() {
         log.Fatal(err)
     }
     if res.MessagingChannel != nil {
-        // handle response
+        switch res.MessagingChannel.Mapped.Type {
+            case shared.MessagingChannelMappedTypeMapOfAny:
+                // res.MessagingChannel.Mapped.MapOfAny is populated
+            case shared.MessagingChannelMappedTypeStr:
+                // res.MessagingChannel.Mapped.Str is populated
+            case shared.MessagingChannelMappedTypeNumber:
+                // res.MessagingChannel.Mapped.Number is populated
+            case shared.MessagingChannelMappedTypeBoolean:
+                // res.MessagingChannel.Mapped.Boolean is populated
+            case shared.MessagingChannelMappedTypeArrayOfMessagingChannel5:
+                // res.MessagingChannel.Mapped.ArrayOfMessagingChannel5 is populated
+        }
+
     }
 }
 ```

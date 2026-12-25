@@ -35,4 +35,5 @@ value := operations.ListHealthcarePractitionersQueryParamFieldsID
 | `ListHealthcarePractitionersQueryParamFieldsIsActive`         | is_active                                                     |
 | `ListHealthcarePractitionersQueryParamFieldsMetadata`         | metadata                                                      |
 | `ListHealthcarePractitionersQueryParamFieldsRaw`              | raw                                                           |
+| `ListHealthcarePractitionersQueryParamFieldsMapped`           | mapped                                                        |
 | `ListHealthcarePractitionersQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                                          |

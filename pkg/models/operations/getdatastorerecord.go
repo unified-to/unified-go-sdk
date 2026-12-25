@@ -21,6 +21,7 @@ const (
 	GetDatastoreRecordQueryParamFieldsRowNumber  GetDatastoreRecordQueryParamFields = "row_number"
 	GetDatastoreRecordQueryParamFieldsMetadata   GetDatastoreRecordQueryParamFields = "metadata"
 	GetDatastoreRecordQueryParamFieldsRaw        GetDatastoreRecordQueryParamFields = "raw"
+	GetDatastoreRecordQueryParamFieldsMapped     GetDatastoreRecordQueryParamFields = "mapped"
 )
 
 func (e GetDatastoreRecordQueryParamFields) ToPointer() *GetDatastoreRecordQueryParamFields {
@@ -39,6 +40,7 @@ func GetDatastoreRecordQueryParamFieldsValues() []GetDatastoreRecordQueryParamFi
 		GetDatastoreRecordQueryParamFieldsRowNumber,
 		GetDatastoreRecordQueryParamFieldsMetadata,
 		GetDatastoreRecordQueryParamFieldsRaw,
+		GetDatastoreRecordQueryParamFieldsMapped,
 	}
 }
 func (e *GetDatastoreRecordQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *GetDatastoreRecordQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetDatastoreRecordQueryParamFields(v)
 		return nil
 	default:

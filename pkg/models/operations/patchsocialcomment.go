@@ -28,6 +28,7 @@ const (
 	PatchSocialCommentQueryParamFieldsIsFromProfile    PatchSocialCommentQueryParamFields = "is_from_profile"
 	PatchSocialCommentQueryParamFieldsMetrics          PatchSocialCommentQueryParamFields = "metrics"
 	PatchSocialCommentQueryParamFieldsRaw              PatchSocialCommentQueryParamFields = "raw"
+	PatchSocialCommentQueryParamFieldsMapped           PatchSocialCommentQueryParamFields = "mapped"
 )
 
 func (e PatchSocialCommentQueryParamFields) ToPointer() *PatchSocialCommentQueryParamFields {
@@ -53,6 +54,7 @@ func PatchSocialCommentQueryParamFieldsValues() []PatchSocialCommentQueryParamFi
 		PatchSocialCommentQueryParamFieldsIsFromProfile,
 		PatchSocialCommentQueryParamFieldsMetrics,
 		PatchSocialCommentQueryParamFieldsRaw,
+		PatchSocialCommentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchSocialCommentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *PatchSocialCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metrics":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchSocialCommentQueryParamFields(v)
 		return nil
 	default:

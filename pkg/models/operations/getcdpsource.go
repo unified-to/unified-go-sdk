@@ -22,6 +22,7 @@ const (
 	GetCdpSourceQueryParamFieldsIsEnabled GetCdpSourceQueryParamFields = "is_enabled"
 	GetCdpSourceQueryParamFieldsMetadata  GetCdpSourceQueryParamFields = "metadata"
 	GetCdpSourceQueryParamFieldsRaw       GetCdpSourceQueryParamFields = "raw"
+	GetCdpSourceQueryParamFieldsMapped    GetCdpSourceQueryParamFields = "mapped"
 )
 
 func (e GetCdpSourceQueryParamFields) ToPointer() *GetCdpSourceQueryParamFields {
@@ -41,6 +42,7 @@ func GetCdpSourceQueryParamFieldsValues() []GetCdpSourceQueryParamFields {
 		GetCdpSourceQueryParamFieldsIsEnabled,
 		GetCdpSourceQueryParamFieldsMetadata,
 		GetCdpSourceQueryParamFieldsRaw,
+		GetCdpSourceQueryParamFieldsMapped,
 	}
 }
 func (e *GetCdpSourceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *GetCdpSourceQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetCdpSourceQueryParamFields(v)
 		return nil
 	default:

@@ -26,3 +26,4 @@ value := operations.PatchKmsSpaceQueryParamFieldsID
 | `PatchKmsSpaceQueryParamFieldsParentPageID` | parent_page_id                              |
 | `PatchKmsSpaceQueryParamFieldsMetadata`     | metadata                                    |
 | `PatchKmsSpaceQueryParamFieldsRaw`          | raw                                         |
+| `PatchKmsSpaceQueryParamFieldsMapped`       | mapped                                      |

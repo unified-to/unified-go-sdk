@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -36,6 +38,274 @@ func (e *EnrichPersonGender) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type EnrichPerson1 struct {
+}
+
+func (e EnrichPerson1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnrichPerson1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-enrichperson1
+// #endregion class-body-enrichperson1
+
+type EnrichPerson5Type string
+
+const (
+	EnrichPerson5TypeEnrichPerson1 EnrichPerson5Type = "EnrichPerson_1"
+	EnrichPerson5TypeStr           EnrichPerson5Type = "str"
+	EnrichPerson5TypeNumber        EnrichPerson5Type = "number"
+	EnrichPerson5TypeBoolean       EnrichPerson5Type = "boolean"
+)
+
+type EnrichPerson5 struct {
+	EnrichPerson1 *EnrichPerson1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type EnrichPerson5Type
+}
+
+func CreateEnrichPerson5EnrichPerson1(enrichPerson1 EnrichPerson1) EnrichPerson5 {
+	typ := EnrichPerson5TypeEnrichPerson1
+
+	return EnrichPerson5{
+		EnrichPerson1: &enrichPerson1,
+		Type:          typ,
+	}
+}
+
+func CreateEnrichPerson5Str(str string) EnrichPerson5 {
+	typ := EnrichPerson5TypeStr
+
+	return EnrichPerson5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateEnrichPerson5Number(number float64) EnrichPerson5 {
+	typ := EnrichPerson5TypeNumber
+
+	return EnrichPerson5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateEnrichPerson5Boolean(boolean bool) EnrichPerson5 {
+	typ := EnrichPerson5TypeBoolean
+
+	return EnrichPerson5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *EnrichPerson5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = EnrichPerson5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var enrichPerson1 EnrichPerson1 = EnrichPerson1{}
+	if err := utils.UnmarshalJSON(data, &enrichPerson1, "", true, nil); err == nil {
+		u.EnrichPerson1 = &enrichPerson1
+		u.Type = EnrichPerson5TypeEnrichPerson1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = EnrichPerson5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = EnrichPerson5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = EnrichPerson5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnrichPerson5", string(data))
+}
+
+func (u EnrichPerson5) MarshalJSON() ([]byte, error) {
+	if u.EnrichPerson1 != nil {
+		return utils.MarshalJSON(u.EnrichPerson1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnrichPerson5: all fields are null")
+}
+
+type EnrichPersonMappedType string
+
+const (
+	EnrichPersonMappedTypeMapOfAny             EnrichPersonMappedType = "mapOfAny"
+	EnrichPersonMappedTypeStr                  EnrichPersonMappedType = "str"
+	EnrichPersonMappedTypeNumber               EnrichPersonMappedType = "number"
+	EnrichPersonMappedTypeBoolean              EnrichPersonMappedType = "boolean"
+	EnrichPersonMappedTypeArrayOfEnrichPerson5 EnrichPersonMappedType = "arrayOfEnrichPerson5"
+)
+
+// EnrichPersonMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type EnrichPersonMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfEnrichPerson5 []EnrichPerson5 `queryParam:"inline" union:"member"`
+
+	Type EnrichPersonMappedType
+}
+
+func CreateEnrichPersonMappedMapOfAny(mapOfAny map[string]any) EnrichPersonMapped {
+	typ := EnrichPersonMappedTypeMapOfAny
+
+	return EnrichPersonMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateEnrichPersonMappedStr(str string) EnrichPersonMapped {
+	typ := EnrichPersonMappedTypeStr
+
+	return EnrichPersonMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateEnrichPersonMappedNumber(number float64) EnrichPersonMapped {
+	typ := EnrichPersonMappedTypeNumber
+
+	return EnrichPersonMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateEnrichPersonMappedBoolean(boolean bool) EnrichPersonMapped {
+	typ := EnrichPersonMappedTypeBoolean
+
+	return EnrichPersonMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateEnrichPersonMappedArrayOfEnrichPerson5(arrayOfEnrichPerson5 []EnrichPerson5) EnrichPersonMapped {
+	typ := EnrichPersonMappedTypeArrayOfEnrichPerson5
+
+	return EnrichPersonMapped{
+		ArrayOfEnrichPerson5: arrayOfEnrichPerson5,
+		Type:                 typ,
+	}
+}
+
+func (u *EnrichPersonMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = EnrichPersonMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = EnrichPersonMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = EnrichPersonMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = EnrichPersonMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = EnrichPersonMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfEnrichPerson5 []EnrichPerson5 = []EnrichPerson5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfEnrichPerson5, "", true, nil); err == nil {
+		u.ArrayOfEnrichPerson5 = arrayOfEnrichPerson5
+		u.Type = EnrichPersonMappedTypeArrayOfEnrichPerson5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnrichPersonMapped", string(data))
+}
+
+func (u EnrichPersonMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfEnrichPerson5 != nil {
+		return utils.MarshalJSON(u.ArrayOfEnrichPerson5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnrichPersonMapped: all fields are null")
 }
 
 // EnrichPerson - A person object from an enrichment integration
@@ -72,6 +342,8 @@ type EnrichPerson struct {
 	LastName *string `json:"last_name,omitempty"`
 	// The LinkedIn URL of the person
 	LinkedinURL *string `json:"linkedin_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *EnrichPersonMapped `json:"mapped,omitempty"`
 	// The name of the person
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this person
@@ -221,6 +493,13 @@ func (e *EnrichPerson) GetLinkedinURL() *string {
 		return nil
 	}
 	return e.LinkedinURL
+}
+
+func (e *EnrichPerson) GetMapped() *EnrichPersonMapped {
+	if e == nil {
+		return nil
+	}
+	return e.Mapped
 }
 
 func (e *EnrichPerson) GetName() *string {

@@ -21,6 +21,7 @@ const (
 	UpdateCommerceInventoryQueryParamFieldsAvailable     UpdateCommerceInventoryQueryParamFields = "available"
 	UpdateCommerceInventoryQueryParamFieldsMetadata      UpdateCommerceInventoryQueryParamFields = "metadata"
 	UpdateCommerceInventoryQueryParamFieldsRaw           UpdateCommerceInventoryQueryParamFields = "raw"
+	UpdateCommerceInventoryQueryParamFieldsMapped        UpdateCommerceInventoryQueryParamFields = "mapped"
 )
 
 func (e UpdateCommerceInventoryQueryParamFields) ToPointer() *UpdateCommerceInventoryQueryParamFields {
@@ -39,6 +40,7 @@ func UpdateCommerceInventoryQueryParamFieldsValues() []UpdateCommerceInventoryQu
 		UpdateCommerceInventoryQueryParamFieldsAvailable,
 		UpdateCommerceInventoryQueryParamFieldsMetadata,
 		UpdateCommerceInventoryQueryParamFieldsRaw,
+		UpdateCommerceInventoryQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateCommerceInventoryQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *UpdateCommerceInventoryQueryParamFields) UnmarshalJSON(data []byte) err
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateCommerceInventoryQueryParamFields(v)
 		return nil
 	default:

@@ -44,7 +44,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSource != nil {
-        // handle response
+        switch res.CdpSource.Mapped.Type {
+            case shared.CdpSourceMappedTypeMapOfAny:
+                // res.CdpSource.Mapped.MapOfAny is populated
+            case shared.CdpSourceMappedTypeStr:
+                // res.CdpSource.Mapped.Str is populated
+            case shared.CdpSourceMappedTypeNumber:
+                // res.CdpSource.Mapped.Number is populated
+            case shared.CdpSourceMappedTypeBoolean:
+                // res.CdpSource.Mapped.Boolean is populated
+            case shared.CdpSourceMappedTypeArrayOfCdpSource5:
+                // res.CdpSource.Mapped.ArrayOfCdpSource5 is populated
+        }
+
     }
 }
 ```
@@ -82,6 +94,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -99,7 +112,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSource != nil {
-        // handle response
+        switch res.CdpSource.Mapped.Type {
+            case shared.CdpSourceMappedTypeMapOfAny:
+                // res.CdpSource.Mapped.MapOfAny is populated
+            case shared.CdpSourceMappedTypeStr:
+                // res.CdpSource.Mapped.Str is populated
+            case shared.CdpSourceMappedTypeNumber:
+                // res.CdpSource.Mapped.Number is populated
+            case shared.CdpSourceMappedTypeBoolean:
+                // res.CdpSource.Mapped.Boolean is populated
+            case shared.CdpSourceMappedTypeArrayOfCdpSource5:
+                // res.CdpSource.Mapped.ArrayOfCdpSource5 is populated
+        }
+
     }
 }
 ```
@@ -210,7 +235,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSource != nil {
-        // handle response
+        switch res.CdpSource.Mapped.Type {
+            case shared.CdpSourceMappedTypeMapOfAny:
+                // res.CdpSource.Mapped.MapOfAny is populated
+            case shared.CdpSourceMappedTypeStr:
+                // res.CdpSource.Mapped.Str is populated
+            case shared.CdpSourceMappedTypeNumber:
+                // res.CdpSource.Mapped.Number is populated
+            case shared.CdpSourceMappedTypeBoolean:
+                // res.CdpSource.Mapped.Boolean is populated
+            case shared.CdpSourceMappedTypeArrayOfCdpSource5:
+                // res.CdpSource.Mapped.ArrayOfCdpSource5 is populated
+        }
+
     }
 }
 ```
@@ -322,7 +359,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSource != nil {
-        // handle response
+        switch res.CdpSource.Mapped.Type {
+            case shared.CdpSourceMappedTypeMapOfAny:
+                // res.CdpSource.Mapped.MapOfAny is populated
+            case shared.CdpSourceMappedTypeStr:
+                // res.CdpSource.Mapped.Str is populated
+            case shared.CdpSourceMappedTypeNumber:
+                // res.CdpSource.Mapped.Number is populated
+            case shared.CdpSourceMappedTypeBoolean:
+                // res.CdpSource.Mapped.Boolean is populated
+            case shared.CdpSourceMappedTypeArrayOfCdpSource5:
+                // res.CdpSource.Mapped.ArrayOfCdpSource5 is populated
+        }
+
     }
 }
 ```

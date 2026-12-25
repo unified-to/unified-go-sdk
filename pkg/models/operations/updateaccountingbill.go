@@ -54,6 +54,7 @@ const (
 	UpdateAccountingBillQueryParamFieldsServiceStartAt          UpdateAccountingBillQueryParamFields = "service_start_at"
 	UpdateAccountingBillQueryParamFieldsServiceEndAt            UpdateAccountingBillQueryParamFields = "service_end_at"
 	UpdateAccountingBillQueryParamFieldsRaw                     UpdateAccountingBillQueryParamFields = "raw"
+	UpdateAccountingBillQueryParamFieldsMapped                  UpdateAccountingBillQueryParamFields = "mapped"
 )
 
 func (e UpdateAccountingBillQueryParamFields) ToPointer() *UpdateAccountingBillQueryParamFields {
@@ -105,6 +106,7 @@ func UpdateAccountingBillQueryParamFieldsValues() []UpdateAccountingBillQueryPar
 		UpdateAccountingBillQueryParamFieldsServiceStartAt,
 		UpdateAccountingBillQueryParamFieldsServiceEndAt,
 		UpdateAccountingBillQueryParamFieldsRaw,
+		UpdateAccountingBillQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateAccountingBillQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -196,6 +198,8 @@ func (e *UpdateAccountingBillQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "service_end_at":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateAccountingBillQueryParamFields(v)
 		return nil
 	default:

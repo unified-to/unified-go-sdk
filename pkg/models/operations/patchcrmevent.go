@@ -31,6 +31,7 @@ const (
 	PatchCrmEventQueryParamFieldsUserID         PatchCrmEventQueryParamFields = "user_id"
 	PatchCrmEventQueryParamFieldsMetadata       PatchCrmEventQueryParamFields = "metadata"
 	PatchCrmEventQueryParamFieldsRaw            PatchCrmEventQueryParamFields = "raw"
+	PatchCrmEventQueryParamFieldsMapped         PatchCrmEventQueryParamFields = "mapped"
 )
 
 func (e PatchCrmEventQueryParamFields) ToPointer() *PatchCrmEventQueryParamFields {
@@ -59,6 +60,7 @@ func PatchCrmEventQueryParamFieldsValues() []PatchCrmEventQueryParamFields {
 		PatchCrmEventQueryParamFieldsUserID,
 		PatchCrmEventQueryParamFieldsMetadata,
 		PatchCrmEventQueryParamFieldsRaw,
+		PatchCrmEventQueryParamFieldsMapped,
 	}
 }
 func (e *PatchCrmEventQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *PatchCrmEventQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchCrmEventQueryParamFields(v)
 		return nil
 	default:

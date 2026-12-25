@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type MessagingMessage1 struct {
+}
+
+func (m MessagingMessage1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MessagingMessage1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-messagingmessage1
+// #endregion class-body-messagingmessage1
+
+type MessagingMessage5Type string
+
+const (
+	MessagingMessage5TypeMessagingMessage1 MessagingMessage5Type = "MessagingMessage_1"
+	MessagingMessage5TypeStr               MessagingMessage5Type = "str"
+	MessagingMessage5TypeNumber            MessagingMessage5Type = "number"
+	MessagingMessage5TypeBoolean           MessagingMessage5Type = "boolean"
+)
+
+type MessagingMessage5 struct {
+	MessagingMessage1 *MessagingMessage1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type MessagingMessage5Type
+}
+
+func CreateMessagingMessage5MessagingMessage1(messagingMessage1 MessagingMessage1) MessagingMessage5 {
+	typ := MessagingMessage5TypeMessagingMessage1
+
+	return MessagingMessage5{
+		MessagingMessage1: &messagingMessage1,
+		Type:              typ,
+	}
+}
+
+func CreateMessagingMessage5Str(str string) MessagingMessage5 {
+	typ := MessagingMessage5TypeStr
+
+	return MessagingMessage5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMessagingMessage5Number(number float64) MessagingMessage5 {
+	typ := MessagingMessage5TypeNumber
+
+	return MessagingMessage5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMessagingMessage5Boolean(boolean bool) MessagingMessage5 {
+	typ := MessagingMessage5TypeBoolean
+
+	return MessagingMessage5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *MessagingMessage5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MessagingMessage5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var messagingMessage1 MessagingMessage1 = MessagingMessage1{}
+	if err := utils.UnmarshalJSON(data, &messagingMessage1, "", true, nil); err == nil {
+		u.MessagingMessage1 = &messagingMessage1
+		u.Type = MessagingMessage5TypeMessagingMessage1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MessagingMessage5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MessagingMessage5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MessagingMessage5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MessagingMessage5", string(data))
+}
+
+func (u MessagingMessage5) MarshalJSON() ([]byte, error) {
+	if u.MessagingMessage1 != nil {
+		return utils.MarshalJSON(u.MessagingMessage1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MessagingMessage5: all fields are null")
+}
+
+type MessagingMessageMappedType string
+
+const (
+	MessagingMessageMappedTypeMapOfAny                 MessagingMessageMappedType = "mapOfAny"
+	MessagingMessageMappedTypeStr                      MessagingMessageMappedType = "str"
+	MessagingMessageMappedTypeNumber                   MessagingMessageMappedType = "number"
+	MessagingMessageMappedTypeBoolean                  MessagingMessageMappedType = "boolean"
+	MessagingMessageMappedTypeArrayOfMessagingMessage5 MessagingMessageMappedType = "arrayOfMessagingMessage5"
+)
+
+// MessagingMessageMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type MessagingMessageMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfMessagingMessage5 []MessagingMessage5 `queryParam:"inline" union:"member"`
+
+	Type MessagingMessageMappedType
+}
+
+func CreateMessagingMessageMappedMapOfAny(mapOfAny map[string]any) MessagingMessageMapped {
+	typ := MessagingMessageMappedTypeMapOfAny
+
+	return MessagingMessageMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateMessagingMessageMappedStr(str string) MessagingMessageMapped {
+	typ := MessagingMessageMappedTypeStr
+
+	return MessagingMessageMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMessagingMessageMappedNumber(number float64) MessagingMessageMapped {
+	typ := MessagingMessageMappedTypeNumber
+
+	return MessagingMessageMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMessagingMessageMappedBoolean(boolean bool) MessagingMessageMapped {
+	typ := MessagingMessageMappedTypeBoolean
+
+	return MessagingMessageMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateMessagingMessageMappedArrayOfMessagingMessage5(arrayOfMessagingMessage5 []MessagingMessage5) MessagingMessageMapped {
+	typ := MessagingMessageMappedTypeArrayOfMessagingMessage5
+
+	return MessagingMessageMapped{
+		ArrayOfMessagingMessage5: arrayOfMessagingMessage5,
+		Type:                     typ,
+	}
+}
+
+func (u *MessagingMessageMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MessagingMessageMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = MessagingMessageMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MessagingMessageMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MessagingMessageMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MessagingMessageMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfMessagingMessage5 []MessagingMessage5 = []MessagingMessage5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfMessagingMessage5, "", true, nil); err == nil {
+		u.ArrayOfMessagingMessage5 = arrayOfMessagingMessage5
+		u.Type = MessagingMessageMappedTypeArrayOfMessagingMessage5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MessagingMessageMapped", string(data))
+}
+
+func (u MessagingMessageMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfMessagingMessage5 != nil {
+		return utils.MarshalJSON(u.ArrayOfMessagingMessage5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MessagingMessageMapped: all fields are null")
+}
 
 type MessagingMessage struct {
 	Attachments []MessagingAttachment `json:"attachments,omitempty"`
@@ -23,6 +293,8 @@ type MessagingMessage struct {
 	HiddenMembers []MessagingMember `json:"hidden_members,omitempty"`
 	ID            *string           `json:"id,omitempty"`
 	IsUnread      *bool             `json:"is_unread,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *MessagingMessageMapped `json:"mapped,omitempty"`
 	// for email systems, this field represents the CC value
 	MentionedMembers []MessagingMember `json:"mentioned_members,omitempty"`
 	// The message body as plain text
@@ -123,6 +395,13 @@ func (m *MessagingMessage) GetIsUnread() *bool {
 		return nil
 	}
 	return m.IsUnread
+}
+
+func (m *MessagingMessage) GetMapped() *MessagingMessageMapped {
+	if m == nil {
+		return nil
+	}
+	return m.Mapped
 }
 
 func (m *MessagingMessage) GetMentionedMembers() []MessagingMember {

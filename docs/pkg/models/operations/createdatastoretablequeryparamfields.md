@@ -27,3 +27,4 @@ value := operations.CreateDatastoreTableQueryParamFieldsID
 | `CreateDatastoreTableQueryParamFieldsParentID`      | parent_id                                           |
 | `CreateDatastoreTableQueryParamFieldsMetadata`      | metadata                                            |
 | `CreateDatastoreTableQueryParamFieldsRaw`           | raw                                                 |
+| `CreateDatastoreTableQueryParamFieldsMapped`        | mapped                                              |

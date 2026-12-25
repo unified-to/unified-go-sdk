@@ -32,3 +32,4 @@ value := operations.PatchHrisLocationQueryParamFieldsID
 | `PatchHrisLocationQueryParamFieldsCompanyID`          | company_id                                            |
 | `PatchHrisLocationQueryParamFieldsMetadata`           | metadata                                              |
 | `PatchHrisLocationQueryParamFieldsRaw`                | raw                                                   |
+| `PatchHrisLocationQueryParamFieldsMapped`             | mapped                                                |

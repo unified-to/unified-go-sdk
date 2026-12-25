@@ -29,3 +29,4 @@ value := operations.PatchPlmBomlineQueryParamFieldsID
 | `PatchPlmBomlineQueryParamFieldsExpiresAt`            | expires_at                                            |
 | `PatchPlmBomlineQueryParamFieldsNotes`                | notes                                                 |
 | `PatchPlmBomlineQueryParamFieldsRaw`                  | raw                                                   |
+| `PatchPlmBomlineQueryParamFieldsMapped`               | mapped                                                |

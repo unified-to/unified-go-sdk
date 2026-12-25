@@ -38,16 +38,16 @@ func main() {
 
     res, err := s.Call.CreateUcCall(ctx, operations.CreateUcCallRequest{
         UcCall: shared.UcCall{
-            AnswerAt: types.MustNewTimeFromString("2025-06-20T07:00:57.828Z"),
+            AnswerAt: types.MustNewTimeFromString("2025-06-20T20:33:22.582Z"),
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("a47ae0f8-4690-4bae-8097-b70225cfcd1e"),
+            ConversationIdentifier: unifiedgosdk.Pointer("0c292a0a-a050-4235-a5b5-62f616d73b8f"),
             CostAmount: unifiedgosdk.Pointer[float64](2.7016),
             CreatedAt: types.MustNewTimeFromString("2023-04-22T19:05:34.882Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Disposition: unifiedgosdk.Pointer("CALLBACK"),
             DurationSeconds: unifiedgosdk.Pointer[float64](2132.0),
-            EndAt: types.MustNewTimeFromString("2024-06-19T06:17:20.278Z"),
-            ID: unifiedgosdk.Pointer("a47ae0f8-4690-4bae-8097-b70225cfcd1e"),
+            EndAt: types.MustNewTimeFromString("2024-06-19T13:33:05.755Z"),
+            ID: unifiedgosdk.Pointer("0c292a0a-a050-4235-a5b5-62f616d73b8f"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.UcMetadata{
                 shared.UcMetadata{
@@ -57,7 +57,7 @@ func main() {
                         },
                     )),
                     Format: shared.UcMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("e2956cf9-e4e4-4f00-aaa8-894b48b2b7f5"),
+                    ID: unifiedgosdk.Pointer("17447fdd-2a13-4ed1-a69c-3bb4ad665ef5"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateUcMetadataValueStr(
@@ -67,7 +67,7 @@ func main() {
             },
             Notes: unifiedgosdk.Pointer("Torrens est arbor audentia laboriosam."),
             QueueIdentifier: unifiedgosdk.Pointer("YvIYeD8s"),
-            StartAt: types.MustNewTimeFromString("2023-12-29T08:50:05.818Z"),
+            StartAt: types.MustNewTimeFromString("2023-12-29T13:07:56.557Z"),
             Status: shared.UcCallStatusInProgress.ToPointer(),
             Tags: []string{
                 "ratione",
@@ -77,7 +77,7 @@ func main() {
                 Type: shared.PropertyUcCallTelephoneTypeMobile.ToPointer(),
             },
             Type: shared.UcCallTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-08T11:51:02.141Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T13:41:51.597Z"),
             UserPhone: unifiedgosdk.Pointer("1-894-431-7163 x39343"),
         },
         ConnectionID: "<id>",
@@ -86,7 +86,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcCall != nil {
-        // handle response
+        switch res.UcCall.Mapped.Type {
+            case shared.UcCallMappedTypeMapOfAny:
+                // res.UcCall.Mapped.MapOfAny is populated
+            case shared.UcCallMappedTypeStr:
+                // res.UcCall.Mapped.Str is populated
+            case shared.UcCallMappedTypeNumber:
+                // res.UcCall.Mapped.Number is populated
+            case shared.UcCallMappedTypeBoolean:
+                // res.UcCall.Mapped.Boolean is populated
+            case shared.UcCallMappedTypeArrayOfUcCall5:
+                // res.UcCall.Mapped.ArrayOfUcCall5 is populated
+        }
+
     }
 }
 ```
@@ -124,6 +136,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -141,7 +154,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcCall != nil {
-        // handle response
+        switch res.UcCall.Mapped.Type {
+            case shared.UcCallMappedTypeMapOfAny:
+                // res.UcCall.Mapped.MapOfAny is populated
+            case shared.UcCallMappedTypeStr:
+                // res.UcCall.Mapped.Str is populated
+            case shared.UcCallMappedTypeNumber:
+                // res.UcCall.Mapped.Number is populated
+            case shared.UcCallMappedTypeBoolean:
+                // res.UcCall.Mapped.Boolean is populated
+            case shared.UcCallMappedTypeArrayOfUcCall5:
+                // res.UcCall.Mapped.ArrayOfUcCall5 is populated
+        }
+
     }
 }
 ```
@@ -246,16 +271,16 @@ func main() {
 
     res, err := s.Call.PatchUcCall(ctx, operations.PatchUcCallRequest{
         UcCall: shared.UcCall{
-            AnswerAt: types.MustNewTimeFromString("2025-06-20T07:00:57.835Z"),
+            AnswerAt: types.MustNewTimeFromString("2025-06-20T20:33:22.592Z"),
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("2ce94570-9ebc-444b-8881-5e09543f5fdd"),
+            ConversationIdentifier: unifiedgosdk.Pointer("96b9ebbe-e4f7-4329-b1ac-244e43b21f37"),
             CostAmount: unifiedgosdk.Pointer[float64](2.7016),
             CreatedAt: types.MustNewTimeFromString("2023-04-22T19:05:34.882Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Disposition: unifiedgosdk.Pointer("CALLBACK"),
             DurationSeconds: unifiedgosdk.Pointer[float64](2132.0),
-            EndAt: types.MustNewTimeFromString("2024-06-19T06:17:20.282Z"),
-            ID: unifiedgosdk.Pointer("2ce94570-9ebc-444b-8881-5e09543f5fdd"),
+            EndAt: types.MustNewTimeFromString("2024-06-19T13:33:05.760Z"),
+            ID: unifiedgosdk.Pointer("96b9ebbe-e4f7-4329-b1ac-244e43b21f37"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.UcMetadata{
                 shared.UcMetadata{
@@ -265,7 +290,7 @@ func main() {
                         },
                     )),
                     Format: shared.UcMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("38770e1f-aa63-4ae2-b551-0194cbb62286"),
+                    ID: unifiedgosdk.Pointer("67bd94c6-fd11-48ad-8684-f31798057e13"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateUcMetadataValueStr(
@@ -275,7 +300,7 @@ func main() {
             },
             Notes: unifiedgosdk.Pointer("Torrens est arbor audentia laboriosam."),
             QueueIdentifier: unifiedgosdk.Pointer("YvIYeD8s"),
-            StartAt: types.MustNewTimeFromString("2023-12-29T08:50:05.821Z"),
+            StartAt: types.MustNewTimeFromString("2023-12-29T13:07:56.561Z"),
             Status: shared.UcCallStatusInProgress.ToPointer(),
             Tags: []string{
                 "ratione",
@@ -285,7 +310,7 @@ func main() {
                 Type: shared.PropertyUcCallTelephoneTypeMobile.ToPointer(),
             },
             Type: shared.UcCallTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-08T11:51:02.142Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T13:41:51.598Z"),
             UserPhone: unifiedgosdk.Pointer("1-894-431-7163 x39343"),
         },
         ConnectionID: "<id>",
@@ -295,7 +320,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcCall != nil {
-        // handle response
+        switch res.UcCall.Mapped.Type {
+            case shared.UcCallMappedTypeMapOfAny:
+                // res.UcCall.Mapped.MapOfAny is populated
+            case shared.UcCallMappedTypeStr:
+                // res.UcCall.Mapped.Str is populated
+            case shared.UcCallMappedTypeNumber:
+                // res.UcCall.Mapped.Number is populated
+            case shared.UcCallMappedTypeBoolean:
+                // res.UcCall.Mapped.Boolean is populated
+            case shared.UcCallMappedTypeArrayOfUcCall5:
+                // res.UcCall.Mapped.ArrayOfUcCall5 is populated
+        }
+
     }
 }
 ```
@@ -346,16 +383,16 @@ func main() {
 
     res, err := s.Call.UpdateUcCall(ctx, operations.UpdateUcCallRequest{
         UcCall: shared.UcCall{
-            AnswerAt: types.MustNewTimeFromString("2025-06-20T07:00:57.835Z"),
+            AnswerAt: types.MustNewTimeFromString("2025-06-20T20:33:22.592Z"),
             Contacts: []shared.UcContact{},
-            ConversationIdentifier: unifiedgosdk.Pointer("2ce94570-9ebc-444b-8881-5e09543f5fdd"),
+            ConversationIdentifier: unifiedgosdk.Pointer("96b9ebbe-e4f7-4329-b1ac-244e43b21f37"),
             CostAmount: unifiedgosdk.Pointer[float64](2.7016),
             CreatedAt: types.MustNewTimeFromString("2023-04-22T19:05:34.882Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Disposition: unifiedgosdk.Pointer("CALLBACK"),
             DurationSeconds: unifiedgosdk.Pointer[float64](2132.0),
-            EndAt: types.MustNewTimeFromString("2024-06-19T06:17:20.282Z"),
-            ID: unifiedgosdk.Pointer("2ce94570-9ebc-444b-8881-5e09543f5fdd"),
+            EndAt: types.MustNewTimeFromString("2024-06-19T13:33:05.760Z"),
+            ID: unifiedgosdk.Pointer("96b9ebbe-e4f7-4329-b1ac-244e43b21f37"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.UcMetadata{
                 shared.UcMetadata{
@@ -365,7 +402,7 @@ func main() {
                         },
                     )),
                     Format: shared.UcMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("38770e1f-aa63-4ae2-b551-0194cbb62286"),
+                    ID: unifiedgosdk.Pointer("67bd94c6-fd11-48ad-8684-f31798057e13"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_field"),
                     Value: unifiedgosdk.Pointer(shared.CreateUcMetadataValueStr(
@@ -375,7 +412,7 @@ func main() {
             },
             Notes: unifiedgosdk.Pointer("Torrens est arbor audentia laboriosam."),
             QueueIdentifier: unifiedgosdk.Pointer("YvIYeD8s"),
-            StartAt: types.MustNewTimeFromString("2023-12-29T08:50:05.821Z"),
+            StartAt: types.MustNewTimeFromString("2023-12-29T13:07:56.561Z"),
             Status: shared.UcCallStatusInProgress.ToPointer(),
             Tags: []string{
                 "ratione",
@@ -385,7 +422,7 @@ func main() {
                 Type: shared.PropertyUcCallTelephoneTypeMobile.ToPointer(),
             },
             Type: shared.UcCallTypeInbound.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-08-08T11:51:02.142Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-08-08T13:41:51.598Z"),
             UserPhone: unifiedgosdk.Pointer("1-894-431-7163 x39343"),
         },
         ConnectionID: "<id>",
@@ -395,7 +432,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcCall != nil {
-        // handle response
+        switch res.UcCall.Mapped.Type {
+            case shared.UcCallMappedTypeMapOfAny:
+                // res.UcCall.Mapped.MapOfAny is populated
+            case shared.UcCallMappedTypeStr:
+                // res.UcCall.Mapped.Str is populated
+            case shared.UcCallMappedTypeNumber:
+                // res.UcCall.Mapped.Number is populated
+            case shared.UcCallMappedTypeBoolean:
+                // res.UcCall.Mapped.Boolean is populated
+            case shared.UcCallMappedTypeArrayOfUcCall5:
+                // res.UcCall.Mapped.ArrayOfUcCall5 is populated
+        }
+
     }
 }
 ```

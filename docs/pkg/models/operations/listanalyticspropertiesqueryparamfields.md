@@ -25,3 +25,4 @@ value := operations.ListAnalyticsPropertiesQueryParamFieldsID
 | `ListAnalyticsPropertiesQueryParamFieldsParentID`  | parent_id                                          |
 | `ListAnalyticsPropertiesQueryParamFieldsMetadata`  | metadata                                           |
 | `ListAnalyticsPropertiesQueryParamFieldsRaw`       | raw                                                |
+| `ListAnalyticsPropertiesQueryParamFieldsMapped`    | mapped                                             |

@@ -37,3 +37,4 @@ value := operations.PatchHrisBankaccountQueryParamFieldsID
 | `PatchHrisBankaccountQueryParamFieldsHolderName`         | holder_name                                              |
 | `PatchHrisBankaccountQueryParamFieldsMetadata`           | metadata                                                 |
 | `PatchHrisBankaccountQueryParamFieldsRaw`                | raw                                                      |
+| `PatchHrisBankaccountQueryParamFieldsMapped`             | mapped                                                   |

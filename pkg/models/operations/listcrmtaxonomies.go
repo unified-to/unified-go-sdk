@@ -18,6 +18,7 @@ const (
 	ListCrmTaxonomiesQueryParamFieldsType     ListCrmTaxonomiesQueryParamFields = "type"
 	ListCrmTaxonomiesQueryParamFieldsMetadata ListCrmTaxonomiesQueryParamFields = "metadata"
 	ListCrmTaxonomiesQueryParamFieldsRaw      ListCrmTaxonomiesQueryParamFields = "raw"
+	ListCrmTaxonomiesQueryParamFieldsMapped   ListCrmTaxonomiesQueryParamFields = "mapped"
 )
 
 func (e ListCrmTaxonomiesQueryParamFields) ToPointer() *ListCrmTaxonomiesQueryParamFields {
@@ -33,6 +34,7 @@ func ListCrmTaxonomiesQueryParamFieldsValues() []ListCrmTaxonomiesQueryParamFiel
 		ListCrmTaxonomiesQueryParamFieldsType,
 		ListCrmTaxonomiesQueryParamFieldsMetadata,
 		ListCrmTaxonomiesQueryParamFieldsRaw,
+		ListCrmTaxonomiesQueryParamFieldsMapped,
 	}
 }
 func (e *ListCrmTaxonomiesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -52,6 +54,8 @@ func (e *ListCrmTaxonomiesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCrmTaxonomiesQueryParamFields(v)
 		return nil
 	default:

@@ -30,3 +30,4 @@ value := operations.UpdateComputeKeyQueryParamFieldsID
 | `UpdateComputeKeyQueryParamFieldsExpiresAt`   | expires_at                                    |
 | `UpdateComputeKeyQueryParamFieldsMetadata`    | metadata                                      |
 | `UpdateComputeKeyQueryParamFieldsRaw`         | raw                                           |
+| `UpdateComputeKeyQueryParamFieldsMapped`      | mapped                                        |

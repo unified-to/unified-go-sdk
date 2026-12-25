@@ -35,6 +35,7 @@ const (
 	UpdateHealthcarePatientQueryParamFieldsContacts         UpdateHealthcarePatientQueryParamFields = "contacts"
 	UpdateHealthcarePatientQueryParamFieldsMetadata         UpdateHealthcarePatientQueryParamFields = "metadata"
 	UpdateHealthcarePatientQueryParamFieldsRaw              UpdateHealthcarePatientQueryParamFields = "raw"
+	UpdateHealthcarePatientQueryParamFieldsMapped           UpdateHealthcarePatientQueryParamFields = "mapped"
 	UpdateHealthcarePatientQueryParamFieldsUnifiedPersonIds UpdateHealthcarePatientQueryParamFields = "__unified_person_ids"
 )
 
@@ -68,6 +69,7 @@ func UpdateHealthcarePatientQueryParamFieldsValues() []UpdateHealthcarePatientQu
 		UpdateHealthcarePatientQueryParamFieldsContacts,
 		UpdateHealthcarePatientQueryParamFieldsMetadata,
 		UpdateHealthcarePatientQueryParamFieldsRaw,
+		UpdateHealthcarePatientQueryParamFieldsMapped,
 		UpdateHealthcarePatientQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -122,6 +124,8 @@ func (e *UpdateHealthcarePatientQueryParamFields) UnmarshalJSON(data []byte) err
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = UpdateHealthcarePatientQueryParamFields(v)

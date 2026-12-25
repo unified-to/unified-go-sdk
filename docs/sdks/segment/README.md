@@ -44,7 +44,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSegment != nil {
-        // handle response
+        switch res.CdpSegment.Mapped.Type {
+            case shared.CdpSegmentMappedTypeMapOfAny:
+                // res.CdpSegment.Mapped.MapOfAny is populated
+            case shared.CdpSegmentMappedTypeStr:
+                // res.CdpSegment.Mapped.Str is populated
+            case shared.CdpSegmentMappedTypeNumber:
+                // res.CdpSegment.Mapped.Number is populated
+            case shared.CdpSegmentMappedTypeBoolean:
+                // res.CdpSegment.Mapped.Boolean is populated
+            case shared.CdpSegmentMappedTypeArrayOfCdpSegment5:
+                // res.CdpSegment.Mapped.ArrayOfCdpSegment5 is populated
+        }
+
     }
 }
 ```
@@ -82,6 +94,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -99,7 +112,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSegment != nil {
-        // handle response
+        switch res.CdpSegment.Mapped.Type {
+            case shared.CdpSegmentMappedTypeMapOfAny:
+                // res.CdpSegment.Mapped.MapOfAny is populated
+            case shared.CdpSegmentMappedTypeStr:
+                // res.CdpSegment.Mapped.Str is populated
+            case shared.CdpSegmentMappedTypeNumber:
+                // res.CdpSegment.Mapped.Number is populated
+            case shared.CdpSegmentMappedTypeBoolean:
+                // res.CdpSegment.Mapped.Boolean is populated
+            case shared.CdpSegmentMappedTypeArrayOfCdpSegment5:
+                // res.CdpSegment.Mapped.ArrayOfCdpSegment5 is populated
+        }
+
     }
 }
 ```
@@ -210,7 +235,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSegment != nil {
-        // handle response
+        switch res.CdpSegment.Mapped.Type {
+            case shared.CdpSegmentMappedTypeMapOfAny:
+                // res.CdpSegment.Mapped.MapOfAny is populated
+            case shared.CdpSegmentMappedTypeStr:
+                // res.CdpSegment.Mapped.Str is populated
+            case shared.CdpSegmentMappedTypeNumber:
+                // res.CdpSegment.Mapped.Number is populated
+            case shared.CdpSegmentMappedTypeBoolean:
+                // res.CdpSegment.Mapped.Boolean is populated
+            case shared.CdpSegmentMappedTypeArrayOfCdpSegment5:
+                // res.CdpSegment.Mapped.ArrayOfCdpSegment5 is populated
+        }
+
     }
 }
 ```
@@ -322,7 +359,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpSegment != nil {
-        // handle response
+        switch res.CdpSegment.Mapped.Type {
+            case shared.CdpSegmentMappedTypeMapOfAny:
+                // res.CdpSegment.Mapped.MapOfAny is populated
+            case shared.CdpSegmentMappedTypeStr:
+                // res.CdpSegment.Mapped.Str is populated
+            case shared.CdpSegmentMappedTypeNumber:
+                // res.CdpSegment.Mapped.Number is populated
+            case shared.CdpSegmentMappedTypeBoolean:
+                // res.CdpSegment.Mapped.Boolean is populated
+            case shared.CdpSegmentMappedTypeArrayOfCdpSegment5:
+                // res.CdpSegment.Mapped.ArrayOfCdpSegment5 is populated
+        }
+
     }
 }
 ```

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingPurchasereceipt1 struct {
+}
+
+func (a AccountingPurchasereceipt1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingPurchasereceipt1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingpurchasereceipt1
+// #endregion class-body-accountingpurchasereceipt1
+
+type AccountingPurchasereceipt5Type string
+
+const (
+	AccountingPurchasereceipt5TypeAccountingPurchasereceipt1 AccountingPurchasereceipt5Type = "AccountingPurchasereceipt_1"
+	AccountingPurchasereceipt5TypeStr                        AccountingPurchasereceipt5Type = "str"
+	AccountingPurchasereceipt5TypeNumber                     AccountingPurchasereceipt5Type = "number"
+	AccountingPurchasereceipt5TypeBoolean                    AccountingPurchasereceipt5Type = "boolean"
+)
+
+type AccountingPurchasereceipt5 struct {
+	AccountingPurchasereceipt1 *AccountingPurchasereceipt1 `queryParam:"inline" union:"member"`
+	Str                        *string                     `queryParam:"inline" union:"member"`
+	Number                     *float64                    `queryParam:"inline" union:"member"`
+	Boolean                    *bool                       `queryParam:"inline" union:"member"`
+
+	Type AccountingPurchasereceipt5Type
+}
+
+func CreateAccountingPurchasereceipt5AccountingPurchasereceipt1(accountingPurchasereceipt1 AccountingPurchasereceipt1) AccountingPurchasereceipt5 {
+	typ := AccountingPurchasereceipt5TypeAccountingPurchasereceipt1
+
+	return AccountingPurchasereceipt5{
+		AccountingPurchasereceipt1: &accountingPurchasereceipt1,
+		Type:                       typ,
+	}
+}
+
+func CreateAccountingPurchasereceipt5Str(str string) AccountingPurchasereceipt5 {
+	typ := AccountingPurchasereceipt5TypeStr
+
+	return AccountingPurchasereceipt5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingPurchasereceipt5Number(number float64) AccountingPurchasereceipt5 {
+	typ := AccountingPurchasereceipt5TypeNumber
+
+	return AccountingPurchasereceipt5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingPurchasereceipt5Boolean(boolean bool) AccountingPurchasereceipt5 {
+	typ := AccountingPurchasereceipt5TypeBoolean
+
+	return AccountingPurchasereceipt5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingPurchasereceipt5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingPurchasereceipt5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingPurchasereceipt1 AccountingPurchasereceipt1 = AccountingPurchasereceipt1{}
+	if err := utils.UnmarshalJSON(data, &accountingPurchasereceipt1, "", true, nil); err == nil {
+		u.AccountingPurchasereceipt1 = &accountingPurchasereceipt1
+		u.Type = AccountingPurchasereceipt5TypeAccountingPurchasereceipt1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingPurchasereceipt5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingPurchasereceipt5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingPurchasereceipt5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingPurchasereceipt5", string(data))
+}
+
+func (u AccountingPurchasereceipt5) MarshalJSON() ([]byte, error) {
+	if u.AccountingPurchasereceipt1 != nil {
+		return utils.MarshalJSON(u.AccountingPurchasereceipt1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingPurchasereceipt5: all fields are null")
+}
+
+type AccountingPurchasereceiptMappedType string
+
+const (
+	AccountingPurchasereceiptMappedTypeMapOfAny                          AccountingPurchasereceiptMappedType = "mapOfAny"
+	AccountingPurchasereceiptMappedTypeStr                               AccountingPurchasereceiptMappedType = "str"
+	AccountingPurchasereceiptMappedTypeNumber                            AccountingPurchasereceiptMappedType = "number"
+	AccountingPurchasereceiptMappedTypeBoolean                           AccountingPurchasereceiptMappedType = "boolean"
+	AccountingPurchasereceiptMappedTypeArrayOfAccountingPurchasereceipt5 AccountingPurchasereceiptMappedType = "arrayOfAccountingPurchasereceipt5"
+)
+
+// AccountingPurchasereceiptMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingPurchasereceiptMapped struct {
+	MapOfAny                          map[string]any               `queryParam:"inline" union:"member"`
+	Str                               *string                      `queryParam:"inline" union:"member"`
+	Number                            *float64                     `queryParam:"inline" union:"member"`
+	Boolean                           *bool                        `queryParam:"inline" union:"member"`
+	ArrayOfAccountingPurchasereceipt5 []AccountingPurchasereceipt5 `queryParam:"inline" union:"member"`
+
+	Type AccountingPurchasereceiptMappedType
+}
+
+func CreateAccountingPurchasereceiptMappedMapOfAny(mapOfAny map[string]any) AccountingPurchasereceiptMapped {
+	typ := AccountingPurchasereceiptMappedTypeMapOfAny
+
+	return AccountingPurchasereceiptMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingPurchasereceiptMappedStr(str string) AccountingPurchasereceiptMapped {
+	typ := AccountingPurchasereceiptMappedTypeStr
+
+	return AccountingPurchasereceiptMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingPurchasereceiptMappedNumber(number float64) AccountingPurchasereceiptMapped {
+	typ := AccountingPurchasereceiptMappedTypeNumber
+
+	return AccountingPurchasereceiptMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingPurchasereceiptMappedBoolean(boolean bool) AccountingPurchasereceiptMapped {
+	typ := AccountingPurchasereceiptMappedTypeBoolean
+
+	return AccountingPurchasereceiptMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingPurchasereceiptMappedArrayOfAccountingPurchasereceipt5(arrayOfAccountingPurchasereceipt5 []AccountingPurchasereceipt5) AccountingPurchasereceiptMapped {
+	typ := AccountingPurchasereceiptMappedTypeArrayOfAccountingPurchasereceipt5
+
+	return AccountingPurchasereceiptMapped{
+		ArrayOfAccountingPurchasereceipt5: arrayOfAccountingPurchasereceipt5,
+		Type:                              typ,
+	}
+}
+
+func (u *AccountingPurchasereceiptMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingPurchasereceiptMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingPurchasereceiptMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingPurchasereceiptMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingPurchasereceiptMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingPurchasereceiptMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingPurchasereceipt5 []AccountingPurchasereceipt5 = []AccountingPurchasereceipt5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingPurchasereceipt5, "", true, nil); err == nil {
+		u.ArrayOfAccountingPurchasereceipt5 = arrayOfAccountingPurchasereceipt5
+		u.Type = AccountingPurchasereceiptMappedTypeArrayOfAccountingPurchasereceipt5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingPurchasereceiptMapped", string(data))
+}
+
+func (u AccountingPurchasereceiptMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingPurchasereceipt5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingPurchasereceipt5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingPurchasereceiptMapped: all fields are null")
+}
 
 type AccountingPurchasereceiptStatus string
 
@@ -48,7 +318,9 @@ type AccountingPurchasereceipt struct {
 	Currency  *string                             `json:"currency,omitempty"`
 	ID        *string                             `json:"id,omitempty"`
 	Lineitems []AccountingPurchasereceiptLineitem `json:"lineitems,omitempty"`
-	Metadata  []AccountingMetadata                `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingPurchasereceiptMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata             `json:"metadata,omitempty"`
 	// supplier delivery note / packing slip / memo — NOT a separate reference field
 	Notes          *string `json:"notes,omitempty"`
 	OrganizationID *string `json:"organization_id,omitempty"`
@@ -115,6 +387,13 @@ func (a *AccountingPurchasereceipt) GetLineitems() []AccountingPurchasereceiptLi
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingPurchasereceipt) GetMapped() *AccountingPurchasereceiptMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingPurchasereceipt) GetMetadata() []AccountingMetadata {

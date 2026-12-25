@@ -41,3 +41,4 @@ value := operations.PatchHrisTaxwithholdingQueryParamFieldsID
 | `PatchHrisTaxwithholdingQueryParamFieldsEffectiveAt`             | effective_at                                                     |
 | `PatchHrisTaxwithholdingQueryParamFieldsMetadata`                | metadata                                                         |
 | `PatchHrisTaxwithholdingQueryParamFieldsRaw`                     | raw                                                              |
+| `PatchHrisTaxwithholdingQueryParamFieldsMapped`                  | mapped                                                           |

@@ -36,3 +36,4 @@ value := operations.PatchHrisDeviceQueryParamFieldsID
 | `PatchHrisDeviceQueryParamFieldsIsMissing`          | is_missing                                          |
 | `PatchHrisDeviceQueryParamFieldsMetadata`           | metadata                                            |
 | `PatchHrisDeviceQueryParamFieldsRaw`                | raw                                                 |
+| `PatchHrisDeviceQueryParamFieldsMapped`             | mapped                                              |

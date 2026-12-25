@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -98,6 +100,274 @@ func (e *ComputeTemplateGpuModel) IsExact() bool {
 	return false
 }
 
+type ComputeTemplate1 struct {
+}
+
+func (c ComputeTemplate1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeTemplate1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computetemplate1
+// #endregion class-body-computetemplate1
+
+type ComputeTemplate5Type string
+
+const (
+	ComputeTemplate5TypeComputeTemplate1 ComputeTemplate5Type = "ComputeTemplate_1"
+	ComputeTemplate5TypeStr              ComputeTemplate5Type = "str"
+	ComputeTemplate5TypeNumber           ComputeTemplate5Type = "number"
+	ComputeTemplate5TypeBoolean          ComputeTemplate5Type = "boolean"
+)
+
+type ComputeTemplate5 struct {
+	ComputeTemplate1 *ComputeTemplate1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type ComputeTemplate5Type
+}
+
+func CreateComputeTemplate5ComputeTemplate1(computeTemplate1 ComputeTemplate1) ComputeTemplate5 {
+	typ := ComputeTemplate5TypeComputeTemplate1
+
+	return ComputeTemplate5{
+		ComputeTemplate1: &computeTemplate1,
+		Type:             typ,
+	}
+}
+
+func CreateComputeTemplate5Str(str string) ComputeTemplate5 {
+	typ := ComputeTemplate5TypeStr
+
+	return ComputeTemplate5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeTemplate5Number(number float64) ComputeTemplate5 {
+	typ := ComputeTemplate5TypeNumber
+
+	return ComputeTemplate5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeTemplate5Boolean(boolean bool) ComputeTemplate5 {
+	typ := ComputeTemplate5TypeBoolean
+
+	return ComputeTemplate5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeTemplate5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeTemplate5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeTemplate1 ComputeTemplate1 = ComputeTemplate1{}
+	if err := utils.UnmarshalJSON(data, &computeTemplate1, "", true, nil); err == nil {
+		u.ComputeTemplate1 = &computeTemplate1
+		u.Type = ComputeTemplate5TypeComputeTemplate1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeTemplate5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeTemplate5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeTemplate5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeTemplate5", string(data))
+}
+
+func (u ComputeTemplate5) MarshalJSON() ([]byte, error) {
+	if u.ComputeTemplate1 != nil {
+		return utils.MarshalJSON(u.ComputeTemplate1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeTemplate5: all fields are null")
+}
+
+type ComputeTemplateMappedType string
+
+const (
+	ComputeTemplateMappedTypeMapOfAny                ComputeTemplateMappedType = "mapOfAny"
+	ComputeTemplateMappedTypeStr                     ComputeTemplateMappedType = "str"
+	ComputeTemplateMappedTypeNumber                  ComputeTemplateMappedType = "number"
+	ComputeTemplateMappedTypeBoolean                 ComputeTemplateMappedType = "boolean"
+	ComputeTemplateMappedTypeArrayOfComputeTemplate5 ComputeTemplateMappedType = "arrayOfComputeTemplate5"
+)
+
+// ComputeTemplateMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeTemplateMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfComputeTemplate5 []ComputeTemplate5 `queryParam:"inline" union:"member"`
+
+	Type ComputeTemplateMappedType
+}
+
+func CreateComputeTemplateMappedMapOfAny(mapOfAny map[string]any) ComputeTemplateMapped {
+	typ := ComputeTemplateMappedTypeMapOfAny
+
+	return ComputeTemplateMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeTemplateMappedStr(str string) ComputeTemplateMapped {
+	typ := ComputeTemplateMappedTypeStr
+
+	return ComputeTemplateMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeTemplateMappedNumber(number float64) ComputeTemplateMapped {
+	typ := ComputeTemplateMappedTypeNumber
+
+	return ComputeTemplateMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeTemplateMappedBoolean(boolean bool) ComputeTemplateMapped {
+	typ := ComputeTemplateMappedTypeBoolean
+
+	return ComputeTemplateMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeTemplateMappedArrayOfComputeTemplate5(arrayOfComputeTemplate5 []ComputeTemplate5) ComputeTemplateMapped {
+	typ := ComputeTemplateMappedTypeArrayOfComputeTemplate5
+
+	return ComputeTemplateMapped{
+		ArrayOfComputeTemplate5: arrayOfComputeTemplate5,
+		Type:                    typ,
+	}
+}
+
+func (u *ComputeTemplateMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeTemplateMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeTemplateMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeTemplateMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeTemplateMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeTemplateMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeTemplate5 []ComputeTemplate5 = []ComputeTemplate5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeTemplate5, "", true, nil); err == nil {
+		u.ArrayOfComputeTemplate5 = arrayOfComputeTemplate5
+		u.Type = ComputeTemplateMappedTypeArrayOfComputeTemplate5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeTemplateMapped", string(data))
+}
+
+func (u ComputeTemplateMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeTemplate5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeTemplate5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeTemplateMapped: all fields are null")
+}
+
 // ComputeTemplateStatus - Normalized build status
 type ComputeTemplateStatus string
 
@@ -160,6 +430,8 @@ type ComputeTemplate struct {
 	IsPublic *bool `json:"is_public,omitempty"`
 	// When an instance was last started from this template (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ComputeTemplateMapped `json:"mapped,omitempty"`
 	// Default memory in MiB
 	MemoryMb *float64 `json:"memory_mb,omitempty"`
 	// Vendor labels, tags and metadata
@@ -271,6 +543,13 @@ func (c *ComputeTemplate) GetLastUsedAt() *time.Time {
 		return nil
 	}
 	return c.LastUsedAt
+}
+
+func (c *ComputeTemplate) GetMapped() *ComputeTemplateMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeTemplate) GetMemoryMb() *float64 {

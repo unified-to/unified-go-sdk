@@ -24,3 +24,4 @@ value := operations.GetFormsSubmissionQueryParamFieldsID
 | `GetFormsSubmissionQueryParamFieldsAnswers`         | answers                                             |
 | `GetFormsSubmissionQueryParamFieldsMetadata`        | metadata                                            |
 | `GetFormsSubmissionQueryParamFieldsRaw`             | raw                                                 |
+| `GetFormsSubmissionQueryParamFieldsMapped`          | mapped                                              |

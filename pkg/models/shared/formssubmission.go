@@ -3,20 +3,292 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type FormsSubmission1 struct {
+}
+
+func (f FormsSubmission1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(f, "", false)
+}
+
+func (f *FormsSubmission1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &f, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-formssubmission1
+// #endregion class-body-formssubmission1
+
+type FormsSubmission5Type string
+
+const (
+	FormsSubmission5TypeFormsSubmission1 FormsSubmission5Type = "FormsSubmission_1"
+	FormsSubmission5TypeStr              FormsSubmission5Type = "str"
+	FormsSubmission5TypeNumber           FormsSubmission5Type = "number"
+	FormsSubmission5TypeBoolean          FormsSubmission5Type = "boolean"
+)
+
+type FormsSubmission5 struct {
+	FormsSubmission1 *FormsSubmission1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type FormsSubmission5Type
+}
+
+func CreateFormsSubmission5FormsSubmission1(formsSubmission1 FormsSubmission1) FormsSubmission5 {
+	typ := FormsSubmission5TypeFormsSubmission1
+
+	return FormsSubmission5{
+		FormsSubmission1: &formsSubmission1,
+		Type:             typ,
+	}
+}
+
+func CreateFormsSubmission5Str(str string) FormsSubmission5 {
+	typ := FormsSubmission5TypeStr
+
+	return FormsSubmission5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateFormsSubmission5Number(number float64) FormsSubmission5 {
+	typ := FormsSubmission5TypeNumber
+
+	return FormsSubmission5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateFormsSubmission5Boolean(boolean bool) FormsSubmission5 {
+	typ := FormsSubmission5TypeBoolean
+
+	return FormsSubmission5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *FormsSubmission5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = FormsSubmission5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var formsSubmission1 FormsSubmission1 = FormsSubmission1{}
+	if err := utils.UnmarshalJSON(data, &formsSubmission1, "", true, nil); err == nil {
+		u.FormsSubmission1 = &formsSubmission1
+		u.Type = FormsSubmission5TypeFormsSubmission1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = FormsSubmission5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = FormsSubmission5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = FormsSubmission5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for FormsSubmission5", string(data))
+}
+
+func (u FormsSubmission5) MarshalJSON() ([]byte, error) {
+	if u.FormsSubmission1 != nil {
+		return utils.MarshalJSON(u.FormsSubmission1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type FormsSubmission5: all fields are null")
+}
+
+type FormsSubmissionMappedType string
+
+const (
+	FormsSubmissionMappedTypeMapOfAny                FormsSubmissionMappedType = "mapOfAny"
+	FormsSubmissionMappedTypeStr                     FormsSubmissionMappedType = "str"
+	FormsSubmissionMappedTypeNumber                  FormsSubmissionMappedType = "number"
+	FormsSubmissionMappedTypeBoolean                 FormsSubmissionMappedType = "boolean"
+	FormsSubmissionMappedTypeArrayOfFormsSubmission5 FormsSubmissionMappedType = "arrayOfFormsSubmission5"
+)
+
+// FormsSubmissionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type FormsSubmissionMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfFormsSubmission5 []FormsSubmission5 `queryParam:"inline" union:"member"`
+
+	Type FormsSubmissionMappedType
+}
+
+func CreateFormsSubmissionMappedMapOfAny(mapOfAny map[string]any) FormsSubmissionMapped {
+	typ := FormsSubmissionMappedTypeMapOfAny
+
+	return FormsSubmissionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateFormsSubmissionMappedStr(str string) FormsSubmissionMapped {
+	typ := FormsSubmissionMappedTypeStr
+
+	return FormsSubmissionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateFormsSubmissionMappedNumber(number float64) FormsSubmissionMapped {
+	typ := FormsSubmissionMappedTypeNumber
+
+	return FormsSubmissionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateFormsSubmissionMappedBoolean(boolean bool) FormsSubmissionMapped {
+	typ := FormsSubmissionMappedTypeBoolean
+
+	return FormsSubmissionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateFormsSubmissionMappedArrayOfFormsSubmission5(arrayOfFormsSubmission5 []FormsSubmission5) FormsSubmissionMapped {
+	typ := FormsSubmissionMappedTypeArrayOfFormsSubmission5
+
+	return FormsSubmissionMapped{
+		ArrayOfFormsSubmission5: arrayOfFormsSubmission5,
+		Type:                    typ,
+	}
+}
+
+func (u *FormsSubmissionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = FormsSubmissionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = FormsSubmissionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = FormsSubmissionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = FormsSubmissionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = FormsSubmissionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfFormsSubmission5 []FormsSubmission5 = []FormsSubmission5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfFormsSubmission5, "", true, nil); err == nil {
+		u.ArrayOfFormsSubmission5 = arrayOfFormsSubmission5
+		u.Type = FormsSubmissionMappedTypeArrayOfFormsSubmission5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for FormsSubmissionMapped", string(data))
+}
+
+func (u FormsSubmissionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfFormsSubmission5 != nil {
+		return utils.MarshalJSON(u.ArrayOfFormsSubmission5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type FormsSubmissionMapped: all fields are null")
+}
+
 type FormsSubmission struct {
 	Answers []FormAnswer `json:"answers"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt       *time.Time      `json:"created_at,omitempty"`
-	FormID          string          `json:"form_id"`
-	ID              *string         `json:"id,omitempty"`
-	Metadata        []FormsMetadata `json:"metadata,omitempty"`
-	Raw             map[string]any  `json:"raw,omitempty"`
-	RespondentEmail *string         `json:"respondent_email,omitempty"`
-	RespondentName  *string         `json:"respondent_name,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	FormID    string     `json:"form_id"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped          *FormsSubmissionMapped `json:"mapped,omitempty"`
+	Metadata        []FormsMetadata        `json:"metadata,omitempty"`
+	Raw             map[string]any         `json:"raw,omitempty"`
+	RespondentEmail *string                `json:"respondent_email,omitempty"`
+	RespondentName  *string                `json:"respondent_name,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -58,6 +330,13 @@ func (f *FormsSubmission) GetID() *string {
 		return nil
 	}
 	return f.ID
+}
+
+func (f *FormsSubmission) GetMapped() *FormsSubmissionMapped {
+	if f == nil {
+		return nil
+	}
+	return f.Mapped
 }
 
 func (f *FormsSubmission) GetMetadata() []FormsMetadata {

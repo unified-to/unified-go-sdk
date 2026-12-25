@@ -38,6 +38,7 @@ const (
 	ListVerificationRequestsQueryParamFieldsResponseSource            ListVerificationRequestsQueryParamFields = "response_source"
 	ListVerificationRequestsQueryParamFieldsMetadata                  ListVerificationRequestsQueryParamFields = "metadata"
 	ListVerificationRequestsQueryParamFieldsRaw                       ListVerificationRequestsQueryParamFields = "raw"
+	ListVerificationRequestsQueryParamFieldsMapped                    ListVerificationRequestsQueryParamFields = "mapped"
 )
 
 func (e ListVerificationRequestsQueryParamFields) ToPointer() *ListVerificationRequestsQueryParamFields {
@@ -73,6 +74,7 @@ func ListVerificationRequestsQueryParamFieldsValues() []ListVerificationRequests
 		ListVerificationRequestsQueryParamFieldsResponseSource,
 		ListVerificationRequestsQueryParamFieldsMetadata,
 		ListVerificationRequestsQueryParamFieldsRaw,
+		ListVerificationRequestsQueryParamFieldsMapped,
 	}
 }
 func (e *ListVerificationRequestsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -132,6 +134,8 @@ func (e *ListVerificationRequestsQueryParamFields) UnmarshalJSON(data []byte) er
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListVerificationRequestsQueryParamFields(v)
 		return nil
 	default:

@@ -53,6 +53,7 @@ const (
 	PatchShippingShipmentQueryParamFieldsLineitems                 PatchShippingShipmentQueryParamFields = "lineitems"
 	PatchShippingShipmentQueryParamFieldsMetadata                  PatchShippingShipmentQueryParamFields = "metadata"
 	PatchShippingShipmentQueryParamFieldsRaw                       PatchShippingShipmentQueryParamFields = "raw"
+	PatchShippingShipmentQueryParamFieldsMapped                    PatchShippingShipmentQueryParamFields = "mapped"
 )
 
 func (e PatchShippingShipmentQueryParamFields) ToPointer() *PatchShippingShipmentQueryParamFields {
@@ -103,6 +104,7 @@ func PatchShippingShipmentQueryParamFieldsValues() []PatchShippingShipmentQueryP
 		PatchShippingShipmentQueryParamFieldsLineitems,
 		PatchShippingShipmentQueryParamFieldsMetadata,
 		PatchShippingShipmentQueryParamFieldsRaw,
+		PatchShippingShipmentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchShippingShipmentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -192,6 +194,8 @@ func (e *PatchShippingShipmentQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchShippingShipmentQueryParamFields(v)
 		return nil
 	default:

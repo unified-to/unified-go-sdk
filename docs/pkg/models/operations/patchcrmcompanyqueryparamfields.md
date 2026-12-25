@@ -37,3 +37,4 @@ value := operations.PatchCrmCompanyQueryParamFieldsID
 | `PatchCrmCompanyQueryParamFieldsDomains`     | domains                                      |
 | `PatchCrmCompanyQueryParamFieldsLogoURL`     | logo_url                                     |
 | `PatchCrmCompanyQueryParamFieldsRaw`         | raw                                          |
+| `PatchCrmCompanyQueryParamFieldsMapped`      | mapped                                       |

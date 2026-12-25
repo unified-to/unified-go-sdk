@@ -27,6 +27,7 @@ const (
 	CreateUcCallQueryParamFieldsType                   CreateUcCallQueryParamFields = "type"
 	CreateUcCallQueryParamFieldsMetadata               CreateUcCallQueryParamFields = "metadata"
 	CreateUcCallQueryParamFieldsRaw                    CreateUcCallQueryParamFields = "raw"
+	CreateUcCallQueryParamFieldsMapped                 CreateUcCallQueryParamFields = "mapped"
 	CreateUcCallQueryParamFieldsConversationIdentifier CreateUcCallQueryParamFields = "conversation_identifier"
 	CreateUcCallQueryParamFieldsStatus                 CreateUcCallQueryParamFields = "status"
 	CreateUcCallQueryParamFieldsAnswerAt               CreateUcCallQueryParamFields = "answer_at"
@@ -63,6 +64,7 @@ func CreateUcCallQueryParamFieldsValues() []CreateUcCallQueryParamFields {
 		CreateUcCallQueryParamFieldsType,
 		CreateUcCallQueryParamFieldsMetadata,
 		CreateUcCallQueryParamFieldsRaw,
+		CreateUcCallQueryParamFieldsMapped,
 		CreateUcCallQueryParamFieldsConversationIdentifier,
 		CreateUcCallQueryParamFieldsStatus,
 		CreateUcCallQueryParamFieldsAnswerAt,
@@ -112,6 +114,8 @@ func (e *CreateUcCallQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "conversation_identifier":
 		fallthrough

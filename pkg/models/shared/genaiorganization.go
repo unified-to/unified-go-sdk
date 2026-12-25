@@ -3,18 +3,290 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type GenaiOrganization1 struct {
+}
+
+func (g GenaiOrganization1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiOrganization1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaiorganization1
+// #endregion class-body-genaiorganization1
+
+type GenaiOrganization5Type string
+
+const (
+	GenaiOrganization5TypeGenaiOrganization1 GenaiOrganization5Type = "GenaiOrganization_1"
+	GenaiOrganization5TypeStr                GenaiOrganization5Type = "str"
+	GenaiOrganization5TypeNumber             GenaiOrganization5Type = "number"
+	GenaiOrganization5TypeBoolean            GenaiOrganization5Type = "boolean"
+)
+
+type GenaiOrganization5 struct {
+	GenaiOrganization1 *GenaiOrganization1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type GenaiOrganization5Type
+}
+
+func CreateGenaiOrganization5GenaiOrganization1(genaiOrganization1 GenaiOrganization1) GenaiOrganization5 {
+	typ := GenaiOrganization5TypeGenaiOrganization1
+
+	return GenaiOrganization5{
+		GenaiOrganization1: &genaiOrganization1,
+		Type:               typ,
+	}
+}
+
+func CreateGenaiOrganization5Str(str string) GenaiOrganization5 {
+	typ := GenaiOrganization5TypeStr
+
+	return GenaiOrganization5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiOrganization5Number(number float64) GenaiOrganization5 {
+	typ := GenaiOrganization5TypeNumber
+
+	return GenaiOrganization5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiOrganization5Boolean(boolean bool) GenaiOrganization5 {
+	typ := GenaiOrganization5TypeBoolean
+
+	return GenaiOrganization5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiOrganization5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiOrganization5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiOrganization1 GenaiOrganization1 = GenaiOrganization1{}
+	if err := utils.UnmarshalJSON(data, &genaiOrganization1, "", true, nil); err == nil {
+		u.GenaiOrganization1 = &genaiOrganization1
+		u.Type = GenaiOrganization5TypeGenaiOrganization1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiOrganization5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiOrganization5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiOrganization5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiOrganization5", string(data))
+}
+
+func (u GenaiOrganization5) MarshalJSON() ([]byte, error) {
+	if u.GenaiOrganization1 != nil {
+		return utils.MarshalJSON(u.GenaiOrganization1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiOrganization5: all fields are null")
+}
+
+type GenaiOrganizationMappedType string
+
+const (
+	GenaiOrganizationMappedTypeMapOfAny                  GenaiOrganizationMappedType = "mapOfAny"
+	GenaiOrganizationMappedTypeStr                       GenaiOrganizationMappedType = "str"
+	GenaiOrganizationMappedTypeNumber                    GenaiOrganizationMappedType = "number"
+	GenaiOrganizationMappedTypeBoolean                   GenaiOrganizationMappedType = "boolean"
+	GenaiOrganizationMappedTypeArrayOfGenaiOrganization5 GenaiOrganizationMappedType = "arrayOfGenaiOrganization5"
+)
+
+// GenaiOrganizationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiOrganizationMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfGenaiOrganization5 []GenaiOrganization5 `queryParam:"inline" union:"member"`
+
+	Type GenaiOrganizationMappedType
+}
+
+func CreateGenaiOrganizationMappedMapOfAny(mapOfAny map[string]any) GenaiOrganizationMapped {
+	typ := GenaiOrganizationMappedTypeMapOfAny
+
+	return GenaiOrganizationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiOrganizationMappedStr(str string) GenaiOrganizationMapped {
+	typ := GenaiOrganizationMappedTypeStr
+
+	return GenaiOrganizationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiOrganizationMappedNumber(number float64) GenaiOrganizationMapped {
+	typ := GenaiOrganizationMappedTypeNumber
+
+	return GenaiOrganizationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiOrganizationMappedBoolean(boolean bool) GenaiOrganizationMapped {
+	typ := GenaiOrganizationMappedTypeBoolean
+
+	return GenaiOrganizationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiOrganizationMappedArrayOfGenaiOrganization5(arrayOfGenaiOrganization5 []GenaiOrganization5) GenaiOrganizationMapped {
+	typ := GenaiOrganizationMappedTypeArrayOfGenaiOrganization5
+
+	return GenaiOrganizationMapped{
+		ArrayOfGenaiOrganization5: arrayOfGenaiOrganization5,
+		Type:                      typ,
+	}
+}
+
+func (u *GenaiOrganizationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiOrganizationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiOrganizationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiOrganizationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiOrganizationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiOrganizationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiOrganization5 []GenaiOrganization5 = []GenaiOrganization5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiOrganization5, "", true, nil); err == nil {
+		u.ArrayOfGenaiOrganization5 = arrayOfGenaiOrganization5
+		u.Type = GenaiOrganizationMappedTypeArrayOfGenaiOrganization5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiOrganizationMapped", string(data))
+}
+
+func (u GenaiOrganizationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiOrganization5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiOrganization5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiOrganizationMapped: all fields are null")
+}
+
 type GenaiOrganization struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time     `json:"created_at,omitempty"`
-	Description *string        `json:"description,omitempty"`
-	ID          *string        `json:"id,omitempty"`
-	IsActive    *bool          `json:"is_active,omitempty"`
-	Name        *string        `json:"name,omitempty"`
-	Raw         map[string]any `json:"raw,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiOrganizationMapped `json:"mapped,omitempty"`
+	Name   *string                  `json:"name,omitempty"`
+	Raw    map[string]any           `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -56,6 +328,13 @@ func (g *GenaiOrganization) GetIsActive() *bool {
 		return nil
 	}
 	return g.IsActive
+}
+
+func (g *GenaiOrganization) GetMapped() *GenaiOrganizationMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiOrganization) GetName() *string {

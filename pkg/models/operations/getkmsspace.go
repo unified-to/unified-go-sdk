@@ -23,6 +23,7 @@ const (
 	GetKmsSpaceQueryParamFieldsParentPageID GetKmsSpaceQueryParamFields = "parent_page_id"
 	GetKmsSpaceQueryParamFieldsMetadata     GetKmsSpaceQueryParamFields = "metadata"
 	GetKmsSpaceQueryParamFieldsRaw          GetKmsSpaceQueryParamFields = "raw"
+	GetKmsSpaceQueryParamFieldsMapped       GetKmsSpaceQueryParamFields = "mapped"
 )
 
 func (e GetKmsSpaceQueryParamFields) ToPointer() *GetKmsSpaceQueryParamFields {
@@ -43,6 +44,7 @@ func GetKmsSpaceQueryParamFieldsValues() []GetKmsSpaceQueryParamFields {
 		GetKmsSpaceQueryParamFieldsParentPageID,
 		GetKmsSpaceQueryParamFieldsMetadata,
 		GetKmsSpaceQueryParamFieldsRaw,
+		GetKmsSpaceQueryParamFieldsMapped,
 	}
 }
 func (e *GetKmsSpaceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *GetKmsSpaceQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetKmsSpaceQueryParamFields(v)
 		return nil
 	default:

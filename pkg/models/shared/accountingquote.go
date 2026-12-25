@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingQuote1 struct {
+}
+
+func (a AccountingQuote1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingQuote1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingquote1
+// #endregion class-body-accountingquote1
+
+type AccountingQuote5Type string
+
+const (
+	AccountingQuote5TypeAccountingQuote1 AccountingQuote5Type = "AccountingQuote_1"
+	AccountingQuote5TypeStr              AccountingQuote5Type = "str"
+	AccountingQuote5TypeNumber           AccountingQuote5Type = "number"
+	AccountingQuote5TypeBoolean          AccountingQuote5Type = "boolean"
+)
+
+type AccountingQuote5 struct {
+	AccountingQuote1 *AccountingQuote1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type AccountingQuote5Type
+}
+
+func CreateAccountingQuote5AccountingQuote1(accountingQuote1 AccountingQuote1) AccountingQuote5 {
+	typ := AccountingQuote5TypeAccountingQuote1
+
+	return AccountingQuote5{
+		AccountingQuote1: &accountingQuote1,
+		Type:             typ,
+	}
+}
+
+func CreateAccountingQuote5Str(str string) AccountingQuote5 {
+	typ := AccountingQuote5TypeStr
+
+	return AccountingQuote5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingQuote5Number(number float64) AccountingQuote5 {
+	typ := AccountingQuote5TypeNumber
+
+	return AccountingQuote5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingQuote5Boolean(boolean bool) AccountingQuote5 {
+	typ := AccountingQuote5TypeBoolean
+
+	return AccountingQuote5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingQuote5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingQuote5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingQuote1 AccountingQuote1 = AccountingQuote1{}
+	if err := utils.UnmarshalJSON(data, &accountingQuote1, "", true, nil); err == nil {
+		u.AccountingQuote1 = &accountingQuote1
+		u.Type = AccountingQuote5TypeAccountingQuote1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingQuote5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingQuote5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingQuote5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingQuote5", string(data))
+}
+
+func (u AccountingQuote5) MarshalJSON() ([]byte, error) {
+	if u.AccountingQuote1 != nil {
+		return utils.MarshalJSON(u.AccountingQuote1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingQuote5: all fields are null")
+}
+
+type AccountingQuoteMappedType string
+
+const (
+	AccountingQuoteMappedTypeMapOfAny                AccountingQuoteMappedType = "mapOfAny"
+	AccountingQuoteMappedTypeStr                     AccountingQuoteMappedType = "str"
+	AccountingQuoteMappedTypeNumber                  AccountingQuoteMappedType = "number"
+	AccountingQuoteMappedTypeBoolean                 AccountingQuoteMappedType = "boolean"
+	AccountingQuoteMappedTypeArrayOfAccountingQuote5 AccountingQuoteMappedType = "arrayOfAccountingQuote5"
+)
+
+// AccountingQuoteMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingQuoteMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfAccountingQuote5 []AccountingQuote5 `queryParam:"inline" union:"member"`
+
+	Type AccountingQuoteMappedType
+}
+
+func CreateAccountingQuoteMappedMapOfAny(mapOfAny map[string]any) AccountingQuoteMapped {
+	typ := AccountingQuoteMappedTypeMapOfAny
+
+	return AccountingQuoteMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingQuoteMappedStr(str string) AccountingQuoteMapped {
+	typ := AccountingQuoteMappedTypeStr
+
+	return AccountingQuoteMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingQuoteMappedNumber(number float64) AccountingQuoteMapped {
+	typ := AccountingQuoteMappedTypeNumber
+
+	return AccountingQuoteMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingQuoteMappedBoolean(boolean bool) AccountingQuoteMapped {
+	typ := AccountingQuoteMappedTypeBoolean
+
+	return AccountingQuoteMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingQuoteMappedArrayOfAccountingQuote5(arrayOfAccountingQuote5 []AccountingQuote5) AccountingQuoteMapped {
+	typ := AccountingQuoteMappedTypeArrayOfAccountingQuote5
+
+	return AccountingQuoteMapped{
+		ArrayOfAccountingQuote5: arrayOfAccountingQuote5,
+		Type:                    typ,
+	}
+}
+
+func (u *AccountingQuoteMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingQuoteMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingQuoteMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingQuoteMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingQuoteMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingQuoteMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingQuote5 []AccountingQuote5 = []AccountingQuote5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingQuote5, "", true, nil); err == nil {
+		u.ArrayOfAccountingQuote5 = arrayOfAccountingQuote5
+		u.Type = AccountingQuoteMappedTypeArrayOfAccountingQuote5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingQuoteMapped", string(data))
+}
+
+func (u AccountingQuoteMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingQuote5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingQuote5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingQuoteMapped: all fields are null")
+}
 
 // AccountingQuotePaymentTerms - unified payment terms enum, as on accounting_invoice / accounting_bill
 type AccountingQuotePaymentTerms string
@@ -161,6 +431,8 @@ type AccountingQuote struct {
 	// Xero Date, QBO TxnDate (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	IssuedAt  *time.Time           `json:"issued_at,omitempty"`
 	Lineitems []AccountingLineitem `json:"lineitems,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *AccountingQuoteMapped `json:"mapped,omitempty"`
 	// internal note, not customer-visible
 	Memo           *string              `json:"memo,omitempty"`
 	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
@@ -314,6 +586,13 @@ func (a *AccountingQuote) GetLineitems() []AccountingLineitem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingQuote) GetMapped() *AccountingQuoteMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingQuote) GetMemo() *string {

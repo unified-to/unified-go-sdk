@@ -49,10 +49,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("6b6f93f3-b039-4c44-a25a-3ed34fd5bf42"),
+            ID: unifiedgosdk.Pointer("5acba5c4-8bff-442f-8592-a4c66d9c8bf9"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-16T16:55:54.083Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-17T12:17:52.358Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -60,7 +60,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-19T06:46:28.309Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-19T19:10:58.790Z"),
         },
         ConnectionID: "<id>",
     })
@@ -68,7 +68,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -106,6 +118,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -123,7 +136,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -161,6 +186,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -178,7 +204,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingTemplate != nil {
-        // handle response
+        switch res.PrintingTemplate.Mapped.Type {
+            case shared.PrintingTemplateMappedTypeMapOfAny:
+                // res.PrintingTemplate.Mapped.MapOfAny is populated
+            case shared.PrintingTemplateMappedTypeStr:
+                // res.PrintingTemplate.Mapped.Str is populated
+            case shared.PrintingTemplateMappedTypeNumber:
+                // res.PrintingTemplate.Mapped.Number is populated
+            case shared.PrintingTemplateMappedTypeBoolean:
+                // res.PrintingTemplate.Mapped.Boolean is populated
+            case shared.PrintingTemplateMappedTypeArrayOfPrintingTemplate5:
+                // res.PrintingTemplate.Mapped.ArrayOfPrintingTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -216,6 +254,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -233,7 +272,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SigningTemplate != nil {
-        // handle response
+        switch res.SigningTemplate.Mapped.Type {
+            case shared.SigningTemplateMappedTypeMapOfAny:
+                // res.SigningTemplate.Mapped.MapOfAny is populated
+            case shared.SigningTemplateMappedTypeStr:
+                // res.SigningTemplate.Mapped.Str is populated
+            case shared.SigningTemplateMappedTypeNumber:
+                // res.SigningTemplate.Mapped.Number is populated
+            case shared.SigningTemplateMappedTypeBoolean:
+                // res.SigningTemplate.Mapped.Boolean is populated
+            case shared.SigningTemplateMappedTypeArrayOfSigningTemplate5:
+                // res.SigningTemplate.Mapped.ArrayOfSigningTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -452,10 +503,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("b156f4b0-18aa-41e6-91a4-18cda1b1087f"),
+            ID: unifiedgosdk.Pointer("aa056753-10c9-4817-b1bf-f013783b23df"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-16T16:55:54.088Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-17T12:17:52.366Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -463,7 +514,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-19T06:46:28.311Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-19T19:10:58.795Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -472,7 +523,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```
@@ -584,10 +647,10 @@ func main() {
             Dockerfile: unifiedgosdk.Pointer("FROM ubuntu:24.04\nRUN apt-get update"),
             GpuCount: unifiedgosdk.Pointer[float64](2.0),
             GpuModel: shared.ComputeTemplateGpuModelNvidiaGh200.ToPointer(),
-            ID: unifiedgosdk.Pointer("b156f4b0-18aa-41e6-91a4-18cda1b1087f"),
+            ID: unifiedgosdk.Pointer("aa056753-10c9-4817-b1bf-f013783b23df"),
             Image: unifiedgosdk.Pointer("jaunty-tarragon/demum:5.2"),
             IsPublic: unifiedgosdk.Pointer(false),
-            LastUsedAt: types.MustNewTimeFromString("2026-05-16T16:55:54.088Z"),
+            LastUsedAt: types.MustNewTimeFromString("2026-05-17T12:17:52.366Z"),
             MemoryMb: unifiedgosdk.Pointer[float64](8192.0),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("online-matrix"),
@@ -595,7 +658,7 @@ func main() {
                 8080.0,
             },
             Status: shared.ComputeTemplateStatusOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-03-19T06:46:28.311Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-03-19T19:10:58.795Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -604,7 +667,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeTemplate != nil {
-        // handle response
+        switch res.ComputeTemplate.Mapped.Type {
+            case shared.ComputeTemplateMappedTypeMapOfAny:
+                // res.ComputeTemplate.Mapped.MapOfAny is populated
+            case shared.ComputeTemplateMappedTypeStr:
+                // res.ComputeTemplate.Mapped.Str is populated
+            case shared.ComputeTemplateMappedTypeNumber:
+                // res.ComputeTemplate.Mapped.Number is populated
+            case shared.ComputeTemplateMappedTypeBoolean:
+                // res.ComputeTemplate.Mapped.Boolean is populated
+            case shared.ComputeTemplateMappedTypeArrayOfComputeTemplate5:
+                // res.ComputeTemplate.Mapped.ArrayOfComputeTemplate5 is populated
+        }
+
     }
 }
 ```

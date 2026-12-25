@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type LmsContent1 struct {
+}
+
+func (l LmsContent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LmsContent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-lmscontent1
+// #endregion class-body-lmscontent1
+
+type LmsContent5Type string
+
+const (
+	LmsContent5TypeLmsContent1 LmsContent5Type = "LmsContent_1"
+	LmsContent5TypeStr         LmsContent5Type = "str"
+	LmsContent5TypeNumber      LmsContent5Type = "number"
+	LmsContent5TypeBoolean     LmsContent5Type = "boolean"
+)
+
+type LmsContent5 struct {
+	LmsContent1 *LmsContent1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type LmsContent5Type
+}
+
+func CreateLmsContent5LmsContent1(lmsContent1 LmsContent1) LmsContent5 {
+	typ := LmsContent5TypeLmsContent1
+
+	return LmsContent5{
+		LmsContent1: &lmsContent1,
+		Type:        typ,
+	}
+}
+
+func CreateLmsContent5Str(str string) LmsContent5 {
+	typ := LmsContent5TypeStr
+
+	return LmsContent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsContent5Number(number float64) LmsContent5 {
+	typ := LmsContent5TypeNumber
+
+	return LmsContent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsContent5Boolean(boolean bool) LmsContent5 {
+	typ := LmsContent5TypeBoolean
+
+	return LmsContent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *LmsContent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsContent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var lmsContent1 LmsContent1 = LmsContent1{}
+	if err := utils.UnmarshalJSON(data, &lmsContent1, "", true, nil); err == nil {
+		u.LmsContent1 = &lmsContent1
+		u.Type = LmsContent5TypeLmsContent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsContent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsContent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsContent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsContent5", string(data))
+}
+
+func (u LmsContent5) MarshalJSON() ([]byte, error) {
+	if u.LmsContent1 != nil {
+		return utils.MarshalJSON(u.LmsContent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsContent5: all fields are null")
+}
+
+type LmsContentMappedType string
+
+const (
+	LmsContentMappedTypeMapOfAny           LmsContentMappedType = "mapOfAny"
+	LmsContentMappedTypeStr                LmsContentMappedType = "str"
+	LmsContentMappedTypeNumber             LmsContentMappedType = "number"
+	LmsContentMappedTypeBoolean            LmsContentMappedType = "boolean"
+	LmsContentMappedTypeArrayOfLmsContent5 LmsContentMappedType = "arrayOfLmsContent5"
+)
+
+// LmsContentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type LmsContentMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfLmsContent5 []LmsContent5  `queryParam:"inline" union:"member"`
+
+	Type LmsContentMappedType
+}
+
+func CreateLmsContentMappedMapOfAny(mapOfAny map[string]any) LmsContentMapped {
+	typ := LmsContentMappedTypeMapOfAny
+
+	return LmsContentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateLmsContentMappedStr(str string) LmsContentMapped {
+	typ := LmsContentMappedTypeStr
+
+	return LmsContentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsContentMappedNumber(number float64) LmsContentMapped {
+	typ := LmsContentMappedTypeNumber
+
+	return LmsContentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsContentMappedBoolean(boolean bool) LmsContentMapped {
+	typ := LmsContentMappedTypeBoolean
+
+	return LmsContentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateLmsContentMappedArrayOfLmsContent5(arrayOfLmsContent5 []LmsContent5) LmsContentMapped {
+	typ := LmsContentMappedTypeArrayOfLmsContent5
+
+	return LmsContentMapped{
+		ArrayOfLmsContent5: arrayOfLmsContent5,
+		Type:               typ,
+	}
+}
+
+func (u *LmsContentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsContentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = LmsContentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsContentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsContentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsContentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfLmsContent5 []LmsContent5 = []LmsContent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfLmsContent5, "", true, nil); err == nil {
+		u.ArrayOfLmsContent5 = arrayOfLmsContent5
+		u.Type = LmsContentMappedTypeArrayOfLmsContent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsContentMapped", string(data))
+}
+
+func (u LmsContentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfLmsContent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfLmsContent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsContentMapped: all fields are null")
+}
 
 type LmsContent struct {
 	Categories    []string `json:"categories,omitempty"`
@@ -23,10 +293,12 @@ type LmsContent struct {
 	IsActive          *bool                    `json:"is_active,omitempty"`
 	Languages         []string                 `json:"languages,omitempty"`
 	Localizations     []LmsContentLocalization `json:"localizations,omitempty"`
-	Media             []LmsMedia               `json:"media,omitempty"`
-	Metadata          []LmsMetadata            `json:"metadata,omitempty"`
-	Name              *string                  `json:"name,omitempty"`
-	ProviderName      *string                  `json:"provider_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped       *LmsContentMapped `json:"mapped,omitempty"`
+	Media        []LmsMedia        `json:"media,omitempty"`
+	Metadata     []LmsMetadata     `json:"metadata,omitempty"`
+	Name         *string           `json:"name,omitempty"`
+	ProviderName *string           `json:"provider_name,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	PublishedAt      *time.Time     `json:"published_at,omitempty"`
 	Raw              map[string]any `json:"raw,omitempty"`
@@ -140,6 +412,13 @@ func (l *LmsContent) GetLocalizations() []LmsContentLocalization {
 		return nil
 	}
 	return l.Localizations
+}
+
+func (l *LmsContent) GetMapped() *LmsContentMapped {
+	if l == nil {
+		return nil
+	}
+	return l.Mapped
 }
 
 func (l *LmsContent) GetMedia() []LmsMedia {

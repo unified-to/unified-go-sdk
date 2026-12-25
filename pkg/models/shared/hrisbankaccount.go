@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -35,6 +37,274 @@ func (e *HrisBankaccountAccountType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type HrisBankaccount1 struct {
+}
+
+func (h HrisBankaccount1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisBankaccount1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisbankaccount1
+// #endregion class-body-hrisbankaccount1
+
+type HrisBankaccount5Type string
+
+const (
+	HrisBankaccount5TypeHrisBankaccount1 HrisBankaccount5Type = "HrisBankaccount_1"
+	HrisBankaccount5TypeStr              HrisBankaccount5Type = "str"
+	HrisBankaccount5TypeNumber           HrisBankaccount5Type = "number"
+	HrisBankaccount5TypeBoolean          HrisBankaccount5Type = "boolean"
+)
+
+type HrisBankaccount5 struct {
+	HrisBankaccount1 *HrisBankaccount1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type HrisBankaccount5Type
+}
+
+func CreateHrisBankaccount5HrisBankaccount1(hrisBankaccount1 HrisBankaccount1) HrisBankaccount5 {
+	typ := HrisBankaccount5TypeHrisBankaccount1
+
+	return HrisBankaccount5{
+		HrisBankaccount1: &hrisBankaccount1,
+		Type:             typ,
+	}
+}
+
+func CreateHrisBankaccount5Str(str string) HrisBankaccount5 {
+	typ := HrisBankaccount5TypeStr
+
+	return HrisBankaccount5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisBankaccount5Number(number float64) HrisBankaccount5 {
+	typ := HrisBankaccount5TypeNumber
+
+	return HrisBankaccount5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisBankaccount5Boolean(boolean bool) HrisBankaccount5 {
+	typ := HrisBankaccount5TypeBoolean
+
+	return HrisBankaccount5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisBankaccount5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisBankaccount5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisBankaccount1 HrisBankaccount1 = HrisBankaccount1{}
+	if err := utils.UnmarshalJSON(data, &hrisBankaccount1, "", true, nil); err == nil {
+		u.HrisBankaccount1 = &hrisBankaccount1
+		u.Type = HrisBankaccount5TypeHrisBankaccount1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisBankaccount5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisBankaccount5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisBankaccount5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisBankaccount5", string(data))
+}
+
+func (u HrisBankaccount5) MarshalJSON() ([]byte, error) {
+	if u.HrisBankaccount1 != nil {
+		return utils.MarshalJSON(u.HrisBankaccount1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisBankaccount5: all fields are null")
+}
+
+type HrisBankaccountMappedType string
+
+const (
+	HrisBankaccountMappedTypeMapOfAny                HrisBankaccountMappedType = "mapOfAny"
+	HrisBankaccountMappedTypeStr                     HrisBankaccountMappedType = "str"
+	HrisBankaccountMappedTypeNumber                  HrisBankaccountMappedType = "number"
+	HrisBankaccountMappedTypeBoolean                 HrisBankaccountMappedType = "boolean"
+	HrisBankaccountMappedTypeArrayOfHrisBankaccount5 HrisBankaccountMappedType = "arrayOfHrisBankaccount5"
+)
+
+// HrisBankaccountMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisBankaccountMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfHrisBankaccount5 []HrisBankaccount5 `queryParam:"inline" union:"member"`
+
+	Type HrisBankaccountMappedType
+}
+
+func CreateHrisBankaccountMappedMapOfAny(mapOfAny map[string]any) HrisBankaccountMapped {
+	typ := HrisBankaccountMappedTypeMapOfAny
+
+	return HrisBankaccountMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisBankaccountMappedStr(str string) HrisBankaccountMapped {
+	typ := HrisBankaccountMappedTypeStr
+
+	return HrisBankaccountMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisBankaccountMappedNumber(number float64) HrisBankaccountMapped {
+	typ := HrisBankaccountMappedTypeNumber
+
+	return HrisBankaccountMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisBankaccountMappedBoolean(boolean bool) HrisBankaccountMapped {
+	typ := HrisBankaccountMappedTypeBoolean
+
+	return HrisBankaccountMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisBankaccountMappedArrayOfHrisBankaccount5(arrayOfHrisBankaccount5 []HrisBankaccount5) HrisBankaccountMapped {
+	typ := HrisBankaccountMappedTypeArrayOfHrisBankaccount5
+
+	return HrisBankaccountMapped{
+		ArrayOfHrisBankaccount5: arrayOfHrisBankaccount5,
+		Type:                    typ,
+	}
+}
+
+func (u *HrisBankaccountMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisBankaccountMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisBankaccountMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisBankaccountMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisBankaccountMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisBankaccountMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisBankaccount5 []HrisBankaccount5 = []HrisBankaccount5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisBankaccount5, "", true, nil); err == nil {
+		u.ArrayOfHrisBankaccount5 = arrayOfHrisBankaccount5
+		u.Type = HrisBankaccountMappedTypeArrayOfHrisBankaccount5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisBankaccountMapped", string(data))
+}
+
+func (u HrisBankaccountMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisBankaccount5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisBankaccount5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisBankaccountMapped: all fields are null")
 }
 
 // SplitType - how net pay is split into this account when an employee has several accounts
@@ -91,8 +361,10 @@ type HrisBankaccount struct {
 	Iban *string `json:"iban,omitempty"`
 	ID   *string `json:"id,omitempty"`
 	// primary for direct deposit
-	IsPrimary *bool          `json:"is_primary,omitempty"`
-	Metadata  []HrisMetadata `json:"metadata,omitempty"`
+	IsPrimary *bool `json:"is_primary,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisBankaccountMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata         `json:"metadata,omitempty"`
 	// account nickname (e.g. "BoA Checking")
 	Name *string `json:"name,omitempty"`
 	// order in which split accounts are funded (1 = first)
@@ -210,6 +482,13 @@ func (h *HrisBankaccount) GetIsPrimary() *bool {
 		return nil
 	}
 	return h.IsPrimary
+}
+
+func (h *HrisBankaccount) GetMapped() *HrisBankaccountMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisBankaccount) GetMetadata() []HrisMetadata {

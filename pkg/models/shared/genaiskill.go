@@ -3,18 +3,290 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type GenaiSkill1 struct {
+}
+
+func (g GenaiSkill1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiSkill1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaiskill1
+// #endregion class-body-genaiskill1
+
+type GenaiSkill5Type string
+
+const (
+	GenaiSkill5TypeGenaiSkill1 GenaiSkill5Type = "GenaiSkill_1"
+	GenaiSkill5TypeStr         GenaiSkill5Type = "str"
+	GenaiSkill5TypeNumber      GenaiSkill5Type = "number"
+	GenaiSkill5TypeBoolean     GenaiSkill5Type = "boolean"
+)
+
+type GenaiSkill5 struct {
+	GenaiSkill1 *GenaiSkill1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type GenaiSkill5Type
+}
+
+func CreateGenaiSkill5GenaiSkill1(genaiSkill1 GenaiSkill1) GenaiSkill5 {
+	typ := GenaiSkill5TypeGenaiSkill1
+
+	return GenaiSkill5{
+		GenaiSkill1: &genaiSkill1,
+		Type:        typ,
+	}
+}
+
+func CreateGenaiSkill5Str(str string) GenaiSkill5 {
+	typ := GenaiSkill5TypeStr
+
+	return GenaiSkill5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiSkill5Number(number float64) GenaiSkill5 {
+	typ := GenaiSkill5TypeNumber
+
+	return GenaiSkill5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiSkill5Boolean(boolean bool) GenaiSkill5 {
+	typ := GenaiSkill5TypeBoolean
+
+	return GenaiSkill5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiSkill5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiSkill5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiSkill1 GenaiSkill1 = GenaiSkill1{}
+	if err := utils.UnmarshalJSON(data, &genaiSkill1, "", true, nil); err == nil {
+		u.GenaiSkill1 = &genaiSkill1
+		u.Type = GenaiSkill5TypeGenaiSkill1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiSkill5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiSkill5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiSkill5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiSkill5", string(data))
+}
+
+func (u GenaiSkill5) MarshalJSON() ([]byte, error) {
+	if u.GenaiSkill1 != nil {
+		return utils.MarshalJSON(u.GenaiSkill1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiSkill5: all fields are null")
+}
+
+type GenaiSkillMappedType string
+
+const (
+	GenaiSkillMappedTypeMapOfAny           GenaiSkillMappedType = "mapOfAny"
+	GenaiSkillMappedTypeStr                GenaiSkillMappedType = "str"
+	GenaiSkillMappedTypeNumber             GenaiSkillMappedType = "number"
+	GenaiSkillMappedTypeBoolean            GenaiSkillMappedType = "boolean"
+	GenaiSkillMappedTypeArrayOfGenaiSkill5 GenaiSkillMappedType = "arrayOfGenaiSkill5"
+)
+
+// GenaiSkillMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiSkillMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfGenaiSkill5 []GenaiSkill5  `queryParam:"inline" union:"member"`
+
+	Type GenaiSkillMappedType
+}
+
+func CreateGenaiSkillMappedMapOfAny(mapOfAny map[string]any) GenaiSkillMapped {
+	typ := GenaiSkillMappedTypeMapOfAny
+
+	return GenaiSkillMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiSkillMappedStr(str string) GenaiSkillMapped {
+	typ := GenaiSkillMappedTypeStr
+
+	return GenaiSkillMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiSkillMappedNumber(number float64) GenaiSkillMapped {
+	typ := GenaiSkillMappedTypeNumber
+
+	return GenaiSkillMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiSkillMappedBoolean(boolean bool) GenaiSkillMapped {
+	typ := GenaiSkillMappedTypeBoolean
+
+	return GenaiSkillMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiSkillMappedArrayOfGenaiSkill5(arrayOfGenaiSkill5 []GenaiSkill5) GenaiSkillMapped {
+	typ := GenaiSkillMappedTypeArrayOfGenaiSkill5
+
+	return GenaiSkillMapped{
+		ArrayOfGenaiSkill5: arrayOfGenaiSkill5,
+		Type:               typ,
+	}
+}
+
+func (u *GenaiSkillMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiSkillMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiSkillMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiSkillMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiSkillMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiSkillMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiSkill5 []GenaiSkill5 = []GenaiSkill5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiSkill5, "", true, nil); err == nil {
+		u.ArrayOfGenaiSkill5 = arrayOfGenaiSkill5
+		u.Type = GenaiSkillMappedTypeArrayOfGenaiSkill5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiSkillMapped", string(data))
+}
+
+func (u GenaiSkillMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiSkill5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiSkill5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiSkillMapped: all fields are null")
+}
 
 type GenaiSkill struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// What the skill does and when to use it.
-	Description *string        `json:"description,omitempty"`
-	ID          *string        `json:"id,omitempty"`
-	Name        *string        `json:"name,omitempty"`
-	Raw         map[string]any `json:"raw,omitempty"`
+	Description *string `json:"description,omitempty"`
+	ID          *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiSkillMapped `json:"mapped,omitempty"`
+	Name   *string           `json:"name,omitempty"`
+	Raw    map[string]any    `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// The version that is used when a prompt does not pin one.
@@ -51,6 +323,13 @@ func (g *GenaiSkill) GetID() *string {
 		return nil
 	}
 	return g.ID
+}
+
+func (g *GenaiSkill) GetMapped() *GenaiSkillMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiSkill) GetName() *string {

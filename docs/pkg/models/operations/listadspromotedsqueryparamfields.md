@@ -20,3 +20,4 @@ value := operations.ListAdsPromotedsQueryParamFieldsID
 | `ListAdsPromotedsQueryParamFieldsType`     | type                                       |
 | `ListAdsPromotedsQueryParamFieldsMetadata` | metadata                                   |
 | `ListAdsPromotedsQueryParamFieldsRaw`      | raw                                        |
+| `ListAdsPromotedsQueryParamFieldsMapped`   | mapped                                     |

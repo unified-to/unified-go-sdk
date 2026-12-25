@@ -44,7 +44,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpDestination != nil {
-        // handle response
+        switch res.CdpDestination.Mapped.Type {
+            case shared.CdpDestinationMappedTypeMapOfAny:
+                // res.CdpDestination.Mapped.MapOfAny is populated
+            case shared.CdpDestinationMappedTypeStr:
+                // res.CdpDestination.Mapped.Str is populated
+            case shared.CdpDestinationMappedTypeNumber:
+                // res.CdpDestination.Mapped.Number is populated
+            case shared.CdpDestinationMappedTypeBoolean:
+                // res.CdpDestination.Mapped.Boolean is populated
+            case shared.CdpDestinationMappedTypeArrayOfCdpDestination5:
+                // res.CdpDestination.Mapped.ArrayOfCdpDestination5 is populated
+        }
+
     }
 }
 ```
@@ -82,6 +94,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -99,7 +112,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpDestination != nil {
-        // handle response
+        switch res.CdpDestination.Mapped.Type {
+            case shared.CdpDestinationMappedTypeMapOfAny:
+                // res.CdpDestination.Mapped.MapOfAny is populated
+            case shared.CdpDestinationMappedTypeStr:
+                // res.CdpDestination.Mapped.Str is populated
+            case shared.CdpDestinationMappedTypeNumber:
+                // res.CdpDestination.Mapped.Number is populated
+            case shared.CdpDestinationMappedTypeBoolean:
+                // res.CdpDestination.Mapped.Boolean is populated
+            case shared.CdpDestinationMappedTypeArrayOfCdpDestination5:
+                // res.CdpDestination.Mapped.ArrayOfCdpDestination5 is populated
+        }
+
     }
 }
 ```
@@ -210,7 +235,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpDestination != nil {
-        // handle response
+        switch res.CdpDestination.Mapped.Type {
+            case shared.CdpDestinationMappedTypeMapOfAny:
+                // res.CdpDestination.Mapped.MapOfAny is populated
+            case shared.CdpDestinationMappedTypeStr:
+                // res.CdpDestination.Mapped.Str is populated
+            case shared.CdpDestinationMappedTypeNumber:
+                // res.CdpDestination.Mapped.Number is populated
+            case shared.CdpDestinationMappedTypeBoolean:
+                // res.CdpDestination.Mapped.Boolean is populated
+            case shared.CdpDestinationMappedTypeArrayOfCdpDestination5:
+                // res.CdpDestination.Mapped.ArrayOfCdpDestination5 is populated
+        }
+
     }
 }
 ```
@@ -322,7 +359,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CdpDestination != nil {
-        // handle response
+        switch res.CdpDestination.Mapped.Type {
+            case shared.CdpDestinationMappedTypeMapOfAny:
+                // res.CdpDestination.Mapped.MapOfAny is populated
+            case shared.CdpDestinationMappedTypeStr:
+                // res.CdpDestination.Mapped.Str is populated
+            case shared.CdpDestinationMappedTypeNumber:
+                // res.CdpDestination.Mapped.Number is populated
+            case shared.CdpDestinationMappedTypeBoolean:
+                // res.CdpDestination.Mapped.Boolean is populated
+            case shared.CdpDestinationMappedTypeArrayOfCdpDestination5:
+                // res.CdpDestination.Mapped.ArrayOfCdpDestination5 is populated
+        }
+
     }
 }
 ```

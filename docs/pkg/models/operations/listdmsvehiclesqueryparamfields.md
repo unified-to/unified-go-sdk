@@ -60,3 +60,4 @@ value := operations.ListDmsVehiclesQueryParamFieldsID
 | `ListDmsVehiclesQueryParamFieldsMetadata`            | metadata                                             |
 | `ListDmsVehiclesQueryParamFieldsVinDecoded`          | vin_decoded                                          |
 | `ListDmsVehiclesQueryParamFieldsRaw`                 | raw                                                  |
+| `ListDmsVehiclesQueryParamFieldsMapped`              | mapped                                               |

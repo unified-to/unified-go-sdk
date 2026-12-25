@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -37,6 +39,274 @@ func (e *PropertyAdsReportMetricsInsertionorderBudgetUnit) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type PropertyAdsReportMetricsInsertionorder1 struct {
+}
+
+func (p PropertyAdsReportMetricsInsertionorder1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyAdsReportMetricsInsertionorder1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyadsreportmetricsinsertionorder1
+// #endregion class-body-propertyadsreportmetricsinsertionorder1
+
+type PropertyAdsReportMetricsInsertionorder5Type string
+
+const (
+	PropertyAdsReportMetricsInsertionorder5TypePropertyAdsReportMetricsInsertionorder1 PropertyAdsReportMetricsInsertionorder5Type = "property_AdsReportMetrics_insertionorder_1"
+	PropertyAdsReportMetricsInsertionorder5TypeStr                                     PropertyAdsReportMetricsInsertionorder5Type = "str"
+	PropertyAdsReportMetricsInsertionorder5TypeNumber                                  PropertyAdsReportMetricsInsertionorder5Type = "number"
+	PropertyAdsReportMetricsInsertionorder5TypeBoolean                                 PropertyAdsReportMetricsInsertionorder5Type = "boolean"
+)
+
+type PropertyAdsReportMetricsInsertionorder5 struct {
+	PropertyAdsReportMetricsInsertionorder1 *PropertyAdsReportMetricsInsertionorder1 `queryParam:"inline" union:"member"`
+	Str                                     *string                                  `queryParam:"inline" union:"member"`
+	Number                                  *float64                                 `queryParam:"inline" union:"member"`
+	Boolean                                 *bool                                    `queryParam:"inline" union:"member"`
+
+	Type PropertyAdsReportMetricsInsertionorder5Type
+}
+
+func CreatePropertyAdsReportMetricsInsertionorder5PropertyAdsReportMetricsInsertionorder1(propertyAdsReportMetricsInsertionorder1 PropertyAdsReportMetricsInsertionorder1) PropertyAdsReportMetricsInsertionorder5 {
+	typ := PropertyAdsReportMetricsInsertionorder5TypePropertyAdsReportMetricsInsertionorder1
+
+	return PropertyAdsReportMetricsInsertionorder5{
+		PropertyAdsReportMetricsInsertionorder1: &propertyAdsReportMetricsInsertionorder1,
+		Type:                                    typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsInsertionorder5Str(str string) PropertyAdsReportMetricsInsertionorder5 {
+	typ := PropertyAdsReportMetricsInsertionorder5TypeStr
+
+	return PropertyAdsReportMetricsInsertionorder5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsInsertionorder5Number(number float64) PropertyAdsReportMetricsInsertionorder5 {
+	typ := PropertyAdsReportMetricsInsertionorder5TypeNumber
+
+	return PropertyAdsReportMetricsInsertionorder5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsInsertionorder5Boolean(boolean bool) PropertyAdsReportMetricsInsertionorder5 {
+	typ := PropertyAdsReportMetricsInsertionorder5TypeBoolean
+
+	return PropertyAdsReportMetricsInsertionorder5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyAdsReportMetricsInsertionorder5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyAdsReportMetricsInsertionorder5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyAdsReportMetricsInsertionorder1 PropertyAdsReportMetricsInsertionorder1 = PropertyAdsReportMetricsInsertionorder1{}
+	if err := utils.UnmarshalJSON(data, &propertyAdsReportMetricsInsertionorder1, "", true, nil); err == nil {
+		u.PropertyAdsReportMetricsInsertionorder1 = &propertyAdsReportMetricsInsertionorder1
+		u.Type = PropertyAdsReportMetricsInsertionorder5TypePropertyAdsReportMetricsInsertionorder1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyAdsReportMetricsInsertionorder5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyAdsReportMetricsInsertionorder5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyAdsReportMetricsInsertionorder5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyAdsReportMetricsInsertionorder5", string(data))
+}
+
+func (u PropertyAdsReportMetricsInsertionorder5) MarshalJSON() ([]byte, error) {
+	if u.PropertyAdsReportMetricsInsertionorder1 != nil {
+		return utils.MarshalJSON(u.PropertyAdsReportMetricsInsertionorder1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyAdsReportMetricsInsertionorder5: all fields are null")
+}
+
+type PropertyAdsReportMetricsInsertionorderMappedType string
+
+const (
+	PropertyAdsReportMetricsInsertionorderMappedTypeMapOfAny                                       PropertyAdsReportMetricsInsertionorderMappedType = "mapOfAny"
+	PropertyAdsReportMetricsInsertionorderMappedTypeStr                                            PropertyAdsReportMetricsInsertionorderMappedType = "str"
+	PropertyAdsReportMetricsInsertionorderMappedTypeNumber                                         PropertyAdsReportMetricsInsertionorderMappedType = "number"
+	PropertyAdsReportMetricsInsertionorderMappedTypeBoolean                                        PropertyAdsReportMetricsInsertionorderMappedType = "boolean"
+	PropertyAdsReportMetricsInsertionorderMappedTypeArrayOfPropertyAdsReportMetricsInsertionorder5 PropertyAdsReportMetricsInsertionorderMappedType = "arrayOfPropertyAdsReportMetricsInsertionorder5"
+)
+
+// PropertyAdsReportMetricsInsertionorderMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyAdsReportMetricsInsertionorderMapped struct {
+	MapOfAny                                       map[string]any                            `queryParam:"inline" union:"member"`
+	Str                                            *string                                   `queryParam:"inline" union:"member"`
+	Number                                         *float64                                  `queryParam:"inline" union:"member"`
+	Boolean                                        *bool                                     `queryParam:"inline" union:"member"`
+	ArrayOfPropertyAdsReportMetricsInsertionorder5 []PropertyAdsReportMetricsInsertionorder5 `queryParam:"inline" union:"member"`
+
+	Type PropertyAdsReportMetricsInsertionorderMappedType
+}
+
+func CreatePropertyAdsReportMetricsInsertionorderMappedMapOfAny(mapOfAny map[string]any) PropertyAdsReportMetricsInsertionorderMapped {
+	typ := PropertyAdsReportMetricsInsertionorderMappedTypeMapOfAny
+
+	return PropertyAdsReportMetricsInsertionorderMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsInsertionorderMappedStr(str string) PropertyAdsReportMetricsInsertionorderMapped {
+	typ := PropertyAdsReportMetricsInsertionorderMappedTypeStr
+
+	return PropertyAdsReportMetricsInsertionorderMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsInsertionorderMappedNumber(number float64) PropertyAdsReportMetricsInsertionorderMapped {
+	typ := PropertyAdsReportMetricsInsertionorderMappedTypeNumber
+
+	return PropertyAdsReportMetricsInsertionorderMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsInsertionorderMappedBoolean(boolean bool) PropertyAdsReportMetricsInsertionorderMapped {
+	typ := PropertyAdsReportMetricsInsertionorderMappedTypeBoolean
+
+	return PropertyAdsReportMetricsInsertionorderMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyAdsReportMetricsInsertionorderMappedArrayOfPropertyAdsReportMetricsInsertionorder5(arrayOfPropertyAdsReportMetricsInsertionorder5 []PropertyAdsReportMetricsInsertionorder5) PropertyAdsReportMetricsInsertionorderMapped {
+	typ := PropertyAdsReportMetricsInsertionorderMappedTypeArrayOfPropertyAdsReportMetricsInsertionorder5
+
+	return PropertyAdsReportMetricsInsertionorderMapped{
+		ArrayOfPropertyAdsReportMetricsInsertionorder5: arrayOfPropertyAdsReportMetricsInsertionorder5,
+		Type: typ,
+	}
+}
+
+func (u *PropertyAdsReportMetricsInsertionorderMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyAdsReportMetricsInsertionorderMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyAdsReportMetricsInsertionorderMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyAdsReportMetricsInsertionorderMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyAdsReportMetricsInsertionorderMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyAdsReportMetricsInsertionorderMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyAdsReportMetricsInsertionorder5 []PropertyAdsReportMetricsInsertionorder5 = []PropertyAdsReportMetricsInsertionorder5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyAdsReportMetricsInsertionorder5, "", true, nil); err == nil {
+		u.ArrayOfPropertyAdsReportMetricsInsertionorder5 = arrayOfPropertyAdsReportMetricsInsertionorder5
+		u.Type = PropertyAdsReportMetricsInsertionorderMappedTypeArrayOfPropertyAdsReportMetricsInsertionorder5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyAdsReportMetricsInsertionorderMapped", string(data))
+}
+
+func (u PropertyAdsReportMetricsInsertionorderMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyAdsReportMetricsInsertionorder5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyAdsReportMetricsInsertionorder5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyAdsReportMetricsInsertionorderMapped: all fields are null")
 }
 
 type PropertyAdsReportMetricsInsertionorderStatus string
@@ -88,15 +358,17 @@ type PropertyAdsReportMetricsInsertionorder struct {
 	BudgetUnit     *PropertyAdsReportMetricsInsertionorderBudgetUnit  `json:"budget_unit,omitempty"`
 	CampaignID     *string                                            `json:"campaign_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time                                          `json:"created_at,omitempty"`
-	FrequencyCap   *PropertyAdsReportMetricsInsertionorderFrequencyCap `json:"frequency_cap,omitempty"`
-	ID             *string                                             `json:"id,omitempty"`
-	Kpi            *PropertyAdsReportMetricsInsertionorderKpi          `json:"kpi,omitempty"`
-	Metadata       []AdsMetadata                                       `json:"metadata,omitempty"`
-	Name           *string                                             `json:"name,omitempty"`
-	OrganizationID *string                                             `json:"organization_id,omitempty"`
-	Pacing         *PropertyAdsReportMetricsInsertionorderPacing       `json:"pacing,omitempty"`
-	Raw            map[string]any                                      `json:"raw,omitempty"`
+	CreatedAt    *time.Time                                          `json:"created_at,omitempty"`
+	FrequencyCap *PropertyAdsReportMetricsInsertionorderFrequencyCap `json:"frequency_cap,omitempty"`
+	ID           *string                                             `json:"id,omitempty"`
+	Kpi          *PropertyAdsReportMetricsInsertionorderKpi          `json:"kpi,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *PropertyAdsReportMetricsInsertionorderMapped `json:"mapped,omitempty"`
+	Metadata       []AdsMetadata                                 `json:"metadata,omitempty"`
+	Name           *string                                       `json:"name,omitempty"`
+	OrganizationID *string                                       `json:"organization_id,omitempty"`
+	Pacing         *PropertyAdsReportMetricsInsertionorderPacing `json:"pacing,omitempty"`
+	Raw            map[string]any                                `json:"raw,omitempty"`
 	// client's reference ID for the insertion order
 	Reference *string                                       `json:"reference,omitempty"`
 	Status    *PropertyAdsReportMetricsInsertionorderStatus `json:"status,omitempty"`
@@ -169,6 +441,13 @@ func (p *PropertyAdsReportMetricsInsertionorder) GetKpi() *PropertyAdsReportMetr
 		return nil
 	}
 	return p.Kpi
+}
+
+func (p *PropertyAdsReportMetricsInsertionorder) GetMapped() *PropertyAdsReportMetricsInsertionorderMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyAdsReportMetricsInsertionorder) GetMetadata() []AdsMetadata {

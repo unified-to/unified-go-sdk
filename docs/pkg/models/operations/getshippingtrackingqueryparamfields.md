@@ -30,3 +30,4 @@ value := operations.GetShippingTrackingQueryParamFieldsID
 | `GetShippingTrackingQueryParamFieldsCarrierStatusDescription` | carrier_status_description                                    |
 | `GetShippingTrackingQueryParamFieldsMetadata`                 | metadata                                                      |
 | `GetShippingTrackingQueryParamFieldsRaw`                      | raw                                                           |
+| `GetShippingTrackingQueryParamFieldsMapped`                   | mapped                                                        |

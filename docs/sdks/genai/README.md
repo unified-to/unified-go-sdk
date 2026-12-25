@@ -69,11 +69,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("5e19bd2f-c577-4513-a6c8-8bb294c863ea"),
+            ID: unifiedgosdk.Pointer("a5e807fe-d197-4f3a-a5ee-af589c6635c1"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-07T07:12:58.953Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-08T02:13:18.968Z"),
         },
         ConnectionID: "<id>",
     })
@@ -81,7 +81,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiAgent != nil {
-        // handle response
+        switch res.GenaiAgent.Mapped.Type {
+            case shared.GenaiAgentMappedTypeMapOfAny:
+                // res.GenaiAgent.Mapped.MapOfAny is populated
+            case shared.GenaiAgentMappedTypeStr:
+                // res.GenaiAgent.Mapped.Str is populated
+            case shared.GenaiAgentMappedTypeNumber:
+                // res.GenaiAgent.Mapped.Number is populated
+            case shared.GenaiAgentMappedTypeBoolean:
+                // res.GenaiAgent.Mapped.Boolean is populated
+            case shared.GenaiAgentMappedTypeArrayOfGenaiAgent5:
+                // res.GenaiAgent.Mapped.ArrayOfGenaiAgent5 is populated
+        }
+
     }
 }
 ```
@@ -203,7 +215,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiDecision != nil {
-        // handle response
+        switch res.GenaiDecision.Mapped.Type {
+            case shared.GenaiDecisionMappedTypeMapOfAny:
+                // res.GenaiDecision.Mapped.MapOfAny is populated
+            case shared.GenaiDecisionMappedTypeStr:
+                // res.GenaiDecision.Mapped.Str is populated
+            case shared.GenaiDecisionMappedTypeNumber:
+                // res.GenaiDecision.Mapped.Number is populated
+            case shared.GenaiDecisionMappedTypeBoolean:
+                // res.GenaiDecision.Mapped.Boolean is populated
+            case shared.GenaiDecisionMappedTypeArrayOfGenaiDecision5:
+                // res.GenaiDecision.Mapped.ArrayOfGenaiDecision5 is populated
+        }
+
     }
 }
 ```
@@ -261,7 +285,7 @@ func main() {
             Dimension: unifiedgosdk.Pointer[float64](423.0),
             Embeddings: unifiedgosdk.Pointer("Venia tutis cernuus viscus officiis utilis porro utique."),
             EncodingFormat: shared.EncodingFormatFloat.ToPointer(),
-            ID: unifiedgosdk.Pointer("323ec26f-1c2f-40b6-95fe-b514022c3cc4"),
+            ID: unifiedgosdk.Pointer("a7209be3-d115-41bf-88a4-9a9e05f54794"),
             MaxTokens: unifiedgosdk.Pointer[float64](223.0),
             TokensUsed: unifiedgosdk.Pointer[float64](836.0),
             Type: unifiedgosdk.Pointer("classification"),
@@ -272,7 +296,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiEmbedding != nil {
-        // handle response
+        switch res.GenaiEmbedding.Mapped.Type {
+            case shared.GenaiEmbeddingMappedTypeMapOfAny:
+                // res.GenaiEmbedding.Mapped.MapOfAny is populated
+            case shared.GenaiEmbeddingMappedTypeStr:
+                // res.GenaiEmbedding.Mapped.Str is populated
+            case shared.GenaiEmbeddingMappedTypeNumber:
+                // res.GenaiEmbedding.Mapped.Number is populated
+            case shared.GenaiEmbeddingMappedTypeBoolean:
+                // res.GenaiEmbedding.Mapped.Boolean is populated
+            case shared.GenaiEmbeddingMappedTypeArrayOfGenaiEmbedding5:
+                // res.GenaiEmbedding.Mapped.ArrayOfGenaiEmbedding5 is populated
+        }
+
     }
 }
 ```
@@ -325,7 +361,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("e2ace49e-9daa-4e84-8371-f5b96945cd02"),
+            ID: unifiedgosdk.Pointer("3d2769b5-2cd8-4f82-814c-5e68571733f0"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -344,7 +380,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-15T04:46:11.649Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-15T11:42:41.905Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -353,7 +389,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```
@@ -406,10 +454,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("845f6418-e417-412d-b092-d130df3150fd"),
+            ID: unifiedgosdk.Pointer("6f5355f0-968a-4efd-91c1-b138bebe82ae"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T11:28:16.275Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-19T20:06:51.057Z"),
         },
         ConnectionID: "<id>",
     })
@@ -417,7 +465,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -497,7 +557,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiPrompt != nil {
-        // handle response
+        switch res.GenaiPrompt.Mapped.Type {
+            case shared.GenaiPromptMappedTypeMapOfAny:
+                // res.GenaiPrompt.Mapped.MapOfAny is populated
+            case shared.GenaiPromptMappedTypeStr:
+                // res.GenaiPrompt.Mapped.Str is populated
+            case shared.GenaiPromptMappedTypeNumber:
+                // res.GenaiPrompt.Mapped.Number is populated
+            case shared.GenaiPromptMappedTypeBoolean:
+                // res.GenaiPrompt.Mapped.Boolean is populated
+            case shared.GenaiPromptMappedTypeArrayOfGenaiPrompt5:
+                // res.GenaiPrompt.Mapped.ArrayOfGenaiPrompt5 is populated
+        }
+
     }
 }
 ```
@@ -548,10 +620,10 @@ func main() {
 
     res, err := s.Genai.CreateGenaiTask(ctx, operations.CreateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-22T23:38:12.950Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-23T18:35:26.587Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("71f3084d-cb60-465d-9c63-89ea3c7952be"),
+            ID: unifiedgosdk.Pointer("b44e217e-d8ab-42b2-b573-b174af9c4fe9"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -566,12 +638,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-28T13:52:46.161Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-29T03:35:42.861Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-23T06:32:57.222Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-23T15:31:43.942Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -580,7 +652,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```
@@ -618,6 +702,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -635,7 +720,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiAgent != nil {
-        // handle response
+        switch res.GenaiAgent.Mapped.Type {
+            case shared.GenaiAgentMappedTypeMapOfAny:
+                // res.GenaiAgent.Mapped.MapOfAny is populated
+            case shared.GenaiAgentMappedTypeStr:
+                // res.GenaiAgent.Mapped.Str is populated
+            case shared.GenaiAgentMappedTypeNumber:
+                // res.GenaiAgent.Mapped.Number is populated
+            case shared.GenaiAgentMappedTypeBoolean:
+                // res.GenaiAgent.Mapped.Boolean is populated
+            case shared.GenaiAgentMappedTypeArrayOfGenaiAgent5:
+                // res.GenaiAgent.Mapped.ArrayOfGenaiAgent5 is populated
+        }
+
     }
 }
 ```
@@ -673,6 +770,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -690,7 +788,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiConversation != nil {
-        // handle response
+        switch res.GenaiConversation.Mapped.Type {
+            case shared.GenaiConversationMappedTypeMapOfAny:
+                // res.GenaiConversation.Mapped.MapOfAny is populated
+            case shared.GenaiConversationMappedTypeStr:
+                // res.GenaiConversation.Mapped.Str is populated
+            case shared.GenaiConversationMappedTypeNumber:
+                // res.GenaiConversation.Mapped.Number is populated
+            case shared.GenaiConversationMappedTypeBoolean:
+                // res.GenaiConversation.Mapped.Boolean is populated
+            case shared.GenaiConversationMappedTypeArrayOfGenaiConversation5:
+                // res.GenaiConversation.Mapped.ArrayOfGenaiConversation5 is populated
+        }
+
     }
 }
 ```
@@ -728,6 +838,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -745,7 +856,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```
@@ -783,6 +906,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -800,7 +924,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiModel != nil {
-        // handle response
+        switch res.GenaiModel.Mapped.Type {
+            case shared.GenaiModelMappedTypeMapOfAny:
+                // res.GenaiModel.Mapped.MapOfAny is populated
+            case shared.GenaiModelMappedTypeStr:
+                // res.GenaiModel.Mapped.Str is populated
+            case shared.GenaiModelMappedTypeNumber:
+                // res.GenaiModel.Mapped.Number is populated
+            case shared.GenaiModelMappedTypeBoolean:
+                // res.GenaiModel.Mapped.Boolean is populated
+            case shared.GenaiModelMappedTypeArrayOfGenaiModel5:
+                // res.GenaiModel.Mapped.ArrayOfGenaiModel5 is populated
+        }
+
     }
 }
 ```
@@ -838,6 +974,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -855,7 +992,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -893,6 +1042,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -910,7 +1060,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiSkill != nil {
-        // handle response
+        switch res.GenaiSkill.Mapped.Type {
+            case shared.GenaiSkillMappedTypeMapOfAny:
+                // res.GenaiSkill.Mapped.MapOfAny is populated
+            case shared.GenaiSkillMappedTypeStr:
+                // res.GenaiSkill.Mapped.Str is populated
+            case shared.GenaiSkillMappedTypeNumber:
+                // res.GenaiSkill.Mapped.Number is populated
+            case shared.GenaiSkillMappedTypeBoolean:
+                // res.GenaiSkill.Mapped.Boolean is populated
+            case shared.GenaiSkillMappedTypeArrayOfGenaiSkill5:
+                // res.GenaiSkill.Mapped.ArrayOfGenaiSkill5 is populated
+        }
+
     }
 }
 ```
@@ -948,6 +1110,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -965,7 +1128,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```
@@ -1396,11 +1571,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("892a086a-a734-4964-b9da-e93ea8952ba4"),
+            ID: unifiedgosdk.Pointer("b17a233d-7620-4e00-86d8-201818eb53f6"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-07T07:12:58.954Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-08T02:13:18.970Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1409,7 +1584,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiAgent != nil {
-        // handle response
+        switch res.GenaiAgent.Mapped.Type {
+            case shared.GenaiAgentMappedTypeMapOfAny:
+                // res.GenaiAgent.Mapped.MapOfAny is populated
+            case shared.GenaiAgentMappedTypeStr:
+                // res.GenaiAgent.Mapped.Str is populated
+            case shared.GenaiAgentMappedTypeNumber:
+                // res.GenaiAgent.Mapped.Number is populated
+            case shared.GenaiAgentMappedTypeBoolean:
+                // res.GenaiAgent.Mapped.Boolean is populated
+            case shared.GenaiAgentMappedTypeArrayOfGenaiAgent5:
+                // res.GenaiAgent.Mapped.ArrayOfGenaiAgent5 is populated
+        }
+
     }
 }
 ```
@@ -1462,7 +1649,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("c87d5bc6-17ca-40db-9499-8d16eb519402"),
+            ID: unifiedgosdk.Pointer("3695e54d-fcf2-49d9-8ab3-d99c77a98993"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -1481,7 +1668,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-15T04:46:11.649Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-15T11:42:41.907Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -1491,7 +1678,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```
@@ -1544,10 +1743,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("00c71443-4d3b-414e-8fbd-a1db1c3793b8"),
+            ID: unifiedgosdk.Pointer("34e95596-db24-4b86-93e0-d8bd1235241c"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T11:28:16.276Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-19T20:06:51.058Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1556,7 +1755,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -1607,10 +1818,10 @@ func main() {
 
     res, err := s.Genai.PatchGenaiTask(ctx, operations.PatchGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-22T23:38:12.954Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-23T18:35:26.592Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("b1954475-0bca-4bbd-915f-ac25091e5e80"),
+            ID: unifiedgosdk.Pointer("996aefa7-1bf8-492f-97be-80be6fffa737"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -1625,12 +1836,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-28T13:52:46.164Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-29T03:35:42.864Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-23T06:32:57.224Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-23T15:31:43.944Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1640,7 +1851,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```
@@ -1968,11 +2191,11 @@ func main() {
         GenaiAgent: shared.GenaiAgent{
             CreatedAt: types.MustNewTimeFromString("2020-12-18T02:23:33.723Z"),
             Description: unifiedgosdk.Pointer("Sperno despecto."),
-            ID: unifiedgosdk.Pointer("892a086a-a734-4964-b9da-e93ea8952ba4"),
+            ID: unifiedgosdk.Pointer("b17a233d-7620-4e00-86d8-201818eb53f6"),
             Instructions: unifiedgosdk.Pointer("Addo vita ver auctus corrumpo substantia conscendo auctus. Astrum sulum aufero bis stella sumptus non."),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("testimonial suddenly"),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-07T07:12:58.954Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-08T02:13:18.970Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1981,7 +2204,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiAgent != nil {
-        // handle response
+        switch res.GenaiAgent.Mapped.Type {
+            case shared.GenaiAgentMappedTypeMapOfAny:
+                // res.GenaiAgent.Mapped.MapOfAny is populated
+            case shared.GenaiAgentMappedTypeStr:
+                // res.GenaiAgent.Mapped.Str is populated
+            case shared.GenaiAgentMappedTypeNumber:
+                // res.GenaiAgent.Mapped.Number is populated
+            case shared.GenaiAgentMappedTypeBoolean:
+                // res.GenaiAgent.Mapped.Boolean is populated
+            case shared.GenaiAgentMappedTypeArrayOfGenaiAgent5:
+                // res.GenaiAgent.Mapped.ArrayOfGenaiAgent5 is populated
+        }
+
     }
 }
 ```
@@ -2034,7 +2269,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("c87d5bc6-17ca-40db-9499-8d16eb519402"),
+            ID: unifiedgosdk.Pointer("3695e54d-fcf2-49d9-8ab3-d99c77a98993"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -2053,7 +2288,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-15T04:46:11.649Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-15T11:42:41.907Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -2063,7 +2298,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```
@@ -2116,10 +2363,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("00c71443-4d3b-414e-8fbd-a1db1c3793b8"),
+            ID: unifiedgosdk.Pointer("34e95596-db24-4b86-93e0-d8bd1235241c"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T11:28:16.276Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-19T20:06:51.058Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2128,7 +2375,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -2179,10 +2438,10 @@ func main() {
 
     res, err := s.Genai.UpdateGenaiTask(ctx, operations.UpdateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-22T23:38:12.954Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-23T18:35:26.592Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("b1954475-0bca-4bbd-915f-ac25091e5e80"),
+            ID: unifiedgosdk.Pointer("996aefa7-1bf8-492f-97be-80be6fffa737"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -2197,12 +2456,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-28T13:52:46.164Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-29T03:35:42.864Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-23T06:32:57.224Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-23T15:31:43.944Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -2212,7 +2471,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```

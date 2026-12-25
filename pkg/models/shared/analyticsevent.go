@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -65,17 +67,287 @@ func (e *EventType) IsExact() bool {
 	return false
 }
 
+type AnalyticsEvent1 struct {
+}
+
+func (a AnalyticsEvent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AnalyticsEvent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-analyticsevent1
+// #endregion class-body-analyticsevent1
+
+type AnalyticsEvent5Type string
+
+const (
+	AnalyticsEvent5TypeAnalyticsEvent1 AnalyticsEvent5Type = "AnalyticsEvent_1"
+	AnalyticsEvent5TypeStr             AnalyticsEvent5Type = "str"
+	AnalyticsEvent5TypeNumber          AnalyticsEvent5Type = "number"
+	AnalyticsEvent5TypeBoolean         AnalyticsEvent5Type = "boolean"
+)
+
+type AnalyticsEvent5 struct {
+	AnalyticsEvent1 *AnalyticsEvent1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type AnalyticsEvent5Type
+}
+
+func CreateAnalyticsEvent5AnalyticsEvent1(analyticsEvent1 AnalyticsEvent1) AnalyticsEvent5 {
+	typ := AnalyticsEvent5TypeAnalyticsEvent1
+
+	return AnalyticsEvent5{
+		AnalyticsEvent1: &analyticsEvent1,
+		Type:            typ,
+	}
+}
+
+func CreateAnalyticsEvent5Str(str string) AnalyticsEvent5 {
+	typ := AnalyticsEvent5TypeStr
+
+	return AnalyticsEvent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsEvent5Number(number float64) AnalyticsEvent5 {
+	typ := AnalyticsEvent5TypeNumber
+
+	return AnalyticsEvent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsEvent5Boolean(boolean bool) AnalyticsEvent5 {
+	typ := AnalyticsEvent5TypeBoolean
+
+	return AnalyticsEvent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AnalyticsEvent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsEvent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var analyticsEvent1 AnalyticsEvent1 = AnalyticsEvent1{}
+	if err := utils.UnmarshalJSON(data, &analyticsEvent1, "", true, nil); err == nil {
+		u.AnalyticsEvent1 = &analyticsEvent1
+		u.Type = AnalyticsEvent5TypeAnalyticsEvent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsEvent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsEvent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsEvent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsEvent5", string(data))
+}
+
+func (u AnalyticsEvent5) MarshalJSON() ([]byte, error) {
+	if u.AnalyticsEvent1 != nil {
+		return utils.MarshalJSON(u.AnalyticsEvent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsEvent5: all fields are null")
+}
+
+type AnalyticsEventMappedType string
+
+const (
+	AnalyticsEventMappedTypeMapOfAny               AnalyticsEventMappedType = "mapOfAny"
+	AnalyticsEventMappedTypeStr                    AnalyticsEventMappedType = "str"
+	AnalyticsEventMappedTypeNumber                 AnalyticsEventMappedType = "number"
+	AnalyticsEventMappedTypeBoolean                AnalyticsEventMappedType = "boolean"
+	AnalyticsEventMappedTypeArrayOfAnalyticsEvent5 AnalyticsEventMappedType = "arrayOfAnalyticsEvent5"
+)
+
+// AnalyticsEventMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AnalyticsEventMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfAnalyticsEvent5 []AnalyticsEvent5 `queryParam:"inline" union:"member"`
+
+	Type AnalyticsEventMappedType
+}
+
+func CreateAnalyticsEventMappedMapOfAny(mapOfAny map[string]any) AnalyticsEventMapped {
+	typ := AnalyticsEventMappedTypeMapOfAny
+
+	return AnalyticsEventMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAnalyticsEventMappedStr(str string) AnalyticsEventMapped {
+	typ := AnalyticsEventMappedTypeStr
+
+	return AnalyticsEventMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsEventMappedNumber(number float64) AnalyticsEventMapped {
+	typ := AnalyticsEventMappedTypeNumber
+
+	return AnalyticsEventMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsEventMappedBoolean(boolean bool) AnalyticsEventMapped {
+	typ := AnalyticsEventMappedTypeBoolean
+
+	return AnalyticsEventMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAnalyticsEventMappedArrayOfAnalyticsEvent5(arrayOfAnalyticsEvent5 []AnalyticsEvent5) AnalyticsEventMapped {
+	typ := AnalyticsEventMappedTypeArrayOfAnalyticsEvent5
+
+	return AnalyticsEventMapped{
+		ArrayOfAnalyticsEvent5: arrayOfAnalyticsEvent5,
+		Type:                   typ,
+	}
+}
+
+func (u *AnalyticsEventMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsEventMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AnalyticsEventMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsEventMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsEventMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsEventMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAnalyticsEvent5 []AnalyticsEvent5 = []AnalyticsEvent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAnalyticsEvent5, "", true, nil); err == nil {
+		u.ArrayOfAnalyticsEvent5 = arrayOfAnalyticsEvent5
+		u.Type = AnalyticsEventMappedTypeArrayOfAnalyticsEvent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsEventMapped", string(data))
+}
+
+func (u AnalyticsEventMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAnalyticsEvent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAnalyticsEvent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsEventMapped: all fields are null")
+}
+
 type AnalyticsEvent struct {
 	Browser     *string `json:"browser,omitempty"`
 	City        *string `json:"city,omitempty"`
 	Country     *string `json:"country,omitempty"`
 	CountryCode *string `json:"country_code,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt    *time.Time                                `json:"created_at,omitempty"`
-	Currency     *string                                   `json:"currency,omitempty"`
-	Device       *string                                   `json:"device,omitempty"`
-	EventType    *EventType                                `json:"event_type,omitempty"`
-	ID           *string                                   `json:"id,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	Currency  *string    `json:"currency,omitempty"`
+	Device    *string    `json:"device,omitempty"`
+	EventType *EventType `json:"event_type,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped       *AnalyticsEventMapped                     `json:"mapped,omitempty"`
 	Metadata     map[string]PropertyAnalyticsEventMetadata `json:"metadata,omitempty"`
 	Name         *string                                   `json:"name,omitempty"`
 	Os           *string                                   `json:"os,omitempty"`
@@ -172,6 +444,13 @@ func (a *AnalyticsEvent) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AnalyticsEvent) GetMapped() *AnalyticsEventMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AnalyticsEvent) GetMetadata() map[string]PropertyAnalyticsEventMetadata {

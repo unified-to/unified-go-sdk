@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HrisDocument1 struct {
+}
+
+func (h HrisDocument1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisDocument1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisdocument1
+// #endregion class-body-hrisdocument1
+
+type HrisDocument5Type string
+
+const (
+	HrisDocument5TypeHrisDocument1 HrisDocument5Type = "HrisDocument_1"
+	HrisDocument5TypeStr           HrisDocument5Type = "str"
+	HrisDocument5TypeNumber        HrisDocument5Type = "number"
+	HrisDocument5TypeBoolean       HrisDocument5Type = "boolean"
+)
+
+type HrisDocument5 struct {
+	HrisDocument1 *HrisDocument1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type HrisDocument5Type
+}
+
+func CreateHrisDocument5HrisDocument1(hrisDocument1 HrisDocument1) HrisDocument5 {
+	typ := HrisDocument5TypeHrisDocument1
+
+	return HrisDocument5{
+		HrisDocument1: &hrisDocument1,
+		Type:          typ,
+	}
+}
+
+func CreateHrisDocument5Str(str string) HrisDocument5 {
+	typ := HrisDocument5TypeStr
+
+	return HrisDocument5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisDocument5Number(number float64) HrisDocument5 {
+	typ := HrisDocument5TypeNumber
+
+	return HrisDocument5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisDocument5Boolean(boolean bool) HrisDocument5 {
+	typ := HrisDocument5TypeBoolean
+
+	return HrisDocument5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisDocument5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisDocument5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisDocument1 HrisDocument1 = HrisDocument1{}
+	if err := utils.UnmarshalJSON(data, &hrisDocument1, "", true, nil); err == nil {
+		u.HrisDocument1 = &hrisDocument1
+		u.Type = HrisDocument5TypeHrisDocument1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisDocument5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisDocument5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisDocument5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisDocument5", string(data))
+}
+
+func (u HrisDocument5) MarshalJSON() ([]byte, error) {
+	if u.HrisDocument1 != nil {
+		return utils.MarshalJSON(u.HrisDocument1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisDocument5: all fields are null")
+}
+
+type HrisDocumentMappedType string
+
+const (
+	HrisDocumentMappedTypeMapOfAny             HrisDocumentMappedType = "mapOfAny"
+	HrisDocumentMappedTypeStr                  HrisDocumentMappedType = "str"
+	HrisDocumentMappedTypeNumber               HrisDocumentMappedType = "number"
+	HrisDocumentMappedTypeBoolean              HrisDocumentMappedType = "boolean"
+	HrisDocumentMappedTypeArrayOfHrisDocument5 HrisDocumentMappedType = "arrayOfHrisDocument5"
+)
+
+// HrisDocumentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisDocumentMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfHrisDocument5 []HrisDocument5 `queryParam:"inline" union:"member"`
+
+	Type HrisDocumentMappedType
+}
+
+func CreateHrisDocumentMappedMapOfAny(mapOfAny map[string]any) HrisDocumentMapped {
+	typ := HrisDocumentMappedTypeMapOfAny
+
+	return HrisDocumentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisDocumentMappedStr(str string) HrisDocumentMapped {
+	typ := HrisDocumentMappedTypeStr
+
+	return HrisDocumentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisDocumentMappedNumber(number float64) HrisDocumentMapped {
+	typ := HrisDocumentMappedTypeNumber
+
+	return HrisDocumentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisDocumentMappedBoolean(boolean bool) HrisDocumentMapped {
+	typ := HrisDocumentMappedTypeBoolean
+
+	return HrisDocumentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisDocumentMappedArrayOfHrisDocument5(arrayOfHrisDocument5 []HrisDocument5) HrisDocumentMapped {
+	typ := HrisDocumentMappedTypeArrayOfHrisDocument5
+
+	return HrisDocumentMapped{
+		ArrayOfHrisDocument5: arrayOfHrisDocument5,
+		Type:                 typ,
+	}
+}
+
+func (u *HrisDocumentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisDocumentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisDocumentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisDocumentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisDocumentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisDocumentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisDocument5 []HrisDocument5 = []HrisDocument5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisDocument5, "", true, nil); err == nil {
+		u.ArrayOfHrisDocument5 = arrayOfHrisDocument5
+		u.Type = HrisDocumentMappedTypeArrayOfHrisDocument5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisDocumentMapped", string(data))
+}
+
+func (u HrisDocumentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisDocument5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisDocument5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisDocumentMapped: all fields are null")
+}
 
 // HrisDocumentType - unified, normalized document type (OTHER when unmappable)
 type HrisDocumentType string
@@ -70,11 +340,13 @@ type HrisDocument struct {
 	// base64 encoded file contents for create/update
 	DocumentData *string `json:"document_data,omitempty"`
 	// download link, expires after 1 hour
-	DocumentURL *string        `json:"document_url,omitempty"`
-	Filename    *string        `json:"filename,omitempty"`
-	ID          *string        `json:"id,omitempty"`
-	Metadata    []HrisMetadata `json:"metadata,omitempty"`
-	Raw         map[string]any `json:"raw,omitempty"`
+	DocumentURL *string `json:"document_url,omitempty"`
+	Filename    *string `json:"filename,omitempty"`
+	ID          *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisDocumentMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata      `json:"metadata,omitempty"`
+	Raw      map[string]any      `json:"raw,omitempty"`
 	// unified, normalized document type (OTHER when unmappable)
 	Type *HrisDocumentType `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -134,6 +406,13 @@ func (h *HrisDocument) GetID() *string {
 		return nil
 	}
 	return h.ID
+}
+
+func (h *HrisDocument) GetMapped() *HrisDocumentMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisDocument) GetMetadata() []HrisMetadata {

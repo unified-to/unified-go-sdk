@@ -35,6 +35,7 @@ const (
 	GetQmsAuditQueryParamFieldsURL            GetQmsAuditQueryParamFields = "url"
 	GetQmsAuditQueryParamFieldsMetadata       GetQmsAuditQueryParamFields = "metadata"
 	GetQmsAuditQueryParamFieldsRaw            GetQmsAuditQueryParamFields = "raw"
+	GetQmsAuditQueryParamFieldsMapped         GetQmsAuditQueryParamFields = "mapped"
 )
 
 func (e GetQmsAuditQueryParamFields) ToPointer() *GetQmsAuditQueryParamFields {
@@ -67,6 +68,7 @@ func GetQmsAuditQueryParamFieldsValues() []GetQmsAuditQueryParamFields {
 		GetQmsAuditQueryParamFieldsURL,
 		GetQmsAuditQueryParamFieldsMetadata,
 		GetQmsAuditQueryParamFieldsRaw,
+		GetQmsAuditQueryParamFieldsMapped,
 	}
 }
 func (e *GetQmsAuditQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *GetQmsAuditQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetQmsAuditQueryParamFields(v)
 		return nil
 	default:

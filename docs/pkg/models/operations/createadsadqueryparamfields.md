@@ -47,4 +47,5 @@ value := operations.CreateAdsAdQueryParamFieldsID
 | `CreateAdsAdQueryParamFieldsAdStrength`       | ad_strength                                   |
 | `CreateAdsAdQueryParamFieldsMetadata`         | metadata                                      |
 | `CreateAdsAdQueryParamFieldsRaw`              | raw                                           |
+| `CreateAdsAdQueryParamFieldsMapped`           | mapped                                        |
 | `CreateAdsAdQueryParamFieldsEffectiveStatus`  | effective_status                              |

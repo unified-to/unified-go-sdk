@@ -31,3 +31,4 @@ value := operations.QueryParamFieldsID
 | `QueryParamFieldsOrganizationID`      | organization_id                       |
 | `QueryParamFieldsMetadata`            | metadata                              |
 | `QueryParamFieldsRaw`                 | raw                                   |
+| `QueryParamFieldsMapped`              | mapped                                |

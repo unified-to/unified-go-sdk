@@ -37,3 +37,4 @@ value := operations.PatchPropertyUnitQueryParamFieldsID
 | `PatchPropertyUnitQueryParamFieldsImageUrls`        | image_urls                                          |
 | `PatchPropertyUnitQueryParamFieldsMetadata`         | metadata                                            |
 | `PatchPropertyUnitQueryParamFieldsRaw`              | raw                                                 |
+| `PatchPropertyUnitQueryParamFieldsMapped`           | mapped                                              |

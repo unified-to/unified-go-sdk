@@ -24,3 +24,4 @@ value := operations.CreateGenaiAgentQueryParamFieldsID
 | `CreateGenaiAgentQueryParamFieldsModelID`      | model_id                                       |
 | `CreateGenaiAgentQueryParamFieldsIsActive`     | is_active                                      |
 | `CreateGenaiAgentQueryParamFieldsRaw`          | raw                                            |
+| `CreateGenaiAgentQueryParamFieldsMapped`       | mapped                                         |

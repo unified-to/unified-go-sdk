@@ -24,3 +24,4 @@ value := operations.PatchGenaiAgentQueryParamFieldsID
 | `PatchGenaiAgentQueryParamFieldsModelID`      | model_id                                      |
 | `PatchGenaiAgentQueryParamFieldsIsActive`     | is_active                                     |
 | `PatchGenaiAgentQueryParamFieldsRaw`          | raw                                           |
+| `PatchGenaiAgentQueryParamFieldsMapped`       | mapped                                        |

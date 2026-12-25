@@ -22,3 +22,4 @@ value := operations.GetGenaiOrganizationQueryParamFieldsID
 | `GetGenaiOrganizationQueryParamFieldsDescription` | description                                       |
 | `GetGenaiOrganizationQueryParamFieldsIsActive`    | is_active                                         |
 | `GetGenaiOrganizationQueryParamFieldsRaw`         | raw                                               |
+| `GetGenaiOrganizationQueryParamFieldsMapped`      | mapped                                            |

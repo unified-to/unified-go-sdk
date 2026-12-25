@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("d6e7d8b9-cc17-4f09-99f0-f1b5d0a74ea8"),
+            ID: unifiedgosdk.Pointer("48bd49ad-300c-4eb3-82d1-6ef9db957f0e"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -52,10 +52,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("7d74ed66-a4ed-4845-a5bc-04639bc1a695"),
+                    ID: unifiedgosdk.Pointer("c5e3519b-ed8d-4277-864a-dc48cb278f26"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("811338c6-2035-4754-8300-2cbf03842c42"),
+                            ID: unifiedgosdk.Pointer("b0401007-1b34-443e-ab38-6a2d06623fbf"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -76,7 +76,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("44253071-54ba-4af0-9234-630228bb287f"),
+                    ID: unifiedgosdk.Pointer("67e0f9c0-50db-4ca7-a83c-2ec34421f3ae"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -87,7 +87,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("34586328-5c19-46f2-8d3b-42915cfeda36"),
+                    ID: unifiedgosdk.Pointer("c46c9b14-21fd-4e2c-a168-539e9ad17c9a"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -95,7 +95,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("1e8ab758-c440-47f4-933d-d155ce06bff4"),
+                    ID: unifiedgosdk.Pointer("d34817b9-be43-4a31-91f6-dabd6facfbbc"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -118,7 +118,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-04T08:02:12.923Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-05T04:03:01.623Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -129,7 +129,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceItemvariant != nil {
-        // handle response
+        switch res.CommerceItemvariant.Mapped.Type {
+            case shared.CommerceItemvariantMappedTypeMapOfAny:
+                // res.CommerceItemvariant.Mapped.MapOfAny is populated
+            case shared.CommerceItemvariantMappedTypeStr:
+                // res.CommerceItemvariant.Mapped.Str is populated
+            case shared.CommerceItemvariantMappedTypeNumber:
+                // res.CommerceItemvariant.Mapped.Number is populated
+            case shared.CommerceItemvariantMappedTypeBoolean:
+                // res.CommerceItemvariant.Mapped.Boolean is populated
+            case shared.CommerceItemvariantMappedTypeArrayOfCommerceItemvariant5:
+                // res.CommerceItemvariant.Mapped.ArrayOfCommerceItemvariant5 is populated
+        }
+
     }
 }
 ```
@@ -167,6 +179,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -184,7 +197,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceItemvariant != nil {
-        // handle response
+        switch res.CommerceItemvariant.Mapped.Type {
+            case shared.CommerceItemvariantMappedTypeMapOfAny:
+                // res.CommerceItemvariant.Mapped.MapOfAny is populated
+            case shared.CommerceItemvariantMappedTypeStr:
+                // res.CommerceItemvariant.Mapped.Str is populated
+            case shared.CommerceItemvariantMappedTypeNumber:
+                // res.CommerceItemvariant.Mapped.Number is populated
+            case shared.CommerceItemvariantMappedTypeBoolean:
+                // res.CommerceItemvariant.Mapped.Boolean is populated
+            case shared.CommerceItemvariantMappedTypeArrayOfCommerceItemvariant5:
+                // res.CommerceItemvariant.Mapped.ArrayOfCommerceItemvariant5 is populated
+        }
+
     }
 }
 ```
@@ -293,7 +318,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("bb462584-27df-4e38-8f69-1db4fea01fb7"),
+            ID: unifiedgosdk.Pointer("fc3b362a-28e0-46f2-bbbd-592623d232fc"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -302,10 +327,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("119afad1-df31-4885-9fc1-ca3f7824aeff"),
+                    ID: unifiedgosdk.Pointer("fdabd7a5-cf4b-4686-9904-de2eb4e16fb3"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("bdb3e260-3324-4384-aba8-f64b408867f3"),
+                            ID: unifiedgosdk.Pointer("834eef94-46d6-4ebf-b15a-11fc3bad87f6"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -326,7 +351,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("eae43d2a-53cb-4aa1-88cb-b6b234fb2f1c"),
+                    ID: unifiedgosdk.Pointer("534f90e6-d46d-4ce6-98bb-4bd625c31b58"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -337,7 +362,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("240ac675-157c-405d-a899-b68f666982b3"),
+                    ID: unifiedgosdk.Pointer("59d65e78-7106-4431-ae0c-3c1606b05667"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -345,7 +370,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("5e9dc78e-d738-469e-a904-4074dc18e23c"),
+                    ID: unifiedgosdk.Pointer("7d5fde92-d9e1-42d9-9135-ccfa5c02cd06"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -368,7 +393,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-04T08:02:12.930Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-05T04:03:01.632Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -380,7 +405,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceItemvariant != nil {
-        // handle response
+        switch res.CommerceItemvariant.Mapped.Type {
+            case shared.CommerceItemvariantMappedTypeMapOfAny:
+                // res.CommerceItemvariant.Mapped.MapOfAny is populated
+            case shared.CommerceItemvariantMappedTypeStr:
+                // res.CommerceItemvariant.Mapped.Str is populated
+            case shared.CommerceItemvariantMappedTypeNumber:
+                // res.CommerceItemvariant.Mapped.Number is populated
+            case shared.CommerceItemvariantMappedTypeBoolean:
+                // res.CommerceItemvariant.Mapped.Boolean is populated
+            case shared.CommerceItemvariantMappedTypeArrayOfCommerceItemvariant5:
+                // res.CommerceItemvariant.Mapped.ArrayOfCommerceItemvariant5 is populated
+        }
+
     }
 }
 ```
@@ -490,7 +527,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-01-20T13:49:12.968Z"),
             Description: unifiedgosdk.Pointer("Our dog-friendly Bacon ensures pessimistic comfort for your pets"),
             Height: unifiedgosdk.Pointer[float64](54.0),
-            ID: unifiedgosdk.Pointer("bb462584-27df-4e38-8f69-1db4fea01fb7"),
+            ID: unifiedgosdk.Pointer("fc3b362a-28e0-46f2-bbbd-592623d232fc"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -499,10 +536,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Calcar delibero cursim summisse."),
                     Height: unifiedgosdk.Pointer[float64](961.0),
-                    ID: unifiedgosdk.Pointer("119afad1-df31-4885-9fc1-ca3f7824aeff"),
+                    ID: unifiedgosdk.Pointer("fdabd7a5-cf4b-4686-9904-de2eb4e16fb3"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("bdb3e260-3324-4384-aba8-f64b408867f3"),
+                            ID: unifiedgosdk.Pointer("834eef94-46d6-4ebf-b15a-11fc3bad87f6"),
                             Slug: unifiedgosdk.Pointer("illo"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "quia",
@@ -523,7 +560,7 @@ func main() {
                         },
                     )),
                     Format: shared.CommerceMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("eae43d2a-53cb-4aa1-88cb-b6b234fb2f1c"),
+                    ID: unifiedgosdk.Pointer("534f90e6-d46d-4ce6-98bb-4bd625c31b58"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
@@ -534,7 +571,7 @@ func main() {
             Name: unifiedgosdk.Pointer("Table"),
             Options: []shared.CommerceItemOption{
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("240ac675-157c-405d-a899-b68f666982b3"),
+                    ID: unifiedgosdk.Pointer("59d65e78-7106-4431-ae0c-3c1606b05667"),
                     Name: "Color",
                     Position: unifiedgosdk.Pointer[float64](1.0),
                     Values: []string{
@@ -542,7 +579,7 @@ func main() {
                     },
                 },
                 shared.CommerceItemOption{
-                    ID: unifiedgosdk.Pointer("5e9dc78e-d738-469e-a904-4074dc18e23c"),
+                    ID: unifiedgosdk.Pointer("7d5fde92-d9e1-42d9-9135-ccfa5c02cd06"),
                     Name: "Size",
                     Position: unifiedgosdk.Pointer[float64](2.0),
                     Values: []string{
@@ -565,7 +602,7 @@ func main() {
                 "labore",
             },
             TotalStock: unifiedgosdk.Pointer[float64](436.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-04T08:02:12.930Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-05T04:03:01.632Z"),
             Weight: unifiedgosdk.Pointer[float64](46.0),
             WeightUnit: shared.CommerceItemvariantWeightUnitOz.ToPointer(),
             Width: unifiedgosdk.Pointer[float64](40.0),
@@ -577,7 +614,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceItemvariant != nil {
-        // handle response
+        switch res.CommerceItemvariant.Mapped.Type {
+            case shared.CommerceItemvariantMappedTypeMapOfAny:
+                // res.CommerceItemvariant.Mapped.MapOfAny is populated
+            case shared.CommerceItemvariantMappedTypeStr:
+                // res.CommerceItemvariant.Mapped.Str is populated
+            case shared.CommerceItemvariantMappedTypeNumber:
+                // res.CommerceItemvariant.Mapped.Number is populated
+            case shared.CommerceItemvariantMappedTypeBoolean:
+                // res.CommerceItemvariant.Mapped.Boolean is populated
+            case shared.CommerceItemvariantMappedTypeArrayOfCommerceItemvariant5:
+                // res.CommerceItemvariant.Mapped.ArrayOfCommerceItemvariant5 is populated
+        }
+
     }
 }
 ```

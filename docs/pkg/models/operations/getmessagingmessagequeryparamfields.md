@@ -38,3 +38,4 @@ value := operations.GetMessagingMessageQueryParamFieldsID
 | `GetMessagingMessageQueryParamFieldsButtons`                 | buttons                                                      |
 | `GetMessagingMessageQueryParamFieldsMetadata`                | metadata                                                     |
 | `GetMessagingMessageQueryParamFieldsRaw`                     | raw                                                          |
+| `GetMessagingMessageQueryParamFieldsMapped`                  | mapped                                                       |

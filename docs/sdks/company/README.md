@@ -60,10 +60,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("5629b1bf-f783-49b9-9e79-0ab022b0ba19"),
+            ID: unifiedgosdk.Pointer("f516247c-d0a6-48f9-9a83-0db3cbf567fb"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-13T12:09:29.751Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-13T16:35:33.636Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -72,7 +72,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCompany != nil {
-        // handle response
+        switch res.AtsCompany.Mapped.Type {
+            case shared.AtsCompanyMappedTypeMapOfAny:
+                // res.AtsCompany.Mapped.MapOfAny is populated
+            case shared.AtsCompanyMappedTypeStr:
+                // res.AtsCompany.Mapped.Str is populated
+            case shared.AtsCompanyMappedTypeNumber:
+                // res.AtsCompany.Mapped.Number is populated
+            case shared.AtsCompanyMappedTypeBoolean:
+                // res.AtsCompany.Mapped.Boolean is populated
+            case shared.AtsCompanyMappedTypeArrayOfAtsCompany5:
+                // res.AtsCompany.Mapped.ArrayOfAtsCompany5 is populated
+        }
+
     }
 }
 ```
@@ -152,7 +164,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("489ea8c4-a8ce-4975-9019-58b30723bae7"),
+            ID: unifiedgosdk.Pointer("c605195a-14cc-482c-a55a-ebfbc0fbc349"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -167,7 +179,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("fecb859b-3f3f-445b-9f07-3a4c96371468"),
+                    ID: unifiedgosdk.Pointer("f7caaf7e-c5b8-4f35-801a-56e6e0252c6d"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -188,7 +200,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-19T21:30:32.842Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-20T14:40:36.421Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -199,7 +211,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmCompany != nil {
-        // handle response
+        switch res.CrmCompany.Mapped.Type {
+            case shared.CrmCompanyMappedTypeMapOfAny:
+                // res.CrmCompany.Mapped.MapOfAny is populated
+            case shared.CrmCompanyMappedTypeStr:
+                // res.CrmCompany.Mapped.Str is populated
+            case shared.CrmCompanyMappedTypeNumber:
+                // res.CrmCompany.Mapped.Number is populated
+            case shared.CrmCompanyMappedTypeBoolean:
+                // res.CrmCompany.Mapped.Boolean is populated
+            case shared.CrmCompanyMappedTypeArrayOfCrmCompany5:
+                // res.CrmCompany.Mapped.ArrayOfCrmCompany5 is populated
+        }
+
     }
 }
 ```
@@ -259,11 +283,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("936ae504-5eec-4d0f-93e3-b09b26f1f49f"),
+            ID: unifiedgosdk.Pointer("784d7701-163d-4313-9323-c41d5638664d"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-11T06:01:53.709Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-12T04:53:28.556Z"),
         },
         ConnectionID: "<id>",
     })
@@ -271,7 +295,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisCompany != nil {
-        // handle response
+        switch res.HrisCompany.Mapped.Type {
+            case shared.HrisCompanyMappedTypeMapOfAny:
+                // res.HrisCompany.Mapped.MapOfAny is populated
+            case shared.HrisCompanyMappedTypeStr:
+                // res.HrisCompany.Mapped.Str is populated
+            case shared.HrisCompanyMappedTypeNumber:
+                // res.HrisCompany.Mapped.Number is populated
+            case shared.HrisCompanyMappedTypeBoolean:
+                // res.HrisCompany.Mapped.Boolean is populated
+            case shared.HrisCompanyMappedTypeArrayOfHrisCompany5:
+                // res.HrisCompany.Mapped.ArrayOfHrisCompany5 is populated
+        }
+
     }
 }
 ```
@@ -309,6 +345,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -326,7 +363,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCompany != nil {
-        // handle response
+        switch res.AtsCompany.Mapped.Type {
+            case shared.AtsCompanyMappedTypeMapOfAny:
+                // res.AtsCompany.Mapped.MapOfAny is populated
+            case shared.AtsCompanyMappedTypeStr:
+                // res.AtsCompany.Mapped.Str is populated
+            case shared.AtsCompanyMappedTypeNumber:
+                // res.AtsCompany.Mapped.Number is populated
+            case shared.AtsCompanyMappedTypeBoolean:
+                // res.AtsCompany.Mapped.Boolean is populated
+            case shared.AtsCompanyMappedTypeArrayOfAtsCompany5:
+                // res.AtsCompany.Mapped.ArrayOfAtsCompany5 is populated
+        }
+
     }
 }
 ```
@@ -364,6 +413,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -381,7 +431,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmCompany != nil {
-        // handle response
+        switch res.CrmCompany.Mapped.Type {
+            case shared.CrmCompanyMappedTypeMapOfAny:
+                // res.CrmCompany.Mapped.MapOfAny is populated
+            case shared.CrmCompanyMappedTypeStr:
+                // res.CrmCompany.Mapped.Str is populated
+            case shared.CrmCompanyMappedTypeNumber:
+                // res.CrmCompany.Mapped.Number is populated
+            case shared.CrmCompanyMappedTypeBoolean:
+                // res.CrmCompany.Mapped.Boolean is populated
+            case shared.CrmCompanyMappedTypeArrayOfCrmCompany5:
+                // res.CrmCompany.Mapped.ArrayOfCrmCompany5 is populated
+        }
+
     }
 }
 ```
@@ -419,6 +481,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -436,7 +499,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisCompany != nil {
-        // handle response
+        switch res.HrisCompany.Mapped.Type {
+            case shared.HrisCompanyMappedTypeMapOfAny:
+                // res.HrisCompany.Mapped.MapOfAny is populated
+            case shared.HrisCompanyMappedTypeStr:
+                // res.HrisCompany.Mapped.Str is populated
+            case shared.HrisCompanyMappedTypeNumber:
+                // res.HrisCompany.Mapped.Number is populated
+            case shared.HrisCompanyMappedTypeBoolean:
+                // res.HrisCompany.Mapped.Boolean is populated
+            case shared.HrisCompanyMappedTypeArrayOfHrisCompany5:
+                // res.HrisCompany.Mapped.ArrayOfHrisCompany5 is populated
+        }
+
     }
 }
 ```
@@ -582,6 +657,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -598,7 +674,19 @@ func main() {
         log.Fatal(err)
     }
     if res.EnrichCompany != nil {
-        // handle response
+        switch res.EnrichCompany.Mapped.Type {
+            case shared.EnrichCompanyMappedTypeMapOfAny:
+                // res.EnrichCompany.Mapped.MapOfAny is populated
+            case shared.EnrichCompanyMappedTypeStr:
+                // res.EnrichCompany.Mapped.Str is populated
+            case shared.EnrichCompanyMappedTypeNumber:
+                // res.EnrichCompany.Mapped.Number is populated
+            case shared.EnrichCompanyMappedTypeBoolean:
+                // res.EnrichCompany.Mapped.Boolean is populated
+            case shared.EnrichCompanyMappedTypeArrayOfEnrichCompany5:
+                // res.EnrichCompany.Mapped.ArrayOfEnrichCompany5 is populated
+        }
+
     }
 }
 ```
@@ -710,10 +798,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("b2d0a065-5d0d-46ef-9235-1157ba03d59b"),
+            ID: unifiedgosdk.Pointer("186608f1-63b6-4f71-a0b4-773cbf9648a2"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-13T12:09:29.752Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-13T16:35:33.638Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -723,7 +811,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCompany != nil {
-        // handle response
+        switch res.AtsCompany.Mapped.Type {
+            case shared.AtsCompanyMappedTypeMapOfAny:
+                // res.AtsCompany.Mapped.MapOfAny is populated
+            case shared.AtsCompanyMappedTypeStr:
+                // res.AtsCompany.Mapped.Str is populated
+            case shared.AtsCompanyMappedTypeNumber:
+                // res.AtsCompany.Mapped.Number is populated
+            case shared.AtsCompanyMappedTypeBoolean:
+                // res.AtsCompany.Mapped.Boolean is populated
+            case shared.AtsCompanyMappedTypeArrayOfAtsCompany5:
+                // res.AtsCompany.Mapped.ArrayOfAtsCompany5 is populated
+        }
+
     }
 }
 ```
@@ -803,7 +903,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("0119cff5-4836-4204-91d8-9863dcd829c5"),
+            ID: unifiedgosdk.Pointer("8c6cee72-b302-43a2-a4a7-74784aa280c4"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -818,7 +918,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("bf2a59f4-c344-4a17-b617-e9e0dc9d44bd"),
+                    ID: unifiedgosdk.Pointer("e9c8ed65-5740-4e37-b868-185b279a926b"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -839,7 +939,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-19T21:30:32.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-20T14:40:36.430Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -851,7 +951,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmCompany != nil {
-        // handle response
+        switch res.CrmCompany.Mapped.Type {
+            case shared.CrmCompanyMappedTypeMapOfAny:
+                // res.CrmCompany.Mapped.MapOfAny is populated
+            case shared.CrmCompanyMappedTypeStr:
+                // res.CrmCompany.Mapped.Str is populated
+            case shared.CrmCompanyMappedTypeNumber:
+                // res.CrmCompany.Mapped.Number is populated
+            case shared.CrmCompanyMappedTypeBoolean:
+                // res.CrmCompany.Mapped.Boolean is populated
+            case shared.CrmCompanyMappedTypeArrayOfCrmCompany5:
+                // res.CrmCompany.Mapped.ArrayOfCrmCompany5 is populated
+        }
+
     }
 }
 ```
@@ -911,11 +1023,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("c19f1bda-d39f-4406-9a16-bf293aad4408"),
+            ID: unifiedgosdk.Pointer("ab0b7556-0819-4cd8-a852-0e6cf9fa8ddf"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-11T06:01:53.715Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-12T04:53:28.561Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -924,7 +1036,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisCompany != nil {
-        // handle response
+        switch res.HrisCompany.Mapped.Type {
+            case shared.HrisCompanyMappedTypeMapOfAny:
+                // res.HrisCompany.Mapped.MapOfAny is populated
+            case shared.HrisCompanyMappedTypeStr:
+                // res.HrisCompany.Mapped.Str is populated
+            case shared.HrisCompanyMappedTypeNumber:
+                // res.HrisCompany.Mapped.Number is populated
+            case shared.HrisCompanyMappedTypeBoolean:
+                // res.HrisCompany.Mapped.Boolean is populated
+            case shared.HrisCompanyMappedTypeArrayOfHrisCompany5:
+                // res.HrisCompany.Mapped.ArrayOfHrisCompany5 is populated
+        }
+
     }
 }
 ```
@@ -1201,10 +1325,10 @@ func main() {
                     Type: shared.AtsFeeTypeContingency.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("b2d0a065-5d0d-46ef-9235-1157ba03d59b"),
+            ID: unifiedgosdk.Pointer("186608f1-63b6-4f71-a0b4-773cbf9648a2"),
             Name: unifiedgosdk.Pointer("Streich, Mohr and Barton"),
             Phone: unifiedgosdk.Pointer("245-586-5728 x0090"),
-            UpdatedAt: types.MustNewTimeFromString("2020-10-13T12:09:29.752Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-10-13T16:35:33.638Z"),
             WebsiteURL: unifiedgosdk.Pointer("https://www.streichmohr.com"),
         },
         ConnectionID: "<id>",
@@ -1214,7 +1338,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AtsCompany != nil {
-        // handle response
+        switch res.AtsCompany.Mapped.Type {
+            case shared.AtsCompanyMappedTypeMapOfAny:
+                // res.AtsCompany.Mapped.MapOfAny is populated
+            case shared.AtsCompanyMappedTypeStr:
+                // res.AtsCompany.Mapped.Str is populated
+            case shared.AtsCompanyMappedTypeNumber:
+                // res.AtsCompany.Mapped.Number is populated
+            case shared.AtsCompanyMappedTypeBoolean:
+                // res.AtsCompany.Mapped.Boolean is populated
+            case shared.AtsCompanyMappedTypeArrayOfAtsCompany5:
+                // res.AtsCompany.Mapped.ArrayOfAtsCompany5 is populated
+        }
+
     }
 }
 ```
@@ -1294,7 +1430,7 @@ func main() {
                 },
             },
             Employees: unifiedgosdk.Pointer[float64](4177.0),
-            ID: unifiedgosdk.Pointer("0119cff5-4836-4204-91d8-9863dcd829c5"),
+            ID: unifiedgosdk.Pointer("8c6cee72-b302-43a2-a4a7-74784aa280c4"),
             Industry: unifiedgosdk.Pointer("Accounts"),
             IsActive: unifiedgosdk.Pointer(true),
             LinkUrls: []string{
@@ -1309,7 +1445,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("bf2a59f4-c344-4a17-b617-e9e0dc9d44bd"),
+                    ID: unifiedgosdk.Pointer("e9c8ed65-5740-4e37-b868-185b279a926b"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1330,7 +1466,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("Australia/Hobart"),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-19T21:30:32.847Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-20T14:40:36.430Z"),
             Websites: []string{
                 "https://www.muellergroup.com",
             },
@@ -1342,7 +1478,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmCompany != nil {
-        // handle response
+        switch res.CrmCompany.Mapped.Type {
+            case shared.CrmCompanyMappedTypeMapOfAny:
+                // res.CrmCompany.Mapped.MapOfAny is populated
+            case shared.CrmCompanyMappedTypeStr:
+                // res.CrmCompany.Mapped.Str is populated
+            case shared.CrmCompanyMappedTypeNumber:
+                // res.CrmCompany.Mapped.Number is populated
+            case shared.CrmCompanyMappedTypeBoolean:
+                // res.CrmCompany.Mapped.Boolean is populated
+            case shared.CrmCompanyMappedTypeArrayOfCrmCompany5:
+                // res.CrmCompany.Mapped.ArrayOfCrmCompany5 is populated
+        }
+
     }
 }
 ```
@@ -1402,11 +1550,11 @@ func main() {
                 RegionCode: unifiedgosdk.Pointer("DE"),
             },
             CreatedAt: types.MustNewTimeFromString("2021-05-02T22:27:38.970Z"),
-            ID: unifiedgosdk.Pointer("c19f1bda-d39f-4406-9a16-bf293aad4408"),
+            ID: unifiedgosdk.Pointer("ab0b7556-0819-4cd8-a852-0e6cf9fa8ddf"),
             LegalName: unifiedgosdk.Pointer("Robel LLC LLC"),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Robel LLC"),
-            UpdatedAt: types.MustNewTimeFromString("2026-12-11T06:01:53.715Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-12-12T04:53:28.561Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1415,7 +1563,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisCompany != nil {
-        // handle response
+        switch res.HrisCompany.Mapped.Type {
+            case shared.HrisCompanyMappedTypeMapOfAny:
+                // res.HrisCompany.Mapped.MapOfAny is populated
+            case shared.HrisCompanyMappedTypeStr:
+                // res.HrisCompany.Mapped.Str is populated
+            case shared.HrisCompanyMappedTypeNumber:
+                // res.HrisCompany.Mapped.Number is populated
+            case shared.HrisCompanyMappedTypeBoolean:
+                // res.HrisCompany.Mapped.Boolean is populated
+            case shared.HrisCompanyMappedTypeArrayOfHrisCompany5:
+                // res.HrisCompany.Mapped.ArrayOfHrisCompany5 is populated
+        }
+
     }
 }
 ```

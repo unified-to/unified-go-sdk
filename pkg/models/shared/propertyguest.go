@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyGuest1 struct {
+}
+
+func (p PropertyGuest1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyGuest1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyguest1
+// #endregion class-body-propertyguest1
+
+type PropertyGuest5Type string
+
+const (
+	PropertyGuest5TypePropertyGuest1 PropertyGuest5Type = "PropertyGuest_1"
+	PropertyGuest5TypeStr            PropertyGuest5Type = "str"
+	PropertyGuest5TypeNumber         PropertyGuest5Type = "number"
+	PropertyGuest5TypeBoolean        PropertyGuest5Type = "boolean"
+)
+
+type PropertyGuest5 struct {
+	PropertyGuest1 *PropertyGuest1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type PropertyGuest5Type
+}
+
+func CreatePropertyGuest5PropertyGuest1(propertyGuest1 PropertyGuest1) PropertyGuest5 {
+	typ := PropertyGuest5TypePropertyGuest1
+
+	return PropertyGuest5{
+		PropertyGuest1: &propertyGuest1,
+		Type:           typ,
+	}
+}
+
+func CreatePropertyGuest5Str(str string) PropertyGuest5 {
+	typ := PropertyGuest5TypeStr
+
+	return PropertyGuest5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyGuest5Number(number float64) PropertyGuest5 {
+	typ := PropertyGuest5TypeNumber
+
+	return PropertyGuest5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyGuest5Boolean(boolean bool) PropertyGuest5 {
+	typ := PropertyGuest5TypeBoolean
+
+	return PropertyGuest5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyGuest5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyGuest5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyGuest1 PropertyGuest1 = PropertyGuest1{}
+	if err := utils.UnmarshalJSON(data, &propertyGuest1, "", true, nil); err == nil {
+		u.PropertyGuest1 = &propertyGuest1
+		u.Type = PropertyGuest5TypePropertyGuest1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyGuest5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyGuest5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyGuest5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyGuest5", string(data))
+}
+
+func (u PropertyGuest5) MarshalJSON() ([]byte, error) {
+	if u.PropertyGuest1 != nil {
+		return utils.MarshalJSON(u.PropertyGuest1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyGuest5: all fields are null")
+}
+
+type PropertyGuestMappedType string
+
+const (
+	PropertyGuestMappedTypeMapOfAny              PropertyGuestMappedType = "mapOfAny"
+	PropertyGuestMappedTypeStr                   PropertyGuestMappedType = "str"
+	PropertyGuestMappedTypeNumber                PropertyGuestMappedType = "number"
+	PropertyGuestMappedTypeBoolean               PropertyGuestMappedType = "boolean"
+	PropertyGuestMappedTypeArrayOfPropertyGuest5 PropertyGuestMappedType = "arrayOfPropertyGuest5"
+)
+
+// PropertyGuestMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyGuestMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfPropertyGuest5 []PropertyGuest5 `queryParam:"inline" union:"member"`
+
+	Type PropertyGuestMappedType
+}
+
+func CreatePropertyGuestMappedMapOfAny(mapOfAny map[string]any) PropertyGuestMapped {
+	typ := PropertyGuestMappedTypeMapOfAny
+
+	return PropertyGuestMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyGuestMappedStr(str string) PropertyGuestMapped {
+	typ := PropertyGuestMappedTypeStr
+
+	return PropertyGuestMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyGuestMappedNumber(number float64) PropertyGuestMapped {
+	typ := PropertyGuestMappedTypeNumber
+
+	return PropertyGuestMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyGuestMappedBoolean(boolean bool) PropertyGuestMapped {
+	typ := PropertyGuestMappedTypeBoolean
+
+	return PropertyGuestMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyGuestMappedArrayOfPropertyGuest5(arrayOfPropertyGuest5 []PropertyGuest5) PropertyGuestMapped {
+	typ := PropertyGuestMappedTypeArrayOfPropertyGuest5
+
+	return PropertyGuestMapped{
+		ArrayOfPropertyGuest5: arrayOfPropertyGuest5,
+		Type:                  typ,
+	}
+}
+
+func (u *PropertyGuestMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyGuestMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyGuestMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyGuestMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyGuestMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyGuestMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyGuest5 []PropertyGuest5 = []PropertyGuest5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyGuest5, "", true, nil); err == nil {
+		u.ArrayOfPropertyGuest5 = arrayOfPropertyGuest5
+		u.Type = PropertyGuestMappedTypeArrayOfPropertyGuest5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyGuestMapped", string(data))
+}
+
+func (u PropertyGuestMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyGuest5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyGuest5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyGuestMapped: all fields are null")
+}
 
 type PropertyGuest struct {
 	// postal address of the guest
@@ -26,6 +296,8 @@ type PropertyGuest struct {
 	Language *string `json:"language,omitempty"`
 	// the guest last name
 	LastName *string `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyGuestMapped `json:"mapped,omitempty"`
 	// custom field values
 	Metadata []PropertyMetadata `json:"metadata,omitempty"`
 	// the guest full name
@@ -114,6 +386,13 @@ func (p *PropertyGuest) GetLastName() *string {
 		return nil
 	}
 	return p.LastName
+}
+
+func (p *PropertyGuest) GetMapped() *PropertyGuestMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyGuest) GetMetadata() []PropertyMetadata {

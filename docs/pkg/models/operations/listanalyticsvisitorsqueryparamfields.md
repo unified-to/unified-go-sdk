@@ -37,3 +37,4 @@ value := operations.ListAnalyticsVisitorsQueryParamFieldsID
 | `ListAnalyticsVisitorsQueryParamFieldsTotalEvents`    | total_events                                          |
 | `ListAnalyticsVisitorsQueryParamFieldsMetadata`       | metadata                                              |
 | `ListAnalyticsVisitorsQueryParamFieldsRaw`            | raw                                                   |
+| `ListAnalyticsVisitorsQueryParamFieldsMapped`         | mapped                                                |

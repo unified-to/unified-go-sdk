@@ -3,18 +3,290 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type RepoRepository1 struct {
+}
+
+func (r RepoRepository1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *RepoRepository1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-reporepository1
+// #endregion class-body-reporepository1
+
+type RepoRepository5Type string
+
+const (
+	RepoRepository5TypeRepoRepository1 RepoRepository5Type = "RepoRepository_1"
+	RepoRepository5TypeStr             RepoRepository5Type = "str"
+	RepoRepository5TypeNumber          RepoRepository5Type = "number"
+	RepoRepository5TypeBoolean         RepoRepository5Type = "boolean"
+)
+
+type RepoRepository5 struct {
+	RepoRepository1 *RepoRepository1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type RepoRepository5Type
+}
+
+func CreateRepoRepository5RepoRepository1(repoRepository1 RepoRepository1) RepoRepository5 {
+	typ := RepoRepository5TypeRepoRepository1
+
+	return RepoRepository5{
+		RepoRepository1: &repoRepository1,
+		Type:            typ,
+	}
+}
+
+func CreateRepoRepository5Str(str string) RepoRepository5 {
+	typ := RepoRepository5TypeStr
+
+	return RepoRepository5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoRepository5Number(number float64) RepoRepository5 {
+	typ := RepoRepository5TypeNumber
+
+	return RepoRepository5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoRepository5Boolean(boolean bool) RepoRepository5 {
+	typ := RepoRepository5TypeBoolean
+
+	return RepoRepository5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *RepoRepository5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoRepository5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var repoRepository1 RepoRepository1 = RepoRepository1{}
+	if err := utils.UnmarshalJSON(data, &repoRepository1, "", true, nil); err == nil {
+		u.RepoRepository1 = &repoRepository1
+		u.Type = RepoRepository5TypeRepoRepository1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoRepository5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoRepository5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoRepository5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoRepository5", string(data))
+}
+
+func (u RepoRepository5) MarshalJSON() ([]byte, error) {
+	if u.RepoRepository1 != nil {
+		return utils.MarshalJSON(u.RepoRepository1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoRepository5: all fields are null")
+}
+
+type RepoRepositoryMappedType string
+
+const (
+	RepoRepositoryMappedTypeMapOfAny               RepoRepositoryMappedType = "mapOfAny"
+	RepoRepositoryMappedTypeStr                    RepoRepositoryMappedType = "str"
+	RepoRepositoryMappedTypeNumber                 RepoRepositoryMappedType = "number"
+	RepoRepositoryMappedTypeBoolean                RepoRepositoryMappedType = "boolean"
+	RepoRepositoryMappedTypeArrayOfRepoRepository5 RepoRepositoryMappedType = "arrayOfRepoRepository5"
+)
+
+// RepoRepositoryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type RepoRepositoryMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfRepoRepository5 []RepoRepository5 `queryParam:"inline" union:"member"`
+
+	Type RepoRepositoryMappedType
+}
+
+func CreateRepoRepositoryMappedMapOfAny(mapOfAny map[string]any) RepoRepositoryMapped {
+	typ := RepoRepositoryMappedTypeMapOfAny
+
+	return RepoRepositoryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateRepoRepositoryMappedStr(str string) RepoRepositoryMapped {
+	typ := RepoRepositoryMappedTypeStr
+
+	return RepoRepositoryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoRepositoryMappedNumber(number float64) RepoRepositoryMapped {
+	typ := RepoRepositoryMappedTypeNumber
+
+	return RepoRepositoryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoRepositoryMappedBoolean(boolean bool) RepoRepositoryMapped {
+	typ := RepoRepositoryMappedTypeBoolean
+
+	return RepoRepositoryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateRepoRepositoryMappedArrayOfRepoRepository5(arrayOfRepoRepository5 []RepoRepository5) RepoRepositoryMapped {
+	typ := RepoRepositoryMappedTypeArrayOfRepoRepository5
+
+	return RepoRepositoryMapped{
+		ArrayOfRepoRepository5: arrayOfRepoRepository5,
+		Type:                   typ,
+	}
+}
+
+func (u *RepoRepositoryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoRepositoryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = RepoRepositoryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoRepositoryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoRepositoryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoRepositoryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfRepoRepository5 []RepoRepository5 = []RepoRepository5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfRepoRepository5, "", true, nil); err == nil {
+		u.ArrayOfRepoRepository5 = arrayOfRepoRepository5
+		u.Type = RepoRepositoryMappedTypeArrayOfRepoRepository5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoRepositoryMapped", string(data))
+}
+
+func (u RepoRepositoryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfRepoRepository5 != nil {
+		return utils.MarshalJSON(u.ArrayOfRepoRepository5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoRepositoryMapped: all fields are null")
+}
+
 type RepoRepository struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time     `json:"created_at,omitempty"`
-	Description *string        `json:"description,omitempty"`
-	ID          *string        `json:"id,omitempty"`
-	IsPrivate   *bool          `json:"is_private,omitempty"`
-	Metadata    []RepoMetadata `json:"metadata,omitempty"`
-	Name        string         `json:"name"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsPrivate   *bool      `json:"is_private,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *RepoRepositoryMapped `json:"mapped,omitempty"`
+	Metadata []RepoMetadata        `json:"metadata,omitempty"`
+	Name     string                `json:"name"`
 	// (reference to RepoOrganization)
 	OrgID *string        `json:"org_id,omitempty"`
 	Owner *string        `json:"owner,omitempty"`
@@ -61,6 +333,13 @@ func (r *RepoRepository) GetIsPrivate() *bool {
 		return nil
 	}
 	return r.IsPrivate
+}
+
+func (r *RepoRepository) GetMapped() *RepoRepositoryMapped {
+	if r == nil {
+		return nil
+	}
+	return r.Mapped
 }
 
 func (r *RepoRepository) GetMetadata() []RepoMetadata {

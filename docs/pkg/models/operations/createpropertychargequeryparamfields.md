@@ -33,3 +33,4 @@ value := operations.CreatePropertyChargeQueryParamFieldsID
 | `CreatePropertyChargeQueryParamFieldsIsRecurring`   | is_recurring                                        |
 | `CreatePropertyChargeQueryParamFieldsMetadata`      | metadata                                            |
 | `CreatePropertyChargeQueryParamFieldsRaw`           | raw                                                 |
+| `CreatePropertyChargeQueryParamFieldsMapped`        | mapped                                              |

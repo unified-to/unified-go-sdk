@@ -26,6 +26,7 @@ const (
 	UpdatePlmBomlineQueryParamFieldsExpiresAt            UpdatePlmBomlineQueryParamFields = "expires_at"
 	UpdatePlmBomlineQueryParamFieldsNotes                UpdatePlmBomlineQueryParamFields = "notes"
 	UpdatePlmBomlineQueryParamFieldsRaw                  UpdatePlmBomlineQueryParamFields = "raw"
+	UpdatePlmBomlineQueryParamFieldsMapped               UpdatePlmBomlineQueryParamFields = "mapped"
 )
 
 func (e UpdatePlmBomlineQueryParamFields) ToPointer() *UpdatePlmBomlineQueryParamFields {
@@ -49,6 +50,7 @@ func UpdatePlmBomlineQueryParamFieldsValues() []UpdatePlmBomlineQueryParamFields
 		UpdatePlmBomlineQueryParamFieldsExpiresAt,
 		UpdatePlmBomlineQueryParamFieldsNotes,
 		UpdatePlmBomlineQueryParamFieldsRaw,
+		UpdatePlmBomlineQueryParamFieldsMapped,
 	}
 }
 func (e *UpdatePlmBomlineQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -84,6 +86,8 @@ func (e *UpdatePlmBomlineQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "notes":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdatePlmBomlineQueryParamFields(v)
 		return nil
 	default:

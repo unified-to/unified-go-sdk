@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type QmsAudit1 struct {
+}
+
+func (q QmsAudit1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(q, "", false)
+}
+
+func (q *QmsAudit1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-qmsaudit1
+// #endregion class-body-qmsaudit1
+
+type QmsAudit5Type string
+
+const (
+	QmsAudit5TypeQmsAudit1 QmsAudit5Type = "QmsAudit_1"
+	QmsAudit5TypeStr       QmsAudit5Type = "str"
+	QmsAudit5TypeNumber    QmsAudit5Type = "number"
+	QmsAudit5TypeBoolean   QmsAudit5Type = "boolean"
+)
+
+type QmsAudit5 struct {
+	QmsAudit1 *QmsAudit1 `queryParam:"inline" union:"member"`
+	Str       *string    `queryParam:"inline" union:"member"`
+	Number    *float64   `queryParam:"inline" union:"member"`
+	Boolean   *bool      `queryParam:"inline" union:"member"`
+
+	Type QmsAudit5Type
+}
+
+func CreateQmsAudit5QmsAudit1(qmsAudit1 QmsAudit1) QmsAudit5 {
+	typ := QmsAudit5TypeQmsAudit1
+
+	return QmsAudit5{
+		QmsAudit1: &qmsAudit1,
+		Type:      typ,
+	}
+}
+
+func CreateQmsAudit5Str(str string) QmsAudit5 {
+	typ := QmsAudit5TypeStr
+
+	return QmsAudit5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsAudit5Number(number float64) QmsAudit5 {
+	typ := QmsAudit5TypeNumber
+
+	return QmsAudit5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsAudit5Boolean(boolean bool) QmsAudit5 {
+	typ := QmsAudit5TypeBoolean
+
+	return QmsAudit5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *QmsAudit5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsAudit5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var qmsAudit1 QmsAudit1 = QmsAudit1{}
+	if err := utils.UnmarshalJSON(data, &qmsAudit1, "", true, nil); err == nil {
+		u.QmsAudit1 = &qmsAudit1
+		u.Type = QmsAudit5TypeQmsAudit1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsAudit5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsAudit5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsAudit5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsAudit5", string(data))
+}
+
+func (u QmsAudit5) MarshalJSON() ([]byte, error) {
+	if u.QmsAudit1 != nil {
+		return utils.MarshalJSON(u.QmsAudit1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsAudit5: all fields are null")
+}
+
+type QmsAuditMappedType string
+
+const (
+	QmsAuditMappedTypeMapOfAny         QmsAuditMappedType = "mapOfAny"
+	QmsAuditMappedTypeStr              QmsAuditMappedType = "str"
+	QmsAuditMappedTypeNumber           QmsAuditMappedType = "number"
+	QmsAuditMappedTypeBoolean          QmsAuditMappedType = "boolean"
+	QmsAuditMappedTypeArrayOfQmsAudit5 QmsAuditMappedType = "arrayOfQmsAudit5"
+)
+
+// QmsAuditMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type QmsAuditMapped struct {
+	MapOfAny         map[string]any `queryParam:"inline" union:"member"`
+	Str              *string        `queryParam:"inline" union:"member"`
+	Number           *float64       `queryParam:"inline" union:"member"`
+	Boolean          *bool          `queryParam:"inline" union:"member"`
+	ArrayOfQmsAudit5 []QmsAudit5    `queryParam:"inline" union:"member"`
+
+	Type QmsAuditMappedType
+}
+
+func CreateQmsAuditMappedMapOfAny(mapOfAny map[string]any) QmsAuditMapped {
+	typ := QmsAuditMappedTypeMapOfAny
+
+	return QmsAuditMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateQmsAuditMappedStr(str string) QmsAuditMapped {
+	typ := QmsAuditMappedTypeStr
+
+	return QmsAuditMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsAuditMappedNumber(number float64) QmsAuditMapped {
+	typ := QmsAuditMappedTypeNumber
+
+	return QmsAuditMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsAuditMappedBoolean(boolean bool) QmsAuditMapped {
+	typ := QmsAuditMappedTypeBoolean
+
+	return QmsAuditMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateQmsAuditMappedArrayOfQmsAudit5(arrayOfQmsAudit5 []QmsAudit5) QmsAuditMapped {
+	typ := QmsAuditMappedTypeArrayOfQmsAudit5
+
+	return QmsAuditMapped{
+		ArrayOfQmsAudit5: arrayOfQmsAudit5,
+		Type:             typ,
+	}
+}
+
+func (u *QmsAuditMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsAuditMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = QmsAuditMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsAuditMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsAuditMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsAuditMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfQmsAudit5 []QmsAudit5 = []QmsAudit5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfQmsAudit5, "", true, nil); err == nil {
+		u.ArrayOfQmsAudit5 = arrayOfQmsAudit5
+		u.Type = QmsAuditMappedTypeArrayOfQmsAudit5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsAuditMapped", string(data))
+}
+
+func (u QmsAuditMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfQmsAudit5 != nil {
+		return utils.MarshalJSON(u.ArrayOfQmsAudit5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsAuditMapped: all fields are null")
+}
 
 type QmsAuditStatus string
 
@@ -94,10 +364,12 @@ type QmsAudit struct {
 	// Findings, as QmsIssue IDs
 	IssueIds []string `json:"issue_ids,omitempty"`
 	// Vendor's own state or workflow step name
-	LifecycleState *string       `json:"lifecycle_state,omitempty"`
-	Metadata       []QmsMetadata `json:"metadata,omitempty"`
-	Name           *string       `json:"name,omitempty"`
-	Number         *string       `json:"number,omitempty"`
+	LifecycleState *string `json:"lifecycle_state,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *QmsAuditMapped `json:"mapped,omitempty"`
+	Metadata []QmsMetadata   `json:"metadata,omitempty"`
+	Name     *string         `json:"name,omitempty"`
+	Number   *string         `json:"number,omitempty"`
 	// The vendor's own audit type name
 	OriginalType *string `json:"original_type,omitempty"`
 	// Raw data from integration
@@ -185,6 +457,13 @@ func (q *QmsAudit) GetLifecycleState() *string {
 		return nil
 	}
 	return q.LifecycleState
+}
+
+func (q *QmsAudit) GetMapped() *QmsAuditMapped {
+	if q == nil {
+		return nil
+	}
+	return q.Mapped
 }
 
 func (q *QmsAudit) GetMetadata() []QmsMetadata {

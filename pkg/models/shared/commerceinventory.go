@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceInventory1 struct {
+}
+
+func (c CommerceInventory1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceInventory1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commerceinventory1
+// #endregion class-body-commerceinventory1
+
+type CommerceInventory5Type string
+
+const (
+	CommerceInventory5TypeCommerceInventory1 CommerceInventory5Type = "CommerceInventory_1"
+	CommerceInventory5TypeStr                CommerceInventory5Type = "str"
+	CommerceInventory5TypeNumber             CommerceInventory5Type = "number"
+	CommerceInventory5TypeBoolean            CommerceInventory5Type = "boolean"
+)
+
+type CommerceInventory5 struct {
+	CommerceInventory1 *CommerceInventory1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type CommerceInventory5Type
+}
+
+func CreateCommerceInventory5CommerceInventory1(commerceInventory1 CommerceInventory1) CommerceInventory5 {
+	typ := CommerceInventory5TypeCommerceInventory1
+
+	return CommerceInventory5{
+		CommerceInventory1: &commerceInventory1,
+		Type:               typ,
+	}
+}
+
+func CreateCommerceInventory5Str(str string) CommerceInventory5 {
+	typ := CommerceInventory5TypeStr
+
+	return CommerceInventory5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceInventory5Number(number float64) CommerceInventory5 {
+	typ := CommerceInventory5TypeNumber
+
+	return CommerceInventory5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceInventory5Boolean(boolean bool) CommerceInventory5 {
+	typ := CommerceInventory5TypeBoolean
+
+	return CommerceInventory5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceInventory5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceInventory5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceInventory1 CommerceInventory1 = CommerceInventory1{}
+	if err := utils.UnmarshalJSON(data, &commerceInventory1, "", true, nil); err == nil {
+		u.CommerceInventory1 = &commerceInventory1
+		u.Type = CommerceInventory5TypeCommerceInventory1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceInventory5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceInventory5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceInventory5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceInventory5", string(data))
+}
+
+func (u CommerceInventory5) MarshalJSON() ([]byte, error) {
+	if u.CommerceInventory1 != nil {
+		return utils.MarshalJSON(u.CommerceInventory1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceInventory5: all fields are null")
+}
+
+type CommerceInventoryMappedType string
+
+const (
+	CommerceInventoryMappedTypeMapOfAny                  CommerceInventoryMappedType = "mapOfAny"
+	CommerceInventoryMappedTypeStr                       CommerceInventoryMappedType = "str"
+	CommerceInventoryMappedTypeNumber                    CommerceInventoryMappedType = "number"
+	CommerceInventoryMappedTypeBoolean                   CommerceInventoryMappedType = "boolean"
+	CommerceInventoryMappedTypeArrayOfCommerceInventory5 CommerceInventoryMappedType = "arrayOfCommerceInventory5"
+)
+
+// CommerceInventoryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceInventoryMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfCommerceInventory5 []CommerceInventory5 `queryParam:"inline" union:"member"`
+
+	Type CommerceInventoryMappedType
+}
+
+func CreateCommerceInventoryMappedMapOfAny(mapOfAny map[string]any) CommerceInventoryMapped {
+	typ := CommerceInventoryMappedTypeMapOfAny
+
+	return CommerceInventoryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceInventoryMappedStr(str string) CommerceInventoryMapped {
+	typ := CommerceInventoryMappedTypeStr
+
+	return CommerceInventoryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceInventoryMappedNumber(number float64) CommerceInventoryMapped {
+	typ := CommerceInventoryMappedTypeNumber
+
+	return CommerceInventoryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceInventoryMappedBoolean(boolean bool) CommerceInventoryMapped {
+	typ := CommerceInventoryMappedTypeBoolean
+
+	return CommerceInventoryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceInventoryMappedArrayOfCommerceInventory5(arrayOfCommerceInventory5 []CommerceInventory5) CommerceInventoryMapped {
+	typ := CommerceInventoryMappedTypeArrayOfCommerceInventory5
+
+	return CommerceInventoryMapped{
+		ArrayOfCommerceInventory5: arrayOfCommerceInventory5,
+		Type:                      typ,
+	}
+}
+
+func (u *CommerceInventoryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceInventoryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceInventoryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceInventoryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceInventoryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceInventoryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceInventory5 []CommerceInventory5 = []CommerceInventory5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceInventory5, "", true, nil); err == nil {
+		u.ArrayOfCommerceInventory5 = arrayOfCommerceInventory5
+		u.Type = CommerceInventoryMappedTypeArrayOfCommerceInventory5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceInventoryMapped", string(data))
+}
+
+func (u CommerceInventoryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceInventory5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceInventory5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceInventoryMapped: all fields are null")
+}
 
 type CommerceInventory struct {
 	Available *float64 `json:"available,omitempty"`
@@ -16,9 +286,11 @@ type CommerceInventory struct {
 	// (reference to CommerceCommerceItemvariant)
 	ItemVariantID *string `json:"item_variant_id,omitempty"`
 	// (reference to CommerceLocation)
-	LocationID *string            `json:"location_id,omitempty"`
-	Metadata   []CommerceMetadata `json:"metadata,omitempty"`
-	Raw        map[string]any     `json:"raw,omitempty"`
+	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CommerceInventoryMapped `json:"mapped,omitempty"`
+	Metadata []CommerceMetadata       `json:"metadata,omitempty"`
+	Raw      map[string]any           `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -74,6 +346,13 @@ func (c *CommerceInventory) GetLocationID() *string {
 		return nil
 	}
 	return c.LocationID
+}
+
+func (c *CommerceInventory) GetMapped() *CommerceInventoryMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceInventory) GetMetadata() []CommerceMetadata {

@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarRoom != nil {
-        // handle response
+        switch res.CalendarRoom.Mapped.Type {
+            case shared.CalendarRoomMappedTypeMapOfAny:
+                // res.CalendarRoom.Mapped.MapOfAny is populated
+            case shared.CalendarRoomMappedTypeStr:
+                // res.CalendarRoom.Mapped.Str is populated
+            case shared.CalendarRoomMappedTypeNumber:
+                // res.CalendarRoom.Mapped.Number is populated
+            case shared.CalendarRoomMappedTypeBoolean:
+                // res.CalendarRoom.Mapped.Boolean is populated
+            case shared.CalendarRoomMappedTypeArrayOfCalendarRoom5:
+                // res.CalendarRoom.Mapped.ArrayOfCalendarRoom5 is populated
+        }
+
     }
 }
 ```

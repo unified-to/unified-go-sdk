@@ -49,7 +49,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("186b37e5-b031-4515-81cf-688dded3db54"),
+            ID: unifiedgosdk.Pointer("d700f864-3124-4500-ae76-46781669f974"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -63,7 +63,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-01T21:33:48.928Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-02T02:50:46.889Z"),
         },
         ConnectionID: "<id>",
     })
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```
@@ -109,6 +121,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -126,7 +139,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```
@@ -241,7 +266,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("77f57c98-8cc9-4210-b587-435eacde5fff"),
+            ID: unifiedgosdk.Pointer("ea481e95-269b-410a-a655-28c87a3afd49"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -255,7 +280,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-01T21:33:48.929Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-02T02:50:46.892Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -264,7 +289,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```
@@ -380,7 +417,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("77f57c98-8cc9-4210-b587-435eacde5fff"),
+            ID: unifiedgosdk.Pointer("ea481e95-269b-410a-a655-28c87a3afd49"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -394,7 +431,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-01T21:33:48.929Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-02T02:50:46.892Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -403,7 +440,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```

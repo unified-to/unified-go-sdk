@@ -34,3 +34,4 @@ value := operations.ListPlmChangesQueryParamFieldsID
 | `ListPlmChangesQueryParamFieldsURL`           | url                                           |
 | `ListPlmChangesQueryParamFieldsMetadata`      | metadata                                      |
 | `ListPlmChangesQueryParamFieldsRaw`           | raw                                           |
+| `ListPlmChangesQueryParamFieldsMapped`        | mapped                                        |

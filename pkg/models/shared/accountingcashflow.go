@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingCashflow1 struct {
+}
+
+func (a AccountingCashflow1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingCashflow1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingcashflow1
+// #endregion class-body-accountingcashflow1
+
+type AccountingCashflow5Type string
+
+const (
+	AccountingCashflow5TypeAccountingCashflow1 AccountingCashflow5Type = "AccountingCashflow_1"
+	AccountingCashflow5TypeStr                 AccountingCashflow5Type = "str"
+	AccountingCashflow5TypeNumber              AccountingCashflow5Type = "number"
+	AccountingCashflow5TypeBoolean             AccountingCashflow5Type = "boolean"
+)
+
+type AccountingCashflow5 struct {
+	AccountingCashflow1 *AccountingCashflow1 `queryParam:"inline" union:"member"`
+	Str                 *string              `queryParam:"inline" union:"member"`
+	Number              *float64             `queryParam:"inline" union:"member"`
+	Boolean             *bool                `queryParam:"inline" union:"member"`
+
+	Type AccountingCashflow5Type
+}
+
+func CreateAccountingCashflow5AccountingCashflow1(accountingCashflow1 AccountingCashflow1) AccountingCashflow5 {
+	typ := AccountingCashflow5TypeAccountingCashflow1
+
+	return AccountingCashflow5{
+		AccountingCashflow1: &accountingCashflow1,
+		Type:                typ,
+	}
+}
+
+func CreateAccountingCashflow5Str(str string) AccountingCashflow5 {
+	typ := AccountingCashflow5TypeStr
+
+	return AccountingCashflow5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingCashflow5Number(number float64) AccountingCashflow5 {
+	typ := AccountingCashflow5TypeNumber
+
+	return AccountingCashflow5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingCashflow5Boolean(boolean bool) AccountingCashflow5 {
+	typ := AccountingCashflow5TypeBoolean
+
+	return AccountingCashflow5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingCashflow5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingCashflow5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingCashflow1 AccountingCashflow1 = AccountingCashflow1{}
+	if err := utils.UnmarshalJSON(data, &accountingCashflow1, "", true, nil); err == nil {
+		u.AccountingCashflow1 = &accountingCashflow1
+		u.Type = AccountingCashflow5TypeAccountingCashflow1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingCashflow5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingCashflow5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingCashflow5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingCashflow5", string(data))
+}
+
+func (u AccountingCashflow5) MarshalJSON() ([]byte, error) {
+	if u.AccountingCashflow1 != nil {
+		return utils.MarshalJSON(u.AccountingCashflow1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingCashflow5: all fields are null")
+}
+
+type AccountingCashflowMappedType string
+
+const (
+	AccountingCashflowMappedTypeMapOfAny                   AccountingCashflowMappedType = "mapOfAny"
+	AccountingCashflowMappedTypeStr                        AccountingCashflowMappedType = "str"
+	AccountingCashflowMappedTypeNumber                     AccountingCashflowMappedType = "number"
+	AccountingCashflowMappedTypeBoolean                    AccountingCashflowMappedType = "boolean"
+	AccountingCashflowMappedTypeArrayOfAccountingCashflow5 AccountingCashflowMappedType = "arrayOfAccountingCashflow5"
+)
+
+// AccountingCashflowMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingCashflowMapped struct {
+	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
+	Str                        *string               `queryParam:"inline" union:"member"`
+	Number                     *float64              `queryParam:"inline" union:"member"`
+	Boolean                    *bool                 `queryParam:"inline" union:"member"`
+	ArrayOfAccountingCashflow5 []AccountingCashflow5 `queryParam:"inline" union:"member"`
+
+	Type AccountingCashflowMappedType
+}
+
+func CreateAccountingCashflowMappedMapOfAny(mapOfAny map[string]any) AccountingCashflowMapped {
+	typ := AccountingCashflowMappedTypeMapOfAny
+
+	return AccountingCashflowMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingCashflowMappedStr(str string) AccountingCashflowMapped {
+	typ := AccountingCashflowMappedTypeStr
+
+	return AccountingCashflowMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingCashflowMappedNumber(number float64) AccountingCashflowMapped {
+	typ := AccountingCashflowMappedTypeNumber
+
+	return AccountingCashflowMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingCashflowMappedBoolean(boolean bool) AccountingCashflowMapped {
+	typ := AccountingCashflowMappedTypeBoolean
+
+	return AccountingCashflowMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingCashflowMappedArrayOfAccountingCashflow5(arrayOfAccountingCashflow5 []AccountingCashflow5) AccountingCashflowMapped {
+	typ := AccountingCashflowMappedTypeArrayOfAccountingCashflow5
+
+	return AccountingCashflowMapped{
+		ArrayOfAccountingCashflow5: arrayOfAccountingCashflow5,
+		Type:                       typ,
+	}
+}
+
+func (u *AccountingCashflowMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingCashflowMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingCashflowMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingCashflowMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingCashflowMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingCashflowMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingCashflow5 []AccountingCashflow5 = []AccountingCashflow5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingCashflow5, "", true, nil); err == nil {
+		u.ArrayOfAccountingCashflow5 = arrayOfAccountingCashflow5
+		u.Type = AccountingCashflowMappedTypeArrayOfAccountingCashflow5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingCashflowMapped", string(data))
+}
+
+func (u AccountingCashflowMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingCashflow5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingCashflow5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingCashflowMapped: all fields are null")
+}
 
 // AccountingCashflow - Sections
 type AccountingCashflow struct {
@@ -25,7 +295,9 @@ type AccountingCashflow struct {
 	FinancingSections []AccountingCashflowSection `json:"financing_sections,omitempty"`
 	ID                *string                     `json:"id,omitempty"`
 	InvestingSections []AccountingCashflowSection `json:"investing_sections,omitempty"`
-	Metadata          []AccountingMetadata        `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingCashflowMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata      `json:"metadata,omitempty"`
 	// e.g. "Cash Flow Statement Q1 2020"
 	Name *string `json:"name,omitempty"`
 	// Usually ending - beginning
@@ -118,6 +390,13 @@ func (a *AccountingCashflow) GetInvestingSections() []AccountingCashflowSection 
 		return nil
 	}
 	return a.InvestingSections
+}
+
+func (a *AccountingCashflow) GetMapped() *AccountingCashflowMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingCashflow) GetMetadata() []AccountingMetadata {

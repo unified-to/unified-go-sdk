@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -42,6 +44,274 @@ func (e *ClubsMemberGender) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type ClubsMember1 struct {
+}
+
+func (c ClubsMember1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ClubsMember1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-clubsmember1
+// #endregion class-body-clubsmember1
+
+type ClubsMember5Type string
+
+const (
+	ClubsMember5TypeClubsMember1 ClubsMember5Type = "ClubsMember_1"
+	ClubsMember5TypeStr          ClubsMember5Type = "str"
+	ClubsMember5TypeNumber       ClubsMember5Type = "number"
+	ClubsMember5TypeBoolean      ClubsMember5Type = "boolean"
+)
+
+type ClubsMember5 struct {
+	ClubsMember1 *ClubsMember1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type ClubsMember5Type
+}
+
+func CreateClubsMember5ClubsMember1(clubsMember1 ClubsMember1) ClubsMember5 {
+	typ := ClubsMember5TypeClubsMember1
+
+	return ClubsMember5{
+		ClubsMember1: &clubsMember1,
+		Type:         typ,
+	}
+}
+
+func CreateClubsMember5Str(str string) ClubsMember5 {
+	typ := ClubsMember5TypeStr
+
+	return ClubsMember5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsMember5Number(number float64) ClubsMember5 {
+	typ := ClubsMember5TypeNumber
+
+	return ClubsMember5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsMember5Boolean(boolean bool) ClubsMember5 {
+	typ := ClubsMember5TypeBoolean
+
+	return ClubsMember5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ClubsMember5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsMember5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var clubsMember1 ClubsMember1 = ClubsMember1{}
+	if err := utils.UnmarshalJSON(data, &clubsMember1, "", true, nil); err == nil {
+		u.ClubsMember1 = &clubsMember1
+		u.Type = ClubsMember5TypeClubsMember1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsMember5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsMember5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsMember5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsMember5", string(data))
+}
+
+func (u ClubsMember5) MarshalJSON() ([]byte, error) {
+	if u.ClubsMember1 != nil {
+		return utils.MarshalJSON(u.ClubsMember1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsMember5: all fields are null")
+}
+
+type ClubsMemberMappedType string
+
+const (
+	ClubsMemberMappedTypeMapOfAny            ClubsMemberMappedType = "mapOfAny"
+	ClubsMemberMappedTypeStr                 ClubsMemberMappedType = "str"
+	ClubsMemberMappedTypeNumber              ClubsMemberMappedType = "number"
+	ClubsMemberMappedTypeBoolean             ClubsMemberMappedType = "boolean"
+	ClubsMemberMappedTypeArrayOfClubsMember5 ClubsMemberMappedType = "arrayOfClubsMember5"
+)
+
+// ClubsMemberMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ClubsMemberMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfClubsMember5 []ClubsMember5 `queryParam:"inline" union:"member"`
+
+	Type ClubsMemberMappedType
+}
+
+func CreateClubsMemberMappedMapOfAny(mapOfAny map[string]any) ClubsMemberMapped {
+	typ := ClubsMemberMappedTypeMapOfAny
+
+	return ClubsMemberMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateClubsMemberMappedStr(str string) ClubsMemberMapped {
+	typ := ClubsMemberMappedTypeStr
+
+	return ClubsMemberMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateClubsMemberMappedNumber(number float64) ClubsMemberMapped {
+	typ := ClubsMemberMappedTypeNumber
+
+	return ClubsMemberMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateClubsMemberMappedBoolean(boolean bool) ClubsMemberMapped {
+	typ := ClubsMemberMappedTypeBoolean
+
+	return ClubsMemberMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateClubsMemberMappedArrayOfClubsMember5(arrayOfClubsMember5 []ClubsMember5) ClubsMemberMapped {
+	typ := ClubsMemberMappedTypeArrayOfClubsMember5
+
+	return ClubsMemberMapped{
+		ArrayOfClubsMember5: arrayOfClubsMember5,
+		Type:                typ,
+	}
+}
+
+func (u *ClubsMemberMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ClubsMemberMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ClubsMemberMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ClubsMemberMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ClubsMemberMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ClubsMemberMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfClubsMember5 []ClubsMember5 = []ClubsMember5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfClubsMember5, "", true, nil); err == nil {
+		u.ArrayOfClubsMember5 = arrayOfClubsMember5
+		u.Type = ClubsMemberMappedTypeArrayOfClubsMember5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ClubsMemberMapped", string(data))
+}
+
+func (u ClubsMemberMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfClubsMember5 != nil {
+		return utils.MarshalJSON(u.ArrayOfClubsMember5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ClubsMemberMapped: all fields are null")
 }
 
 // ClubsMemberMembershipStatus - The member's membership status
@@ -101,6 +371,8 @@ type ClubsMember struct {
 	IsOwner *bool `json:"is_owner,omitempty"`
 	// The member's last name (a single initial for Strava)
 	LastName *string `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ClubsMemberMapped `json:"mapped,omitempty"`
 	// The member's membership status
 	MembershipStatus *ClubsMemberMembershipStatus `json:"membership_status,omitempty"`
 	Metadata         []ClubsMetadata              `json:"metadata,omitempty"`
@@ -200,6 +472,13 @@ func (c *ClubsMember) GetLastName() *string {
 		return nil
 	}
 	return c.LastName
+}
+
+func (c *ClubsMember) GetMapped() *ClubsMemberMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ClubsMember) GetMembershipStatus() *ClubsMemberMembershipStatus {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PerformanceGoal1 struct {
+}
+
+func (p PerformanceGoal1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PerformanceGoal1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-performancegoal1
+// #endregion class-body-performancegoal1
+
+type PerformanceGoal5Type string
+
+const (
+	PerformanceGoal5TypePerformanceGoal1 PerformanceGoal5Type = "PerformanceGoal_1"
+	PerformanceGoal5TypeStr              PerformanceGoal5Type = "str"
+	PerformanceGoal5TypeNumber           PerformanceGoal5Type = "number"
+	PerformanceGoal5TypeBoolean          PerformanceGoal5Type = "boolean"
+)
+
+type PerformanceGoal5 struct {
+	PerformanceGoal1 *PerformanceGoal1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type PerformanceGoal5Type
+}
+
+func CreatePerformanceGoal5PerformanceGoal1(performanceGoal1 PerformanceGoal1) PerformanceGoal5 {
+	typ := PerformanceGoal5TypePerformanceGoal1
+
+	return PerformanceGoal5{
+		PerformanceGoal1: &performanceGoal1,
+		Type:             typ,
+	}
+}
+
+func CreatePerformanceGoal5Str(str string) PerformanceGoal5 {
+	typ := PerformanceGoal5TypeStr
+
+	return PerformanceGoal5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceGoal5Number(number float64) PerformanceGoal5 {
+	typ := PerformanceGoal5TypeNumber
+
+	return PerformanceGoal5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceGoal5Boolean(boolean bool) PerformanceGoal5 {
+	typ := PerformanceGoal5TypeBoolean
+
+	return PerformanceGoal5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PerformanceGoal5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceGoal5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var performanceGoal1 PerformanceGoal1 = PerformanceGoal1{}
+	if err := utils.UnmarshalJSON(data, &performanceGoal1, "", true, nil); err == nil {
+		u.PerformanceGoal1 = &performanceGoal1
+		u.Type = PerformanceGoal5TypePerformanceGoal1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceGoal5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceGoal5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceGoal5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceGoal5", string(data))
+}
+
+func (u PerformanceGoal5) MarshalJSON() ([]byte, error) {
+	if u.PerformanceGoal1 != nil {
+		return utils.MarshalJSON(u.PerformanceGoal1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceGoal5: all fields are null")
+}
+
+type PerformanceGoalMappedType string
+
+const (
+	PerformanceGoalMappedTypeMapOfAny                PerformanceGoalMappedType = "mapOfAny"
+	PerformanceGoalMappedTypeStr                     PerformanceGoalMappedType = "str"
+	PerformanceGoalMappedTypeNumber                  PerformanceGoalMappedType = "number"
+	PerformanceGoalMappedTypeBoolean                 PerformanceGoalMappedType = "boolean"
+	PerformanceGoalMappedTypeArrayOfPerformanceGoal5 PerformanceGoalMappedType = "arrayOfPerformanceGoal5"
+)
+
+// PerformanceGoalMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PerformanceGoalMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfPerformanceGoal5 []PerformanceGoal5 `queryParam:"inline" union:"member"`
+
+	Type PerformanceGoalMappedType
+}
+
+func CreatePerformanceGoalMappedMapOfAny(mapOfAny map[string]any) PerformanceGoalMapped {
+	typ := PerformanceGoalMappedTypeMapOfAny
+
+	return PerformanceGoalMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePerformanceGoalMappedStr(str string) PerformanceGoalMapped {
+	typ := PerformanceGoalMappedTypeStr
+
+	return PerformanceGoalMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceGoalMappedNumber(number float64) PerformanceGoalMapped {
+	typ := PerformanceGoalMappedTypeNumber
+
+	return PerformanceGoalMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceGoalMappedBoolean(boolean bool) PerformanceGoalMapped {
+	typ := PerformanceGoalMappedTypeBoolean
+
+	return PerformanceGoalMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePerformanceGoalMappedArrayOfPerformanceGoal5(arrayOfPerformanceGoal5 []PerformanceGoal5) PerformanceGoalMapped {
+	typ := PerformanceGoalMappedTypeArrayOfPerformanceGoal5
+
+	return PerformanceGoalMapped{
+		ArrayOfPerformanceGoal5: arrayOfPerformanceGoal5,
+		Type:                    typ,
+	}
+}
+
+func (u *PerformanceGoalMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceGoalMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PerformanceGoalMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceGoalMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceGoalMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceGoalMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPerformanceGoal5 []PerformanceGoal5 = []PerformanceGoal5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPerformanceGoal5, "", true, nil); err == nil {
+		u.ArrayOfPerformanceGoal5 = arrayOfPerformanceGoal5
+		u.Type = PerformanceGoalMappedTypeArrayOfPerformanceGoal5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceGoalMapped", string(data))
+}
+
+func (u PerformanceGoalMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPerformanceGoal5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPerformanceGoal5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceGoalMapped: all fields are null")
+}
 
 type PerformanceGoalStatus string
 
@@ -89,9 +359,11 @@ type PerformanceGoal struct {
 	CycleID     *string `json:"cycle_id,omitempty"`
 	Description *string `json:"description,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	DueAt    *time.Time            `json:"due_at,omitempty"`
-	ID       *string               `json:"id,omitempty"`
-	Metadata []PerformanceMetadata `json:"metadata,omitempty"`
+	DueAt *time.Time `json:"due_at,omitempty"`
+	ID    *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PerformanceGoalMapped `json:"mapped,omitempty"`
+	Metadata []PerformanceMetadata  `json:"metadata,omitempty"`
 	// milestones or key results for this goal
 	Milestones []PerformanceGoalMilestone `json:"milestones,omitempty"`
 	Name       *string                    `json:"name,omitempty"`
@@ -170,6 +442,13 @@ func (p *PerformanceGoal) GetID() *string {
 		return nil
 	}
 	return p.ID
+}
+
+func (p *PerformanceGoal) GetMapped() *PerformanceGoalMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PerformanceGoal) GetMetadata() []PerformanceMetadata {

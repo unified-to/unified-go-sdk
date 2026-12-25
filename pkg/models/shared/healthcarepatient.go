@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -40,6 +42,274 @@ func (e *HealthcarePatientGender) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type HealthcarePatient1 struct {
+}
+
+func (h HealthcarePatient1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcarePatient1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcarepatient1
+// #endregion class-body-healthcarepatient1
+
+type HealthcarePatient5Type string
+
+const (
+	HealthcarePatient5TypeHealthcarePatient1 HealthcarePatient5Type = "HealthcarePatient_1"
+	HealthcarePatient5TypeStr                HealthcarePatient5Type = "str"
+	HealthcarePatient5TypeNumber             HealthcarePatient5Type = "number"
+	HealthcarePatient5TypeBoolean            HealthcarePatient5Type = "boolean"
+)
+
+type HealthcarePatient5 struct {
+	HealthcarePatient1 *HealthcarePatient1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type HealthcarePatient5Type
+}
+
+func CreateHealthcarePatient5HealthcarePatient1(healthcarePatient1 HealthcarePatient1) HealthcarePatient5 {
+	typ := HealthcarePatient5TypeHealthcarePatient1
+
+	return HealthcarePatient5{
+		HealthcarePatient1: &healthcarePatient1,
+		Type:               typ,
+	}
+}
+
+func CreateHealthcarePatient5Str(str string) HealthcarePatient5 {
+	typ := HealthcarePatient5TypeStr
+
+	return HealthcarePatient5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcarePatient5Number(number float64) HealthcarePatient5 {
+	typ := HealthcarePatient5TypeNumber
+
+	return HealthcarePatient5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcarePatient5Boolean(boolean bool) HealthcarePatient5 {
+	typ := HealthcarePatient5TypeBoolean
+
+	return HealthcarePatient5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcarePatient5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcarePatient5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcarePatient1 HealthcarePatient1 = HealthcarePatient1{}
+	if err := utils.UnmarshalJSON(data, &healthcarePatient1, "", true, nil); err == nil {
+		u.HealthcarePatient1 = &healthcarePatient1
+		u.Type = HealthcarePatient5TypeHealthcarePatient1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcarePatient5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcarePatient5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcarePatient5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcarePatient5", string(data))
+}
+
+func (u HealthcarePatient5) MarshalJSON() ([]byte, error) {
+	if u.HealthcarePatient1 != nil {
+		return utils.MarshalJSON(u.HealthcarePatient1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcarePatient5: all fields are null")
+}
+
+type HealthcarePatientMappedType string
+
+const (
+	HealthcarePatientMappedTypeMapOfAny                  HealthcarePatientMappedType = "mapOfAny"
+	HealthcarePatientMappedTypeStr                       HealthcarePatientMappedType = "str"
+	HealthcarePatientMappedTypeNumber                    HealthcarePatientMappedType = "number"
+	HealthcarePatientMappedTypeBoolean                   HealthcarePatientMappedType = "boolean"
+	HealthcarePatientMappedTypeArrayOfHealthcarePatient5 HealthcarePatientMappedType = "arrayOfHealthcarePatient5"
+)
+
+// HealthcarePatientMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcarePatientMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfHealthcarePatient5 []HealthcarePatient5 `queryParam:"inline" union:"member"`
+
+	Type HealthcarePatientMappedType
+}
+
+func CreateHealthcarePatientMappedMapOfAny(mapOfAny map[string]any) HealthcarePatientMapped {
+	typ := HealthcarePatientMappedTypeMapOfAny
+
+	return HealthcarePatientMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcarePatientMappedStr(str string) HealthcarePatientMapped {
+	typ := HealthcarePatientMappedTypeStr
+
+	return HealthcarePatientMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcarePatientMappedNumber(number float64) HealthcarePatientMapped {
+	typ := HealthcarePatientMappedTypeNumber
+
+	return HealthcarePatientMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcarePatientMappedBoolean(boolean bool) HealthcarePatientMapped {
+	typ := HealthcarePatientMappedTypeBoolean
+
+	return HealthcarePatientMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcarePatientMappedArrayOfHealthcarePatient5(arrayOfHealthcarePatient5 []HealthcarePatient5) HealthcarePatientMapped {
+	typ := HealthcarePatientMappedTypeArrayOfHealthcarePatient5
+
+	return HealthcarePatientMapped{
+		ArrayOfHealthcarePatient5: arrayOfHealthcarePatient5,
+		Type:                      typ,
+	}
+}
+
+func (u *HealthcarePatientMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcarePatientMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcarePatientMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcarePatientMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcarePatientMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcarePatientMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcarePatient5 []HealthcarePatient5 = []HealthcarePatient5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcarePatient5, "", true, nil); err == nil {
+		u.ArrayOfHealthcarePatient5 = arrayOfHealthcarePatient5
+		u.Type = HealthcarePatientMappedTypeArrayOfHealthcarePatient5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcarePatientMapped", string(data))
+}
+
+func (u HealthcarePatientMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcarePatient5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcarePatient5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcarePatientMapped: all fields are null")
 }
 
 // MaritalStatus - Marital status of the patient
@@ -120,6 +390,8 @@ type HealthcarePatient struct {
 	Language *string `json:"language,omitempty"`
 	// Family name of the patient
 	LastName *string `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcarePatientMapped `json:"mapped,omitempty"`
 	// Marital status of the patient
 	MaritalStatus *MaritalStatus `json:"marital_status,omitempty"`
 	// Custom field values
@@ -259,6 +531,13 @@ func (h *HealthcarePatient) GetLastName() *string {
 		return nil
 	}
 	return h.LastName
+}
+
+func (h *HealthcarePatient) GetMapped() *HealthcarePatientMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcarePatient) GetMaritalStatus() *MaritalStatus {

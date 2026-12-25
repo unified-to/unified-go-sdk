@@ -24,6 +24,7 @@ const (
 	PatchTaskProjectQueryParamFieldsHasChildren PatchTaskProjectQueryParamFields = "has_children"
 	PatchTaskProjectQueryParamFieldsMetadata    PatchTaskProjectQueryParamFields = "metadata"
 	PatchTaskProjectQueryParamFieldsRaw         PatchTaskProjectQueryParamFields = "raw"
+	PatchTaskProjectQueryParamFieldsMapped      PatchTaskProjectQueryParamFields = "mapped"
 )
 
 func (e PatchTaskProjectQueryParamFields) ToPointer() *PatchTaskProjectQueryParamFields {
@@ -45,6 +46,7 @@ func PatchTaskProjectQueryParamFieldsValues() []PatchTaskProjectQueryParamFields
 		PatchTaskProjectQueryParamFieldsHasChildren,
 		PatchTaskProjectQueryParamFieldsMetadata,
 		PatchTaskProjectQueryParamFieldsRaw,
+		PatchTaskProjectQueryParamFieldsMapped,
 	}
 }
 func (e *PatchTaskProjectQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *PatchTaskProjectQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchTaskProjectQueryParamFields(v)
 		return nil
 	default:

@@ -25,3 +25,4 @@ value := operations.PatchComputeDomainQueryParamFieldsID
 | `PatchComputeDomainQueryParamFieldsRedirectURL` | redirect_url                                    |
 | `PatchComputeDomainQueryParamFieldsMetadata`    | metadata                                        |
 | `PatchComputeDomainQueryParamFieldsRaw`         | raw                                             |
+| `PatchComputeDomainQueryParamFieldsMapped`      | mapped                                          |

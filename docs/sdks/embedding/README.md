@@ -41,7 +41,7 @@ func main() {
             Dimension: unifiedgosdk.Pointer[float64](423.0),
             Embeddings: unifiedgosdk.Pointer("Venia tutis cernuus viscus officiis utilis porro utique."),
             EncodingFormat: shared.EncodingFormatFloat.ToPointer(),
-            ID: unifiedgosdk.Pointer("323ec26f-1c2f-40b6-95fe-b514022c3cc4"),
+            ID: unifiedgosdk.Pointer("a7209be3-d115-41bf-88a4-9a9e05f54794"),
             MaxTokens: unifiedgosdk.Pointer[float64](223.0),
             TokensUsed: unifiedgosdk.Pointer[float64](836.0),
             Type: unifiedgosdk.Pointer("classification"),
@@ -52,7 +52,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiEmbedding != nil {
-        // handle response
+        switch res.GenaiEmbedding.Mapped.Type {
+            case shared.GenaiEmbeddingMappedTypeMapOfAny:
+                // res.GenaiEmbedding.Mapped.MapOfAny is populated
+            case shared.GenaiEmbeddingMappedTypeStr:
+                // res.GenaiEmbedding.Mapped.Str is populated
+            case shared.GenaiEmbeddingMappedTypeNumber:
+                // res.GenaiEmbedding.Mapped.Number is populated
+            case shared.GenaiEmbeddingMappedTypeBoolean:
+                // res.GenaiEmbedding.Mapped.Boolean is populated
+            case shared.GenaiEmbeddingMappedTypeArrayOfGenaiEmbedding5:
+                // res.GenaiEmbedding.Mapped.ArrayOfGenaiEmbedding5 is populated
+        }
+
     }
 }
 ```

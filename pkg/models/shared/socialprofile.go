@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type SocialProfile1 struct {
+}
+
+func (s SocialProfile1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SocialProfile1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-socialprofile1
+// #endregion class-body-socialprofile1
+
+type SocialProfile5Type string
+
+const (
+	SocialProfile5TypeSocialProfile1 SocialProfile5Type = "SocialProfile_1"
+	SocialProfile5TypeStr            SocialProfile5Type = "str"
+	SocialProfile5TypeNumber         SocialProfile5Type = "number"
+	SocialProfile5TypeBoolean        SocialProfile5Type = "boolean"
+)
+
+type SocialProfile5 struct {
+	SocialProfile1 *SocialProfile1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type SocialProfile5Type
+}
+
+func CreateSocialProfile5SocialProfile1(socialProfile1 SocialProfile1) SocialProfile5 {
+	typ := SocialProfile5TypeSocialProfile1
+
+	return SocialProfile5{
+		SocialProfile1: &socialProfile1,
+		Type:           typ,
+	}
+}
+
+func CreateSocialProfile5Str(str string) SocialProfile5 {
+	typ := SocialProfile5TypeStr
+
+	return SocialProfile5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialProfile5Number(number float64) SocialProfile5 {
+	typ := SocialProfile5TypeNumber
+
+	return SocialProfile5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialProfile5Boolean(boolean bool) SocialProfile5 {
+	typ := SocialProfile5TypeBoolean
+
+	return SocialProfile5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *SocialProfile5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialProfile5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var socialProfile1 SocialProfile1 = SocialProfile1{}
+	if err := utils.UnmarshalJSON(data, &socialProfile1, "", true, nil); err == nil {
+		u.SocialProfile1 = &socialProfile1
+		u.Type = SocialProfile5TypeSocialProfile1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialProfile5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialProfile5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialProfile5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialProfile5", string(data))
+}
+
+func (u SocialProfile5) MarshalJSON() ([]byte, error) {
+	if u.SocialProfile1 != nil {
+		return utils.MarshalJSON(u.SocialProfile1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialProfile5: all fields are null")
+}
+
+type SocialProfileMappedType string
+
+const (
+	SocialProfileMappedTypeMapOfAny              SocialProfileMappedType = "mapOfAny"
+	SocialProfileMappedTypeStr                   SocialProfileMappedType = "str"
+	SocialProfileMappedTypeNumber                SocialProfileMappedType = "number"
+	SocialProfileMappedTypeBoolean               SocialProfileMappedType = "boolean"
+	SocialProfileMappedTypeArrayOfSocialProfile5 SocialProfileMappedType = "arrayOfSocialProfile5"
+)
+
+// SocialProfileMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type SocialProfileMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfSocialProfile5 []SocialProfile5 `queryParam:"inline" union:"member"`
+
+	Type SocialProfileMappedType
+}
+
+func CreateSocialProfileMappedMapOfAny(mapOfAny map[string]any) SocialProfileMapped {
+	typ := SocialProfileMappedTypeMapOfAny
+
+	return SocialProfileMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateSocialProfileMappedStr(str string) SocialProfileMapped {
+	typ := SocialProfileMappedTypeStr
+
+	return SocialProfileMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialProfileMappedNumber(number float64) SocialProfileMapped {
+	typ := SocialProfileMappedTypeNumber
+
+	return SocialProfileMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialProfileMappedBoolean(boolean bool) SocialProfileMapped {
+	typ := SocialProfileMappedTypeBoolean
+
+	return SocialProfileMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateSocialProfileMappedArrayOfSocialProfile5(arrayOfSocialProfile5 []SocialProfile5) SocialProfileMapped {
+	typ := SocialProfileMappedTypeArrayOfSocialProfile5
+
+	return SocialProfileMapped{
+		ArrayOfSocialProfile5: arrayOfSocialProfile5,
+		Type:                  typ,
+	}
+}
+
+func (u *SocialProfileMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialProfileMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = SocialProfileMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialProfileMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialProfileMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialProfileMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfSocialProfile5 []SocialProfile5 = []SocialProfile5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfSocialProfile5, "", true, nil); err == nil {
+		u.ArrayOfSocialProfile5 = arrayOfSocialProfile5
+		u.Type = SocialProfileMappedTypeArrayOfSocialProfile5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialProfileMapped", string(data))
+}
+
+func (u SocialProfileMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfSocialProfile5 != nil {
+		return utils.MarshalJSON(u.ArrayOfSocialProfile5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialProfileMapped: all fields are null")
+}
 
 // SocialProfilePlatform - The social network the profile belongs to
 type SocialProfilePlatform string
@@ -84,8 +354,10 @@ type SocialProfile struct {
 	// Whether the profile is verified
 	IsVerified *bool `json:"is_verified,omitempty"`
 	// Free-text location/locale string
-	Location *string          `json:"location,omitempty"`
-	Metadata []SocialMetadata `json:"metadata,omitempty"`
+	Location *string `json:"location,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *SocialProfileMapped `json:"mapped,omitempty"`
+	Metadata []SocialMetadata     `json:"metadata,omitempty"`
 	// Audience metrics for the profile
 	Metrics *PropertySocialProfileMetrics `json:"metrics,omitempty"`
 	// Display name of the profile
@@ -180,6 +452,13 @@ func (s *SocialProfile) GetLocation() *string {
 		return nil
 	}
 	return s.Location
+}
+
+func (s *SocialProfile) GetMapped() *SocialProfileMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *SocialProfile) GetMetadata() []SocialMetadata {

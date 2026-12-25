@@ -22,6 +22,7 @@ const (
 	GetCalendarRoomQueryParamFieldsDescription GetCalendarRoomQueryParamFields = "description"
 	GetCalendarRoomQueryParamFieldsEmail       GetCalendarRoomQueryParamFields = "email"
 	GetCalendarRoomQueryParamFieldsRaw         GetCalendarRoomQueryParamFields = "raw"
+	GetCalendarRoomQueryParamFieldsMapped      GetCalendarRoomQueryParamFields = "mapped"
 	GetCalendarRoomQueryParamFieldsCalendarID  GetCalendarRoomQueryParamFields = "calendar_id"
 	GetCalendarRoomQueryParamFieldsFloor       GetCalendarRoomQueryParamFields = "floor"
 	GetCalendarRoomQueryParamFieldsTimezone    GetCalendarRoomQueryParamFields = "timezone"
@@ -49,6 +50,7 @@ func GetCalendarRoomQueryParamFieldsValues() []GetCalendarRoomQueryParamFields {
 		GetCalendarRoomQueryParamFieldsDescription,
 		GetCalendarRoomQueryParamFieldsEmail,
 		GetCalendarRoomQueryParamFieldsRaw,
+		GetCalendarRoomQueryParamFieldsMapped,
 		GetCalendarRoomQueryParamFieldsCalendarID,
 		GetCalendarRoomQueryParamFieldsFloor,
 		GetCalendarRoomQueryParamFieldsTimezone,
@@ -84,6 +86,8 @@ func (e *GetCalendarRoomQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "email":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "calendar_id":
 		fallthrough

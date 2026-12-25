@@ -50,3 +50,4 @@ value := operations.PatchCalendarWebinarQueryParamFieldsID
 | `PatchCalendarWebinarQueryParamFieldsHasRecording`       | has_recording                                            |
 | `PatchCalendarWebinarQueryParamFieldsMetadata`           | metadata                                                 |
 | `PatchCalendarWebinarQueryParamFieldsRaw`                | raw                                                      |
+| `PatchCalendarWebinarQueryParamFieldsMapped`             | mapped                                                   |

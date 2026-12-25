@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceItemvariant1 struct {
+}
+
+func (c CommerceItemvariant1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceItemvariant1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commerceitemvariant1
+// #endregion class-body-commerceitemvariant1
+
+type CommerceItemvariant5Type string
+
+const (
+	CommerceItemvariant5TypeCommerceItemvariant1 CommerceItemvariant5Type = "CommerceItemvariant_1"
+	CommerceItemvariant5TypeStr                  CommerceItemvariant5Type = "str"
+	CommerceItemvariant5TypeNumber               CommerceItemvariant5Type = "number"
+	CommerceItemvariant5TypeBoolean              CommerceItemvariant5Type = "boolean"
+)
+
+type CommerceItemvariant5 struct {
+	CommerceItemvariant1 *CommerceItemvariant1 `queryParam:"inline" union:"member"`
+	Str                  *string               `queryParam:"inline" union:"member"`
+	Number               *float64              `queryParam:"inline" union:"member"`
+	Boolean              *bool                 `queryParam:"inline" union:"member"`
+
+	Type CommerceItemvariant5Type
+}
+
+func CreateCommerceItemvariant5CommerceItemvariant1(commerceItemvariant1 CommerceItemvariant1) CommerceItemvariant5 {
+	typ := CommerceItemvariant5TypeCommerceItemvariant1
+
+	return CommerceItemvariant5{
+		CommerceItemvariant1: &commerceItemvariant1,
+		Type:                 typ,
+	}
+}
+
+func CreateCommerceItemvariant5Str(str string) CommerceItemvariant5 {
+	typ := CommerceItemvariant5TypeStr
+
+	return CommerceItemvariant5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceItemvariant5Number(number float64) CommerceItemvariant5 {
+	typ := CommerceItemvariant5TypeNumber
+
+	return CommerceItemvariant5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceItemvariant5Boolean(boolean bool) CommerceItemvariant5 {
+	typ := CommerceItemvariant5TypeBoolean
+
+	return CommerceItemvariant5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceItemvariant5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceItemvariant5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceItemvariant1 CommerceItemvariant1 = CommerceItemvariant1{}
+	if err := utils.UnmarshalJSON(data, &commerceItemvariant1, "", true, nil); err == nil {
+		u.CommerceItemvariant1 = &commerceItemvariant1
+		u.Type = CommerceItemvariant5TypeCommerceItemvariant1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceItemvariant5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceItemvariant5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceItemvariant5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceItemvariant5", string(data))
+}
+
+func (u CommerceItemvariant5) MarshalJSON() ([]byte, error) {
+	if u.CommerceItemvariant1 != nil {
+		return utils.MarshalJSON(u.CommerceItemvariant1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceItemvariant5: all fields are null")
+}
+
+type CommerceItemvariantMappedType string
+
+const (
+	CommerceItemvariantMappedTypeMapOfAny                    CommerceItemvariantMappedType = "mapOfAny"
+	CommerceItemvariantMappedTypeStr                         CommerceItemvariantMappedType = "str"
+	CommerceItemvariantMappedTypeNumber                      CommerceItemvariantMappedType = "number"
+	CommerceItemvariantMappedTypeBoolean                     CommerceItemvariantMappedType = "boolean"
+	CommerceItemvariantMappedTypeArrayOfCommerceItemvariant5 CommerceItemvariantMappedType = "arrayOfCommerceItemvariant5"
+)
+
+// CommerceItemvariantMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceItemvariantMapped struct {
+	MapOfAny                    map[string]any         `queryParam:"inline" union:"member"`
+	Str                         *string                `queryParam:"inline" union:"member"`
+	Number                      *float64               `queryParam:"inline" union:"member"`
+	Boolean                     *bool                  `queryParam:"inline" union:"member"`
+	ArrayOfCommerceItemvariant5 []CommerceItemvariant5 `queryParam:"inline" union:"member"`
+
+	Type CommerceItemvariantMappedType
+}
+
+func CreateCommerceItemvariantMappedMapOfAny(mapOfAny map[string]any) CommerceItemvariantMapped {
+	typ := CommerceItemvariantMappedTypeMapOfAny
+
+	return CommerceItemvariantMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceItemvariantMappedStr(str string) CommerceItemvariantMapped {
+	typ := CommerceItemvariantMappedTypeStr
+
+	return CommerceItemvariantMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceItemvariantMappedNumber(number float64) CommerceItemvariantMapped {
+	typ := CommerceItemvariantMappedTypeNumber
+
+	return CommerceItemvariantMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceItemvariantMappedBoolean(boolean bool) CommerceItemvariantMapped {
+	typ := CommerceItemvariantMappedTypeBoolean
+
+	return CommerceItemvariantMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceItemvariantMappedArrayOfCommerceItemvariant5(arrayOfCommerceItemvariant5 []CommerceItemvariant5) CommerceItemvariantMapped {
+	typ := CommerceItemvariantMappedTypeArrayOfCommerceItemvariant5
+
+	return CommerceItemvariantMapped{
+		ArrayOfCommerceItemvariant5: arrayOfCommerceItemvariant5,
+		Type:                        typ,
+	}
+}
+
+func (u *CommerceItemvariantMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceItemvariantMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceItemvariantMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceItemvariantMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceItemvariantMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceItemvariantMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceItemvariant5 []CommerceItemvariant5 = []CommerceItemvariant5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceItemvariant5, "", true, nil); err == nil {
+		u.ArrayOfCommerceItemvariant5 = arrayOfCommerceItemvariant5
+		u.Type = CommerceItemvariantMappedTypeArrayOfCommerceItemvariant5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceItemvariantMapped", string(data))
+}
+
+func (u CommerceItemvariantMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceItemvariant5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceItemvariant5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceItemvariantMapped: all fields are null")
+}
 
 type SizeUnit string
 
@@ -84,18 +354,20 @@ type CommerceItemvariant struct {
 	IsFeatured  *bool      `json:"is_featured,omitempty"`
 	IsVisible   *bool      `json:"is_visible,omitempty"`
 	// references CommerceItem
-	Items             []CommerceReference  `json:"items,omitempty"`
-	Length            *float64             `json:"length,omitempty"`
-	Media             []CommerceItemMedia  `json:"media,omitempty"`
-	Metadata          []CommerceMetadata   `json:"metadata,omitempty"`
-	Name              *string              `json:"name,omitempty"`
-	Options           []CommerceItemOption `json:"options,omitempty"`
-	Prices            []CommerceItemPrice  `json:"prices,omitempty"`
-	PublicDescription *string              `json:"public_description,omitempty"`
-	PublicName        *string              `json:"public_name,omitempty"`
-	Raw               map[string]any       `json:"raw,omitempty"`
-	RequiresShipping  *bool                `json:"requires_shipping,omitempty"`
-	SizeUnit          *SizeUnit            `json:"size_unit,omitempty"`
+	Items  []CommerceReference `json:"items,omitempty"`
+	Length *float64            `json:"length,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped            *CommerceItemvariantMapped `json:"mapped,omitempty"`
+	Media             []CommerceItemMedia        `json:"media,omitempty"`
+	Metadata          []CommerceMetadata         `json:"metadata,omitempty"`
+	Name              *string                    `json:"name,omitempty"`
+	Options           []CommerceItemOption       `json:"options,omitempty"`
+	Prices            []CommerceItemPrice        `json:"prices,omitempty"`
+	PublicDescription *string                    `json:"public_description,omitempty"`
+	PublicName        *string                    `json:"public_name,omitempty"`
+	Raw               map[string]any             `json:"raw,omitempty"`
+	RequiresShipping  *bool                      `json:"requires_shipping,omitempty"`
+	SizeUnit          *SizeUnit                  `json:"size_unit,omitempty"`
 	// barcode, UPC, isbn, etc
 	Sku        *string  `json:"sku,omitempty"`
 	Tags       []string `json:"tags,omitempty"`
@@ -193,6 +465,13 @@ func (c *CommerceItemvariant) GetLength() *float64 {
 		return nil
 	}
 	return c.Length
+}
+
+func (c *CommerceItemvariant) GetMapped() *CommerceItemvariantMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceItemvariant) GetMedia() []CommerceItemMedia {

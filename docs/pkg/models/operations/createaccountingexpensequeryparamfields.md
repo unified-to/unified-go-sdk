@@ -45,3 +45,4 @@ value := operations.CreateAccountingExpenseQueryParamFieldsID
 | `CreateAccountingExpenseQueryParamFieldsExchangeRate`     | exchange_rate                                             |
 | `CreateAccountingExpenseQueryParamFieldsType`             | type                                                      |
 | `CreateAccountingExpenseQueryParamFieldsRaw`              | raw                                                       |
+| `CreateAccountingExpenseQueryParamFieldsMapped`           | mapped                                                    |

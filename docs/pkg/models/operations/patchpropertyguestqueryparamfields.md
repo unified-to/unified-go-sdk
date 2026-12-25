@@ -31,3 +31,4 @@ value := operations.PatchPropertyGuestQueryParamFieldsID
 | `PatchPropertyGuestQueryParamFieldsNotes`       | notes                                           |
 | `PatchPropertyGuestQueryParamFieldsMetadata`    | metadata                                        |
 | `PatchPropertyGuestQueryParamFieldsRaw`         | raw                                             |
+| `PatchPropertyGuestQueryParamFieldsMapped`      | mapped                                          |

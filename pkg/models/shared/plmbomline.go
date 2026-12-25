@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PlmBomline1 struct {
+}
+
+func (p PlmBomline1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlmBomline1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-plmbomline1
+// #endregion class-body-plmbomline1
+
+type PlmBomline5Type string
+
+const (
+	PlmBomline5TypePlmBomline1 PlmBomline5Type = "PlmBomline_1"
+	PlmBomline5TypeStr         PlmBomline5Type = "str"
+	PlmBomline5TypeNumber      PlmBomline5Type = "number"
+	PlmBomline5TypeBoolean     PlmBomline5Type = "boolean"
+)
+
+type PlmBomline5 struct {
+	PlmBomline1 *PlmBomline1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type PlmBomline5Type
+}
+
+func CreatePlmBomline5PlmBomline1(plmBomline1 PlmBomline1) PlmBomline5 {
+	typ := PlmBomline5TypePlmBomline1
+
+	return PlmBomline5{
+		PlmBomline1: &plmBomline1,
+		Type:        typ,
+	}
+}
+
+func CreatePlmBomline5Str(str string) PlmBomline5 {
+	typ := PlmBomline5TypeStr
+
+	return PlmBomline5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmBomline5Number(number float64) PlmBomline5 {
+	typ := PlmBomline5TypeNumber
+
+	return PlmBomline5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmBomline5Boolean(boolean bool) PlmBomline5 {
+	typ := PlmBomline5TypeBoolean
+
+	return PlmBomline5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PlmBomline5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmBomline5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var plmBomline1 PlmBomline1 = PlmBomline1{}
+	if err := utils.UnmarshalJSON(data, &plmBomline1, "", true, nil); err == nil {
+		u.PlmBomline1 = &plmBomline1
+		u.Type = PlmBomline5TypePlmBomline1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmBomline5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmBomline5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmBomline5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmBomline5", string(data))
+}
+
+func (u PlmBomline5) MarshalJSON() ([]byte, error) {
+	if u.PlmBomline1 != nil {
+		return utils.MarshalJSON(u.PlmBomline1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmBomline5: all fields are null")
+}
+
+type PlmBomlineMappedType string
+
+const (
+	PlmBomlineMappedTypeMapOfAny           PlmBomlineMappedType = "mapOfAny"
+	PlmBomlineMappedTypeStr                PlmBomlineMappedType = "str"
+	PlmBomlineMappedTypeNumber             PlmBomlineMappedType = "number"
+	PlmBomlineMappedTypeBoolean            PlmBomlineMappedType = "boolean"
+	PlmBomlineMappedTypeArrayOfPlmBomline5 PlmBomlineMappedType = "arrayOfPlmBomline5"
+)
+
+// PlmBomlineMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PlmBomlineMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfPlmBomline5 []PlmBomline5  `queryParam:"inline" union:"member"`
+
+	Type PlmBomlineMappedType
+}
+
+func CreatePlmBomlineMappedMapOfAny(mapOfAny map[string]any) PlmBomlineMapped {
+	typ := PlmBomlineMappedTypeMapOfAny
+
+	return PlmBomlineMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePlmBomlineMappedStr(str string) PlmBomlineMapped {
+	typ := PlmBomlineMappedTypeStr
+
+	return PlmBomlineMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmBomlineMappedNumber(number float64) PlmBomlineMapped {
+	typ := PlmBomlineMappedTypeNumber
+
+	return PlmBomlineMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmBomlineMappedBoolean(boolean bool) PlmBomlineMapped {
+	typ := PlmBomlineMappedTypeBoolean
+
+	return PlmBomlineMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePlmBomlineMappedArrayOfPlmBomline5(arrayOfPlmBomline5 []PlmBomline5) PlmBomlineMapped {
+	typ := PlmBomlineMappedTypeArrayOfPlmBomline5
+
+	return PlmBomlineMapped{
+		ArrayOfPlmBomline5: arrayOfPlmBomline5,
+		Type:               typ,
+	}
+}
+
+func (u *PlmBomlineMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmBomlineMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PlmBomlineMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmBomlineMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmBomlineMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmBomlineMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPlmBomline5 []PlmBomline5 = []PlmBomline5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPlmBomline5, "", true, nil); err == nil {
+		u.ArrayOfPlmBomline5 = arrayOfPlmBomline5
+		u.Type = PlmBomlineMappedTypeArrayOfPlmBomline5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmBomlineMapped", string(data))
+}
+
+func (u PlmBomlineMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPlmBomline5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPlmBomline5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmBomlineMapped: all fields are null")
+}
 
 // PlmBomline - One parent to child usage in a bill of materials
 type PlmBomline struct {
@@ -22,7 +292,9 @@ type PlmBomline struct {
 	ID        *string    `json:"id,omitempty"`
 	// Find or item number on the BOM
 	LineNumber *string `json:"line_number,omitempty"`
-	Notes      *string `json:"notes,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PlmBomlineMapped `json:"mapped,omitempty"`
+	Notes  *string           `json:"notes,omitempty"`
 	// The assembly
 	ParentPartID *string  `json:"parent_part_id,omitempty"`
 	Quantity     *float64 `json:"quantity,omitempty"`
@@ -92,6 +364,13 @@ func (p *PlmBomline) GetLineNumber() *string {
 		return nil
 	}
 	return p.LineNumber
+}
+
+func (p *PlmBomline) GetMapped() *PlmBomlineMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PlmBomline) GetNotes() *string {

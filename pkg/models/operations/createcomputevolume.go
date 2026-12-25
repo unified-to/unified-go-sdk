@@ -25,6 +25,7 @@ const (
 	CreateComputeVolumeQueryParamFieldsInstanceIds      CreateComputeVolumeQueryParamFields = "instance_ids"
 	CreateComputeVolumeQueryParamFieldsMetadata         CreateComputeVolumeQueryParamFields = "metadata"
 	CreateComputeVolumeQueryParamFieldsRaw              CreateComputeVolumeQueryParamFields = "raw"
+	CreateComputeVolumeQueryParamFieldsMapped           CreateComputeVolumeQueryParamFields = "mapped"
 )
 
 func (e CreateComputeVolumeQueryParamFields) ToPointer() *CreateComputeVolumeQueryParamFields {
@@ -47,6 +48,7 @@ func CreateComputeVolumeQueryParamFieldsValues() []CreateComputeVolumeQueryParam
 		CreateComputeVolumeQueryParamFieldsInstanceIds,
 		CreateComputeVolumeQueryParamFieldsMetadata,
 		CreateComputeVolumeQueryParamFieldsRaw,
+		CreateComputeVolumeQueryParamFieldsMapped,
 	}
 }
 func (e *CreateComputeVolumeQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *CreateComputeVolumeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateComputeVolumeQueryParamFields(v)
 		return nil
 	default:

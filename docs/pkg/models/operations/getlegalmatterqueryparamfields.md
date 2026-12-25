@@ -40,3 +40,4 @@ value := operations.GetLegalMatterQueryParamFieldsID
 | `GetLegalMatterQueryParamFieldsStatuteOfLimitationsAt` | statute_of_limitations_at                              |
 | `GetLegalMatterQueryParamFieldsMetadata`               | metadata                                               |
 | `GetLegalMatterQueryParamFieldsRaw`                    | raw                                                    |
+| `GetLegalMatterQueryParamFieldsMapped`                 | mapped                                                 |

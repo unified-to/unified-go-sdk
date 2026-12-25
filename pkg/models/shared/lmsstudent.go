@@ -3,25 +3,297 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type LmsStudent1 struct {
+}
+
+func (l LmsStudent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LmsStudent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-lmsstudent1
+// #endregion class-body-lmsstudent1
+
+type LmsStudent5Type string
+
+const (
+	LmsStudent5TypeLmsStudent1 LmsStudent5Type = "LmsStudent_1"
+	LmsStudent5TypeStr         LmsStudent5Type = "str"
+	LmsStudent5TypeNumber      LmsStudent5Type = "number"
+	LmsStudent5TypeBoolean     LmsStudent5Type = "boolean"
+)
+
+type LmsStudent5 struct {
+	LmsStudent1 *LmsStudent1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type LmsStudent5Type
+}
+
+func CreateLmsStudent5LmsStudent1(lmsStudent1 LmsStudent1) LmsStudent5 {
+	typ := LmsStudent5TypeLmsStudent1
+
+	return LmsStudent5{
+		LmsStudent1: &lmsStudent1,
+		Type:        typ,
+	}
+}
+
+func CreateLmsStudent5Str(str string) LmsStudent5 {
+	typ := LmsStudent5TypeStr
+
+	return LmsStudent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsStudent5Number(number float64) LmsStudent5 {
+	typ := LmsStudent5TypeNumber
+
+	return LmsStudent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsStudent5Boolean(boolean bool) LmsStudent5 {
+	typ := LmsStudent5TypeBoolean
+
+	return LmsStudent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *LmsStudent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsStudent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var lmsStudent1 LmsStudent1 = LmsStudent1{}
+	if err := utils.UnmarshalJSON(data, &lmsStudent1, "", true, nil); err == nil {
+		u.LmsStudent1 = &lmsStudent1
+		u.Type = LmsStudent5TypeLmsStudent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsStudent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsStudent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsStudent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsStudent5", string(data))
+}
+
+func (u LmsStudent5) MarshalJSON() ([]byte, error) {
+	if u.LmsStudent1 != nil {
+		return utils.MarshalJSON(u.LmsStudent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsStudent5: all fields are null")
+}
+
+type LmsStudentMappedType string
+
+const (
+	LmsStudentMappedTypeMapOfAny           LmsStudentMappedType = "mapOfAny"
+	LmsStudentMappedTypeStr                LmsStudentMappedType = "str"
+	LmsStudentMappedTypeNumber             LmsStudentMappedType = "number"
+	LmsStudentMappedTypeBoolean            LmsStudentMappedType = "boolean"
+	LmsStudentMappedTypeArrayOfLmsStudent5 LmsStudentMappedType = "arrayOfLmsStudent5"
+)
+
+// LmsStudentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type LmsStudentMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfLmsStudent5 []LmsStudent5  `queryParam:"inline" union:"member"`
+
+	Type LmsStudentMappedType
+}
+
+func CreateLmsStudentMappedMapOfAny(mapOfAny map[string]any) LmsStudentMapped {
+	typ := LmsStudentMappedTypeMapOfAny
+
+	return LmsStudentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateLmsStudentMappedStr(str string) LmsStudentMapped {
+	typ := LmsStudentMappedTypeStr
+
+	return LmsStudentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLmsStudentMappedNumber(number float64) LmsStudentMapped {
+	typ := LmsStudentMappedTypeNumber
+
+	return LmsStudentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLmsStudentMappedBoolean(boolean bool) LmsStudentMapped {
+	typ := LmsStudentMappedTypeBoolean
+
+	return LmsStudentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateLmsStudentMappedArrayOfLmsStudent5(arrayOfLmsStudent5 []LmsStudent5) LmsStudentMapped {
+	typ := LmsStudentMappedTypeArrayOfLmsStudent5
+
+	return LmsStudentMapped{
+		ArrayOfLmsStudent5: arrayOfLmsStudent5,
+		Type:               typ,
+	}
+}
+
+func (u *LmsStudentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LmsStudentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = LmsStudentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LmsStudentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LmsStudentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LmsStudentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfLmsStudent5 []LmsStudent5 = []LmsStudent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfLmsStudent5, "", true, nil); err == nil {
+		u.ArrayOfLmsStudent5 = arrayOfLmsStudent5
+		u.Type = LmsStudentMappedTypeArrayOfLmsStudent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LmsStudentMapped", string(data))
+}
+
+func (u LmsStudentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfLmsStudent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfLmsStudent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LmsStudentMapped: all fields are null")
+}
 
 type LmsStudent struct {
 	// Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
 	UnifiedPersonIds []string                   `json:"__unified_person_ids,omitempty"`
 	Address          *PropertyLmsStudentAddress `json:"address,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt  *time.Time     `json:"created_at,omitempty"`
-	Emails     []LmsEmail     `json:"emails,omitempty"`
-	FirstName  *string        `json:"first_name,omitempty"`
-	ID         *string        `json:"id,omitempty"`
-	ImageURL   *string        `json:"image_url,omitempty"`
-	LastName   *string        `json:"last_name,omitempty"`
-	Metadata   []LmsMetadata  `json:"metadata,omitempty"`
-	Name       *string        `json:"name,omitempty"`
-	Raw        map[string]any `json:"raw,omitempty"`
-	Telephones []LmsTelephone `json:"telephones,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	Emails    []LmsEmail `json:"emails,omitempty"`
+	FirstName *string    `json:"first_name,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	ImageURL  *string    `json:"image_url,omitempty"`
+	LastName  *string    `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped     *LmsStudentMapped `json:"mapped,omitempty"`
+	Metadata   []LmsMetadata     `json:"metadata,omitempty"`
+	Name       *string           `json:"name,omitempty"`
+	Raw        map[string]any    `json:"raw,omitempty"`
+	Telephones []LmsTelephone    `json:"telephones,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -91,6 +363,13 @@ func (l *LmsStudent) GetLastName() *string {
 		return nil
 	}
 	return l.LastName
+}
+
+func (l *LmsStudent) GetMapped() *LmsStudentMapped {
+	if l == nil {
+		return nil
+	}
+	return l.Mapped
 }
 
 func (l *LmsStudent) GetMetadata() []LmsMetadata {

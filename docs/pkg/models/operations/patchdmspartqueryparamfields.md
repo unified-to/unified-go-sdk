@@ -41,3 +41,4 @@ value := operations.PatchDmsPartQueryParamFieldsID
 | `PatchDmsPartQueryParamFieldsIsActive`               | is_active                                            |
 | `PatchDmsPartQueryParamFieldsMetadata`               | metadata                                             |
 | `PatchDmsPartQueryParamFieldsRaw`                    | raw                                                  |
+| `PatchDmsPartQueryParamFieldsMapped`                 | mapped                                               |

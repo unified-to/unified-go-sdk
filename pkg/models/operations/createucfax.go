@@ -27,6 +27,7 @@ const (
 	CreateUcFaxQueryParamFieldsErrorMessage  CreateUcFaxQueryParamFields = "error_message"
 	CreateUcFaxQueryParamFieldsMetadata      CreateUcFaxQueryParamFields = "metadata"
 	CreateUcFaxQueryParamFieldsRaw           CreateUcFaxQueryParamFields = "raw"
+	CreateUcFaxQueryParamFieldsMapped        CreateUcFaxQueryParamFields = "mapped"
 )
 
 func (e CreateUcFaxQueryParamFields) ToPointer() *CreateUcFaxQueryParamFields {
@@ -51,6 +52,7 @@ func CreateUcFaxQueryParamFieldsValues() []CreateUcFaxQueryParamFields {
 		CreateUcFaxQueryParamFieldsErrorMessage,
 		CreateUcFaxQueryParamFieldsMetadata,
 		CreateUcFaxQueryParamFieldsRaw,
+		CreateUcFaxQueryParamFieldsMapped,
 	}
 }
 func (e *CreateUcFaxQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *CreateUcFaxQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateUcFaxQueryParamFields(v)
 		return nil
 	default:

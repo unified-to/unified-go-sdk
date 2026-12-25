@@ -29,6 +29,7 @@ const (
 	PatchComputeDeploymentQueryParamFieldsError            PatchComputeDeploymentQueryParamFields = "error"
 	PatchComputeDeploymentQueryParamFieldsMetadata         PatchComputeDeploymentQueryParamFields = "metadata"
 	PatchComputeDeploymentQueryParamFieldsRaw              PatchComputeDeploymentQueryParamFields = "raw"
+	PatchComputeDeploymentQueryParamFieldsMapped           PatchComputeDeploymentQueryParamFields = "mapped"
 )
 
 func (e PatchComputeDeploymentQueryParamFields) ToPointer() *PatchComputeDeploymentQueryParamFields {
@@ -55,6 +56,7 @@ func PatchComputeDeploymentQueryParamFieldsValues() []PatchComputeDeploymentQuer
 		PatchComputeDeploymentQueryParamFieldsError,
 		PatchComputeDeploymentQueryParamFieldsMetadata,
 		PatchComputeDeploymentQueryParamFieldsRaw,
+		PatchComputeDeploymentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchComputeDeploymentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *PatchComputeDeploymentQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchComputeDeploymentQueryParamFields(v)
 		return nil
 	default:

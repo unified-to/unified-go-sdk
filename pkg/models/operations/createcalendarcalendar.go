@@ -21,6 +21,7 @@ const (
 	CreateCalendarCalendarQueryParamFieldsIsPrimary   CreateCalendarCalendarQueryParamFields = "is_primary"
 	CreateCalendarCalendarQueryParamFieldsMetadata    CreateCalendarCalendarQueryParamFields = "metadata"
 	CreateCalendarCalendarQueryParamFieldsRaw         CreateCalendarCalendarQueryParamFields = "raw"
+	CreateCalendarCalendarQueryParamFieldsMapped      CreateCalendarCalendarQueryParamFields = "mapped"
 )
 
 func (e CreateCalendarCalendarQueryParamFields) ToPointer() *CreateCalendarCalendarQueryParamFields {
@@ -39,6 +40,7 @@ func CreateCalendarCalendarQueryParamFieldsValues() []CreateCalendarCalendarQuer
 		CreateCalendarCalendarQueryParamFieldsIsPrimary,
 		CreateCalendarCalendarQueryParamFieldsMetadata,
 		CreateCalendarCalendarQueryParamFieldsRaw,
+		CreateCalendarCalendarQueryParamFieldsMapped,
 	}
 }
 func (e *CreateCalendarCalendarQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *CreateCalendarCalendarQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateCalendarCalendarQueryParamFields(v)
 		return nil
 	default:

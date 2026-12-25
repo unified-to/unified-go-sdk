@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcScorecardtemplate != nil {
-        // handle response
+        switch res.UcScorecardtemplate.Mapped.Type {
+            case shared.UcScorecardtemplateMappedTypeMapOfAny:
+                // res.UcScorecardtemplate.Mapped.MapOfAny is populated
+            case shared.UcScorecardtemplateMappedTypeStr:
+                // res.UcScorecardtemplate.Mapped.Str is populated
+            case shared.UcScorecardtemplateMappedTypeNumber:
+                // res.UcScorecardtemplate.Mapped.Number is populated
+            case shared.UcScorecardtemplateMappedTypeBoolean:
+                // res.UcScorecardtemplate.Mapped.Boolean is populated
+            case shared.UcScorecardtemplateMappedTypeArrayOfUcScorecardtemplate5:
+                // res.UcScorecardtemplate.Mapped.ArrayOfUcScorecardtemplate5 is populated
+        }
+
     }
 }
 ```

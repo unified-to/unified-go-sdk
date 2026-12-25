@@ -25,6 +25,7 @@ value := operations.ListCalendarRoomsQueryParamFieldsID
 | `ListCalendarRoomsQueryParamFieldsDescription` | description                                    |
 | `ListCalendarRoomsQueryParamFieldsEmail`       | email                                          |
 | `ListCalendarRoomsQueryParamFieldsRaw`         | raw                                            |
+| `ListCalendarRoomsQueryParamFieldsMapped`      | mapped                                         |
 | `ListCalendarRoomsQueryParamFieldsCalendarID`  | calendar_id                                    |
 | `ListCalendarRoomsQueryParamFieldsFloor`       | floor                                          |
 | `ListCalendarRoomsQueryParamFieldsTimezone`    | timezone                                       |

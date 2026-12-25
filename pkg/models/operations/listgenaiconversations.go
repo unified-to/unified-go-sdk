@@ -22,6 +22,7 @@ const (
 	ListGenaiConversationsQueryParamFieldsTokensUsed ListGenaiConversationsQueryParamFields = "tokens_used"
 	ListGenaiConversationsQueryParamFieldsMetadata   ListGenaiConversationsQueryParamFields = "metadata"
 	ListGenaiConversationsQueryParamFieldsRaw        ListGenaiConversationsQueryParamFields = "raw"
+	ListGenaiConversationsQueryParamFieldsMapped     ListGenaiConversationsQueryParamFields = "mapped"
 )
 
 func (e ListGenaiConversationsQueryParamFields) ToPointer() *ListGenaiConversationsQueryParamFields {
@@ -41,6 +42,7 @@ func ListGenaiConversationsQueryParamFieldsValues() []ListGenaiConversationsQuer
 		ListGenaiConversationsQueryParamFieldsTokensUsed,
 		ListGenaiConversationsQueryParamFieldsMetadata,
 		ListGenaiConversationsQueryParamFieldsRaw,
+		ListGenaiConversationsQueryParamFieldsMapped,
 	}
 }
 func (e *ListGenaiConversationsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *ListGenaiConversationsQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListGenaiConversationsQueryParamFields(v)
 		return nil
 	default:

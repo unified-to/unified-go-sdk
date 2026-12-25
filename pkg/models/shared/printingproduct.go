@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PrintingProduct1 struct {
+}
+
+func (p PrintingProduct1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrintingProduct1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-printingproduct1
+// #endregion class-body-printingproduct1
+
+type PrintingProduct5Type string
+
+const (
+	PrintingProduct5TypePrintingProduct1 PrintingProduct5Type = "PrintingProduct_1"
+	PrintingProduct5TypeStr              PrintingProduct5Type = "str"
+	PrintingProduct5TypeNumber           PrintingProduct5Type = "number"
+	PrintingProduct5TypeBoolean          PrintingProduct5Type = "boolean"
+)
+
+type PrintingProduct5 struct {
+	PrintingProduct1 *PrintingProduct1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type PrintingProduct5Type
+}
+
+func CreatePrintingProduct5PrintingProduct1(printingProduct1 PrintingProduct1) PrintingProduct5 {
+	typ := PrintingProduct5TypePrintingProduct1
+
+	return PrintingProduct5{
+		PrintingProduct1: &printingProduct1,
+		Type:             typ,
+	}
+}
+
+func CreatePrintingProduct5Str(str string) PrintingProduct5 {
+	typ := PrintingProduct5TypeStr
+
+	return PrintingProduct5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingProduct5Number(number float64) PrintingProduct5 {
+	typ := PrintingProduct5TypeNumber
+
+	return PrintingProduct5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingProduct5Boolean(boolean bool) PrintingProduct5 {
+	typ := PrintingProduct5TypeBoolean
+
+	return PrintingProduct5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PrintingProduct5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingProduct5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var printingProduct1 PrintingProduct1 = PrintingProduct1{}
+	if err := utils.UnmarshalJSON(data, &printingProduct1, "", true, nil); err == nil {
+		u.PrintingProduct1 = &printingProduct1
+		u.Type = PrintingProduct5TypePrintingProduct1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingProduct5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingProduct5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingProduct5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingProduct5", string(data))
+}
+
+func (u PrintingProduct5) MarshalJSON() ([]byte, error) {
+	if u.PrintingProduct1 != nil {
+		return utils.MarshalJSON(u.PrintingProduct1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingProduct5: all fields are null")
+}
+
+type PrintingProductMappedType string
+
+const (
+	PrintingProductMappedTypeMapOfAny                PrintingProductMappedType = "mapOfAny"
+	PrintingProductMappedTypeStr                     PrintingProductMappedType = "str"
+	PrintingProductMappedTypeNumber                  PrintingProductMappedType = "number"
+	PrintingProductMappedTypeBoolean                 PrintingProductMappedType = "boolean"
+	PrintingProductMappedTypeArrayOfPrintingProduct5 PrintingProductMappedType = "arrayOfPrintingProduct5"
+)
+
+// PrintingProductMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PrintingProductMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfPrintingProduct5 []PrintingProduct5 `queryParam:"inline" union:"member"`
+
+	Type PrintingProductMappedType
+}
+
+func CreatePrintingProductMappedMapOfAny(mapOfAny map[string]any) PrintingProductMapped {
+	typ := PrintingProductMappedTypeMapOfAny
+
+	return PrintingProductMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePrintingProductMappedStr(str string) PrintingProductMapped {
+	typ := PrintingProductMappedTypeStr
+
+	return PrintingProductMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingProductMappedNumber(number float64) PrintingProductMapped {
+	typ := PrintingProductMappedTypeNumber
+
+	return PrintingProductMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingProductMappedBoolean(boolean bool) PrintingProductMapped {
+	typ := PrintingProductMappedTypeBoolean
+
+	return PrintingProductMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePrintingProductMappedArrayOfPrintingProduct5(arrayOfPrintingProduct5 []PrintingProduct5) PrintingProductMapped {
+	typ := PrintingProductMappedTypeArrayOfPrintingProduct5
+
+	return PrintingProductMapped{
+		ArrayOfPrintingProduct5: arrayOfPrintingProduct5,
+		Type:                    typ,
+	}
+}
+
+func (u *PrintingProductMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingProductMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PrintingProductMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingProductMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingProductMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingProductMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPrintingProduct5 []PrintingProduct5 = []PrintingProduct5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPrintingProduct5, "", true, nil); err == nil {
+		u.ArrayOfPrintingProduct5 = arrayOfPrintingProduct5
+		u.Type = PrintingProductMappedTypeArrayOfPrintingProduct5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingProductMapped", string(data))
+}
+
+func (u PrintingProductMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPrintingProduct5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPrintingProduct5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingProductMapped: all fields are null")
+}
 
 // PrintingProduct - A blank product in the print vendor catalog that artwork can be printed on
 type PrintingProduct struct {
@@ -21,8 +291,10 @@ type PrintingProduct struct {
 	// Sample image URLs
 	ImageUrls []string `json:"image_urls,omitempty"`
 	// False when the product is discontinued
-	IsActive *bool              `json:"is_active,omitempty"`
-	Metadata []PrintingMetadata `json:"metadata,omitempty"`
+	IsActive *bool `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PrintingProductMapped `json:"mapped,omitempty"`
+	Metadata []PrintingMetadata     `json:"metadata,omitempty"`
 	// Manufacturer model name or number
 	Model *string `json:"model,omitempty"`
 	Name  *string `json:"name,omitempty"`
@@ -104,6 +376,13 @@ func (p *PrintingProduct) GetIsActive() *bool {
 		return nil
 	}
 	return p.IsActive
+}
+
+func (p *PrintingProduct) GetMapped() *PrintingProductMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PrintingProduct) GetMetadata() []PrintingMetadata {

@@ -34,3 +34,4 @@ value := operations.PatchHrisEarningQueryParamFieldsID
 | `PatchHrisEarningQueryParamFieldsNotes`      | notes                                        |
 | `PatchHrisEarningQueryParamFieldsMetadata`   | metadata                                     |
 | `PatchHrisEarningQueryParamFieldsRaw`        | raw                                          |
+| `PatchHrisEarningQueryParamFieldsMapped`     | mapped                                       |

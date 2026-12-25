@@ -60,3 +60,4 @@ value := operations.GetDmsVehicleQueryParamFieldsID
 | `GetDmsVehicleQueryParamFieldsMetadata`            | metadata                                           |
 | `GetDmsVehicleQueryParamFieldsVinDecoded`          | vin_decoded                                        |
 | `GetDmsVehicleQueryParamFieldsRaw`                 | raw                                                |
+| `GetDmsVehicleQueryParamFieldsMapped`              | mapped                                             |

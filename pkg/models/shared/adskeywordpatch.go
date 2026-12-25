@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -87,6 +89,274 @@ func (e *AdsKeywordPatchEffectiveStatus) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AdsKeywordPatch1 struct {
+}
+
+func (a AdsKeywordPatch1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsKeywordPatch1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adskeywordpatch1
+// #endregion class-body-adskeywordpatch1
+
+type AdsKeywordPatch5Type string
+
+const (
+	AdsKeywordPatch5TypeAdsKeywordPatch1 AdsKeywordPatch5Type = "AdsKeywordPatch_1"
+	AdsKeywordPatch5TypeStr              AdsKeywordPatch5Type = "str"
+	AdsKeywordPatch5TypeNumber           AdsKeywordPatch5Type = "number"
+	AdsKeywordPatch5TypeBoolean          AdsKeywordPatch5Type = "boolean"
+)
+
+type AdsKeywordPatch5 struct {
+	AdsKeywordPatch1 *AdsKeywordPatch1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type AdsKeywordPatch5Type
+}
+
+func CreateAdsKeywordPatch5AdsKeywordPatch1(adsKeywordPatch1 AdsKeywordPatch1) AdsKeywordPatch5 {
+	typ := AdsKeywordPatch5TypeAdsKeywordPatch1
+
+	return AdsKeywordPatch5{
+		AdsKeywordPatch1: &adsKeywordPatch1,
+		Type:             typ,
+	}
+}
+
+func CreateAdsKeywordPatch5Str(str string) AdsKeywordPatch5 {
+	typ := AdsKeywordPatch5TypeStr
+
+	return AdsKeywordPatch5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsKeywordPatch5Number(number float64) AdsKeywordPatch5 {
+	typ := AdsKeywordPatch5TypeNumber
+
+	return AdsKeywordPatch5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsKeywordPatch5Boolean(boolean bool) AdsKeywordPatch5 {
+	typ := AdsKeywordPatch5TypeBoolean
+
+	return AdsKeywordPatch5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsKeywordPatch5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsKeywordPatch5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsKeywordPatch1 AdsKeywordPatch1 = AdsKeywordPatch1{}
+	if err := utils.UnmarshalJSON(data, &adsKeywordPatch1, "", true, nil); err == nil {
+		u.AdsKeywordPatch1 = &adsKeywordPatch1
+		u.Type = AdsKeywordPatch5TypeAdsKeywordPatch1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsKeywordPatch5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsKeywordPatch5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsKeywordPatch5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsKeywordPatch5", string(data))
+}
+
+func (u AdsKeywordPatch5) MarshalJSON() ([]byte, error) {
+	if u.AdsKeywordPatch1 != nil {
+		return utils.MarshalJSON(u.AdsKeywordPatch1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsKeywordPatch5: all fields are null")
+}
+
+type AdsKeywordPatchMappedType string
+
+const (
+	AdsKeywordPatchMappedTypeMapOfAny                AdsKeywordPatchMappedType = "mapOfAny"
+	AdsKeywordPatchMappedTypeStr                     AdsKeywordPatchMappedType = "str"
+	AdsKeywordPatchMappedTypeNumber                  AdsKeywordPatchMappedType = "number"
+	AdsKeywordPatchMappedTypeBoolean                 AdsKeywordPatchMappedType = "boolean"
+	AdsKeywordPatchMappedTypeArrayOfAdsKeywordPatch5 AdsKeywordPatchMappedType = "arrayOfAdsKeywordPatch5"
+)
+
+// AdsKeywordPatchMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsKeywordPatchMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfAdsKeywordPatch5 []AdsKeywordPatch5 `queryParam:"inline" union:"member"`
+
+	Type AdsKeywordPatchMappedType
+}
+
+func CreateAdsKeywordPatchMappedMapOfAny(mapOfAny map[string]any) AdsKeywordPatchMapped {
+	typ := AdsKeywordPatchMappedTypeMapOfAny
+
+	return AdsKeywordPatchMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsKeywordPatchMappedStr(str string) AdsKeywordPatchMapped {
+	typ := AdsKeywordPatchMappedTypeStr
+
+	return AdsKeywordPatchMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsKeywordPatchMappedNumber(number float64) AdsKeywordPatchMapped {
+	typ := AdsKeywordPatchMappedTypeNumber
+
+	return AdsKeywordPatchMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsKeywordPatchMappedBoolean(boolean bool) AdsKeywordPatchMapped {
+	typ := AdsKeywordPatchMappedTypeBoolean
+
+	return AdsKeywordPatchMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsKeywordPatchMappedArrayOfAdsKeywordPatch5(arrayOfAdsKeywordPatch5 []AdsKeywordPatch5) AdsKeywordPatchMapped {
+	typ := AdsKeywordPatchMappedTypeArrayOfAdsKeywordPatch5
+
+	return AdsKeywordPatchMapped{
+		ArrayOfAdsKeywordPatch5: arrayOfAdsKeywordPatch5,
+		Type:                    typ,
+	}
+}
+
+func (u *AdsKeywordPatchMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsKeywordPatchMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsKeywordPatchMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsKeywordPatchMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsKeywordPatchMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsKeywordPatchMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsKeywordPatch5 []AdsKeywordPatch5 = []AdsKeywordPatch5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsKeywordPatch5, "", true, nil); err == nil {
+		u.ArrayOfAdsKeywordPatch5 = arrayOfAdsKeywordPatch5
+		u.Type = AdsKeywordPatchMappedTypeArrayOfAdsKeywordPatch5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsKeywordPatchMapped", string(data))
+}
+
+func (u AdsKeywordPatchMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsKeywordPatch5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsKeywordPatch5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsKeywordPatchMapped: all fields are null")
 }
 
 type AdsKeywordPatchMatchType string
@@ -177,8 +447,10 @@ type AdsKeywordPatch struct {
 	// Unset for campaign-level (negative) keywords (reference to AdsGroup)
 	GroupID *string `json:"group_id,omitempty"`
 	// Set when the keyword is an ads_keyword object; targeting entries leave the fields below unset
-	ID             *string                   `json:"id,omitempty"`
-	IsNegative     *bool                     `json:"is_negative,omitempty"`
+	ID         *string `json:"id,omitempty"`
+	IsNegative *bool   `json:"is_negative,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AdsKeywordPatchMapped    `json:"mapped,omitempty"`
 	MatchType      *AdsKeywordPatchMatchType `json:"match_type,omitempty"`
 	Metadata       []AdsMetadata             `json:"metadata,omitempty"`
 	OrganizationID *string                   `json:"organization_id,omitempty"`
@@ -263,6 +535,13 @@ func (a *AdsKeywordPatch) GetIsNegative() *bool {
 		return nil
 	}
 	return a.IsNegative
+}
+
+func (a *AdsKeywordPatch) GetMapped() *AdsKeywordPatchMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsKeywordPatch) GetMatchType() *AdsKeywordPatchMatchType {

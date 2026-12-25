@@ -42,13 +42,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("c729ffed-2be0-4405-a943-5832c1179fcb"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-26T20:33:32.542Z"),
+            ID: unifiedgosdk.Pointer("289aa226-5eab-4786-9c81-7e39962defa3"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-27T13:17:46.685Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-19T19:37:39.323Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-20T14:00:12.096Z"),
         },
         ConnectionID: "<id>",
     })
@@ -56,7 +56,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsVisitor != nil {
-        // handle response
+        switch res.AnalyticsVisitor.Mapped.Type {
+            case shared.AnalyticsVisitorMappedTypeMapOfAny:
+                // res.AnalyticsVisitor.Mapped.MapOfAny is populated
+            case shared.AnalyticsVisitorMappedTypeStr:
+                // res.AnalyticsVisitor.Mapped.Str is populated
+            case shared.AnalyticsVisitorMappedTypeNumber:
+                // res.AnalyticsVisitor.Mapped.Number is populated
+            case shared.AnalyticsVisitorMappedTypeBoolean:
+                // res.AnalyticsVisitor.Mapped.Boolean is populated
+            case shared.AnalyticsVisitorMappedTypeArrayOfAnalyticsVisitor5:
+                // res.AnalyticsVisitor.Mapped.ArrayOfAnalyticsVisitor5 is populated
+        }
+
     }
 }
 ```
@@ -94,6 +106,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -111,7 +124,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsVisitor != nil {
-        // handle response
+        switch res.AnalyticsVisitor.Mapped.Type {
+            case shared.AnalyticsVisitorMappedTypeMapOfAny:
+                // res.AnalyticsVisitor.Mapped.MapOfAny is populated
+            case shared.AnalyticsVisitorMappedTypeStr:
+                // res.AnalyticsVisitor.Mapped.Str is populated
+            case shared.AnalyticsVisitorMappedTypeNumber:
+                // res.AnalyticsVisitor.Mapped.Number is populated
+            case shared.AnalyticsVisitorMappedTypeBoolean:
+                // res.AnalyticsVisitor.Mapped.Boolean is populated
+            case shared.AnalyticsVisitorMappedTypeArrayOfAnalyticsVisitor5:
+                // res.AnalyticsVisitor.Mapped.ArrayOfAnalyticsVisitor5 is populated
+        }
+
     }
 }
 ```
@@ -219,13 +244,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("f8c56c41-5a67-4bab-a2c4-88c6d490f704"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-26T20:33:32.545Z"),
+            ID: unifiedgosdk.Pointer("eef7dccc-6dbb-4512-bc14-32db2df07826"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-27T13:17:46.691Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-19T19:37:39.326Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-20T14:00:12.103Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -234,7 +259,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsVisitor != nil {
-        // handle response
+        switch res.AnalyticsVisitor.Mapped.Type {
+            case shared.AnalyticsVisitorMappedTypeMapOfAny:
+                // res.AnalyticsVisitor.Mapped.MapOfAny is populated
+            case shared.AnalyticsVisitorMappedTypeStr:
+                // res.AnalyticsVisitor.Mapped.Str is populated
+            case shared.AnalyticsVisitorMappedTypeNumber:
+                // res.AnalyticsVisitor.Mapped.Number is populated
+            case shared.AnalyticsVisitorMappedTypeBoolean:
+                // res.AnalyticsVisitor.Mapped.Boolean is populated
+            case shared.AnalyticsVisitorMappedTypeArrayOfAnalyticsVisitor5:
+                // res.AnalyticsVisitor.Mapped.ArrayOfAnalyticsVisitor5 is populated
+        }
+
     }
 }
 ```
@@ -343,13 +380,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
             Email: unifiedgosdk.Pointer("madisen.jenkins@icloud.com"),
             FirstSeenAt: types.MustNewTimeFromString("2020-04-16T20:29:48.281Z"),
-            ID: unifiedgosdk.Pointer("f8c56c41-5a67-4bab-a2c4-88c6d490f704"),
-            LastSeenAt: types.MustNewTimeFromString("2025-02-26T20:33:32.545Z"),
+            ID: unifiedgosdk.Pointer("eef7dccc-6dbb-4512-bc14-32db2df07826"),
+            LastSeenAt: types.MustNewTimeFromString("2025-02-27T13:17:46.691Z"),
             Metadata: map[string]shared.PropertyAnalyticsVisitorMetadata{
                 "segment": shared.PropertyAnalyticsVisitorMetadata{},
             },
             TotalEvents: unifiedgosdk.Pointer[float64](2916.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-19T19:37:39.326Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-20T14:00:12.103Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -358,7 +395,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsVisitor != nil {
-        // handle response
+        switch res.AnalyticsVisitor.Mapped.Type {
+            case shared.AnalyticsVisitorMappedTypeMapOfAny:
+                // res.AnalyticsVisitor.Mapped.MapOfAny is populated
+            case shared.AnalyticsVisitorMappedTypeStr:
+                // res.AnalyticsVisitor.Mapped.Str is populated
+            case shared.AnalyticsVisitorMappedTypeNumber:
+                // res.AnalyticsVisitor.Mapped.Number is populated
+            case shared.AnalyticsVisitorMappedTypeBoolean:
+                // res.AnalyticsVisitor.Mapped.Boolean is populated
+            case shared.AnalyticsVisitorMappedTypeArrayOfAnalyticsVisitor5:
+                // res.AnalyticsVisitor.Mapped.ArrayOfAnalyticsVisitor5 is populated
+        }
+
     }
 }
 ```

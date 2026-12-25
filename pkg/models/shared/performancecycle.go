@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PerformanceCycle1 struct {
+}
+
+func (p PerformanceCycle1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PerformanceCycle1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-performancecycle1
+// #endregion class-body-performancecycle1
+
+type PerformanceCycle5Type string
+
+const (
+	PerformanceCycle5TypePerformanceCycle1 PerformanceCycle5Type = "PerformanceCycle_1"
+	PerformanceCycle5TypeStr               PerformanceCycle5Type = "str"
+	PerformanceCycle5TypeNumber            PerformanceCycle5Type = "number"
+	PerformanceCycle5TypeBoolean           PerformanceCycle5Type = "boolean"
+)
+
+type PerformanceCycle5 struct {
+	PerformanceCycle1 *PerformanceCycle1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type PerformanceCycle5Type
+}
+
+func CreatePerformanceCycle5PerformanceCycle1(performanceCycle1 PerformanceCycle1) PerformanceCycle5 {
+	typ := PerformanceCycle5TypePerformanceCycle1
+
+	return PerformanceCycle5{
+		PerformanceCycle1: &performanceCycle1,
+		Type:              typ,
+	}
+}
+
+func CreatePerformanceCycle5Str(str string) PerformanceCycle5 {
+	typ := PerformanceCycle5TypeStr
+
+	return PerformanceCycle5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceCycle5Number(number float64) PerformanceCycle5 {
+	typ := PerformanceCycle5TypeNumber
+
+	return PerformanceCycle5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceCycle5Boolean(boolean bool) PerformanceCycle5 {
+	typ := PerformanceCycle5TypeBoolean
+
+	return PerformanceCycle5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PerformanceCycle5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceCycle5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var performanceCycle1 PerformanceCycle1 = PerformanceCycle1{}
+	if err := utils.UnmarshalJSON(data, &performanceCycle1, "", true, nil); err == nil {
+		u.PerformanceCycle1 = &performanceCycle1
+		u.Type = PerformanceCycle5TypePerformanceCycle1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceCycle5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceCycle5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceCycle5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceCycle5", string(data))
+}
+
+func (u PerformanceCycle5) MarshalJSON() ([]byte, error) {
+	if u.PerformanceCycle1 != nil {
+		return utils.MarshalJSON(u.PerformanceCycle1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceCycle5: all fields are null")
+}
+
+type PerformanceCycleMappedType string
+
+const (
+	PerformanceCycleMappedTypeMapOfAny                 PerformanceCycleMappedType = "mapOfAny"
+	PerformanceCycleMappedTypeStr                      PerformanceCycleMappedType = "str"
+	PerformanceCycleMappedTypeNumber                   PerformanceCycleMappedType = "number"
+	PerformanceCycleMappedTypeBoolean                  PerformanceCycleMappedType = "boolean"
+	PerformanceCycleMappedTypeArrayOfPerformanceCycle5 PerformanceCycleMappedType = "arrayOfPerformanceCycle5"
+)
+
+// PerformanceCycleMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PerformanceCycleMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfPerformanceCycle5 []PerformanceCycle5 `queryParam:"inline" union:"member"`
+
+	Type PerformanceCycleMappedType
+}
+
+func CreatePerformanceCycleMappedMapOfAny(mapOfAny map[string]any) PerformanceCycleMapped {
+	typ := PerformanceCycleMappedTypeMapOfAny
+
+	return PerformanceCycleMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePerformanceCycleMappedStr(str string) PerformanceCycleMapped {
+	typ := PerformanceCycleMappedTypeStr
+
+	return PerformanceCycleMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceCycleMappedNumber(number float64) PerformanceCycleMapped {
+	typ := PerformanceCycleMappedTypeNumber
+
+	return PerformanceCycleMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceCycleMappedBoolean(boolean bool) PerformanceCycleMapped {
+	typ := PerformanceCycleMappedTypeBoolean
+
+	return PerformanceCycleMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePerformanceCycleMappedArrayOfPerformanceCycle5(arrayOfPerformanceCycle5 []PerformanceCycle5) PerformanceCycleMapped {
+	typ := PerformanceCycleMappedTypeArrayOfPerformanceCycle5
+
+	return PerformanceCycleMapped{
+		ArrayOfPerformanceCycle5: arrayOfPerformanceCycle5,
+		Type:                     typ,
+	}
+}
+
+func (u *PerformanceCycleMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceCycleMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PerformanceCycleMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceCycleMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceCycleMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceCycleMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPerformanceCycle5 []PerformanceCycle5 = []PerformanceCycle5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPerformanceCycle5, "", true, nil); err == nil {
+		u.ArrayOfPerformanceCycle5 = arrayOfPerformanceCycle5
+		u.Type = PerformanceCycleMappedTypeArrayOfPerformanceCycle5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceCycleMapped", string(data))
+}
+
+func (u PerformanceCycleMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPerformanceCycle5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPerformanceCycle5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceCycleMapped: all fields are null")
+}
 
 type PerformanceCycleStatus string
 
@@ -83,11 +353,13 @@ type PerformanceCycle struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	DueAt *time.Time `json:"due_at,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt    *time.Time            `json:"end_at,omitempty"`
-	ID       *string               `json:"id,omitempty"`
-	Metadata []PerformanceMetadata `json:"metadata,omitempty"`
-	Name     *string               `json:"name,omitempty"`
-	Raw      map[string]any        `json:"raw,omitempty"`
+	EndAt *time.Time `json:"end_at,omitempty"`
+	ID    *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PerformanceCycleMapped `json:"mapped,omitempty"`
+	Metadata []PerformanceMetadata   `json:"metadata,omitempty"`
+	Name     *string                 `json:"name,omitempty"`
+	Raw      map[string]any          `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt *time.Time              `json:"start_at,omitempty"`
 	Status  *PerformanceCycleStatus `json:"status,omitempty"`
@@ -141,6 +413,13 @@ func (p *PerformanceCycle) GetID() *string {
 		return nil
 	}
 	return p.ID
+}
+
+func (p *PerformanceCycle) GetMapped() *PerformanceCycleMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PerformanceCycle) GetMetadata() []PerformanceMetadata {

@@ -24,4 +24,5 @@ value := operations.CreateTicketingNoteQueryParamFieldsID
 | `CreateTicketingNoteQueryParamFieldsUserID`      | user_id                                          |
 | `CreateTicketingNoteQueryParamFieldsMetadata`    | metadata                                         |
 | `CreateTicketingNoteQueryParamFieldsRaw`         | raw                                              |
+| `CreateTicketingNoteQueryParamFieldsMapped`      | mapped                                           |
 | `CreateTicketingNoteQueryParamFieldsIsPrivate`   | is_private                                       |

@@ -59,3 +59,4 @@ value := operations.GetClubsActivityQueryParamFieldsID
 | `GetClubsActivityQueryParamFieldsPrCount`              | pr_count                                               |
 | `GetClubsActivityQueryParamFieldsMetadata`             | metadata                                               |
 | `GetClubsActivityQueryParamFieldsRaw`                  | raw                                                    |
+| `GetClubsActivityQueryParamFieldsMapped`               | mapped                                                 |

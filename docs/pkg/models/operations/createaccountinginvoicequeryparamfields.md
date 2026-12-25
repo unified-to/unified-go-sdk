@@ -60,3 +60,4 @@ value := operations.CreateAccountingInvoiceQueryParamFieldsID
 | `CreateAccountingInvoiceQueryParamFieldsServiceStartAt`          | service_start_at                                                 |
 | `CreateAccountingInvoiceQueryParamFieldsServiceEndAt`            | service_end_at                                                   |
 | `CreateAccountingInvoiceQueryParamFieldsRaw`                     | raw                                                              |
+| `CreateAccountingInvoiceQueryParamFieldsMapped`                  | mapped                                                           |

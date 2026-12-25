@@ -33,3 +33,4 @@ value := operations.PatchPropertyChargeQueryParamFieldsID
 | `PatchPropertyChargeQueryParamFieldsIsRecurring`   | is_recurring                                       |
 | `PatchPropertyChargeQueryParamFieldsMetadata`      | metadata                                           |
 | `PatchPropertyChargeQueryParamFieldsRaw`           | raw                                                |
+| `PatchPropertyChargeQueryParamFieldsMapped`        | mapped                                             |

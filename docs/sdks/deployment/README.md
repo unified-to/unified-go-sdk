@@ -44,13 +44,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-15T20:58:38.973Z"),
-            ID: unifiedgosdk.Pointer("e4ac595d-975a-4a9e-b0ac-d319ac2ef69f"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-16T13:58:02.276Z"),
+            ID: unifiedgosdk.Pointer("b9dc37d5-1348-4863-acae-b72ee9b30d46"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-21T21:31:44.275Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-22T12:28:59.376Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-24T07:58:43.483Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-25T03:36:22.947Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -59,7 +59,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```
@@ -97,6 +109,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -114,7 +127,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```
@@ -224,13 +249,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-15T20:58:38.976Z"),
-            ID: unifiedgosdk.Pointer("0464380f-070b-4926-adb1-0f8f2cd7d108"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-16T13:58:02.280Z"),
+            ID: unifiedgosdk.Pointer("4b337f97-e6c2-477c-987c-6998b91467e8"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-21T21:31:44.278Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-22T12:28:59.379Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-24T07:58:43.486Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-25T03:36:22.952Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -240,7 +265,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```
@@ -351,13 +388,13 @@ func main() {
             CommitMessage: unifiedgosdk.Pointer("transmit auxiliary microchip"),
             CreatedAt: types.MustNewTimeFromString("2022-06-07T03:52:04.613Z"),
             Environment: shared.EnvironmentPreview.ToPointer(),
-            FinishedAt: types.MustNewTimeFromString("2025-10-15T20:58:38.976Z"),
-            ID: unifiedgosdk.Pointer("0464380f-070b-4926-adb1-0f8f2cd7d108"),
+            FinishedAt: types.MustNewTimeFromString("2025-10-16T13:58:02.280Z"),
+            ID: unifiedgosdk.Pointer("4b337f97-e6c2-477c-987c-6998b91467e8"),
             Metadata: []shared.ComputeMetadata{},
-            StartedAt: types.MustNewTimeFromString("2025-05-21T21:31:44.278Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-22T12:28:59.379Z"),
             Status: shared.ComputeDeploymentStatusLive.ToPointer(),
             Trigger: shared.TriggerAPI.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-24T07:58:43.486Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-25T03:36:22.952Z"),
             URL: unifiedgosdk.Pointer("https://dismal-creature.info"),
         },
         ConnectionID: "<id>",
@@ -367,7 +404,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeDeployment != nil {
-        // handle response
+        switch res.ComputeDeployment.Mapped.Type {
+            case shared.ComputeDeploymentMappedTypeMapOfAny:
+                // res.ComputeDeployment.Mapped.MapOfAny is populated
+            case shared.ComputeDeploymentMappedTypeStr:
+                // res.ComputeDeployment.Mapped.Str is populated
+            case shared.ComputeDeploymentMappedTypeNumber:
+                // res.ComputeDeployment.Mapped.Number is populated
+            case shared.ComputeDeploymentMappedTypeBoolean:
+                // res.ComputeDeployment.Mapped.Boolean is populated
+            case shared.ComputeDeploymentMappedTypeArrayOfComputeDeployment5:
+                // res.ComputeDeployment.Mapped.ArrayOfComputeDeployment5 is populated
+        }
+
     }
 }
 ```

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -37,6 +39,274 @@ func (e *AdsInsertionorderBudgetUnit) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AdsInsertionorder1 struct {
+}
+
+func (a AdsInsertionorder1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsInsertionorder1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adsinsertionorder1
+// #endregion class-body-adsinsertionorder1
+
+type AdsInsertionorder5Type string
+
+const (
+	AdsInsertionorder5TypeAdsInsertionorder1 AdsInsertionorder5Type = "AdsInsertionorder_1"
+	AdsInsertionorder5TypeStr                AdsInsertionorder5Type = "str"
+	AdsInsertionorder5TypeNumber             AdsInsertionorder5Type = "number"
+	AdsInsertionorder5TypeBoolean            AdsInsertionorder5Type = "boolean"
+)
+
+type AdsInsertionorder5 struct {
+	AdsInsertionorder1 *AdsInsertionorder1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type AdsInsertionorder5Type
+}
+
+func CreateAdsInsertionorder5AdsInsertionorder1(adsInsertionorder1 AdsInsertionorder1) AdsInsertionorder5 {
+	typ := AdsInsertionorder5TypeAdsInsertionorder1
+
+	return AdsInsertionorder5{
+		AdsInsertionorder1: &adsInsertionorder1,
+		Type:               typ,
+	}
+}
+
+func CreateAdsInsertionorder5Str(str string) AdsInsertionorder5 {
+	typ := AdsInsertionorder5TypeStr
+
+	return AdsInsertionorder5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsInsertionorder5Number(number float64) AdsInsertionorder5 {
+	typ := AdsInsertionorder5TypeNumber
+
+	return AdsInsertionorder5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsInsertionorder5Boolean(boolean bool) AdsInsertionorder5 {
+	typ := AdsInsertionorder5TypeBoolean
+
+	return AdsInsertionorder5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsInsertionorder5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsInsertionorder5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsInsertionorder1 AdsInsertionorder1 = AdsInsertionorder1{}
+	if err := utils.UnmarshalJSON(data, &adsInsertionorder1, "", true, nil); err == nil {
+		u.AdsInsertionorder1 = &adsInsertionorder1
+		u.Type = AdsInsertionorder5TypeAdsInsertionorder1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsInsertionorder5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsInsertionorder5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsInsertionorder5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsInsertionorder5", string(data))
+}
+
+func (u AdsInsertionorder5) MarshalJSON() ([]byte, error) {
+	if u.AdsInsertionorder1 != nil {
+		return utils.MarshalJSON(u.AdsInsertionorder1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsInsertionorder5: all fields are null")
+}
+
+type AdsInsertionorderMappedType string
+
+const (
+	AdsInsertionorderMappedTypeMapOfAny                  AdsInsertionorderMappedType = "mapOfAny"
+	AdsInsertionorderMappedTypeStr                       AdsInsertionorderMappedType = "str"
+	AdsInsertionorderMappedTypeNumber                    AdsInsertionorderMappedType = "number"
+	AdsInsertionorderMappedTypeBoolean                   AdsInsertionorderMappedType = "boolean"
+	AdsInsertionorderMappedTypeArrayOfAdsInsertionorder5 AdsInsertionorderMappedType = "arrayOfAdsInsertionorder5"
+)
+
+// AdsInsertionorderMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsInsertionorderMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfAdsInsertionorder5 []AdsInsertionorder5 `queryParam:"inline" union:"member"`
+
+	Type AdsInsertionorderMappedType
+}
+
+func CreateAdsInsertionorderMappedMapOfAny(mapOfAny map[string]any) AdsInsertionorderMapped {
+	typ := AdsInsertionorderMappedTypeMapOfAny
+
+	return AdsInsertionorderMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsInsertionorderMappedStr(str string) AdsInsertionorderMapped {
+	typ := AdsInsertionorderMappedTypeStr
+
+	return AdsInsertionorderMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsInsertionorderMappedNumber(number float64) AdsInsertionorderMapped {
+	typ := AdsInsertionorderMappedTypeNumber
+
+	return AdsInsertionorderMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsInsertionorderMappedBoolean(boolean bool) AdsInsertionorderMapped {
+	typ := AdsInsertionorderMappedTypeBoolean
+
+	return AdsInsertionorderMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsInsertionorderMappedArrayOfAdsInsertionorder5(arrayOfAdsInsertionorder5 []AdsInsertionorder5) AdsInsertionorderMapped {
+	typ := AdsInsertionorderMappedTypeArrayOfAdsInsertionorder5
+
+	return AdsInsertionorderMapped{
+		ArrayOfAdsInsertionorder5: arrayOfAdsInsertionorder5,
+		Type:                      typ,
+	}
+}
+
+func (u *AdsInsertionorderMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsInsertionorderMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsInsertionorderMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsInsertionorderMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsInsertionorderMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsInsertionorderMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsInsertionorder5 []AdsInsertionorder5 = []AdsInsertionorder5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsInsertionorder5, "", true, nil); err == nil {
+		u.ArrayOfAdsInsertionorder5 = arrayOfAdsInsertionorder5
+		u.Type = AdsInsertionorderMappedTypeArrayOfAdsInsertionorder5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsInsertionorderMapped", string(data))
+}
+
+func (u AdsInsertionorderMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsInsertionorder5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsInsertionorder5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsInsertionorderMapped: all fields are null")
 }
 
 type AdsInsertionorderStatus string
@@ -88,15 +358,17 @@ type AdsInsertionorder struct {
 	BudgetUnit     *AdsInsertionorderBudgetUnit          `json:"budget_unit,omitempty"`
 	CampaignID     *string                               `json:"campaign_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt      *time.Time                             `json:"created_at,omitempty"`
-	FrequencyCap   *PropertyAdsInsertionorderFrequencyCap `json:"frequency_cap,omitempty"`
-	ID             *string                                `json:"id,omitempty"`
-	Kpi            *PropertyAdsInsertionorderKpi          `json:"kpi,omitempty"`
-	Metadata       []AdsMetadata                          `json:"metadata,omitempty"`
-	Name           *string                                `json:"name,omitempty"`
-	OrganizationID *string                                `json:"organization_id,omitempty"`
-	Pacing         *PropertyAdsInsertionorderPacing       `json:"pacing,omitempty"`
-	Raw            map[string]any                         `json:"raw,omitempty"`
+	CreatedAt    *time.Time                             `json:"created_at,omitempty"`
+	FrequencyCap *PropertyAdsInsertionorderFrequencyCap `json:"frequency_cap,omitempty"`
+	ID           *string                                `json:"id,omitempty"`
+	Kpi          *PropertyAdsInsertionorderKpi          `json:"kpi,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AdsInsertionorderMapped         `json:"mapped,omitempty"`
+	Metadata       []AdsMetadata                    `json:"metadata,omitempty"`
+	Name           *string                          `json:"name,omitempty"`
+	OrganizationID *string                          `json:"organization_id,omitempty"`
+	Pacing         *PropertyAdsInsertionorderPacing `json:"pacing,omitempty"`
+	Raw            map[string]any                   `json:"raw,omitempty"`
 	// client's reference ID for the insertion order
 	Reference *string                  `json:"reference,omitempty"`
 	Status    *AdsInsertionorderStatus `json:"status,omitempty"`
@@ -169,6 +441,13 @@ func (a *AdsInsertionorder) GetKpi() *PropertyAdsInsertionorderKpi {
 		return nil
 	}
 	return a.Kpi
+}
+
+func (a *AdsInsertionorder) GetMapped() *AdsInsertionorderMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsInsertionorder) GetMetadata() []AdsMetadata {

@@ -22,6 +22,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -39,7 +40,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTrialbalance != nil {
-        // handle response
+        switch res.AccountingTrialbalance.Mapped.Type {
+            case shared.AccountingTrialbalanceMappedTypeMapOfAny:
+                // res.AccountingTrialbalance.Mapped.MapOfAny is populated
+            case shared.AccountingTrialbalanceMappedTypeStr:
+                // res.AccountingTrialbalance.Mapped.Str is populated
+            case shared.AccountingTrialbalanceMappedTypeNumber:
+                // res.AccountingTrialbalance.Mapped.Number is populated
+            case shared.AccountingTrialbalanceMappedTypeBoolean:
+                // res.AccountingTrialbalance.Mapped.Boolean is populated
+            case shared.AccountingTrialbalanceMappedTypeArrayOfAccountingTrialbalance5:
+                // res.AccountingTrialbalance.Mapped.ArrayOfAccountingTrialbalance5 is populated
+        }
+
     }
 }
 ```

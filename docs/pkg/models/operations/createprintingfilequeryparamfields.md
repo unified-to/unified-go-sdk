@@ -29,3 +29,4 @@ value := operations.CreatePrintingFileQueryParamFieldsID
 | `CreatePrintingFileQueryParamFieldsStatus`     | status                                         |
 | `CreatePrintingFileQueryParamFieldsMetadata`   | metadata                                       |
 | `CreatePrintingFileQueryParamFieldsRaw`        | raw                                            |
+| `CreatePrintingFileQueryParamFieldsMapped`     | mapped                                         |

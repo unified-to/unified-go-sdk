@@ -30,3 +30,4 @@ value := operations.UpdateShippingLabelQueryParamFieldsID
 | `UpdateShippingLabelQueryParamFieldsServiceCode`       | service_code                                           |
 | `UpdateShippingLabelQueryParamFieldsMetadata`          | metadata                                               |
 | `UpdateShippingLabelQueryParamFieldsRaw`               | raw                                                    |
+| `UpdateShippingLabelQueryParamFieldsMapped`            | mapped                                                 |

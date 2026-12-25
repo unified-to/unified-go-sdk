@@ -31,6 +31,7 @@ const (
 	ListPropertyBuildingsQueryParamFieldsWebURL      ListPropertyBuildingsQueryParamFields = "web_url"
 	ListPropertyBuildingsQueryParamFieldsMetadata    ListPropertyBuildingsQueryParamFields = "metadata"
 	ListPropertyBuildingsQueryParamFieldsRaw         ListPropertyBuildingsQueryParamFields = "raw"
+	ListPropertyBuildingsQueryParamFieldsMapped      ListPropertyBuildingsQueryParamFields = "mapped"
 )
 
 func (e ListPropertyBuildingsQueryParamFields) ToPointer() *ListPropertyBuildingsQueryParamFields {
@@ -59,6 +60,7 @@ func ListPropertyBuildingsQueryParamFieldsValues() []ListPropertyBuildingsQueryP
 		ListPropertyBuildingsQueryParamFieldsWebURL,
 		ListPropertyBuildingsQueryParamFieldsMetadata,
 		ListPropertyBuildingsQueryParamFieldsRaw,
+		ListPropertyBuildingsQueryParamFieldsMapped,
 	}
 }
 func (e *ListPropertyBuildingsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *ListPropertyBuildingsQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListPropertyBuildingsQueryParamFields(v)
 		return nil
 	default:

@@ -29,6 +29,7 @@ const (
 	PatchHrisLocationQueryParamFieldsCompanyID          PatchHrisLocationQueryParamFields = "company_id"
 	PatchHrisLocationQueryParamFieldsMetadata           PatchHrisLocationQueryParamFields = "metadata"
 	PatchHrisLocationQueryParamFieldsRaw                PatchHrisLocationQueryParamFields = "raw"
+	PatchHrisLocationQueryParamFieldsMapped             PatchHrisLocationQueryParamFields = "mapped"
 )
 
 func (e PatchHrisLocationQueryParamFields) ToPointer() *PatchHrisLocationQueryParamFields {
@@ -55,6 +56,7 @@ func PatchHrisLocationQueryParamFieldsValues() []PatchHrisLocationQueryParamFiel
 		PatchHrisLocationQueryParamFieldsCompanyID,
 		PatchHrisLocationQueryParamFieldsMetadata,
 		PatchHrisLocationQueryParamFieldsRaw,
+		PatchHrisLocationQueryParamFieldsMapped,
 	}
 }
 func (e *PatchHrisLocationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *PatchHrisLocationQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchHrisLocationQueryParamFields(v)
 		return nil
 	default:

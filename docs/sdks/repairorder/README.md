@@ -39,23 +39,23 @@ func main() {
     res, err := s.Repairorder.CreateDmsRepairorder(ctx, operations.CreateDmsRepairorderRequest{
         DmsRepairorder: shared.DmsRepairorder{
             BalanceAmount: unifiedgosdk.Pointer[float64](3193.86),
-            CompletedAt: types.MustNewTimeFromString("2026-12-10T13:44:47.988Z"),
+            CompletedAt: types.MustNewTimeFromString("2026-12-11T12:32:45.745Z"),
             CreatedAt: types.MustNewTimeFromString("2022-10-25T15:50:48.007Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             EstimateAmount: unifiedgosdk.Pointer[float64](3264.0),
-            ID: unifiedgosdk.Pointer("232a1e3b-fb39-418c-964b-9bce88d5374f"),
+            ID: unifiedgosdk.Pointer("c4866583-8309-4a61-bb85-5943d90f0538"),
             Jobs: []shared.DmsRepairorderJob{
                 shared.DmsRepairorderJob{
                     ActualHours: unifiedgosdk.Pointer[float64](3.6),
                     Cause: unifiedgosdk.Pointer("Scheduled maintenance"),
                     Complaint: unifiedgosdk.Pointer("Due for service"),
                     Correction: unifiedgosdk.Pointer("Aufero cumque vicinus aptus assumenda quis aptus."),
-                    ID: unifiedgosdk.Pointer("2fd7eb9d-815a-44ce-a0c1-6960b347f306"),
+                    ID: unifiedgosdk.Pointer("9621d3fd-4c83-4757-aeed-8fd23ca814a2"),
                     LaborAmount: unifiedgosdk.Pointer[float64](681.6),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("7b2250a4-63c5-4ac6-9af9-dd2ab88a96b5"),
+                            ID: unifiedgosdk.Pointer("0153391c-102a-4353-99be-748b27793447"),
                             PayType: shared.DmsRepairorderLaborPayTypeWarranty.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](213.0),
                             SoldHours: unifiedgosdk.Pointer[float64](3.2),
@@ -78,11 +78,11 @@ func main() {
                     Cause: unifiedgosdk.Pointer("Worn brake pads"),
                     Complaint: unifiedgosdk.Pointer("Vibration at highway speed"),
                     Correction: unifiedgosdk.Pointer("Somnus avaritia utroque vulnero ullam ancilla."),
-                    ID: unifiedgosdk.Pointer("a032886c-623f-4c81-aee4-ae1502c756c3"),
+                    ID: unifiedgosdk.Pointer("08c226ef-0503-4112-9b39-4234fb646f4b"),
                     LaborAmount: unifiedgosdk.Pointer[float64](446.4),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("87a71144-414e-4b2d-8398-c27dae06c56b"),
+                            ID: unifiedgosdk.Pointer("793f4d3c-13b0-49ce-8a78-c6dfaa5c8f58"),
                             PayType: shared.DmsRepairorderLaborPayTypeWarranty.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](144.0),
                             SoldHours: unifiedgosdk.Pointer[float64](3.1),
@@ -94,7 +94,7 @@ func main() {
                     Number: unifiedgosdk.Pointer("B"),
                     Parts: []shared.DmsPartline{
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("ae2aa5d4-f7e3-4aa6-beb1-3719955564b5"),
+                            ID: unifiedgosdk.Pointer("a3903981-ac9a-4132-89f5-2d9966298fe8"),
                             PayType: shared.DmsPartlinePayTypeWarranty.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](4.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](4.0),
@@ -102,7 +102,7 @@ func main() {
                             UnitPriceAmount: unifiedgosdk.Pointer[float64](222.61),
                         },
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("fa884f05-d5aa-4fd7-8401-b0480e7f1f82"),
+                            ID: unifiedgosdk.Pointer("de19885c-b92d-490c-9768-3fd19c902d89"),
                             PayType: shared.DmsPartlinePayTypeWarranty.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](2.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -122,11 +122,11 @@ func main() {
                     Cause: unifiedgosdk.Pointer("Scheduled maintenance"),
                     Complaint: unifiedgosdk.Pointer("Noise when braking"),
                     Correction: unifiedgosdk.Pointer("Degero theca natus."),
-                    ID: unifiedgosdk.Pointer("6af32b66-1a0c-4e60-8a23-f234a258410e"),
+                    ID: unifiedgosdk.Pointer("0ccacdca-86cc-470b-9739-4fd1633af468"),
                     LaborAmount: unifiedgosdk.Pointer[float64](232.4),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("5b59c3be-8665-460d-bc82-064b2ad8e668"),
+                            ID: unifiedgosdk.Pointer("89c0a42c-cdd6-435d-82b2-689b4e4a7825"),
                             PayType: shared.DmsRepairorderLaborPayTypeCustomer.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](166.0),
                             SoldHours: unifiedgosdk.Pointer[float64](1.4),
@@ -138,7 +138,7 @@ func main() {
                     Number: unifiedgosdk.Pointer("C"),
                     Parts: []shared.DmsPartline{
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("d6b458ca-c5a2-4f68-ad3c-e64358c528d5"),
+                            ID: unifiedgosdk.Pointer("c6e90b48-6f12-4a6b-8dc8-15bc4519c492"),
                             PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](1.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](1.0),
@@ -146,7 +146,7 @@ func main() {
                             UnitPriceAmount: unifiedgosdk.Pointer[float64](216.02),
                         },
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("2695e4ee-abb5-4046-8977-2eb56b4607e6"),
+                            ID: unifiedgosdk.Pointer("da621970-8d73-4ad7-a70a-bb31b03c9d54"),
                             PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](2.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -169,10 +169,10 @@ func main() {
             OdometerIn: unifiedgosdk.Pointer[float64](7776.0),
             OdometerOut: unifiedgosdk.Pointer[float64](7776.0),
             OdometerUnit: shared.DmsRepairorderOdometerUnitMiles.ToPointer(),
-            OpenedAt: types.MustNewTimeFromString("2025-02-23T11:57:27.296Z"),
+            OpenedAt: types.MustNewTimeFromString("2025-02-24T00:50:44.780Z"),
             PartsAmount: unifiedgosdk.Pointer[float64](1680.8000000000002),
             PayType: shared.DmsRepairorderPayTypeWarranty.ToPointer(),
-            PromisedAt: types.MustNewTimeFromString("2025-02-24T19:57:27.296Z"),
+            PromisedAt: types.MustNewTimeFromString("2025-02-25T08:50:44.780Z"),
             PurchaseOrderNumber: unifiedgosdk.Pointer("182743"),
             Status: shared.DmsRepairorderStatusCompleted.ToPointer(),
             SubletAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -199,7 +199,7 @@ func main() {
                 },
             },
             TransportType: shared.DmsRepairorderTransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-19T02:54:03.777Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-19T20:18:26.490Z"),
         },
         ConnectionID: "<id>",
     })
@@ -207,7 +207,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsRepairorder != nil {
-        // handle response
+        switch res.DmsRepairorder.Mapped.Type {
+            case shared.DmsRepairorderMappedTypeMapOfAny:
+                // res.DmsRepairorder.Mapped.MapOfAny is populated
+            case shared.DmsRepairorderMappedTypeStr:
+                // res.DmsRepairorder.Mapped.Str is populated
+            case shared.DmsRepairorderMappedTypeNumber:
+                // res.DmsRepairorder.Mapped.Number is populated
+            case shared.DmsRepairorderMappedTypeBoolean:
+                // res.DmsRepairorder.Mapped.Boolean is populated
+            case shared.DmsRepairorderMappedTypeArrayOfDmsRepairorder5:
+                // res.DmsRepairorder.Mapped.ArrayOfDmsRepairorder5 is populated
+        }
+
     }
 }
 ```
@@ -245,6 +257,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -262,7 +275,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsRepairorder != nil {
-        // handle response
+        switch res.DmsRepairorder.Mapped.Type {
+            case shared.DmsRepairorderMappedTypeMapOfAny:
+                // res.DmsRepairorder.Mapped.MapOfAny is populated
+            case shared.DmsRepairorderMappedTypeStr:
+                // res.DmsRepairorder.Mapped.Str is populated
+            case shared.DmsRepairorderMappedTypeNumber:
+                // res.DmsRepairorder.Mapped.Number is populated
+            case shared.DmsRepairorderMappedTypeBoolean:
+                // res.DmsRepairorder.Mapped.Boolean is populated
+            case shared.DmsRepairorderMappedTypeArrayOfDmsRepairorder5:
+                // res.DmsRepairorder.Mapped.ArrayOfDmsRepairorder5 is populated
+        }
+
     }
 }
 ```
@@ -368,23 +393,23 @@ func main() {
     res, err := s.Repairorder.PatchDmsRepairorder(ctx, operations.PatchDmsRepairorderRequest{
         DmsRepairorder: shared.DmsRepairorder{
             BalanceAmount: unifiedgosdk.Pointer[float64](3193.86),
-            CompletedAt: types.MustNewTimeFromString("2026-12-10T13:44:48.004Z"),
+            CompletedAt: types.MustNewTimeFromString("2026-12-11T12:32:45.766Z"),
             CreatedAt: types.MustNewTimeFromString("2022-10-25T15:50:48.007Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             EstimateAmount: unifiedgosdk.Pointer[float64](3264.0),
-            ID: unifiedgosdk.Pointer("4857ae69-917b-4bf3-b71e-4833063d0c68"),
+            ID: unifiedgosdk.Pointer("f77ebfa9-0c73-4cad-9582-d036820261d3"),
             Jobs: []shared.DmsRepairorderJob{
                 shared.DmsRepairorderJob{
                     ActualHours: unifiedgosdk.Pointer[float64](3.6),
                     Cause: unifiedgosdk.Pointer("Scheduled maintenance"),
                     Complaint: unifiedgosdk.Pointer("Due for service"),
                     Correction: unifiedgosdk.Pointer("Aufero cumque vicinus aptus assumenda quis aptus."),
-                    ID: unifiedgosdk.Pointer("24fb7261-54e5-470d-953c-16ed8c65f84d"),
+                    ID: unifiedgosdk.Pointer("7852f025-ff97-410f-ac99-dae199b8d8a4"),
                     LaborAmount: unifiedgosdk.Pointer[float64](681.6),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("4cd5bba8-da9f-4f70-a91a-845f207825ad"),
+                            ID: unifiedgosdk.Pointer("190ce8ac-779d-46b4-ae19-26e6e6744123"),
                             PayType: shared.DmsRepairorderLaborPayTypeWarranty.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](213.0),
                             SoldHours: unifiedgosdk.Pointer[float64](3.2),
@@ -407,11 +432,11 @@ func main() {
                     Cause: unifiedgosdk.Pointer("Worn brake pads"),
                     Complaint: unifiedgosdk.Pointer("Vibration at highway speed"),
                     Correction: unifiedgosdk.Pointer("Somnus avaritia utroque vulnero ullam ancilla."),
-                    ID: unifiedgosdk.Pointer("bde010aa-f5c2-4f5c-8901-c75edb29f259"),
+                    ID: unifiedgosdk.Pointer("83cb4504-146f-43b4-b7f2-24464005a98f"),
                     LaborAmount: unifiedgosdk.Pointer[float64](446.4),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("7a0d48ba-559b-40d3-b810-3fb413d373b9"),
+                            ID: unifiedgosdk.Pointer("e29dcfb8-1aea-40d0-8f5b-92b106a2981c"),
                             PayType: shared.DmsRepairorderLaborPayTypeWarranty.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](144.0),
                             SoldHours: unifiedgosdk.Pointer[float64](3.1),
@@ -423,7 +448,7 @@ func main() {
                     Number: unifiedgosdk.Pointer("B"),
                     Parts: []shared.DmsPartline{
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("297f6e45-d9dd-405b-a2ed-47ef7fd4aecd"),
+                            ID: unifiedgosdk.Pointer("fe94c150-5d5e-4738-8439-214670f7cda0"),
                             PayType: shared.DmsPartlinePayTypeWarranty.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](4.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](4.0),
@@ -431,7 +456,7 @@ func main() {
                             UnitPriceAmount: unifiedgosdk.Pointer[float64](222.61),
                         },
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("cccaa164-758a-40eb-8a82-003f58db6db7"),
+                            ID: unifiedgosdk.Pointer("64cb124b-d4d8-4dc0-93e5-a7b999dc2fb4"),
                             PayType: shared.DmsPartlinePayTypeWarranty.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](2.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -451,11 +476,11 @@ func main() {
                     Cause: unifiedgosdk.Pointer("Scheduled maintenance"),
                     Complaint: unifiedgosdk.Pointer("Noise when braking"),
                     Correction: unifiedgosdk.Pointer("Degero theca natus."),
-                    ID: unifiedgosdk.Pointer("520a19b1-64b8-4664-8d32-88aee891cf68"),
+                    ID: unifiedgosdk.Pointer("2bab3ccd-ae5e-4605-b133-4f10ce373118"),
                     LaborAmount: unifiedgosdk.Pointer[float64](232.4),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("485f811a-e0f4-4873-9c95-e6f3e28bc004"),
+                            ID: unifiedgosdk.Pointer("0a8b90ae-5dac-4a88-90c4-1d6a3bfa8ffa"),
                             PayType: shared.DmsRepairorderLaborPayTypeCustomer.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](166.0),
                             SoldHours: unifiedgosdk.Pointer[float64](1.4),
@@ -467,7 +492,7 @@ func main() {
                     Number: unifiedgosdk.Pointer("C"),
                     Parts: []shared.DmsPartline{
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("2866dd8c-ac97-49a5-aa06-fa6cb966646d"),
+                            ID: unifiedgosdk.Pointer("02cccf03-6ef5-4600-84b7-3a5713c69b89"),
                             PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](1.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](1.0),
@@ -475,7 +500,7 @@ func main() {
                             UnitPriceAmount: unifiedgosdk.Pointer[float64](216.02),
                         },
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("fc1f0bfa-5d87-4a0e-bf08-1820fa60a460"),
+                            ID: unifiedgosdk.Pointer("884def8f-6ac8-4cfd-b4bc-3a5736450ac7"),
                             PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](2.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -498,10 +523,10 @@ func main() {
             OdometerIn: unifiedgosdk.Pointer[float64](7776.0),
             OdometerOut: unifiedgosdk.Pointer[float64](7776.0),
             OdometerUnit: shared.DmsRepairorderOdometerUnitMiles.ToPointer(),
-            OpenedAt: types.MustNewTimeFromString("2025-02-23T11:57:27.305Z"),
+            OpenedAt: types.MustNewTimeFromString("2025-02-24T00:50:44.791Z"),
             PartsAmount: unifiedgosdk.Pointer[float64](1680.8000000000002),
             PayType: shared.DmsRepairorderPayTypeWarranty.ToPointer(),
-            PromisedAt: types.MustNewTimeFromString("2025-02-24T19:57:27.305Z"),
+            PromisedAt: types.MustNewTimeFromString("2025-02-25T08:50:44.791Z"),
             PurchaseOrderNumber: unifiedgosdk.Pointer("182743"),
             Status: shared.DmsRepairorderStatusCompleted.ToPointer(),
             SubletAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -528,7 +553,7 @@ func main() {
                 },
             },
             TransportType: shared.DmsRepairorderTransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-19T02:54:03.789Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-19T20:18:26.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -537,7 +562,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsRepairorder != nil {
-        // handle response
+        switch res.DmsRepairorder.Mapped.Type {
+            case shared.DmsRepairorderMappedTypeMapOfAny:
+                // res.DmsRepairorder.Mapped.MapOfAny is populated
+            case shared.DmsRepairorderMappedTypeStr:
+                // res.DmsRepairorder.Mapped.Str is populated
+            case shared.DmsRepairorderMappedTypeNumber:
+                // res.DmsRepairorder.Mapped.Number is populated
+            case shared.DmsRepairorderMappedTypeBoolean:
+                // res.DmsRepairorder.Mapped.Boolean is populated
+            case shared.DmsRepairorderMappedTypeArrayOfDmsRepairorder5:
+                // res.DmsRepairorder.Mapped.ArrayOfDmsRepairorder5 is populated
+        }
+
     }
 }
 ```
@@ -589,23 +626,23 @@ func main() {
     res, err := s.Repairorder.UpdateDmsRepairorder(ctx, operations.UpdateDmsRepairorderRequest{
         DmsRepairorder: shared.DmsRepairorder{
             BalanceAmount: unifiedgosdk.Pointer[float64](3193.86),
-            CompletedAt: types.MustNewTimeFromString("2026-12-10T13:44:48.004Z"),
+            CompletedAt: types.MustNewTimeFromString("2026-12-11T12:32:45.766Z"),
             CreatedAt: types.MustNewTimeFromString("2022-10-25T15:50:48.007Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DiscountAmount: unifiedgosdk.Pointer[float64](0.0),
             EstimateAmount: unifiedgosdk.Pointer[float64](3264.0),
-            ID: unifiedgosdk.Pointer("4857ae69-917b-4bf3-b71e-4833063d0c68"),
+            ID: unifiedgosdk.Pointer("f77ebfa9-0c73-4cad-9582-d036820261d3"),
             Jobs: []shared.DmsRepairorderJob{
                 shared.DmsRepairorderJob{
                     ActualHours: unifiedgosdk.Pointer[float64](3.6),
                     Cause: unifiedgosdk.Pointer("Scheduled maintenance"),
                     Complaint: unifiedgosdk.Pointer("Due for service"),
                     Correction: unifiedgosdk.Pointer("Aufero cumque vicinus aptus assumenda quis aptus."),
-                    ID: unifiedgosdk.Pointer("24fb7261-54e5-470d-953c-16ed8c65f84d"),
+                    ID: unifiedgosdk.Pointer("7852f025-ff97-410f-ac99-dae199b8d8a4"),
                     LaborAmount: unifiedgosdk.Pointer[float64](681.6),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("4cd5bba8-da9f-4f70-a91a-845f207825ad"),
+                            ID: unifiedgosdk.Pointer("190ce8ac-779d-46b4-ae19-26e6e6744123"),
                             PayType: shared.DmsRepairorderLaborPayTypeWarranty.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](213.0),
                             SoldHours: unifiedgosdk.Pointer[float64](3.2),
@@ -628,11 +665,11 @@ func main() {
                     Cause: unifiedgosdk.Pointer("Worn brake pads"),
                     Complaint: unifiedgosdk.Pointer("Vibration at highway speed"),
                     Correction: unifiedgosdk.Pointer("Somnus avaritia utroque vulnero ullam ancilla."),
-                    ID: unifiedgosdk.Pointer("bde010aa-f5c2-4f5c-8901-c75edb29f259"),
+                    ID: unifiedgosdk.Pointer("83cb4504-146f-43b4-b7f2-24464005a98f"),
                     LaborAmount: unifiedgosdk.Pointer[float64](446.4),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("7a0d48ba-559b-40d3-b810-3fb413d373b9"),
+                            ID: unifiedgosdk.Pointer("e29dcfb8-1aea-40d0-8f5b-92b106a2981c"),
                             PayType: shared.DmsRepairorderLaborPayTypeWarranty.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](144.0),
                             SoldHours: unifiedgosdk.Pointer[float64](3.1),
@@ -644,7 +681,7 @@ func main() {
                     Number: unifiedgosdk.Pointer("B"),
                     Parts: []shared.DmsPartline{
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("297f6e45-d9dd-405b-a2ed-47ef7fd4aecd"),
+                            ID: unifiedgosdk.Pointer("fe94c150-5d5e-4738-8439-214670f7cda0"),
                             PayType: shared.DmsPartlinePayTypeWarranty.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](4.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](4.0),
@@ -652,7 +689,7 @@ func main() {
                             UnitPriceAmount: unifiedgosdk.Pointer[float64](222.61),
                         },
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("cccaa164-758a-40eb-8a82-003f58db6db7"),
+                            ID: unifiedgosdk.Pointer("64cb124b-d4d8-4dc0-93e5-a7b999dc2fb4"),
                             PayType: shared.DmsPartlinePayTypeWarranty.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](2.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -672,11 +709,11 @@ func main() {
                     Cause: unifiedgosdk.Pointer("Scheduled maintenance"),
                     Complaint: unifiedgosdk.Pointer("Noise when braking"),
                     Correction: unifiedgosdk.Pointer("Degero theca natus."),
-                    ID: unifiedgosdk.Pointer("520a19b1-64b8-4664-8d32-88aee891cf68"),
+                    ID: unifiedgosdk.Pointer("2bab3ccd-ae5e-4605-b133-4f10ce373118"),
                     LaborAmount: unifiedgosdk.Pointer[float64](232.4),
                     Labors: []shared.DmsRepairorderLabor{
                         shared.DmsRepairorderLabor{
-                            ID: unifiedgosdk.Pointer("485f811a-e0f4-4873-9c95-e6f3e28bc004"),
+                            ID: unifiedgosdk.Pointer("0a8b90ae-5dac-4a88-90c4-1d6a3bfa8ffa"),
                             PayType: shared.DmsRepairorderLaborPayTypeCustomer.ToPointer(),
                             RateAmount: unifiedgosdk.Pointer[float64](166.0),
                             SoldHours: unifiedgosdk.Pointer[float64](1.4),
@@ -688,7 +725,7 @@ func main() {
                     Number: unifiedgosdk.Pointer("C"),
                     Parts: []shared.DmsPartline{
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("2866dd8c-ac97-49a5-aa06-fa6cb966646d"),
+                            ID: unifiedgosdk.Pointer("02cccf03-6ef5-4600-84b7-3a5713c69b89"),
                             PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](1.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](1.0),
@@ -696,7 +733,7 @@ func main() {
                             UnitPriceAmount: unifiedgosdk.Pointer[float64](216.02),
                         },
                         shared.DmsPartline{
-                            ID: unifiedgosdk.Pointer("fc1f0bfa-5d87-4a0e-bf08-1820fa60a460"),
+                            ID: unifiedgosdk.Pointer("884def8f-6ac8-4cfd-b4bc-3a5736450ac7"),
                             PayType: shared.DmsPartlinePayTypeCustomer.ToPointer(),
                             Quantity: unifiedgosdk.Pointer[float64](2.0),
                             QuantityOrdered: unifiedgosdk.Pointer[float64](2.0),
@@ -719,10 +756,10 @@ func main() {
             OdometerIn: unifiedgosdk.Pointer[float64](7776.0),
             OdometerOut: unifiedgosdk.Pointer[float64](7776.0),
             OdometerUnit: shared.DmsRepairorderOdometerUnitMiles.ToPointer(),
-            OpenedAt: types.MustNewTimeFromString("2025-02-23T11:57:27.305Z"),
+            OpenedAt: types.MustNewTimeFromString("2025-02-24T00:50:44.791Z"),
             PartsAmount: unifiedgosdk.Pointer[float64](1680.8000000000002),
             PayType: shared.DmsRepairorderPayTypeWarranty.ToPointer(),
-            PromisedAt: types.MustNewTimeFromString("2025-02-24T19:57:27.305Z"),
+            PromisedAt: types.MustNewTimeFromString("2025-02-25T08:50:44.791Z"),
             PurchaseOrderNumber: unifiedgosdk.Pointer("182743"),
             Status: shared.DmsRepairorderStatusCompleted.ToPointer(),
             SubletAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -749,7 +786,7 @@ func main() {
                 },
             },
             TransportType: shared.DmsRepairorderTransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-12-19T02:54:03.789Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-19T20:18:26.506Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -758,7 +795,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsRepairorder != nil {
-        // handle response
+        switch res.DmsRepairorder.Mapped.Type {
+            case shared.DmsRepairorderMappedTypeMapOfAny:
+                // res.DmsRepairorder.Mapped.MapOfAny is populated
+            case shared.DmsRepairorderMappedTypeStr:
+                // res.DmsRepairorder.Mapped.Str is populated
+            case shared.DmsRepairorderMappedTypeNumber:
+                // res.DmsRepairorder.Mapped.Number is populated
+            case shared.DmsRepairorderMappedTypeBoolean:
+                // res.DmsRepairorder.Mapped.Boolean is populated
+            case shared.DmsRepairorderMappedTypeArrayOfDmsRepairorder5:
+                // res.DmsRepairorder.Mapped.ArrayOfDmsRepairorder5 is populated
+        }
+
     }
 }
 ```

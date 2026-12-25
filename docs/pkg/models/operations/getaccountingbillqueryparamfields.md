@@ -57,3 +57,4 @@ value := operations.GetAccountingBillQueryParamFieldsID
 | `GetAccountingBillQueryParamFieldsServiceStartAt`          | service_start_at                                           |
 | `GetAccountingBillQueryParamFieldsServiceEndAt`            | service_end_at                                             |
 | `GetAccountingBillQueryParamFieldsRaw`                     | raw                                                        |
+| `GetAccountingBillQueryParamFieldsMapped`                  | mapped                                                     |

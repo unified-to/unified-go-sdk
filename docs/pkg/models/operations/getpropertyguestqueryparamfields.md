@@ -31,3 +31,4 @@ value := operations.GetPropertyGuestQueryParamFieldsID
 | `GetPropertyGuestQueryParamFieldsNotes`       | notes                                         |
 | `GetPropertyGuestQueryParamFieldsMetadata`    | metadata                                      |
 | `GetPropertyGuestQueryParamFieldsRaw`         | raw                                           |
+| `GetPropertyGuestQueryParamFieldsMapped`      | mapped                                        |

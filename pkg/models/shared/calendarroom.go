@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CalendarRoom1 struct {
+}
+
+func (c CalendarRoom1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CalendarRoom1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-calendarroom1
+// #endregion class-body-calendarroom1
+
+type CalendarRoom5Type string
+
+const (
+	CalendarRoom5TypeCalendarRoom1 CalendarRoom5Type = "CalendarRoom_1"
+	CalendarRoom5TypeStr           CalendarRoom5Type = "str"
+	CalendarRoom5TypeNumber        CalendarRoom5Type = "number"
+	CalendarRoom5TypeBoolean       CalendarRoom5Type = "boolean"
+)
+
+type CalendarRoom5 struct {
+	CalendarRoom1 *CalendarRoom1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type CalendarRoom5Type
+}
+
+func CreateCalendarRoom5CalendarRoom1(calendarRoom1 CalendarRoom1) CalendarRoom5 {
+	typ := CalendarRoom5TypeCalendarRoom1
+
+	return CalendarRoom5{
+		CalendarRoom1: &calendarRoom1,
+		Type:          typ,
+	}
+}
+
+func CreateCalendarRoom5Str(str string) CalendarRoom5 {
+	typ := CalendarRoom5TypeStr
+
+	return CalendarRoom5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarRoom5Number(number float64) CalendarRoom5 {
+	typ := CalendarRoom5TypeNumber
+
+	return CalendarRoom5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarRoom5Boolean(boolean bool) CalendarRoom5 {
+	typ := CalendarRoom5TypeBoolean
+
+	return CalendarRoom5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CalendarRoom5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarRoom5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var calendarRoom1 CalendarRoom1 = CalendarRoom1{}
+	if err := utils.UnmarshalJSON(data, &calendarRoom1, "", true, nil); err == nil {
+		u.CalendarRoom1 = &calendarRoom1
+		u.Type = CalendarRoom5TypeCalendarRoom1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarRoom5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarRoom5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarRoom5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarRoom5", string(data))
+}
+
+func (u CalendarRoom5) MarshalJSON() ([]byte, error) {
+	if u.CalendarRoom1 != nil {
+		return utils.MarshalJSON(u.CalendarRoom1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarRoom5: all fields are null")
+}
+
+type CalendarRoomMappedType string
+
+const (
+	CalendarRoomMappedTypeMapOfAny             CalendarRoomMappedType = "mapOfAny"
+	CalendarRoomMappedTypeStr                  CalendarRoomMappedType = "str"
+	CalendarRoomMappedTypeNumber               CalendarRoomMappedType = "number"
+	CalendarRoomMappedTypeBoolean              CalendarRoomMappedType = "boolean"
+	CalendarRoomMappedTypeArrayOfCalendarRoom5 CalendarRoomMappedType = "arrayOfCalendarRoom5"
+)
+
+// CalendarRoomMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CalendarRoomMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfCalendarRoom5 []CalendarRoom5 `queryParam:"inline" union:"member"`
+
+	Type CalendarRoomMappedType
+}
+
+func CreateCalendarRoomMappedMapOfAny(mapOfAny map[string]any) CalendarRoomMapped {
+	typ := CalendarRoomMappedTypeMapOfAny
+
+	return CalendarRoomMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCalendarRoomMappedStr(str string) CalendarRoomMapped {
+	typ := CalendarRoomMappedTypeStr
+
+	return CalendarRoomMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarRoomMappedNumber(number float64) CalendarRoomMapped {
+	typ := CalendarRoomMappedTypeNumber
+
+	return CalendarRoomMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarRoomMappedBoolean(boolean bool) CalendarRoomMapped {
+	typ := CalendarRoomMappedTypeBoolean
+
+	return CalendarRoomMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCalendarRoomMappedArrayOfCalendarRoom5(arrayOfCalendarRoom5 []CalendarRoom5) CalendarRoomMapped {
+	typ := CalendarRoomMappedTypeArrayOfCalendarRoom5
+
+	return CalendarRoomMapped{
+		ArrayOfCalendarRoom5: arrayOfCalendarRoom5,
+		Type:                 typ,
+	}
+}
+
+func (u *CalendarRoomMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarRoomMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CalendarRoomMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarRoomMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarRoomMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarRoomMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCalendarRoom5 []CalendarRoom5 = []CalendarRoom5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCalendarRoom5, "", true, nil); err == nil {
+		u.ArrayOfCalendarRoom5 = arrayOfCalendarRoom5
+		u.Type = CalendarRoomMappedTypeArrayOfCalendarRoom5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarRoomMapped", string(data))
+}
+
+func (u CalendarRoomMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCalendarRoom5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCalendarRoom5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarRoomMapped: all fields are null")
+}
 
 type CalendarRoomType string
 
@@ -49,17 +319,19 @@ type CalendarRoom struct {
 	// the room's calendar/mailbox address, used to invite the room to an event
 	Email *string `json:"email,omitempty"`
 	// e.g. projector, whiteboard, video conferencing
-	Features   []string           `json:"features,omitempty"`
-	Floor      *string            `json:"floor,omitempty"`
-	ID         *string            `json:"id,omitempty"`
-	IsActive   *bool              `json:"is_active,omitempty"`
-	IsBookable *bool              `json:"is_bookable,omitempty"`
-	LocationID *string            `json:"location_id,omitempty"`
-	Metadata   []CalendarMetadata `json:"metadata,omitempty"`
-	Name       *string            `json:"name,omitempty"`
-	Raw        map[string]any     `json:"raw,omitempty"`
-	Timezone   *string            `json:"timezone,omitempty"`
-	Type       *CalendarRoomType  `json:"type,omitempty"`
+	Features   []string `json:"features,omitempty"`
+	Floor      *string  `json:"floor,omitempty"`
+	ID         *string  `json:"id,omitempty"`
+	IsActive   *bool    `json:"is_active,omitempty"`
+	IsBookable *bool    `json:"is_bookable,omitempty"`
+	LocationID *string  `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CalendarRoomMapped `json:"mapped,omitempty"`
+	Metadata []CalendarMetadata  `json:"metadata,omitempty"`
+	Name     *string             `json:"name,omitempty"`
+	Raw      map[string]any      `json:"raw,omitempty"`
+	Timezone *string             `json:"timezone,omitempty"`
+	Type     *CalendarRoomType   `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	WebURL    *string    `json:"web_url,omitempty"`
@@ -151,6 +423,13 @@ func (c *CalendarRoom) GetLocationID() *string {
 		return nil
 	}
 	return c.LocationID
+}
+
+func (c *CalendarRoom) GetMapped() *CalendarRoomMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CalendarRoom) GetMetadata() []CalendarMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type GenaiMemory1 struct {
+}
+
+func (g GenaiMemory1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiMemory1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaimemory1
+// #endregion class-body-genaimemory1
+
+type GenaiMemory5Type string
+
+const (
+	GenaiMemory5TypeGenaiMemory1 GenaiMemory5Type = "GenaiMemory_1"
+	GenaiMemory5TypeStr          GenaiMemory5Type = "str"
+	GenaiMemory5TypeNumber       GenaiMemory5Type = "number"
+	GenaiMemory5TypeBoolean      GenaiMemory5Type = "boolean"
+)
+
+type GenaiMemory5 struct {
+	GenaiMemory1 *GenaiMemory1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type GenaiMemory5Type
+}
+
+func CreateGenaiMemory5GenaiMemory1(genaiMemory1 GenaiMemory1) GenaiMemory5 {
+	typ := GenaiMemory5TypeGenaiMemory1
+
+	return GenaiMemory5{
+		GenaiMemory1: &genaiMemory1,
+		Type:         typ,
+	}
+}
+
+func CreateGenaiMemory5Str(str string) GenaiMemory5 {
+	typ := GenaiMemory5TypeStr
+
+	return GenaiMemory5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiMemory5Number(number float64) GenaiMemory5 {
+	typ := GenaiMemory5TypeNumber
+
+	return GenaiMemory5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiMemory5Boolean(boolean bool) GenaiMemory5 {
+	typ := GenaiMemory5TypeBoolean
+
+	return GenaiMemory5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiMemory5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiMemory5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiMemory1 GenaiMemory1 = GenaiMemory1{}
+	if err := utils.UnmarshalJSON(data, &genaiMemory1, "", true, nil); err == nil {
+		u.GenaiMemory1 = &genaiMemory1
+		u.Type = GenaiMemory5TypeGenaiMemory1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiMemory5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiMemory5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiMemory5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiMemory5", string(data))
+}
+
+func (u GenaiMemory5) MarshalJSON() ([]byte, error) {
+	if u.GenaiMemory1 != nil {
+		return utils.MarshalJSON(u.GenaiMemory1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiMemory5: all fields are null")
+}
+
+type GenaiMemoryMappedType string
+
+const (
+	GenaiMemoryMappedTypeMapOfAny            GenaiMemoryMappedType = "mapOfAny"
+	GenaiMemoryMappedTypeStr                 GenaiMemoryMappedType = "str"
+	GenaiMemoryMappedTypeNumber              GenaiMemoryMappedType = "number"
+	GenaiMemoryMappedTypeBoolean             GenaiMemoryMappedType = "boolean"
+	GenaiMemoryMappedTypeArrayOfGenaiMemory5 GenaiMemoryMappedType = "arrayOfGenaiMemory5"
+)
+
+// GenaiMemoryMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiMemoryMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfGenaiMemory5 []GenaiMemory5 `queryParam:"inline" union:"member"`
+
+	Type GenaiMemoryMappedType
+}
+
+func CreateGenaiMemoryMappedMapOfAny(mapOfAny map[string]any) GenaiMemoryMapped {
+	typ := GenaiMemoryMappedTypeMapOfAny
+
+	return GenaiMemoryMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiMemoryMappedStr(str string) GenaiMemoryMapped {
+	typ := GenaiMemoryMappedTypeStr
+
+	return GenaiMemoryMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiMemoryMappedNumber(number float64) GenaiMemoryMapped {
+	typ := GenaiMemoryMappedTypeNumber
+
+	return GenaiMemoryMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiMemoryMappedBoolean(boolean bool) GenaiMemoryMapped {
+	typ := GenaiMemoryMappedTypeBoolean
+
+	return GenaiMemoryMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiMemoryMappedArrayOfGenaiMemory5(arrayOfGenaiMemory5 []GenaiMemory5) GenaiMemoryMapped {
+	typ := GenaiMemoryMappedTypeArrayOfGenaiMemory5
+
+	return GenaiMemoryMapped{
+		ArrayOfGenaiMemory5: arrayOfGenaiMemory5,
+		Type:                typ,
+	}
+}
+
+func (u *GenaiMemoryMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiMemoryMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiMemoryMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiMemoryMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiMemoryMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiMemoryMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiMemory5 []GenaiMemory5 = []GenaiMemory5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiMemory5, "", true, nil); err == nil {
+		u.ArrayOfGenaiMemory5 = arrayOfGenaiMemory5
+		u.Type = GenaiMemoryMappedTypeArrayOfGenaiMemory5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiMemoryMapped", string(data))
+}
+
+func (u GenaiMemoryMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiMemory5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiMemory5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiMemoryMapped: all fields are null")
+}
 
 // GenaiMemoryType - FOLDER for a memory store or a sub-folder in one, MEMORY for a memory.
 type GenaiMemoryType string
@@ -44,9 +314,11 @@ type GenaiMemory struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// The memory store's description. Store-level folders only.
-	Description *string         `json:"description,omitempty"`
-	ID          *string         `json:"id,omitempty"`
-	Metadata    []GenaiMetadata `json:"metadata,omitempty"`
+	Description *string `json:"description,omitempty"`
+	ID          *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *GenaiMemoryMapped `json:"mapped,omitempty"`
+	Metadata []GenaiMetadata    `json:"metadata,omitempty"`
 	// The folder name, or the memory's file name where the integration organizes memories by path.
 	Name *string `json:"name,omitempty"`
 	// id of the parent genai_memory folder. Empty on root-level nodes.
@@ -97,6 +369,13 @@ func (g *GenaiMemory) GetID() *string {
 		return nil
 	}
 	return g.ID
+}
+
+func (g *GenaiMemory) GetMapped() *GenaiMemoryMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiMemory) GetMetadata() []GenaiMetadata {

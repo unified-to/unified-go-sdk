@@ -47,12 +47,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("232189e9-b12f-460c-9bf6-846f95c2acc5"),
+            ID: unifiedgosdk.Pointer("d477f896-0e5c-4c70-854a-16e800e49bd6"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-17T15:39:45.292Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-18T00:13:44.652Z"),
         },
         ConnectionID: "<id>",
     })
@@ -60,7 +60,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedaccount != nil {
-        // handle response
+        switch res.AccountingBankfeedaccount.Mapped.Type {
+            case shared.AccountingBankfeedaccountMappedTypeMapOfAny:
+                // res.AccountingBankfeedaccount.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedaccountMappedTypeStr:
+                // res.AccountingBankfeedaccount.Mapped.Str is populated
+            case shared.AccountingBankfeedaccountMappedTypeNumber:
+                // res.AccountingBankfeedaccount.Mapped.Number is populated
+            case shared.AccountingBankfeedaccountMappedTypeBoolean:
+                // res.AccountingBankfeedaccount.Mapped.Boolean is populated
+            case shared.AccountingBankfeedaccountMappedTypeArrayOfAccountingBankfeedaccount5:
+                // res.AccountingBankfeedaccount.Mapped.ArrayOfAccountingBankfeedaccount5 is populated
+        }
+
     }
 }
 ```
@@ -98,6 +110,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -115,7 +128,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedaccount != nil {
-        // handle response
+        switch res.AccountingBankfeedaccount.Mapped.Type {
+            case shared.AccountingBankfeedaccountMappedTypeMapOfAny:
+                // res.AccountingBankfeedaccount.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedaccountMappedTypeStr:
+                // res.AccountingBankfeedaccount.Mapped.Str is populated
+            case shared.AccountingBankfeedaccountMappedTypeNumber:
+                // res.AccountingBankfeedaccount.Mapped.Number is populated
+            case shared.AccountingBankfeedaccountMappedTypeBoolean:
+                // res.AccountingBankfeedaccount.Mapped.Boolean is populated
+            case shared.AccountingBankfeedaccountMappedTypeArrayOfAccountingBankfeedaccount5:
+                // res.AccountingBankfeedaccount.Mapped.ArrayOfAccountingBankfeedaccount5 is populated
+        }
+
     }
 }
 ```
@@ -228,12 +253,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("f504b164-002f-43a2-8c9e-d52a997d131d"),
+            ID: unifiedgosdk.Pointer("7673b809-8141-4d33-88fe-ff36d89e8fcc"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-17T15:39:45.293Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-18T00:13:44.655Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -242,7 +267,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedaccount != nil {
-        // handle response
+        switch res.AccountingBankfeedaccount.Mapped.Type {
+            case shared.AccountingBankfeedaccountMappedTypeMapOfAny:
+                // res.AccountingBankfeedaccount.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedaccountMappedTypeStr:
+                // res.AccountingBankfeedaccount.Mapped.Str is populated
+            case shared.AccountingBankfeedaccountMappedTypeNumber:
+                // res.AccountingBankfeedaccount.Mapped.Number is populated
+            case shared.AccountingBankfeedaccountMappedTypeBoolean:
+                // res.AccountingBankfeedaccount.Mapped.Boolean is populated
+            case shared.AccountingBankfeedaccountMappedTypeArrayOfAccountingBankfeedaccount5:
+                // res.AccountingBankfeedaccount.Mapped.ArrayOfAccountingBankfeedaccount5 is populated
+        }
+
     }
 }
 ```
@@ -356,12 +393,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
             Currency: unifiedgosdk.Pointer("AUD"),
             FeedStartAt: types.MustNewTimeFromString("2022-10-31T16:42:19.277Z"),
-            ID: unifiedgosdk.Pointer("f504b164-002f-43a2-8c9e-d52a997d131d"),
+            ID: unifiedgosdk.Pointer("7673b809-8141-4d33-88fe-ff36d89e8fcc"),
             Metadata: []shared.AccountingMetadata{},
             Name: unifiedgosdk.Pointer("Kirlin - Rowe Checking"),
             RoutingNumber: unifiedgosdk.Pointer("104153154"),
             Status: shared.AccountingBankfeedaccountStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-17T15:39:45.293Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-18T00:13:44.655Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -370,7 +407,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedaccount != nil {
-        // handle response
+        switch res.AccountingBankfeedaccount.Mapped.Type {
+            case shared.AccountingBankfeedaccountMappedTypeMapOfAny:
+                // res.AccountingBankfeedaccount.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedaccountMappedTypeStr:
+                // res.AccountingBankfeedaccount.Mapped.Str is populated
+            case shared.AccountingBankfeedaccountMappedTypeNumber:
+                // res.AccountingBankfeedaccount.Mapped.Number is populated
+            case shared.AccountingBankfeedaccountMappedTypeBoolean:
+                // res.AccountingBankfeedaccount.Mapped.Boolean is populated
+            case shared.AccountingBankfeedaccountMappedTypeArrayOfAccountingBankfeedaccount5:
+                // res.AccountingBankfeedaccount.Mapped.ArrayOfAccountingBankfeedaccount5 is populated
+        }
+
     }
 }
 ```

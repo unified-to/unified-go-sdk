@@ -24,3 +24,4 @@ value := operations.GetLegalPracticeareaQueryParamFieldsID
 | `GetLegalPracticeareaQueryParamFieldsIsActive`  | is_active                                       |
 | `GetLegalPracticeareaQueryParamFieldsMetadata`  | metadata                                        |
 | `GetLegalPracticeareaQueryParamFieldsRaw`       | raw                                             |
+| `GetLegalPracticeareaQueryParamFieldsMapped`    | mapped                                          |

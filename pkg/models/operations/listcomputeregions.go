@@ -21,6 +21,7 @@ const (
 	ListComputeRegionsQueryParamFieldsGpuModels ListComputeRegionsQueryParamFields = "gpu_models"
 	ListComputeRegionsQueryParamFieldsMetadata  ListComputeRegionsQueryParamFields = "metadata"
 	ListComputeRegionsQueryParamFieldsRaw       ListComputeRegionsQueryParamFields = "raw"
+	ListComputeRegionsQueryParamFieldsMapped    ListComputeRegionsQueryParamFields = "mapped"
 )
 
 func (e ListComputeRegionsQueryParamFields) ToPointer() *ListComputeRegionsQueryParamFields {
@@ -39,6 +40,7 @@ func ListComputeRegionsQueryParamFieldsValues() []ListComputeRegionsQueryParamFi
 		ListComputeRegionsQueryParamFieldsGpuModels,
 		ListComputeRegionsQueryParamFieldsMetadata,
 		ListComputeRegionsQueryParamFieldsRaw,
+		ListComputeRegionsQueryParamFieldsMapped,
 	}
 }
 func (e *ListComputeRegionsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *ListComputeRegionsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListComputeRegionsQueryParamFields(v)
 		return nil
 	default:

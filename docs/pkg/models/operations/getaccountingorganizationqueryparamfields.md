@@ -34,3 +34,4 @@ value := operations.GetAccountingOrganizationQueryParamFieldsID
 | `GetAccountingOrganizationQueryParamFieldsMetadata`           | metadata                                                      |
 | `GetAccountingOrganizationQueryParamFieldsRegistrationNumber` | registration_number                                           |
 | `GetAccountingOrganizationQueryParamFieldsRaw`                | raw                                                           |
+| `GetAccountingOrganizationQueryParamFieldsMapped`             | mapped                                                        |

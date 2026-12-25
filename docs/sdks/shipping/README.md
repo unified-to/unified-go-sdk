@@ -51,17 +51,17 @@ func main() {
     res, err := s.Shipping.CreateShippingLabel(ctx, operations.CreateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("3e3bc142-7a47-406f-9aa8-8b7e9b119333"),
+            ID: unifiedgosdk.Pointer("2be05cb2-acb0-4eaa-9fd5-3ed6806e9f8d"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/3e3bc142-7a47-406f-9aa8-8b7e9b119333.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/2be05cb2-acb0-4eaa-9fd5-3ed6806e9f8d.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-22T10:57:28.673Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-22T19:25:28.856Z"),
         },
         ConnectionID: "<id>",
     })
@@ -69,7 +69,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingLabel != nil {
-        // handle response
+        switch res.ShippingLabel.Mapped.Type {
+            case shared.ShippingLabelMappedTypeMapOfAny:
+                // res.ShippingLabel.Mapped.MapOfAny is populated
+            case shared.ShippingLabelMappedTypeStr:
+                // res.ShippingLabel.Mapped.Str is populated
+            case shared.ShippingLabelMappedTypeNumber:
+                // res.ShippingLabel.Mapped.Number is populated
+            case shared.ShippingLabelMappedTypeBoolean:
+                // res.ShippingLabel.Mapped.Boolean is populated
+            case shared.ShippingLabelMappedTypeArrayOfShippingLabel5:
+                // res.ShippingLabel.Mapped.ArrayOfShippingLabel5 is populated
+        }
+
     }
 }
 ```
@@ -121,7 +133,7 @@ func main() {
     res, err := s.Shipping.CreateShippingRate(ctx, operations.CreateShippingRateRequest{
         ShippingRate: shared.ShippingRate{
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("a584600a-a2d5-4e54-8fb0-482fe286c759"),
+            ID: unifiedgosdk.Pointer("a759f15b-1bd2-4478-b035-bad00be1df3b"),
             Metadata: []shared.ShippingMetadata{},
             Rates: []shared.ShippingRateRate{
                 shared.ShippingRateRate{
@@ -145,7 +157,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingRate != nil {
-        // handle response
+        switch res.ShippingRate.Mapped.Type {
+            case shared.ShippingRateMappedTypeMapOfAny:
+                // res.ShippingRate.Mapped.MapOfAny is populated
+            case shared.ShippingRateMappedTypeStr:
+                // res.ShippingRate.Mapped.Str is populated
+            case shared.ShippingRateMappedTypeNumber:
+                // res.ShippingRate.Mapped.Number is populated
+            case shared.ShippingRateMappedTypeBoolean:
+                // res.ShippingRate.Mapped.Boolean is populated
+            case shared.ShippingRateMappedTypeArrayOfShippingRate5:
+                // res.ShippingRate.Mapped.ArrayOfShippingRate5 is populated
+        }
+
     }
 }
 ```
@@ -197,7 +221,7 @@ func main() {
     res, err := s.Shipping.CreateShippingShipment(ctx, operations.CreateShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("a885db19-fba5-4bb1-993b-e8a8ffe60d05"),
+            ID: unifiedgosdk.Pointer("b8be52db-5654-43cb-a564-57e2503d6acf"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -207,7 +231,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-18T00:25:45.992Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-18T01:24:47.624Z"),
         },
         ConnectionID: "<id>",
     })
@@ -215,7 +239,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingShipment != nil {
-        // handle response
+        switch res.ShippingShipment.Mapped.Type {
+            case shared.ShippingShipmentMappedTypeMapOfAny:
+                // res.ShippingShipment.Mapped.MapOfAny is populated
+            case shared.ShippingShipmentMappedTypeStr:
+                // res.ShippingShipment.Mapped.Str is populated
+            case shared.ShippingShipmentMappedTypeNumber:
+                // res.ShippingShipment.Mapped.Number is populated
+            case shared.ShippingShipmentMappedTypeBoolean:
+                // res.ShippingShipment.Mapped.Boolean is populated
+            case shared.ShippingShipmentMappedTypeArrayOfShippingShipment5:
+                // res.ShippingShipment.Mapped.ArrayOfShippingShipment5 is populated
+        }
+
     }
 }
 ```
@@ -253,6 +289,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -270,7 +307,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingCarrier != nil {
-        // handle response
+        switch res.ShippingCarrier.Mapped.Type {
+            case shared.ShippingCarrierMappedTypeMapOfAny:
+                // res.ShippingCarrier.Mapped.MapOfAny is populated
+            case shared.ShippingCarrierMappedTypeStr:
+                // res.ShippingCarrier.Mapped.Str is populated
+            case shared.ShippingCarrierMappedTypeNumber:
+                // res.ShippingCarrier.Mapped.Number is populated
+            case shared.ShippingCarrierMappedTypeBoolean:
+                // res.ShippingCarrier.Mapped.Boolean is populated
+            case shared.ShippingCarrierMappedTypeArrayOfShippingCarrier5:
+                // res.ShippingCarrier.Mapped.ArrayOfShippingCarrier5 is populated
+        }
+
     }
 }
 ```
@@ -308,6 +357,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -325,7 +375,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingLabel != nil {
-        // handle response
+        switch res.ShippingLabel.Mapped.Type {
+            case shared.ShippingLabelMappedTypeMapOfAny:
+                // res.ShippingLabel.Mapped.MapOfAny is populated
+            case shared.ShippingLabelMappedTypeStr:
+                // res.ShippingLabel.Mapped.Str is populated
+            case shared.ShippingLabelMappedTypeNumber:
+                // res.ShippingLabel.Mapped.Number is populated
+            case shared.ShippingLabelMappedTypeBoolean:
+                // res.ShippingLabel.Mapped.Boolean is populated
+            case shared.ShippingLabelMappedTypeArrayOfShippingLabel5:
+                // res.ShippingLabel.Mapped.ArrayOfShippingLabel5 is populated
+        }
+
     }
 }
 ```
@@ -363,6 +425,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -380,7 +443,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingShipment != nil {
-        // handle response
+        switch res.ShippingShipment.Mapped.Type {
+            case shared.ShippingShipmentMappedTypeMapOfAny:
+                // res.ShippingShipment.Mapped.MapOfAny is populated
+            case shared.ShippingShipmentMappedTypeStr:
+                // res.ShippingShipment.Mapped.Str is populated
+            case shared.ShippingShipmentMappedTypeNumber:
+                // res.ShippingShipment.Mapped.Number is populated
+            case shared.ShippingShipmentMappedTypeBoolean:
+                // res.ShippingShipment.Mapped.Boolean is populated
+            case shared.ShippingShipmentMappedTypeArrayOfShippingShipment5:
+                // res.ShippingShipment.Mapped.ArrayOfShippingShipment5 is populated
+        }
+
     }
 }
 ```
@@ -418,6 +493,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -435,7 +511,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingTracking != nil {
-        // handle response
+        switch res.ShippingTracking.Mapped.Type {
+            case shared.ShippingTrackingMappedTypeMapOfAny:
+                // res.ShippingTracking.Mapped.MapOfAny is populated
+            case shared.ShippingTrackingMappedTypeStr:
+                // res.ShippingTracking.Mapped.Str is populated
+            case shared.ShippingTrackingMappedTypeNumber:
+                // res.ShippingTracking.Mapped.Number is populated
+            case shared.ShippingTrackingMappedTypeBoolean:
+                // res.ShippingTracking.Mapped.Boolean is populated
+            case shared.ShippingTrackingMappedTypeArrayOfShippingTracking5:
+                // res.ShippingTracking.Mapped.ArrayOfShippingTracking5 is populated
+        }
+
     }
 }
 ```
@@ -703,17 +791,17 @@ func main() {
     res, err := s.Shipping.PatchShippingLabel(ctx, operations.PatchShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("cf0c90db-e51c-46b7-8391-f7c355db5909"),
+            ID: unifiedgosdk.Pointer("996e3911-b879-44f3-8942-4157c6f8b2a2"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/cf0c90db-e51c-46b7-8391-f7c355db5909.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/996e3911-b879-44f3-8942-4157c6f8b2a2.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-22T10:57:28.674Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-22T19:25:28.859Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -722,7 +810,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingLabel != nil {
-        // handle response
+        switch res.ShippingLabel.Mapped.Type {
+            case shared.ShippingLabelMappedTypeMapOfAny:
+                // res.ShippingLabel.Mapped.MapOfAny is populated
+            case shared.ShippingLabelMappedTypeStr:
+                // res.ShippingLabel.Mapped.Str is populated
+            case shared.ShippingLabelMappedTypeNumber:
+                // res.ShippingLabel.Mapped.Number is populated
+            case shared.ShippingLabelMappedTypeBoolean:
+                // res.ShippingLabel.Mapped.Boolean is populated
+            case shared.ShippingLabelMappedTypeArrayOfShippingLabel5:
+                // res.ShippingLabel.Mapped.ArrayOfShippingLabel5 is populated
+        }
+
     }
 }
 ```
@@ -774,7 +874,7 @@ func main() {
     res, err := s.Shipping.PatchShippingShipment(ctx, operations.PatchShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("6750c010-a9f9-4886-965b-1c24e5afe4d0"),
+            ID: unifiedgosdk.Pointer("76504134-89f9-4a82-a5d6-ae248ae79cb2"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -784,7 +884,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-18T00:25:45.993Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-18T01:24:47.625Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -793,7 +893,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingShipment != nil {
-        // handle response
+        switch res.ShippingShipment.Mapped.Type {
+            case shared.ShippingShipmentMappedTypeMapOfAny:
+                // res.ShippingShipment.Mapped.MapOfAny is populated
+            case shared.ShippingShipmentMappedTypeStr:
+                // res.ShippingShipment.Mapped.Str is populated
+            case shared.ShippingShipmentMappedTypeNumber:
+                // res.ShippingShipment.Mapped.Number is populated
+            case shared.ShippingShipmentMappedTypeBoolean:
+                // res.ShippingShipment.Mapped.Boolean is populated
+            case shared.ShippingShipmentMappedTypeArrayOfShippingShipment5:
+                // res.ShippingShipment.Mapped.ArrayOfShippingShipment5 is populated
+        }
+
     }
 }
 ```
@@ -955,17 +1067,17 @@ func main() {
     res, err := s.Shipping.UpdateShippingLabel(ctx, operations.UpdateShippingLabelRequest{
         ShippingLabel: shared.ShippingLabel{
             CreatedAt: types.MustNewTimeFromString("2022-11-18T16:45:38.067Z"),
-            ID: unifiedgosdk.Pointer("cf0c90db-e51c-46b7-8391-f7c355db5909"),
+            ID: unifiedgosdk.Pointer("996e3911-b879-44f3-8942-4157c6f8b2a2"),
             IsVoided: unifiedgosdk.Pointer(false),
             LabelCost: unifiedgosdk.Pointer[float64](40.83653403213248),
             LabelCostCurrency: unifiedgosdk.Pointer("USD"),
             LabelFormat: shared.LabelFormatPng.ToPointer(),
-            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/cf0c90db-e51c-46b7-8391-f7c355db5909.pdf"),
+            LabelURL: unifiedgosdk.Pointer("https://labels.example.com/996e3911-b879-44f3-8942-4157c6f8b2a2.pdf"),
             Metadata: []shared.ShippingMetadata{},
             ServiceCode: unifiedgosdk.Pointer("GIz"),
             Status: shared.ShippingLabelStatusException.ToPointer(),
             TrackingNumber: unifiedgosdk.Pointer("0FOIBUJ6DZYJ"),
-            UpdatedAt: types.MustNewTimeFromString("2024-05-22T10:57:28.674Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-22T19:25:28.859Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -974,7 +1086,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingLabel != nil {
-        // handle response
+        switch res.ShippingLabel.Mapped.Type {
+            case shared.ShippingLabelMappedTypeMapOfAny:
+                // res.ShippingLabel.Mapped.MapOfAny is populated
+            case shared.ShippingLabelMappedTypeStr:
+                // res.ShippingLabel.Mapped.Str is populated
+            case shared.ShippingLabelMappedTypeNumber:
+                // res.ShippingLabel.Mapped.Number is populated
+            case shared.ShippingLabelMappedTypeBoolean:
+                // res.ShippingLabel.Mapped.Boolean is populated
+            case shared.ShippingLabelMappedTypeArrayOfShippingLabel5:
+                // res.ShippingLabel.Mapped.ArrayOfShippingLabel5 is populated
+        }
+
     }
 }
 ```
@@ -1026,7 +1150,7 @@ func main() {
     res, err := s.Shipping.UpdateShippingShipment(ctx, operations.UpdateShippingShipmentRequest{
         ShippingShipment: shared.ShippingShipment{
             CreatedAt: types.MustNewTimeFromString("2022-09-12T03:11:28.960Z"),
-            ID: unifiedgosdk.Pointer("6750c010-a9f9-4886-965b-1c24e5afe4d0"),
+            ID: unifiedgosdk.Pointer("76504134-89f9-4a82-a5d6-ae248ae79cb2"),
             IsReturn: unifiedgosdk.Pointer(false),
             Lineitems: []shared.ShippingShipmentLineitem{},
             Metadata: []shared.ShippingMetadata{},
@@ -1036,7 +1160,7 @@ func main() {
             ServiceCode: unifiedgosdk.Pointer("OVERNIGHT"),
             ShippedAt: types.MustNewTimeFromString("2022-09-12T07:26:48.479Z"),
             Status: shared.ShippingShipmentStatusDelivered.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-18T00:25:45.993Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-18T01:24:47.625Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1045,7 +1169,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ShippingShipment != nil {
-        // handle response
+        switch res.ShippingShipment.Mapped.Type {
+            case shared.ShippingShipmentMappedTypeMapOfAny:
+                // res.ShippingShipment.Mapped.MapOfAny is populated
+            case shared.ShippingShipmentMappedTypeStr:
+                // res.ShippingShipment.Mapped.Str is populated
+            case shared.ShippingShipmentMappedTypeNumber:
+                // res.ShippingShipment.Mapped.Number is populated
+            case shared.ShippingShipmentMappedTypeBoolean:
+                // res.ShippingShipment.Mapped.Boolean is populated
+            case shared.ShippingShipmentMappedTypeArrayOfShippingShipment5:
+                // res.ShippingShipment.Mapped.ArrayOfShippingShipment5 is populated
+        }
+
     }
 }
 ```

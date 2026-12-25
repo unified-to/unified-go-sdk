@@ -30,3 +30,4 @@ value := operations.GetRepoPullrequestQueryParamFieldsID
 | `GetRepoPullrequestQueryParamFieldsCommitIds`      | commit_ids                                         |
 | `GetRepoPullrequestQueryParamFieldsMetadata`       | metadata                                           |
 | `GetRepoPullrequestQueryParamFieldsRaw`            | raw                                                |
+| `GetRepoPullrequestQueryParamFieldsMapped`         | mapped                                             |

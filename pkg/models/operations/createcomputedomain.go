@@ -22,6 +22,7 @@ const (
 	CreateComputeDomainQueryParamFieldsRedirectURL CreateComputeDomainQueryParamFields = "redirect_url"
 	CreateComputeDomainQueryParamFieldsMetadata    CreateComputeDomainQueryParamFields = "metadata"
 	CreateComputeDomainQueryParamFieldsRaw         CreateComputeDomainQueryParamFields = "raw"
+	CreateComputeDomainQueryParamFieldsMapped      CreateComputeDomainQueryParamFields = "mapped"
 )
 
 func (e CreateComputeDomainQueryParamFields) ToPointer() *CreateComputeDomainQueryParamFields {
@@ -41,6 +42,7 @@ func CreateComputeDomainQueryParamFieldsValues() []CreateComputeDomainQueryParam
 		CreateComputeDomainQueryParamFieldsRedirectURL,
 		CreateComputeDomainQueryParamFieldsMetadata,
 		CreateComputeDomainQueryParamFieldsRaw,
+		CreateComputeDomainQueryParamFieldsMapped,
 	}
 }
 func (e *CreateComputeDomainQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *CreateComputeDomainQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateComputeDomainQueryParamFields(v)
 		return nil
 	default:

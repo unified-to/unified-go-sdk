@@ -26,3 +26,4 @@ value := operations.PatchGenaiMemoryQueryParamFieldsID
 | `PatchGenaiMemoryQueryParamFieldsDescription`    | description                                      |
 | `PatchGenaiMemoryQueryParamFieldsMetadata`       | metadata                                         |
 | `PatchGenaiMemoryQueryParamFieldsRaw`            | raw                                              |
+| `PatchGenaiMemoryQueryParamFieldsMapped`         | mapped                                           |

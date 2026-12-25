@@ -50,7 +50,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("59f0cdcc-a3eb-4643-a7d2-6b2407a2c57f"),
+            ID: unifiedgosdk.Pointer("9ae81cce-4d70-4906-89dd-674cfb4bc338"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -58,7 +58,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-27T20:15:55.771Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-28T15:57:22.141Z"),
         },
         ConnectionID: "<id>",
     })
@@ -66,7 +66,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```
@@ -104,6 +116,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -121,7 +134,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```
@@ -237,7 +262,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("67ff6db7-adbd-4ed5-8432-07e2d081f9bd"),
+            ID: unifiedgosdk.Pointer("dcd638f4-90d1-4f42-902c-517174268521"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -245,7 +270,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-27T20:15:55.778Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-28T15:57:22.149Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -254,7 +279,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```
@@ -371,7 +408,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("67ff6db7-adbd-4ed5-8432-07e2d081f9bd"),
+            ID: unifiedgosdk.Pointer("dcd638f4-90d1-4f42-902c-517174268521"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -379,7 +416,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-27T20:15:55.778Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-28T15:57:22.149Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -388,7 +425,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```

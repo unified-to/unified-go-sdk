@@ -56,3 +56,4 @@ value := operations.GetComputeInstanceQueryParamFieldsID
 | `GetComputeInstanceQueryParamFieldsTerminatedAt`       | terminated_at                                          |
 | `GetComputeInstanceQueryParamFieldsMetadata`           | metadata                                               |
 | `GetComputeInstanceQueryParamFieldsRaw`                | raw                                                    |
+| `GetComputeInstanceQueryParamFieldsMapped`             | mapped                                                 |

@@ -47,7 +47,7 @@ func main() {
     res, err := s.Performance.CreatePerformanceFeedback(ctx, operations.CreatePerformanceFeedbackRequest{
         PerformanceFeedback: shared.PerformanceFeedback{
             CreatedAt: types.MustNewTimeFromString("2023-04-11T16:21:53.862Z"),
-            ID: unifiedgosdk.Pointer("0fd8c52d-c2ae-4f2d-a331-cf96bc63d2f2"),
+            ID: unifiedgosdk.Pointer("bb28091f-8ebc-497b-8aa9-d99b5df4a597"),
             IsVisible: unifiedgosdk.Pointer(true),
             Message: unifiedgosdk.Pointer("Aestus viscus curo iure cernuus contigo damno decor carpo succedo est tergiversatio."),
             Metadata: []shared.PerformanceMetadata{},
@@ -56,7 +56,7 @@ func main() {
                 "mathematics",
             },
             Type: shared.PerformanceFeedbackTypePraise.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-17T14:47:06.100Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-18T06:25:58.199Z"),
             UserID: "<id>",
         },
         ConnectionID: "<id>",
@@ -65,7 +65,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceFeedback != nil {
-        // handle response
+        switch res.PerformanceFeedback.Mapped.Type {
+            case shared.PerformanceFeedbackMappedTypeMapOfAny:
+                // res.PerformanceFeedback.Mapped.MapOfAny is populated
+            case shared.PerformanceFeedbackMappedTypeStr:
+                // res.PerformanceFeedback.Mapped.Str is populated
+            case shared.PerformanceFeedbackMappedTypeNumber:
+                // res.PerformanceFeedback.Mapped.Number is populated
+            case shared.PerformanceFeedbackMappedTypeBoolean:
+                // res.PerformanceFeedback.Mapped.Boolean is populated
+            case shared.PerformanceFeedbackMappedTypeArrayOfPerformanceFeedback5:
+                // res.PerformanceFeedback.Mapped.ArrayOfPerformanceFeedback5 is populated
+        }
+
     }
 }
 ```
@@ -118,14 +130,14 @@ func main() {
         PerformanceGoal: shared.PerformanceGoal{
             CreatedAt: types.MustNewTimeFromString("2020-01-09T20:43:07.380Z"),
             Description: unifiedgosdk.Pointer("Vel facere valeo vallum degero vado thymum patruus."),
-            DueAt: types.MustNewTimeFromString("2026-09-29T13:55:33.705Z"),
-            ID: unifiedgosdk.Pointer("120a7e01-db0f-4183-bc4e-f95d70c1f1c6"),
+            DueAt: types.MustNewTimeFromString("2026-09-30T12:09:16.677Z"),
+            ID: unifiedgosdk.Pointer("448ce40b-8ac0-4a27-8610-dd23687f32ab"),
             Metadata: []shared.PerformanceMetadata{},
             Milestones: []shared.PerformanceGoalMilestone{
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](10.0),
-                    DueAt: types.MustNewTimeFromString("2026-08-03T05:58:30.425Z"),
-                    ID: unifiedgosdk.Pointer("02aaf98c-decd-4889-8687-a5e4bf36c112"),
+                    DueAt: types.MustNewTimeFromString("2026-08-04T03:41:04.416Z"),
+                    ID: unifiedgosdk.Pointer("39184040-2f5d-438f-bea4-da537ef83a3c"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Balanced system-worthy collaboration",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -134,8 +146,8 @@ func main() {
                 },
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](0.0),
-                    DueAt: types.MustNewTimeFromString("2026-10-09T12:47:15.430Z"),
-                    ID: unifiedgosdk.Pointer("82c1a5d7-5b4c-4d58-8982-0c7230f32202"),
+                    DueAt: types.MustNewTimeFromString("2026-10-10T11:06:22.853Z"),
+                    ID: unifiedgosdk.Pointer("fb3f4a6b-959e-440b-8143-6457fd216bb5"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Persevering zero tolerance forecast",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -144,8 +156,8 @@ func main() {
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](31.0),
                     Description: unifiedgosdk.Pointer("Adiuvo ullus magnam eos cohors."),
-                    DueAt: types.MustNewTimeFromString("2026-12-13T02:38:54.823Z"),
-                    ID: unifiedgosdk.Pointer("2fcaecb4-581e-412e-bb89-ab5a47c19ed2"),
+                    DueAt: types.MustNewTimeFromString("2026-12-14T01:33:07.452Z"),
+                    ID: unifiedgosdk.Pointer("75646697-71e3-4ebd-a7ad-00c14f0fbcf7"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Networked logistical toolset",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -154,10 +166,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("User-centric radical parallelism"),
             Progress: unifiedgosdk.Pointer[float64](3.0),
-            StartAt: types.MustNewTimeFromString("2025-09-13T14:28:00.434Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-14T09:14:43.665Z"),
             Status: shared.PerformanceGoalStatusClosed.ToPointer(),
             Type: shared.PerformanceGoalSchemasTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-08T07:18:44.206Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T16:23:23.468Z"),
             Weight: unifiedgosdk.Pointer[float64](5.0),
         },
         ConnectionID: "<id>",
@@ -166,7 +178,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceGoal != nil {
-        // handle response
+        switch res.PerformanceGoal.Mapped.Type {
+            case shared.PerformanceGoalMappedTypeMapOfAny:
+                // res.PerformanceGoal.Mapped.MapOfAny is populated
+            case shared.PerformanceGoalMappedTypeStr:
+                // res.PerformanceGoal.Mapped.Str is populated
+            case shared.PerformanceGoalMappedTypeNumber:
+                // res.PerformanceGoal.Mapped.Number is populated
+            case shared.PerformanceGoalMappedTypeBoolean:
+                // res.PerformanceGoal.Mapped.Boolean is populated
+            case shared.PerformanceGoalMappedTypeArrayOfPerformanceGoal5:
+                // res.PerformanceGoal.Mapped.ArrayOfPerformanceGoal5 is populated
+        }
+
     }
 }
 ```
@@ -204,6 +228,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -221,7 +246,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceCycle != nil {
-        // handle response
+        switch res.PerformanceCycle.Mapped.Type {
+            case shared.PerformanceCycleMappedTypeMapOfAny:
+                // res.PerformanceCycle.Mapped.MapOfAny is populated
+            case shared.PerformanceCycleMappedTypeStr:
+                // res.PerformanceCycle.Mapped.Str is populated
+            case shared.PerformanceCycleMappedTypeNumber:
+                // res.PerformanceCycle.Mapped.Number is populated
+            case shared.PerformanceCycleMappedTypeBoolean:
+                // res.PerformanceCycle.Mapped.Boolean is populated
+            case shared.PerformanceCycleMappedTypeArrayOfPerformanceCycle5:
+                // res.PerformanceCycle.Mapped.ArrayOfPerformanceCycle5 is populated
+        }
+
     }
 }
 ```
@@ -259,6 +296,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -276,7 +314,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceFeedback != nil {
-        // handle response
+        switch res.PerformanceFeedback.Mapped.Type {
+            case shared.PerformanceFeedbackMappedTypeMapOfAny:
+                // res.PerformanceFeedback.Mapped.MapOfAny is populated
+            case shared.PerformanceFeedbackMappedTypeStr:
+                // res.PerformanceFeedback.Mapped.Str is populated
+            case shared.PerformanceFeedbackMappedTypeNumber:
+                // res.PerformanceFeedback.Mapped.Number is populated
+            case shared.PerformanceFeedbackMappedTypeBoolean:
+                // res.PerformanceFeedback.Mapped.Boolean is populated
+            case shared.PerformanceFeedbackMappedTypeArrayOfPerformanceFeedback5:
+                // res.PerformanceFeedback.Mapped.ArrayOfPerformanceFeedback5 is populated
+        }
+
     }
 }
 ```
@@ -314,6 +364,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -331,7 +382,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceGoal != nil {
-        // handle response
+        switch res.PerformanceGoal.Mapped.Type {
+            case shared.PerformanceGoalMappedTypeMapOfAny:
+                // res.PerformanceGoal.Mapped.MapOfAny is populated
+            case shared.PerformanceGoalMappedTypeStr:
+                // res.PerformanceGoal.Mapped.Str is populated
+            case shared.PerformanceGoalMappedTypeNumber:
+                // res.PerformanceGoal.Mapped.Number is populated
+            case shared.PerformanceGoalMappedTypeBoolean:
+                // res.PerformanceGoal.Mapped.Boolean is populated
+            case shared.PerformanceGoalMappedTypeArrayOfPerformanceGoal5:
+                // res.PerformanceGoal.Mapped.ArrayOfPerformanceGoal5 is populated
+        }
+
     }
 }
 ```
@@ -369,6 +432,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -386,7 +450,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceReview != nil {
-        // handle response
+        switch res.PerformanceReview.Mapped.Type {
+            case shared.PerformanceReviewMappedTypeMapOfAny:
+                // res.PerformanceReview.Mapped.MapOfAny is populated
+            case shared.PerformanceReviewMappedTypeStr:
+                // res.PerformanceReview.Mapped.Str is populated
+            case shared.PerformanceReviewMappedTypeNumber:
+                // res.PerformanceReview.Mapped.Number is populated
+            case shared.PerformanceReviewMappedTypeBoolean:
+                // res.PerformanceReview.Mapped.Boolean is populated
+            case shared.PerformanceReviewMappedTypeArrayOfPerformanceReview5:
+                // res.PerformanceReview.Mapped.ArrayOfPerformanceReview5 is populated
+        }
+
     }
 }
 ```
@@ -655,14 +731,14 @@ func main() {
         PerformanceGoal: shared.PerformanceGoal{
             CreatedAt: types.MustNewTimeFromString("2020-01-09T20:43:07.380Z"),
             Description: unifiedgosdk.Pointer("Vel facere valeo vallum degero vado thymum patruus."),
-            DueAt: types.MustNewTimeFromString("2026-09-29T13:55:33.711Z"),
-            ID: unifiedgosdk.Pointer("ed340f9b-ecb7-493a-a5d1-59ac2dfa4bd5"),
+            DueAt: types.MustNewTimeFromString("2026-09-30T12:09:16.688Z"),
+            ID: unifiedgosdk.Pointer("79081d7b-ccc8-4bd3-9d1b-d66c083dcea0"),
             Metadata: []shared.PerformanceMetadata{},
             Milestones: []shared.PerformanceGoalMilestone{
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](10.0),
-                    DueAt: types.MustNewTimeFromString("2026-08-03T05:58:30.431Z"),
-                    ID: unifiedgosdk.Pointer("ed955478-cb38-4977-8b2c-71edc7a910e2"),
+                    DueAt: types.MustNewTimeFromString("2026-08-04T03:41:04.427Z"),
+                    ID: unifiedgosdk.Pointer("e328207e-52a7-44c9-9805-46a33ad07d35"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Balanced system-worthy collaboration",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -671,8 +747,8 @@ func main() {
                 },
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](0.0),
-                    DueAt: types.MustNewTimeFromString("2026-10-09T12:47:15.436Z"),
-                    ID: unifiedgosdk.Pointer("ed6ba98f-53ce-4b7e-b48d-d020ee87e0c1"),
+                    DueAt: types.MustNewTimeFromString("2026-10-10T11:06:22.863Z"),
+                    ID: unifiedgosdk.Pointer("83e781d4-2497-4420-9a19-8a3c25d8181f"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Persevering zero tolerance forecast",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -681,8 +757,8 @@ func main() {
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](31.0),
                     Description: unifiedgosdk.Pointer("Adiuvo ullus magnam eos cohors."),
-                    DueAt: types.MustNewTimeFromString("2026-12-13T02:38:54.829Z"),
-                    ID: unifiedgosdk.Pointer("a4665187-79c1-4fa2-b7bf-7fbf4124322a"),
+                    DueAt: types.MustNewTimeFromString("2026-12-14T01:33:07.463Z"),
+                    ID: unifiedgosdk.Pointer("c35ad59c-7879-4746-9a84-bdef0d32334e"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Networked logistical toolset",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -691,10 +767,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("User-centric radical parallelism"),
             Progress: unifiedgosdk.Pointer[float64](3.0),
-            StartAt: types.MustNewTimeFromString("2025-09-13T14:28:00.439Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-14T09:14:43.674Z"),
             Status: shared.PerformanceGoalStatusClosed.ToPointer(),
             Type: shared.PerformanceGoalSchemasTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-08T07:18:44.208Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T16:23:23.473Z"),
             Weight: unifiedgosdk.Pointer[float64](5.0),
         },
         ConnectionID: "<id>",
@@ -704,7 +780,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceGoal != nil {
-        // handle response
+        switch res.PerformanceGoal.Mapped.Type {
+            case shared.PerformanceGoalMappedTypeMapOfAny:
+                // res.PerformanceGoal.Mapped.MapOfAny is populated
+            case shared.PerformanceGoalMappedTypeStr:
+                // res.PerformanceGoal.Mapped.Str is populated
+            case shared.PerformanceGoalMappedTypeNumber:
+                // res.PerformanceGoal.Mapped.Number is populated
+            case shared.PerformanceGoalMappedTypeBoolean:
+                // res.PerformanceGoal.Mapped.Boolean is populated
+            case shared.PerformanceGoalMappedTypeArrayOfPerformanceGoal5:
+                // res.PerformanceGoal.Mapped.ArrayOfPerformanceGoal5 is populated
+        }
+
     }
 }
 ```
@@ -812,14 +900,14 @@ func main() {
         PerformanceGoal: shared.PerformanceGoal{
             CreatedAt: types.MustNewTimeFromString("2020-01-09T20:43:07.380Z"),
             Description: unifiedgosdk.Pointer("Vel facere valeo vallum degero vado thymum patruus."),
-            DueAt: types.MustNewTimeFromString("2026-09-29T13:55:33.711Z"),
-            ID: unifiedgosdk.Pointer("ed340f9b-ecb7-493a-a5d1-59ac2dfa4bd5"),
+            DueAt: types.MustNewTimeFromString("2026-09-30T12:09:16.688Z"),
+            ID: unifiedgosdk.Pointer("79081d7b-ccc8-4bd3-9d1b-d66c083dcea0"),
             Metadata: []shared.PerformanceMetadata{},
             Milestones: []shared.PerformanceGoalMilestone{
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](10.0),
-                    DueAt: types.MustNewTimeFromString("2026-08-03T05:58:30.431Z"),
-                    ID: unifiedgosdk.Pointer("ed955478-cb38-4977-8b2c-71edc7a910e2"),
+                    DueAt: types.MustNewTimeFromString("2026-08-04T03:41:04.427Z"),
+                    ID: unifiedgosdk.Pointer("e328207e-52a7-44c9-9805-46a33ad07d35"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Balanced system-worthy collaboration",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -828,8 +916,8 @@ func main() {
                 },
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](0.0),
-                    DueAt: types.MustNewTimeFromString("2026-10-09T12:47:15.436Z"),
-                    ID: unifiedgosdk.Pointer("ed6ba98f-53ce-4b7e-b48d-d020ee87e0c1"),
+                    DueAt: types.MustNewTimeFromString("2026-10-10T11:06:22.863Z"),
+                    ID: unifiedgosdk.Pointer("83e781d4-2497-4420-9a19-8a3c25d8181f"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Persevering zero tolerance forecast",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -838,8 +926,8 @@ func main() {
                 shared.PerformanceGoalMilestone{
                     CurrentValue: unifiedgosdk.Pointer[float64](31.0),
                     Description: unifiedgosdk.Pointer("Adiuvo ullus magnam eos cohors."),
-                    DueAt: types.MustNewTimeFromString("2026-12-13T02:38:54.829Z"),
-                    ID: unifiedgosdk.Pointer("a4665187-79c1-4fa2-b7bf-7fbf4124322a"),
+                    DueAt: types.MustNewTimeFromString("2026-12-14T01:33:07.463Z"),
+                    ID: unifiedgosdk.Pointer("c35ad59c-7879-4746-9a84-bdef0d32334e"),
                     IsCompleted: unifiedgosdk.Pointer(true),
                     Name: "Networked logistical toolset",
                     TargetValue: unifiedgosdk.Pointer[float64](32.0),
@@ -848,10 +936,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("User-centric radical parallelism"),
             Progress: unifiedgosdk.Pointer[float64](3.0),
-            StartAt: types.MustNewTimeFromString("2025-09-13T14:28:00.439Z"),
+            StartAt: types.MustNewTimeFromString("2025-09-14T09:14:43.674Z"),
             Status: shared.PerformanceGoalStatusClosed.ToPointer(),
             Type: shared.PerformanceGoalSchemasTypeCompany.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-10-08T07:18:44.208Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-08T16:23:23.473Z"),
             Weight: unifiedgosdk.Pointer[float64](5.0),
         },
         ConnectionID: "<id>",
@@ -861,7 +949,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceGoal != nil {
-        // handle response
+        switch res.PerformanceGoal.Mapped.Type {
+            case shared.PerformanceGoalMappedTypeMapOfAny:
+                // res.PerformanceGoal.Mapped.MapOfAny is populated
+            case shared.PerformanceGoalMappedTypeStr:
+                // res.PerformanceGoal.Mapped.Str is populated
+            case shared.PerformanceGoalMappedTypeNumber:
+                // res.PerformanceGoal.Mapped.Number is populated
+            case shared.PerformanceGoalMappedTypeBoolean:
+                // res.PerformanceGoal.Mapped.Boolean is populated
+            case shared.PerformanceGoalMappedTypeArrayOfPerformanceGoal5:
+                // res.PerformanceGoal.Mapped.ArrayOfPerformanceGoal5 is populated
+        }
+
     }
 }
 ```

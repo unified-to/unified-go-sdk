@@ -53,6 +53,7 @@ const (
 	ListComputeInstancesQueryParamFieldsTerminatedAt       ListComputeInstancesQueryParamFields = "terminated_at"
 	ListComputeInstancesQueryParamFieldsMetadata           ListComputeInstancesQueryParamFields = "metadata"
 	ListComputeInstancesQueryParamFieldsRaw                ListComputeInstancesQueryParamFields = "raw"
+	ListComputeInstancesQueryParamFieldsMapped             ListComputeInstancesQueryParamFields = "mapped"
 )
 
 func (e ListComputeInstancesQueryParamFields) ToPointer() *ListComputeInstancesQueryParamFields {
@@ -103,6 +104,7 @@ func ListComputeInstancesQueryParamFieldsValues() []ListComputeInstancesQueryPar
 		ListComputeInstancesQueryParamFieldsTerminatedAt,
 		ListComputeInstancesQueryParamFieldsMetadata,
 		ListComputeInstancesQueryParamFieldsRaw,
+		ListComputeInstancesQueryParamFieldsMapped,
 	}
 }
 func (e *ListComputeInstancesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -192,6 +194,8 @@ func (e *ListComputeInstancesQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListComputeInstancesQueryParamFields(v)
 		return nil
 	default:

@@ -34,6 +34,7 @@ const (
 	CreateCrmLeadQueryParamFieldsMetadata         CreateCrmLeadQueryParamFields = "metadata"
 	CreateCrmLeadQueryParamFieldsVehicleIds       CreateCrmLeadQueryParamFields = "vehicle_ids"
 	CreateCrmLeadQueryParamFieldsRaw              CreateCrmLeadQueryParamFields = "raw"
+	CreateCrmLeadQueryParamFieldsMapped           CreateCrmLeadQueryParamFields = "mapped"
 	CreateCrmLeadQueryParamFieldsUnifiedPersonIds CreateCrmLeadQueryParamFields = "__unified_person_ids"
 )
 
@@ -66,6 +67,7 @@ func CreateCrmLeadQueryParamFieldsValues() []CreateCrmLeadQueryParamFields {
 		CreateCrmLeadQueryParamFieldsMetadata,
 		CreateCrmLeadQueryParamFieldsVehicleIds,
 		CreateCrmLeadQueryParamFieldsRaw,
+		CreateCrmLeadQueryParamFieldsMapped,
 		CreateCrmLeadQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -118,6 +120,8 @@ func (e *CreateCrmLeadQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "vehicle_ids":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = CreateCrmLeadQueryParamFields(v)

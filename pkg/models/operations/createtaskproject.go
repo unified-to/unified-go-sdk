@@ -24,6 +24,7 @@ const (
 	CreateTaskProjectQueryParamFieldsHasChildren CreateTaskProjectQueryParamFields = "has_children"
 	CreateTaskProjectQueryParamFieldsMetadata    CreateTaskProjectQueryParamFields = "metadata"
 	CreateTaskProjectQueryParamFieldsRaw         CreateTaskProjectQueryParamFields = "raw"
+	CreateTaskProjectQueryParamFieldsMapped      CreateTaskProjectQueryParamFields = "mapped"
 )
 
 func (e CreateTaskProjectQueryParamFields) ToPointer() *CreateTaskProjectQueryParamFields {
@@ -45,6 +46,7 @@ func CreateTaskProjectQueryParamFieldsValues() []CreateTaskProjectQueryParamFiel
 		CreateTaskProjectQueryParamFieldsHasChildren,
 		CreateTaskProjectQueryParamFieldsMetadata,
 		CreateTaskProjectQueryParamFieldsRaw,
+		CreateTaskProjectQueryParamFieldsMapped,
 	}
 }
 func (e *CreateTaskProjectQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *CreateTaskProjectQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateTaskProjectQueryParamFields(v)
 		return nil
 	default:

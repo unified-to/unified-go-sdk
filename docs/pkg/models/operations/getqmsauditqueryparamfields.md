@@ -38,3 +38,4 @@ value := operations.GetQmsAuditQueryParamFieldsID
 | `GetQmsAuditQueryParamFieldsURL`            | url                                         |
 | `GetQmsAuditQueryParamFieldsMetadata`       | metadata                                    |
 | `GetQmsAuditQueryParamFieldsRaw`            | raw                                         |
+| `GetQmsAuditQueryParamFieldsMapped`         | mapped                                      |

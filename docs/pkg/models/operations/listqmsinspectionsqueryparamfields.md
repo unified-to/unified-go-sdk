@@ -43,3 +43,4 @@ value := operations.ListQmsInspectionsQueryParamFieldsID
 | `ListQmsInspectionsQueryParamFieldsURL`               | url                                                   |
 | `ListQmsInspectionsQueryParamFieldsMetadata`          | metadata                                              |
 | `ListQmsInspectionsQueryParamFieldsRaw`               | raw                                                   |
+| `ListQmsInspectionsQueryParamFieldsMapped`            | mapped                                                |

@@ -40,6 +40,7 @@ const (
 	GetCommerceItemvariantQueryParamFieldsMetadata          GetCommerceItemvariantQueryParamFields = "metadata"
 	GetCommerceItemvariantQueryParamFieldsItems             GetCommerceItemvariantQueryParamFields = "items"
 	GetCommerceItemvariantQueryParamFieldsRaw               GetCommerceItemvariantQueryParamFields = "raw"
+	GetCommerceItemvariantQueryParamFieldsMapped            GetCommerceItemvariantQueryParamFields = "mapped"
 )
 
 func (e GetCommerceItemvariantQueryParamFields) ToPointer() *GetCommerceItemvariantQueryParamFields {
@@ -77,6 +78,7 @@ func GetCommerceItemvariantQueryParamFieldsValues() []GetCommerceItemvariantQuer
 		GetCommerceItemvariantQueryParamFieldsMetadata,
 		GetCommerceItemvariantQueryParamFieldsItems,
 		GetCommerceItemvariantQueryParamFieldsRaw,
+		GetCommerceItemvariantQueryParamFieldsMapped,
 	}
 }
 func (e *GetCommerceItemvariantQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -140,6 +142,8 @@ func (e *GetCommerceItemvariantQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "items":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetCommerceItemvariantQueryParamFields(v)
 		return nil
 	default:

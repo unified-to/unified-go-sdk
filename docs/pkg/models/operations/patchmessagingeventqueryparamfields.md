@@ -24,4 +24,5 @@ value := operations.PatchMessagingEventQueryParamFieldsID
 | `PatchMessagingEventQueryParamFieldsUser`                | user                                                     |
 | `PatchMessagingEventQueryParamFieldsMetadata`            | metadata                                                 |
 | `PatchMessagingEventQueryParamFieldsRaw`                 | raw                                                      |
+| `PatchMessagingEventQueryParamFieldsMapped`              | mapped                                                   |
 | `PatchMessagingEventQueryParamFieldsIsReplacingOriginal` | is_replacing_original                                    |

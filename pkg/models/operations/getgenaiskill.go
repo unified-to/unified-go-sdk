@@ -19,6 +19,7 @@ const (
 	GetGenaiSkillQueryParamFieldsDescription GetGenaiSkillQueryParamFields = "description"
 	GetGenaiSkillQueryParamFieldsVersion     GetGenaiSkillQueryParamFields = "version"
 	GetGenaiSkillQueryParamFieldsRaw         GetGenaiSkillQueryParamFields = "raw"
+	GetGenaiSkillQueryParamFieldsMapped      GetGenaiSkillQueryParamFields = "mapped"
 )
 
 func (e GetGenaiSkillQueryParamFields) ToPointer() *GetGenaiSkillQueryParamFields {
@@ -35,6 +36,7 @@ func GetGenaiSkillQueryParamFieldsValues() []GetGenaiSkillQueryParamFields {
 		GetGenaiSkillQueryParamFieldsDescription,
 		GetGenaiSkillQueryParamFieldsVersion,
 		GetGenaiSkillQueryParamFieldsRaw,
+		GetGenaiSkillQueryParamFieldsMapped,
 	}
 }
 func (e *GetGenaiSkillQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -56,6 +58,8 @@ func (e *GetGenaiSkillQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "version":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetGenaiSkillQueryParamFields(v)
 		return nil
 	default:

@@ -30,3 +30,4 @@ value := operations.CreatePrintingQuoteQueryParamFieldsID
 | `CreatePrintingQuoteQueryParamFieldsShippingOptions` | shipping_options                                     |
 | `CreatePrintingQuoteQueryParamFieldsMetadata`        | metadata                                             |
 | `CreatePrintingQuoteQueryParamFieldsRaw`             | raw                                                  |
+| `CreatePrintingQuoteQueryParamFieldsMapped`          | mapped                                               |

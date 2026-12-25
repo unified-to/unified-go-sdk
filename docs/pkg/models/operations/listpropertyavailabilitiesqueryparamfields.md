@@ -28,3 +28,4 @@ value := operations.ListPropertyAvailabilitiesQueryParamFieldsListingID
 | `ListPropertyAvailabilitiesQueryParamFieldsReservationIds` | reservation_ids                                            |
 | `ListPropertyAvailabilitiesQueryParamFieldsRateplanID`     | rateplan_id                                                |
 | `ListPropertyAvailabilitiesQueryParamFieldsRaw`            | raw                                                        |
+| `ListPropertyAvailabilitiesQueryParamFieldsMapped`         | mapped                                                     |

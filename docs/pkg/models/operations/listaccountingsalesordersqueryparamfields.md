@@ -51,3 +51,4 @@ value := operations.ListAccountingSalesordersQueryParamFieldsID
 | `ListAccountingSalesordersQueryParamFieldsPaidAmount`          | paid_amount                                                    |
 | `ListAccountingSalesordersQueryParamFieldsBalanceAmount`       | balance_amount                                                 |
 | `ListAccountingSalesordersQueryParamFieldsRaw`                 | raw                                                            |
+| `ListAccountingSalesordersQueryParamFieldsMapped`              | mapped                                                         |

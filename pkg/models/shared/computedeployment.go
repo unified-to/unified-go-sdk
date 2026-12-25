@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -40,6 +42,274 @@ func (e *Environment) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type ComputeDeployment1 struct {
+}
+
+func (c ComputeDeployment1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeDeployment1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computedeployment1
+// #endregion class-body-computedeployment1
+
+type ComputeDeployment5Type string
+
+const (
+	ComputeDeployment5TypeComputeDeployment1 ComputeDeployment5Type = "ComputeDeployment_1"
+	ComputeDeployment5TypeStr                ComputeDeployment5Type = "str"
+	ComputeDeployment5TypeNumber             ComputeDeployment5Type = "number"
+	ComputeDeployment5TypeBoolean            ComputeDeployment5Type = "boolean"
+)
+
+type ComputeDeployment5 struct {
+	ComputeDeployment1 *ComputeDeployment1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type ComputeDeployment5Type
+}
+
+func CreateComputeDeployment5ComputeDeployment1(computeDeployment1 ComputeDeployment1) ComputeDeployment5 {
+	typ := ComputeDeployment5TypeComputeDeployment1
+
+	return ComputeDeployment5{
+		ComputeDeployment1: &computeDeployment1,
+		Type:               typ,
+	}
+}
+
+func CreateComputeDeployment5Str(str string) ComputeDeployment5 {
+	typ := ComputeDeployment5TypeStr
+
+	return ComputeDeployment5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeDeployment5Number(number float64) ComputeDeployment5 {
+	typ := ComputeDeployment5TypeNumber
+
+	return ComputeDeployment5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeDeployment5Boolean(boolean bool) ComputeDeployment5 {
+	typ := ComputeDeployment5TypeBoolean
+
+	return ComputeDeployment5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeDeployment5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeDeployment5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeDeployment1 ComputeDeployment1 = ComputeDeployment1{}
+	if err := utils.UnmarshalJSON(data, &computeDeployment1, "", true, nil); err == nil {
+		u.ComputeDeployment1 = &computeDeployment1
+		u.Type = ComputeDeployment5TypeComputeDeployment1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeDeployment5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeDeployment5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeDeployment5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeDeployment5", string(data))
+}
+
+func (u ComputeDeployment5) MarshalJSON() ([]byte, error) {
+	if u.ComputeDeployment1 != nil {
+		return utils.MarshalJSON(u.ComputeDeployment1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeDeployment5: all fields are null")
+}
+
+type ComputeDeploymentMappedType string
+
+const (
+	ComputeDeploymentMappedTypeMapOfAny                  ComputeDeploymentMappedType = "mapOfAny"
+	ComputeDeploymentMappedTypeStr                       ComputeDeploymentMappedType = "str"
+	ComputeDeploymentMappedTypeNumber                    ComputeDeploymentMappedType = "number"
+	ComputeDeploymentMappedTypeBoolean                   ComputeDeploymentMappedType = "boolean"
+	ComputeDeploymentMappedTypeArrayOfComputeDeployment5 ComputeDeploymentMappedType = "arrayOfComputeDeployment5"
+)
+
+// ComputeDeploymentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeDeploymentMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfComputeDeployment5 []ComputeDeployment5 `queryParam:"inline" union:"member"`
+
+	Type ComputeDeploymentMappedType
+}
+
+func CreateComputeDeploymentMappedMapOfAny(mapOfAny map[string]any) ComputeDeploymentMapped {
+	typ := ComputeDeploymentMappedTypeMapOfAny
+
+	return ComputeDeploymentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeDeploymentMappedStr(str string) ComputeDeploymentMapped {
+	typ := ComputeDeploymentMappedTypeStr
+
+	return ComputeDeploymentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeDeploymentMappedNumber(number float64) ComputeDeploymentMapped {
+	typ := ComputeDeploymentMappedTypeNumber
+
+	return ComputeDeploymentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeDeploymentMappedBoolean(boolean bool) ComputeDeploymentMapped {
+	typ := ComputeDeploymentMappedTypeBoolean
+
+	return ComputeDeploymentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeDeploymentMappedArrayOfComputeDeployment5(arrayOfComputeDeployment5 []ComputeDeployment5) ComputeDeploymentMapped {
+	typ := ComputeDeploymentMappedTypeArrayOfComputeDeployment5
+
+	return ComputeDeploymentMapped{
+		ArrayOfComputeDeployment5: arrayOfComputeDeployment5,
+		Type:                      typ,
+	}
+}
+
+func (u *ComputeDeploymentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeDeploymentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeDeploymentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeDeploymentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeDeploymentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeDeploymentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeDeployment5 []ComputeDeployment5 = []ComputeDeployment5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeDeployment5, "", true, nil); err == nil {
+		u.ArrayOfComputeDeployment5 = arrayOfComputeDeployment5
+		u.Type = ComputeDeploymentMappedTypeArrayOfComputeDeployment5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeDeploymentMapped", string(data))
+}
+
+func (u ComputeDeploymentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeDeployment5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeDeployment5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeDeploymentMapped: all fields are null")
 }
 
 // ComputeDeploymentStatus - Normalized deployment status; set to CANCELED on update to cancel
@@ -141,6 +411,8 @@ type ComputeDeployment struct {
 	ID *string `json:"id,omitempty"`
 	// Container image deployed, for image-based services
 	Image *string `json:"image,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ComputeDeploymentMapped `json:"mapped,omitempty"`
 	// Vendor labels, tags and metadata
 	Metadata []ComputeMetadata `json:"metadata,omitempty"`
 	// Raw data from integration
@@ -231,6 +503,13 @@ func (c *ComputeDeployment) GetImage() *string {
 		return nil
 	}
 	return c.Image
+}
+
+func (c *ComputeDeployment) GetMapped() *ComputeDeploymentMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeDeployment) GetMetadata() []ComputeMetadata {

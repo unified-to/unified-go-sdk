@@ -25,3 +25,4 @@ value := operations.CreateRepoOrganizationQueryParamFieldsID
 | `CreateRepoOrganizationQueryParamFieldsUserIds`     | user_ids                                            |
 | `CreateRepoOrganizationQueryParamFieldsMetadata`    | metadata                                            |
 | `CreateRepoOrganizationQueryParamFieldsRaw`         | raw                                                 |
+| `CreateRepoOrganizationQueryParamFieldsMapped`      | mapped                                              |

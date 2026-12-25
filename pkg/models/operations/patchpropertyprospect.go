@@ -33,6 +33,7 @@ const (
 	PatchPropertyProspectQueryParamFieldsNotes           PatchPropertyProspectQueryParamFields = "notes"
 	PatchPropertyProspectQueryParamFieldsMetadata        PatchPropertyProspectQueryParamFields = "metadata"
 	PatchPropertyProspectQueryParamFieldsRaw             PatchPropertyProspectQueryParamFields = "raw"
+	PatchPropertyProspectQueryParamFieldsMapped          PatchPropertyProspectQueryParamFields = "mapped"
 )
 
 func (e PatchPropertyProspectQueryParamFields) ToPointer() *PatchPropertyProspectQueryParamFields {
@@ -63,6 +64,7 @@ func PatchPropertyProspectQueryParamFieldsValues() []PatchPropertyProspectQueryP
 		PatchPropertyProspectQueryParamFieldsNotes,
 		PatchPropertyProspectQueryParamFieldsMetadata,
 		PatchPropertyProspectQueryParamFieldsRaw,
+		PatchPropertyProspectQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPropertyProspectQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -112,6 +114,8 @@ func (e *PatchPropertyProspectQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPropertyProspectQueryParamFields(v)
 		return nil
 	default:

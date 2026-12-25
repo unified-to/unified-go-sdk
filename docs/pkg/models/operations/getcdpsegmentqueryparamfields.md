@@ -29,3 +29,4 @@ value := operations.GetCdpSegmentQueryParamFieldsID
 | `GetCdpSegmentQueryParamFieldsSourceID`    | source_id                                  |
 | `GetCdpSegmentQueryParamFieldsMetadata`    | metadata                                   |
 | `GetCdpSegmentQueryParamFieldsRaw`         | raw                                        |
+| `GetCdpSegmentQueryParamFieldsMapped`      | mapped                                     |

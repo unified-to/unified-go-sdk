@@ -41,3 +41,4 @@ value := operations.CreateVerificationRequestQueryParamFieldsID
 | `CreateVerificationRequestQueryParamFieldsResponseSource`            | response_source                                                      |
 | `CreateVerificationRequestQueryParamFieldsMetadata`                  | metadata                                                             |
 | `CreateVerificationRequestQueryParamFieldsRaw`                       | raw                                                                  |
+| `CreateVerificationRequestQueryParamFieldsMapped`                    | mapped                                                               |

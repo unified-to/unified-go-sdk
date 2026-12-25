@@ -24,3 +24,4 @@ value := operations.GetComputeRegionQueryParamFieldsID
 | `GetComputeRegionQueryParamFieldsGpuModels` | gpu_models                                  |
 | `GetComputeRegionQueryParamFieldsMetadata`  | metadata                                    |
 | `GetComputeRegionQueryParamFieldsRaw`       | raw                                         |
+| `GetComputeRegionQueryParamFieldsMapped`    | mapped                                      |

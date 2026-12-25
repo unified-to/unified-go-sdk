@@ -32,3 +32,4 @@ value := operations.ListHealthcareAllergiesQueryParamFieldsID
 | `ListHealthcareAllergiesQueryParamFieldsNotes`          | notes                                                   |
 | `ListHealthcareAllergiesQueryParamFieldsMetadata`       | metadata                                                |
 | `ListHealthcareAllergiesQueryParamFieldsRaw`            | raw                                                     |
+| `ListHealthcareAllergiesQueryParamFieldsMapped`         | mapped                                                  |

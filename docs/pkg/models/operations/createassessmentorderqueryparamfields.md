@@ -57,3 +57,4 @@ value := operations.CreateAssessmentOrderQueryParamFieldsID
 | `CreateAssessmentOrderQueryParamFieldsResponseAttributes`        | response_attributes                                              |
 | `CreateAssessmentOrderQueryParamFieldsMetadata`                  | metadata                                                         |
 | `CreateAssessmentOrderQueryParamFieldsRaw`                       | raw                                                              |
+| `CreateAssessmentOrderQueryParamFieldsMapped`                    | mapped                                                           |

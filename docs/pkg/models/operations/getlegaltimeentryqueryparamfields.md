@@ -34,3 +34,4 @@ value := operations.GetLegalTimeentryQueryParamFieldsID
 | `GetLegalTimeentryQueryParamFieldsTaskCode`        | task_code                                          |
 | `GetLegalTimeentryQueryParamFieldsMetadata`        | metadata                                           |
 | `GetLegalTimeentryQueryParamFieldsRaw`             | raw                                                |
+| `GetLegalTimeentryQueryParamFieldsMapped`          | mapped                                             |

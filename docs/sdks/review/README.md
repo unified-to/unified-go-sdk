@@ -57,7 +57,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("504cd279-dd05-4544-901f-a1dcdb7510db"),
+            ID: unifiedgosdk.Pointer("062086a6-ee57-4a70-ae07-29fc9e6d1c2f"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -65,10 +65,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("d9a0c441-a414-4c38-976b-0459585d2cae"),
+                    ID: unifiedgosdk.Pointer("782e5e55-1291-40e5-ae40-f488c627627e"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("c9b903ac-68b0-49bc-ac48-83e7e74066cb"),
+                            ID: unifiedgosdk.Pointer("66cddc29-b2d7-4b97-9740-08e805b72f30"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -83,10 +83,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("d41a6d1b-4681-491c-8850-00a56505e933"),
+                    ID: unifiedgosdk.Pointer("2594e86c-503c-49e7-866e-79c5dbaa1fa0"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("6bacb8df-8a00-4b68-b302-139dc5169720"),
+                            ID: unifiedgosdk.Pointer("c3580df3-4294-4441-bb26-ff07a29717eb"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -104,7 +104,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-13T10:54:25.350Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-14T05:59:56.947Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -114,7 +114,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReview != nil {
-        // handle response
+        switch res.CommerceReview.Mapped.Type {
+            case shared.CommerceReviewMappedTypeMapOfAny:
+                // res.CommerceReview.Mapped.MapOfAny is populated
+            case shared.CommerceReviewMappedTypeStr:
+                // res.CommerceReview.Mapped.Str is populated
+            case shared.CommerceReviewMappedTypeNumber:
+                // res.CommerceReview.Mapped.Number is populated
+            case shared.CommerceReviewMappedTypeBoolean:
+                // res.CommerceReview.Mapped.Boolean is populated
+            case shared.CommerceReviewMappedTypeArrayOfCommerceReview5:
+                // res.CommerceReview.Mapped.ArrayOfCommerceReview5 is populated
+        }
+
     }
 }
 ```
@@ -152,6 +164,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -169,7 +182,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReview != nil {
-        // handle response
+        switch res.CommerceReview.Mapped.Type {
+            case shared.CommerceReviewMappedTypeMapOfAny:
+                // res.CommerceReview.Mapped.MapOfAny is populated
+            case shared.CommerceReviewMappedTypeStr:
+                // res.CommerceReview.Mapped.Str is populated
+            case shared.CommerceReviewMappedTypeNumber:
+                // res.CommerceReview.Mapped.Number is populated
+            case shared.CommerceReviewMappedTypeBoolean:
+                // res.CommerceReview.Mapped.Boolean is populated
+            case shared.CommerceReviewMappedTypeArrayOfCommerceReview5:
+                // res.CommerceReview.Mapped.ArrayOfCommerceReview5 is populated
+        }
+
     }
 }
 ```
@@ -207,6 +232,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -224,7 +250,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PerformanceReview != nil {
-        // handle response
+        switch res.PerformanceReview.Mapped.Type {
+            case shared.PerformanceReviewMappedTypeMapOfAny:
+                // res.PerformanceReview.Mapped.MapOfAny is populated
+            case shared.PerformanceReviewMappedTypeStr:
+                // res.PerformanceReview.Mapped.Str is populated
+            case shared.PerformanceReviewMappedTypeNumber:
+                // res.PerformanceReview.Mapped.Number is populated
+            case shared.PerformanceReviewMappedTypeBoolean:
+                // res.PerformanceReview.Mapped.Boolean is populated
+            case shared.PerformanceReviewMappedTypeArrayOfPerformanceReview5:
+                // res.PerformanceReview.Mapped.ArrayOfPerformanceReview5 is populated
+        }
+
     }
 }
 ```
@@ -262,6 +300,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -279,7 +318,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReview != nil {
-        // handle response
+        switch res.PropertyReview.Mapped.Type {
+            case shared.PropertyReviewMappedTypeMapOfAny:
+                // res.PropertyReview.Mapped.MapOfAny is populated
+            case shared.PropertyReviewMappedTypeStr:
+                // res.PropertyReview.Mapped.Str is populated
+            case shared.PropertyReviewMappedTypeNumber:
+                // res.PropertyReview.Mapped.Number is populated
+            case shared.PropertyReviewMappedTypeBoolean:
+                // res.PropertyReview.Mapped.Boolean is populated
+            case shared.PropertyReviewMappedTypeArrayOfPropertyReview5:
+                // res.PropertyReview.Mapped.ArrayOfPropertyReview5 is populated
+        }
+
     }
 }
 ```
@@ -317,6 +368,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -334,7 +386,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialReview != nil {
-        // handle response
+        switch res.SocialReview.Mapped.Type {
+            case shared.SocialReviewMappedTypeMapOfAny:
+                // res.SocialReview.Mapped.MapOfAny is populated
+            case shared.SocialReviewMappedTypeStr:
+                // res.SocialReview.Mapped.Str is populated
+            case shared.SocialReviewMappedTypeNumber:
+                // res.SocialReview.Mapped.Number is populated
+            case shared.SocialReviewMappedTypeBoolean:
+                // res.SocialReview.Mapped.Boolean is populated
+            case shared.SocialReviewMappedTypeArrayOfSocialReview5:
+                // res.SocialReview.Mapped.ArrayOfSocialReview5 is populated
+        }
+
     }
 }
 ```
@@ -609,7 +673,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("db894ef5-0cf6-44d6-aa70-4707d7c739ce"),
+            ID: unifiedgosdk.Pointer("c6ad7846-49f5-4f60-9b13-0fab90f49dbc"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -617,10 +681,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("ef07571c-1be1-46e8-830e-de17c3c8edbd"),
+                    ID: unifiedgosdk.Pointer("90905456-2a11-4efa-a683-d98ac4f8721a"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("7476f5b8-7d4d-4956-a00f-8ebfe0d7d15c"),
+                            ID: unifiedgosdk.Pointer("6c0c5ed6-554a-46c0-846a-d69e6694b230"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -635,10 +699,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("31736cc7-b38e-4744-8ece-3c79866f3395"),
+                    ID: unifiedgosdk.Pointer("d80e35d0-afad-462a-ad0c-2ce909367b7c"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("4e3461b6-0ebd-4ee6-8610-2b1ff3dfc8d6"),
+                            ID: unifiedgosdk.Pointer("e8acd864-a89f-4ed2-9ed7-ed5ed1f2d1ca"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -656,7 +720,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-13T10:54:25.359Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-14T05:59:56.961Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -667,7 +731,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReview != nil {
-        // handle response
+        switch res.CommerceReview.Mapped.Type {
+            case shared.CommerceReviewMappedTypeMapOfAny:
+                // res.CommerceReview.Mapped.MapOfAny is populated
+            case shared.CommerceReviewMappedTypeStr:
+                // res.CommerceReview.Mapped.Str is populated
+            case shared.CommerceReviewMappedTypeNumber:
+                // res.CommerceReview.Mapped.Number is populated
+            case shared.CommerceReviewMappedTypeBoolean:
+                // res.CommerceReview.Mapped.Boolean is populated
+            case shared.CommerceReviewMappedTypeArrayOfCommerceReview5:
+                // res.CommerceReview.Mapped.ArrayOfCommerceReview5 is populated
+        }
+
     }
 }
 ```
@@ -750,13 +826,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("2e347ef6-e515-4f18-acff-6d3616d0c21a"),
+            ID: unifiedgosdk.Pointer("5cc636a6-5aa2-4af0-b7b4-a89da6d8f0f0"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-04T21:08:29.010Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-05T16:11:03.334Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -765,7 +841,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReview != nil {
-        // handle response
+        switch res.PropertyReview.Mapped.Type {
+            case shared.PropertyReviewMappedTypeMapOfAny:
+                // res.PropertyReview.Mapped.MapOfAny is populated
+            case shared.PropertyReviewMappedTypeStr:
+                // res.PropertyReview.Mapped.Str is populated
+            case shared.PropertyReviewMappedTypeNumber:
+                // res.PropertyReview.Mapped.Number is populated
+            case shared.PropertyReviewMappedTypeBoolean:
+                // res.PropertyReview.Mapped.Boolean is populated
+            case shared.PropertyReviewMappedTypeArrayOfPropertyReview5:
+                // res.PropertyReview.Mapped.ArrayOfPropertyReview5 is populated
+        }
+
     }
 }
 ```
@@ -822,7 +910,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialReview != nil {
-        // handle response
+        switch res.SocialReview.Mapped.Type {
+            case shared.SocialReviewMappedTypeMapOfAny:
+                // res.SocialReview.Mapped.MapOfAny is populated
+            case shared.SocialReviewMappedTypeStr:
+                // res.SocialReview.Mapped.Str is populated
+            case shared.SocialReviewMappedTypeNumber:
+                // res.SocialReview.Mapped.Number is populated
+            case shared.SocialReviewMappedTypeBoolean:
+                // res.SocialReview.Mapped.Boolean is populated
+            case shared.SocialReviewMappedTypeArrayOfSocialReview5:
+                // res.SocialReview.Mapped.ArrayOfSocialReview5 is populated
+        }
+
     }
 }
 ```
@@ -936,7 +1036,7 @@ func main() {
             Content: unifiedgosdk.Pointer("Vix taedium thymum adipiscor amicitia."),
             CreatedAt: types.MustNewTimeFromString("2019-12-12T18:10:22.988Z"),
             HelpfulVotes: unifiedgosdk.Pointer[float64](66.0),
-            ID: unifiedgosdk.Pointer("db894ef5-0cf6-44d6-aa70-4707d7c739ce"),
+            ID: unifiedgosdk.Pointer("c6ad7846-49f5-4f60-9b13-0fab90f49dbc"),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsPublic: unifiedgosdk.Pointer(true),
             IsVerified: unifiedgosdk.Pointer(false),
@@ -944,10 +1044,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Teneo."),
                     Height: unifiedgosdk.Pointer[float64](749.0),
-                    ID: unifiedgosdk.Pointer("ef07571c-1be1-46e8-830e-de17c3c8edbd"),
+                    ID: unifiedgosdk.Pointer("90905456-2a11-4efa-a683-d98ac4f8721a"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("7476f5b8-7d4d-4956-a00f-8ebfe0d7d15c"),
+                            ID: unifiedgosdk.Pointer("6c0c5ed6-554a-46c0-846a-d69e6694b230"),
                             Slug: unifiedgosdk.Pointer("numquam"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "bos",
@@ -962,10 +1062,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Ratione vulticulus arbitro ultio pauci."),
                     Height: unifiedgosdk.Pointer[float64](957.0),
-                    ID: unifiedgosdk.Pointer("31736cc7-b38e-4744-8ece-3c79866f3395"),
+                    ID: unifiedgosdk.Pointer("d80e35d0-afad-462a-ad0c-2ce909367b7c"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("4e3461b6-0ebd-4ee6-8610-2b1ff3dfc8d6"),
+                            ID: unifiedgosdk.Pointer("e8acd864-a89f-4ed2-9ed7-ed5ed1f2d1ca"),
                             Slug: unifiedgosdk.Pointer("timidus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "sol",
@@ -983,7 +1083,7 @@ func main() {
             Status: shared.CommerceReviewStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("Auxilium."),
             UnhelpfulVotes: unifiedgosdk.Pointer[float64](88.0),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-13T10:54:25.359Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-14T05:59:56.961Z"),
             URL: unifiedgosdk.Pointer("https://whispered-hawk.name"),
             VerifiedPurchase: unifiedgosdk.Pointer(true),
         },
@@ -994,7 +1094,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReview != nil {
-        // handle response
+        switch res.CommerceReview.Mapped.Type {
+            case shared.CommerceReviewMappedTypeMapOfAny:
+                // res.CommerceReview.Mapped.MapOfAny is populated
+            case shared.CommerceReviewMappedTypeStr:
+                // res.CommerceReview.Mapped.Str is populated
+            case shared.CommerceReviewMappedTypeNumber:
+                // res.CommerceReview.Mapped.Number is populated
+            case shared.CommerceReviewMappedTypeBoolean:
+                // res.CommerceReview.Mapped.Boolean is populated
+            case shared.CommerceReviewMappedTypeArrayOfCommerceReview5:
+                // res.CommerceReview.Mapped.ArrayOfCommerceReview5 is populated
+        }
+
     }
 }
 ```
@@ -1077,13 +1189,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("2e347ef6-e515-4f18-acff-6d3616d0c21a"),
+            ID: unifiedgosdk.Pointer("5cc636a6-5aa2-4af0-b7b4-a89da6d8f0f0"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-04T21:08:29.010Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-05T16:11:03.334Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1092,7 +1204,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReview != nil {
-        // handle response
+        switch res.PropertyReview.Mapped.Type {
+            case shared.PropertyReviewMappedTypeMapOfAny:
+                // res.PropertyReview.Mapped.MapOfAny is populated
+            case shared.PropertyReviewMappedTypeStr:
+                // res.PropertyReview.Mapped.Str is populated
+            case shared.PropertyReviewMappedTypeNumber:
+                // res.PropertyReview.Mapped.Number is populated
+            case shared.PropertyReviewMappedTypeBoolean:
+                // res.PropertyReview.Mapped.Boolean is populated
+            case shared.PropertyReviewMappedTypeArrayOfPropertyReview5:
+                // res.PropertyReview.Mapped.ArrayOfPropertyReview5 is populated
+        }
+
     }
 }
 ```
@@ -1149,7 +1273,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialReview != nil {
-        // handle response
+        switch res.SocialReview.Mapped.Type {
+            case shared.SocialReviewMappedTypeMapOfAny:
+                // res.SocialReview.Mapped.MapOfAny is populated
+            case shared.SocialReviewMappedTypeStr:
+                // res.SocialReview.Mapped.Str is populated
+            case shared.SocialReviewMappedTypeNumber:
+                // res.SocialReview.Mapped.Number is populated
+            case shared.SocialReviewMappedTypeBoolean:
+                // res.SocialReview.Mapped.Boolean is populated
+            case shared.SocialReviewMappedTypeArrayOfSocialReview5:
+                // res.SocialReview.Mapped.ArrayOfSocialReview5 is populated
+        }
+
     }
 }
 ```

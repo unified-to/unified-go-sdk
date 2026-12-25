@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyReview1 struct {
+}
+
+func (p PropertyReview1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyReview1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyreview1
+// #endregion class-body-propertyreview1
+
+type PropertyReview5Type string
+
+const (
+	PropertyReview5TypePropertyReview1 PropertyReview5Type = "PropertyReview_1"
+	PropertyReview5TypeStr             PropertyReview5Type = "str"
+	PropertyReview5TypeNumber          PropertyReview5Type = "number"
+	PropertyReview5TypeBoolean         PropertyReview5Type = "boolean"
+)
+
+type PropertyReview5 struct {
+	PropertyReview1 *PropertyReview1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type PropertyReview5Type
+}
+
+func CreatePropertyReview5PropertyReview1(propertyReview1 PropertyReview1) PropertyReview5 {
+	typ := PropertyReview5TypePropertyReview1
+
+	return PropertyReview5{
+		PropertyReview1: &propertyReview1,
+		Type:            typ,
+	}
+}
+
+func CreatePropertyReview5Str(str string) PropertyReview5 {
+	typ := PropertyReview5TypeStr
+
+	return PropertyReview5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyReview5Number(number float64) PropertyReview5 {
+	typ := PropertyReview5TypeNumber
+
+	return PropertyReview5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyReview5Boolean(boolean bool) PropertyReview5 {
+	typ := PropertyReview5TypeBoolean
+
+	return PropertyReview5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyReview5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyReview5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyReview1 PropertyReview1 = PropertyReview1{}
+	if err := utils.UnmarshalJSON(data, &propertyReview1, "", true, nil); err == nil {
+		u.PropertyReview1 = &propertyReview1
+		u.Type = PropertyReview5TypePropertyReview1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyReview5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyReview5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyReview5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyReview5", string(data))
+}
+
+func (u PropertyReview5) MarshalJSON() ([]byte, error) {
+	if u.PropertyReview1 != nil {
+		return utils.MarshalJSON(u.PropertyReview1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyReview5: all fields are null")
+}
+
+type PropertyReviewMappedType string
+
+const (
+	PropertyReviewMappedTypeMapOfAny               PropertyReviewMappedType = "mapOfAny"
+	PropertyReviewMappedTypeStr                    PropertyReviewMappedType = "str"
+	PropertyReviewMappedTypeNumber                 PropertyReviewMappedType = "number"
+	PropertyReviewMappedTypeBoolean                PropertyReviewMappedType = "boolean"
+	PropertyReviewMappedTypeArrayOfPropertyReview5 PropertyReviewMappedType = "arrayOfPropertyReview5"
+)
+
+// PropertyReviewMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyReviewMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfPropertyReview5 []PropertyReview5 `queryParam:"inline" union:"member"`
+
+	Type PropertyReviewMappedType
+}
+
+func CreatePropertyReviewMappedMapOfAny(mapOfAny map[string]any) PropertyReviewMapped {
+	typ := PropertyReviewMappedTypeMapOfAny
+
+	return PropertyReviewMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyReviewMappedStr(str string) PropertyReviewMapped {
+	typ := PropertyReviewMappedTypeStr
+
+	return PropertyReviewMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyReviewMappedNumber(number float64) PropertyReviewMapped {
+	typ := PropertyReviewMappedTypeNumber
+
+	return PropertyReviewMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyReviewMappedBoolean(boolean bool) PropertyReviewMapped {
+	typ := PropertyReviewMappedTypeBoolean
+
+	return PropertyReviewMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyReviewMappedArrayOfPropertyReview5(arrayOfPropertyReview5 []PropertyReview5) PropertyReviewMapped {
+	typ := PropertyReviewMappedTypeArrayOfPropertyReview5
+
+	return PropertyReviewMapped{
+		ArrayOfPropertyReview5: arrayOfPropertyReview5,
+		Type:                   typ,
+	}
+}
+
+func (u *PropertyReviewMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyReviewMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyReviewMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyReviewMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyReviewMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyReviewMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyReview5 []PropertyReview5 = []PropertyReview5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyReview5, "", true, nil); err == nil {
+		u.ArrayOfPropertyReview5 = arrayOfPropertyReview5
+		u.Type = PropertyReviewMappedTypeArrayOfPropertyReview5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyReviewMapped", string(data))
+}
+
+func (u PropertyReviewMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyReview5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyReview5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyReviewMapped: all fields are null")
+}
 
 type PropertyReview struct {
 	// the reviewer name
@@ -24,6 +294,8 @@ type PropertyReview struct {
 	IsPublic *bool `json:"is_public,omitempty"`
 	// pointer to the Property Listing that was reviewed
 	ListingID *string `json:"listing_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyReviewMapped `json:"mapped,omitempty"`
 	// custom field values
 	Metadata []PropertyMetadata `json:"metadata,omitempty"`
 	// private feedback for the host
@@ -111,6 +383,13 @@ func (p *PropertyReview) GetListingID() *string {
 		return nil
 	}
 	return p.ListingID
+}
+
+func (p *PropertyReview) GetMapped() *PropertyReviewMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyReview) GetMetadata() []PropertyMetadata {

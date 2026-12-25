@@ -8,323 +8,6 @@ import (
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 )
 
-type One struct {
-}
-
-func (o One) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(o, "", false)
-}
-
-func (o *One) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-type FiveType string
-
-const (
-	FiveTypeOne     FiveType = "1"
-	FiveTypeStr     FiveType = "str"
-	FiveTypeNumber  FiveType = "number"
-	FiveTypeBoolean FiveType = "boolean"
-)
-
-type Five struct {
-	One     *One     `queryParam:"inline" union:"member"`
-	Str     *string  `queryParam:"inline" union:"member"`
-	Number  *float64 `queryParam:"inline" union:"member"`
-	Boolean *bool    `queryParam:"inline" union:"member"`
-
-	Type FiveType
-}
-
-func CreateFiveOne(one One) Five {
-	typ := FiveTypeOne
-
-	return Five{
-		One:  &one,
-		Type: typ,
-	}
-}
-
-func CreateFiveStr(str string) Five {
-	typ := FiveTypeStr
-
-	return Five{
-		Str:  &str,
-		Type: typ,
-	}
-}
-
-func CreateFiveNumber(number float64) Five {
-	typ := FiveTypeNumber
-
-	return Five{
-		Number: &number,
-		Type:   typ,
-	}
-}
-
-func CreateFiveBoolean(boolean bool) Five {
-	typ := FiveTypeBoolean
-
-	return Five{
-		Boolean: &boolean,
-		Type:    typ,
-	}
-}
-
-func (u *Five) UnmarshalJSON(data []byte) (err error) {
-	previous := *u
-	*u = Five{}
-	defer func() {
-		if err != nil {
-			*u = previous
-		}
-	}()
-
-	var one One = One{}
-	if err := utils.UnmarshalJSON(data, &one, "", true, nil); err == nil {
-		u.One = &one
-		u.Type = FiveTypeOne
-		return nil
-	}
-
-	var str string = ""
-	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
-		u.Str = &str
-		u.Type = FiveTypeStr
-		return nil
-	}
-
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = FiveTypeNumber
-		return nil
-	}
-
-	var boolean bool = false
-	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
-		u.Boolean = &boolean
-		u.Type = FiveTypeBoolean
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Five", string(data))
-}
-
-func (u Five) MarshalJSON() ([]byte, error) {
-	if u.One != nil {
-		return utils.MarshalJSON(u.One, "", true)
-	}
-
-	if u.Str != nil {
-		return utils.MarshalJSON(u.Str, "", true)
-	}
-
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
-	}
-
-	if u.Boolean != nil {
-		return utils.MarshalJSON(u.Boolean, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type Five: all fields are null")
-}
-
-type ExtraDataType string
-
-const (
-	ExtraDataTypeMapOfAny ExtraDataType = "mapOfAny"
-	ExtraDataTypeStr      ExtraDataType = "str"
-	ExtraDataTypeNumber   ExtraDataType = "number"
-	ExtraDataTypeBoolean  ExtraDataType = "boolean"
-	ExtraDataTypeArrayOf5 ExtraDataType = "arrayOf5"
-)
-
-type ExtraData struct {
-	MapOfAny map[string]any `queryParam:"inline" union:"member"`
-	Str      *string        `queryParam:"inline" union:"member"`
-	Number   *float64       `queryParam:"inline" union:"member"`
-	Boolean  *bool          `queryParam:"inline" union:"member"`
-	ArrayOf5 []Five         `queryParam:"inline" union:"member"`
-
-	Type ExtraDataType
-}
-
-func CreateExtraDataMapOfAny(mapOfAny map[string]any) ExtraData {
-	typ := ExtraDataTypeMapOfAny
-
-	return ExtraData{
-		MapOfAny: mapOfAny,
-		Type:     typ,
-	}
-}
-
-func CreateExtraDataStr(str string) ExtraData {
-	typ := ExtraDataTypeStr
-
-	return ExtraData{
-		Str:  &str,
-		Type: typ,
-	}
-}
-
-func CreateExtraDataNumber(number float64) ExtraData {
-	typ := ExtraDataTypeNumber
-
-	return ExtraData{
-		Number: &number,
-		Type:   typ,
-	}
-}
-
-func CreateExtraDataBoolean(boolean bool) ExtraData {
-	typ := ExtraDataTypeBoolean
-
-	return ExtraData{
-		Boolean: &boolean,
-		Type:    typ,
-	}
-}
-
-func CreateExtraDataArrayOf5(arrayOf5 []Five) ExtraData {
-	typ := ExtraDataTypeArrayOf5
-
-	return ExtraData{
-		ArrayOf5: arrayOf5,
-		Type:     typ,
-	}
-}
-
-func (u *ExtraData) UnmarshalJSON(data []byte) (err error) {
-	previous := *u
-	*u = ExtraData{}
-	defer func() {
-		if err != nil {
-			*u = previous
-		}
-	}()
-
-	var mapOfAny map[string]any = map[string]any{}
-	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
-		u.MapOfAny = mapOfAny
-		u.Type = ExtraDataTypeMapOfAny
-		return nil
-	}
-
-	var str string = ""
-	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
-		u.Str = &str
-		u.Type = ExtraDataTypeStr
-		return nil
-	}
-
-	var number float64 = float64(0)
-	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
-		u.Number = &number
-		u.Type = ExtraDataTypeNumber
-		return nil
-	}
-
-	var boolean bool = false
-	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
-		u.Boolean = &boolean
-		u.Type = ExtraDataTypeBoolean
-		return nil
-	}
-
-	var arrayOf5 []Five = []Five{}
-	if err := utils.UnmarshalJSON(data, &arrayOf5, "", true, nil); err == nil {
-		u.ArrayOf5 = arrayOf5
-		u.Type = ExtraDataTypeArrayOf5
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ExtraData", string(data))
-}
-
-func (u ExtraData) MarshalJSON() ([]byte, error) {
-	if u.MapOfAny != nil {
-		return utils.MarshalJSON(u.MapOfAny, "", true)
-	}
-
-	if u.Str != nil {
-		return utils.MarshalJSON(u.Str, "", true)
-	}
-
-	if u.Number != nil {
-		return utils.MarshalJSON(u.Number, "", true)
-	}
-
-	if u.Boolean != nil {
-		return utils.MarshalJSON(u.Boolean, "", true)
-	}
-
-	if u.ArrayOf5 != nil {
-		return utils.MarshalJSON(u.ArrayOf5, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type ExtraData: all fields are null")
-}
-
-// Format - The data type of the custom field, which determines how `value` is formatted.
-type Format string
-
-const (
-	FormatText           Format = "TEXT"
-	FormatNumber         Format = "NUMBER"
-	FormatDate           Format = "DATE"
-	FormatBoolean        Format = "BOOLEAN"
-	FormatFile           Format = "FILE"
-	FormatTextarea       Format = "TEXTAREA"
-	FormatSingleSelect   Format = "SINGLE_SELECT"
-	FormatMultipleSelect Format = "MULTIPLE_SELECT"
-	FormatMeasurement    Format = "MEASUREMENT"
-	FormatPrice          Format = "PRICE"
-	FormatYesNo          Format = "YES_NO"
-	FormatCurrency       Format = "CURRENCY"
-	FormatURL            Format = "URL"
-)
-
-func (e Format) ToPointer() *Format {
-	return &e
-}
-
-// FormatValues returns every known Format value in schema order.
-func FormatValues() []Format {
-	return []Format{
-		FormatText,
-		FormatNumber,
-		FormatDate,
-		FormatBoolean,
-		FormatFile,
-		FormatTextarea,
-		FormatSingleSelect,
-		FormatMultipleSelect,
-		FormatMeasurement,
-		FormatPrice,
-		FormatYesNo,
-		FormatCurrency,
-		FormatURL,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Format) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "TEXT", "NUMBER", "DATE", "BOOLEAN", "FILE", "TEXTAREA", "SINGLE_SELECT", "MULTIPLE_SELECT", "MEASUREMENT", "PRICE", "YES_NO", "CURRENCY", "URL":
-			return true
-		}
-	}
-	return false
-}
-
 type AccountingMetadata1 struct {
 }
 
@@ -456,23 +139,343 @@ func (u AccountingMetadata5) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type AccountingMetadata5: all fields are null")
 }
 
-type ValueType string
+type ExtraDataType string
 
 const (
-	ValueTypeMapOfAny                   ValueType = "mapOfAny"
-	ValueTypeStr                        ValueType = "str"
-	ValueTypeNumber                     ValueType = "number"
-	ValueTypeBoolean                    ValueType = "boolean"
-	ValueTypeArrayOfAccountingMetadata5 ValueType = "arrayOfAccountingMetadata5"
+	ExtraDataTypeMapOfAny                   ExtraDataType = "mapOfAny"
+	ExtraDataTypeStr                        ExtraDataType = "str"
+	ExtraDataTypeNumber                     ExtraDataType = "number"
+	ExtraDataTypeBoolean                    ExtraDataType = "boolean"
+	ExtraDataTypeArrayOfAccountingMetadata5 ExtraDataType = "arrayOfAccountingMetadata5"
 )
 
-// Value - The field's value, typed by `format`: DATE as ISO-8601 (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM:SSZ` for date-times); NUMBER, PRICE and CURRENCY as a number; BOOLEAN and YES_NO as true/false; MULTIPLE_SELECT as an array of option values; otherwise a string.
-type Value struct {
+type ExtraData struct {
 	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
 	Str                        *string               `queryParam:"inline" union:"member"`
 	Number                     *float64              `queryParam:"inline" union:"member"`
 	Boolean                    *bool                 `queryParam:"inline" union:"member"`
 	ArrayOfAccountingMetadata5 []AccountingMetadata5 `queryParam:"inline" union:"member"`
+
+	Type ExtraDataType
+}
+
+func CreateExtraDataMapOfAny(mapOfAny map[string]any) ExtraData {
+	typ := ExtraDataTypeMapOfAny
+
+	return ExtraData{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateExtraDataStr(str string) ExtraData {
+	typ := ExtraDataTypeStr
+
+	return ExtraData{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateExtraDataNumber(number float64) ExtraData {
+	typ := ExtraDataTypeNumber
+
+	return ExtraData{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateExtraDataBoolean(boolean bool) ExtraData {
+	typ := ExtraDataTypeBoolean
+
+	return ExtraData{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateExtraDataArrayOfAccountingMetadata5(arrayOfAccountingMetadata5 []AccountingMetadata5) ExtraData {
+	typ := ExtraDataTypeArrayOfAccountingMetadata5
+
+	return ExtraData{
+		ArrayOfAccountingMetadata5: arrayOfAccountingMetadata5,
+		Type:                       typ,
+	}
+}
+
+func (u *ExtraData) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ExtraData{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ExtraDataTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ExtraDataTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ExtraDataTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ExtraDataTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingMetadata5 []AccountingMetadata5 = []AccountingMetadata5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingMetadata5, "", true, nil); err == nil {
+		u.ArrayOfAccountingMetadata5 = arrayOfAccountingMetadata5
+		u.Type = ExtraDataTypeArrayOfAccountingMetadata5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ExtraData", string(data))
+}
+
+func (u ExtraData) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingMetadata5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingMetadata5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ExtraData: all fields are null")
+}
+
+// Format - The data type of the custom field, which determines how `value` is formatted.
+type Format string
+
+const (
+	FormatText           Format = "TEXT"
+	FormatNumber         Format = "NUMBER"
+	FormatDate           Format = "DATE"
+	FormatBoolean        Format = "BOOLEAN"
+	FormatFile           Format = "FILE"
+	FormatTextarea       Format = "TEXTAREA"
+	FormatSingleSelect   Format = "SINGLE_SELECT"
+	FormatMultipleSelect Format = "MULTIPLE_SELECT"
+	FormatMeasurement    Format = "MEASUREMENT"
+	FormatPrice          Format = "PRICE"
+	FormatYesNo          Format = "YES_NO"
+	FormatCurrency       Format = "CURRENCY"
+	FormatURL            Format = "URL"
+)
+
+func (e Format) ToPointer() *Format {
+	return &e
+}
+
+// FormatValues returns every known Format value in schema order.
+func FormatValues() []Format {
+	return []Format{
+		FormatText,
+		FormatNumber,
+		FormatDate,
+		FormatBoolean,
+		FormatFile,
+		FormatTextarea,
+		FormatSingleSelect,
+		FormatMultipleSelect,
+		FormatMeasurement,
+		FormatPrice,
+		FormatYesNo,
+		FormatCurrency,
+		FormatURL,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Format) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "TEXT", "NUMBER", "DATE", "BOOLEAN", "FILE", "TEXTAREA", "SINGLE_SELECT", "MULTIPLE_SELECT", "MEASUREMENT", "PRICE", "YES_NO", "CURRENCY", "URL":
+			return true
+		}
+	}
+	return false
+}
+
+type AccountingMetadataSchemas1 struct {
+}
+
+func (a AccountingMetadataSchemas1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingMetadataSchemas1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingmetadataschemas1
+// #endregion class-body-accountingmetadataschemas1
+
+type AccountingMetadataSchemas5Type string
+
+const (
+	AccountingMetadataSchemas5TypeAccountingMetadataSchemas1 AccountingMetadataSchemas5Type = "AccountingMetadata_Schemas_1"
+	AccountingMetadataSchemas5TypeStr                        AccountingMetadataSchemas5Type = "str"
+	AccountingMetadataSchemas5TypeNumber                     AccountingMetadataSchemas5Type = "number"
+	AccountingMetadataSchemas5TypeBoolean                    AccountingMetadataSchemas5Type = "boolean"
+)
+
+type AccountingMetadataSchemas5 struct {
+	AccountingMetadataSchemas1 *AccountingMetadataSchemas1 `queryParam:"inline" union:"member"`
+	Str                        *string                     `queryParam:"inline" union:"member"`
+	Number                     *float64                    `queryParam:"inline" union:"member"`
+	Boolean                    *bool                       `queryParam:"inline" union:"member"`
+
+	Type AccountingMetadataSchemas5Type
+}
+
+func CreateAccountingMetadataSchemas5AccountingMetadataSchemas1(accountingMetadataSchemas1 AccountingMetadataSchemas1) AccountingMetadataSchemas5 {
+	typ := AccountingMetadataSchemas5TypeAccountingMetadataSchemas1
+
+	return AccountingMetadataSchemas5{
+		AccountingMetadataSchemas1: &accountingMetadataSchemas1,
+		Type:                       typ,
+	}
+}
+
+func CreateAccountingMetadataSchemas5Str(str string) AccountingMetadataSchemas5 {
+	typ := AccountingMetadataSchemas5TypeStr
+
+	return AccountingMetadataSchemas5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingMetadataSchemas5Number(number float64) AccountingMetadataSchemas5 {
+	typ := AccountingMetadataSchemas5TypeNumber
+
+	return AccountingMetadataSchemas5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingMetadataSchemas5Boolean(boolean bool) AccountingMetadataSchemas5 {
+	typ := AccountingMetadataSchemas5TypeBoolean
+
+	return AccountingMetadataSchemas5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingMetadataSchemas5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingMetadataSchemas5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingMetadataSchemas1 AccountingMetadataSchemas1 = AccountingMetadataSchemas1{}
+	if err := utils.UnmarshalJSON(data, &accountingMetadataSchemas1, "", true, nil); err == nil {
+		u.AccountingMetadataSchemas1 = &accountingMetadataSchemas1
+		u.Type = AccountingMetadataSchemas5TypeAccountingMetadataSchemas1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingMetadataSchemas5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingMetadataSchemas5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingMetadataSchemas5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingMetadataSchemas5", string(data))
+}
+
+func (u AccountingMetadataSchemas5) MarshalJSON() ([]byte, error) {
+	if u.AccountingMetadataSchemas1 != nil {
+		return utils.MarshalJSON(u.AccountingMetadataSchemas1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingMetadataSchemas5: all fields are null")
+}
+
+type ValueType string
+
+const (
+	ValueTypeMapOfAny                          ValueType = "mapOfAny"
+	ValueTypeStr                               ValueType = "str"
+	ValueTypeNumber                            ValueType = "number"
+	ValueTypeBoolean                           ValueType = "boolean"
+	ValueTypeArrayOfAccountingMetadataSchemas5 ValueType = "arrayOfAccountingMetadataSchemas5"
+)
+
+// Value - The field's value, typed by `format`: DATE as ISO-8601 (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:MM:SSZ` for date-times); NUMBER, PRICE and CURRENCY as a number; BOOLEAN and YES_NO as true/false; MULTIPLE_SELECT as an array of option values; otherwise a string.
+type Value struct {
+	MapOfAny                          map[string]any               `queryParam:"inline" union:"member"`
+	Str                               *string                      `queryParam:"inline" union:"member"`
+	Number                            *float64                     `queryParam:"inline" union:"member"`
+	Boolean                           *bool                        `queryParam:"inline" union:"member"`
+	ArrayOfAccountingMetadataSchemas5 []AccountingMetadataSchemas5 `queryParam:"inline" union:"member"`
 
 	Type ValueType
 }
@@ -513,12 +516,12 @@ func CreateValueBoolean(boolean bool) Value {
 	}
 }
 
-func CreateValueArrayOfAccountingMetadata5(arrayOfAccountingMetadata5 []AccountingMetadata5) Value {
-	typ := ValueTypeArrayOfAccountingMetadata5
+func CreateValueArrayOfAccountingMetadataSchemas5(arrayOfAccountingMetadataSchemas5 []AccountingMetadataSchemas5) Value {
+	typ := ValueTypeArrayOfAccountingMetadataSchemas5
 
 	return Value{
-		ArrayOfAccountingMetadata5: arrayOfAccountingMetadata5,
-		Type:                       typ,
+		ArrayOfAccountingMetadataSchemas5: arrayOfAccountingMetadataSchemas5,
+		Type:                              typ,
 	}
 }
 
@@ -559,10 +562,10 @@ func (u *Value) UnmarshalJSON(data []byte) (err error) {
 		return nil
 	}
 
-	var arrayOfAccountingMetadata5 []AccountingMetadata5 = []AccountingMetadata5{}
-	if err := utils.UnmarshalJSON(data, &arrayOfAccountingMetadata5, "", true, nil); err == nil {
-		u.ArrayOfAccountingMetadata5 = arrayOfAccountingMetadata5
-		u.Type = ValueTypeArrayOfAccountingMetadata5
+	var arrayOfAccountingMetadataSchemas5 []AccountingMetadataSchemas5 = []AccountingMetadataSchemas5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingMetadataSchemas5, "", true, nil); err == nil {
+		u.ArrayOfAccountingMetadataSchemas5 = arrayOfAccountingMetadataSchemas5
+		u.Type = ValueTypeArrayOfAccountingMetadataSchemas5
 		return nil
 	}
 
@@ -586,8 +589,8 @@ func (u Value) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Boolean, "", true)
 	}
 
-	if u.ArrayOfAccountingMetadata5 != nil {
-		return utils.MarshalJSON(u.ArrayOfAccountingMetadata5, "", true)
+	if u.ArrayOfAccountingMetadataSchemas5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingMetadataSchemas5, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type Value: all fields are null")

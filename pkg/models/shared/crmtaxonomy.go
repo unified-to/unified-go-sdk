@@ -2,6 +2,280 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type CrmTaxonomy1 struct {
+}
+
+func (c CrmTaxonomy1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CrmTaxonomy1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-crmtaxonomy1
+// #endregion class-body-crmtaxonomy1
+
+type CrmTaxonomy5Type string
+
+const (
+	CrmTaxonomy5TypeCrmTaxonomy1 CrmTaxonomy5Type = "CrmTaxonomy_1"
+	CrmTaxonomy5TypeStr          CrmTaxonomy5Type = "str"
+	CrmTaxonomy5TypeNumber       CrmTaxonomy5Type = "number"
+	CrmTaxonomy5TypeBoolean      CrmTaxonomy5Type = "boolean"
+)
+
+type CrmTaxonomy5 struct {
+	CrmTaxonomy1 *CrmTaxonomy1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type CrmTaxonomy5Type
+}
+
+func CreateCrmTaxonomy5CrmTaxonomy1(crmTaxonomy1 CrmTaxonomy1) CrmTaxonomy5 {
+	typ := CrmTaxonomy5TypeCrmTaxonomy1
+
+	return CrmTaxonomy5{
+		CrmTaxonomy1: &crmTaxonomy1,
+		Type:         typ,
+	}
+}
+
+func CreateCrmTaxonomy5Str(str string) CrmTaxonomy5 {
+	typ := CrmTaxonomy5TypeStr
+
+	return CrmTaxonomy5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmTaxonomy5Number(number float64) CrmTaxonomy5 {
+	typ := CrmTaxonomy5TypeNumber
+
+	return CrmTaxonomy5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmTaxonomy5Boolean(boolean bool) CrmTaxonomy5 {
+	typ := CrmTaxonomy5TypeBoolean
+
+	return CrmTaxonomy5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CrmTaxonomy5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmTaxonomy5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var crmTaxonomy1 CrmTaxonomy1 = CrmTaxonomy1{}
+	if err := utils.UnmarshalJSON(data, &crmTaxonomy1, "", true, nil); err == nil {
+		u.CrmTaxonomy1 = &crmTaxonomy1
+		u.Type = CrmTaxonomy5TypeCrmTaxonomy1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmTaxonomy5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmTaxonomy5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmTaxonomy5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmTaxonomy5", string(data))
+}
+
+func (u CrmTaxonomy5) MarshalJSON() ([]byte, error) {
+	if u.CrmTaxonomy1 != nil {
+		return utils.MarshalJSON(u.CrmTaxonomy1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmTaxonomy5: all fields are null")
+}
+
+type CrmTaxonomyMappedType string
+
+const (
+	CrmTaxonomyMappedTypeMapOfAny            CrmTaxonomyMappedType = "mapOfAny"
+	CrmTaxonomyMappedTypeStr                 CrmTaxonomyMappedType = "str"
+	CrmTaxonomyMappedTypeNumber              CrmTaxonomyMappedType = "number"
+	CrmTaxonomyMappedTypeBoolean             CrmTaxonomyMappedType = "boolean"
+	CrmTaxonomyMappedTypeArrayOfCrmTaxonomy5 CrmTaxonomyMappedType = "arrayOfCrmTaxonomy5"
+)
+
+// CrmTaxonomyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CrmTaxonomyMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCrmTaxonomy5 []CrmTaxonomy5 `queryParam:"inline" union:"member"`
+
+	Type CrmTaxonomyMappedType
+}
+
+func CreateCrmTaxonomyMappedMapOfAny(mapOfAny map[string]any) CrmTaxonomyMapped {
+	typ := CrmTaxonomyMappedTypeMapOfAny
+
+	return CrmTaxonomyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCrmTaxonomyMappedStr(str string) CrmTaxonomyMapped {
+	typ := CrmTaxonomyMappedTypeStr
+
+	return CrmTaxonomyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmTaxonomyMappedNumber(number float64) CrmTaxonomyMapped {
+	typ := CrmTaxonomyMappedTypeNumber
+
+	return CrmTaxonomyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmTaxonomyMappedBoolean(boolean bool) CrmTaxonomyMapped {
+	typ := CrmTaxonomyMappedTypeBoolean
+
+	return CrmTaxonomyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCrmTaxonomyMappedArrayOfCrmTaxonomy5(arrayOfCrmTaxonomy5 []CrmTaxonomy5) CrmTaxonomyMapped {
+	typ := CrmTaxonomyMappedTypeArrayOfCrmTaxonomy5
+
+	return CrmTaxonomyMapped{
+		ArrayOfCrmTaxonomy5: arrayOfCrmTaxonomy5,
+		Type:                typ,
+	}
+}
+
+func (u *CrmTaxonomyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmTaxonomyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CrmTaxonomyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmTaxonomyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmTaxonomyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmTaxonomyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCrmTaxonomy5 []CrmTaxonomy5 = []CrmTaxonomy5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCrmTaxonomy5, "", true, nil); err == nil {
+		u.ArrayOfCrmTaxonomy5 = arrayOfCrmTaxonomy5
+		u.Type = CrmTaxonomyMappedTypeArrayOfCrmTaxonomy5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmTaxonomyMapped", string(data))
+}
+
+func (u CrmTaxonomyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCrmTaxonomy5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCrmTaxonomy5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmTaxonomyMapped: all fields are null")
+}
+
 type CrmTaxonomyType string
 
 const (
@@ -31,12 +305,14 @@ func (e *CrmTaxonomyType) IsExact() bool {
 }
 
 type CrmTaxonomy struct {
-	ID       string           `json:"id"`
-	Label    *string          `json:"label,omitempty"`
-	Metadata []CrmMetadata    `json:"metadata,omitempty"`
-	Name     *string          `json:"name,omitempty"`
-	Raw      map[string]any   `json:"raw,omitempty"`
-	Type     *CrmTaxonomyType `json:"type,omitempty"`
+	ID    string  `json:"id"`
+	Label *string `json:"label,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CrmTaxonomyMapped `json:"mapped,omitempty"`
+	Metadata []CrmMetadata      `json:"metadata,omitempty"`
+	Name     *string            `json:"name,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
+	Type     *CrmTaxonomyType   `json:"type,omitempty"`
 }
 
 func (c *CrmTaxonomy) GetID() string {
@@ -51,6 +327,13 @@ func (c *CrmTaxonomy) GetLabel() *string {
 		return nil
 	}
 	return c.Label
+}
+
+func (c *CrmTaxonomy) GetMapped() *CrmTaxonomyMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CrmTaxonomy) GetMetadata() []CrmMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type TaskTask1 struct {
+}
+
+func (t TaskTask1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *TaskTask1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-tasktask1
+// #endregion class-body-tasktask1
+
+type TaskTask5Type string
+
+const (
+	TaskTask5TypeTaskTask1 TaskTask5Type = "TaskTask_1"
+	TaskTask5TypeStr       TaskTask5Type = "str"
+	TaskTask5TypeNumber    TaskTask5Type = "number"
+	TaskTask5TypeBoolean   TaskTask5Type = "boolean"
+)
+
+type TaskTask5 struct {
+	TaskTask1 *TaskTask1 `queryParam:"inline" union:"member"`
+	Str       *string    `queryParam:"inline" union:"member"`
+	Number    *float64   `queryParam:"inline" union:"member"`
+	Boolean   *bool      `queryParam:"inline" union:"member"`
+
+	Type TaskTask5Type
+}
+
+func CreateTaskTask5TaskTask1(taskTask1 TaskTask1) TaskTask5 {
+	typ := TaskTask5TypeTaskTask1
+
+	return TaskTask5{
+		TaskTask1: &taskTask1,
+		Type:      typ,
+	}
+}
+
+func CreateTaskTask5Str(str string) TaskTask5 {
+	typ := TaskTask5TypeStr
+
+	return TaskTask5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskTask5Number(number float64) TaskTask5 {
+	typ := TaskTask5TypeNumber
+
+	return TaskTask5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskTask5Boolean(boolean bool) TaskTask5 {
+	typ := TaskTask5TypeBoolean
+
+	return TaskTask5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *TaskTask5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskTask5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var taskTask1 TaskTask1 = TaskTask1{}
+	if err := utils.UnmarshalJSON(data, &taskTask1, "", true, nil); err == nil {
+		u.TaskTask1 = &taskTask1
+		u.Type = TaskTask5TypeTaskTask1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskTask5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskTask5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskTask5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskTask5", string(data))
+}
+
+func (u TaskTask5) MarshalJSON() ([]byte, error) {
+	if u.TaskTask1 != nil {
+		return utils.MarshalJSON(u.TaskTask1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskTask5: all fields are null")
+}
+
+type TaskTaskMappedType string
+
+const (
+	TaskTaskMappedTypeMapOfAny         TaskTaskMappedType = "mapOfAny"
+	TaskTaskMappedTypeStr              TaskTaskMappedType = "str"
+	TaskTaskMappedTypeNumber           TaskTaskMappedType = "number"
+	TaskTaskMappedTypeBoolean          TaskTaskMappedType = "boolean"
+	TaskTaskMappedTypeArrayOfTaskTask5 TaskTaskMappedType = "arrayOfTaskTask5"
+)
+
+// TaskTaskMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type TaskTaskMapped struct {
+	MapOfAny         map[string]any `queryParam:"inline" union:"member"`
+	Str              *string        `queryParam:"inline" union:"member"`
+	Number           *float64       `queryParam:"inline" union:"member"`
+	Boolean          *bool          `queryParam:"inline" union:"member"`
+	ArrayOfTaskTask5 []TaskTask5    `queryParam:"inline" union:"member"`
+
+	Type TaskTaskMappedType
+}
+
+func CreateTaskTaskMappedMapOfAny(mapOfAny map[string]any) TaskTaskMapped {
+	typ := TaskTaskMappedTypeMapOfAny
+
+	return TaskTaskMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateTaskTaskMappedStr(str string) TaskTaskMapped {
+	typ := TaskTaskMappedTypeStr
+
+	return TaskTaskMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskTaskMappedNumber(number float64) TaskTaskMapped {
+	typ := TaskTaskMappedTypeNumber
+
+	return TaskTaskMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskTaskMappedBoolean(boolean bool) TaskTaskMapped {
+	typ := TaskTaskMappedTypeBoolean
+
+	return TaskTaskMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateTaskTaskMappedArrayOfTaskTask5(arrayOfTaskTask5 []TaskTask5) TaskTaskMapped {
+	typ := TaskTaskMappedTypeArrayOfTaskTask5
+
+	return TaskTaskMapped{
+		ArrayOfTaskTask5: arrayOfTaskTask5,
+		Type:             typ,
+	}
+}
+
+func (u *TaskTaskMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskTaskMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = TaskTaskMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskTaskMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskTaskMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskTaskMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfTaskTask5 []TaskTask5 = []TaskTask5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfTaskTask5, "", true, nil); err == nil {
+		u.ArrayOfTaskTask5 = arrayOfTaskTask5
+		u.Type = TaskTaskMappedTypeArrayOfTaskTask5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskTaskMapped", string(data))
+}
+
+func (u TaskTaskMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfTaskTask5 != nil {
+		return utils.MarshalJSON(u.ArrayOfTaskTask5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskTaskMapped: all fields are null")
+}
 
 type TaskTaskStatus string
 
@@ -52,12 +322,14 @@ type TaskTask struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	DueAt *time.Time `json:"due_at,omitempty"`
 	// Scheduled/planned end of the task (distinct from due_at and completed_at) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt           *time.Time     `json:"end_at,omitempty"`
-	FollowerUserIds []string       `json:"follower_user_ids,omitempty"`
-	GroupIds        []string       `json:"group_ids,omitempty"`
-	HasChildren     *bool          `json:"has_children,omitempty"`
-	ID              *string        `json:"id,omitempty"`
-	Metadata        []TaskMetadata `json:"metadata,omitempty"`
+	EndAt           *time.Time `json:"end_at,omitempty"`
+	FollowerUserIds []string   `json:"follower_user_ids,omitempty"`
+	GroupIds        []string   `json:"group_ids,omitempty"`
+	HasChildren     *bool      `json:"has_children,omitempty"`
+	ID              *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *TaskTaskMapped `json:"mapped,omitempty"`
+	Metadata []TaskMetadata  `json:"metadata,omitempty"`
 	// The task's title
 	Name  *string `json:"name,omitempty"`
 	Notes *string `json:"notes,omitempty"`
@@ -170,6 +442,13 @@ func (t *TaskTask) GetID() *string {
 		return nil
 	}
 	return t.ID
+}
+
+func (t *TaskTask) GetMapped() *TaskTaskMapped {
+	if t == nil {
+		return nil
+	}
+	return t.Mapped
 }
 
 func (t *TaskTask) GetMetadata() []TaskMetadata {

@@ -56,13 +56,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("40c153f0-9e7b-43f0-8e5e-de561766686c"),
+            ID: unifiedgosdk.Pointer("298d7b87-c118-41d9-a228-20ca41166d7d"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T07:35:17.409Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T04:30:46.782Z"),
         },
         ConnectionID: "<id>",
     })
@@ -70,7 +70,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsOrganization != nil {
-        // handle response
+        switch res.AdsOrganization.Mapped.Type {
+            case shared.AdsOrganizationMappedTypeMapOfAny:
+                // res.AdsOrganization.Mapped.MapOfAny is populated
+            case shared.AdsOrganizationMappedTypeStr:
+                // res.AdsOrganization.Mapped.Str is populated
+            case shared.AdsOrganizationMappedTypeNumber:
+                // res.AdsOrganization.Mapped.Number is populated
+            case shared.AdsOrganizationMappedTypeBoolean:
+                // res.AdsOrganization.Mapped.Boolean is populated
+            case shared.AdsOrganizationMappedTypeArrayOfAdsOrganization5:
+                // res.AdsOrganization.Mapped.ArrayOfAdsOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -123,10 +135,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("845f6418-e417-412d-b092-d130df3150fd"),
+            ID: unifiedgosdk.Pointer("6f5355f0-968a-4efd-91c1-b138bebe82ae"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T11:28:16.275Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-19T20:06:51.057Z"),
         },
         ConnectionID: "<id>",
     })
@@ -134,7 +146,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -188,10 +212,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("c29a1ae6-cbf5-47d5-be4d-8fc54fd552d3"),
+            ID: unifiedgosdk.Pointer("b846f2af-80bd-4d1f-8483-07c1085639b1"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-07T09:24:20.833Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-07T15:25:59.683Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -200,7 +224,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -238,6 +274,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -255,7 +292,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingOrganization != nil {
-        // handle response
+        switch res.AccountingOrganization.Mapped.Type {
+            case shared.AccountingOrganizationMappedTypeMapOfAny:
+                // res.AccountingOrganization.Mapped.MapOfAny is populated
+            case shared.AccountingOrganizationMappedTypeStr:
+                // res.AccountingOrganization.Mapped.Str is populated
+            case shared.AccountingOrganizationMappedTypeNumber:
+                // res.AccountingOrganization.Mapped.Number is populated
+            case shared.AccountingOrganizationMappedTypeBoolean:
+                // res.AccountingOrganization.Mapped.Boolean is populated
+            case shared.AccountingOrganizationMappedTypeArrayOfAccountingOrganization5:
+                // res.AccountingOrganization.Mapped.ArrayOfAccountingOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -293,6 +342,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -310,7 +360,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsOrganization != nil {
-        // handle response
+        switch res.AdsOrganization.Mapped.Type {
+            case shared.AdsOrganizationMappedTypeMapOfAny:
+                // res.AdsOrganization.Mapped.MapOfAny is populated
+            case shared.AdsOrganizationMappedTypeStr:
+                // res.AdsOrganization.Mapped.Str is populated
+            case shared.AdsOrganizationMappedTypeNumber:
+                // res.AdsOrganization.Mapped.Number is populated
+            case shared.AdsOrganizationMappedTypeBoolean:
+                // res.AdsOrganization.Mapped.Boolean is populated
+            case shared.AdsOrganizationMappedTypeArrayOfAdsOrganization5:
+                // res.AdsOrganization.Mapped.ArrayOfAdsOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -348,6 +410,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -365,7 +428,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -403,6 +478,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -420,7 +496,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -690,13 +778,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("13f8dad4-4d85-4446-bace-f53683b8123a"),
+            ID: unifiedgosdk.Pointer("de939f6a-d60d-49a6-84e9-ff8d31c2c675"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T07:35:17.413Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T04:30:46.786Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -705,7 +793,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsOrganization != nil {
-        // handle response
+        switch res.AdsOrganization.Mapped.Type {
+            case shared.AdsOrganizationMappedTypeMapOfAny:
+                // res.AdsOrganization.Mapped.MapOfAny is populated
+            case shared.AdsOrganizationMappedTypeStr:
+                // res.AdsOrganization.Mapped.Str is populated
+            case shared.AdsOrganizationMappedTypeNumber:
+                // res.AdsOrganization.Mapped.Number is populated
+            case shared.AdsOrganizationMappedTypeBoolean:
+                // res.AdsOrganization.Mapped.Boolean is populated
+            case shared.AdsOrganizationMappedTypeArrayOfAdsOrganization5:
+                // res.AdsOrganization.Mapped.ArrayOfAdsOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -758,10 +858,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("00c71443-4d3b-414e-8fbd-a1db1c3793b8"),
+            ID: unifiedgosdk.Pointer("34e95596-db24-4b86-93e0-d8bd1235241c"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T11:28:16.276Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-19T20:06:51.058Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -770,7 +870,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -824,10 +936,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("945b82ec-b0dc-493f-b146-2fc04947f140"),
+            ID: unifiedgosdk.Pointer("dd609178-6fcb-4248-868a-a328eb8bc05e"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-07T09:24:20.834Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-07T15:25:59.684Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -837,7 +949,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -1056,13 +1180,13 @@ func main() {
             AccountNumber: unifiedgosdk.Pointer("TgWQyrQXzW"),
             CreatedAt: types.MustNewTimeFromString("2020-07-23T21:47:11.440Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("13f8dad4-4d85-4446-bace-f53683b8123a"),
+            ID: unifiedgosdk.Pointer("de939f6a-d60d-49a6-84e9-ff8d31c2c675"),
             Managers: []shared.AdsManager{},
             Metadata: []shared.AdsMetadata{},
             Name: unifiedgosdk.Pointer("Ullrich, Collier and Metz"),
             Status: shared.AdsOrganizationStatusProcessing.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Pacific/Kanton"),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-26T07:35:17.413Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-27T04:30:46.786Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1071,7 +1195,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsOrganization != nil {
-        // handle response
+        switch res.AdsOrganization.Mapped.Type {
+            case shared.AdsOrganizationMappedTypeMapOfAny:
+                // res.AdsOrganization.Mapped.MapOfAny is populated
+            case shared.AdsOrganizationMappedTypeStr:
+                // res.AdsOrganization.Mapped.Str is populated
+            case shared.AdsOrganizationMappedTypeNumber:
+                // res.AdsOrganization.Mapped.Number is populated
+            case shared.AdsOrganizationMappedTypeBoolean:
+                // res.AdsOrganization.Mapped.Boolean is populated
+            case shared.AdsOrganizationMappedTypeArrayOfAdsOrganization5:
+                // res.AdsOrganization.Mapped.ArrayOfAdsOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -1124,10 +1260,10 @@ func main() {
         GenaiOrganization: shared.GenaiOrganization{
             CreatedAt: types.MustNewTimeFromString("2020-10-27T16:03:47.122Z"),
             Description: unifiedgosdk.Pointer("Subito teneo arbor."),
-            ID: unifiedgosdk.Pointer("00c71443-4d3b-414e-8fbd-a1db1c3793b8"),
+            ID: unifiedgosdk.Pointer("34e95596-db24-4b86-93e0-d8bd1235241c"),
             IsActive: unifiedgosdk.Pointer(false),
             Name: unifiedgosdk.Pointer("yum yuck"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-19T11:28:16.276Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-19T20:06:51.058Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1136,7 +1272,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiOrganization != nil {
-        // handle response
+        switch res.GenaiOrganization.Mapped.Type {
+            case shared.GenaiOrganizationMappedTypeMapOfAny:
+                // res.GenaiOrganization.Mapped.MapOfAny is populated
+            case shared.GenaiOrganizationMappedTypeStr:
+                // res.GenaiOrganization.Mapped.Str is populated
+            case shared.GenaiOrganizationMappedTypeNumber:
+                // res.GenaiOrganization.Mapped.Number is populated
+            case shared.GenaiOrganizationMappedTypeBoolean:
+                // res.GenaiOrganization.Mapped.Boolean is populated
+            case shared.GenaiOrganizationMappedTypeArrayOfGenaiOrganization5:
+                // res.GenaiOrganization.Mapped.ArrayOfGenaiOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -1190,10 +1338,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("945b82ec-b0dc-493f-b146-2fc04947f140"),
+            ID: unifiedgosdk.Pointer("dd609178-6fcb-4248-868a-a328eb8bc05e"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-07T09:24:20.834Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-07T15:25:59.684Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1203,7 +1351,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```

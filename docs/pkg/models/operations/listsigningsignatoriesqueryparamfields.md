@@ -27,4 +27,5 @@ value := operations.ListSigningSignatoriesQueryParamFieldsID
 | `ListSigningSignatoriesQueryParamFieldsSignedAt`      | signed_at                                             |
 | `ListSigningSignatoriesQueryParamFieldsDeclineReason` | decline_reason                                        |
 | `ListSigningSignatoriesQueryParamFieldsRaw`           | raw                                                   |
+| `ListSigningSignatoriesQueryParamFieldsMapped`        | mapped                                                |
 | `ListSigningSignatoriesQueryParamFieldsMetadata`      | metadata                                              |

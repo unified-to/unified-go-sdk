@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type QmsAction1 struct {
+}
+
+func (q QmsAction1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(q, "", false)
+}
+
+func (q *QmsAction1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-qmsaction1
+// #endregion class-body-qmsaction1
+
+type QmsAction5Type string
+
+const (
+	QmsAction5TypeQmsAction1 QmsAction5Type = "QmsAction_1"
+	QmsAction5TypeStr        QmsAction5Type = "str"
+	QmsAction5TypeNumber     QmsAction5Type = "number"
+	QmsAction5TypeBoolean    QmsAction5Type = "boolean"
+)
+
+type QmsAction5 struct {
+	QmsAction1 *QmsAction1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type QmsAction5Type
+}
+
+func CreateQmsAction5QmsAction1(qmsAction1 QmsAction1) QmsAction5 {
+	typ := QmsAction5TypeQmsAction1
+
+	return QmsAction5{
+		QmsAction1: &qmsAction1,
+		Type:       typ,
+	}
+}
+
+func CreateQmsAction5Str(str string) QmsAction5 {
+	typ := QmsAction5TypeStr
+
+	return QmsAction5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsAction5Number(number float64) QmsAction5 {
+	typ := QmsAction5TypeNumber
+
+	return QmsAction5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsAction5Boolean(boolean bool) QmsAction5 {
+	typ := QmsAction5TypeBoolean
+
+	return QmsAction5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *QmsAction5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsAction5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var qmsAction1 QmsAction1 = QmsAction1{}
+	if err := utils.UnmarshalJSON(data, &qmsAction1, "", true, nil); err == nil {
+		u.QmsAction1 = &qmsAction1
+		u.Type = QmsAction5TypeQmsAction1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsAction5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsAction5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsAction5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsAction5", string(data))
+}
+
+func (u QmsAction5) MarshalJSON() ([]byte, error) {
+	if u.QmsAction1 != nil {
+		return utils.MarshalJSON(u.QmsAction1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsAction5: all fields are null")
+}
+
+type QmsActionMappedType string
+
+const (
+	QmsActionMappedTypeMapOfAny          QmsActionMappedType = "mapOfAny"
+	QmsActionMappedTypeStr               QmsActionMappedType = "str"
+	QmsActionMappedTypeNumber            QmsActionMappedType = "number"
+	QmsActionMappedTypeBoolean           QmsActionMappedType = "boolean"
+	QmsActionMappedTypeArrayOfQmsAction5 QmsActionMappedType = "arrayOfQmsAction5"
+)
+
+// QmsActionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type QmsActionMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfQmsAction5 []QmsAction5   `queryParam:"inline" union:"member"`
+
+	Type QmsActionMappedType
+}
+
+func CreateQmsActionMappedMapOfAny(mapOfAny map[string]any) QmsActionMapped {
+	typ := QmsActionMappedTypeMapOfAny
+
+	return QmsActionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateQmsActionMappedStr(str string) QmsActionMapped {
+	typ := QmsActionMappedTypeStr
+
+	return QmsActionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsActionMappedNumber(number float64) QmsActionMapped {
+	typ := QmsActionMappedTypeNumber
+
+	return QmsActionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsActionMappedBoolean(boolean bool) QmsActionMapped {
+	typ := QmsActionMappedTypeBoolean
+
+	return QmsActionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateQmsActionMappedArrayOfQmsAction5(arrayOfQmsAction5 []QmsAction5) QmsActionMapped {
+	typ := QmsActionMappedTypeArrayOfQmsAction5
+
+	return QmsActionMapped{
+		ArrayOfQmsAction5: arrayOfQmsAction5,
+		Type:              typ,
+	}
+}
+
+func (u *QmsActionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsActionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = QmsActionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsActionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsActionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsActionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfQmsAction5 []QmsAction5 = []QmsAction5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfQmsAction5, "", true, nil); err == nil {
+		u.ArrayOfQmsAction5 = arrayOfQmsAction5
+		u.Type = QmsActionMappedTypeArrayOfQmsAction5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsActionMapped", string(data))
+}
+
+func (u QmsActionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfQmsAction5 != nil {
+		return utils.MarshalJSON(u.ArrayOfQmsAction5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsActionMapped: all fields are null")
+}
 
 type QmsActionStatus string
 
@@ -93,9 +363,11 @@ type QmsAction struct {
 	// The QmsIssue IDs this action addresses
 	IssueIds []string `json:"issue_ids,omitempty"`
 	// Vendor's own state or workflow step name
-	LifecycleState *string       `json:"lifecycle_state,omitempty"`
-	Metadata       []QmsMetadata `json:"metadata,omitempty"`
-	Name           *string       `json:"name,omitempty"`
+	LifecycleState *string `json:"lifecycle_state,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *QmsActionMapped `json:"mapped,omitempty"`
+	Metadata []QmsMetadata    `json:"metadata,omitempty"`
+	Name     *string          `json:"name,omitempty"`
 	// Action number, e.g. CAPA-0017
 	Number *string `json:"number,omitempty"`
 	// The vendor's own action type or template name
@@ -190,6 +462,13 @@ func (q *QmsAction) GetLifecycleState() *string {
 		return nil
 	}
 	return q.LifecycleState
+}
+
+func (q *QmsAction) GetMapped() *QmsActionMapped {
+	if q == nil {
+		return nil
+	}
+	return q.Mapped
 }
 
 func (q *QmsAction) GetMetadata() []QmsMetadata {

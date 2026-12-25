@@ -40,14 +40,14 @@ func main() {
     res, err := s.Volume.CreateComputeVolume(ctx, operations.CreateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("ed18603f-cdf9-4477-9133-337f8cd8a153"),
+            ID: unifiedgosdk.Pointer("3b166b61-9bca-447d-aeee-9d8cf4f566ed"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-03-01T00:29:34.098Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-01T07:43:28.427Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -56,7 +56,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```
@@ -94,6 +106,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -111,7 +124,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```
@@ -217,14 +242,14 @@ func main() {
     res, err := s.Volume.PatchComputeVolume(ctx, operations.PatchComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("2b1b5bed-69c6-4206-b20c-6d5d75938790"),
+            ID: unifiedgosdk.Pointer("d6d8eb15-d878-4251-a35d-5461ed6f3bd8"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-03-01T00:29:34.099Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-01T07:43:28.430Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -234,7 +259,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```
@@ -341,14 +378,14 @@ func main() {
     res, err := s.Volume.UpdateComputeVolume(ctx, operations.UpdateComputeVolumeRequest{
         ComputeVolume: shared.ComputeVolume{
             CreatedAt: types.MustNewTimeFromString("2022-11-15T15:12:48.055Z"),
-            ID: unifiedgosdk.Pointer("2b1b5bed-69c6-4206-b20c-6d5d75938790"),
+            ID: unifiedgosdk.Pointer("d6d8eb15-d878-4251-a35d-5461ed6f3bd8"),
             InstanceIds: []string{},
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("vol-accommodo"),
             SizeMb: unifiedgosdk.Pointer[float64](1024000.0),
             Status: shared.ComputeVolumeStatusOther.ToPointer(),
             Type: shared.ComputeVolumeTypeHighPerformance.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-03-01T00:29:34.099Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-01T07:43:28.430Z"),
             UsedMb: unifiedgosdk.Pointer[float64](524986.0),
         },
         ConnectionID: "<id>",
@@ -358,7 +395,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeVolume != nil {
-        // handle response
+        switch res.ComputeVolume.Mapped.Type {
+            case shared.ComputeVolumeMappedTypeMapOfAny:
+                // res.ComputeVolume.Mapped.MapOfAny is populated
+            case shared.ComputeVolumeMappedTypeStr:
+                // res.ComputeVolume.Mapped.Str is populated
+            case shared.ComputeVolumeMappedTypeNumber:
+                // res.ComputeVolume.Mapped.Number is populated
+            case shared.ComputeVolumeMappedTypeBoolean:
+                // res.ComputeVolume.Mapped.Boolean is populated
+            case shared.ComputeVolumeMappedTypeArrayOfComputeVolume5:
+                // res.ComputeVolume.Mapped.ArrayOfComputeVolume5 is populated
+        }
+
     }
 }
 ```

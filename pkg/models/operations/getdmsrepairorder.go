@@ -53,6 +53,7 @@ const (
 	GetDmsRepairorderQueryParamFieldsJobs                GetDmsRepairorderQueryParamFields = "jobs"
 	GetDmsRepairorderQueryParamFieldsMetadata            GetDmsRepairorderQueryParamFields = "metadata"
 	GetDmsRepairorderQueryParamFieldsRaw                 GetDmsRepairorderQueryParamFields = "raw"
+	GetDmsRepairorderQueryParamFieldsMapped              GetDmsRepairorderQueryParamFields = "mapped"
 )
 
 func (e GetDmsRepairorderQueryParamFields) ToPointer() *GetDmsRepairorderQueryParamFields {
@@ -103,6 +104,7 @@ func GetDmsRepairorderQueryParamFieldsValues() []GetDmsRepairorderQueryParamFiel
 		GetDmsRepairorderQueryParamFieldsJobs,
 		GetDmsRepairorderQueryParamFieldsMetadata,
 		GetDmsRepairorderQueryParamFieldsRaw,
+		GetDmsRepairorderQueryParamFieldsMapped,
 	}
 }
 func (e *GetDmsRepairorderQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -192,6 +194,8 @@ func (e *GetDmsRepairorderQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetDmsRepairorderQueryParamFields(v)
 		return nil
 	default:

@@ -32,3 +32,4 @@ value := operations.PatchAdsKeywordQueryParamFieldsText
 | `PatchAdsKeywordQueryParamFieldsFinalURL`        | final_url                                        |
 | `PatchAdsKeywordQueryParamFieldsMetadata`        | metadata                                         |
 | `PatchAdsKeywordQueryParamFieldsRaw`             | raw                                              |
+| `PatchAdsKeywordQueryParamFieldsMapped`          | mapped                                           |

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -41,6 +43,274 @@ func (e *KmsCommentContentType) IsExact() bool {
 	return false
 }
 
+type KmsComment1 struct {
+}
+
+func (k KmsComment1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KmsComment1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-kmscomment1
+// #endregion class-body-kmscomment1
+
+type KmsComment5Type string
+
+const (
+	KmsComment5TypeKmsComment1 KmsComment5Type = "KmsComment_1"
+	KmsComment5TypeStr         KmsComment5Type = "str"
+	KmsComment5TypeNumber      KmsComment5Type = "number"
+	KmsComment5TypeBoolean     KmsComment5Type = "boolean"
+)
+
+type KmsComment5 struct {
+	KmsComment1 *KmsComment1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type KmsComment5Type
+}
+
+func CreateKmsComment5KmsComment1(kmsComment1 KmsComment1) KmsComment5 {
+	typ := KmsComment5TypeKmsComment1
+
+	return KmsComment5{
+		KmsComment1: &kmsComment1,
+		Type:        typ,
+	}
+}
+
+func CreateKmsComment5Str(str string) KmsComment5 {
+	typ := KmsComment5TypeStr
+
+	return KmsComment5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateKmsComment5Number(number float64) KmsComment5 {
+	typ := KmsComment5TypeNumber
+
+	return KmsComment5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateKmsComment5Boolean(boolean bool) KmsComment5 {
+	typ := KmsComment5TypeBoolean
+
+	return KmsComment5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *KmsComment5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = KmsComment5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var kmsComment1 KmsComment1 = KmsComment1{}
+	if err := utils.UnmarshalJSON(data, &kmsComment1, "", true, nil); err == nil {
+		u.KmsComment1 = &kmsComment1
+		u.Type = KmsComment5TypeKmsComment1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = KmsComment5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = KmsComment5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = KmsComment5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for KmsComment5", string(data))
+}
+
+func (u KmsComment5) MarshalJSON() ([]byte, error) {
+	if u.KmsComment1 != nil {
+		return utils.MarshalJSON(u.KmsComment1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type KmsComment5: all fields are null")
+}
+
+type KmsCommentMappedType string
+
+const (
+	KmsCommentMappedTypeMapOfAny           KmsCommentMappedType = "mapOfAny"
+	KmsCommentMappedTypeStr                KmsCommentMappedType = "str"
+	KmsCommentMappedTypeNumber             KmsCommentMappedType = "number"
+	KmsCommentMappedTypeBoolean            KmsCommentMappedType = "boolean"
+	KmsCommentMappedTypeArrayOfKmsComment5 KmsCommentMappedType = "arrayOfKmsComment5"
+)
+
+// KmsCommentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type KmsCommentMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfKmsComment5 []KmsComment5  `queryParam:"inline" union:"member"`
+
+	Type KmsCommentMappedType
+}
+
+func CreateKmsCommentMappedMapOfAny(mapOfAny map[string]any) KmsCommentMapped {
+	typ := KmsCommentMappedTypeMapOfAny
+
+	return KmsCommentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateKmsCommentMappedStr(str string) KmsCommentMapped {
+	typ := KmsCommentMappedTypeStr
+
+	return KmsCommentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateKmsCommentMappedNumber(number float64) KmsCommentMapped {
+	typ := KmsCommentMappedTypeNumber
+
+	return KmsCommentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateKmsCommentMappedBoolean(boolean bool) KmsCommentMapped {
+	typ := KmsCommentMappedTypeBoolean
+
+	return KmsCommentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateKmsCommentMappedArrayOfKmsComment5(arrayOfKmsComment5 []KmsComment5) KmsCommentMapped {
+	typ := KmsCommentMappedTypeArrayOfKmsComment5
+
+	return KmsCommentMapped{
+		ArrayOfKmsComment5: arrayOfKmsComment5,
+		Type:               typ,
+	}
+}
+
+func (u *KmsCommentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = KmsCommentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = KmsCommentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = KmsCommentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = KmsCommentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = KmsCommentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfKmsComment5 []KmsComment5 = []KmsComment5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfKmsComment5, "", true, nil); err == nil {
+		u.ArrayOfKmsComment5 = arrayOfKmsComment5
+		u.Type = KmsCommentMappedTypeArrayOfKmsComment5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for KmsCommentMapped", string(data))
+}
+
+func (u KmsCommentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfKmsComment5 != nil {
+		return utils.MarshalJSON(u.ArrayOfKmsComment5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type KmsCommentMapped: all fields are null")
+}
+
 type KmsCommentType string
 
 const (
@@ -75,9 +345,11 @@ type KmsComment struct {
 	Content     *string                `json:"content,omitempty"`
 	ContentType *KmsCommentContentType `json:"content_type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time        `json:"created_at,omitempty"`
-	ID        *string           `json:"id,omitempty"`
-	Metadata  []KmsPageMetadata `json:"metadata,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *KmsCommentMapped `json:"mapped,omitempty"`
+	Metadata []KmsPageMetadata `json:"metadata,omitempty"`
 	// (reference to KmsPage)
 	PageID   *string         `json:"page_id,omitempty"`
 	ParentID *string         `json:"parent_id,omitempty"`
@@ -126,6 +398,13 @@ func (k *KmsComment) GetID() *string {
 		return nil
 	}
 	return k.ID
+}
+
+func (k *KmsComment) GetMapped() *KmsCommentMapped {
+	if k == nil {
+		return nil
+	}
+	return k.Mapped
 }
 
 func (k *KmsComment) GetMetadata() []KmsPageMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type GenaiTask1 struct {
+}
+
+func (g GenaiTask1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiTask1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaitask1
+// #endregion class-body-genaitask1
+
+type GenaiTask5Type string
+
+const (
+	GenaiTask5TypeGenaiTask1 GenaiTask5Type = "GenaiTask_1"
+	GenaiTask5TypeStr        GenaiTask5Type = "str"
+	GenaiTask5TypeNumber     GenaiTask5Type = "number"
+	GenaiTask5TypeBoolean    GenaiTask5Type = "boolean"
+)
+
+type GenaiTask5 struct {
+	GenaiTask1 *GenaiTask1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type GenaiTask5Type
+}
+
+func CreateGenaiTask5GenaiTask1(genaiTask1 GenaiTask1) GenaiTask5 {
+	typ := GenaiTask5TypeGenaiTask1
+
+	return GenaiTask5{
+		GenaiTask1: &genaiTask1,
+		Type:       typ,
+	}
+}
+
+func CreateGenaiTask5Str(str string) GenaiTask5 {
+	typ := GenaiTask5TypeStr
+
+	return GenaiTask5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiTask5Number(number float64) GenaiTask5 {
+	typ := GenaiTask5TypeNumber
+
+	return GenaiTask5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiTask5Boolean(boolean bool) GenaiTask5 {
+	typ := GenaiTask5TypeBoolean
+
+	return GenaiTask5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiTask5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiTask5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiTask1 GenaiTask1 = GenaiTask1{}
+	if err := utils.UnmarshalJSON(data, &genaiTask1, "", true, nil); err == nil {
+		u.GenaiTask1 = &genaiTask1
+		u.Type = GenaiTask5TypeGenaiTask1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiTask5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiTask5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiTask5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiTask5", string(data))
+}
+
+func (u GenaiTask5) MarshalJSON() ([]byte, error) {
+	if u.GenaiTask1 != nil {
+		return utils.MarshalJSON(u.GenaiTask1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiTask5: all fields are null")
+}
+
+type GenaiTaskMappedType string
+
+const (
+	GenaiTaskMappedTypeMapOfAny          GenaiTaskMappedType = "mapOfAny"
+	GenaiTaskMappedTypeStr               GenaiTaskMappedType = "str"
+	GenaiTaskMappedTypeNumber            GenaiTaskMappedType = "number"
+	GenaiTaskMappedTypeBoolean           GenaiTaskMappedType = "boolean"
+	GenaiTaskMappedTypeArrayOfGenaiTask5 GenaiTaskMappedType = "arrayOfGenaiTask5"
+)
+
+// GenaiTaskMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiTaskMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfGenaiTask5 []GenaiTask5   `queryParam:"inline" union:"member"`
+
+	Type GenaiTaskMappedType
+}
+
+func CreateGenaiTaskMappedMapOfAny(mapOfAny map[string]any) GenaiTaskMapped {
+	typ := GenaiTaskMappedTypeMapOfAny
+
+	return GenaiTaskMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiTaskMappedStr(str string) GenaiTaskMapped {
+	typ := GenaiTaskMappedTypeStr
+
+	return GenaiTaskMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiTaskMappedNumber(number float64) GenaiTaskMapped {
+	typ := GenaiTaskMappedTypeNumber
+
+	return GenaiTaskMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiTaskMappedBoolean(boolean bool) GenaiTaskMapped {
+	typ := GenaiTaskMappedTypeBoolean
+
+	return GenaiTaskMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiTaskMappedArrayOfGenaiTask5(arrayOfGenaiTask5 []GenaiTask5) GenaiTaskMapped {
+	typ := GenaiTaskMappedTypeArrayOfGenaiTask5
+
+	return GenaiTaskMapped{
+		ArrayOfGenaiTask5: arrayOfGenaiTask5,
+		Type:              typ,
+	}
+}
+
+func (u *GenaiTaskMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiTaskMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiTaskMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiTaskMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiTaskMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiTaskMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiTask5 []GenaiTask5 = []GenaiTask5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiTask5, "", true, nil); err == nil {
+		u.ArrayOfGenaiTask5 = arrayOfGenaiTask5
+		u.Type = GenaiTaskMappedTypeArrayOfGenaiTask5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiTaskMapped", string(data))
+}
+
+func (u GenaiTaskMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiTask5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiTask5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiTaskMapped: all fields are null")
+}
 
 type GenaiTaskStatus string
 
@@ -64,6 +334,8 @@ type GenaiTask struct {
 	Instructions *string  `json:"instructions,omitempty"`
 	LinesAdded   *float64 `json:"lines_added,omitempty"`
 	LinesDeleted *float64 `json:"lines_deleted,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiTaskMapped `json:"mapped,omitempty"`
 	// The conversation between the user and the coding agent.
 	Messages []GenaiContent `json:"messages,omitempty"`
 	ModelID  *string        `json:"model_id,omitempty"`
@@ -166,6 +438,13 @@ func (g *GenaiTask) GetLinesDeleted() *float64 {
 		return nil
 	}
 	return g.LinesDeleted
+}
+
+func (g *GenaiTask) GetMapped() *GenaiTaskMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiTask) GetMessages() []GenaiContent {

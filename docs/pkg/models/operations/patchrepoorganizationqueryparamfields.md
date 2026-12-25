@@ -25,3 +25,4 @@ value := operations.PatchRepoOrganizationQueryParamFieldsID
 | `PatchRepoOrganizationQueryParamFieldsUserIds`     | user_ids                                           |
 | `PatchRepoOrganizationQueryParamFieldsMetadata`    | metadata                                           |
 | `PatchRepoOrganizationQueryParamFieldsRaw`         | raw                                                |
+| `PatchRepoOrganizationQueryParamFieldsMapped`      | mapped                                             |

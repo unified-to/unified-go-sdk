@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type LegalPracticearea1 struct {
+}
+
+func (l LegalPracticearea1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(l, "", false)
+}
+
+func (l *LegalPracticearea1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &l, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-legalpracticearea1
+// #endregion class-body-legalpracticearea1
+
+type LegalPracticearea5Type string
+
+const (
+	LegalPracticearea5TypeLegalPracticearea1 LegalPracticearea5Type = "LegalPracticearea_1"
+	LegalPracticearea5TypeStr                LegalPracticearea5Type = "str"
+	LegalPracticearea5TypeNumber             LegalPracticearea5Type = "number"
+	LegalPracticearea5TypeBoolean            LegalPracticearea5Type = "boolean"
+)
+
+type LegalPracticearea5 struct {
+	LegalPracticearea1 *LegalPracticearea1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type LegalPracticearea5Type
+}
+
+func CreateLegalPracticearea5LegalPracticearea1(legalPracticearea1 LegalPracticearea1) LegalPracticearea5 {
+	typ := LegalPracticearea5TypeLegalPracticearea1
+
+	return LegalPracticearea5{
+		LegalPracticearea1: &legalPracticearea1,
+		Type:               typ,
+	}
+}
+
+func CreateLegalPracticearea5Str(str string) LegalPracticearea5 {
+	typ := LegalPracticearea5TypeStr
+
+	return LegalPracticearea5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLegalPracticearea5Number(number float64) LegalPracticearea5 {
+	typ := LegalPracticearea5TypeNumber
+
+	return LegalPracticearea5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLegalPracticearea5Boolean(boolean bool) LegalPracticearea5 {
+	typ := LegalPracticearea5TypeBoolean
+
+	return LegalPracticearea5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *LegalPracticearea5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LegalPracticearea5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var legalPracticearea1 LegalPracticearea1 = LegalPracticearea1{}
+	if err := utils.UnmarshalJSON(data, &legalPracticearea1, "", true, nil); err == nil {
+		u.LegalPracticearea1 = &legalPracticearea1
+		u.Type = LegalPracticearea5TypeLegalPracticearea1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LegalPracticearea5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LegalPracticearea5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LegalPracticearea5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LegalPracticearea5", string(data))
+}
+
+func (u LegalPracticearea5) MarshalJSON() ([]byte, error) {
+	if u.LegalPracticearea1 != nil {
+		return utils.MarshalJSON(u.LegalPracticearea1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LegalPracticearea5: all fields are null")
+}
+
+type LegalPracticeareaMappedType string
+
+const (
+	LegalPracticeareaMappedTypeMapOfAny                  LegalPracticeareaMappedType = "mapOfAny"
+	LegalPracticeareaMappedTypeStr                       LegalPracticeareaMappedType = "str"
+	LegalPracticeareaMappedTypeNumber                    LegalPracticeareaMappedType = "number"
+	LegalPracticeareaMappedTypeBoolean                   LegalPracticeareaMappedType = "boolean"
+	LegalPracticeareaMappedTypeArrayOfLegalPracticearea5 LegalPracticeareaMappedType = "arrayOfLegalPracticearea5"
+)
+
+// LegalPracticeareaMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type LegalPracticeareaMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfLegalPracticearea5 []LegalPracticearea5 `queryParam:"inline" union:"member"`
+
+	Type LegalPracticeareaMappedType
+}
+
+func CreateLegalPracticeareaMappedMapOfAny(mapOfAny map[string]any) LegalPracticeareaMapped {
+	typ := LegalPracticeareaMappedTypeMapOfAny
+
+	return LegalPracticeareaMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateLegalPracticeareaMappedStr(str string) LegalPracticeareaMapped {
+	typ := LegalPracticeareaMappedTypeStr
+
+	return LegalPracticeareaMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateLegalPracticeareaMappedNumber(number float64) LegalPracticeareaMapped {
+	typ := LegalPracticeareaMappedTypeNumber
+
+	return LegalPracticeareaMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateLegalPracticeareaMappedBoolean(boolean bool) LegalPracticeareaMapped {
+	typ := LegalPracticeareaMappedTypeBoolean
+
+	return LegalPracticeareaMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateLegalPracticeareaMappedArrayOfLegalPracticearea5(arrayOfLegalPracticearea5 []LegalPracticearea5) LegalPracticeareaMapped {
+	typ := LegalPracticeareaMappedTypeArrayOfLegalPracticearea5
+
+	return LegalPracticeareaMapped{
+		ArrayOfLegalPracticearea5: arrayOfLegalPracticearea5,
+		Type:                      typ,
+	}
+}
+
+func (u *LegalPracticeareaMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = LegalPracticeareaMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = LegalPracticeareaMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = LegalPracticeareaMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = LegalPracticeareaMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = LegalPracticeareaMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfLegalPracticearea5 []LegalPracticearea5 = []LegalPracticearea5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfLegalPracticearea5, "", true, nil); err == nil {
+		u.ArrayOfLegalPracticearea5 = arrayOfLegalPracticearea5
+		u.Type = LegalPracticeareaMappedTypeArrayOfLegalPracticearea5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for LegalPracticeareaMapped", string(data))
+}
+
+func (u LegalPracticeareaMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfLegalPracticearea5 != nil {
+		return utils.MarshalJSON(u.ArrayOfLegalPracticearea5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type LegalPracticeareaMapped: all fields are null")
+}
 
 // LegalPracticeareaType - the normalized practice area type
 type LegalPracticeareaType string
@@ -159,6 +429,8 @@ type LegalPracticearea struct {
 	ID *string `json:"id,omitempty"`
 	// whether the practice area is active
 	IsActive *bool `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *LegalPracticeareaMapped `json:"mapped,omitempty"`
 	// custom field values
 	Metadata []LegalMetadata `json:"metadata,omitempty"`
 	// the practice area name
@@ -208,6 +480,13 @@ func (l *LegalPracticearea) GetIsActive() *bool {
 		return nil
 	}
 	return l.IsActive
+}
+
+func (l *LegalPracticearea) GetMapped() *LegalPracticeareaMapped {
+	if l == nil {
+		return nil
+	}
+	return l.Mapped
 }
 
 func (l *LegalPracticearea) GetMetadata() []LegalMetadata {

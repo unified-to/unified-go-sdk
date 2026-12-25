@@ -49,3 +49,4 @@ value := operations.PatchAccountingProjectQueryParamFieldsID
 | `PatchAccountingProjectQueryParamFieldsOrganizationID`       | organization_id                                              |
 | `PatchAccountingProjectQueryParamFieldsMetadata`             | metadata                                                     |
 | `PatchAccountingProjectQueryParamFieldsRaw`                  | raw                                                          |
+| `PatchAccountingProjectQueryParamFieldsMapped`               | mapped                                                       |

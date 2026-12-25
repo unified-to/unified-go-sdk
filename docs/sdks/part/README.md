@@ -52,8 +52,8 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-07-02T08:18:03.858Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cabin filter"),
-            ID: unifiedgosdk.Pointer("f3683d72-1df6-4926-8cb2-5c5fd6b9a336"),
-            LastSoldAt: types.MustNewTimeFromString("2020-11-24T20:19:50.046Z"),
+            ID: unifiedgosdk.Pointer("cf51a2a6-9796-49f9-af5a-07b7301dfa3f"),
+            LastSoldAt: types.MustNewTimeFromString("2020-11-24T21:44:43.219Z"),
             ListPriceAmount: unifiedgosdk.Pointer[float64](39.61),
             ManufacturerCode: unifiedgosdk.Pointer("TOY"),
             MaxStockQuantity: unifiedgosdk.Pointer[float64](21.0),
@@ -66,7 +66,7 @@ func main() {
             QuantityOnOrder: unifiedgosdk.Pointer[float64](14.0),
             SourceCode: unifiedgosdk.Pointer("30"),
             TradePriceAmount: unifiedgosdk.Pointer[float64](29.05),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-07T13:42:11.212Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-08T01:53:19.513Z"),
         },
         ConnectionID: "<id>",
     })
@@ -74,7 +74,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsPart != nil {
-        // handle response
+        switch res.DmsPart.Mapped.Type {
+            case shared.DmsPartMappedTypeMapOfAny:
+                // res.DmsPart.Mapped.MapOfAny is populated
+            case shared.DmsPartMappedTypeStr:
+                // res.DmsPart.Mapped.Str is populated
+            case shared.DmsPartMappedTypeNumber:
+                // res.DmsPart.Mapped.Number is populated
+            case shared.DmsPartMappedTypeBoolean:
+                // res.DmsPart.Mapped.Boolean is populated
+            case shared.DmsPartMappedTypeArrayOfDmsPart5:
+                // res.DmsPart.Mapped.ArrayOfDmsPart5 is populated
+        }
+
     }
 }
 ```
@@ -129,10 +141,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("4dffe0c2-79f1-4904-bc3a-59e313a94b0c"),
+            ID: unifiedgosdk.Pointer("53cfb85d-2dfe-4abd-abc8-518209fceeab"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("1274e2e4-8473-4bd9-94f6-286a47aab1e4"),
+            MasterIdentifier: unifiedgosdk.Pointer("cfe9e90b-a410-4d46-af0d-b63cd6969dca"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -142,7 +154,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-22T22:54:26.452Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-23T04:58:00.263Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -151,7 +163,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```
@@ -189,6 +213,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -206,7 +231,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsPart != nil {
-        // handle response
+        switch res.DmsPart.Mapped.Type {
+            case shared.DmsPartMappedTypeMapOfAny:
+                // res.DmsPart.Mapped.MapOfAny is populated
+            case shared.DmsPartMappedTypeStr:
+                // res.DmsPart.Mapped.Str is populated
+            case shared.DmsPartMappedTypeNumber:
+                // res.DmsPart.Mapped.Number is populated
+            case shared.DmsPartMappedTypeBoolean:
+                // res.DmsPart.Mapped.Boolean is populated
+            case shared.DmsPartMappedTypeArrayOfDmsPart5:
+                // res.DmsPart.Mapped.ArrayOfDmsPart5 is populated
+        }
+
     }
 }
 ```
@@ -244,6 +281,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -261,7 +299,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```
@@ -428,8 +478,8 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-07-02T08:18:03.858Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cabin filter"),
-            ID: unifiedgosdk.Pointer("c9d6f4fd-cc29-4e1f-b0e7-ad681df3a6a2"),
-            LastSoldAt: types.MustNewTimeFromString("2020-11-24T20:19:50.047Z"),
+            ID: unifiedgosdk.Pointer("e9bfdd02-7c53-4ee5-8943-a0d53a2d127b"),
+            LastSoldAt: types.MustNewTimeFromString("2020-11-24T21:44:43.220Z"),
             ListPriceAmount: unifiedgosdk.Pointer[float64](39.61),
             ManufacturerCode: unifiedgosdk.Pointer("TOY"),
             MaxStockQuantity: unifiedgosdk.Pointer[float64](21.0),
@@ -442,7 +492,7 @@ func main() {
             QuantityOnOrder: unifiedgosdk.Pointer[float64](14.0),
             SourceCode: unifiedgosdk.Pointer("30"),
             TradePriceAmount: unifiedgosdk.Pointer[float64](29.05),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-07T13:42:11.214Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-08T01:53:19.518Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -451,7 +501,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsPart != nil {
-        // handle response
+        switch res.DmsPart.Mapped.Type {
+            case shared.DmsPartMappedTypeMapOfAny:
+                // res.DmsPart.Mapped.MapOfAny is populated
+            case shared.DmsPartMappedTypeStr:
+                // res.DmsPart.Mapped.Str is populated
+            case shared.DmsPartMappedTypeNumber:
+                // res.DmsPart.Mapped.Number is populated
+            case shared.DmsPartMappedTypeBoolean:
+                // res.DmsPart.Mapped.Boolean is populated
+            case shared.DmsPartMappedTypeArrayOfDmsPart5:
+                // res.DmsPart.Mapped.ArrayOfDmsPart5 is populated
+        }
+
     }
 }
 ```
@@ -506,10 +568,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("52858f44-44f3-45b2-bbfa-3cf0611928e9"),
+            ID: unifiedgosdk.Pointer("da39f66f-abeb-4290-9f44-8cfbd5fe52a4"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("7ecfa9a6-c8de-4fde-a680-bcfdbb5827dc"),
+            MasterIdentifier: unifiedgosdk.Pointer("7cc6a902-fc66-4b9a-bd4b-93b4c90ba45a"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -519,7 +581,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-22T22:54:26.453Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-23T04:58:00.265Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -529,7 +591,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```
@@ -643,8 +717,8 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-07-02T08:18:03.858Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cabin filter"),
-            ID: unifiedgosdk.Pointer("c9d6f4fd-cc29-4e1f-b0e7-ad681df3a6a2"),
-            LastSoldAt: types.MustNewTimeFromString("2020-11-24T20:19:50.047Z"),
+            ID: unifiedgosdk.Pointer("e9bfdd02-7c53-4ee5-8943-a0d53a2d127b"),
+            LastSoldAt: types.MustNewTimeFromString("2020-11-24T21:44:43.220Z"),
             ListPriceAmount: unifiedgosdk.Pointer[float64](39.61),
             ManufacturerCode: unifiedgosdk.Pointer("TOY"),
             MaxStockQuantity: unifiedgosdk.Pointer[float64](21.0),
@@ -657,7 +731,7 @@ func main() {
             QuantityOnOrder: unifiedgosdk.Pointer[float64](14.0),
             SourceCode: unifiedgosdk.Pointer("30"),
             TradePriceAmount: unifiedgosdk.Pointer[float64](29.05),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-07T13:42:11.214Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-08T01:53:19.518Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -666,7 +740,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsPart != nil {
-        // handle response
+        switch res.DmsPart.Mapped.Type {
+            case shared.DmsPartMappedTypeMapOfAny:
+                // res.DmsPart.Mapped.MapOfAny is populated
+            case shared.DmsPartMappedTypeStr:
+                // res.DmsPart.Mapped.Str is populated
+            case shared.DmsPartMappedTypeNumber:
+                // res.DmsPart.Mapped.Number is populated
+            case shared.DmsPartMappedTypeBoolean:
+                // res.DmsPart.Mapped.Boolean is populated
+            case shared.DmsPartMappedTypeArrayOfDmsPart5:
+                // res.DmsPart.Mapped.ArrayOfDmsPart5 is populated
+        }
+
     }
 }
 ```
@@ -721,10 +807,10 @@ func main() {
             Description: unifiedgosdk.Pointer("Aestivus talis tero ullam cruciamentum voluptatibus cumque degusto cui."),
             DocumentIds: []string{},
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("52858f44-44f3-45b2-bbfa-3cf0611928e9"),
+            ID: unifiedgosdk.Pointer("da39f66f-abeb-4290-9f44-8cfbd5fe52a4"),
             IsAssembly: unifiedgosdk.Pointer(false),
             LifecycleState: unifiedgosdk.Pointer("Design"),
-            MasterIdentifier: unifiedgosdk.Pointer("7ecfa9a6-c8de-4fde-a680-bcfdbb5827dc"),
+            MasterIdentifier: unifiedgosdk.Pointer("7cc6a902-fc66-4b9a-bd4b-93b4c90ba45a"),
             Metadata: []shared.PlmMetadata{},
             Name: unifiedgosdk.Pointer("speedy PCB"),
             Number: unifiedgosdk.Pointer("PRT-009154"),
@@ -734,7 +820,7 @@ func main() {
             Status: shared.PlmPartStatusInWork.ToPointer(),
             Type: shared.PlmPartTypeSoftware.ToPointer(),
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-22T22:54:26.453Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-23T04:58:00.265Z"),
             URL: unifiedgosdk.Pointer("https://digital-pop.com"),
         },
         ConnectionID: "<id>",
@@ -744,7 +830,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmPart != nil {
-        // handle response
+        switch res.PlmPart.Mapped.Type {
+            case shared.PlmPartMappedTypeMapOfAny:
+                // res.PlmPart.Mapped.MapOfAny is populated
+            case shared.PlmPartMappedTypeStr:
+                // res.PlmPart.Mapped.Str is populated
+            case shared.PlmPartMappedTypeNumber:
+                // res.PlmPart.Mapped.Number is populated
+            case shared.PlmPartMappedTypeBoolean:
+                // res.PlmPart.Mapped.Boolean is populated
+            case shared.PlmPartMappedTypeArrayOfPlmPart5:
+                // res.PlmPart.Mapped.ArrayOfPlmPart5 is populated
+        }
+
     }
 }
 ```

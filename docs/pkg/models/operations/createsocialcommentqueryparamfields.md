@@ -31,3 +31,4 @@ value := operations.CreateSocialCommentQueryParamFieldsID
 | `CreateSocialCommentQueryParamFieldsIsFromProfile`    | is_from_profile                                       |
 | `CreateSocialCommentQueryParamFieldsMetrics`          | metrics                                               |
 | `CreateSocialCommentQueryParamFieldsRaw`              | raw                                                   |
+| `CreateSocialCommentQueryParamFieldsMapped`           | mapped                                                |

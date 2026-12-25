@@ -24,4 +24,5 @@ value := operations.UpdateTicketingNoteQueryParamFieldsID
 | `UpdateTicketingNoteQueryParamFieldsUserID`      | user_id                                          |
 | `UpdateTicketingNoteQueryParamFieldsMetadata`    | metadata                                         |
 | `UpdateTicketingNoteQueryParamFieldsRaw`         | raw                                              |
+| `UpdateTicketingNoteQueryParamFieldsMapped`      | mapped                                           |
 | `UpdateTicketingNoteQueryParamFieldsIsPrivate`   | is_private                                       |

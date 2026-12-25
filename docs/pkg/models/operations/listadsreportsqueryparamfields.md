@@ -25,3 +25,4 @@ value := operations.ListAdsReportsQueryParamFieldsID
 | `ListAdsReportsQueryParamFieldsOrganizationID` | organization_id                                |
 | `ListAdsReportsQueryParamFieldsMetadata`       | metadata                                       |
 | `ListAdsReportsQueryParamFieldsRaw`            | raw                                            |
+| `ListAdsReportsQueryParamFieldsMapped`         | mapped                                         |

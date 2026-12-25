@@ -24,3 +24,4 @@ value := operations.PatchCommerceInventoryQueryParamFieldsID
 | `PatchCommerceInventoryQueryParamFieldsAvailable`     | available                                             |
 | `PatchCommerceInventoryQueryParamFieldsMetadata`      | metadata                                              |
 | `PatchCommerceInventoryQueryParamFieldsRaw`           | raw                                                   |
+| `PatchCommerceInventoryQueryParamFieldsMapped`        | mapped                                                |

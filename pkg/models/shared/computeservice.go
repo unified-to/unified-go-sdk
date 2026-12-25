@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ComputeService1 struct {
+}
+
+func (c ComputeService1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeService1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computeservice1
+// #endregion class-body-computeservice1
+
+type ComputeService5Type string
+
+const (
+	ComputeService5TypeComputeService1 ComputeService5Type = "ComputeService_1"
+	ComputeService5TypeStr             ComputeService5Type = "str"
+	ComputeService5TypeNumber          ComputeService5Type = "number"
+	ComputeService5TypeBoolean         ComputeService5Type = "boolean"
+)
+
+type ComputeService5 struct {
+	ComputeService1 *ComputeService1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type ComputeService5Type
+}
+
+func CreateComputeService5ComputeService1(computeService1 ComputeService1) ComputeService5 {
+	typ := ComputeService5TypeComputeService1
+
+	return ComputeService5{
+		ComputeService1: &computeService1,
+		Type:            typ,
+	}
+}
+
+func CreateComputeService5Str(str string) ComputeService5 {
+	typ := ComputeService5TypeStr
+
+	return ComputeService5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeService5Number(number float64) ComputeService5 {
+	typ := ComputeService5TypeNumber
+
+	return ComputeService5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeService5Boolean(boolean bool) ComputeService5 {
+	typ := ComputeService5TypeBoolean
+
+	return ComputeService5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeService5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeService5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeService1 ComputeService1 = ComputeService1{}
+	if err := utils.UnmarshalJSON(data, &computeService1, "", true, nil); err == nil {
+		u.ComputeService1 = &computeService1
+		u.Type = ComputeService5TypeComputeService1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeService5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeService5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeService5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeService5", string(data))
+}
+
+func (u ComputeService5) MarshalJSON() ([]byte, error) {
+	if u.ComputeService1 != nil {
+		return utils.MarshalJSON(u.ComputeService1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeService5: all fields are null")
+}
+
+type ComputeServiceMappedType string
+
+const (
+	ComputeServiceMappedTypeMapOfAny               ComputeServiceMappedType = "mapOfAny"
+	ComputeServiceMappedTypeStr                    ComputeServiceMappedType = "str"
+	ComputeServiceMappedTypeNumber                 ComputeServiceMappedType = "number"
+	ComputeServiceMappedTypeBoolean                ComputeServiceMappedType = "boolean"
+	ComputeServiceMappedTypeArrayOfComputeService5 ComputeServiceMappedType = "arrayOfComputeService5"
+)
+
+// ComputeServiceMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeServiceMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfComputeService5 []ComputeService5 `queryParam:"inline" union:"member"`
+
+	Type ComputeServiceMappedType
+}
+
+func CreateComputeServiceMappedMapOfAny(mapOfAny map[string]any) ComputeServiceMapped {
+	typ := ComputeServiceMappedTypeMapOfAny
+
+	return ComputeServiceMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeServiceMappedStr(str string) ComputeServiceMapped {
+	typ := ComputeServiceMappedTypeStr
+
+	return ComputeServiceMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeServiceMappedNumber(number float64) ComputeServiceMapped {
+	typ := ComputeServiceMappedTypeNumber
+
+	return ComputeServiceMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeServiceMappedBoolean(boolean bool) ComputeServiceMapped {
+	typ := ComputeServiceMappedTypeBoolean
+
+	return ComputeServiceMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeServiceMappedArrayOfComputeService5(arrayOfComputeService5 []ComputeService5) ComputeServiceMapped {
+	typ := ComputeServiceMappedTypeArrayOfComputeService5
+
+	return ComputeServiceMapped{
+		ArrayOfComputeService5: arrayOfComputeService5,
+		Type:                   typ,
+	}
+}
+
+func (u *ComputeServiceMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeServiceMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeServiceMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeServiceMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeServiceMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeServiceMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeService5 []ComputeService5 = []ComputeService5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeService5, "", true, nil); err == nil {
+		u.ArrayOfComputeService5 = arrayOfComputeService5
+		u.Type = ComputeServiceMappedTypeArrayOfComputeService5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeServiceMapped", string(data))
+}
+
+func (u ComputeServiceMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeService5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeService5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeServiceMapped: all fields are null")
+}
 
 // ComputeServiceStatus - Normalized status; set to SUSPENDED or LIVE on update to suspend or resume
 type ComputeServiceStatus string
@@ -102,6 +372,8 @@ type ComputeService struct {
 	Image *string `json:"image,omitempty"`
 	// Current number of running instances
 	InstanceCount *float64 `json:"instance_count,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ComputeServiceMapped `json:"mapped,omitempty"`
 	// Autoscaling maximum
 	MaxInstanceCount *float64 `json:"max_instance_count,omitempty"`
 	// Vendor labels, tags and metadata
@@ -199,6 +471,13 @@ func (c *ComputeService) GetInstanceCount() *float64 {
 		return nil
 	}
 	return c.InstanceCount
+}
+
+func (c *ComputeService) GetMapped() *ComputeServiceMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeService) GetMaxInstanceCount() *float64 {

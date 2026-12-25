@@ -39,6 +39,7 @@ const (
 	GetAnalyticsEventQueryParamFieldsUtmTerm      GetAnalyticsEventQueryParamFields = "utm_term"
 	GetAnalyticsEventQueryParamFieldsUtmContent   GetAnalyticsEventQueryParamFields = "utm_content"
 	GetAnalyticsEventQueryParamFieldsRaw          GetAnalyticsEventQueryParamFields = "raw"
+	GetAnalyticsEventQueryParamFieldsMapped       GetAnalyticsEventQueryParamFields = "mapped"
 )
 
 func (e GetAnalyticsEventQueryParamFields) ToPointer() *GetAnalyticsEventQueryParamFields {
@@ -75,6 +76,7 @@ func GetAnalyticsEventQueryParamFieldsValues() []GetAnalyticsEventQueryParamFiel
 		GetAnalyticsEventQueryParamFieldsUtmTerm,
 		GetAnalyticsEventQueryParamFieldsUtmContent,
 		GetAnalyticsEventQueryParamFieldsRaw,
+		GetAnalyticsEventQueryParamFieldsMapped,
 	}
 }
 func (e *GetAnalyticsEventQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -136,6 +138,8 @@ func (e *GetAnalyticsEventQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "utm_content":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAnalyticsEventQueryParamFields(v)
 		return nil
 	default:

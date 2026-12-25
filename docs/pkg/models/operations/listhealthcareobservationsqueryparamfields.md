@@ -36,3 +36,4 @@ value := operations.ListHealthcareObservationsQueryParamFieldsID
 | `ListHealthcareObservationsQueryParamFieldsNotes`          | notes                                                      |
 | `ListHealthcareObservationsQueryParamFieldsMetadata`       | metadata                                                   |
 | `ListHealthcareObservationsQueryParamFieldsRaw`            | raw                                                        |
+| `ListHealthcareObservationsQueryParamFieldsMapped`         | mapped                                                     |

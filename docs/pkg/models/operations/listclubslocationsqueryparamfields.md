@@ -27,3 +27,4 @@ value := operations.ListClubsLocationsQueryParamFieldsID
 | `ListClubsLocationsQueryParamFieldsURL`       | url                                           |
 | `ListClubsLocationsQueryParamFieldsMetadata`  | metadata                                      |
 | `ListClubsLocationsQueryParamFieldsRaw`       | raw                                           |
+| `ListClubsLocationsQueryParamFieldsMapped`    | mapped                                        |

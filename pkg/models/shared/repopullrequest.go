@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type RepoPullrequest1 struct {
+}
+
+func (r RepoPullrequest1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *RepoPullrequest1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-repopullrequest1
+// #endregion class-body-repopullrequest1
+
+type RepoPullrequest5Type string
+
+const (
+	RepoPullrequest5TypeRepoPullrequest1 RepoPullrequest5Type = "RepoPullrequest_1"
+	RepoPullrequest5TypeStr              RepoPullrequest5Type = "str"
+	RepoPullrequest5TypeNumber           RepoPullrequest5Type = "number"
+	RepoPullrequest5TypeBoolean          RepoPullrequest5Type = "boolean"
+)
+
+type RepoPullrequest5 struct {
+	RepoPullrequest1 *RepoPullrequest1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type RepoPullrequest5Type
+}
+
+func CreateRepoPullrequest5RepoPullrequest1(repoPullrequest1 RepoPullrequest1) RepoPullrequest5 {
+	typ := RepoPullrequest5TypeRepoPullrequest1
+
+	return RepoPullrequest5{
+		RepoPullrequest1: &repoPullrequest1,
+		Type:             typ,
+	}
+}
+
+func CreateRepoPullrequest5Str(str string) RepoPullrequest5 {
+	typ := RepoPullrequest5TypeStr
+
+	return RepoPullrequest5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoPullrequest5Number(number float64) RepoPullrequest5 {
+	typ := RepoPullrequest5TypeNumber
+
+	return RepoPullrequest5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoPullrequest5Boolean(boolean bool) RepoPullrequest5 {
+	typ := RepoPullrequest5TypeBoolean
+
+	return RepoPullrequest5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *RepoPullrequest5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoPullrequest5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var repoPullrequest1 RepoPullrequest1 = RepoPullrequest1{}
+	if err := utils.UnmarshalJSON(data, &repoPullrequest1, "", true, nil); err == nil {
+		u.RepoPullrequest1 = &repoPullrequest1
+		u.Type = RepoPullrequest5TypeRepoPullrequest1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoPullrequest5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoPullrequest5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoPullrequest5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoPullrequest5", string(data))
+}
+
+func (u RepoPullrequest5) MarshalJSON() ([]byte, error) {
+	if u.RepoPullrequest1 != nil {
+		return utils.MarshalJSON(u.RepoPullrequest1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoPullrequest5: all fields are null")
+}
+
+type RepoPullrequestMappedType string
+
+const (
+	RepoPullrequestMappedTypeMapOfAny                RepoPullrequestMappedType = "mapOfAny"
+	RepoPullrequestMappedTypeStr                     RepoPullrequestMappedType = "str"
+	RepoPullrequestMappedTypeNumber                  RepoPullrequestMappedType = "number"
+	RepoPullrequestMappedTypeBoolean                 RepoPullrequestMappedType = "boolean"
+	RepoPullrequestMappedTypeArrayOfRepoPullrequest5 RepoPullrequestMappedType = "arrayOfRepoPullrequest5"
+)
+
+// RepoPullrequestMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type RepoPullrequestMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfRepoPullrequest5 []RepoPullrequest5 `queryParam:"inline" union:"member"`
+
+	Type RepoPullrequestMappedType
+}
+
+func CreateRepoPullrequestMappedMapOfAny(mapOfAny map[string]any) RepoPullrequestMapped {
+	typ := RepoPullrequestMappedTypeMapOfAny
+
+	return RepoPullrequestMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateRepoPullrequestMappedStr(str string) RepoPullrequestMapped {
+	typ := RepoPullrequestMappedTypeStr
+
+	return RepoPullrequestMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateRepoPullrequestMappedNumber(number float64) RepoPullrequestMapped {
+	typ := RepoPullrequestMappedTypeNumber
+
+	return RepoPullrequestMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateRepoPullrequestMappedBoolean(boolean bool) RepoPullrequestMapped {
+	typ := RepoPullrequestMappedTypeBoolean
+
+	return RepoPullrequestMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateRepoPullrequestMappedArrayOfRepoPullrequest5(arrayOfRepoPullrequest5 []RepoPullrequest5) RepoPullrequestMapped {
+	typ := RepoPullrequestMappedTypeArrayOfRepoPullrequest5
+
+	return RepoPullrequestMapped{
+		ArrayOfRepoPullrequest5: arrayOfRepoPullrequest5,
+		Type:                    typ,
+	}
+}
+
+func (u *RepoPullrequestMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = RepoPullrequestMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = RepoPullrequestMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = RepoPullrequestMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = RepoPullrequestMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = RepoPullrequestMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfRepoPullrequest5 []RepoPullrequest5 = []RepoPullrequest5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfRepoPullrequest5, "", true, nil); err == nil {
+		u.ArrayOfRepoPullrequest5 = arrayOfRepoPullrequest5
+		u.Type = RepoPullrequestMappedTypeArrayOfRepoPullrequest5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for RepoPullrequestMapped", string(data))
+}
+
+func (u RepoPullrequestMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfRepoPullrequest5 != nil {
+		return utils.MarshalJSON(u.ArrayOfRepoPullrequest5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type RepoPullrequestMapped: all fields are null")
+}
 
 type RepoPullrequestStatus string
 
@@ -44,12 +314,14 @@ type RepoPullrequest struct {
 	ClosedAt  *time.Time `json:"closed_at,omitempty"`
 	CommitIds []string   `json:"commit_ids,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time     `json:"created_at,omitempty"`
-	ID        *string        `json:"id,omitempty"`
-	Labels    []string       `json:"labels,omitempty"`
-	Metadata  []RepoMetadata `json:"metadata,omitempty"`
-	Notes     *string        `json:"notes,omitempty"`
-	Raw       map[string]any `json:"raw,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	Labels    []string   `json:"labels,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *RepoPullrequestMapped `json:"mapped,omitempty"`
+	Metadata []RepoMetadata         `json:"metadata,omitempty"`
+	Notes    *string                `json:"notes,omitempty"`
+	Raw      map[string]any         `json:"raw,omitempty"`
 	// (reference to RepoRepository)
 	RepoID         *string                `json:"repo_id,omitempty"`
 	SourceBranchID *string                `json:"source_branch_id,omitempty"`
@@ -105,6 +377,13 @@ func (r *RepoPullrequest) GetLabels() []string {
 		return nil
 	}
 	return r.Labels
+}
+
+func (r *RepoPullrequest) GetMapped() *RepoPullrequestMapped {
+	if r == nil {
+		return nil
+	}
+	return r.Mapped
 }
 
 func (r *RepoPullrequest) GetMetadata() []RepoMetadata {

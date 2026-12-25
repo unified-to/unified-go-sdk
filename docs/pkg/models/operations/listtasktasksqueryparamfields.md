@@ -44,3 +44,4 @@ value := operations.ListTaskTasksQueryParamFieldsID
 | `ListTaskTasksQueryParamFieldsStoryPoints`     | story_points                                   |
 | `ListTaskTasksQueryParamFieldsOriginalStatus`  | original_status                                |
 | `ListTaskTasksQueryParamFieldsRaw`             | raw                                            |
+| `ListTaskTasksQueryParamFieldsMapped`          | mapped                                         |

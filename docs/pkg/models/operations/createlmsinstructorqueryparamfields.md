@@ -27,4 +27,5 @@ value := operations.CreateLmsInstructorQueryParamFieldsID
 | `CreateLmsInstructorQueryParamFieldsImageURL`         | image_url                                             |
 | `CreateLmsInstructorQueryParamFieldsMetadata`         | metadata                                              |
 | `CreateLmsInstructorQueryParamFieldsRaw`              | raw                                                   |
+| `CreateLmsInstructorQueryParamFieldsMapped`           | mapped                                                |
 | `CreateLmsInstructorQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                                  |

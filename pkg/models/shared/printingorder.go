@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PrintingOrder1 struct {
+}
+
+func (p PrintingOrder1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrintingOrder1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-printingorder1
+// #endregion class-body-printingorder1
+
+type PrintingOrder5Type string
+
+const (
+	PrintingOrder5TypePrintingOrder1 PrintingOrder5Type = "PrintingOrder_1"
+	PrintingOrder5TypeStr            PrintingOrder5Type = "str"
+	PrintingOrder5TypeNumber         PrintingOrder5Type = "number"
+	PrintingOrder5TypeBoolean        PrintingOrder5Type = "boolean"
+)
+
+type PrintingOrder5 struct {
+	PrintingOrder1 *PrintingOrder1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type PrintingOrder5Type
+}
+
+func CreatePrintingOrder5PrintingOrder1(printingOrder1 PrintingOrder1) PrintingOrder5 {
+	typ := PrintingOrder5TypePrintingOrder1
+
+	return PrintingOrder5{
+		PrintingOrder1: &printingOrder1,
+		Type:           typ,
+	}
+}
+
+func CreatePrintingOrder5Str(str string) PrintingOrder5 {
+	typ := PrintingOrder5TypeStr
+
+	return PrintingOrder5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingOrder5Number(number float64) PrintingOrder5 {
+	typ := PrintingOrder5TypeNumber
+
+	return PrintingOrder5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingOrder5Boolean(boolean bool) PrintingOrder5 {
+	typ := PrintingOrder5TypeBoolean
+
+	return PrintingOrder5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PrintingOrder5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingOrder5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var printingOrder1 PrintingOrder1 = PrintingOrder1{}
+	if err := utils.UnmarshalJSON(data, &printingOrder1, "", true, nil); err == nil {
+		u.PrintingOrder1 = &printingOrder1
+		u.Type = PrintingOrder5TypePrintingOrder1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingOrder5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingOrder5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingOrder5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingOrder5", string(data))
+}
+
+func (u PrintingOrder5) MarshalJSON() ([]byte, error) {
+	if u.PrintingOrder1 != nil {
+		return utils.MarshalJSON(u.PrintingOrder1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingOrder5: all fields are null")
+}
+
+type PrintingOrderMappedType string
+
+const (
+	PrintingOrderMappedTypeMapOfAny              PrintingOrderMappedType = "mapOfAny"
+	PrintingOrderMappedTypeStr                   PrintingOrderMappedType = "str"
+	PrintingOrderMappedTypeNumber                PrintingOrderMappedType = "number"
+	PrintingOrderMappedTypeBoolean               PrintingOrderMappedType = "boolean"
+	PrintingOrderMappedTypeArrayOfPrintingOrder5 PrintingOrderMappedType = "arrayOfPrintingOrder5"
+)
+
+// PrintingOrderMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PrintingOrderMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfPrintingOrder5 []PrintingOrder5 `queryParam:"inline" union:"member"`
+
+	Type PrintingOrderMappedType
+}
+
+func CreatePrintingOrderMappedMapOfAny(mapOfAny map[string]any) PrintingOrderMapped {
+	typ := PrintingOrderMappedTypeMapOfAny
+
+	return PrintingOrderMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePrintingOrderMappedStr(str string) PrintingOrderMapped {
+	typ := PrintingOrderMappedTypeStr
+
+	return PrintingOrderMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingOrderMappedNumber(number float64) PrintingOrderMapped {
+	typ := PrintingOrderMappedTypeNumber
+
+	return PrintingOrderMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingOrderMappedBoolean(boolean bool) PrintingOrderMapped {
+	typ := PrintingOrderMappedTypeBoolean
+
+	return PrintingOrderMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePrintingOrderMappedArrayOfPrintingOrder5(arrayOfPrintingOrder5 []PrintingOrder5) PrintingOrderMapped {
+	typ := PrintingOrderMappedTypeArrayOfPrintingOrder5
+
+	return PrintingOrderMapped{
+		ArrayOfPrintingOrder5: arrayOfPrintingOrder5,
+		Type:                  typ,
+	}
+}
+
+func (u *PrintingOrderMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingOrderMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PrintingOrderMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingOrderMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingOrderMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingOrderMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPrintingOrder5 []PrintingOrder5 = []PrintingOrder5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPrintingOrder5, "", true, nil); err == nil {
+		u.ArrayOfPrintingOrder5 = arrayOfPrintingOrder5
+		u.Type = PrintingOrderMappedTypeArrayOfPrintingOrder5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingOrderMapped", string(data))
+}
+
+func (u PrintingOrderMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPrintingOrder5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPrintingOrder5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingOrderMapped: all fields are null")
+}
 
 type PrintingOrderStatus string
 
@@ -66,7 +336,9 @@ type PrintingOrder struct {
 	ExternalIdentifier *string            `json:"external_identifier,omitempty"`
 	ID                 *string            `json:"id,omitempty"`
 	Lineitems          []PrintingLineitem `json:"lineitems,omitempty"`
-	Metadata           []PrintingMetadata `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PrintingOrderMapped `json:"mapped,omitempty"`
+	Metadata []PrintingMetadata   `json:"metadata,omitempty"`
 	// Raw data from integration
 	Raw       map[string]any     `json:"raw,omitempty"`
 	Shipments []PrintingShipment `json:"shipments,omitempty"`
@@ -145,6 +417,13 @@ func (p *PrintingOrder) GetLineitems() []PrintingLineitem {
 		return nil
 	}
 	return p.Lineitems
+}
+
+func (p *PrintingOrder) GetMapped() *PrintingOrderMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PrintingOrder) GetMetadata() []PrintingMetadata {

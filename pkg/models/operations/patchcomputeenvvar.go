@@ -22,6 +22,7 @@ const (
 	PatchComputeEnvvarQueryParamFieldsIsSecret     PatchComputeEnvvarQueryParamFields = "is_secret"
 	PatchComputeEnvvarQueryParamFieldsMetadata     PatchComputeEnvvarQueryParamFields = "metadata"
 	PatchComputeEnvvarQueryParamFieldsRaw          PatchComputeEnvvarQueryParamFields = "raw"
+	PatchComputeEnvvarQueryParamFieldsMapped       PatchComputeEnvvarQueryParamFields = "mapped"
 )
 
 func (e PatchComputeEnvvarQueryParamFields) ToPointer() *PatchComputeEnvvarQueryParamFields {
@@ -41,6 +42,7 @@ func PatchComputeEnvvarQueryParamFieldsValues() []PatchComputeEnvvarQueryParamFi
 		PatchComputeEnvvarQueryParamFieldsIsSecret,
 		PatchComputeEnvvarQueryParamFieldsMetadata,
 		PatchComputeEnvvarQueryParamFieldsRaw,
+		PatchComputeEnvvarQueryParamFieldsMapped,
 	}
 }
 func (e *PatchComputeEnvvarQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *PatchComputeEnvvarQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchComputeEnvvarQueryParamFields(v)
 		return nil
 	default:

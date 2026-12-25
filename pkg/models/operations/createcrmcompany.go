@@ -34,6 +34,7 @@ const (
 	CreateCrmCompanyQueryParamFieldsDomains     CreateCrmCompanyQueryParamFields = "domains"
 	CreateCrmCompanyQueryParamFieldsLogoURL     CreateCrmCompanyQueryParamFields = "logo_url"
 	CreateCrmCompanyQueryParamFieldsRaw         CreateCrmCompanyQueryParamFields = "raw"
+	CreateCrmCompanyQueryParamFieldsMapped      CreateCrmCompanyQueryParamFields = "mapped"
 )
 
 func (e CreateCrmCompanyQueryParamFields) ToPointer() *CreateCrmCompanyQueryParamFields {
@@ -65,6 +66,7 @@ func CreateCrmCompanyQueryParamFieldsValues() []CreateCrmCompanyQueryParamFields
 		CreateCrmCompanyQueryParamFieldsDomains,
 		CreateCrmCompanyQueryParamFieldsLogoURL,
 		CreateCrmCompanyQueryParamFieldsRaw,
+		CreateCrmCompanyQueryParamFieldsMapped,
 	}
 }
 func (e *CreateCrmCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *CreateCrmCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "logo_url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateCrmCompanyQueryParamFields(v)
 		return nil
 	default:

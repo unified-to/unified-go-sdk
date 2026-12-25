@@ -30,3 +30,4 @@ value := operations.PatchComputeKeyQueryParamFieldsID
 | `PatchComputeKeyQueryParamFieldsExpiresAt`   | expires_at                                   |
 | `PatchComputeKeyQueryParamFieldsMetadata`    | metadata                                     |
 | `PatchComputeKeyQueryParamFieldsRaw`         | raw                                          |
+| `PatchComputeKeyQueryParamFieldsMapped`      | mapped                                       |

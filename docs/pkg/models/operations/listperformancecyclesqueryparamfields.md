@@ -27,3 +27,4 @@ value := operations.ListPerformanceCyclesQueryParamFieldsID
 | `ListPerformanceCyclesQueryParamFieldsDueAt`       | due_at                                             |
 | `ListPerformanceCyclesQueryParamFieldsMetadata`    | metadata                                           |
 | `ListPerformanceCyclesQueryParamFieldsRaw`         | raw                                                |
+| `ListPerformanceCyclesQueryParamFieldsMapped`      | mapped                                             |

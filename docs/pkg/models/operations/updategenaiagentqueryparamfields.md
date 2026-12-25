@@ -24,3 +24,4 @@ value := operations.UpdateGenaiAgentQueryParamFieldsID
 | `UpdateGenaiAgentQueryParamFieldsModelID`      | model_id                                       |
 | `UpdateGenaiAgentQueryParamFieldsIsActive`     | is_active                                      |
 | `UpdateGenaiAgentQueryParamFieldsRaw`          | raw                                            |
+| `UpdateGenaiAgentQueryParamFieldsMapped`       | mapped                                         |

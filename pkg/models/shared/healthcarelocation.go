@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HealthcareLocation1 struct {
+}
+
+func (h HealthcareLocation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HealthcareLocation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-healthcarelocation1
+// #endregion class-body-healthcarelocation1
+
+type HealthcareLocation5Type string
+
+const (
+	HealthcareLocation5TypeHealthcareLocation1 HealthcareLocation5Type = "HealthcareLocation_1"
+	HealthcareLocation5TypeStr                 HealthcareLocation5Type = "str"
+	HealthcareLocation5TypeNumber              HealthcareLocation5Type = "number"
+	HealthcareLocation5TypeBoolean             HealthcareLocation5Type = "boolean"
+)
+
+type HealthcareLocation5 struct {
+	HealthcareLocation1 *HealthcareLocation1 `queryParam:"inline" union:"member"`
+	Str                 *string              `queryParam:"inline" union:"member"`
+	Number              *float64             `queryParam:"inline" union:"member"`
+	Boolean             *bool                `queryParam:"inline" union:"member"`
+
+	Type HealthcareLocation5Type
+}
+
+func CreateHealthcareLocation5HealthcareLocation1(healthcareLocation1 HealthcareLocation1) HealthcareLocation5 {
+	typ := HealthcareLocation5TypeHealthcareLocation1
+
+	return HealthcareLocation5{
+		HealthcareLocation1: &healthcareLocation1,
+		Type:                typ,
+	}
+}
+
+func CreateHealthcareLocation5Str(str string) HealthcareLocation5 {
+	typ := HealthcareLocation5TypeStr
+
+	return HealthcareLocation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareLocation5Number(number float64) HealthcareLocation5 {
+	typ := HealthcareLocation5TypeNumber
+
+	return HealthcareLocation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareLocation5Boolean(boolean bool) HealthcareLocation5 {
+	typ := HealthcareLocation5TypeBoolean
+
+	return HealthcareLocation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HealthcareLocation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareLocation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var healthcareLocation1 HealthcareLocation1 = HealthcareLocation1{}
+	if err := utils.UnmarshalJSON(data, &healthcareLocation1, "", true, nil); err == nil {
+		u.HealthcareLocation1 = &healthcareLocation1
+		u.Type = HealthcareLocation5TypeHealthcareLocation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareLocation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareLocation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareLocation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareLocation5", string(data))
+}
+
+func (u HealthcareLocation5) MarshalJSON() ([]byte, error) {
+	if u.HealthcareLocation1 != nil {
+		return utils.MarshalJSON(u.HealthcareLocation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareLocation5: all fields are null")
+}
+
+type HealthcareLocationMappedType string
+
+const (
+	HealthcareLocationMappedTypeMapOfAny                   HealthcareLocationMappedType = "mapOfAny"
+	HealthcareLocationMappedTypeStr                        HealthcareLocationMappedType = "str"
+	HealthcareLocationMappedTypeNumber                     HealthcareLocationMappedType = "number"
+	HealthcareLocationMappedTypeBoolean                    HealthcareLocationMappedType = "boolean"
+	HealthcareLocationMappedTypeArrayOfHealthcareLocation5 HealthcareLocationMappedType = "arrayOfHealthcareLocation5"
+)
+
+// HealthcareLocationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HealthcareLocationMapped struct {
+	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
+	Str                        *string               `queryParam:"inline" union:"member"`
+	Number                     *float64              `queryParam:"inline" union:"member"`
+	Boolean                    *bool                 `queryParam:"inline" union:"member"`
+	ArrayOfHealthcareLocation5 []HealthcareLocation5 `queryParam:"inline" union:"member"`
+
+	Type HealthcareLocationMappedType
+}
+
+func CreateHealthcareLocationMappedMapOfAny(mapOfAny map[string]any) HealthcareLocationMapped {
+	typ := HealthcareLocationMappedTypeMapOfAny
+
+	return HealthcareLocationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHealthcareLocationMappedStr(str string) HealthcareLocationMapped {
+	typ := HealthcareLocationMappedTypeStr
+
+	return HealthcareLocationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHealthcareLocationMappedNumber(number float64) HealthcareLocationMapped {
+	typ := HealthcareLocationMappedTypeNumber
+
+	return HealthcareLocationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHealthcareLocationMappedBoolean(boolean bool) HealthcareLocationMapped {
+	typ := HealthcareLocationMappedTypeBoolean
+
+	return HealthcareLocationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHealthcareLocationMappedArrayOfHealthcareLocation5(arrayOfHealthcareLocation5 []HealthcareLocation5) HealthcareLocationMapped {
+	typ := HealthcareLocationMappedTypeArrayOfHealthcareLocation5
+
+	return HealthcareLocationMapped{
+		ArrayOfHealthcareLocation5: arrayOfHealthcareLocation5,
+		Type:                       typ,
+	}
+}
+
+func (u *HealthcareLocationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HealthcareLocationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HealthcareLocationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HealthcareLocationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HealthcareLocationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HealthcareLocationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHealthcareLocation5 []HealthcareLocation5 = []HealthcareLocation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHealthcareLocation5, "", true, nil); err == nil {
+		u.ArrayOfHealthcareLocation5 = arrayOfHealthcareLocation5
+		u.Type = HealthcareLocationMappedTypeArrayOfHealthcareLocation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HealthcareLocationMapped", string(data))
+}
+
+func (u HealthcareLocationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHealthcareLocation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHealthcareLocation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HealthcareLocationMapped: all fields are null")
+}
 
 type HealthcareLocation struct {
 	// Postal address of the location
@@ -26,6 +296,8 @@ type HealthcareLocation struct {
 	Latitude *float64 `json:"latitude,omitempty"`
 	// Longitude of the location
 	Longitude *float64 `json:"longitude,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *HealthcareLocationMapped `json:"mapped,omitempty"`
 	// Custom field values
 	Metadata []HealthcareMetadata `json:"metadata,omitempty"`
 	// Name of the location
@@ -114,6 +386,13 @@ func (h *HealthcareLocation) GetLongitude() *float64 {
 		return nil
 	}
 	return h.Longitude
+}
+
+func (h *HealthcareLocation) GetMapped() *HealthcareLocationMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HealthcareLocation) GetMetadata() []HealthcareMetadata {

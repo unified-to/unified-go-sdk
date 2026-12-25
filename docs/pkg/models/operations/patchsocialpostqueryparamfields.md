@@ -38,3 +38,4 @@ value := operations.PatchSocialPostQueryParamFieldsID
 | `PatchSocialPostQueryParamFieldsIsAiGenerated` | is_ai_generated                                |
 | `PatchSocialPostQueryParamFieldsMetadata`      | metadata                                       |
 | `PatchSocialPostQueryParamFieldsRaw`           | raw                                            |
+| `PatchSocialPostQueryParamFieldsMapped`        | mapped                                         |

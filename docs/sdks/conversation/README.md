@@ -40,13 +40,13 @@ func main() {
         PropertyConversation: shared.PropertyConversation{
             CreatedAt: types.MustNewTimeFromString("2022-06-20T00:02:46.530Z"),
             GuestName: unifiedgosdk.Pointer("Maida Funk"),
-            ID: unifiedgosdk.Pointer("a85b9380-bd49-46dc-8168-7087dcf3ed17"),
+            ID: unifiedgosdk.Pointer("978057e2-d4e7-4569-8f02-47011529fbbd"),
             IsUnread: unifiedgosdk.Pointer(false),
             Messages: []shared.PropertyMessage{
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2025-05-28T04:30:25.564Z"),
-                    ID: unifiedgosdk.Pointer("74456005-a508-4ba8-95a1-acc6414ed451"),
+                    CreatedAt: types.MustNewTimeFromString("2025-05-28T19:29:11.100Z"),
+                    ID: unifiedgosdk.Pointer("7216ae95-fcaa-4d89-b177-59c52f67b661"),
                     IsAutomatic: unifiedgosdk.Pointer(false),
                     Message: unifiedgosdk.Pointer("Sophismata admitto colo."),
                     SenderName: unifiedgosdk.Pointer("Maida Funk"),
@@ -54,8 +54,8 @@ func main() {
                 },
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2026-06-23T12:04:03.801Z"),
-                    ID: unifiedgosdk.Pointer("83ef80b0-0dd1-44db-bfdf-971021076a23"),
+                    CreatedAt: types.MustNewTimeFromString("2026-06-24T08:30:32.169Z"),
+                    ID: unifiedgosdk.Pointer("59e28706-2784-4e81-b528-60e73ca98229"),
                     Message: unifiedgosdk.Pointer("Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor."),
                     SenderName: unifiedgosdk.Pointer("Alysson Sanford"),
                     SenderType: shared.SenderTypeHost.ToPointer(),
@@ -63,7 +63,7 @@ func main() {
             },
             Metadata: []shared.PropertyMetadata{},
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-23T12:04:03.801Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-24T08:30:32.169Z"),
         },
         ConnectionID: "<id>",
     })
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyConversation != nil {
-        // handle response
+        switch res.PropertyConversation.Mapped.Type {
+            case shared.PropertyConversationMappedTypeMapOfAny:
+                // res.PropertyConversation.Mapped.MapOfAny is populated
+            case shared.PropertyConversationMappedTypeStr:
+                // res.PropertyConversation.Mapped.Str is populated
+            case shared.PropertyConversationMappedTypeNumber:
+                // res.PropertyConversation.Mapped.Number is populated
+            case shared.PropertyConversationMappedTypeBoolean:
+                // res.PropertyConversation.Mapped.Boolean is populated
+            case shared.PropertyConversationMappedTypeArrayOfPropertyConversation5:
+                // res.PropertyConversation.Mapped.ArrayOfPropertyConversation5 is populated
+        }
+
     }
 }
 ```
@@ -109,6 +121,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -126,7 +139,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiConversation != nil {
-        // handle response
+        switch res.GenaiConversation.Mapped.Type {
+            case shared.GenaiConversationMappedTypeMapOfAny:
+                // res.GenaiConversation.Mapped.MapOfAny is populated
+            case shared.GenaiConversationMappedTypeStr:
+                // res.GenaiConversation.Mapped.Str is populated
+            case shared.GenaiConversationMappedTypeNumber:
+                // res.GenaiConversation.Mapped.Number is populated
+            case shared.GenaiConversationMappedTypeBoolean:
+                // res.GenaiConversation.Mapped.Boolean is populated
+            case shared.GenaiConversationMappedTypeArrayOfGenaiConversation5:
+                // res.GenaiConversation.Mapped.ArrayOfGenaiConversation5 is populated
+        }
+
     }
 }
 ```
@@ -164,6 +189,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -181,7 +207,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyConversation != nil {
-        // handle response
+        switch res.PropertyConversation.Mapped.Type {
+            case shared.PropertyConversationMappedTypeMapOfAny:
+                // res.PropertyConversation.Mapped.MapOfAny is populated
+            case shared.PropertyConversationMappedTypeStr:
+                // res.PropertyConversation.Mapped.Str is populated
+            case shared.PropertyConversationMappedTypeNumber:
+                // res.PropertyConversation.Mapped.Number is populated
+            case shared.PropertyConversationMappedTypeBoolean:
+                // res.PropertyConversation.Mapped.Boolean is populated
+            case shared.PropertyConversationMappedTypeArrayOfPropertyConversation5:
+                // res.PropertyConversation.Mapped.ArrayOfPropertyConversation5 is populated
+        }
+
     }
 }
 ```

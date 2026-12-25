@@ -22,3 +22,4 @@ value := operations.GetRepoBranchQueryParamFieldsID
 | `GetRepoBranchQueryParamFieldsRepoID`    | repo_id                                  |
 | `GetRepoBranchQueryParamFieldsMetadata`  | metadata                                 |
 | `GetRepoBranchQueryParamFieldsRaw`       | raw                                      |
+| `GetRepoBranchQueryParamFieldsMapped`    | mapped                                   |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type DmsPart1 struct {
+}
+
+func (d DmsPart1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DmsPart1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-dmspart1
+// #endregion class-body-dmspart1
+
+type DmsPart5Type string
+
+const (
+	DmsPart5TypeDmsPart1 DmsPart5Type = "DmsPart_1"
+	DmsPart5TypeStr      DmsPart5Type = "str"
+	DmsPart5TypeNumber   DmsPart5Type = "number"
+	DmsPart5TypeBoolean  DmsPart5Type = "boolean"
+)
+
+type DmsPart5 struct {
+	DmsPart1 *DmsPart1 `queryParam:"inline" union:"member"`
+	Str      *string   `queryParam:"inline" union:"member"`
+	Number   *float64  `queryParam:"inline" union:"member"`
+	Boolean  *bool     `queryParam:"inline" union:"member"`
+
+	Type DmsPart5Type
+}
+
+func CreateDmsPart5DmsPart1(dmsPart1 DmsPart1) DmsPart5 {
+	typ := DmsPart5TypeDmsPart1
+
+	return DmsPart5{
+		DmsPart1: &dmsPart1,
+		Type:     typ,
+	}
+}
+
+func CreateDmsPart5Str(str string) DmsPart5 {
+	typ := DmsPart5TypeStr
+
+	return DmsPart5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsPart5Number(number float64) DmsPart5 {
+	typ := DmsPart5TypeNumber
+
+	return DmsPart5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsPart5Boolean(boolean bool) DmsPart5 {
+	typ := DmsPart5TypeBoolean
+
+	return DmsPart5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DmsPart5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsPart5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var dmsPart1 DmsPart1 = DmsPart1{}
+	if err := utils.UnmarshalJSON(data, &dmsPart1, "", true, nil); err == nil {
+		u.DmsPart1 = &dmsPart1
+		u.Type = DmsPart5TypeDmsPart1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsPart5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsPart5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsPart5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsPart5", string(data))
+}
+
+func (u DmsPart5) MarshalJSON() ([]byte, error) {
+	if u.DmsPart1 != nil {
+		return utils.MarshalJSON(u.DmsPart1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsPart5: all fields are null")
+}
+
+type DmsPartMappedType string
+
+const (
+	DmsPartMappedTypeMapOfAny        DmsPartMappedType = "mapOfAny"
+	DmsPartMappedTypeStr             DmsPartMappedType = "str"
+	DmsPartMappedTypeNumber          DmsPartMappedType = "number"
+	DmsPartMappedTypeBoolean         DmsPartMappedType = "boolean"
+	DmsPartMappedTypeArrayOfDmsPart5 DmsPartMappedType = "arrayOfDmsPart5"
+)
+
+// DmsPartMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DmsPartMapped struct {
+	MapOfAny        map[string]any `queryParam:"inline" union:"member"`
+	Str             *string        `queryParam:"inline" union:"member"`
+	Number          *float64       `queryParam:"inline" union:"member"`
+	Boolean         *bool          `queryParam:"inline" union:"member"`
+	ArrayOfDmsPart5 []DmsPart5     `queryParam:"inline" union:"member"`
+
+	Type DmsPartMappedType
+}
+
+func CreateDmsPartMappedMapOfAny(mapOfAny map[string]any) DmsPartMapped {
+	typ := DmsPartMappedTypeMapOfAny
+
+	return DmsPartMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDmsPartMappedStr(str string) DmsPartMapped {
+	typ := DmsPartMappedTypeStr
+
+	return DmsPartMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDmsPartMappedNumber(number float64) DmsPartMapped {
+	typ := DmsPartMappedTypeNumber
+
+	return DmsPartMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDmsPartMappedBoolean(boolean bool) DmsPartMapped {
+	typ := DmsPartMappedTypeBoolean
+
+	return DmsPartMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDmsPartMappedArrayOfDmsPart5(arrayOfDmsPart5 []DmsPart5) DmsPartMapped {
+	typ := DmsPartMappedTypeArrayOfDmsPart5
+
+	return DmsPartMapped{
+		ArrayOfDmsPart5: arrayOfDmsPart5,
+		Type:            typ,
+	}
+}
+
+func (u *DmsPartMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DmsPartMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DmsPartMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DmsPartMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DmsPartMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DmsPartMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDmsPart5 []DmsPart5 = []DmsPart5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDmsPart5, "", true, nil); err == nil {
+		u.ArrayOfDmsPart5 = arrayOfDmsPart5
+		u.Type = DmsPartMappedTypeArrayOfDmsPart5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DmsPartMapped", string(data))
+}
+
+func (u DmsPartMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDmsPart5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDmsPart5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DmsPartMapped: all fields are null")
+}
 
 // DmsPart - A part in the dealer parts inventory
 type DmsPart struct {
@@ -30,6 +300,8 @@ type DmsPart struct {
 	ListPriceAmount *float64 `json:"list_price_amount,omitempty"`
 	// Make, brand or line code the part number belongs to
 	ManufacturerCode *string `json:"manufacturer_code,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *DmsPartMapped `json:"mapped,omitempty"`
 	// Maximum stocking level
 	MaxStockQuantity *float64      `json:"max_stock_quantity,omitempty"`
 	Metadata         []DmsMetadata `json:"metadata,omitempty"`
@@ -150,6 +422,13 @@ func (d *DmsPart) GetManufacturerCode() *string {
 		return nil
 	}
 	return d.ManufacturerCode
+}
+
+func (d *DmsPart) GetMapped() *DmsPartMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DmsPart) GetMaxStockQuantity() *float64 {

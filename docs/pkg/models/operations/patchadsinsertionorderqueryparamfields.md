@@ -31,3 +31,4 @@ value := operations.PatchAdsInsertionorderQueryParamFieldsID
 | `PatchAdsInsertionorderQueryParamFieldsReference`      | reference                                              |
 | `PatchAdsInsertionorderQueryParamFieldsMetadata`       | metadata                                               |
 | `PatchAdsInsertionorderQueryParamFieldsRaw`            | raw                                                    |
+| `PatchAdsInsertionorderQueryParamFieldsMapped`         | mapped                                                 |

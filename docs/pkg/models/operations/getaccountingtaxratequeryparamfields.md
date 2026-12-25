@@ -32,3 +32,4 @@ value := operations.GetAccountingTaxrateQueryParamFieldsID
 | `GetAccountingTaxrateQueryParamFieldsCountry`        | country                                              |
 | `GetAccountingTaxrateQueryParamFieldsRegion`         | region                                               |
 | `GetAccountingTaxrateQueryParamFieldsRaw`            | raw                                                  |
+| `GetAccountingTaxrateQueryParamFieldsMapped`         | mapped                                               |

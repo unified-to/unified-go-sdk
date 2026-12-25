@@ -28,6 +28,7 @@ const (
 	CreateAdsConversionQueryParamFieldsIsPrimary           CreateAdsConversionQueryParamFields = "is_primary"
 	CreateAdsConversionQueryParamFieldsMetadata            CreateAdsConversionQueryParamFields = "metadata"
 	CreateAdsConversionQueryParamFieldsRaw                 CreateAdsConversionQueryParamFields = "raw"
+	CreateAdsConversionQueryParamFieldsMapped              CreateAdsConversionQueryParamFields = "mapped"
 	CreateAdsConversionQueryParamFieldsPromotedID          CreateAdsConversionQueryParamFields = "promoted_id"
 	CreateAdsConversionQueryParamFieldsURLRules            CreateAdsConversionQueryParamFields = "url_rules"
 )
@@ -55,6 +56,7 @@ func CreateAdsConversionQueryParamFieldsValues() []CreateAdsConversionQueryParam
 		CreateAdsConversionQueryParamFieldsIsPrimary,
 		CreateAdsConversionQueryParamFieldsMetadata,
 		CreateAdsConversionQueryParamFieldsRaw,
+		CreateAdsConversionQueryParamFieldsMapped,
 		CreateAdsConversionQueryParamFieldsPromotedID,
 		CreateAdsConversionQueryParamFieldsURLRules,
 	}
@@ -96,6 +98,8 @@ func (e *CreateAdsConversionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "promoted_id":
 		fallthrough

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type QmsInspection1 struct {
+}
+
+func (q QmsInspection1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(q, "", false)
+}
+
+func (q *QmsInspection1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &q, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-qmsinspection1
+// #endregion class-body-qmsinspection1
+
+type QmsInspection5Type string
+
+const (
+	QmsInspection5TypeQmsInspection1 QmsInspection5Type = "QmsInspection_1"
+	QmsInspection5TypeStr            QmsInspection5Type = "str"
+	QmsInspection5TypeNumber         QmsInspection5Type = "number"
+	QmsInspection5TypeBoolean        QmsInspection5Type = "boolean"
+)
+
+type QmsInspection5 struct {
+	QmsInspection1 *QmsInspection1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type QmsInspection5Type
+}
+
+func CreateQmsInspection5QmsInspection1(qmsInspection1 QmsInspection1) QmsInspection5 {
+	typ := QmsInspection5TypeQmsInspection1
+
+	return QmsInspection5{
+		QmsInspection1: &qmsInspection1,
+		Type:           typ,
+	}
+}
+
+func CreateQmsInspection5Str(str string) QmsInspection5 {
+	typ := QmsInspection5TypeStr
+
+	return QmsInspection5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsInspection5Number(number float64) QmsInspection5 {
+	typ := QmsInspection5TypeNumber
+
+	return QmsInspection5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsInspection5Boolean(boolean bool) QmsInspection5 {
+	typ := QmsInspection5TypeBoolean
+
+	return QmsInspection5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *QmsInspection5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsInspection5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var qmsInspection1 QmsInspection1 = QmsInspection1{}
+	if err := utils.UnmarshalJSON(data, &qmsInspection1, "", true, nil); err == nil {
+		u.QmsInspection1 = &qmsInspection1
+		u.Type = QmsInspection5TypeQmsInspection1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsInspection5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsInspection5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsInspection5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsInspection5", string(data))
+}
+
+func (u QmsInspection5) MarshalJSON() ([]byte, error) {
+	if u.QmsInspection1 != nil {
+		return utils.MarshalJSON(u.QmsInspection1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsInspection5: all fields are null")
+}
+
+type QmsInspectionMappedType string
+
+const (
+	QmsInspectionMappedTypeMapOfAny              QmsInspectionMappedType = "mapOfAny"
+	QmsInspectionMappedTypeStr                   QmsInspectionMappedType = "str"
+	QmsInspectionMappedTypeNumber                QmsInspectionMappedType = "number"
+	QmsInspectionMappedTypeBoolean               QmsInspectionMappedType = "boolean"
+	QmsInspectionMappedTypeArrayOfQmsInspection5 QmsInspectionMappedType = "arrayOfQmsInspection5"
+)
+
+// QmsInspectionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type QmsInspectionMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfQmsInspection5 []QmsInspection5 `queryParam:"inline" union:"member"`
+
+	Type QmsInspectionMappedType
+}
+
+func CreateQmsInspectionMappedMapOfAny(mapOfAny map[string]any) QmsInspectionMapped {
+	typ := QmsInspectionMappedTypeMapOfAny
+
+	return QmsInspectionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateQmsInspectionMappedStr(str string) QmsInspectionMapped {
+	typ := QmsInspectionMappedTypeStr
+
+	return QmsInspectionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateQmsInspectionMappedNumber(number float64) QmsInspectionMapped {
+	typ := QmsInspectionMappedTypeNumber
+
+	return QmsInspectionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateQmsInspectionMappedBoolean(boolean bool) QmsInspectionMapped {
+	typ := QmsInspectionMappedTypeBoolean
+
+	return QmsInspectionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateQmsInspectionMappedArrayOfQmsInspection5(arrayOfQmsInspection5 []QmsInspection5) QmsInspectionMapped {
+	typ := QmsInspectionMappedTypeArrayOfQmsInspection5
+
+	return QmsInspectionMapped{
+		ArrayOfQmsInspection5: arrayOfQmsInspection5,
+		Type:                  typ,
+	}
+}
+
+func (u *QmsInspectionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = QmsInspectionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = QmsInspectionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = QmsInspectionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = QmsInspectionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = QmsInspectionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfQmsInspection5 []QmsInspection5 = []QmsInspection5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfQmsInspection5, "", true, nil); err == nil {
+		u.ArrayOfQmsInspection5 = arrayOfQmsInspection5
+		u.Type = QmsInspectionMappedTypeArrayOfQmsInspection5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for QmsInspectionMapped", string(data))
+}
+
+func (u QmsInspectionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfQmsInspection5 != nil {
+		return utils.MarshalJSON(u.ArrayOfQmsInspection5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type QmsInspectionMapped: all fields are null")
+}
 
 type QmsInspectionResult string
 
@@ -126,11 +396,13 @@ type QmsInspection struct {
 	// QmsIssue IDs raised from this inspection
 	IssueIds []string `json:"issue_ids,omitempty"`
 	// Vendor's own state or workflow step name
-	LifecycleState *string       `json:"lifecycle_state,omitempty"`
-	LotNumber      *string       `json:"lot_number,omitempty"`
-	Metadata       []QmsMetadata `json:"metadata,omitempty"`
-	Name           *string       `json:"name,omitempty"`
-	Number         *string       `json:"number,omitempty"`
+	LifecycleState *string `json:"lifecycle_state,omitempty"`
+	LotNumber      *string `json:"lot_number,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *QmsInspectionMapped `json:"mapped,omitempty"`
+	Metadata []QmsMetadata        `json:"metadata,omitempty"`
+	Name     *string              `json:"name,omitempty"`
+	Number   *string              `json:"number,omitempty"`
 	// The vendor's own inspection type name
 	OriginalType *string `json:"original_type,omitempty"`
 	// The PlmPart (revision) ID, when the same vendor also provides PLM
@@ -222,6 +494,13 @@ func (q *QmsInspection) GetLotNumber() *string {
 		return nil
 	}
 	return q.LotNumber
+}
+
+func (q *QmsInspection) GetMapped() *QmsInspectionMapped {
+	if q == nil {
+		return nil
+	}
+	return q.Mapped
 }
 
 func (q *QmsInspection) GetMetadata() []QmsMetadata {

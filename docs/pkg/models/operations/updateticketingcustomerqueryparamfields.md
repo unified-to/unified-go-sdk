@@ -24,4 +24,5 @@ value := operations.UpdateTicketingCustomerQueryParamFieldsID
 | `UpdateTicketingCustomerQueryParamFieldsTags`             | tags                                                      |
 | `UpdateTicketingCustomerQueryParamFieldsMetadata`         | metadata                                                  |
 | `UpdateTicketingCustomerQueryParamFieldsRaw`              | raw                                                       |
+| `UpdateTicketingCustomerQueryParamFieldsMapped`           | mapped                                                    |
 | `UpdateTicketingCustomerQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                                      |

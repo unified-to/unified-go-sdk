@@ -48,37 +48,37 @@ func main() {
     res, err := s.Appointment.CreateDmsAppointment(ctx, operations.CreateDmsAppointmentRequest{
         DmsAppointment: shared.DmsAppointment{
             CreatedAt: types.MustNewTimeFromString("2023-10-16T02:56:45.127Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-30T05:53:16.459Z"),
-            ID: unifiedgosdk.Pointer("dc9b7ff8-6463-4570-b3c7-318253c22449"),
+            EndAt: types.MustNewTimeFromString("2026-05-31T00:46:56.619Z"),
+            ID: unifiedgosdk.Pointer("e70a50c8-c6f8-48f1-818d-2a395e688983"),
             Metadata: []shared.DmsMetadata{},
             Notes: unifiedgosdk.Pointer("Soluta conitor timidus confero."),
             Number: unifiedgosdk.Pointer("A541909"),
             Services: []shared.DmsAppointmentService{
                 shared.DmsAppointmentService{
-                    ID: unifiedgosdk.Pointer("750f9de5-381e-419e-aa35-bc237fd28012"),
+                    ID: unifiedgosdk.Pointer("ebd59aad-7aa2-45b4-bafd-b3def2c4cb7f"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeWarranty.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Check engine light on"),
-                    ID: unifiedgosdk.Pointer("ba713add-4a15-4be9-aae8-c2d4e7c94d1c"),
+                    ID: unifiedgosdk.Pointer("1daf914d-85cc-444b-993c-f00c88d57fb8"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Due for service"),
-                    ID: unifiedgosdk.Pointer("388c84bc-92c3-4b00-a800-e27aa02e52f3"),
+                    ID: unifiedgosdk.Pointer("305ae605-28f2-4fcb-862a-3dca99718c0f"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-05-29T22:53:16.459Z"),
+            StartAt: types.MustNewTimeFromString("2026-05-30T17:46:56.619Z"),
             Status: shared.DmsAppointmentStatusCancelled.ToPointer(),
             TransportType: shared.TransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-19T10:35:33.523Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-19T21:28:46.216Z"),
         },
         ConnectionID: "<id>",
     })
@@ -86,7 +86,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsAppointment != nil {
-        // handle response
+        switch res.DmsAppointment.Mapped.Type {
+            case shared.DmsAppointmentMappedTypeMapOfAny:
+                // res.DmsAppointment.Mapped.MapOfAny is populated
+            case shared.DmsAppointmentMappedTypeStr:
+                // res.DmsAppointment.Mapped.Str is populated
+            case shared.DmsAppointmentMappedTypeNumber:
+                // res.DmsAppointment.Mapped.Number is populated
+            case shared.DmsAppointmentMappedTypeBoolean:
+                // res.DmsAppointment.Mapped.Boolean is populated
+            case shared.DmsAppointmentMappedTypeArrayOfDmsAppointment5:
+                // res.DmsAppointment.Mapped.ArrayOfDmsAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -140,7 +152,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("2db2583a-daed-4117-9c1b-8082c6bd4df7"),
+            ID: unifiedgosdk.Pointer("8c387fc2-cc29-4cc2-835a-6e20b14293b5"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -156,7 +168,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-23T18:22:28.371Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.647Z"),
         },
         ConnectionID: "<id>",
     })
@@ -164,7 +176,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -202,6 +226,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -219,7 +244,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsAppointment != nil {
-        // handle response
+        switch res.DmsAppointment.Mapped.Type {
+            case shared.DmsAppointmentMappedTypeMapOfAny:
+                // res.DmsAppointment.Mapped.MapOfAny is populated
+            case shared.DmsAppointmentMappedTypeStr:
+                // res.DmsAppointment.Mapped.Str is populated
+            case shared.DmsAppointmentMappedTypeNumber:
+                // res.DmsAppointment.Mapped.Number is populated
+            case shared.DmsAppointmentMappedTypeBoolean:
+                // res.DmsAppointment.Mapped.Boolean is populated
+            case shared.DmsAppointmentMappedTypeArrayOfDmsAppointment5:
+                // res.DmsAppointment.Mapped.ArrayOfDmsAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -312,6 +349,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -329,7 +367,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -543,37 +593,37 @@ func main() {
     res, err := s.Appointment.PatchDmsAppointment(ctx, operations.PatchDmsAppointmentRequest{
         DmsAppointment: shared.DmsAppointment{
             CreatedAt: types.MustNewTimeFromString("2023-10-16T02:56:45.127Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-30T05:53:16.465Z"),
-            ID: unifiedgosdk.Pointer("4ae8d94b-3ac0-4261-b719-8a444555949d"),
+            EndAt: types.MustNewTimeFromString("2026-05-31T00:46:56.627Z"),
+            ID: unifiedgosdk.Pointer("b85fa98b-f91b-4061-b69a-312c8755bf5f"),
             Metadata: []shared.DmsMetadata{},
             Notes: unifiedgosdk.Pointer("Soluta conitor timidus confero."),
             Number: unifiedgosdk.Pointer("A541909"),
             Services: []shared.DmsAppointmentService{
                 shared.DmsAppointmentService{
-                    ID: unifiedgosdk.Pointer("d1a4bcb8-c267-4524-bc04-36d0508c632b"),
+                    ID: unifiedgosdk.Pointer("5a0046ad-ca34-404f-9d18-cc6c7f6939b0"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeWarranty.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Check engine light on"),
-                    ID: unifiedgosdk.Pointer("7908cfaf-0f9e-44a8-ac56-9f155e871cfd"),
+                    ID: unifiedgosdk.Pointer("7624c448-1eb2-470f-a188-9c37ee7c1821"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Due for service"),
-                    ID: unifiedgosdk.Pointer("95a603c0-aa49-4167-8fb2-27e669806dce"),
+                    ID: unifiedgosdk.Pointer("82585da9-efb2-46a7-acdb-c5cd4b71d086"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-05-29T22:53:16.465Z"),
+            StartAt: types.MustNewTimeFromString("2026-05-30T17:46:56.627Z"),
             Status: shared.DmsAppointmentStatusCancelled.ToPointer(),
             TransportType: shared.TransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-19T10:35:33.526Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-19T21:28:46.221Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -582,7 +632,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsAppointment != nil {
-        // handle response
+        switch res.DmsAppointment.Mapped.Type {
+            case shared.DmsAppointmentMappedTypeMapOfAny:
+                // res.DmsAppointment.Mapped.MapOfAny is populated
+            case shared.DmsAppointmentMappedTypeStr:
+                // res.DmsAppointment.Mapped.Str is populated
+            case shared.DmsAppointmentMappedTypeNumber:
+                // res.DmsAppointment.Mapped.Number is populated
+            case shared.DmsAppointmentMappedTypeBoolean:
+                // res.DmsAppointment.Mapped.Boolean is populated
+            case shared.DmsAppointmentMappedTypeArrayOfDmsAppointment5:
+                // res.DmsAppointment.Mapped.ArrayOfDmsAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -636,7 +698,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("67a11092-3c6c-474e-838c-5913aab508f9"),
+            ID: unifiedgosdk.Pointer("b01d3f0f-ddf4-4be9-a7e8-3fb1443f14c6"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -652,7 +714,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-23T18:22:28.377Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.656Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -661,7 +723,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -823,37 +897,37 @@ func main() {
     res, err := s.Appointment.UpdateDmsAppointment(ctx, operations.UpdateDmsAppointmentRequest{
         DmsAppointment: shared.DmsAppointment{
             CreatedAt: types.MustNewTimeFromString("2023-10-16T02:56:45.127Z"),
-            EndAt: types.MustNewTimeFromString("2026-05-30T05:53:16.465Z"),
-            ID: unifiedgosdk.Pointer("4ae8d94b-3ac0-4261-b719-8a444555949d"),
+            EndAt: types.MustNewTimeFromString("2026-05-31T00:46:56.627Z"),
+            ID: unifiedgosdk.Pointer("b85fa98b-f91b-4061-b69a-312c8755bf5f"),
             Metadata: []shared.DmsMetadata{},
             Notes: unifiedgosdk.Pointer("Soluta conitor timidus confero."),
             Number: unifiedgosdk.Pointer("A541909"),
             Services: []shared.DmsAppointmentService{
                 shared.DmsAppointmentService{
-                    ID: unifiedgosdk.Pointer("d1a4bcb8-c267-4524-bc04-36d0508c632b"),
+                    ID: unifiedgosdk.Pointer("5a0046ad-ca34-404f-9d18-cc6c7f6939b0"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeWarranty.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Check engine light on"),
-                    ID: unifiedgosdk.Pointer("7908cfaf-0f9e-44a8-ac56-9f155e871cfd"),
+                    ID: unifiedgosdk.Pointer("7624c448-1eb2-470f-a188-9c37ee7c1821"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
                 shared.DmsAppointmentService{
                     Complaint: unifiedgosdk.Pointer("Due for service"),
-                    ID: unifiedgosdk.Pointer("95a603c0-aa49-4167-8fb2-27e669806dce"),
+                    ID: unifiedgosdk.Pointer("82585da9-efb2-46a7-acdb-c5cd4b71d086"),
                     Name: unifiedgosdk.Pointer("Customer concern"),
                     PayType: shared.PayTypeCustomer.ToPointer(),
                     TechnicianUserIds: []string{},
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-05-29T22:53:16.465Z"),
+            StartAt: types.MustNewTimeFromString("2026-05-30T17:46:56.627Z"),
             Status: shared.DmsAppointmentStatusCancelled.ToPointer(),
             TransportType: shared.TransportTypeLoaner.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-19T10:35:33.526Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-19T21:28:46.221Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -862,7 +936,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsAppointment != nil {
-        // handle response
+        switch res.DmsAppointment.Mapped.Type {
+            case shared.DmsAppointmentMappedTypeMapOfAny:
+                // res.DmsAppointment.Mapped.MapOfAny is populated
+            case shared.DmsAppointmentMappedTypeStr:
+                // res.DmsAppointment.Mapped.Str is populated
+            case shared.DmsAppointmentMappedTypeNumber:
+                // res.DmsAppointment.Mapped.Number is populated
+            case shared.DmsAppointmentMappedTypeBoolean:
+                // res.DmsAppointment.Mapped.Boolean is populated
+            case shared.DmsAppointmentMappedTypeArrayOfDmsAppointment5:
+                // res.DmsAppointment.Mapped.ArrayOfDmsAppointment5 is populated
+        }
+
     }
 }
 ```
@@ -916,7 +1002,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("67a11092-3c6c-474e-838c-5913aab508f9"),
+            ID: unifiedgosdk.Pointer("b01d3f0f-ddf4-4be9-a7e8-3fb1443f14c6"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -932,7 +1018,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-23T18:22:28.377Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.656Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -941,7 +1027,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareAppointment != nil {
-        // handle response
+        switch res.HealthcareAppointment.Mapped.Type {
+            case shared.HealthcareAppointmentMappedTypeMapOfAny:
+                // res.HealthcareAppointment.Mapped.MapOfAny is populated
+            case shared.HealthcareAppointmentMappedTypeStr:
+                // res.HealthcareAppointment.Mapped.Str is populated
+            case shared.HealthcareAppointmentMappedTypeNumber:
+                // res.HealthcareAppointment.Mapped.Number is populated
+            case shared.HealthcareAppointmentMappedTypeBoolean:
+                // res.HealthcareAppointment.Mapped.Boolean is populated
+            case shared.HealthcareAppointmentMappedTypeArrayOfHealthcareAppointment5:
+                // res.HealthcareAppointment.Mapped.ArrayOfHealthcareAppointment5 is populated
+        }
+
     }
 }
 ```

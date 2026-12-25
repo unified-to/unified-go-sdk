@@ -42,9 +42,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-04-01T21:26:17.772Z"),
+            EndAt: types.MustNewTimeFromString("2025-04-02T12:05:33.585Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("ca59fcd2-a97b-4977-b8ce-0b72169609c2"),
+            ID: unifiedgosdk.Pointer("abfe624c-de08-49b4-b76d-22def7fb6a41"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -59,10 +59,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-14T00:59:12.639Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-14T15:38:28.452Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-08-03T17:10:38.590Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-04T14:21:08.372Z"),
         },
         ConnectionID: "<id>",
     })
@@ -70,7 +70,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliateProgram != nil {
-        // handle response
+        switch res.AffiliateProgram.Mapped.Type {
+            case shared.AffiliateProgramMappedTypeMapOfAny:
+                // res.AffiliateProgram.Mapped.MapOfAny is populated
+            case shared.AffiliateProgramMappedTypeStr:
+                // res.AffiliateProgram.Mapped.Str is populated
+            case shared.AffiliateProgramMappedTypeNumber:
+                // res.AffiliateProgram.Mapped.Number is populated
+            case shared.AffiliateProgramMappedTypeBoolean:
+                // res.AffiliateProgram.Mapped.Boolean is populated
+            case shared.AffiliateProgramMappedTypeArrayOfAffiliateProgram5:
+                // res.AffiliateProgram.Mapped.ArrayOfAffiliateProgram5 is populated
+        }
+
     }
 }
 ```
@@ -108,6 +120,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -125,7 +138,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliateProgram != nil {
-        // handle response
+        switch res.AffiliateProgram.Mapped.Type {
+            case shared.AffiliateProgramMappedTypeMapOfAny:
+                // res.AffiliateProgram.Mapped.MapOfAny is populated
+            case shared.AffiliateProgramMappedTypeStr:
+                // res.AffiliateProgram.Mapped.Str is populated
+            case shared.AffiliateProgramMappedTypeNumber:
+                // res.AffiliateProgram.Mapped.Number is populated
+            case shared.AffiliateProgramMappedTypeBoolean:
+                // res.AffiliateProgram.Mapped.Boolean is populated
+            case shared.AffiliateProgramMappedTypeArrayOfAffiliateProgram5:
+                // res.AffiliateProgram.Mapped.ArrayOfAffiliateProgram5 is populated
+        }
+
     }
 }
 ```
@@ -233,9 +258,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-04-01T21:26:17.775Z"),
+            EndAt: types.MustNewTimeFromString("2025-04-02T12:05:33.592Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("b5637062-9a4c-4448-b80c-ada40d0ce699"),
+            ID: unifiedgosdk.Pointer("b3ca968c-c1f9-42ce-8922-56be64d5762b"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -250,10 +275,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-14T00:59:12.642Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-14T15:38:28.459Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-08-03T17:10:38.594Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-04T14:21:08.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -262,7 +287,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliateProgram != nil {
-        // handle response
+        switch res.AffiliateProgram.Mapped.Type {
+            case shared.AffiliateProgramMappedTypeMapOfAny:
+                // res.AffiliateProgram.Mapped.MapOfAny is populated
+            case shared.AffiliateProgramMappedTypeStr:
+                // res.AffiliateProgram.Mapped.Str is populated
+            case shared.AffiliateProgramMappedTypeNumber:
+                // res.AffiliateProgram.Mapped.Number is populated
+            case shared.AffiliateProgramMappedTypeBoolean:
+                // res.AffiliateProgram.Mapped.Boolean is populated
+            case shared.AffiliateProgramMappedTypeArrayOfAffiliateProgram5:
+                // res.AffiliateProgram.Mapped.ArrayOfAffiliateProgram5 is populated
+        }
+
     }
 }
 ```
@@ -371,9 +408,9 @@ func main() {
             CommissionRate: unifiedgosdk.Pointer[float64](23.1),
             CreatedAt: types.MustNewTimeFromString("2022-01-28T02:01:16.336Z"),
             Description: unifiedgosdk.Pointer("Summopere acervus triumphus est necessitatibus."),
-            EndAt: types.MustNewTimeFromString("2025-04-01T21:26:17.775Z"),
+            EndAt: types.MustNewTimeFromString("2025-04-02T12:05:33.592Z"),
             HasFreeSample: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("b5637062-9a4c-4448-b80c-ada40d0ce699"),
+            ID: unifiedgosdk.Pointer("b3ca968c-c1f9-42ce-8922-56be64d5762b"),
             ItemIds: []string{},
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
@@ -388,10 +425,10 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Handcrafted Baby collaboration"),
             PartnerIds: []string{},
-            StartAt: types.MustNewTimeFromString("2025-03-14T00:59:12.642Z"),
+            StartAt: types.MustNewTimeFromString("2025-03-14T15:38:28.459Z"),
             Status: shared.AffiliateProgramStatusActive.ToPointer(),
             Type: shared.AffiliateProgramTypeOther.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-08-03T17:10:38.594Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-04T14:21:08.382Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -400,7 +437,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliateProgram != nil {
-        // handle response
+        switch res.AffiliateProgram.Mapped.Type {
+            case shared.AffiliateProgramMappedTypeMapOfAny:
+                // res.AffiliateProgram.Mapped.MapOfAny is populated
+            case shared.AffiliateProgramMappedTypeStr:
+                // res.AffiliateProgram.Mapped.Str is populated
+            case shared.AffiliateProgramMappedTypeNumber:
+                // res.AffiliateProgram.Mapped.Number is populated
+            case shared.AffiliateProgramMappedTypeBoolean:
+                // res.AffiliateProgram.Mapped.Boolean is populated
+            case shared.AffiliateProgramMappedTypeArrayOfAffiliateProgram5:
+                // res.AffiliateProgram.Mapped.ArrayOfAffiliateProgram5 is populated
+        }
+
     }
 }
 ```

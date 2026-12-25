@@ -19,6 +19,7 @@ const (
 	ListCalendarBusiesQueryParamFieldsDescription ListCalendarBusiesQueryParamFields = "description"
 	ListCalendarBusiesQueryParamFieldsMetadata    ListCalendarBusiesQueryParamFields = "metadata"
 	ListCalendarBusiesQueryParamFieldsRaw         ListCalendarBusiesQueryParamFields = "raw"
+	ListCalendarBusiesQueryParamFieldsMapped      ListCalendarBusiesQueryParamFields = "mapped"
 )
 
 func (e ListCalendarBusiesQueryParamFields) ToPointer() *ListCalendarBusiesQueryParamFields {
@@ -35,6 +36,7 @@ func ListCalendarBusiesQueryParamFieldsValues() []ListCalendarBusiesQueryParamFi
 		ListCalendarBusiesQueryParamFieldsDescription,
 		ListCalendarBusiesQueryParamFieldsMetadata,
 		ListCalendarBusiesQueryParamFieldsRaw,
+		ListCalendarBusiesQueryParamFieldsMapped,
 	}
 }
 func (e *ListCalendarBusiesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -56,6 +58,8 @@ func (e *ListCalendarBusiesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCalendarBusiesQueryParamFields(v)
 		return nil
 	default:

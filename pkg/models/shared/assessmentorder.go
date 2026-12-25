@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AssessmentOrder1 struct {
+}
+
+func (a AssessmentOrder1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AssessmentOrder1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-assessmentorder1
+// #endregion class-body-assessmentorder1
+
+type AssessmentOrder5Type string
+
+const (
+	AssessmentOrder5TypeAssessmentOrder1 AssessmentOrder5Type = "AssessmentOrder_1"
+	AssessmentOrder5TypeStr              AssessmentOrder5Type = "str"
+	AssessmentOrder5TypeNumber           AssessmentOrder5Type = "number"
+	AssessmentOrder5TypeBoolean          AssessmentOrder5Type = "boolean"
+)
+
+type AssessmentOrder5 struct {
+	AssessmentOrder1 *AssessmentOrder1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type AssessmentOrder5Type
+}
+
+func CreateAssessmentOrder5AssessmentOrder1(assessmentOrder1 AssessmentOrder1) AssessmentOrder5 {
+	typ := AssessmentOrder5TypeAssessmentOrder1
+
+	return AssessmentOrder5{
+		AssessmentOrder1: &assessmentOrder1,
+		Type:             typ,
+	}
+}
+
+func CreateAssessmentOrder5Str(str string) AssessmentOrder5 {
+	typ := AssessmentOrder5TypeStr
+
+	return AssessmentOrder5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAssessmentOrder5Number(number float64) AssessmentOrder5 {
+	typ := AssessmentOrder5TypeNumber
+
+	return AssessmentOrder5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAssessmentOrder5Boolean(boolean bool) AssessmentOrder5 {
+	typ := AssessmentOrder5TypeBoolean
+
+	return AssessmentOrder5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AssessmentOrder5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AssessmentOrder5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var assessmentOrder1 AssessmentOrder1 = AssessmentOrder1{}
+	if err := utils.UnmarshalJSON(data, &assessmentOrder1, "", true, nil); err == nil {
+		u.AssessmentOrder1 = &assessmentOrder1
+		u.Type = AssessmentOrder5TypeAssessmentOrder1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AssessmentOrder5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AssessmentOrder5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AssessmentOrder5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AssessmentOrder5", string(data))
+}
+
+func (u AssessmentOrder5) MarshalJSON() ([]byte, error) {
+	if u.AssessmentOrder1 != nil {
+		return utils.MarshalJSON(u.AssessmentOrder1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AssessmentOrder5: all fields are null")
+}
+
+type AssessmentOrderMappedType string
+
+const (
+	AssessmentOrderMappedTypeMapOfAny                AssessmentOrderMappedType = "mapOfAny"
+	AssessmentOrderMappedTypeStr                     AssessmentOrderMappedType = "str"
+	AssessmentOrderMappedTypeNumber                  AssessmentOrderMappedType = "number"
+	AssessmentOrderMappedTypeBoolean                 AssessmentOrderMappedType = "boolean"
+	AssessmentOrderMappedTypeArrayOfAssessmentOrder5 AssessmentOrderMappedType = "arrayOfAssessmentOrder5"
+)
+
+// AssessmentOrderMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AssessmentOrderMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfAssessmentOrder5 []AssessmentOrder5 `queryParam:"inline" union:"member"`
+
+	Type AssessmentOrderMappedType
+}
+
+func CreateAssessmentOrderMappedMapOfAny(mapOfAny map[string]any) AssessmentOrderMapped {
+	typ := AssessmentOrderMappedTypeMapOfAny
+
+	return AssessmentOrderMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAssessmentOrderMappedStr(str string) AssessmentOrderMapped {
+	typ := AssessmentOrderMappedTypeStr
+
+	return AssessmentOrderMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAssessmentOrderMappedNumber(number float64) AssessmentOrderMapped {
+	typ := AssessmentOrderMappedTypeNumber
+
+	return AssessmentOrderMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAssessmentOrderMappedBoolean(boolean bool) AssessmentOrderMapped {
+	typ := AssessmentOrderMappedTypeBoolean
+
+	return AssessmentOrderMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAssessmentOrderMappedArrayOfAssessmentOrder5(arrayOfAssessmentOrder5 []AssessmentOrder5) AssessmentOrderMapped {
+	typ := AssessmentOrderMappedTypeArrayOfAssessmentOrder5
+
+	return AssessmentOrderMapped{
+		ArrayOfAssessmentOrder5: arrayOfAssessmentOrder5,
+		Type:                    typ,
+	}
+}
+
+func (u *AssessmentOrderMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AssessmentOrderMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AssessmentOrderMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AssessmentOrderMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AssessmentOrderMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AssessmentOrderMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAssessmentOrder5 []AssessmentOrder5 = []AssessmentOrder5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAssessmentOrder5, "", true, nil); err == nil {
+		u.ArrayOfAssessmentOrder5 = arrayOfAssessmentOrder5
+		u.Type = AssessmentOrderMappedTypeArrayOfAssessmentOrder5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AssessmentOrderMapped", string(data))
+}
+
+func (u AssessmentOrderMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAssessmentOrder5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAssessmentOrder5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AssessmentOrderMapped: all fields are null")
+}
 
 type ProfileGender string
 
@@ -131,8 +401,10 @@ type AssessmentOrder struct {
 	EmployeeID *string `json:"employee_id,omitempty"`
 	ID         *string `json:"id,omitempty"`
 	// ATS job ID
-	JobID    *string              `json:"job_id,omitempty"`
-	Metadata []AssessmentMetadata `json:"metadata,omitempty"`
+	JobID *string `json:"job_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AssessmentOrderMapped `json:"mapped,omitempty"`
+	Metadata []AssessmentMetadata   `json:"metadata,omitempty"`
 	// Assessment package ID
 	PackageID *string `json:"package_id,omitempty"`
 	// Filled-in answers to the package's parameter questions
@@ -252,6 +524,13 @@ func (a *AssessmentOrder) GetJobID() *string {
 		return nil
 	}
 	return a.JobID
+}
+
+func (a *AssessmentOrder) GetMapped() *AssessmentOrderMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AssessmentOrder) GetMetadata() []AssessmentMetadata {

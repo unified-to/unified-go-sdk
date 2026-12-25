@@ -23,3 +23,4 @@ value := operations.ListUcCommentsQueryParamFieldsID
 | `ListUcCommentsQueryParamFieldsCallID`    | call_id                                   |
 | `ListUcCommentsQueryParamFieldsMetadata`  | metadata                                  |
 | `ListUcCommentsQueryParamFieldsRaw`       | raw                                       |
+| `ListUcCommentsQueryParamFieldsMapped`    | mapped                                    |

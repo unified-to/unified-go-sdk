@@ -28,3 +28,4 @@ value := operations.PatchAtsScorecardQueryParamFieldsID
 | `PatchAtsScorecardQueryParamFieldsQuestions`      | questions                                         |
 | `PatchAtsScorecardQueryParamFieldsMetadata`       | metadata                                          |
 | `PatchAtsScorecardQueryParamFieldsRaw`            | raw                                               |
+| `PatchAtsScorecardQueryParamFieldsMapped`         | mapped                                            |

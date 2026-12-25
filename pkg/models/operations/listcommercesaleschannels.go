@@ -21,6 +21,7 @@ const (
 	ListCommerceSaleschannelsQueryParamFieldsCollections ListCommerceSaleschannelsQueryParamFields = "collections"
 	ListCommerceSaleschannelsQueryParamFieldsMetadata    ListCommerceSaleschannelsQueryParamFields = "metadata"
 	ListCommerceSaleschannelsQueryParamFieldsRaw         ListCommerceSaleschannelsQueryParamFields = "raw"
+	ListCommerceSaleschannelsQueryParamFieldsMapped      ListCommerceSaleschannelsQueryParamFields = "mapped"
 )
 
 func (e ListCommerceSaleschannelsQueryParamFields) ToPointer() *ListCommerceSaleschannelsQueryParamFields {
@@ -39,6 +40,7 @@ func ListCommerceSaleschannelsQueryParamFieldsValues() []ListCommerceSaleschanne
 		ListCommerceSaleschannelsQueryParamFieldsCollections,
 		ListCommerceSaleschannelsQueryParamFieldsMetadata,
 		ListCommerceSaleschannelsQueryParamFieldsRaw,
+		ListCommerceSaleschannelsQueryParamFieldsMapped,
 	}
 }
 func (e *ListCommerceSaleschannelsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *ListCommerceSaleschannelsQueryParamFields) UnmarshalJSON(data []byte) e
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCommerceSaleschannelsQueryParamFields(v)
 		return nil
 	default:

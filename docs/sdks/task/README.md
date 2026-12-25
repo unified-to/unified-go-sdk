@@ -59,10 +59,10 @@ func main() {
 
     res, err := s.Task.CreateGenaiTask(ctx, operations.CreateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-22T23:38:12.950Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-23T18:35:26.587Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("71f3084d-cb60-465d-9c63-89ea3c7952be"),
+            ID: unifiedgosdk.Pointer("b44e217e-d8ab-42b2-b573-b174af9c4fe9"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -77,12 +77,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-28T13:52:46.161Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-29T03:35:42.861Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-23T06:32:57.222Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-23T15:31:43.942Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -91,7 +91,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```
@@ -144,10 +156,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("6463d39e-3d1d-4b96-b04b-38d3ad2ee2ef"),
+            ID: unifiedgosdk.Pointer("9e798cf9-6987-45f1-b338-83c95afc113b"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-21T07:45:43.159Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-21T14:13:53.279Z"),
         },
         ConnectionID: "<id>",
     })
@@ -155,7 +167,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -210,7 +234,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("6e64468a-2d10-467a-81ad-163727dc90e4"),
+            ID: unifiedgosdk.Pointer("91bd2bb9-6ad1-431e-bb1f-1f8ad50339ec"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -219,7 +243,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ed10acb2-e3d3-4560-ae1c-578377d31ea3"),
+                    ID: unifiedgosdk.Pointer("e6558030-a794-44c7-a6c3-9853827309a4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -233,7 +257,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("fbe0d1f7-3b4c-4074-a7c9-4da8c888a6ce"),
+                    ID: unifiedgosdk.Pointer("e6cf4b1e-b554-4d36-8b2f-7eadbde283d7"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -242,7 +266,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T09:20:36.116Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:25:24.994Z"),
         },
         ConnectionID: "<id>",
     })
@@ -250,7 +274,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```
@@ -303,16 +339,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-11-04T21:41:27.312Z"),
+            DueAt: types.MustNewTimeFromString("2025-11-05T17:09:47.151Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("2b6a5df7-6860-4f23-b447-f59de5b3f8e2"),
+            ID: unifiedgosdk.Pointer("0ee943b0-826a-4a16-9f2d-38201ac7d9c5"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-10-07T11:49:58.350Z"),
+            StartAt: types.MustNewTimeFromString("2025-10-08T07:18:18.189Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -322,7 +358,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-03T10:41:20.399Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-03T20:09:57.622Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",
@@ -331,7 +367,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskTask != nil {
-        // handle response
+        switch res.TaskTask.Mapped.Type {
+            case shared.TaskTaskMappedTypeMapOfAny:
+                // res.TaskTask.Mapped.MapOfAny is populated
+            case shared.TaskTaskMappedTypeStr:
+                // res.TaskTask.Mapped.Str is populated
+            case shared.TaskTaskMappedTypeNumber:
+                // res.TaskTask.Mapped.Number is populated
+            case shared.TaskTaskMappedTypeBoolean:
+                // res.TaskTask.Mapped.Boolean is populated
+            case shared.TaskTaskMappedTypeArrayOfTaskTask5:
+                // res.TaskTask.Mapped.ArrayOfTaskTask5 is populated
+        }
+
     }
 }
 ```
@@ -369,6 +417,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -386,7 +435,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```
@@ -424,6 +485,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -441,7 +503,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskChange != nil {
-        // handle response
+        switch res.TaskChange.Mapped.Type {
+            case shared.TaskChangeMappedTypeMapOfAny:
+                // res.TaskChange.Mapped.MapOfAny is populated
+            case shared.TaskChangeMappedTypeStr:
+                // res.TaskChange.Mapped.Str is populated
+            case shared.TaskChangeMappedTypeNumber:
+                // res.TaskChange.Mapped.Number is populated
+            case shared.TaskChangeMappedTypeBoolean:
+                // res.TaskChange.Mapped.Boolean is populated
+            case shared.TaskChangeMappedTypeArrayOfTaskChange5:
+                // res.TaskChange.Mapped.ArrayOfTaskChange5 is populated
+        }
+
     }
 }
 ```
@@ -479,6 +553,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -496,7 +571,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -534,6 +621,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -551,7 +639,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```
@@ -589,6 +689,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -606,7 +707,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskTask != nil {
-        // handle response
+        switch res.TaskTask.Mapped.Type {
+            case shared.TaskTaskMappedTypeMapOfAny:
+                // res.TaskTask.Mapped.MapOfAny is populated
+            case shared.TaskTaskMappedTypeStr:
+                // res.TaskTask.Mapped.Str is populated
+            case shared.TaskTaskMappedTypeNumber:
+                // res.TaskTask.Mapped.Number is populated
+            case shared.TaskTaskMappedTypeBoolean:
+                // res.TaskTask.Mapped.Boolean is populated
+            case shared.TaskTaskMappedTypeArrayOfTaskTask5:
+                // res.TaskTask.Mapped.ArrayOfTaskTask5 is populated
+        }
+
     }
 }
 ```
@@ -927,10 +1040,10 @@ func main() {
 
     res, err := s.Task.PatchGenaiTask(ctx, operations.PatchGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-22T23:38:12.954Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-23T18:35:26.592Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("b1954475-0bca-4bbd-915f-ac25091e5e80"),
+            ID: unifiedgosdk.Pointer("996aefa7-1bf8-492f-97be-80be6fffa737"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -945,12 +1058,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-28T13:52:46.164Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-29T03:35:42.864Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-23T06:32:57.224Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-23T15:31:43.944Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -960,7 +1073,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```
@@ -1013,10 +1138,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aee7cb4d-a930-4655-8f9b-ee64b276f60e"),
+            ID: unifiedgosdk.Pointer("c726dcb0-192b-4a24-9460-baefb1fe8173"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-21T07:45:43.160Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-21T14:13:53.280Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1025,7 +1150,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -1080,7 +1217,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("63cc5fa3-0885-4e33-aaf2-c81b270faf92"),
+            ID: unifiedgosdk.Pointer("d3ab84ed-767f-46e3-8bfd-77cbe987b25b"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -1089,7 +1226,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b0a9cdcf-1341-4ad1-b0af-d7f50877c95a"),
+                    ID: unifiedgosdk.Pointer("6c9dbf20-280a-4bb7-8e1a-71aad653baf5"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1103,7 +1240,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d3c6a1f9-4f93-4ea7-b512-4da05a0f1a1e"),
+                    ID: unifiedgosdk.Pointer("669d619a-4411-416b-b015-ececaf73abca"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1112,7 +1249,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T09:20:36.117Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:25:24.995Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1121,7 +1258,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```
@@ -1174,16 +1323,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-11-04T21:41:27.316Z"),
+            DueAt: types.MustNewTimeFromString("2025-11-05T17:09:47.161Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("6c7f165f-6de5-4781-884d-0e17651e0834"),
+            ID: unifiedgosdk.Pointer("ca2ef57c-f343-4a33-a47b-24f1999762db"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-10-07T11:49:58.354Z"),
+            StartAt: types.MustNewTimeFromString("2025-10-08T07:18:18.199Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -1193,7 +1342,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-03T10:41:20.401Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-03T20:09:57.626Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",
@@ -1203,7 +1352,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskTask != nil {
-        // handle response
+        switch res.TaskTask.Mapped.Type {
+            case shared.TaskTaskMappedTypeMapOfAny:
+                // res.TaskTask.Mapped.MapOfAny is populated
+            case shared.TaskTaskMappedTypeStr:
+                // res.TaskTask.Mapped.Str is populated
+            case shared.TaskTaskMappedTypeNumber:
+                // res.TaskTask.Mapped.Number is populated
+            case shared.TaskTaskMappedTypeBoolean:
+                // res.TaskTask.Mapped.Boolean is populated
+            case shared.TaskTaskMappedTypeArrayOfTaskTask5:
+                // res.TaskTask.Mapped.ArrayOfTaskTask5 is populated
+        }
+
     }
 }
 ```
@@ -1474,10 +1635,10 @@ func main() {
 
     res, err := s.Task.UpdateGenaiTask(ctx, operations.UpdateGenaiTaskRequest{
         GenaiTask: shared.GenaiTask{
-            CompletedAt: types.MustNewTimeFromString("2025-11-22T23:38:12.954Z"),
+            CompletedAt: types.MustNewTimeFromString("2025-11-23T18:35:26.592Z"),
             CreatedAt: types.MustNewTimeFromString("2020-10-25T20:19:33.247Z"),
             FilesChanged: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("b1954475-0bca-4bbd-915f-ac25091e5e80"),
+            ID: unifiedgosdk.Pointer("996aefa7-1bf8-492f-97be-80be6fffa737"),
             Instructions: unifiedgosdk.Pointer("Angustus cubo cupio abundans admoveo sumptus."),
             LinesAdded: unifiedgosdk.Pointer[float64](244.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](118.0),
@@ -1492,12 +1653,12 @@ func main() {
             PullrequestURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save/pull/383"),
             RepoURL: unifiedgosdk.Pointer("https://github.com/felicity.rowe61/eek-save"),
             SourceBranchIdentifier: unifiedgosdk.Pointer("main"),
-            StartedAt: types.MustNewTimeFromString("2024-06-28T13:52:46.164Z"),
+            StartedAt: types.MustNewTimeFromString("2024-06-29T03:35:42.864Z"),
             Status: shared.GenaiTaskStatusBlocked.ToPointer(),
             Summary: unifiedgosdk.Pointer("Tenus via tamisium denego teres adsidue cura crur. Coma defungo magnam delicate confero amaritudo varius."),
             TargetBranchIdentifier: unifiedgosdk.Pointer("agent/eek-save"),
             TokensUsed: unifiedgosdk.Pointer[float64](2165.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-03-23T06:32:57.224Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-03-23T15:31:43.944Z"),
             WebURL: unifiedgosdk.Pointer("https://monstrous-honesty.net"),
         },
         ConnectionID: "<id>",
@@ -1507,7 +1668,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiTask != nil {
-        // handle response
+        switch res.GenaiTask.Mapped.Type {
+            case shared.GenaiTaskMappedTypeMapOfAny:
+                // res.GenaiTask.Mapped.MapOfAny is populated
+            case shared.GenaiTaskMappedTypeStr:
+                // res.GenaiTask.Mapped.Str is populated
+            case shared.GenaiTaskMappedTypeNumber:
+                // res.GenaiTask.Mapped.Number is populated
+            case shared.GenaiTaskMappedTypeBoolean:
+                // res.GenaiTask.Mapped.Boolean is populated
+            case shared.GenaiTaskMappedTypeArrayOfGenaiTask5:
+                // res.GenaiTask.Mapped.ArrayOfGenaiTask5 is populated
+        }
+
     }
 }
 ```
@@ -1560,10 +1733,10 @@ func main() {
         TaskComment: shared.TaskComment{
             CreatedAt: types.MustNewTimeFromString("2019-10-12T20:33:37.879Z"),
             HasChildren: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("aee7cb4d-a930-4655-8f9b-ee64b276f60e"),
+            ID: unifiedgosdk.Pointer("c726dcb0-192b-4a24-9460-baefb1fe8173"),
             Metadata: []shared.TaskMetadata{},
             Text: unifiedgosdk.Pointer("Tabernus circumvenio demens placeat."),
-            UpdatedAt: types.MustNewTimeFromString("2021-10-21T07:45:43.160Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-10-21T14:13:53.280Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1572,7 +1745,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskComment != nil {
-        // handle response
+        switch res.TaskComment.Mapped.Type {
+            case shared.TaskCommentMappedTypeMapOfAny:
+                // res.TaskComment.Mapped.MapOfAny is populated
+            case shared.TaskCommentMappedTypeStr:
+                // res.TaskComment.Mapped.Str is populated
+            case shared.TaskCommentMappedTypeNumber:
+                // res.TaskComment.Mapped.Number is populated
+            case shared.TaskCommentMappedTypeBoolean:
+                // res.TaskComment.Mapped.Boolean is populated
+            case shared.TaskCommentMappedTypeArrayOfTaskComment5:
+                // res.TaskComment.Mapped.ArrayOfTaskComment5 is populated
+        }
+
     }
 }
 ```
@@ -1627,7 +1812,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("63cc5fa3-0885-4e33-aaf2-c81b270faf92"),
+            ID: unifiedgosdk.Pointer("d3ab84ed-767f-46e3-8bfd-77cbe987b25b"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -1636,7 +1821,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b0a9cdcf-1341-4ad1-b0af-d7f50877c95a"),
+                    ID: unifiedgosdk.Pointer("6c9dbf20-280a-4bb7-8e1a-71aad653baf5"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1650,7 +1835,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d3c6a1f9-4f93-4ea7-b512-4da05a0f1a1e"),
+                    ID: unifiedgosdk.Pointer("669d619a-4411-416b-b015-ececaf73abca"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -1659,7 +1844,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T09:20:36.117Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:25:24.995Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1668,7 +1853,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```
@@ -1721,16 +1918,16 @@ func main() {
         TaskTask: shared.TaskTask{
             AttachmentIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2019-01-31T08:34:55.626Z"),
-            DueAt: types.MustNewTimeFromString("2025-11-04T21:41:27.316Z"),
+            DueAt: types.MustNewTimeFromString("2025-11-05T17:09:47.161Z"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("6c7f165f-6de5-4781-884d-0e17651e0834"),
+            ID: unifiedgosdk.Pointer("ca2ef57c-f343-4a33-a47b-24f1999762db"),
             Metadata: []shared.TaskMetadata{},
             Name: unifiedgosdk.Pointer("We need to connect the bluetooth IP sensor!"),
             Notes: unifiedgosdk.Pointer("Neque thymbra titulus absconditus peccatus crustulum tollo cometes. Vacuus eos cedo spero somnus utpote coadunatio denuncio adopto autus. Atrocitas vulnero concido rerum cura aveho torqueo tempore. Vomer tempore suscipit tutis clibanus valetudo vulnero pauper caput."),
             OriginalStatus: unifiedgosdk.Pointer("To Do"),
             Priority: unifiedgosdk.Pointer("MEDIUM"),
             Progress: unifiedgosdk.Pointer[float64](33.0),
-            StartAt: types.MustNewTimeFromString("2025-10-07T11:49:58.354Z"),
+            StartAt: types.MustNewTimeFromString("2025-10-08T07:18:18.199Z"),
             Status: shared.TaskTaskStatusOpened.ToPointer(),
             StoryPoints: unifiedgosdk.Pointer[float64](0.0),
             Tags: []string{
@@ -1740,7 +1937,7 @@ func main() {
             TimeSpent: unifiedgosdk.Pointer[float64](5359.0),
             TimeSpentUnit: unifiedgosdk.Pointer("SECONDS"),
             Type: unifiedgosdk.Pointer("antiquus"),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-03T10:41:20.401Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-03T20:09:57.626Z"),
             URL: unifiedgosdk.Pointer("https://knotty-heroine.info"),
         },
         ConnectionID: "<id>",
@@ -1750,7 +1947,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskTask != nil {
-        // handle response
+        switch res.TaskTask.Mapped.Type {
+            case shared.TaskTaskMappedTypeMapOfAny:
+                // res.TaskTask.Mapped.MapOfAny is populated
+            case shared.TaskTaskMappedTypeStr:
+                // res.TaskTask.Mapped.Str is populated
+            case shared.TaskTaskMappedTypeNumber:
+                // res.TaskTask.Mapped.Number is populated
+            case shared.TaskTaskMappedTypeBoolean:
+                // res.TaskTask.Mapped.Boolean is populated
+            case shared.TaskTaskMappedTypeArrayOfTaskTask5:
+                // res.TaskTask.Mapped.ArrayOfTaskTask5 is populated
+        }
+
     }
 }
 ```

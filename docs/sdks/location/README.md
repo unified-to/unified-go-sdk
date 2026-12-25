@@ -66,7 +66,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("c97a423b-eb77-439d-9c1e-a545927f469a"),
+            ID: unifiedgosdk.Pointer("edd10102-fb8b-4cd1-abb6-11826a1c0912"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -77,10 +77,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("4ea7defd-8b8f-4931-a1ac-82e6bd8a4a63"),
+                    ID: unifiedgosdk.Pointer("de13c0c9-d180-4a5a-b682-c27e487b44be"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("f8bf31ed-6aa0-405b-a1e2-f9f34b1b1668"),
+                            ID: unifiedgosdk.Pointer("4d73f210-5ee2-4414-849e-7a6ee80ce97b"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -108,7 +108,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-12T17:47:25.474Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-13T01:41:57.911Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -117,7 +117,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceLocation != nil {
-        // handle response
+        switch res.CommerceLocation.Mapped.Type {
+            case shared.CommerceLocationMappedTypeMapOfAny:
+                // res.CommerceLocation.Mapped.MapOfAny is populated
+            case shared.CommerceLocationMappedTypeStr:
+                // res.CommerceLocation.Mapped.Str is populated
+            case shared.CommerceLocationMappedTypeNumber:
+                // res.CommerceLocation.Mapped.Number is populated
+            case shared.CommerceLocationMappedTypeBoolean:
+                // res.CommerceLocation.Mapped.Boolean is populated
+            case shared.CommerceLocationMappedTypeArrayOfCommerceLocation5:
+                // res.CommerceLocation.Mapped.ArrayOfCommerceLocation5 is populated
+        }
+
     }
 }
 ```
@@ -180,7 +192,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("80ff78b0-3a71-47e6-a008-0fdfa65e49ab"),
+            ID: unifiedgosdk.Pointer("fb5beacf-4de4-4b56-8086-4bd38ec4d85b"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -201,7 +213,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-14T12:06:13.095Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-14T20:31:08.656Z"),
         },
         ConnectionID: "<id>",
     })
@@ -209,7 +221,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisLocation != nil {
-        // handle response
+        switch res.HrisLocation.Mapped.Type {
+            case shared.HrisLocationMappedTypeMapOfAny:
+                // res.HrisLocation.Mapped.MapOfAny is populated
+            case shared.HrisLocationMappedTypeStr:
+                // res.HrisLocation.Mapped.Str is populated
+            case shared.HrisLocationMappedTypeNumber:
+                // res.HrisLocation.Mapped.Number is populated
+            case shared.HrisLocationMappedTypeBoolean:
+                // res.HrisLocation.Mapped.Boolean is populated
+            case shared.HrisLocationMappedTypeArrayOfHrisLocation5:
+                // res.HrisLocation.Mapped.ArrayOfHrisLocation5 is populated
+        }
+
     }
 }
 ```
@@ -247,6 +271,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -264,7 +289,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CalendarLocation != nil {
-        // handle response
+        switch res.CalendarLocation.Mapped.Type {
+            case shared.CalendarLocationMappedTypeMapOfAny:
+                // res.CalendarLocation.Mapped.MapOfAny is populated
+            case shared.CalendarLocationMappedTypeStr:
+                // res.CalendarLocation.Mapped.Str is populated
+            case shared.CalendarLocationMappedTypeNumber:
+                // res.CalendarLocation.Mapped.Number is populated
+            case shared.CalendarLocationMappedTypeBoolean:
+                // res.CalendarLocation.Mapped.Boolean is populated
+            case shared.CalendarLocationMappedTypeArrayOfCalendarLocation5:
+                // res.CalendarLocation.Mapped.ArrayOfCalendarLocation5 is populated
+        }
+
     }
 }
 ```
@@ -302,6 +339,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -319,7 +357,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ClubsLocation != nil {
-        // handle response
+        switch res.ClubsLocation.Mapped.Type {
+            case shared.ClubsLocationMappedTypeMapOfAny:
+                // res.ClubsLocation.Mapped.MapOfAny is populated
+            case shared.ClubsLocationMappedTypeStr:
+                // res.ClubsLocation.Mapped.Str is populated
+            case shared.ClubsLocationMappedTypeNumber:
+                // res.ClubsLocation.Mapped.Number is populated
+            case shared.ClubsLocationMappedTypeBoolean:
+                // res.ClubsLocation.Mapped.Boolean is populated
+            case shared.ClubsLocationMappedTypeArrayOfClubsLocation5:
+                // res.ClubsLocation.Mapped.ArrayOfClubsLocation5 is populated
+        }
+
     }
 }
 ```
@@ -357,6 +407,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -374,7 +425,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceLocation != nil {
-        // handle response
+        switch res.CommerceLocation.Mapped.Type {
+            case shared.CommerceLocationMappedTypeMapOfAny:
+                // res.CommerceLocation.Mapped.MapOfAny is populated
+            case shared.CommerceLocationMappedTypeStr:
+                // res.CommerceLocation.Mapped.Str is populated
+            case shared.CommerceLocationMappedTypeNumber:
+                // res.CommerceLocation.Mapped.Number is populated
+            case shared.CommerceLocationMappedTypeBoolean:
+                // res.CommerceLocation.Mapped.Boolean is populated
+            case shared.CommerceLocationMappedTypeArrayOfCommerceLocation5:
+                // res.CommerceLocation.Mapped.ArrayOfCommerceLocation5 is populated
+        }
+
     }
 }
 ```
@@ -467,6 +530,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -484,7 +548,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HealthcareLocation != nil {
-        // handle response
+        switch res.HealthcareLocation.Mapped.Type {
+            case shared.HealthcareLocationMappedTypeMapOfAny:
+                // res.HealthcareLocation.Mapped.MapOfAny is populated
+            case shared.HealthcareLocationMappedTypeStr:
+                // res.HealthcareLocation.Mapped.Str is populated
+            case shared.HealthcareLocationMappedTypeNumber:
+                // res.HealthcareLocation.Mapped.Number is populated
+            case shared.HealthcareLocationMappedTypeBoolean:
+                // res.HealthcareLocation.Mapped.Boolean is populated
+            case shared.HealthcareLocationMappedTypeArrayOfHealthcareLocation5:
+                // res.HealthcareLocation.Mapped.ArrayOfHealthcareLocation5 is populated
+        }
+
     }
 }
 ```
@@ -522,6 +598,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -539,7 +616,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisLocation != nil {
-        // handle response
+        switch res.HrisLocation.Mapped.Type {
+            case shared.HrisLocationMappedTypeMapOfAny:
+                // res.HrisLocation.Mapped.MapOfAny is populated
+            case shared.HrisLocationMappedTypeStr:
+                // res.HrisLocation.Mapped.Str is populated
+            case shared.HrisLocationMappedTypeNumber:
+                // res.HrisLocation.Mapped.Number is populated
+            case shared.HrisLocationMappedTypeBoolean:
+                // res.HrisLocation.Mapped.Boolean is populated
+            case shared.HrisLocationMappedTypeArrayOfHrisLocation5:
+                // res.HrisLocation.Mapped.ArrayOfHrisLocation5 is populated
+        }
+
     }
 }
 ```
@@ -739,6 +828,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -755,7 +845,19 @@ func main() {
         log.Fatal(err)
     }
     if res.EnrichLocation != nil {
-        // handle response
+        switch res.EnrichLocation.Mapped.Type {
+            case shared.EnrichLocationMappedTypeMapOfAny:
+                // res.EnrichLocation.Mapped.MapOfAny is populated
+            case shared.EnrichLocationMappedTypeStr:
+                // res.EnrichLocation.Mapped.Str is populated
+            case shared.EnrichLocationMappedTypeNumber:
+                // res.EnrichLocation.Mapped.Number is populated
+            case shared.EnrichLocationMappedTypeBoolean:
+                // res.EnrichLocation.Mapped.Boolean is populated
+            case shared.EnrichLocationMappedTypeArrayOfEnrichLocation5:
+                // res.EnrichLocation.Mapped.ArrayOfEnrichLocation5 is populated
+        }
+
     }
 }
 ```
@@ -980,7 +1082,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("924b0909-68c0-4c01-a7c6-424fc7dc59e1"),
+            ID: unifiedgosdk.Pointer("4b09cd09-717e-4c77-854f-27607c1fe267"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -991,10 +1093,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("d02d4a15-b2fb-4e6a-be9a-42c8b90b0c10"),
+                    ID: unifiedgosdk.Pointer("1841b33f-ae20-4e34-9e70-2cd80300c2b9"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("4b38cb2d-9e73-45d2-974d-c85e3de43f50"),
+                            ID: unifiedgosdk.Pointer("c6fe6e96-a848-40b5-9241-9abe99a886d3"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -1022,7 +1124,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-12T17:47:25.477Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-13T01:41:57.915Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -1032,7 +1134,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceLocation != nil {
-        // handle response
+        switch res.CommerceLocation.Mapped.Type {
+            case shared.CommerceLocationMappedTypeMapOfAny:
+                // res.CommerceLocation.Mapped.MapOfAny is populated
+            case shared.CommerceLocationMappedTypeStr:
+                // res.CommerceLocation.Mapped.Str is populated
+            case shared.CommerceLocationMappedTypeNumber:
+                // res.CommerceLocation.Mapped.Number is populated
+            case shared.CommerceLocationMappedTypeBoolean:
+                // res.CommerceLocation.Mapped.Boolean is populated
+            case shared.CommerceLocationMappedTypeArrayOfCommerceLocation5:
+                // res.CommerceLocation.Mapped.ArrayOfCommerceLocation5 is populated
+        }
+
     }
 }
 ```
@@ -1095,7 +1209,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("20fe39ba-6221-4bbe-a2dc-a11491ce37e8"),
+            ID: unifiedgosdk.Pointer("c3617890-d194-44ad-8c87-a9222e351ff1"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -1116,7 +1230,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-14T12:06:13.096Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-14T20:31:08.659Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1125,7 +1239,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisLocation != nil {
-        // handle response
+        switch res.HrisLocation.Mapped.Type {
+            case shared.HrisLocationMappedTypeMapOfAny:
+                // res.HrisLocation.Mapped.MapOfAny is populated
+            case shared.HrisLocationMappedTypeStr:
+                // res.HrisLocation.Mapped.Str is populated
+            case shared.HrisLocationMappedTypeNumber:
+                // res.HrisLocation.Mapped.Number is populated
+            case shared.HrisLocationMappedTypeBoolean:
+                // res.HrisLocation.Mapped.Boolean is populated
+            case shared.HrisLocationMappedTypeArrayOfHrisLocation5:
+                // res.HrisLocation.Mapped.ArrayOfHrisLocation5 is populated
+        }
+
     }
 }
 ```
@@ -1298,7 +1424,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-12-29T04:15:21.195Z"),
             Currency: unifiedgosdk.Pointer("WST"),
             Description: unifiedgosdk.Pointer("Vulgaris cruciamentum hic numquam tutamen."),
-            ID: unifiedgosdk.Pointer("924b0909-68c0-4c01-a7c6-424fc7dc59e1"),
+            ID: unifiedgosdk.Pointer("4b09cd09-717e-4c77-854f-27607c1fe267"),
             ImageURL: unifiedgosdk.Pointer("https://picsum.photos/seed/3ZlSMHUYq/1895/67"),
             IsActive: unifiedgosdk.Pointer(false),
             LanguageLocale: unifiedgosdk.Pointer("cibus"),
@@ -1309,10 +1435,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Amoveo cinis demulceo tutamen."),
                     Height: unifiedgosdk.Pointer[float64](283.0),
-                    ID: unifiedgosdk.Pointer("d02d4a15-b2fb-4e6a-be9a-42c8b90b0c10"),
+                    ID: unifiedgosdk.Pointer("1841b33f-ae20-4e34-9e70-2cd80300c2b9"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("4b38cb2d-9e73-45d2-974d-c85e3de43f50"),
+                            ID: unifiedgosdk.Pointer("c6fe6e96-a848-40b5-9241-9abe99a886d3"),
                             Slug: unifiedgosdk.Pointer("taedium"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "censura",
@@ -1340,7 +1466,7 @@ func main() {
                     Type: shared.CommerceTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-05-12T17:47:25.477Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-13T01:41:57.915Z"),
             WebURL: unifiedgosdk.Pointer("https://formal-declaration.info/"),
         },
         ConnectionID: "<id>",
@@ -1350,7 +1476,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceLocation != nil {
-        // handle response
+        switch res.CommerceLocation.Mapped.Type {
+            case shared.CommerceLocationMappedTypeMapOfAny:
+                // res.CommerceLocation.Mapped.MapOfAny is populated
+            case shared.CommerceLocationMappedTypeStr:
+                // res.CommerceLocation.Mapped.Str is populated
+            case shared.CommerceLocationMappedTypeNumber:
+                // res.CommerceLocation.Mapped.Number is populated
+            case shared.CommerceLocationMappedTypeBoolean:
+                // res.CommerceLocation.Mapped.Boolean is populated
+            case shared.CommerceLocationMappedTypeArrayOfCommerceLocation5:
+                // res.CommerceLocation.Mapped.ArrayOfCommerceLocation5 is populated
+        }
+
     }
 }
 ```
@@ -1413,7 +1551,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2021-07-18T10:32:01.414Z"),
             Currency: unifiedgosdk.Pointer("ALL"),
             Description: unifiedgosdk.Pointer("Accendo sophismata verus."),
-            ID: unifiedgosdk.Pointer("20fe39ba-6221-4bbe-a2dc-a11491ce37e8"),
+            ID: unifiedgosdk.Pointer("c3617890-d194-44ad-8c87-a9222e351ff1"),
             IsActive: unifiedgosdk.Pointer(false),
             IsHq: unifiedgosdk.Pointer(true),
             LanguageLocale: unifiedgosdk.Pointer("it"),
@@ -1434,7 +1572,7 @@ func main() {
                 },
             },
             Timezone: unifiedgosdk.Pointer("America/Toronto"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-14T12:06:13.096Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-14T20:31:08.659Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1443,7 +1581,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisLocation != nil {
-        // handle response
+        switch res.HrisLocation.Mapped.Type {
+            case shared.HrisLocationMappedTypeMapOfAny:
+                // res.HrisLocation.Mapped.MapOfAny is populated
+            case shared.HrisLocationMappedTypeStr:
+                // res.HrisLocation.Mapped.Str is populated
+            case shared.HrisLocationMappedTypeNumber:
+                // res.HrisLocation.Mapped.Number is populated
+            case shared.HrisLocationMappedTypeBoolean:
+                // res.HrisLocation.Mapped.Boolean is populated
+            case shared.HrisLocationMappedTypeArrayOfHrisLocation5:
+                // res.HrisLocation.Mapped.ArrayOfHrisLocation5 is populated
+        }
+
     }
 }
 ```

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CrmContact1 struct {
+}
+
+func (c CrmContact1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CrmContact1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-crmcontact1
+// #endregion class-body-crmcontact1
+
+type CrmContact5Type string
+
+const (
+	CrmContact5TypeCrmContact1 CrmContact5Type = "CrmContact_1"
+	CrmContact5TypeStr         CrmContact5Type = "str"
+	CrmContact5TypeNumber      CrmContact5Type = "number"
+	CrmContact5TypeBoolean     CrmContact5Type = "boolean"
+)
+
+type CrmContact5 struct {
+	CrmContact1 *CrmContact1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type CrmContact5Type
+}
+
+func CreateCrmContact5CrmContact1(crmContact1 CrmContact1) CrmContact5 {
+	typ := CrmContact5TypeCrmContact1
+
+	return CrmContact5{
+		CrmContact1: &crmContact1,
+		Type:        typ,
+	}
+}
+
+func CreateCrmContact5Str(str string) CrmContact5 {
+	typ := CrmContact5TypeStr
+
+	return CrmContact5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmContact5Number(number float64) CrmContact5 {
+	typ := CrmContact5TypeNumber
+
+	return CrmContact5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmContact5Boolean(boolean bool) CrmContact5 {
+	typ := CrmContact5TypeBoolean
+
+	return CrmContact5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CrmContact5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmContact5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var crmContact1 CrmContact1 = CrmContact1{}
+	if err := utils.UnmarshalJSON(data, &crmContact1, "", true, nil); err == nil {
+		u.CrmContact1 = &crmContact1
+		u.Type = CrmContact5TypeCrmContact1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmContact5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmContact5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmContact5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmContact5", string(data))
+}
+
+func (u CrmContact5) MarshalJSON() ([]byte, error) {
+	if u.CrmContact1 != nil {
+		return utils.MarshalJSON(u.CrmContact1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmContact5: all fields are null")
+}
+
+type CrmContactMappedType string
+
+const (
+	CrmContactMappedTypeMapOfAny           CrmContactMappedType = "mapOfAny"
+	CrmContactMappedTypeStr                CrmContactMappedType = "str"
+	CrmContactMappedTypeNumber             CrmContactMappedType = "number"
+	CrmContactMappedTypeBoolean            CrmContactMappedType = "boolean"
+	CrmContactMappedTypeArrayOfCrmContact5 CrmContactMappedType = "arrayOfCrmContact5"
+)
+
+// CrmContactMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CrmContactMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCrmContact5 []CrmContact5  `queryParam:"inline" union:"member"`
+
+	Type CrmContactMappedType
+}
+
+func CreateCrmContactMappedMapOfAny(mapOfAny map[string]any) CrmContactMapped {
+	typ := CrmContactMappedTypeMapOfAny
+
+	return CrmContactMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCrmContactMappedStr(str string) CrmContactMapped {
+	typ := CrmContactMappedTypeStr
+
+	return CrmContactMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmContactMappedNumber(number float64) CrmContactMapped {
+	typ := CrmContactMappedTypeNumber
+
+	return CrmContactMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmContactMappedBoolean(boolean bool) CrmContactMapped {
+	typ := CrmContactMappedTypeBoolean
+
+	return CrmContactMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCrmContactMappedArrayOfCrmContact5(arrayOfCrmContact5 []CrmContact5) CrmContactMapped {
+	typ := CrmContactMappedTypeArrayOfCrmContact5
+
+	return CrmContactMapped{
+		ArrayOfCrmContact5: arrayOfCrmContact5,
+		Type:               typ,
+	}
+}
+
+func (u *CrmContactMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmContactMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CrmContactMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmContactMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmContactMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmContactMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCrmContact5 []CrmContact5 = []CrmContact5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCrmContact5, "", true, nil); err == nil {
+		u.ArrayOfCrmContact5 = arrayOfCrmContact5
+		u.Type = CrmContactMappedTypeArrayOfCrmContact5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmContactMapped", string(data))
+}
+
+func (u CrmContactMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCrmContact5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCrmContact5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmContactMapped: all fields are null")
+}
 
 // CrmContact - A contact represents a person that optionally is associated with a deal and/or a company
 type CrmContact struct {
@@ -31,8 +301,10 @@ type CrmContact struct {
 	// The contact's last (family) name
 	LastName *string `json:"last_name,omitempty"`
 	// Additional URLs associated with the contact e.g., LinkedIn, website, etc
-	LinkUrls []string      `json:"link_urls,omitempty"`
-	Metadata []CrmMetadata `json:"metadata,omitempty"`
+	LinkUrls []string `json:"link_urls,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CrmContactMapped `json:"mapped,omitempty"`
+	Metadata []CrmMetadata     `json:"metadata,omitempty"`
 	// The name of the contact
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this contact
@@ -147,6 +419,13 @@ func (c *CrmContact) GetLinkUrls() []string {
 		return nil
 	}
 	return c.LinkUrls
+}
+
+func (c *CrmContact) GetMapped() *CrmContactMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CrmContact) GetMetadata() []CrmMetadata {

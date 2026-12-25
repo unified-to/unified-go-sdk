@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type TaskProject1 struct {
+}
+
+func (t TaskProject1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *TaskProject1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-taskproject1
+// #endregion class-body-taskproject1
+
+type TaskProject5Type string
+
+const (
+	TaskProject5TypeTaskProject1 TaskProject5Type = "TaskProject_1"
+	TaskProject5TypeStr          TaskProject5Type = "str"
+	TaskProject5TypeNumber       TaskProject5Type = "number"
+	TaskProject5TypeBoolean      TaskProject5Type = "boolean"
+)
+
+type TaskProject5 struct {
+	TaskProject1 *TaskProject1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type TaskProject5Type
+}
+
+func CreateTaskProject5TaskProject1(taskProject1 TaskProject1) TaskProject5 {
+	typ := TaskProject5TypeTaskProject1
+
+	return TaskProject5{
+		TaskProject1: &taskProject1,
+		Type:         typ,
+	}
+}
+
+func CreateTaskProject5Str(str string) TaskProject5 {
+	typ := TaskProject5TypeStr
+
+	return TaskProject5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskProject5Number(number float64) TaskProject5 {
+	typ := TaskProject5TypeNumber
+
+	return TaskProject5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskProject5Boolean(boolean bool) TaskProject5 {
+	typ := TaskProject5TypeBoolean
+
+	return TaskProject5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *TaskProject5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskProject5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var taskProject1 TaskProject1 = TaskProject1{}
+	if err := utils.UnmarshalJSON(data, &taskProject1, "", true, nil); err == nil {
+		u.TaskProject1 = &taskProject1
+		u.Type = TaskProject5TypeTaskProject1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskProject5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskProject5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskProject5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskProject5", string(data))
+}
+
+func (u TaskProject5) MarshalJSON() ([]byte, error) {
+	if u.TaskProject1 != nil {
+		return utils.MarshalJSON(u.TaskProject1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskProject5: all fields are null")
+}
+
+type TaskProjectMappedType string
+
+const (
+	TaskProjectMappedTypeMapOfAny            TaskProjectMappedType = "mapOfAny"
+	TaskProjectMappedTypeStr                 TaskProjectMappedType = "str"
+	TaskProjectMappedTypeNumber              TaskProjectMappedType = "number"
+	TaskProjectMappedTypeBoolean             TaskProjectMappedType = "boolean"
+	TaskProjectMappedTypeArrayOfTaskProject5 TaskProjectMappedType = "arrayOfTaskProject5"
+)
+
+// TaskProjectMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type TaskProjectMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfTaskProject5 []TaskProject5 `queryParam:"inline" union:"member"`
+
+	Type TaskProjectMappedType
+}
+
+func CreateTaskProjectMappedMapOfAny(mapOfAny map[string]any) TaskProjectMapped {
+	typ := TaskProjectMappedTypeMapOfAny
+
+	return TaskProjectMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateTaskProjectMappedStr(str string) TaskProjectMapped {
+	typ := TaskProjectMappedTypeStr
+
+	return TaskProjectMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateTaskProjectMappedNumber(number float64) TaskProjectMapped {
+	typ := TaskProjectMappedTypeNumber
+
+	return TaskProjectMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateTaskProjectMappedBoolean(boolean bool) TaskProjectMapped {
+	typ := TaskProjectMappedTypeBoolean
+
+	return TaskProjectMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateTaskProjectMappedArrayOfTaskProject5(arrayOfTaskProject5 []TaskProject5) TaskProjectMapped {
+	typ := TaskProjectMappedTypeArrayOfTaskProject5
+
+	return TaskProjectMapped{
+		ArrayOfTaskProject5: arrayOfTaskProject5,
+		Type:                typ,
+	}
+}
+
+func (u *TaskProjectMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = TaskProjectMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = TaskProjectMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = TaskProjectMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = TaskProjectMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = TaskProjectMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfTaskProject5 []TaskProject5 = []TaskProject5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfTaskProject5, "", true, nil); err == nil {
+		u.ArrayOfTaskProject5 = arrayOfTaskProject5
+		u.Type = TaskProjectMappedTypeArrayOfTaskProject5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for TaskProjectMapped", string(data))
+}
+
+func (u TaskProjectMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfTaskProject5 != nil {
+		return utils.MarshalJSON(u.ArrayOfTaskProject5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type TaskProjectMapped: all fields are null")
+}
 
 type TaskProject struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -15,9 +285,11 @@ type TaskProject struct {
 	// If this project has children folders / lists
 	HasChildren *bool `json:"has_children,omitempty"`
 	// If you can use this project ID to list tasks. Default is true.
-	HasTasks *bool          `json:"has_tasks,omitempty"`
-	ID       *string        `json:"id,omitempty"`
-	Metadata []TaskMetadata `json:"metadata,omitempty"`
+	HasTasks *bool   `json:"has_tasks,omitempty"`
+	ID       *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *TaskProjectMapped `json:"mapped,omitempty"`
+	Metadata []TaskMetadata     `json:"metadata,omitempty"`
 	// The project's name
 	Name     *string        `json:"name,omitempty"`
 	ParentID *string        `json:"parent_id,omitempty"`
@@ -78,6 +350,13 @@ func (t *TaskProject) GetID() *string {
 		return nil
 	}
 	return t.ID
+}
+
+func (t *TaskProject) GetMapped() *TaskProjectMapped {
+	if t == nil {
+		return nil
+	}
+	return t.Mapped
 }
 
 func (t *TaskProject) GetMetadata() []TaskMetadata {

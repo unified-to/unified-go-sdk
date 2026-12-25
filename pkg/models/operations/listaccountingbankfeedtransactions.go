@@ -32,6 +32,7 @@ const (
 	ListAccountingBankfeedtransactionsQueryParamFieldsCategoryIds       ListAccountingBankfeedtransactionsQueryParamFields = "category_ids"
 	ListAccountingBankfeedtransactionsQueryParamFieldsMetadata          ListAccountingBankfeedtransactionsQueryParamFields = "metadata"
 	ListAccountingBankfeedtransactionsQueryParamFieldsRaw               ListAccountingBankfeedtransactionsQueryParamFields = "raw"
+	ListAccountingBankfeedtransactionsQueryParamFieldsMapped            ListAccountingBankfeedtransactionsQueryParamFields = "mapped"
 )
 
 func (e ListAccountingBankfeedtransactionsQueryParamFields) ToPointer() *ListAccountingBankfeedtransactionsQueryParamFields {
@@ -61,6 +62,7 @@ func ListAccountingBankfeedtransactionsQueryParamFieldsValues() []ListAccounting
 		ListAccountingBankfeedtransactionsQueryParamFieldsCategoryIds,
 		ListAccountingBankfeedtransactionsQueryParamFieldsMetadata,
 		ListAccountingBankfeedtransactionsQueryParamFieldsRaw,
+		ListAccountingBankfeedtransactionsQueryParamFieldsMapped,
 	}
 }
 func (e *ListAccountingBankfeedtransactionsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *ListAccountingBankfeedtransactionsQueryParamFields) UnmarshalJSON(data 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListAccountingBankfeedtransactionsQueryParamFields(v)
 		return nil
 	default:

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyConversation1 struct {
+}
+
+func (p PropertyConversation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyConversation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyconversation1
+// #endregion class-body-propertyconversation1
+
+type PropertyConversation5Type string
+
+const (
+	PropertyConversation5TypePropertyConversation1 PropertyConversation5Type = "PropertyConversation_1"
+	PropertyConversation5TypeStr                   PropertyConversation5Type = "str"
+	PropertyConversation5TypeNumber                PropertyConversation5Type = "number"
+	PropertyConversation5TypeBoolean               PropertyConversation5Type = "boolean"
+)
+
+type PropertyConversation5 struct {
+	PropertyConversation1 *PropertyConversation1 `queryParam:"inline" union:"member"`
+	Str                   *string                `queryParam:"inline" union:"member"`
+	Number                *float64               `queryParam:"inline" union:"member"`
+	Boolean               *bool                  `queryParam:"inline" union:"member"`
+
+	Type PropertyConversation5Type
+}
+
+func CreatePropertyConversation5PropertyConversation1(propertyConversation1 PropertyConversation1) PropertyConversation5 {
+	typ := PropertyConversation5TypePropertyConversation1
+
+	return PropertyConversation5{
+		PropertyConversation1: &propertyConversation1,
+		Type:                  typ,
+	}
+}
+
+func CreatePropertyConversation5Str(str string) PropertyConversation5 {
+	typ := PropertyConversation5TypeStr
+
+	return PropertyConversation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyConversation5Number(number float64) PropertyConversation5 {
+	typ := PropertyConversation5TypeNumber
+
+	return PropertyConversation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyConversation5Boolean(boolean bool) PropertyConversation5 {
+	typ := PropertyConversation5TypeBoolean
+
+	return PropertyConversation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyConversation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyConversation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyConversation1 PropertyConversation1 = PropertyConversation1{}
+	if err := utils.UnmarshalJSON(data, &propertyConversation1, "", true, nil); err == nil {
+		u.PropertyConversation1 = &propertyConversation1
+		u.Type = PropertyConversation5TypePropertyConversation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyConversation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyConversation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyConversation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyConversation5", string(data))
+}
+
+func (u PropertyConversation5) MarshalJSON() ([]byte, error) {
+	if u.PropertyConversation1 != nil {
+		return utils.MarshalJSON(u.PropertyConversation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyConversation5: all fields are null")
+}
+
+type PropertyConversationMappedType string
+
+const (
+	PropertyConversationMappedTypeMapOfAny                     PropertyConversationMappedType = "mapOfAny"
+	PropertyConversationMappedTypeStr                          PropertyConversationMappedType = "str"
+	PropertyConversationMappedTypeNumber                       PropertyConversationMappedType = "number"
+	PropertyConversationMappedTypeBoolean                      PropertyConversationMappedType = "boolean"
+	PropertyConversationMappedTypeArrayOfPropertyConversation5 PropertyConversationMappedType = "arrayOfPropertyConversation5"
+)
+
+// PropertyConversationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyConversationMapped struct {
+	MapOfAny                     map[string]any          `queryParam:"inline" union:"member"`
+	Str                          *string                 `queryParam:"inline" union:"member"`
+	Number                       *float64                `queryParam:"inline" union:"member"`
+	Boolean                      *bool                   `queryParam:"inline" union:"member"`
+	ArrayOfPropertyConversation5 []PropertyConversation5 `queryParam:"inline" union:"member"`
+
+	Type PropertyConversationMappedType
+}
+
+func CreatePropertyConversationMappedMapOfAny(mapOfAny map[string]any) PropertyConversationMapped {
+	typ := PropertyConversationMappedTypeMapOfAny
+
+	return PropertyConversationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyConversationMappedStr(str string) PropertyConversationMapped {
+	typ := PropertyConversationMappedTypeStr
+
+	return PropertyConversationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyConversationMappedNumber(number float64) PropertyConversationMapped {
+	typ := PropertyConversationMappedTypeNumber
+
+	return PropertyConversationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyConversationMappedBoolean(boolean bool) PropertyConversationMapped {
+	typ := PropertyConversationMappedTypeBoolean
+
+	return PropertyConversationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyConversationMappedArrayOfPropertyConversation5(arrayOfPropertyConversation5 []PropertyConversation5) PropertyConversationMapped {
+	typ := PropertyConversationMappedTypeArrayOfPropertyConversation5
+
+	return PropertyConversationMapped{
+		ArrayOfPropertyConversation5: arrayOfPropertyConversation5,
+		Type:                         typ,
+	}
+}
+
+func (u *PropertyConversationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyConversationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyConversationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyConversationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyConversationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyConversationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyConversation5 []PropertyConversation5 = []PropertyConversation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyConversation5, "", true, nil); err == nil {
+		u.ArrayOfPropertyConversation5 = arrayOfPropertyConversation5
+		u.Type = PropertyConversationMappedTypeArrayOfPropertyConversation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyConversationMapped", string(data))
+}
+
+func (u PropertyConversationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyConversation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyConversation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyConversationMapped: all fields are null")
+}
 
 type PropertyConversation struct {
 	// when the conversation was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
@@ -24,6 +294,8 @@ type PropertyConversation struct {
 	IsUnread *bool `json:"is_unread,omitempty"`
 	// pointer to the Property Listing this conversation is about
 	ListingID *string `json:"listing_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyConversationMapped `json:"mapped,omitempty"`
 	// the messages in this conversation, oldest first
 	Messages []PropertyMessage `json:"messages,omitempty"`
 	// custom field values
@@ -103,6 +375,13 @@ func (p *PropertyConversation) GetListingID() *string {
 		return nil
 	}
 	return p.ListingID
+}
+
+func (p *PropertyConversation) GetMapped() *PropertyConversationMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyConversation) GetMessages() []PropertyMessage {

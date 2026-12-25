@@ -36,6 +36,7 @@ const (
 	UpdateHrisAttendanceQueryParamFieldsApprovedAt         UpdateHrisAttendanceQueryParamFields = "approved_at"
 	UpdateHrisAttendanceQueryParamFieldsMetadata           UpdateHrisAttendanceQueryParamFields = "metadata"
 	UpdateHrisAttendanceQueryParamFieldsRaw                UpdateHrisAttendanceQueryParamFields = "raw"
+	UpdateHrisAttendanceQueryParamFieldsMapped             UpdateHrisAttendanceQueryParamFields = "mapped"
 )
 
 func (e UpdateHrisAttendanceQueryParamFields) ToPointer() *UpdateHrisAttendanceQueryParamFields {
@@ -69,6 +70,7 @@ func UpdateHrisAttendanceQueryParamFieldsValues() []UpdateHrisAttendanceQueryPar
 		UpdateHrisAttendanceQueryParamFieldsApprovedAt,
 		UpdateHrisAttendanceQueryParamFieldsMetadata,
 		UpdateHrisAttendanceQueryParamFieldsRaw,
+		UpdateHrisAttendanceQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateHrisAttendanceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -124,6 +126,8 @@ func (e *UpdateHrisAttendanceQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateHrisAttendanceQueryParamFields(v)
 		return nil
 	default:

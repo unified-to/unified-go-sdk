@@ -2,14 +2,290 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type UcComment1 struct {
+}
+
+func (u UcComment1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UcComment1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-uccomment1
+// #endregion class-body-uccomment1
+
+type UcComment5Type string
+
+const (
+	UcComment5TypeUcComment1 UcComment5Type = "UcComment_1"
+	UcComment5TypeStr        UcComment5Type = "str"
+	UcComment5TypeNumber     UcComment5Type = "number"
+	UcComment5TypeBoolean    UcComment5Type = "boolean"
+)
+
+type UcComment5 struct {
+	UcComment1 *UcComment1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type UcComment5Type
+}
+
+func CreateUcComment5UcComment1(ucComment1 UcComment1) UcComment5 {
+	typ := UcComment5TypeUcComment1
+
+	return UcComment5{
+		UcComment1: &ucComment1,
+		Type:       typ,
+	}
+}
+
+func CreateUcComment5Str(str string) UcComment5 {
+	typ := UcComment5TypeStr
+
+	return UcComment5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcComment5Number(number float64) UcComment5 {
+	typ := UcComment5TypeNumber
+
+	return UcComment5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcComment5Boolean(boolean bool) UcComment5 {
+	typ := UcComment5TypeBoolean
+
+	return UcComment5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *UcComment5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcComment5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ucComment1 UcComment1 = UcComment1{}
+	if err := utils.UnmarshalJSON(data, &ucComment1, "", true, nil); err == nil {
+		u.UcComment1 = &ucComment1
+		u.Type = UcComment5TypeUcComment1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcComment5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcComment5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcComment5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcComment5", string(data))
+}
+
+func (u UcComment5) MarshalJSON() ([]byte, error) {
+	if u.UcComment1 != nil {
+		return utils.MarshalJSON(u.UcComment1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcComment5: all fields are null")
+}
+
+type UcCommentMappedType string
+
+const (
+	UcCommentMappedTypeMapOfAny          UcCommentMappedType = "mapOfAny"
+	UcCommentMappedTypeStr               UcCommentMappedType = "str"
+	UcCommentMappedTypeNumber            UcCommentMappedType = "number"
+	UcCommentMappedTypeBoolean           UcCommentMappedType = "boolean"
+	UcCommentMappedTypeArrayOfUcComment5 UcCommentMappedType = "arrayOfUcComment5"
+)
+
+// UcCommentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type UcCommentMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfUcComment5 []UcComment5   `queryParam:"inline" union:"member"`
+
+	Type UcCommentMappedType
+}
+
+func CreateUcCommentMappedMapOfAny(mapOfAny map[string]any) UcCommentMapped {
+	typ := UcCommentMappedTypeMapOfAny
+
+	return UcCommentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateUcCommentMappedStr(str string) UcCommentMapped {
+	typ := UcCommentMappedTypeStr
+
+	return UcCommentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcCommentMappedNumber(number float64) UcCommentMapped {
+	typ := UcCommentMappedTypeNumber
+
+	return UcCommentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcCommentMappedBoolean(boolean bool) UcCommentMapped {
+	typ := UcCommentMappedTypeBoolean
+
+	return UcCommentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateUcCommentMappedArrayOfUcComment5(arrayOfUcComment5 []UcComment5) UcCommentMapped {
+	typ := UcCommentMappedTypeArrayOfUcComment5
+
+	return UcCommentMapped{
+		ArrayOfUcComment5: arrayOfUcComment5,
+		Type:              typ,
+	}
+}
+
+func (u *UcCommentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcCommentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = UcCommentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcCommentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcCommentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcCommentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfUcComment5 []UcComment5 = []UcComment5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfUcComment5, "", true, nil); err == nil {
+		u.ArrayOfUcComment5 = arrayOfUcComment5
+		u.Type = UcCommentMappedTypeArrayOfUcComment5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcCommentMapped", string(data))
+}
+
+func (u UcCommentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfUcComment5 != nil {
+		return utils.MarshalJSON(u.ArrayOfUcComment5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcCommentMapped: all fields are null")
+}
+
 type UcComment struct {
 	CallID  *string `json:"call_id,omitempty"`
 	Content *string `json:"content,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *string        `json:"created_at,omitempty"`
-	ID        *string        `json:"id,omitempty"`
-	Metadata  []UcMetadata   `json:"metadata,omitempty"`
-	Raw       map[string]any `json:"raw,omitempty"`
+	CreatedAt *string `json:"created_at,omitempty"`
+	ID        *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *UcCommentMapped `json:"mapped,omitempty"`
+	Metadata []UcMetadata     `json:"metadata,omitempty"`
+	Raw      map[string]any   `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *string `json:"updated_at,omitempty"`
 	// reference to HrisEmployee (reference to HrisEmployee)
@@ -42,6 +318,13 @@ func (u *UcComment) GetID() *string {
 		return nil
 	}
 	return u.ID
+}
+
+func (u *UcComment) GetMapped() *UcCommentMapped {
+	if u == nil {
+		return nil
+	}
+	return u.Mapped
 }
 
 func (u *UcComment) GetMetadata() []UcMetadata {

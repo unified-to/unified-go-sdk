@@ -28,3 +28,4 @@ value := operations.CreateMessagingChannelQueryParamFieldsID
 | `CreateMessagingChannelQueryParamFieldsWebURL`         | web_url                                                |
 | `CreateMessagingChannelQueryParamFieldsMetadata`       | metadata                                               |
 | `CreateMessagingChannelQueryParamFieldsRaw`            | raw                                                    |
+| `CreateMessagingChannelQueryParamFieldsMapped`         | mapped                                                 |

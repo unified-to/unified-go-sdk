@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -43,6 +45,274 @@ func (e *Gender) IsExact() bool {
 	return false
 }
 
+type AnalyticsVisitor1 struct {
+}
+
+func (a AnalyticsVisitor1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AnalyticsVisitor1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-analyticsvisitor1
+// #endregion class-body-analyticsvisitor1
+
+type AnalyticsVisitor5Type string
+
+const (
+	AnalyticsVisitor5TypeAnalyticsVisitor1 AnalyticsVisitor5Type = "AnalyticsVisitor_1"
+	AnalyticsVisitor5TypeStr               AnalyticsVisitor5Type = "str"
+	AnalyticsVisitor5TypeNumber            AnalyticsVisitor5Type = "number"
+	AnalyticsVisitor5TypeBoolean           AnalyticsVisitor5Type = "boolean"
+)
+
+type AnalyticsVisitor5 struct {
+	AnalyticsVisitor1 *AnalyticsVisitor1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type AnalyticsVisitor5Type
+}
+
+func CreateAnalyticsVisitor5AnalyticsVisitor1(analyticsVisitor1 AnalyticsVisitor1) AnalyticsVisitor5 {
+	typ := AnalyticsVisitor5TypeAnalyticsVisitor1
+
+	return AnalyticsVisitor5{
+		AnalyticsVisitor1: &analyticsVisitor1,
+		Type:              typ,
+	}
+}
+
+func CreateAnalyticsVisitor5Str(str string) AnalyticsVisitor5 {
+	typ := AnalyticsVisitor5TypeStr
+
+	return AnalyticsVisitor5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsVisitor5Number(number float64) AnalyticsVisitor5 {
+	typ := AnalyticsVisitor5TypeNumber
+
+	return AnalyticsVisitor5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsVisitor5Boolean(boolean bool) AnalyticsVisitor5 {
+	typ := AnalyticsVisitor5TypeBoolean
+
+	return AnalyticsVisitor5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AnalyticsVisitor5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsVisitor5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var analyticsVisitor1 AnalyticsVisitor1 = AnalyticsVisitor1{}
+	if err := utils.UnmarshalJSON(data, &analyticsVisitor1, "", true, nil); err == nil {
+		u.AnalyticsVisitor1 = &analyticsVisitor1
+		u.Type = AnalyticsVisitor5TypeAnalyticsVisitor1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsVisitor5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsVisitor5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsVisitor5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsVisitor5", string(data))
+}
+
+func (u AnalyticsVisitor5) MarshalJSON() ([]byte, error) {
+	if u.AnalyticsVisitor1 != nil {
+		return utils.MarshalJSON(u.AnalyticsVisitor1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsVisitor5: all fields are null")
+}
+
+type AnalyticsVisitorMappedType string
+
+const (
+	AnalyticsVisitorMappedTypeMapOfAny                 AnalyticsVisitorMappedType = "mapOfAny"
+	AnalyticsVisitorMappedTypeStr                      AnalyticsVisitorMappedType = "str"
+	AnalyticsVisitorMappedTypeNumber                   AnalyticsVisitorMappedType = "number"
+	AnalyticsVisitorMappedTypeBoolean                  AnalyticsVisitorMappedType = "boolean"
+	AnalyticsVisitorMappedTypeArrayOfAnalyticsVisitor5 AnalyticsVisitorMappedType = "arrayOfAnalyticsVisitor5"
+)
+
+// AnalyticsVisitorMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AnalyticsVisitorMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfAnalyticsVisitor5 []AnalyticsVisitor5 `queryParam:"inline" union:"member"`
+
+	Type AnalyticsVisitorMappedType
+}
+
+func CreateAnalyticsVisitorMappedMapOfAny(mapOfAny map[string]any) AnalyticsVisitorMapped {
+	typ := AnalyticsVisitorMappedTypeMapOfAny
+
+	return AnalyticsVisitorMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAnalyticsVisitorMappedStr(str string) AnalyticsVisitorMapped {
+	typ := AnalyticsVisitorMappedTypeStr
+
+	return AnalyticsVisitorMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsVisitorMappedNumber(number float64) AnalyticsVisitorMapped {
+	typ := AnalyticsVisitorMappedTypeNumber
+
+	return AnalyticsVisitorMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsVisitorMappedBoolean(boolean bool) AnalyticsVisitorMapped {
+	typ := AnalyticsVisitorMappedTypeBoolean
+
+	return AnalyticsVisitorMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAnalyticsVisitorMappedArrayOfAnalyticsVisitor5(arrayOfAnalyticsVisitor5 []AnalyticsVisitor5) AnalyticsVisitorMapped {
+	typ := AnalyticsVisitorMappedTypeArrayOfAnalyticsVisitor5
+
+	return AnalyticsVisitorMapped{
+		ArrayOfAnalyticsVisitor5: arrayOfAnalyticsVisitor5,
+		Type:                     typ,
+	}
+}
+
+func (u *AnalyticsVisitorMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsVisitorMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AnalyticsVisitorMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsVisitorMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsVisitorMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsVisitorMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAnalyticsVisitor5 []AnalyticsVisitor5 = []AnalyticsVisitor5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAnalyticsVisitor5, "", true, nil); err == nil {
+		u.ArrayOfAnalyticsVisitor5 = arrayOfAnalyticsVisitor5
+		u.Type = AnalyticsVisitorMappedTypeArrayOfAnalyticsVisitor5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsVisitorMapped", string(data))
+}
+
+func (u AnalyticsVisitorMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAnalyticsVisitor5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAnalyticsVisitor5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsVisitorMapped: all fields are null")
+}
+
 type AnalyticsVisitor struct {
 	Age         *float64 `json:"age,omitempty"`
 	City        *string  `json:"city,omitempty"`
@@ -59,9 +329,11 @@ type AnalyticsVisitor struct {
 	Language    *string    `json:"language,omitempty"`
 	LastName    *string    `json:"last_name,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	LastSeenAt *time.Time                                  `json:"last_seen_at,omitempty"`
-	Metadata   map[string]PropertyAnalyticsVisitorMetadata `json:"metadata,omitempty"`
-	Name       *string                                     `json:"name,omitempty"`
+	LastSeenAt *time.Time `json:"last_seen_at,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AnalyticsVisitorMapped                     `json:"mapped,omitempty"`
+	Metadata map[string]PropertyAnalyticsVisitorMetadata `json:"metadata,omitempty"`
+	Name     *string                                     `json:"name,omitempty"`
 	// points to AnalyticsProperty
 	PropertyID     *string        `json:"property_id,omitempty"`
 	Raw            map[string]any `json:"raw,omitempty"`
@@ -173,6 +445,13 @@ func (a *AnalyticsVisitor) GetLastSeenAt() *time.Time {
 		return nil
 	}
 	return a.LastSeenAt
+}
+
+func (a *AnalyticsVisitor) GetMapped() *AnalyticsVisitorMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AnalyticsVisitor) GetMetadata() map[string]PropertyAnalyticsVisitorMetadata {

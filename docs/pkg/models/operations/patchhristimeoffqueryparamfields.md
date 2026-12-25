@@ -35,3 +35,4 @@ value := operations.PatchHrisTimeoffQueryParamFieldsID
 | `PatchHrisTimeoffQueryParamFieldsAttachments`    | attachments                                      |
 | `PatchHrisTimeoffQueryParamFieldsMetadata`       | metadata                                         |
 | `PatchHrisTimeoffQueryParamFieldsRaw`            | raw                                              |
+| `PatchHrisTimeoffQueryParamFieldsMapped`         | mapped                                           |

@@ -25,6 +25,7 @@ const (
 	GetAtsDocumentQueryParamFieldsUserID        GetAtsDocumentQueryParamFields = "user_id"
 	GetAtsDocumentQueryParamFieldsMetadata      GetAtsDocumentQueryParamFields = "metadata"
 	GetAtsDocumentQueryParamFieldsRaw           GetAtsDocumentQueryParamFields = "raw"
+	GetAtsDocumentQueryParamFieldsMapped        GetAtsDocumentQueryParamFields = "mapped"
 )
 
 func (e GetAtsDocumentQueryParamFields) ToPointer() *GetAtsDocumentQueryParamFields {
@@ -47,6 +48,7 @@ func GetAtsDocumentQueryParamFieldsValues() []GetAtsDocumentQueryParamFields {
 		GetAtsDocumentQueryParamFieldsUserID,
 		GetAtsDocumentQueryParamFieldsMetadata,
 		GetAtsDocumentQueryParamFieldsRaw,
+		GetAtsDocumentQueryParamFieldsMapped,
 	}
 }
 func (e *GetAtsDocumentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *GetAtsDocumentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAtsDocumentQueryParamFields(v)
 		return nil
 	default:

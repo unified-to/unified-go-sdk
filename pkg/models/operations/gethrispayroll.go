@@ -35,6 +35,7 @@ const (
 	GetHrisPayrollQueryParamFieldsPayslipIds                 GetHrisPayrollQueryParamFields = "payslip_ids"
 	GetHrisPayrollQueryParamFieldsMetadata                   GetHrisPayrollQueryParamFields = "metadata"
 	GetHrisPayrollQueryParamFieldsRaw                        GetHrisPayrollQueryParamFields = "raw"
+	GetHrisPayrollQueryParamFieldsMapped                     GetHrisPayrollQueryParamFields = "mapped"
 )
 
 func (e GetHrisPayrollQueryParamFields) ToPointer() *GetHrisPayrollQueryParamFields {
@@ -67,6 +68,7 @@ func GetHrisPayrollQueryParamFieldsValues() []GetHrisPayrollQueryParamFields {
 		GetHrisPayrollQueryParamFieldsPayslipIds,
 		GetHrisPayrollQueryParamFieldsMetadata,
 		GetHrisPayrollQueryParamFieldsRaw,
+		GetHrisPayrollQueryParamFieldsMapped,
 	}
 }
 func (e *GetHrisPayrollQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *GetHrisPayrollQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetHrisPayrollQueryParamFields(v)
 		return nil
 	default:

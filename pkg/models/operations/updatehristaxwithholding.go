@@ -38,6 +38,7 @@ const (
 	UpdateHrisTaxwithholdingQueryParamFieldsEffectiveAt             UpdateHrisTaxwithholdingQueryParamFields = "effective_at"
 	UpdateHrisTaxwithholdingQueryParamFieldsMetadata                UpdateHrisTaxwithholdingQueryParamFields = "metadata"
 	UpdateHrisTaxwithholdingQueryParamFieldsRaw                     UpdateHrisTaxwithholdingQueryParamFields = "raw"
+	UpdateHrisTaxwithholdingQueryParamFieldsMapped                  UpdateHrisTaxwithholdingQueryParamFields = "mapped"
 )
 
 func (e UpdateHrisTaxwithholdingQueryParamFields) ToPointer() *UpdateHrisTaxwithholdingQueryParamFields {
@@ -73,6 +74,7 @@ func UpdateHrisTaxwithholdingQueryParamFieldsValues() []UpdateHrisTaxwithholding
 		UpdateHrisTaxwithholdingQueryParamFieldsEffectiveAt,
 		UpdateHrisTaxwithholdingQueryParamFieldsMetadata,
 		UpdateHrisTaxwithholdingQueryParamFieldsRaw,
+		UpdateHrisTaxwithholdingQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateHrisTaxwithholdingQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -132,6 +134,8 @@ func (e *UpdateHrisTaxwithholdingQueryParamFields) UnmarshalJSON(data []byte) er
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateHrisTaxwithholdingQueryParamFields(v)
 		return nil
 	default:

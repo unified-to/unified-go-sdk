@@ -27,6 +27,7 @@ const (
 	PatchShippingLabelQueryParamFieldsServiceCode       PatchShippingLabelQueryParamFields = "service_code"
 	PatchShippingLabelQueryParamFieldsMetadata          PatchShippingLabelQueryParamFields = "metadata"
 	PatchShippingLabelQueryParamFieldsRaw               PatchShippingLabelQueryParamFields = "raw"
+	PatchShippingLabelQueryParamFieldsMapped            PatchShippingLabelQueryParamFields = "mapped"
 )
 
 func (e PatchShippingLabelQueryParamFields) ToPointer() *PatchShippingLabelQueryParamFields {
@@ -51,6 +52,7 @@ func PatchShippingLabelQueryParamFieldsValues() []PatchShippingLabelQueryParamFi
 		PatchShippingLabelQueryParamFieldsServiceCode,
 		PatchShippingLabelQueryParamFieldsMetadata,
 		PatchShippingLabelQueryParamFieldsRaw,
+		PatchShippingLabelQueryParamFieldsMapped,
 	}
 }
 func (e *PatchShippingLabelQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *PatchShippingLabelQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchShippingLabelQueryParamFields(v)
 		return nil
 	default:

@@ -36,3 +36,4 @@ value := operations.GetHealthcareObservationQueryParamFieldsID
 | `GetHealthcareObservationQueryParamFieldsNotes`          | notes                                                    |
 | `GetHealthcareObservationQueryParamFieldsMetadata`       | metadata                                                 |
 | `GetHealthcareObservationQueryParamFieldsRaw`            | raw                                                      |
+| `GetHealthcareObservationQueryParamFieldsMapped`         | mapped                                                   |

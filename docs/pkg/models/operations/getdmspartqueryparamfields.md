@@ -41,3 +41,4 @@ value := operations.GetDmsPartQueryParamFieldsID
 | `GetDmsPartQueryParamFieldsIsActive`               | is_active                                          |
 | `GetDmsPartQueryParamFieldsMetadata`               | metadata                                           |
 | `GetDmsPartQueryParamFieldsRaw`                    | raw                                                |
+| `GetDmsPartQueryParamFieldsMapped`                 | mapped                                             |

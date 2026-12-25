@@ -28,3 +28,4 @@ value := operations.GetAccountingAgedreceivableQueryParamFieldsID
 | `GetAccountingAgedreceivableQueryParamFieldsOrganizationID`     | organization_id                                                 |
 | `GetAccountingAgedreceivableQueryParamFieldsMetadata`           | metadata                                                        |
 | `GetAccountingAgedreceivableQueryParamFieldsRaw`                | raw                                                             |
+| `GetAccountingAgedreceivableQueryParamFieldsMapped`             | mapped                                                          |

@@ -30,6 +30,7 @@ const (
 	PatchAdsAudienceQueryParamFieldsTargeting              PatchAdsAudienceQueryParamFields = "targeting"
 	PatchAdsAudienceQueryParamFieldsMetadata               PatchAdsAudienceQueryParamFields = "metadata"
 	PatchAdsAudienceQueryParamFieldsRaw                    PatchAdsAudienceQueryParamFields = "raw"
+	PatchAdsAudienceQueryParamFieldsMapped                 PatchAdsAudienceQueryParamFields = "mapped"
 )
 
 func (e PatchAdsAudienceQueryParamFields) ToPointer() *PatchAdsAudienceQueryParamFields {
@@ -57,6 +58,7 @@ func PatchAdsAudienceQueryParamFieldsValues() []PatchAdsAudienceQueryParamFields
 		PatchAdsAudienceQueryParamFieldsTargeting,
 		PatchAdsAudienceQueryParamFieldsMetadata,
 		PatchAdsAudienceQueryParamFieldsRaw,
+		PatchAdsAudienceQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAdsAudienceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -100,6 +102,8 @@ func (e *PatchAdsAudienceQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAdsAudienceQueryParamFields(v)
 		return nil
 	default:

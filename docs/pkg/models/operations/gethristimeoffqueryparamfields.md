@@ -35,3 +35,4 @@ value := operations.GetHrisTimeoffQueryParamFieldsID
 | `GetHrisTimeoffQueryParamFieldsAttachments`    | attachments                                    |
 | `GetHrisTimeoffQueryParamFieldsMetadata`       | metadata                                       |
 | `GetHrisTimeoffQueryParamFieldsRaw`            | raw                                            |
+| `GetHrisTimeoffQueryParamFieldsMapped`         | mapped                                         |

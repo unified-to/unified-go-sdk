@@ -47,7 +47,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("b0a3a9bf-0da0-4e6c-bce0-a6d78f688b4c"),
+            ID: unifiedgosdk.Pointer("9165e6b8-bbc5-4859-b119-2f468bb08ac3"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -56,10 +56,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("28648c9b-e525-4d6c-abdd-818cd8a0d7c6"),
+                    ID: unifiedgosdk.Pointer("36d0a306-e490-416f-b284-6232a54b1f17"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("e06f7091-da49-45ff-a6c0-929eda78d061"),
+                            ID: unifiedgosdk.Pointer("fe6868c2-3e5f-406e-b818-b705029e47a3"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -74,7 +74,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("79f9653b-adfd-4f4a-9d25-f4bccd2e0a5c"),
+                    ID: unifiedgosdk.Pointer("1a04a03a-817f-468c-826b-2ceeab82451f"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -90,7 +90,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-16T16:58:36.977Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-17T04:43:09.053Z"),
         },
         ConnectionID: "<id>",
     })
@@ -98,7 +98,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceCollection != nil {
-        // handle response
+        switch res.CommerceCollection.Mapped.Type {
+            case shared.CommerceCollectionMappedTypeMapOfAny:
+                // res.CommerceCollection.Mapped.MapOfAny is populated
+            case shared.CommerceCollectionMappedTypeStr:
+                // res.CommerceCollection.Mapped.Str is populated
+            case shared.CommerceCollectionMappedTypeNumber:
+                // res.CommerceCollection.Mapped.Number is populated
+            case shared.CommerceCollectionMappedTypeBoolean:
+                // res.CommerceCollection.Mapped.Boolean is populated
+            case shared.CommerceCollectionMappedTypeArrayOfCommerceCollection5:
+                // res.CommerceCollection.Mapped.ArrayOfCommerceCollection5 is populated
+        }
+
     }
 }
 ```
@@ -151,7 +163,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("d0472b86-73cf-471f-b7d5-e9806d940340"),
+            ID: unifiedgosdk.Pointer("59e2d982-a543-4734-9fcb-ddae1b2c11b8"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -168,7 +180,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T05:43:37.054Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T04:00:08.705Z"),
         },
         ConnectionID: "<id>",
     })
@@ -176,7 +188,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```
@@ -214,6 +238,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -231,7 +256,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceCollection != nil {
-        // handle response
+        switch res.CommerceCollection.Mapped.Type {
+            case shared.CommerceCollectionMappedTypeMapOfAny:
+                // res.CommerceCollection.Mapped.MapOfAny is populated
+            case shared.CommerceCollectionMappedTypeStr:
+                // res.CommerceCollection.Mapped.Str is populated
+            case shared.CommerceCollectionMappedTypeNumber:
+                // res.CommerceCollection.Mapped.Number is populated
+            case shared.CommerceCollectionMappedTypeBoolean:
+                // res.CommerceCollection.Mapped.Boolean is populated
+            case shared.CommerceCollectionMappedTypeArrayOfCommerceCollection5:
+                // res.CommerceCollection.Mapped.ArrayOfCommerceCollection5 is populated
+        }
+
     }
 }
 ```
@@ -269,6 +306,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -286,7 +324,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```
@@ -447,7 +497,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("f2f41dec-f366-454f-9adb-2f2f77585609"),
+            ID: unifiedgosdk.Pointer("0ef1b560-1b8e-485f-b97e-f1ef74458365"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -456,10 +506,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("cb16a7f4-a206-4603-8a5a-f4da1dd251b1"),
+                    ID: unifiedgosdk.Pointer("b07a4427-f769-4bad-b314-be1208b09f71"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("5300415e-5495-4ecb-a3a3-4a5ff80fb802"),
+                            ID: unifiedgosdk.Pointer("c7cc43b8-5d92-4940-b86b-e30bacd0968d"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -474,7 +524,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("2833900c-f3a9-42fc-8efd-feb8d50e57f7"),
+                    ID: unifiedgosdk.Pointer("9a8fc4be-d224-48b1-a1d7-b363743cbafc"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -490,7 +540,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-16T16:58:36.981Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-17T04:43:09.058Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -499,7 +549,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceCollection != nil {
-        // handle response
+        switch res.CommerceCollection.Mapped.Type {
+            case shared.CommerceCollectionMappedTypeMapOfAny:
+                // res.CommerceCollection.Mapped.MapOfAny is populated
+            case shared.CommerceCollectionMappedTypeStr:
+                // res.CommerceCollection.Mapped.Str is populated
+            case shared.CommerceCollectionMappedTypeNumber:
+                // res.CommerceCollection.Mapped.Number is populated
+            case shared.CommerceCollectionMappedTypeBoolean:
+                // res.CommerceCollection.Mapped.Boolean is populated
+            case shared.CommerceCollectionMappedTypeArrayOfCommerceCollection5:
+                // res.CommerceCollection.Mapped.ArrayOfCommerceCollection5 is populated
+        }
+
     }
 }
 ```
@@ -552,7 +614,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("8f47ce1d-06fa-453c-8acb-3b90f775ea34"),
+            ID: unifiedgosdk.Pointer("5049d017-a5da-4762-98a0-83b4590fa7b7"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -569,7 +631,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T05:43:37.058Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T04:00:08.710Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -578,7 +640,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```
@@ -741,7 +815,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("f2f41dec-f366-454f-9adb-2f2f77585609"),
+            ID: unifiedgosdk.Pointer("0ef1b560-1b8e-485f-b97e-f1ef74458365"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -750,10 +824,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("cb16a7f4-a206-4603-8a5a-f4da1dd251b1"),
+                    ID: unifiedgosdk.Pointer("b07a4427-f769-4bad-b314-be1208b09f71"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("5300415e-5495-4ecb-a3a3-4a5ff80fb802"),
+                            ID: unifiedgosdk.Pointer("c7cc43b8-5d92-4940-b86b-e30bacd0968d"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -768,7 +842,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("2833900c-f3a9-42fc-8efd-feb8d50e57f7"),
+                    ID: unifiedgosdk.Pointer("9a8fc4be-d224-48b1-a1d7-b363743cbafc"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -784,7 +858,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-16T16:58:36.981Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-17T04:43:09.058Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -793,7 +867,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceCollection != nil {
-        // handle response
+        switch res.CommerceCollection.Mapped.Type {
+            case shared.CommerceCollectionMappedTypeMapOfAny:
+                // res.CommerceCollection.Mapped.MapOfAny is populated
+            case shared.CommerceCollectionMappedTypeStr:
+                // res.CommerceCollection.Mapped.Str is populated
+            case shared.CommerceCollectionMappedTypeNumber:
+                // res.CommerceCollection.Mapped.Number is populated
+            case shared.CommerceCollectionMappedTypeBoolean:
+                // res.CommerceCollection.Mapped.Boolean is populated
+            case shared.CommerceCollectionMappedTypeArrayOfCommerceCollection5:
+                // res.CommerceCollection.Mapped.ArrayOfCommerceCollection5 is populated
+        }
+
     }
 }
 ```
@@ -846,7 +932,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("8f47ce1d-06fa-453c-8acb-3b90f775ea34"),
+            ID: unifiedgosdk.Pointer("5049d017-a5da-4762-98a0-83b4590fa7b7"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -863,7 +949,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-09-30T05:43:37.058Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-01T04:00:08.710Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -872,7 +958,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LmsCollection != nil {
-        // handle response
+        switch res.LmsCollection.Mapped.Type {
+            case shared.LmsCollectionMappedTypeMapOfAny:
+                // res.LmsCollection.Mapped.MapOfAny is populated
+            case shared.LmsCollectionMappedTypeStr:
+                // res.LmsCollection.Mapped.Str is populated
+            case shared.LmsCollectionMappedTypeNumber:
+                // res.LmsCollection.Mapped.Number is populated
+            case shared.LmsCollectionMappedTypeBoolean:
+                // res.LmsCollection.Mapped.Boolean is populated
+            case shared.LmsCollectionMappedTypeArrayOfLmsCollection5:
+                // res.LmsCollection.Mapped.ArrayOfLmsCollection5 is populated
+        }
+
     }
 }
 ```

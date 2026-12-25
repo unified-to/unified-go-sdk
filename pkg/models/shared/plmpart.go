@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PlmPart1 struct {
+}
+
+func (p PlmPart1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PlmPart1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-plmpart1
+// #endregion class-body-plmpart1
+
+type PlmPart5Type string
+
+const (
+	PlmPart5TypePlmPart1 PlmPart5Type = "PlmPart_1"
+	PlmPart5TypeStr      PlmPart5Type = "str"
+	PlmPart5TypeNumber   PlmPart5Type = "number"
+	PlmPart5TypeBoolean  PlmPart5Type = "boolean"
+)
+
+type PlmPart5 struct {
+	PlmPart1 *PlmPart1 `queryParam:"inline" union:"member"`
+	Str      *string   `queryParam:"inline" union:"member"`
+	Number   *float64  `queryParam:"inline" union:"member"`
+	Boolean  *bool     `queryParam:"inline" union:"member"`
+
+	Type PlmPart5Type
+}
+
+func CreatePlmPart5PlmPart1(plmPart1 PlmPart1) PlmPart5 {
+	typ := PlmPart5TypePlmPart1
+
+	return PlmPart5{
+		PlmPart1: &plmPart1,
+		Type:     typ,
+	}
+}
+
+func CreatePlmPart5Str(str string) PlmPart5 {
+	typ := PlmPart5TypeStr
+
+	return PlmPart5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmPart5Number(number float64) PlmPart5 {
+	typ := PlmPart5TypeNumber
+
+	return PlmPart5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmPart5Boolean(boolean bool) PlmPart5 {
+	typ := PlmPart5TypeBoolean
+
+	return PlmPart5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PlmPart5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmPart5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var plmPart1 PlmPart1 = PlmPart1{}
+	if err := utils.UnmarshalJSON(data, &plmPart1, "", true, nil); err == nil {
+		u.PlmPart1 = &plmPart1
+		u.Type = PlmPart5TypePlmPart1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmPart5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmPart5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmPart5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmPart5", string(data))
+}
+
+func (u PlmPart5) MarshalJSON() ([]byte, error) {
+	if u.PlmPart1 != nil {
+		return utils.MarshalJSON(u.PlmPart1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmPart5: all fields are null")
+}
+
+type PlmPartMappedType string
+
+const (
+	PlmPartMappedTypeMapOfAny        PlmPartMappedType = "mapOfAny"
+	PlmPartMappedTypeStr             PlmPartMappedType = "str"
+	PlmPartMappedTypeNumber          PlmPartMappedType = "number"
+	PlmPartMappedTypeBoolean         PlmPartMappedType = "boolean"
+	PlmPartMappedTypeArrayOfPlmPart5 PlmPartMappedType = "arrayOfPlmPart5"
+)
+
+// PlmPartMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PlmPartMapped struct {
+	MapOfAny        map[string]any `queryParam:"inline" union:"member"`
+	Str             *string        `queryParam:"inline" union:"member"`
+	Number          *float64       `queryParam:"inline" union:"member"`
+	Boolean         *bool          `queryParam:"inline" union:"member"`
+	ArrayOfPlmPart5 []PlmPart5     `queryParam:"inline" union:"member"`
+
+	Type PlmPartMappedType
+}
+
+func CreatePlmPartMappedMapOfAny(mapOfAny map[string]any) PlmPartMapped {
+	typ := PlmPartMappedTypeMapOfAny
+
+	return PlmPartMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePlmPartMappedStr(str string) PlmPartMapped {
+	typ := PlmPartMappedTypeStr
+
+	return PlmPartMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePlmPartMappedNumber(number float64) PlmPartMapped {
+	typ := PlmPartMappedTypeNumber
+
+	return PlmPartMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePlmPartMappedBoolean(boolean bool) PlmPartMapped {
+	typ := PlmPartMappedTypeBoolean
+
+	return PlmPartMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePlmPartMappedArrayOfPlmPart5(arrayOfPlmPart5 []PlmPart5) PlmPartMapped {
+	typ := PlmPartMappedTypeArrayOfPlmPart5
+
+	return PlmPartMapped{
+		ArrayOfPlmPart5: arrayOfPlmPart5,
+		Type:            typ,
+	}
+}
+
+func (u *PlmPartMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PlmPartMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PlmPartMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PlmPartMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PlmPartMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PlmPartMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPlmPart5 []PlmPart5 = []PlmPart5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPlmPart5, "", true, nil); err == nil {
+		u.ArrayOfPlmPart5 = arrayOfPlmPart5
+		u.Type = PlmPartMappedTypeArrayOfPlmPart5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PlmPartMapped", string(data))
+}
+
+func (u PlmPartMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPlmPart5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPlmPart5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PlmPartMapped: all fields are null")
+}
 
 // PlmPartSource - Whether a part is made in-house or bought
 type PlmPartSource string
@@ -133,6 +403,8 @@ type PlmPart struct {
 	IsAssembly *bool `json:"is_assembly,omitempty"`
 	// Vendor's own lifecycle state or phase name
 	LifecycleState *string `json:"lifecycle_state,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PlmPartMapped `json:"mapped,omitempty"`
 	// Vendor ID shared by every revision of the same part (Windchill WTPartMaster, Aras config_id); not a unified object
 	MasterIdentifier *string       `json:"master_identifier,omitempty"`
 	Metadata         []PlmMetadata `json:"metadata,omitempty"`
@@ -225,6 +497,13 @@ func (p *PlmPart) GetLifecycleState() *string {
 		return nil
 	}
 	return p.LifecycleState
+}
+
+func (p *PlmPart) GetMapped() *PlmPartMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PlmPart) GetMasterIdentifier() *string {

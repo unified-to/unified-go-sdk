@@ -45,3 +45,4 @@ value := operations.PatchCommerceItemQueryParamFieldsID
 | `PatchCommerceItemQueryParamFieldsLocationID`        | location_id                                          |
 | `PatchCommerceItemQueryParamFieldsDuration`          | duration                                             |
 | `PatchCommerceItemQueryParamFieldsRaw`               | raw                                                  |
+| `PatchCommerceItemQueryParamFieldsMapped`            | mapped                                               |

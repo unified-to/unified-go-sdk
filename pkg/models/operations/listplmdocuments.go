@@ -31,6 +31,7 @@ const (
 	ListPlmDocumentsQueryParamFieldsURL              ListPlmDocumentsQueryParamFields = "url"
 	ListPlmDocumentsQueryParamFieldsMetadata         ListPlmDocumentsQueryParamFields = "metadata"
 	ListPlmDocumentsQueryParamFieldsRaw              ListPlmDocumentsQueryParamFields = "raw"
+	ListPlmDocumentsQueryParamFieldsMapped           ListPlmDocumentsQueryParamFields = "mapped"
 )
 
 func (e ListPlmDocumentsQueryParamFields) ToPointer() *ListPlmDocumentsQueryParamFields {
@@ -59,6 +60,7 @@ func ListPlmDocumentsQueryParamFieldsValues() []ListPlmDocumentsQueryParamFields
 		ListPlmDocumentsQueryParamFieldsURL,
 		ListPlmDocumentsQueryParamFieldsMetadata,
 		ListPlmDocumentsQueryParamFieldsRaw,
+		ListPlmDocumentsQueryParamFieldsMapped,
 	}
 }
 func (e *ListPlmDocumentsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *ListPlmDocumentsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListPlmDocumentsQueryParamFields(v)
 		return nil
 	default:

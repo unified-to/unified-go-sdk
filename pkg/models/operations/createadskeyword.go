@@ -29,6 +29,7 @@ const (
 	CreateAdsKeywordQueryParamFieldsFinalURL        CreateAdsKeywordQueryParamFields = "final_url"
 	CreateAdsKeywordQueryParamFieldsMetadata        CreateAdsKeywordQueryParamFields = "metadata"
 	CreateAdsKeywordQueryParamFieldsRaw             CreateAdsKeywordQueryParamFields = "raw"
+	CreateAdsKeywordQueryParamFieldsMapped          CreateAdsKeywordQueryParamFields = "mapped"
 )
 
 func (e CreateAdsKeywordQueryParamFields) ToPointer() *CreateAdsKeywordQueryParamFields {
@@ -55,6 +56,7 @@ func CreateAdsKeywordQueryParamFieldsValues() []CreateAdsKeywordQueryParamFields
 		CreateAdsKeywordQueryParamFieldsFinalURL,
 		CreateAdsKeywordQueryParamFieldsMetadata,
 		CreateAdsKeywordQueryParamFieldsRaw,
+		CreateAdsKeywordQueryParamFieldsMapped,
 	}
 }
 func (e *CreateAdsKeywordQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *CreateAdsKeywordQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateAdsKeywordQueryParamFields(v)
 		return nil
 	default:

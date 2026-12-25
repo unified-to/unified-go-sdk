@@ -28,3 +28,4 @@ value := operations.GetAccountingBalancesheetQueryParamFieldsID
 | `GetAccountingBalancesheetQueryParamFieldsEquity`          | equity                                                     |
 | `GetAccountingBalancesheetQueryParamFieldsMetadata`        | metadata                                                   |
 | `GetAccountingBalancesheetQueryParamFieldsRaw`             | raw                                                        |
+| `GetAccountingBalancesheetQueryParamFieldsMapped`          | mapped                                                     |

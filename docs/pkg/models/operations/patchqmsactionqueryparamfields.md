@@ -38,3 +38,4 @@ value := operations.PatchQmsActionQueryParamFieldsID
 | `PatchQmsActionQueryParamFieldsURL`            | url                                            |
 | `PatchQmsActionQueryParamFieldsMetadata`       | metadata                                       |
 | `PatchQmsActionQueryParamFieldsRaw`            | raw                                            |
+| `PatchQmsActionQueryParamFieldsMapped`         | mapped                                         |

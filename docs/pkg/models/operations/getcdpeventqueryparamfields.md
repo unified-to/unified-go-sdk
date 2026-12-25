@@ -26,3 +26,4 @@ value := operations.GetCdpEventQueryParamFieldsID
 | `GetCdpEventQueryParamFieldsSource`      | source                                   |
 | `GetCdpEventQueryParamFieldsSourceID`    | source_id                                |
 | `GetCdpEventQueryParamFieldsRaw`         | raw                                      |
+| `GetCdpEventQueryParamFieldsMapped`      | mapped                                   |

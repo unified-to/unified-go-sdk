@@ -36,3 +36,4 @@ value := operations.CreateAtsActivityQueryParamFieldsID
 | `CreateAtsActivityQueryParamFieldsCompanyID`     | company_id                                       |
 | `CreateAtsActivityQueryParamFieldsMetadata`      | metadata                                         |
 | `CreateAtsActivityQueryParamFieldsRaw`           | raw                                              |
+| `CreateAtsActivityQueryParamFieldsMapped`        | mapped                                           |

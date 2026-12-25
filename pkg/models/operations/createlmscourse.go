@@ -34,6 +34,7 @@ const (
 	CreateLmsCourseQueryParamFieldsTimeEstimateMinutes CreateLmsCourseQueryParamFields = "time_estimate_minutes"
 	CreateLmsCourseQueryParamFieldsMetadata            CreateLmsCourseQueryParamFields = "metadata"
 	CreateLmsCourseQueryParamFieldsRaw                 CreateLmsCourseQueryParamFields = "raw"
+	CreateLmsCourseQueryParamFieldsMapped              CreateLmsCourseQueryParamFields = "mapped"
 )
 
 func (e CreateLmsCourseQueryParamFields) ToPointer() *CreateLmsCourseQueryParamFields {
@@ -65,6 +66,7 @@ func CreateLmsCourseQueryParamFieldsValues() []CreateLmsCourseQueryParamFields {
 		CreateLmsCourseQueryParamFieldsTimeEstimateMinutes,
 		CreateLmsCourseQueryParamFieldsMetadata,
 		CreateLmsCourseQueryParamFieldsRaw,
+		CreateLmsCourseQueryParamFieldsMapped,
 	}
 }
 func (e *CreateLmsCourseQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *CreateLmsCourseQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateLmsCourseQueryParamFields(v)
 		return nil
 	default:

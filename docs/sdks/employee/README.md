@@ -77,7 +77,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("3964fc8b-b799-448e-950e-1cc8d69f04d5"),
+            ID: unifiedgosdk.Pointer("97b50904-0093-4852-b858-3f58e58070ad"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -93,7 +93,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("908b0756-4172-4efb-8b95-53bea61b2d53"),
+                    ID: unifiedgosdk.Pointer("8bd355fc-5a04-4de3-a4d6-feb462c48500"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -132,7 +132,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-04T16:34:36.142Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-05T05:55:02.256Z"),
         },
         ConnectionID: "<id>",
     })
@@ -140,7 +140,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEmployee != nil {
-        // handle response
+        switch res.HrisEmployee.Mapped.Type {
+            case shared.HrisEmployeeMappedTypeMapOfAny:
+                // res.HrisEmployee.Mapped.MapOfAny is populated
+            case shared.HrisEmployeeMappedTypeStr:
+                // res.HrisEmployee.Mapped.Str is populated
+            case shared.HrisEmployeeMappedTypeNumber:
+                // res.HrisEmployee.Mapped.Number is populated
+            case shared.HrisEmployeeMappedTypeBoolean:
+                // res.HrisEmployee.Mapped.Boolean is populated
+            case shared.HrisEmployeeMappedTypeArrayOfHrisEmployee5:
+                // res.HrisEmployee.Mapped.ArrayOfHrisEmployee5 is populated
+        }
+
     }
 }
 ```
@@ -178,6 +190,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -195,7 +208,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEmployee != nil {
-        // handle response
+        switch res.HrisEmployee.Mapped.Type {
+            case shared.HrisEmployeeMappedTypeMapOfAny:
+                // res.HrisEmployee.Mapped.MapOfAny is populated
+            case shared.HrisEmployeeMappedTypeStr:
+                // res.HrisEmployee.Mapped.Str is populated
+            case shared.HrisEmployeeMappedTypeNumber:
+                // res.HrisEmployee.Mapped.Number is populated
+            case shared.HrisEmployeeMappedTypeBoolean:
+                // res.HrisEmployee.Mapped.Boolean is populated
+            case shared.HrisEmployeeMappedTypeArrayOfHrisEmployee5:
+                // res.HrisEmployee.Mapped.ArrayOfHrisEmployee5 is populated
+        }
+
     }
 }
 ```
@@ -338,7 +363,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("22466b88-5385-4da8-82ca-601011c69929"),
+            ID: unifiedgosdk.Pointer("c0404038-43f7-496d-b70c-cf1cea93e118"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -354,7 +379,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8e2cbeec-5cbe-4b1e-b049-3894e2e3b059"),
+                    ID: unifiedgosdk.Pointer("16465575-4d38-49a2-80c4-49c011fe8f0c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -393,7 +418,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-04T16:34:36.160Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-05T05:55:02.281Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -402,7 +427,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEmployee != nil {
-        // handle response
+        switch res.HrisEmployee.Mapped.Type {
+            case shared.HrisEmployeeMappedTypeMapOfAny:
+                // res.HrisEmployee.Mapped.MapOfAny is populated
+            case shared.HrisEmployeeMappedTypeStr:
+                // res.HrisEmployee.Mapped.Str is populated
+            case shared.HrisEmployeeMappedTypeNumber:
+                // res.HrisEmployee.Mapped.Number is populated
+            case shared.HrisEmployeeMappedTypeBoolean:
+                // res.HrisEmployee.Mapped.Boolean is populated
+            case shared.HrisEmployeeMappedTypeArrayOfHrisEmployee5:
+                // res.HrisEmployee.Mapped.ArrayOfHrisEmployee5 is populated
+        }
+
     }
 }
 ```
@@ -546,7 +583,7 @@ func main() {
             Gender: shared.HrisEmployeeGenderTrans.ToPointer(),
             HasMfa: unifiedgosdk.Pointer(false),
             HiredAt: types.MustNewTimeFromString("2019-09-16T15:08:53.262Z"),
-            ID: unifiedgosdk.Pointer("22466b88-5385-4da8-82ca-601011c69929"),
+            ID: unifiedgosdk.Pointer("c0404038-43f7-496d-b70c-cf1cea93e118"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/male/512/52.jpg"),
             IsI9Verified: unifiedgosdk.Pointer(false),
             JobLevel: unifiedgosdk.Pointer("Intermediate"),
@@ -562,7 +599,7 @@ func main() {
                         },
                     )),
                     Format: shared.HrisMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("8e2cbeec-5cbe-4b1e-b049-3894e2e3b059"),
+                    ID: unifiedgosdk.Pointer("16465575-4d38-49a2-80c4-49c011fe8f0c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateHrisMetadataValueStr(
@@ -601,7 +638,7 @@ func main() {
             TimeoffDaysUsed: unifiedgosdk.Pointer[float64](11.0),
             Timezone: unifiedgosdk.Pointer("America/Nome"),
             Title: unifiedgosdk.Pointer("Corporate Functionality Executive"),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-04T16:34:36.160Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-05T05:55:02.281Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -610,7 +647,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisEmployee != nil {
-        // handle response
+        switch res.HrisEmployee.Mapped.Type {
+            case shared.HrisEmployeeMappedTypeMapOfAny:
+                // res.HrisEmployee.Mapped.MapOfAny is populated
+            case shared.HrisEmployeeMappedTypeStr:
+                // res.HrisEmployee.Mapped.Str is populated
+            case shared.HrisEmployeeMappedTypeNumber:
+                // res.HrisEmployee.Mapped.Number is populated
+            case shared.HrisEmployeeMappedTypeBoolean:
+                // res.HrisEmployee.Mapped.Boolean is populated
+            case shared.HrisEmployeeMappedTypeArrayOfHrisEmployee5:
+                // res.HrisEmployee.Mapped.ArrayOfHrisEmployee5 is populated
+        }
+
     }
 }
 ```

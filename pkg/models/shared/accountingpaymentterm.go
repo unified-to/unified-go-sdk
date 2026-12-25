@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -38,6 +40,274 @@ func (e *Category) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AccountingPaymentterm1 struct {
+}
+
+func (a AccountingPaymentterm1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingPaymentterm1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingpaymentterm1
+// #endregion class-body-accountingpaymentterm1
+
+type AccountingPaymentterm5Type string
+
+const (
+	AccountingPaymentterm5TypeAccountingPaymentterm1 AccountingPaymentterm5Type = "AccountingPaymentterm_1"
+	AccountingPaymentterm5TypeStr                    AccountingPaymentterm5Type = "str"
+	AccountingPaymentterm5TypeNumber                 AccountingPaymentterm5Type = "number"
+	AccountingPaymentterm5TypeBoolean                AccountingPaymentterm5Type = "boolean"
+)
+
+type AccountingPaymentterm5 struct {
+	AccountingPaymentterm1 *AccountingPaymentterm1 `queryParam:"inline" union:"member"`
+	Str                    *string                 `queryParam:"inline" union:"member"`
+	Number                 *float64                `queryParam:"inline" union:"member"`
+	Boolean                *bool                   `queryParam:"inline" union:"member"`
+
+	Type AccountingPaymentterm5Type
+}
+
+func CreateAccountingPaymentterm5AccountingPaymentterm1(accountingPaymentterm1 AccountingPaymentterm1) AccountingPaymentterm5 {
+	typ := AccountingPaymentterm5TypeAccountingPaymentterm1
+
+	return AccountingPaymentterm5{
+		AccountingPaymentterm1: &accountingPaymentterm1,
+		Type:                   typ,
+	}
+}
+
+func CreateAccountingPaymentterm5Str(str string) AccountingPaymentterm5 {
+	typ := AccountingPaymentterm5TypeStr
+
+	return AccountingPaymentterm5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingPaymentterm5Number(number float64) AccountingPaymentterm5 {
+	typ := AccountingPaymentterm5TypeNumber
+
+	return AccountingPaymentterm5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingPaymentterm5Boolean(boolean bool) AccountingPaymentterm5 {
+	typ := AccountingPaymentterm5TypeBoolean
+
+	return AccountingPaymentterm5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingPaymentterm5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingPaymentterm5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingPaymentterm1 AccountingPaymentterm1 = AccountingPaymentterm1{}
+	if err := utils.UnmarshalJSON(data, &accountingPaymentterm1, "", true, nil); err == nil {
+		u.AccountingPaymentterm1 = &accountingPaymentterm1
+		u.Type = AccountingPaymentterm5TypeAccountingPaymentterm1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingPaymentterm5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingPaymentterm5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingPaymentterm5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingPaymentterm5", string(data))
+}
+
+func (u AccountingPaymentterm5) MarshalJSON() ([]byte, error) {
+	if u.AccountingPaymentterm1 != nil {
+		return utils.MarshalJSON(u.AccountingPaymentterm1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingPaymentterm5: all fields are null")
+}
+
+type AccountingPaymenttermMappedType string
+
+const (
+	AccountingPaymenttermMappedTypeMapOfAny                      AccountingPaymenttermMappedType = "mapOfAny"
+	AccountingPaymenttermMappedTypeStr                           AccountingPaymenttermMappedType = "str"
+	AccountingPaymenttermMappedTypeNumber                        AccountingPaymenttermMappedType = "number"
+	AccountingPaymenttermMappedTypeBoolean                       AccountingPaymenttermMappedType = "boolean"
+	AccountingPaymenttermMappedTypeArrayOfAccountingPaymentterm5 AccountingPaymenttermMappedType = "arrayOfAccountingPaymentterm5"
+)
+
+// AccountingPaymenttermMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingPaymenttermMapped struct {
+	MapOfAny                      map[string]any           `queryParam:"inline" union:"member"`
+	Str                           *string                  `queryParam:"inline" union:"member"`
+	Number                        *float64                 `queryParam:"inline" union:"member"`
+	Boolean                       *bool                    `queryParam:"inline" union:"member"`
+	ArrayOfAccountingPaymentterm5 []AccountingPaymentterm5 `queryParam:"inline" union:"member"`
+
+	Type AccountingPaymenttermMappedType
+}
+
+func CreateAccountingPaymenttermMappedMapOfAny(mapOfAny map[string]any) AccountingPaymenttermMapped {
+	typ := AccountingPaymenttermMappedTypeMapOfAny
+
+	return AccountingPaymenttermMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingPaymenttermMappedStr(str string) AccountingPaymenttermMapped {
+	typ := AccountingPaymenttermMappedTypeStr
+
+	return AccountingPaymenttermMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingPaymenttermMappedNumber(number float64) AccountingPaymenttermMapped {
+	typ := AccountingPaymenttermMappedTypeNumber
+
+	return AccountingPaymenttermMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingPaymenttermMappedBoolean(boolean bool) AccountingPaymenttermMapped {
+	typ := AccountingPaymenttermMappedTypeBoolean
+
+	return AccountingPaymenttermMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingPaymenttermMappedArrayOfAccountingPaymentterm5(arrayOfAccountingPaymentterm5 []AccountingPaymentterm5) AccountingPaymenttermMapped {
+	typ := AccountingPaymenttermMappedTypeArrayOfAccountingPaymentterm5
+
+	return AccountingPaymenttermMapped{
+		ArrayOfAccountingPaymentterm5: arrayOfAccountingPaymentterm5,
+		Type:                          typ,
+	}
+}
+
+func (u *AccountingPaymenttermMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingPaymenttermMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingPaymenttermMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingPaymenttermMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingPaymenttermMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingPaymenttermMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingPaymentterm5 []AccountingPaymentterm5 = []AccountingPaymentterm5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingPaymentterm5, "", true, nil); err == nil {
+		u.ArrayOfAccountingPaymentterm5 = arrayOfAccountingPaymentterm5
+		u.Type = AccountingPaymenttermMappedTypeArrayOfAccountingPaymentterm5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingPaymenttermMapped", string(data))
+}
+
+func (u AccountingPaymenttermMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingPaymentterm5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingPaymentterm5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingPaymenttermMapped: all fields are null")
 }
 
 type AccountingPaymenttermType string
@@ -105,10 +375,12 @@ type AccountingPaymentterm struct {
 	// (standard) days until payment is due
 	DueDays *float64 `json:"due_days,omitempty"`
 	// (date-driven) if invoiced within N days of month-end, due next month
-	DueNextMonthDays *float64             `json:"due_next_month_days,omitempty"`
-	ID               *string              `json:"id,omitempty"`
-	IsActive         *bool                `json:"is_active,omitempty"`
-	Metadata         []AccountingMetadata `json:"metadata,omitempty"`
+	DueNextMonthDays *float64 `json:"due_next_month_days,omitempty"`
+	ID               *string  `json:"id,omitempty"`
+	IsActive         *bool    `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingPaymenttermMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata         `json:"metadata,omitempty"`
 	// term label, e.g. "Net 30"
 	Name           *string                    `json:"name,omitempty"`
 	OrganizationID *string                    `json:"organization_id,omitempty"`
@@ -204,6 +476,13 @@ func (a *AccountingPaymentterm) GetIsActive() *bool {
 		return nil
 	}
 	return a.IsActive
+}
+
+func (a *AccountingPaymentterm) GetMapped() *AccountingPaymenttermMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingPaymentterm) GetMetadata() []AccountingMetadata {

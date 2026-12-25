@@ -25,6 +25,7 @@ const (
 	GetMartechMemberQueryParamFieldsStatus           GetMartechMemberQueryParamFields = "status"
 	GetMartechMemberQueryParamFieldsMetadata         GetMartechMemberQueryParamFields = "metadata"
 	GetMartechMemberQueryParamFieldsRaw              GetMartechMemberQueryParamFields = "raw"
+	GetMartechMemberQueryParamFieldsMapped           GetMartechMemberQueryParamFields = "mapped"
 	GetMartechMemberQueryParamFieldsUnifiedPersonIds GetMartechMemberQueryParamFields = "__unified_person_ids"
 )
 
@@ -48,6 +49,7 @@ func GetMartechMemberQueryParamFieldsValues() []GetMartechMemberQueryParamFields
 		GetMartechMemberQueryParamFieldsStatus,
 		GetMartechMemberQueryParamFieldsMetadata,
 		GetMartechMemberQueryParamFieldsRaw,
+		GetMartechMemberQueryParamFieldsMapped,
 		GetMartechMemberQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -82,6 +84,8 @@ func (e *GetMartechMemberQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = GetMartechMemberQueryParamFields(v)

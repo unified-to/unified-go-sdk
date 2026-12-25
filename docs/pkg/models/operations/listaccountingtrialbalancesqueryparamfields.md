@@ -27,3 +27,4 @@ value := operations.ListAccountingTrialbalancesQueryParamFieldsID
 | `ListAccountingTrialbalancesQueryParamFieldsSubItems`          | sub_items                                                      |
 | `ListAccountingTrialbalancesQueryParamFieldsMetadata`          | metadata                                                       |
 | `ListAccountingTrialbalancesQueryParamFieldsRaw`               | raw                                                            |
+| `ListAccountingTrialbalancesQueryParamFieldsMapped`            | mapped                                                         |

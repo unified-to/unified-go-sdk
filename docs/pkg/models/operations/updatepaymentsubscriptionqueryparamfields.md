@@ -37,3 +37,4 @@ value := operations.UpdatePaymentSubscriptionQueryParamFieldsID
 | `UpdatePaymentSubscriptionQueryParamFieldsLineitems`            | lineitems                                                       |
 | `UpdatePaymentSubscriptionQueryParamFieldsMetadata`             | metadata                                                        |
 | `UpdatePaymentSubscriptionQueryParamFieldsRaw`                  | raw                                                             |
+| `UpdatePaymentSubscriptionQueryParamFieldsMapped`               | mapped                                                          |

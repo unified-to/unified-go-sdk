@@ -48,13 +48,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("1569f520-7326-4f80-bcf8-3aa52bc2a33a"),
+            ID: unifiedgosdk.Pointer("222c4541-77bc-4368-ad25-10060b875176"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T05:37:20.370Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-14T23:50:13.612Z"),
         },
         ConnectionID: "<id>",
     })
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBenefit != nil {
-        // handle response
+        switch res.HrisBenefit.Mapped.Type {
+            case shared.HrisBenefitMappedTypeMapOfAny:
+                // res.HrisBenefit.Mapped.MapOfAny is populated
+            case shared.HrisBenefitMappedTypeStr:
+                // res.HrisBenefit.Mapped.Str is populated
+            case shared.HrisBenefitMappedTypeNumber:
+                // res.HrisBenefit.Mapped.Number is populated
+            case shared.HrisBenefitMappedTypeBoolean:
+                // res.HrisBenefit.Mapped.Boolean is populated
+            case shared.HrisBenefitMappedTypeArrayOfHrisBenefit5:
+                // res.HrisBenefit.Mapped.ArrayOfHrisBenefit5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBenefit != nil {
-        // handle response
+        switch res.HrisBenefit.Mapped.Type {
+            case shared.HrisBenefitMappedTypeMapOfAny:
+                // res.HrisBenefit.Mapped.MapOfAny is populated
+            case shared.HrisBenefitMappedTypeStr:
+                // res.HrisBenefit.Mapped.Str is populated
+            case shared.HrisBenefitMappedTypeNumber:
+                // res.HrisBenefit.Mapped.Number is populated
+            case shared.HrisBenefitMappedTypeBoolean:
+                // res.HrisBenefit.Mapped.Boolean is populated
+            case shared.HrisBenefitMappedTypeArrayOfHrisBenefit5:
+                // res.HrisBenefit.Mapped.ArrayOfHrisBenefit5 is populated
+        }
+
     }
 }
 ```
@@ -231,13 +256,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("15b42e99-a0bf-47c1-bf5c-a1236240ff3b"),
+            ID: unifiedgosdk.Pointer("c4494889-d2a0-4746-84f4-c1093c437909"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T05:37:20.374Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-14T23:50:13.618Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -246,7 +271,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBenefit != nil {
-        // handle response
+        switch res.HrisBenefit.Mapped.Type {
+            case shared.HrisBenefitMappedTypeMapOfAny:
+                // res.HrisBenefit.Mapped.MapOfAny is populated
+            case shared.HrisBenefitMappedTypeStr:
+                // res.HrisBenefit.Mapped.Str is populated
+            case shared.HrisBenefitMappedTypeNumber:
+                // res.HrisBenefit.Mapped.Number is populated
+            case shared.HrisBenefitMappedTypeBoolean:
+                // res.HrisBenefit.Mapped.Boolean is populated
+            case shared.HrisBenefitMappedTypeArrayOfHrisBenefit5:
+                // res.HrisBenefit.Mapped.ArrayOfHrisBenefit5 is populated
+        }
+
     }
 }
 ```
@@ -361,13 +398,13 @@ func main() {
             EmployerContributionMaxAmount: unifiedgosdk.Pointer[float64](179093.0),
             EmployerContributionType: shared.EmployerContributionTypePercentage.ToPointer(),
             Frequency: shared.HrisBenefitFrequencyMonth.ToPointer(),
-            ID: unifiedgosdk.Pointer("15b42e99-a0bf-47c1-bf5c-a1236240ff3b"),
+            ID: unifiedgosdk.Pointer("c4494889-d2a0-4746-84f4-c1093c437909"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Unbranded Wooden Keyboard"),
             Tax: shared.TaxPreTax.ToPointer(),
             Type: shared.HrisBenefitTypeEmployerTaxContribution.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-14T05:37:20.374Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-14T23:50:13.618Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -376,7 +413,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisBenefit != nil {
-        // handle response
+        switch res.HrisBenefit.Mapped.Type {
+            case shared.HrisBenefitMappedTypeMapOfAny:
+                // res.HrisBenefit.Mapped.MapOfAny is populated
+            case shared.HrisBenefitMappedTypeStr:
+                // res.HrisBenefit.Mapped.Str is populated
+            case shared.HrisBenefitMappedTypeNumber:
+                // res.HrisBenefit.Mapped.Number is populated
+            case shared.HrisBenefitMappedTypeBoolean:
+                // res.HrisBenefit.Mapped.Boolean is populated
+            case shared.HrisBenefitMappedTypeArrayOfHrisBenefit5:
+                // res.HrisBenefit.Mapped.ArrayOfHrisBenefit5 is populated
+        }
+
     }
 }
 ```

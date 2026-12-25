@@ -36,6 +36,7 @@ const (
 	CreateHrisAttendanceQueryParamFieldsApprovedAt         CreateHrisAttendanceQueryParamFields = "approved_at"
 	CreateHrisAttendanceQueryParamFieldsMetadata           CreateHrisAttendanceQueryParamFields = "metadata"
 	CreateHrisAttendanceQueryParamFieldsRaw                CreateHrisAttendanceQueryParamFields = "raw"
+	CreateHrisAttendanceQueryParamFieldsMapped             CreateHrisAttendanceQueryParamFields = "mapped"
 )
 
 func (e CreateHrisAttendanceQueryParamFields) ToPointer() *CreateHrisAttendanceQueryParamFields {
@@ -69,6 +70,7 @@ func CreateHrisAttendanceQueryParamFieldsValues() []CreateHrisAttendanceQueryPar
 		CreateHrisAttendanceQueryParamFieldsApprovedAt,
 		CreateHrisAttendanceQueryParamFieldsMetadata,
 		CreateHrisAttendanceQueryParamFieldsRaw,
+		CreateHrisAttendanceQueryParamFieldsMapped,
 	}
 }
 func (e *CreateHrisAttendanceQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -124,6 +126,8 @@ func (e *CreateHrisAttendanceQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateHrisAttendanceQueryParamFields(v)
 		return nil
 	default:

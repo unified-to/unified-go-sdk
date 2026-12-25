@@ -3,20 +3,292 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingTrialbalance1 struct {
+}
+
+func (a AccountingTrialbalance1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingTrialbalance1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingtrialbalance1
+// #endregion class-body-accountingtrialbalance1
+
+type AccountingTrialbalance5Type string
+
+const (
+	AccountingTrialbalance5TypeAccountingTrialbalance1 AccountingTrialbalance5Type = "AccountingTrialbalance_1"
+	AccountingTrialbalance5TypeStr                     AccountingTrialbalance5Type = "str"
+	AccountingTrialbalance5TypeNumber                  AccountingTrialbalance5Type = "number"
+	AccountingTrialbalance5TypeBoolean                 AccountingTrialbalance5Type = "boolean"
+)
+
+type AccountingTrialbalance5 struct {
+	AccountingTrialbalance1 *AccountingTrialbalance1 `queryParam:"inline" union:"member"`
+	Str                     *string                  `queryParam:"inline" union:"member"`
+	Number                  *float64                 `queryParam:"inline" union:"member"`
+	Boolean                 *bool                    `queryParam:"inline" union:"member"`
+
+	Type AccountingTrialbalance5Type
+}
+
+func CreateAccountingTrialbalance5AccountingTrialbalance1(accountingTrialbalance1 AccountingTrialbalance1) AccountingTrialbalance5 {
+	typ := AccountingTrialbalance5TypeAccountingTrialbalance1
+
+	return AccountingTrialbalance5{
+		AccountingTrialbalance1: &accountingTrialbalance1,
+		Type:                    typ,
+	}
+}
+
+func CreateAccountingTrialbalance5Str(str string) AccountingTrialbalance5 {
+	typ := AccountingTrialbalance5TypeStr
+
+	return AccountingTrialbalance5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingTrialbalance5Number(number float64) AccountingTrialbalance5 {
+	typ := AccountingTrialbalance5TypeNumber
+
+	return AccountingTrialbalance5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingTrialbalance5Boolean(boolean bool) AccountingTrialbalance5 {
+	typ := AccountingTrialbalance5TypeBoolean
+
+	return AccountingTrialbalance5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingTrialbalance5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingTrialbalance5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingTrialbalance1 AccountingTrialbalance1 = AccountingTrialbalance1{}
+	if err := utils.UnmarshalJSON(data, &accountingTrialbalance1, "", true, nil); err == nil {
+		u.AccountingTrialbalance1 = &accountingTrialbalance1
+		u.Type = AccountingTrialbalance5TypeAccountingTrialbalance1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingTrialbalance5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingTrialbalance5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingTrialbalance5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingTrialbalance5", string(data))
+}
+
+func (u AccountingTrialbalance5) MarshalJSON() ([]byte, error) {
+	if u.AccountingTrialbalance1 != nil {
+		return utils.MarshalJSON(u.AccountingTrialbalance1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingTrialbalance5: all fields are null")
+}
+
+type AccountingTrialbalanceMappedType string
+
+const (
+	AccountingTrialbalanceMappedTypeMapOfAny                       AccountingTrialbalanceMappedType = "mapOfAny"
+	AccountingTrialbalanceMappedTypeStr                            AccountingTrialbalanceMappedType = "str"
+	AccountingTrialbalanceMappedTypeNumber                         AccountingTrialbalanceMappedType = "number"
+	AccountingTrialbalanceMappedTypeBoolean                        AccountingTrialbalanceMappedType = "boolean"
+	AccountingTrialbalanceMappedTypeArrayOfAccountingTrialbalance5 AccountingTrialbalanceMappedType = "arrayOfAccountingTrialbalance5"
+)
+
+// AccountingTrialbalanceMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingTrialbalanceMapped struct {
+	MapOfAny                       map[string]any            `queryParam:"inline" union:"member"`
+	Str                            *string                   `queryParam:"inline" union:"member"`
+	Number                         *float64                  `queryParam:"inline" union:"member"`
+	Boolean                        *bool                     `queryParam:"inline" union:"member"`
+	ArrayOfAccountingTrialbalance5 []AccountingTrialbalance5 `queryParam:"inline" union:"member"`
+
+	Type AccountingTrialbalanceMappedType
+}
+
+func CreateAccountingTrialbalanceMappedMapOfAny(mapOfAny map[string]any) AccountingTrialbalanceMapped {
+	typ := AccountingTrialbalanceMappedTypeMapOfAny
+
+	return AccountingTrialbalanceMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingTrialbalanceMappedStr(str string) AccountingTrialbalanceMapped {
+	typ := AccountingTrialbalanceMappedTypeStr
+
+	return AccountingTrialbalanceMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingTrialbalanceMappedNumber(number float64) AccountingTrialbalanceMapped {
+	typ := AccountingTrialbalanceMappedTypeNumber
+
+	return AccountingTrialbalanceMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingTrialbalanceMappedBoolean(boolean bool) AccountingTrialbalanceMapped {
+	typ := AccountingTrialbalanceMappedTypeBoolean
+
+	return AccountingTrialbalanceMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingTrialbalanceMappedArrayOfAccountingTrialbalance5(arrayOfAccountingTrialbalance5 []AccountingTrialbalance5) AccountingTrialbalanceMapped {
+	typ := AccountingTrialbalanceMappedTypeArrayOfAccountingTrialbalance5
+
+	return AccountingTrialbalanceMapped{
+		ArrayOfAccountingTrialbalance5: arrayOfAccountingTrialbalance5,
+		Type:                           typ,
+	}
+}
+
+func (u *AccountingTrialbalanceMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingTrialbalanceMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingTrialbalanceMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingTrialbalanceMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingTrialbalanceMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingTrialbalanceMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingTrialbalance5 []AccountingTrialbalance5 = []AccountingTrialbalance5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingTrialbalance5, "", true, nil); err == nil {
+		u.ArrayOfAccountingTrialbalance5 = arrayOfAccountingTrialbalance5
+		u.Type = AccountingTrialbalanceMappedTypeArrayOfAccountingTrialbalance5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingTrialbalanceMapped", string(data))
+}
+
+func (u AccountingTrialbalanceMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingTrialbalance5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingTrialbalance5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingTrialbalanceMapped: all fields are null")
+}
 
 type AccountingTrialbalance struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	Currency  *string    `json:"currency,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	EndAt    *time.Time           `json:"end_at,omitempty"`
-	ID       *string              `json:"id,omitempty"`
-	Metadata []AccountingMetadata `json:"metadata,omitempty"`
-	Name     *string              `json:"name,omitempty"`
-	Raw      map[string]any       `json:"raw,omitempty"`
+	EndAt *time.Time `json:"end_at,omitempty"`
+	ID    *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingTrialbalanceMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata          `json:"metadata,omitempty"`
+	Name     *string                       `json:"name,omitempty"`
+	Raw      map[string]any                `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	StartAt           *time.Time                      `json:"start_at,omitempty"`
 	SubItems          []AccountingTrialbalanceSubItem `json:"sub_items,omitempty"`
@@ -63,6 +335,13 @@ func (a *AccountingTrialbalance) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AccountingTrialbalance) GetMapped() *AccountingTrialbalanceMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingTrialbalance) GetMetadata() []AccountingMetadata {

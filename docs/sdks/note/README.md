@@ -41,10 +41,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("a9f30638-69c0-4f23-b725-940ebf3d205c"),
+            ID: unifiedgosdk.Pointer("fde60348-e904-4d8f-b74f-7de070128a14"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.607Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T18:14:43.499Z"),
         },
         ConnectionID: "<id>",
     })
@@ -52,7 +52,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```
@@ -90,6 +102,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -107,7 +120,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```
@@ -214,10 +239,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("a20bb231-014f-4d53-bae9-1ab2028932cd"),
+            ID: unifiedgosdk.Pointer("6ccba704-3403-4e2a-9233-4e31ac3df999"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.610Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T18:14:43.502Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -226,7 +251,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```
@@ -334,10 +371,10 @@ func main() {
         TicketingNote: shared.TicketingNote{
             CreatedAt: types.MustNewTimeFromString("2019-07-23T15:05:03.241Z"),
             Description: unifiedgosdk.Pointer("Vitiosus recusandae tristis."),
-            ID: unifiedgosdk.Pointer("a20bb231-014f-4d53-bae9-1ab2028932cd"),
+            ID: unifiedgosdk.Pointer("6ccba704-3403-4e2a-9233-4e31ac3df999"),
             IsPrivate: unifiedgosdk.Pointer(true),
             Metadata: []shared.TicketingMetadata{},
-            UpdatedAt: types.MustNewTimeFromString("2024-11-14T01:46:39.610Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-11-14T18:14:43.502Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -346,7 +383,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TicketingNote != nil {
-        // handle response
+        switch res.TicketingNote.Mapped.Type {
+            case shared.TicketingNoteMappedTypeMapOfAny:
+                // res.TicketingNote.Mapped.MapOfAny is populated
+            case shared.TicketingNoteMappedTypeStr:
+                // res.TicketingNote.Mapped.Str is populated
+            case shared.TicketingNoteMappedTypeNumber:
+                // res.TicketingNote.Mapped.Number is populated
+            case shared.TicketingNoteMappedTypeBoolean:
+                // res.TicketingNote.Mapped.Boolean is populated
+            case shared.TicketingNoteMappedTypeArrayOfTicketingNote5:
+                // res.TicketingNote.Mapped.ArrayOfTicketingNote5 is populated
+        }
+
     }
 }
 ```

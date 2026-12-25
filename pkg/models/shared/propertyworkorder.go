@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyWorkorder1 struct {
+}
+
+func (p PropertyWorkorder1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyWorkorder1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyworkorder1
+// #endregion class-body-propertyworkorder1
+
+type PropertyWorkorder5Type string
+
+const (
+	PropertyWorkorder5TypePropertyWorkorder1 PropertyWorkorder5Type = "PropertyWorkorder_1"
+	PropertyWorkorder5TypeStr                PropertyWorkorder5Type = "str"
+	PropertyWorkorder5TypeNumber             PropertyWorkorder5Type = "number"
+	PropertyWorkorder5TypeBoolean            PropertyWorkorder5Type = "boolean"
+)
+
+type PropertyWorkorder5 struct {
+	PropertyWorkorder1 *PropertyWorkorder1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type PropertyWorkorder5Type
+}
+
+func CreatePropertyWorkorder5PropertyWorkorder1(propertyWorkorder1 PropertyWorkorder1) PropertyWorkorder5 {
+	typ := PropertyWorkorder5TypePropertyWorkorder1
+
+	return PropertyWorkorder5{
+		PropertyWorkorder1: &propertyWorkorder1,
+		Type:               typ,
+	}
+}
+
+func CreatePropertyWorkorder5Str(str string) PropertyWorkorder5 {
+	typ := PropertyWorkorder5TypeStr
+
+	return PropertyWorkorder5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyWorkorder5Number(number float64) PropertyWorkorder5 {
+	typ := PropertyWorkorder5TypeNumber
+
+	return PropertyWorkorder5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyWorkorder5Boolean(boolean bool) PropertyWorkorder5 {
+	typ := PropertyWorkorder5TypeBoolean
+
+	return PropertyWorkorder5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyWorkorder5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyWorkorder5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyWorkorder1 PropertyWorkorder1 = PropertyWorkorder1{}
+	if err := utils.UnmarshalJSON(data, &propertyWorkorder1, "", true, nil); err == nil {
+		u.PropertyWorkorder1 = &propertyWorkorder1
+		u.Type = PropertyWorkorder5TypePropertyWorkorder1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyWorkorder5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyWorkorder5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyWorkorder5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyWorkorder5", string(data))
+}
+
+func (u PropertyWorkorder5) MarshalJSON() ([]byte, error) {
+	if u.PropertyWorkorder1 != nil {
+		return utils.MarshalJSON(u.PropertyWorkorder1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyWorkorder5: all fields are null")
+}
+
+type PropertyWorkorderMappedType string
+
+const (
+	PropertyWorkorderMappedTypeMapOfAny                  PropertyWorkorderMappedType = "mapOfAny"
+	PropertyWorkorderMappedTypeStr                       PropertyWorkorderMappedType = "str"
+	PropertyWorkorderMappedTypeNumber                    PropertyWorkorderMappedType = "number"
+	PropertyWorkorderMappedTypeBoolean                   PropertyWorkorderMappedType = "boolean"
+	PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5 PropertyWorkorderMappedType = "arrayOfPropertyWorkorder5"
+)
+
+// PropertyWorkorderMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyWorkorderMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfPropertyWorkorder5 []PropertyWorkorder5 `queryParam:"inline" union:"member"`
+
+	Type PropertyWorkorderMappedType
+}
+
+func CreatePropertyWorkorderMappedMapOfAny(mapOfAny map[string]any) PropertyWorkorderMapped {
+	typ := PropertyWorkorderMappedTypeMapOfAny
+
+	return PropertyWorkorderMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyWorkorderMappedStr(str string) PropertyWorkorderMapped {
+	typ := PropertyWorkorderMappedTypeStr
+
+	return PropertyWorkorderMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyWorkorderMappedNumber(number float64) PropertyWorkorderMapped {
+	typ := PropertyWorkorderMappedTypeNumber
+
+	return PropertyWorkorderMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyWorkorderMappedBoolean(boolean bool) PropertyWorkorderMapped {
+	typ := PropertyWorkorderMappedTypeBoolean
+
+	return PropertyWorkorderMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyWorkorderMappedArrayOfPropertyWorkorder5(arrayOfPropertyWorkorder5 []PropertyWorkorder5) PropertyWorkorderMapped {
+	typ := PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5
+
+	return PropertyWorkorderMapped{
+		ArrayOfPropertyWorkorder5: arrayOfPropertyWorkorder5,
+		Type:                      typ,
+	}
+}
+
+func (u *PropertyWorkorderMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyWorkorderMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyWorkorderMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyWorkorderMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyWorkorderMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyWorkorderMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyWorkorder5 []PropertyWorkorder5 = []PropertyWorkorder5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyWorkorder5, "", true, nil); err == nil {
+		u.ArrayOfPropertyWorkorder5 = arrayOfPropertyWorkorder5
+		u.Type = PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyWorkorderMapped", string(data))
+}
+
+func (u PropertyWorkorderMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyWorkorder5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyWorkorder5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyWorkorderMapped: all fields are null")
+}
 
 // Priority - the work order priority
 type Priority string
@@ -102,6 +372,8 @@ type PropertyWorkorder struct {
 	ID *string `json:"id,omitempty"`
 	// whether staff may enter the unit without the resident
 	IsEntryPermitted *bool `json:"is_entry_permitted,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyWorkorderMapped `json:"mapped,omitempty"`
 	// custom field values
 	Metadata []PropertyMetadata `json:"metadata,omitempty"`
 	// short summary of the work order
@@ -205,6 +477,13 @@ func (p *PropertyWorkorder) GetIsEntryPermitted() *bool {
 		return nil
 	}
 	return p.IsEntryPermitted
+}
+
+func (p *PropertyWorkorder) GetMapped() *PropertyWorkorderMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyWorkorder) GetMetadata() []PropertyMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ComputeSnapshot1 struct {
+}
+
+func (c ComputeSnapshot1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeSnapshot1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computesnapshot1
+// #endregion class-body-computesnapshot1
+
+type ComputeSnapshot5Type string
+
+const (
+	ComputeSnapshot5TypeComputeSnapshot1 ComputeSnapshot5Type = "ComputeSnapshot_1"
+	ComputeSnapshot5TypeStr              ComputeSnapshot5Type = "str"
+	ComputeSnapshot5TypeNumber           ComputeSnapshot5Type = "number"
+	ComputeSnapshot5TypeBoolean          ComputeSnapshot5Type = "boolean"
+)
+
+type ComputeSnapshot5 struct {
+	ComputeSnapshot1 *ComputeSnapshot1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type ComputeSnapshot5Type
+}
+
+func CreateComputeSnapshot5ComputeSnapshot1(computeSnapshot1 ComputeSnapshot1) ComputeSnapshot5 {
+	typ := ComputeSnapshot5TypeComputeSnapshot1
+
+	return ComputeSnapshot5{
+		ComputeSnapshot1: &computeSnapshot1,
+		Type:             typ,
+	}
+}
+
+func CreateComputeSnapshot5Str(str string) ComputeSnapshot5 {
+	typ := ComputeSnapshot5TypeStr
+
+	return ComputeSnapshot5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeSnapshot5Number(number float64) ComputeSnapshot5 {
+	typ := ComputeSnapshot5TypeNumber
+
+	return ComputeSnapshot5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeSnapshot5Boolean(boolean bool) ComputeSnapshot5 {
+	typ := ComputeSnapshot5TypeBoolean
+
+	return ComputeSnapshot5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeSnapshot5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeSnapshot5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeSnapshot1 ComputeSnapshot1 = ComputeSnapshot1{}
+	if err := utils.UnmarshalJSON(data, &computeSnapshot1, "", true, nil); err == nil {
+		u.ComputeSnapshot1 = &computeSnapshot1
+		u.Type = ComputeSnapshot5TypeComputeSnapshot1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeSnapshot5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeSnapshot5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeSnapshot5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeSnapshot5", string(data))
+}
+
+func (u ComputeSnapshot5) MarshalJSON() ([]byte, error) {
+	if u.ComputeSnapshot1 != nil {
+		return utils.MarshalJSON(u.ComputeSnapshot1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeSnapshot5: all fields are null")
+}
+
+type ComputeSnapshotMappedType string
+
+const (
+	ComputeSnapshotMappedTypeMapOfAny                ComputeSnapshotMappedType = "mapOfAny"
+	ComputeSnapshotMappedTypeStr                     ComputeSnapshotMappedType = "str"
+	ComputeSnapshotMappedTypeNumber                  ComputeSnapshotMappedType = "number"
+	ComputeSnapshotMappedTypeBoolean                 ComputeSnapshotMappedType = "boolean"
+	ComputeSnapshotMappedTypeArrayOfComputeSnapshot5 ComputeSnapshotMappedType = "arrayOfComputeSnapshot5"
+)
+
+// ComputeSnapshotMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeSnapshotMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfComputeSnapshot5 []ComputeSnapshot5 `queryParam:"inline" union:"member"`
+
+	Type ComputeSnapshotMappedType
+}
+
+func CreateComputeSnapshotMappedMapOfAny(mapOfAny map[string]any) ComputeSnapshotMapped {
+	typ := ComputeSnapshotMappedTypeMapOfAny
+
+	return ComputeSnapshotMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeSnapshotMappedStr(str string) ComputeSnapshotMapped {
+	typ := ComputeSnapshotMappedTypeStr
+
+	return ComputeSnapshotMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeSnapshotMappedNumber(number float64) ComputeSnapshotMapped {
+	typ := ComputeSnapshotMappedTypeNumber
+
+	return ComputeSnapshotMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeSnapshotMappedBoolean(boolean bool) ComputeSnapshotMapped {
+	typ := ComputeSnapshotMappedTypeBoolean
+
+	return ComputeSnapshotMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeSnapshotMappedArrayOfComputeSnapshot5(arrayOfComputeSnapshot5 []ComputeSnapshot5) ComputeSnapshotMapped {
+	typ := ComputeSnapshotMappedTypeArrayOfComputeSnapshot5
+
+	return ComputeSnapshotMapped{
+		ArrayOfComputeSnapshot5: arrayOfComputeSnapshot5,
+		Type:                    typ,
+	}
+}
+
+func (u *ComputeSnapshotMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeSnapshotMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeSnapshotMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeSnapshotMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeSnapshotMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeSnapshotMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeSnapshot5 []ComputeSnapshot5 = []ComputeSnapshot5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeSnapshot5, "", true, nil); err == nil {
+		u.ArrayOfComputeSnapshot5 = arrayOfComputeSnapshot5
+		u.Type = ComputeSnapshotMappedTypeArrayOfComputeSnapshot5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeSnapshotMapped", string(data))
+}
+
+func (u ComputeSnapshotMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeSnapshot5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeSnapshot5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeSnapshotMapped: all fields are null")
+}
 
 // ComputeSnapshotStatus - Normalized snapshot status
 type ComputeSnapshotStatus string
@@ -86,6 +356,8 @@ type ComputeSnapshot struct {
 	ID *string `json:"id,omitempty"`
 	// The instance the snapshot was taken from
 	InstanceID *string `json:"instance_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *ComputeSnapshotMapped `json:"mapped,omitempty"`
 	// Vendor labels, tags and metadata
 	Metadata []ComputeMetadata `json:"metadata,omitempty"`
 	// Display name of the snapshot
@@ -141,6 +413,13 @@ func (c *ComputeSnapshot) GetInstanceID() *string {
 		return nil
 	}
 	return c.InstanceID
+}
+
+func (c *ComputeSnapshot) GetMapped() *ComputeSnapshotMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeSnapshot) GetMetadata() []ComputeMetadata {

@@ -58,7 +58,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -114,7 +126,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialPost != nil {
-        // handle response
+        switch res.SocialPost.Mapped.Type {
+            case shared.SocialPostMappedTypeMapOfAny:
+                // res.SocialPost.Mapped.MapOfAny is populated
+            case shared.SocialPostMappedTypeStr:
+                // res.SocialPost.Mapped.Str is populated
+            case shared.SocialPostMappedTypeNumber:
+                // res.SocialPost.Mapped.Number is populated
+            case shared.SocialPostMappedTypeBoolean:
+                // res.SocialPost.Mapped.Boolean is populated
+            case shared.SocialPostMappedTypeArrayOfSocialPost5:
+                // res.SocialPost.Mapped.ArrayOfSocialPost5 is populated
+        }
+
     }
 }
 ```
@@ -152,6 +176,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -169,7 +194,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -207,6 +244,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -224,7 +262,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialInsight != nil {
-        // handle response
+        switch res.SocialInsight.Mapped.Type {
+            case shared.SocialInsightMappedTypeMapOfAny:
+                // res.SocialInsight.Mapped.MapOfAny is populated
+            case shared.SocialInsightMappedTypeStr:
+                // res.SocialInsight.Mapped.Str is populated
+            case shared.SocialInsightMappedTypeNumber:
+                // res.SocialInsight.Mapped.Number is populated
+            case shared.SocialInsightMappedTypeBoolean:
+                // res.SocialInsight.Mapped.Boolean is populated
+            case shared.SocialInsightMappedTypeArrayOfSocialInsight5:
+                // res.SocialInsight.Mapped.ArrayOfSocialInsight5 is populated
+        }
+
     }
 }
 ```
@@ -262,6 +312,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -279,7 +330,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialPost != nil {
-        // handle response
+        switch res.SocialPost.Mapped.Type {
+            case shared.SocialPostMappedTypeMapOfAny:
+                // res.SocialPost.Mapped.MapOfAny is populated
+            case shared.SocialPostMappedTypeStr:
+                // res.SocialPost.Mapped.Str is populated
+            case shared.SocialPostMappedTypeNumber:
+                // res.SocialPost.Mapped.Number is populated
+            case shared.SocialPostMappedTypeBoolean:
+                // res.SocialPost.Mapped.Boolean is populated
+            case shared.SocialPostMappedTypeArrayOfSocialPost5:
+                // res.SocialPost.Mapped.ArrayOfSocialPost5 is populated
+        }
+
     }
 }
 ```
@@ -317,6 +380,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -334,7 +398,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialProfile != nil {
-        // handle response
+        switch res.SocialProfile.Mapped.Type {
+            case shared.SocialProfileMappedTypeMapOfAny:
+                // res.SocialProfile.Mapped.MapOfAny is populated
+            case shared.SocialProfileMappedTypeStr:
+                // res.SocialProfile.Mapped.Str is populated
+            case shared.SocialProfileMappedTypeNumber:
+                // res.SocialProfile.Mapped.Number is populated
+            case shared.SocialProfileMappedTypeBoolean:
+                // res.SocialProfile.Mapped.Boolean is populated
+            case shared.SocialProfileMappedTypeArrayOfSocialProfile5:
+                // res.SocialProfile.Mapped.ArrayOfSocialProfile5 is populated
+        }
+
     }
 }
 ```
@@ -372,6 +448,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -389,7 +466,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialReview != nil {
-        // handle response
+        switch res.SocialReview.Mapped.Type {
+            case shared.SocialReviewMappedTypeMapOfAny:
+                // res.SocialReview.Mapped.MapOfAny is populated
+            case shared.SocialReviewMappedTypeStr:
+                // res.SocialReview.Mapped.Str is populated
+            case shared.SocialReviewMappedTypeNumber:
+                // res.SocialReview.Mapped.Number is populated
+            case shared.SocialReviewMappedTypeBoolean:
+                // res.SocialReview.Mapped.Boolean is populated
+            case shared.SocialReviewMappedTypeArrayOfSocialReview5:
+                // res.SocialReview.Mapped.ArrayOfSocialReview5 is populated
+        }
+
     }
 }
 ```
@@ -716,7 +805,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -773,7 +874,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialPost != nil {
-        // handle response
+        switch res.SocialPost.Mapped.Type {
+            case shared.SocialPostMappedTypeMapOfAny:
+                // res.SocialPost.Mapped.MapOfAny is populated
+            case shared.SocialPostMappedTypeStr:
+                // res.SocialPost.Mapped.Str is populated
+            case shared.SocialPostMappedTypeNumber:
+                // res.SocialPost.Mapped.Number is populated
+            case shared.SocialPostMappedTypeBoolean:
+                // res.SocialPost.Mapped.Boolean is populated
+            case shared.SocialPostMappedTypeArrayOfSocialPost5:
+                // res.SocialPost.Mapped.ArrayOfSocialPost5 is populated
+        }
+
     }
 }
 ```
@@ -830,7 +943,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialReview != nil {
-        // handle response
+        switch res.SocialReview.Mapped.Type {
+            case shared.SocialReviewMappedTypeMapOfAny:
+                // res.SocialReview.Mapped.MapOfAny is populated
+            case shared.SocialReviewMappedTypeStr:
+                // res.SocialReview.Mapped.Str is populated
+            case shared.SocialReviewMappedTypeNumber:
+                // res.SocialReview.Mapped.Number is populated
+            case shared.SocialReviewMappedTypeBoolean:
+                // res.SocialReview.Mapped.Boolean is populated
+            case shared.SocialReviewMappedTypeArrayOfSocialReview5:
+                // res.SocialReview.Mapped.ArrayOfSocialReview5 is populated
+        }
+
     }
 }
 ```
@@ -997,7 +1122,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialComment != nil {
-        // handle response
+        switch res.SocialComment.Mapped.Type {
+            case shared.SocialCommentMappedTypeMapOfAny:
+                // res.SocialComment.Mapped.MapOfAny is populated
+            case shared.SocialCommentMappedTypeStr:
+                // res.SocialComment.Mapped.Str is populated
+            case shared.SocialCommentMappedTypeNumber:
+                // res.SocialComment.Mapped.Number is populated
+            case shared.SocialCommentMappedTypeBoolean:
+                // res.SocialComment.Mapped.Boolean is populated
+            case shared.SocialCommentMappedTypeArrayOfSocialComment5:
+                // res.SocialComment.Mapped.ArrayOfSocialComment5 is populated
+        }
+
     }
 }
 ```
@@ -1054,7 +1191,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialPost != nil {
-        // handle response
+        switch res.SocialPost.Mapped.Type {
+            case shared.SocialPostMappedTypeMapOfAny:
+                // res.SocialPost.Mapped.MapOfAny is populated
+            case shared.SocialPostMappedTypeStr:
+                // res.SocialPost.Mapped.Str is populated
+            case shared.SocialPostMappedTypeNumber:
+                // res.SocialPost.Mapped.Number is populated
+            case shared.SocialPostMappedTypeBoolean:
+                // res.SocialPost.Mapped.Boolean is populated
+            case shared.SocialPostMappedTypeArrayOfSocialPost5:
+                // res.SocialPost.Mapped.ArrayOfSocialPost5 is populated
+        }
+
     }
 }
 ```
@@ -1111,7 +1260,19 @@ func main() {
         log.Fatal(err)
     }
     if res.SocialReview != nil {
-        // handle response
+        switch res.SocialReview.Mapped.Type {
+            case shared.SocialReviewMappedTypeMapOfAny:
+                // res.SocialReview.Mapped.MapOfAny is populated
+            case shared.SocialReviewMappedTypeStr:
+                // res.SocialReview.Mapped.Str is populated
+            case shared.SocialReviewMappedTypeNumber:
+                // res.SocialReview.Mapped.Number is populated
+            case shared.SocialReviewMappedTypeBoolean:
+                // res.SocialReview.Mapped.Boolean is populated
+            case shared.SocialReviewMappedTypeArrayOfSocialReview5:
+                // res.SocialReview.Mapped.ArrayOfSocialReview5 is populated
+        }
+
     }
 }
 ```

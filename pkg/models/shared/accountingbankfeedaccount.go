@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -42,6 +44,274 @@ func (e *AccountType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AccountingBankfeedaccount1 struct {
+}
+
+func (a AccountingBankfeedaccount1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingBankfeedaccount1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingbankfeedaccount1
+// #endregion class-body-accountingbankfeedaccount1
+
+type AccountingBankfeedaccount5Type string
+
+const (
+	AccountingBankfeedaccount5TypeAccountingBankfeedaccount1 AccountingBankfeedaccount5Type = "AccountingBankfeedaccount_1"
+	AccountingBankfeedaccount5TypeStr                        AccountingBankfeedaccount5Type = "str"
+	AccountingBankfeedaccount5TypeNumber                     AccountingBankfeedaccount5Type = "number"
+	AccountingBankfeedaccount5TypeBoolean                    AccountingBankfeedaccount5Type = "boolean"
+)
+
+type AccountingBankfeedaccount5 struct {
+	AccountingBankfeedaccount1 *AccountingBankfeedaccount1 `queryParam:"inline" union:"member"`
+	Str                        *string                     `queryParam:"inline" union:"member"`
+	Number                     *float64                    `queryParam:"inline" union:"member"`
+	Boolean                    *bool                       `queryParam:"inline" union:"member"`
+
+	Type AccountingBankfeedaccount5Type
+}
+
+func CreateAccountingBankfeedaccount5AccountingBankfeedaccount1(accountingBankfeedaccount1 AccountingBankfeedaccount1) AccountingBankfeedaccount5 {
+	typ := AccountingBankfeedaccount5TypeAccountingBankfeedaccount1
+
+	return AccountingBankfeedaccount5{
+		AccountingBankfeedaccount1: &accountingBankfeedaccount1,
+		Type:                       typ,
+	}
+}
+
+func CreateAccountingBankfeedaccount5Str(str string) AccountingBankfeedaccount5 {
+	typ := AccountingBankfeedaccount5TypeStr
+
+	return AccountingBankfeedaccount5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingBankfeedaccount5Number(number float64) AccountingBankfeedaccount5 {
+	typ := AccountingBankfeedaccount5TypeNumber
+
+	return AccountingBankfeedaccount5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingBankfeedaccount5Boolean(boolean bool) AccountingBankfeedaccount5 {
+	typ := AccountingBankfeedaccount5TypeBoolean
+
+	return AccountingBankfeedaccount5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingBankfeedaccount5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingBankfeedaccount5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingBankfeedaccount1 AccountingBankfeedaccount1 = AccountingBankfeedaccount1{}
+	if err := utils.UnmarshalJSON(data, &accountingBankfeedaccount1, "", true, nil); err == nil {
+		u.AccountingBankfeedaccount1 = &accountingBankfeedaccount1
+		u.Type = AccountingBankfeedaccount5TypeAccountingBankfeedaccount1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingBankfeedaccount5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingBankfeedaccount5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingBankfeedaccount5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingBankfeedaccount5", string(data))
+}
+
+func (u AccountingBankfeedaccount5) MarshalJSON() ([]byte, error) {
+	if u.AccountingBankfeedaccount1 != nil {
+		return utils.MarshalJSON(u.AccountingBankfeedaccount1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingBankfeedaccount5: all fields are null")
+}
+
+type AccountingBankfeedaccountMappedType string
+
+const (
+	AccountingBankfeedaccountMappedTypeMapOfAny                          AccountingBankfeedaccountMappedType = "mapOfAny"
+	AccountingBankfeedaccountMappedTypeStr                               AccountingBankfeedaccountMappedType = "str"
+	AccountingBankfeedaccountMappedTypeNumber                            AccountingBankfeedaccountMappedType = "number"
+	AccountingBankfeedaccountMappedTypeBoolean                           AccountingBankfeedaccountMappedType = "boolean"
+	AccountingBankfeedaccountMappedTypeArrayOfAccountingBankfeedaccount5 AccountingBankfeedaccountMappedType = "arrayOfAccountingBankfeedaccount5"
+)
+
+// AccountingBankfeedaccountMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingBankfeedaccountMapped struct {
+	MapOfAny                          map[string]any               `queryParam:"inline" union:"member"`
+	Str                               *string                      `queryParam:"inline" union:"member"`
+	Number                            *float64                     `queryParam:"inline" union:"member"`
+	Boolean                           *bool                        `queryParam:"inline" union:"member"`
+	ArrayOfAccountingBankfeedaccount5 []AccountingBankfeedaccount5 `queryParam:"inline" union:"member"`
+
+	Type AccountingBankfeedaccountMappedType
+}
+
+func CreateAccountingBankfeedaccountMappedMapOfAny(mapOfAny map[string]any) AccountingBankfeedaccountMapped {
+	typ := AccountingBankfeedaccountMappedTypeMapOfAny
+
+	return AccountingBankfeedaccountMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingBankfeedaccountMappedStr(str string) AccountingBankfeedaccountMapped {
+	typ := AccountingBankfeedaccountMappedTypeStr
+
+	return AccountingBankfeedaccountMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingBankfeedaccountMappedNumber(number float64) AccountingBankfeedaccountMapped {
+	typ := AccountingBankfeedaccountMappedTypeNumber
+
+	return AccountingBankfeedaccountMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingBankfeedaccountMappedBoolean(boolean bool) AccountingBankfeedaccountMapped {
+	typ := AccountingBankfeedaccountMappedTypeBoolean
+
+	return AccountingBankfeedaccountMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingBankfeedaccountMappedArrayOfAccountingBankfeedaccount5(arrayOfAccountingBankfeedaccount5 []AccountingBankfeedaccount5) AccountingBankfeedaccountMapped {
+	typ := AccountingBankfeedaccountMappedTypeArrayOfAccountingBankfeedaccount5
+
+	return AccountingBankfeedaccountMapped{
+		ArrayOfAccountingBankfeedaccount5: arrayOfAccountingBankfeedaccount5,
+		Type:                              typ,
+	}
+}
+
+func (u *AccountingBankfeedaccountMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingBankfeedaccountMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingBankfeedaccountMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingBankfeedaccountMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingBankfeedaccountMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingBankfeedaccountMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingBankfeedaccount5 []AccountingBankfeedaccount5 = []AccountingBankfeedaccount5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingBankfeedaccount5, "", true, nil); err == nil {
+		u.ArrayOfAccountingBankfeedaccount5 = arrayOfAccountingBankfeedaccount5
+		u.Type = AccountingBankfeedaccountMappedTypeArrayOfAccountingBankfeedaccount5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingBankfeedaccountMapped", string(data))
+}
+
+func (u AccountingBankfeedaccountMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingBankfeedaccount5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingBankfeedaccount5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingBankfeedaccountMapped: all fields are null")
 }
 
 // AccountingBankfeedaccountStatus - feed state: ACTIVE, INACTIVE
@@ -93,9 +363,11 @@ type AccountingBankfeedaccount struct {
 	// ISO 4217 currency of the account
 	Currency *string `json:"currency,omitempty"`
 	// date the feed begins delivering transactions (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	FeedStartAt *time.Time           `json:"feed_start_at,omitempty"`
-	ID          *string              `json:"id,omitempty"`
-	Metadata    []AccountingMetadata `json:"metadata,omitempty"`
+	FeedStartAt *time.Time `json:"feed_start_at,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingBankfeedaccountMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata             `json:"metadata,omitempty"`
 	// account nickname / source name
 	Name *string `json:"name,omitempty"`
 	// ref -> accounting Organization this record belongs to
@@ -189,6 +461,13 @@ func (a *AccountingBankfeedaccount) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AccountingBankfeedaccount) GetMapped() *AccountingBankfeedaccountMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingBankfeedaccount) GetMetadata() []AccountingMetadata {

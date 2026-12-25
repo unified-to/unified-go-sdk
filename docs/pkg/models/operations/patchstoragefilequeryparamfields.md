@@ -35,3 +35,4 @@ value := operations.PatchStorageFileQueryParamFieldsID
 | `PatchStorageFileQueryParamFieldsTags`        | tags                                          |
 | `PatchStorageFileQueryParamFieldsMetadata`    | metadata                                      |
 | `PatchStorageFileQueryParamFieldsRaw`         | raw                                           |
+| `PatchStorageFileQueryParamFieldsMapped`      | mapped                                        |

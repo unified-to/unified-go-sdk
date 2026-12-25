@@ -29,3 +29,4 @@ value := operations.UpdateLmsActivityQueryParamFieldsID
 | `UpdateLmsActivityQueryParamFieldsCompletedAt`        | completed_at                                          |
 | `UpdateLmsActivityQueryParamFieldsMetadata`           | metadata                                              |
 | `UpdateLmsActivityQueryParamFieldsRaw`                | raw                                                   |
+| `UpdateLmsActivityQueryParamFieldsMapped`             | mapped                                                |

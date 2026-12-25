@@ -24,3 +24,4 @@ value := operations.GetCommerceSaleschannelQueryParamFieldsID
 | `GetCommerceSaleschannelQueryParamFieldsCollections` | collections                                          |
 | `GetCommerceSaleschannelQueryParamFieldsMetadata`    | metadata                                             |
 | `GetCommerceSaleschannelQueryParamFieldsRaw`         | raw                                                  |
+| `GetCommerceSaleschannelQueryParamFieldsMapped`      | mapped                                               |

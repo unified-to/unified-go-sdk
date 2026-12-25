@@ -56,3 +56,4 @@ value := operations.PatchComputeInstanceQueryParamFieldsID
 | `PatchComputeInstanceQueryParamFieldsTerminatedAt`       | terminated_at                                            |
 | `PatchComputeInstanceQueryParamFieldsMetadata`           | metadata                                                 |
 | `PatchComputeInstanceQueryParamFieldsRaw`                | raw                                                      |
+| `PatchComputeInstanceQueryParamFieldsMapped`             | mapped                                                   |

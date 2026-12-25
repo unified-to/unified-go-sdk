@@ -28,3 +28,4 @@ value := operations.ListComputeUsagesQueryParamFieldsID
 | `ListComputeUsagesQueryParamFieldsCurrency`   | currency                                      |
 | `ListComputeUsagesQueryParamFieldsMetadata`   | metadata                                      |
 | `ListComputeUsagesQueryParamFieldsRaw`        | raw                                           |
+| `ListComputeUsagesQueryParamFieldsMapped`     | mapped                                        |

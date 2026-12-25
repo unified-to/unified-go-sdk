@@ -36,3 +36,4 @@ value := operations.GetPropertyResidentQueryParamFieldsID
 | `GetPropertyResidentQueryParamFieldsNotes`         | notes                                              |
 | `GetPropertyResidentQueryParamFieldsMetadata`      | metadata                                           |
 | `GetPropertyResidentQueryParamFieldsRaw`           | raw                                                |
+| `GetPropertyResidentQueryParamFieldsMapped`        | mapped                                             |

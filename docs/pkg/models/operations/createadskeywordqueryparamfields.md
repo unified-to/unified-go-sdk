@@ -32,3 +32,4 @@ value := operations.CreateAdsKeywordQueryParamFieldsText
 | `CreateAdsKeywordQueryParamFieldsFinalURL`        | final_url                                         |
 | `CreateAdsKeywordQueryParamFieldsMetadata`        | metadata                                          |
 | `CreateAdsKeywordQueryParamFieldsRaw`             | raw                                               |
+| `CreateAdsKeywordQueryParamFieldsMapped`          | mapped                                            |

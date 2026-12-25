@@ -27,3 +27,4 @@ value := operations.PatchMetadataMetadataQueryParamFieldsID
 | `PatchMetadataMetadataQueryParamFieldsObjects`        | objects                                               |
 | `PatchMetadataMetadataQueryParamFieldsIsRequired`     | is_required                                           |
 | `PatchMetadataMetadataQueryParamFieldsRaw`            | raw                                                   |
+| `PatchMetadataMetadataQueryParamFieldsMapped`         | mapped                                                |

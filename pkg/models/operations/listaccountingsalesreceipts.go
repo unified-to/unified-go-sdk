@@ -18,6 +18,7 @@ const (
 	ListAccountingSalesreceiptsQueryParamFieldsOrganizationID   ListAccountingSalesreceiptsQueryParamFields = "organization_id"
 	ListAccountingSalesreceiptsQueryParamFieldsMetadata         ListAccountingSalesreceiptsQueryParamFields = "metadata"
 	ListAccountingSalesreceiptsQueryParamFieldsRaw              ListAccountingSalesreceiptsQueryParamFields = "raw"
+	ListAccountingSalesreceiptsQueryParamFieldsMapped           ListAccountingSalesreceiptsQueryParamFields = "mapped"
 	ListAccountingSalesreceiptsQueryParamFieldsReceiptNumber    ListAccountingSalesreceiptsQueryParamFields = "receipt_number"
 	ListAccountingSalesreceiptsQueryParamFieldsReference        ListAccountingSalesreceiptsQueryParamFields = "reference"
 	ListAccountingSalesreceiptsQueryParamFieldsContactID        ListAccountingSalesreceiptsQueryParamFields = "contact_id"
@@ -54,6 +55,7 @@ func ListAccountingSalesreceiptsQueryParamFieldsValues() []ListAccountingSalesre
 		ListAccountingSalesreceiptsQueryParamFieldsOrganizationID,
 		ListAccountingSalesreceiptsQueryParamFieldsMetadata,
 		ListAccountingSalesreceiptsQueryParamFieldsRaw,
+		ListAccountingSalesreceiptsQueryParamFieldsMapped,
 		ListAccountingSalesreceiptsQueryParamFieldsReceiptNumber,
 		ListAccountingSalesreceiptsQueryParamFieldsReference,
 		ListAccountingSalesreceiptsQueryParamFieldsContactID,
@@ -94,6 +96,8 @@ func (e *ListAccountingSalesreceiptsQueryParamFields) UnmarshalJSON(data []byte)
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "receipt_number":
 		fallthrough

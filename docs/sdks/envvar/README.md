@@ -43,11 +43,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("f0e87079-6ccb-4109-80d3-de1aaf94e7e6"),
+            ID: unifiedgosdk.Pointer("6670b539-76ab-44c5-8ae8-a9dff8845c6e"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-20T12:30:08.759Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-21T05:44:08.833Z"),
         },
         ConnectionID: "<id>",
     })
@@ -55,7 +55,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```
@@ -93,6 +105,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -110,7 +123,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```
@@ -219,11 +244,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("fc231ac6-9fc6-401d-a0e5-2bbc0e4c0a48"),
+            ID: unifiedgosdk.Pointer("0c6f2af9-fb27-4b0a-9243-1d4050479b30"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-20T12:30:08.761Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-21T05:44:08.836Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -232,7 +257,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```
@@ -342,11 +379,11 @@ func main() {
             Environments: []shared.PropertyComputeEnvvarEnvironments{
                 shared.PropertyComputeEnvvarEnvironmentsPreview,
             },
-            ID: unifiedgosdk.Pointer("fc231ac6-9fc6-401d-a0e5-2bbc0e4c0a48"),
+            ID: unifiedgosdk.Pointer("0c6f2af9-fb27-4b0a-9243-1d4050479b30"),
             IsSecret: unifiedgosdk.Pointer(true),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("CLAMO_TOLLO"),
-            UpdatedAt: types.MustNewTimeFromString("2025-08-20T12:30:08.761Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-21T05:44:08.836Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -355,7 +392,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeEnvvar != nil {
-        // handle response
+        switch res.ComputeEnvvar.Mapped.Type {
+            case shared.ComputeEnvvarMappedTypeMapOfAny:
+                // res.ComputeEnvvar.Mapped.MapOfAny is populated
+            case shared.ComputeEnvvarMappedTypeStr:
+                // res.ComputeEnvvar.Mapped.Str is populated
+            case shared.ComputeEnvvarMappedTypeNumber:
+                // res.ComputeEnvvar.Mapped.Number is populated
+            case shared.ComputeEnvvarMappedTypeBoolean:
+                // res.ComputeEnvvar.Mapped.Boolean is populated
+            case shared.ComputeEnvvarMappedTypeArrayOfComputeEnvvar5:
+                // res.ComputeEnvvar.Mapped.ArrayOfComputeEnvvar5 is populated
+        }
+
     }
 }
 ```

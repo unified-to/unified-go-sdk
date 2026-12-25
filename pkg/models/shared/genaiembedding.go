@@ -2,6 +2,12 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
 type EncodingFormat string
 
 const (
@@ -40,6 +46,274 @@ func (e *EncodingFormat) IsExact() bool {
 	return false
 }
 
+type GenaiEmbedding1 struct {
+}
+
+func (g GenaiEmbedding1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiEmbedding1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaiembedding1
+// #endregion class-body-genaiembedding1
+
+type GenaiEmbedding5Type string
+
+const (
+	GenaiEmbedding5TypeGenaiEmbedding1 GenaiEmbedding5Type = "GenaiEmbedding_1"
+	GenaiEmbedding5TypeStr             GenaiEmbedding5Type = "str"
+	GenaiEmbedding5TypeNumber          GenaiEmbedding5Type = "number"
+	GenaiEmbedding5TypeBoolean         GenaiEmbedding5Type = "boolean"
+)
+
+type GenaiEmbedding5 struct {
+	GenaiEmbedding1 *GenaiEmbedding1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type GenaiEmbedding5Type
+}
+
+func CreateGenaiEmbedding5GenaiEmbedding1(genaiEmbedding1 GenaiEmbedding1) GenaiEmbedding5 {
+	typ := GenaiEmbedding5TypeGenaiEmbedding1
+
+	return GenaiEmbedding5{
+		GenaiEmbedding1: &genaiEmbedding1,
+		Type:            typ,
+	}
+}
+
+func CreateGenaiEmbedding5Str(str string) GenaiEmbedding5 {
+	typ := GenaiEmbedding5TypeStr
+
+	return GenaiEmbedding5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiEmbedding5Number(number float64) GenaiEmbedding5 {
+	typ := GenaiEmbedding5TypeNumber
+
+	return GenaiEmbedding5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiEmbedding5Boolean(boolean bool) GenaiEmbedding5 {
+	typ := GenaiEmbedding5TypeBoolean
+
+	return GenaiEmbedding5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiEmbedding5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiEmbedding5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiEmbedding1 GenaiEmbedding1 = GenaiEmbedding1{}
+	if err := utils.UnmarshalJSON(data, &genaiEmbedding1, "", true, nil); err == nil {
+		u.GenaiEmbedding1 = &genaiEmbedding1
+		u.Type = GenaiEmbedding5TypeGenaiEmbedding1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiEmbedding5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiEmbedding5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiEmbedding5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiEmbedding5", string(data))
+}
+
+func (u GenaiEmbedding5) MarshalJSON() ([]byte, error) {
+	if u.GenaiEmbedding1 != nil {
+		return utils.MarshalJSON(u.GenaiEmbedding1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiEmbedding5: all fields are null")
+}
+
+type GenaiEmbeddingMappedType string
+
+const (
+	GenaiEmbeddingMappedTypeMapOfAny               GenaiEmbeddingMappedType = "mapOfAny"
+	GenaiEmbeddingMappedTypeStr                    GenaiEmbeddingMappedType = "str"
+	GenaiEmbeddingMappedTypeNumber                 GenaiEmbeddingMappedType = "number"
+	GenaiEmbeddingMappedTypeBoolean                GenaiEmbeddingMappedType = "boolean"
+	GenaiEmbeddingMappedTypeArrayOfGenaiEmbedding5 GenaiEmbeddingMappedType = "arrayOfGenaiEmbedding5"
+)
+
+// GenaiEmbeddingMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiEmbeddingMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfGenaiEmbedding5 []GenaiEmbedding5 `queryParam:"inline" union:"member"`
+
+	Type GenaiEmbeddingMappedType
+}
+
+func CreateGenaiEmbeddingMappedMapOfAny(mapOfAny map[string]any) GenaiEmbeddingMapped {
+	typ := GenaiEmbeddingMappedTypeMapOfAny
+
+	return GenaiEmbeddingMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiEmbeddingMappedStr(str string) GenaiEmbeddingMapped {
+	typ := GenaiEmbeddingMappedTypeStr
+
+	return GenaiEmbeddingMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiEmbeddingMappedNumber(number float64) GenaiEmbeddingMapped {
+	typ := GenaiEmbeddingMappedTypeNumber
+
+	return GenaiEmbeddingMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiEmbeddingMappedBoolean(boolean bool) GenaiEmbeddingMapped {
+	typ := GenaiEmbeddingMappedTypeBoolean
+
+	return GenaiEmbeddingMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiEmbeddingMappedArrayOfGenaiEmbedding5(arrayOfGenaiEmbedding5 []GenaiEmbedding5) GenaiEmbeddingMapped {
+	typ := GenaiEmbeddingMappedTypeArrayOfGenaiEmbedding5
+
+	return GenaiEmbeddingMapped{
+		ArrayOfGenaiEmbedding5: arrayOfGenaiEmbedding5,
+		Type:                   typ,
+	}
+}
+
+func (u *GenaiEmbeddingMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiEmbeddingMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiEmbeddingMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiEmbeddingMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiEmbeddingMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiEmbeddingMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiEmbedding5 []GenaiEmbedding5 = []GenaiEmbedding5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiEmbedding5, "", true, nil); err == nil {
+		u.ArrayOfGenaiEmbedding5 = arrayOfGenaiEmbedding5
+		u.Type = GenaiEmbeddingMappedTypeArrayOfGenaiEmbedding5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiEmbeddingMapped", string(data))
+}
+
+func (u GenaiEmbeddingMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiEmbedding5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiEmbedding5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiEmbeddingMapped: all fields are null")
+}
+
 type GenaiEmbedding struct {
 	// The texts to create embeddings for
 	Content []GenaiEmbeddingContent `json:"content,omitempty"`
@@ -49,10 +323,12 @@ type GenaiEmbedding struct {
 	Embeddings     *string         `json:"embeddings,omitempty"`
 	EncodingFormat *EncodingFormat `json:"encoding_format,omitempty"`
 	ID             *string         `json:"id,omitempty"`
-	MaxTokens      *float64        `json:"max_tokens,omitempty"`
-	ModelID        *string         `json:"model_id,omitempty"`
-	Raw            map[string]any  `json:"raw,omitempty"`
-	TokensUsed     *float64        `json:"tokens_used,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped     *GenaiEmbeddingMapped `json:"mapped,omitempty"`
+	MaxTokens  *float64              `json:"max_tokens,omitempty"`
+	ModelID    *string               `json:"model_id,omitempty"`
+	Raw        map[string]any        `json:"raw,omitempty"`
+	TokensUsed *float64              `json:"tokens_used,omitempty"`
 	// 'SEARCH_DOC' | 'SEARCH_QUERY' | 'CLUSTERING' | 'CLASSIFICATION';
 	Type *string `json:"type,omitempty"`
 }
@@ -90,6 +366,13 @@ func (g *GenaiEmbedding) GetID() *string {
 		return nil
 	}
 	return g.ID
+}
+
+func (g *GenaiEmbedding) GetMapped() *GenaiEmbeddingMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiEmbedding) GetMaxTokens() *float64 {

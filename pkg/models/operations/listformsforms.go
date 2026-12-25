@@ -28,6 +28,7 @@ const (
 	ListFormsFormsQueryParamFieldsConfirmationRedirectURL ListFormsFormsQueryParamFields = "confirmation_redirect_url"
 	ListFormsFormsQueryParamFieldsMetadata                ListFormsFormsQueryParamFields = "metadata"
 	ListFormsFormsQueryParamFieldsRaw                     ListFormsFormsQueryParamFields = "raw"
+	ListFormsFormsQueryParamFieldsMapped                  ListFormsFormsQueryParamFields = "mapped"
 )
 
 func (e ListFormsFormsQueryParamFields) ToPointer() *ListFormsFormsQueryParamFields {
@@ -53,6 +54,7 @@ func ListFormsFormsQueryParamFieldsValues() []ListFormsFormsQueryParamFields {
 		ListFormsFormsQueryParamFieldsConfirmationRedirectURL,
 		ListFormsFormsQueryParamFieldsMetadata,
 		ListFormsFormsQueryParamFieldsRaw,
+		ListFormsFormsQueryParamFieldsMapped,
 	}
 }
 func (e *ListFormsFormsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *ListFormsFormsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListFormsFormsQueryParamFields(v)
 		return nil
 	default:

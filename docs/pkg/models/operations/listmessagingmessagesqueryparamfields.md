@@ -38,3 +38,4 @@ value := operations.ListMessagingMessagesQueryParamFieldsID
 | `ListMessagingMessagesQueryParamFieldsButtons`                 | buttons                                                        |
 | `ListMessagingMessagesQueryParamFieldsMetadata`                | metadata                                                       |
 | `ListMessagingMessagesQueryParamFieldsRaw`                     | raw                                                            |
+| `ListMessagingMessagesQueryParamFieldsMapped`                  | mapped                                                         |

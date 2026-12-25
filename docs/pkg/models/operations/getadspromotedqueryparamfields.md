@@ -20,3 +20,4 @@ value := operations.GetAdsPromotedQueryParamFieldsID
 | `GetAdsPromotedQueryParamFieldsType`     | type                                     |
 | `GetAdsPromotedQueryParamFieldsMetadata` | metadata                                 |
 | `GetAdsPromotedQueryParamFieldsRaw`      | raw                                      |
+| `GetAdsPromotedQueryParamFieldsMapped`   | mapped                                   |

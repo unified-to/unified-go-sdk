@@ -31,3 +31,4 @@ value := operations.ListHealthcareLocationsQueryParamFieldsID
 | `ListHealthcareLocationsQueryParamFieldsIsActive`         | is_active                                                 |
 | `ListHealthcareLocationsQueryParamFieldsMetadata`         | metadata                                                  |
 | `ListHealthcareLocationsQueryParamFieldsRaw`              | raw                                                       |
+| `ListHealthcareLocationsQueryParamFieldsMapped`           | mapped                                                    |

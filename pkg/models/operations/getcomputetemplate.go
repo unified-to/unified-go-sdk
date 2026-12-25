@@ -32,6 +32,7 @@ const (
 	GetComputeTemplateQueryParamFieldsLastUsedAt   GetComputeTemplateQueryParamFields = "last_used_at"
 	GetComputeTemplateQueryParamFieldsMetadata     GetComputeTemplateQueryParamFields = "metadata"
 	GetComputeTemplateQueryParamFieldsRaw          GetComputeTemplateQueryParamFields = "raw"
+	GetComputeTemplateQueryParamFieldsMapped       GetComputeTemplateQueryParamFields = "mapped"
 )
 
 func (e GetComputeTemplateQueryParamFields) ToPointer() *GetComputeTemplateQueryParamFields {
@@ -61,6 +62,7 @@ func GetComputeTemplateQueryParamFieldsValues() []GetComputeTemplateQueryParamFi
 		GetComputeTemplateQueryParamFieldsLastUsedAt,
 		GetComputeTemplateQueryParamFieldsMetadata,
 		GetComputeTemplateQueryParamFieldsRaw,
+		GetComputeTemplateQueryParamFieldsMapped,
 	}
 }
 func (e *GetComputeTemplateQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *GetComputeTemplateQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetComputeTemplateQueryParamFields(v)
 		return nil
 	default:

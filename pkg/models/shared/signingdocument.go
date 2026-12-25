@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type SigningDocument1 struct {
+}
+
+func (s SigningDocument1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SigningDocument1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-signingdocument1
+// #endregion class-body-signingdocument1
+
+type SigningDocument5Type string
+
+const (
+	SigningDocument5TypeSigningDocument1 SigningDocument5Type = "SigningDocument_1"
+	SigningDocument5TypeStr              SigningDocument5Type = "str"
+	SigningDocument5TypeNumber           SigningDocument5Type = "number"
+	SigningDocument5TypeBoolean          SigningDocument5Type = "boolean"
+)
+
+type SigningDocument5 struct {
+	SigningDocument1 *SigningDocument1 `queryParam:"inline" union:"member"`
+	Str              *string           `queryParam:"inline" union:"member"`
+	Number           *float64          `queryParam:"inline" union:"member"`
+	Boolean          *bool             `queryParam:"inline" union:"member"`
+
+	Type SigningDocument5Type
+}
+
+func CreateSigningDocument5SigningDocument1(signingDocument1 SigningDocument1) SigningDocument5 {
+	typ := SigningDocument5TypeSigningDocument1
+
+	return SigningDocument5{
+		SigningDocument1: &signingDocument1,
+		Type:             typ,
+	}
+}
+
+func CreateSigningDocument5Str(str string) SigningDocument5 {
+	typ := SigningDocument5TypeStr
+
+	return SigningDocument5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSigningDocument5Number(number float64) SigningDocument5 {
+	typ := SigningDocument5TypeNumber
+
+	return SigningDocument5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSigningDocument5Boolean(boolean bool) SigningDocument5 {
+	typ := SigningDocument5TypeBoolean
+
+	return SigningDocument5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *SigningDocument5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SigningDocument5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var signingDocument1 SigningDocument1 = SigningDocument1{}
+	if err := utils.UnmarshalJSON(data, &signingDocument1, "", true, nil); err == nil {
+		u.SigningDocument1 = &signingDocument1
+		u.Type = SigningDocument5TypeSigningDocument1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SigningDocument5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SigningDocument5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SigningDocument5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SigningDocument5", string(data))
+}
+
+func (u SigningDocument5) MarshalJSON() ([]byte, error) {
+	if u.SigningDocument1 != nil {
+		return utils.MarshalJSON(u.SigningDocument1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SigningDocument5: all fields are null")
+}
+
+type SigningDocumentMappedType string
+
+const (
+	SigningDocumentMappedTypeMapOfAny                SigningDocumentMappedType = "mapOfAny"
+	SigningDocumentMappedTypeStr                     SigningDocumentMappedType = "str"
+	SigningDocumentMappedTypeNumber                  SigningDocumentMappedType = "number"
+	SigningDocumentMappedTypeBoolean                 SigningDocumentMappedType = "boolean"
+	SigningDocumentMappedTypeArrayOfSigningDocument5 SigningDocumentMappedType = "arrayOfSigningDocument5"
+)
+
+// SigningDocumentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type SigningDocumentMapped struct {
+	MapOfAny                map[string]any     `queryParam:"inline" union:"member"`
+	Str                     *string            `queryParam:"inline" union:"member"`
+	Number                  *float64           `queryParam:"inline" union:"member"`
+	Boolean                 *bool              `queryParam:"inline" union:"member"`
+	ArrayOfSigningDocument5 []SigningDocument5 `queryParam:"inline" union:"member"`
+
+	Type SigningDocumentMappedType
+}
+
+func CreateSigningDocumentMappedMapOfAny(mapOfAny map[string]any) SigningDocumentMapped {
+	typ := SigningDocumentMappedTypeMapOfAny
+
+	return SigningDocumentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateSigningDocumentMappedStr(str string) SigningDocumentMapped {
+	typ := SigningDocumentMappedTypeStr
+
+	return SigningDocumentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSigningDocumentMappedNumber(number float64) SigningDocumentMapped {
+	typ := SigningDocumentMappedTypeNumber
+
+	return SigningDocumentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSigningDocumentMappedBoolean(boolean bool) SigningDocumentMapped {
+	typ := SigningDocumentMappedTypeBoolean
+
+	return SigningDocumentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateSigningDocumentMappedArrayOfSigningDocument5(arrayOfSigningDocument5 []SigningDocument5) SigningDocumentMapped {
+	typ := SigningDocumentMappedTypeArrayOfSigningDocument5
+
+	return SigningDocumentMapped{
+		ArrayOfSigningDocument5: arrayOfSigningDocument5,
+		Type:                    typ,
+	}
+}
+
+func (u *SigningDocumentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SigningDocumentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = SigningDocumentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SigningDocumentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SigningDocumentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SigningDocumentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfSigningDocument5 []SigningDocument5 = []SigningDocument5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfSigningDocument5, "", true, nil); err == nil {
+		u.ArrayOfSigningDocument5 = arrayOfSigningDocument5
+		u.Type = SigningDocumentMappedTypeArrayOfSigningDocument5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SigningDocumentMapped", string(data))
+}
+
+func (u SigningDocumentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfSigningDocument5 != nil {
+		return utils.MarshalJSON(u.ArrayOfSigningDocument5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SigningDocumentMapped: all fields are null")
+}
 
 // SigningDocumentStatus - Current status of the signing document
 type SigningDocumentStatus string
@@ -64,8 +334,10 @@ type SigningDocument struct {
 	// Signing deadline (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 	// Unique identifier for this signing document
-	ID       *string           `json:"id,omitempty"`
-	Metadata []SigningMetadata `json:"metadata,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *SigningDocumentMapped `json:"mapped,omitempty"`
+	Metadata []SigningMetadata      `json:"metadata,omitempty"`
 	// Document/envelope title
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration
@@ -138,6 +410,13 @@ func (s *SigningDocument) GetID() *string {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *SigningDocument) GetMapped() *SigningDocumentMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *SigningDocument) GetMetadata() []SigningMetadata {

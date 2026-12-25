@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AnalyticsSession1 struct {
+}
+
+func (a AnalyticsSession1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AnalyticsSession1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-analyticssession1
+// #endregion class-body-analyticssession1
+
+type AnalyticsSession5Type string
+
+const (
+	AnalyticsSession5TypeAnalyticsSession1 AnalyticsSession5Type = "AnalyticsSession_1"
+	AnalyticsSession5TypeStr               AnalyticsSession5Type = "str"
+	AnalyticsSession5TypeNumber            AnalyticsSession5Type = "number"
+	AnalyticsSession5TypeBoolean           AnalyticsSession5Type = "boolean"
+)
+
+type AnalyticsSession5 struct {
+	AnalyticsSession1 *AnalyticsSession1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type AnalyticsSession5Type
+}
+
+func CreateAnalyticsSession5AnalyticsSession1(analyticsSession1 AnalyticsSession1) AnalyticsSession5 {
+	typ := AnalyticsSession5TypeAnalyticsSession1
+
+	return AnalyticsSession5{
+		AnalyticsSession1: &analyticsSession1,
+		Type:              typ,
+	}
+}
+
+func CreateAnalyticsSession5Str(str string) AnalyticsSession5 {
+	typ := AnalyticsSession5TypeStr
+
+	return AnalyticsSession5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsSession5Number(number float64) AnalyticsSession5 {
+	typ := AnalyticsSession5TypeNumber
+
+	return AnalyticsSession5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsSession5Boolean(boolean bool) AnalyticsSession5 {
+	typ := AnalyticsSession5TypeBoolean
+
+	return AnalyticsSession5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AnalyticsSession5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsSession5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var analyticsSession1 AnalyticsSession1 = AnalyticsSession1{}
+	if err := utils.UnmarshalJSON(data, &analyticsSession1, "", true, nil); err == nil {
+		u.AnalyticsSession1 = &analyticsSession1
+		u.Type = AnalyticsSession5TypeAnalyticsSession1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsSession5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsSession5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsSession5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsSession5", string(data))
+}
+
+func (u AnalyticsSession5) MarshalJSON() ([]byte, error) {
+	if u.AnalyticsSession1 != nil {
+		return utils.MarshalJSON(u.AnalyticsSession1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsSession5: all fields are null")
+}
+
+type AnalyticsSessionMappedType string
+
+const (
+	AnalyticsSessionMappedTypeMapOfAny                 AnalyticsSessionMappedType = "mapOfAny"
+	AnalyticsSessionMappedTypeStr                      AnalyticsSessionMappedType = "str"
+	AnalyticsSessionMappedTypeNumber                   AnalyticsSessionMappedType = "number"
+	AnalyticsSessionMappedTypeBoolean                  AnalyticsSessionMappedType = "boolean"
+	AnalyticsSessionMappedTypeArrayOfAnalyticsSession5 AnalyticsSessionMappedType = "arrayOfAnalyticsSession5"
+)
+
+// AnalyticsSessionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AnalyticsSessionMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfAnalyticsSession5 []AnalyticsSession5 `queryParam:"inline" union:"member"`
+
+	Type AnalyticsSessionMappedType
+}
+
+func CreateAnalyticsSessionMappedMapOfAny(mapOfAny map[string]any) AnalyticsSessionMapped {
+	typ := AnalyticsSessionMappedTypeMapOfAny
+
+	return AnalyticsSessionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAnalyticsSessionMappedStr(str string) AnalyticsSessionMapped {
+	typ := AnalyticsSessionMappedTypeStr
+
+	return AnalyticsSessionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAnalyticsSessionMappedNumber(number float64) AnalyticsSessionMapped {
+	typ := AnalyticsSessionMappedTypeNumber
+
+	return AnalyticsSessionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAnalyticsSessionMappedBoolean(boolean bool) AnalyticsSessionMapped {
+	typ := AnalyticsSessionMappedTypeBoolean
+
+	return AnalyticsSessionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAnalyticsSessionMappedArrayOfAnalyticsSession5(arrayOfAnalyticsSession5 []AnalyticsSession5) AnalyticsSessionMapped {
+	typ := AnalyticsSessionMappedTypeArrayOfAnalyticsSession5
+
+	return AnalyticsSessionMapped{
+		ArrayOfAnalyticsSession5: arrayOfAnalyticsSession5,
+		Type:                     typ,
+	}
+}
+
+func (u *AnalyticsSessionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AnalyticsSessionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AnalyticsSessionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AnalyticsSessionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AnalyticsSessionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AnalyticsSessionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAnalyticsSession5 []AnalyticsSession5 = []AnalyticsSession5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAnalyticsSession5, "", true, nil); err == nil {
+		u.ArrayOfAnalyticsSession5 = arrayOfAnalyticsSession5
+		u.Type = AnalyticsSessionMappedTypeArrayOfAnalyticsSession5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AnalyticsSessionMapped", string(data))
+}
+
+func (u AnalyticsSessionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAnalyticsSession5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAnalyticsSession5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AnalyticsSessionMapped: all fields are null")
+}
 
 type AnalyticsSession struct {
 	Browser  *string `json:"browser,omitempty"`
@@ -28,10 +298,12 @@ type AnalyticsSession struct {
 	// Engagement
 	IsConversion *bool `json:"is_conversion,omitempty"`
 	// Session attributes
-	LandingPage *string             `json:"landing_page,omitempty"`
-	Medium      *string             `json:"medium,omitempty"`
-	Metadata    []AnalyticsMetadata `json:"metadata,omitempty"`
-	Os          *string             `json:"os,omitempty"`
+	LandingPage *string `json:"landing_page,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AnalyticsSessionMapped `json:"mapped,omitempty"`
+	Medium   *string                 `json:"medium,omitempty"`
+	Metadata []AnalyticsMetadata     `json:"metadata,omitempty"`
+	Os       *string                 `json:"os,omitempty"`
 	// Session attributes
 	PageViews *float64 `json:"page_views,omitempty"`
 	// points to AnalyticsProperty
@@ -153,6 +425,13 @@ func (a *AnalyticsSession) GetLandingPage() *string {
 		return nil
 	}
 	return a.LandingPage
+}
+
+func (a *AnalyticsSession) GetMapped() *AnalyticsSessionMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AnalyticsSession) GetMedium() *string {

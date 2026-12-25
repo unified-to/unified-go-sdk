@@ -27,3 +27,4 @@ value := operations.PatchAdsOrganizationQueryParamFieldsID
 | `PatchAdsOrganizationQueryParamFieldsManagers`      | managers                                            |
 | `PatchAdsOrganizationQueryParamFieldsMetadata`      | metadata                                            |
 | `PatchAdsOrganizationQueryParamFieldsRaw`           | raw                                                 |
+| `PatchAdsOrganizationQueryParamFieldsMapped`        | mapped                                              |

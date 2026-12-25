@@ -35,6 +35,7 @@ const (
 	GetClubsGroupQueryParamFieldsActivityTypes    GetClubsGroupQueryParamFields = "activity_types"
 	GetClubsGroupQueryParamFieldsMetadata         GetClubsGroupQueryParamFields = "metadata"
 	GetClubsGroupQueryParamFieldsRaw              GetClubsGroupQueryParamFields = "raw"
+	GetClubsGroupQueryParamFieldsMapped           GetClubsGroupQueryParamFields = "mapped"
 )
 
 func (e GetClubsGroupQueryParamFields) ToPointer() *GetClubsGroupQueryParamFields {
@@ -67,6 +68,7 @@ func GetClubsGroupQueryParamFieldsValues() []GetClubsGroupQueryParamFields {
 		GetClubsGroupQueryParamFieldsActivityTypes,
 		GetClubsGroupQueryParamFieldsMetadata,
 		GetClubsGroupQueryParamFieldsRaw,
+		GetClubsGroupQueryParamFieldsMapped,
 	}
 }
 func (e *GetClubsGroupQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -120,6 +122,8 @@ func (e *GetClubsGroupQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetClubsGroupQueryParamFields(v)
 		return nil
 	default:

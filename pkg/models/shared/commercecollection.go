@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceCollection1 struct {
+}
+
+func (c CommerceCollection1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceCollection1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commercecollection1
+// #endregion class-body-commercecollection1
+
+type CommerceCollection5Type string
+
+const (
+	CommerceCollection5TypeCommerceCollection1 CommerceCollection5Type = "CommerceCollection_1"
+	CommerceCollection5TypeStr                 CommerceCollection5Type = "str"
+	CommerceCollection5TypeNumber              CommerceCollection5Type = "number"
+	CommerceCollection5TypeBoolean             CommerceCollection5Type = "boolean"
+)
+
+type CommerceCollection5 struct {
+	CommerceCollection1 *CommerceCollection1 `queryParam:"inline" union:"member"`
+	Str                 *string              `queryParam:"inline" union:"member"`
+	Number              *float64             `queryParam:"inline" union:"member"`
+	Boolean             *bool                `queryParam:"inline" union:"member"`
+
+	Type CommerceCollection5Type
+}
+
+func CreateCommerceCollection5CommerceCollection1(commerceCollection1 CommerceCollection1) CommerceCollection5 {
+	typ := CommerceCollection5TypeCommerceCollection1
+
+	return CommerceCollection5{
+		CommerceCollection1: &commerceCollection1,
+		Type:                typ,
+	}
+}
+
+func CreateCommerceCollection5Str(str string) CommerceCollection5 {
+	typ := CommerceCollection5TypeStr
+
+	return CommerceCollection5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceCollection5Number(number float64) CommerceCollection5 {
+	typ := CommerceCollection5TypeNumber
+
+	return CommerceCollection5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceCollection5Boolean(boolean bool) CommerceCollection5 {
+	typ := CommerceCollection5TypeBoolean
+
+	return CommerceCollection5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceCollection5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceCollection5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceCollection1 CommerceCollection1 = CommerceCollection1{}
+	if err := utils.UnmarshalJSON(data, &commerceCollection1, "", true, nil); err == nil {
+		u.CommerceCollection1 = &commerceCollection1
+		u.Type = CommerceCollection5TypeCommerceCollection1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceCollection5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceCollection5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceCollection5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceCollection5", string(data))
+}
+
+func (u CommerceCollection5) MarshalJSON() ([]byte, error) {
+	if u.CommerceCollection1 != nil {
+		return utils.MarshalJSON(u.CommerceCollection1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceCollection5: all fields are null")
+}
+
+type CommerceCollectionMappedType string
+
+const (
+	CommerceCollectionMappedTypeMapOfAny                   CommerceCollectionMappedType = "mapOfAny"
+	CommerceCollectionMappedTypeStr                        CommerceCollectionMappedType = "str"
+	CommerceCollectionMappedTypeNumber                     CommerceCollectionMappedType = "number"
+	CommerceCollectionMappedTypeBoolean                    CommerceCollectionMappedType = "boolean"
+	CommerceCollectionMappedTypeArrayOfCommerceCollection5 CommerceCollectionMappedType = "arrayOfCommerceCollection5"
+)
+
+// CommerceCollectionMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceCollectionMapped struct {
+	MapOfAny                   map[string]any        `queryParam:"inline" union:"member"`
+	Str                        *string               `queryParam:"inline" union:"member"`
+	Number                     *float64              `queryParam:"inline" union:"member"`
+	Boolean                    *bool                 `queryParam:"inline" union:"member"`
+	ArrayOfCommerceCollection5 []CommerceCollection5 `queryParam:"inline" union:"member"`
+
+	Type CommerceCollectionMappedType
+}
+
+func CreateCommerceCollectionMappedMapOfAny(mapOfAny map[string]any) CommerceCollectionMapped {
+	typ := CommerceCollectionMappedTypeMapOfAny
+
+	return CommerceCollectionMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceCollectionMappedStr(str string) CommerceCollectionMapped {
+	typ := CommerceCollectionMappedTypeStr
+
+	return CommerceCollectionMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceCollectionMappedNumber(number float64) CommerceCollectionMapped {
+	typ := CommerceCollectionMappedTypeNumber
+
+	return CommerceCollectionMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceCollectionMappedBoolean(boolean bool) CommerceCollectionMapped {
+	typ := CommerceCollectionMappedTypeBoolean
+
+	return CommerceCollectionMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceCollectionMappedArrayOfCommerceCollection5(arrayOfCommerceCollection5 []CommerceCollection5) CommerceCollectionMapped {
+	typ := CommerceCollectionMappedTypeArrayOfCommerceCollection5
+
+	return CommerceCollectionMapped{
+		ArrayOfCommerceCollection5: arrayOfCommerceCollection5,
+		Type:                       typ,
+	}
+}
+
+func (u *CommerceCollectionMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceCollectionMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceCollectionMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceCollectionMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceCollectionMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceCollectionMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceCollection5 []CommerceCollection5 = []CommerceCollection5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceCollection5, "", true, nil); err == nil {
+		u.ArrayOfCommerceCollection5 = arrayOfCommerceCollection5
+		u.Type = CommerceCollectionMappedTypeArrayOfCommerceCollection5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceCollectionMapped", string(data))
+}
+
+func (u CommerceCollectionMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceCollection5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceCollection5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceCollectionMapped: all fields are null")
+}
 
 type CommerceCollectionType string
 
@@ -42,15 +312,17 @@ func (e *CommerceCollectionType) IsExact() bool {
 // CommerceCollection - A collection of items/products/services
 type CommerceCollection struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt    *time.Time          `json:"created_at,omitempty"`
-	Description  *string             `json:"description,omitempty"`
-	ID           *string             `json:"id,omitempty"`
-	IsActive     *bool               `json:"is_active,omitempty"`
-	IsFeatured   *bool               `json:"is_featured,omitempty"`
-	IsVisible    *bool               `json:"is_visible,omitempty"`
-	ItemMetadata []CommerceMetadata  `json:"item_metadata,omitempty"`
-	Media        []CommerceItemMedia `json:"media,omitempty"`
-	Metadata     []CommerceMetadata  `json:"metadata,omitempty"`
+	CreatedAt    *time.Time         `json:"created_at,omitempty"`
+	Description  *string            `json:"description,omitempty"`
+	ID           *string            `json:"id,omitempty"`
+	IsActive     *bool              `json:"is_active,omitempty"`
+	IsFeatured   *bool              `json:"is_featured,omitempty"`
+	IsVisible    *bool              `json:"is_visible,omitempty"`
+	ItemMetadata []CommerceMetadata `json:"item_metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CommerceCollectionMapped `json:"mapped,omitempty"`
+	Media    []CommerceItemMedia       `json:"media,omitempty"`
+	Metadata []CommerceMetadata        `json:"metadata,omitempty"`
 	// The collection's name
 	Name              string                  `json:"name"`
 	ParentID          *string                 `json:"parent_id,omitempty"`
@@ -121,6 +393,13 @@ func (c *CommerceCollection) GetItemMetadata() []CommerceMetadata {
 		return nil
 	}
 	return c.ItemMetadata
+}
+
+func (c *CommerceCollection) GetMapped() *CommerceCollectionMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceCollection) GetMedia() []CommerceItemMedia {

@@ -45,4 +45,5 @@ value := operations.PatchAccountingContactQueryParamFieldsID
 | `PatchAccountingContactQueryParamFieldsMetadata`           | metadata                                                   |
 | `PatchAccountingContactQueryParamFieldsRegistrationNumber` | registration_number                                        |
 | `PatchAccountingContactQueryParamFieldsRaw`                | raw                                                        |
+| `PatchAccountingContactQueryParamFieldsMapped`             | mapped                                                     |
 | `PatchAccountingContactQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                       |

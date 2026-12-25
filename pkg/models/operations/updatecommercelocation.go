@@ -34,6 +34,7 @@ const (
 	UpdateCommerceLocationQueryParamFieldsMedia          UpdateCommerceLocationQueryParamFields = "media"
 	UpdateCommerceLocationQueryParamFieldsMetadata       UpdateCommerceLocationQueryParamFields = "metadata"
 	UpdateCommerceLocationQueryParamFieldsRaw            UpdateCommerceLocationQueryParamFields = "raw"
+	UpdateCommerceLocationQueryParamFieldsMapped         UpdateCommerceLocationQueryParamFields = "mapped"
 	UpdateCommerceLocationQueryParamFieldsCategories     UpdateCommerceLocationQueryParamFields = "categories"
 )
 
@@ -66,6 +67,7 @@ func UpdateCommerceLocationQueryParamFieldsValues() []UpdateCommerceLocationQuer
 		UpdateCommerceLocationQueryParamFieldsMedia,
 		UpdateCommerceLocationQueryParamFieldsMetadata,
 		UpdateCommerceLocationQueryParamFieldsRaw,
+		UpdateCommerceLocationQueryParamFieldsMapped,
 		UpdateCommerceLocationQueryParamFieldsCategories,
 	}
 }
@@ -118,6 +120,8 @@ func (e *UpdateCommerceLocationQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "categories":
 		*e = UpdateCommerceLocationQueryParamFields(v)

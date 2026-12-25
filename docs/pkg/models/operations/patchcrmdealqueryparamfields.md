@@ -37,3 +37,4 @@ value := operations.PatchCrmDealQueryParamFieldsID
 | `PatchCrmDealQueryParamFieldsMetadata`    | metadata                                  |
 | `PatchCrmDealQueryParamFieldsVehicleIds`  | vehicle_ids                               |
 | `PatchCrmDealQueryParamFieldsRaw`         | raw                                       |
+| `PatchCrmDealQueryParamFieldsMapped`      | mapped                                    |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PerformanceReview1 struct {
+}
+
+func (p PerformanceReview1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PerformanceReview1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-performancereview1
+// #endregion class-body-performancereview1
+
+type PerformanceReview5Type string
+
+const (
+	PerformanceReview5TypePerformanceReview1 PerformanceReview5Type = "PerformanceReview_1"
+	PerformanceReview5TypeStr                PerformanceReview5Type = "str"
+	PerformanceReview5TypeNumber             PerformanceReview5Type = "number"
+	PerformanceReview5TypeBoolean            PerformanceReview5Type = "boolean"
+)
+
+type PerformanceReview5 struct {
+	PerformanceReview1 *PerformanceReview1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type PerformanceReview5Type
+}
+
+func CreatePerformanceReview5PerformanceReview1(performanceReview1 PerformanceReview1) PerformanceReview5 {
+	typ := PerformanceReview5TypePerformanceReview1
+
+	return PerformanceReview5{
+		PerformanceReview1: &performanceReview1,
+		Type:               typ,
+	}
+}
+
+func CreatePerformanceReview5Str(str string) PerformanceReview5 {
+	typ := PerformanceReview5TypeStr
+
+	return PerformanceReview5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceReview5Number(number float64) PerformanceReview5 {
+	typ := PerformanceReview5TypeNumber
+
+	return PerformanceReview5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceReview5Boolean(boolean bool) PerformanceReview5 {
+	typ := PerformanceReview5TypeBoolean
+
+	return PerformanceReview5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PerformanceReview5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceReview5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var performanceReview1 PerformanceReview1 = PerformanceReview1{}
+	if err := utils.UnmarshalJSON(data, &performanceReview1, "", true, nil); err == nil {
+		u.PerformanceReview1 = &performanceReview1
+		u.Type = PerformanceReview5TypePerformanceReview1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceReview5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceReview5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceReview5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceReview5", string(data))
+}
+
+func (u PerformanceReview5) MarshalJSON() ([]byte, error) {
+	if u.PerformanceReview1 != nil {
+		return utils.MarshalJSON(u.PerformanceReview1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceReview5: all fields are null")
+}
+
+type PerformanceReviewMappedType string
+
+const (
+	PerformanceReviewMappedTypeMapOfAny                  PerformanceReviewMappedType = "mapOfAny"
+	PerformanceReviewMappedTypeStr                       PerformanceReviewMappedType = "str"
+	PerformanceReviewMappedTypeNumber                    PerformanceReviewMappedType = "number"
+	PerformanceReviewMappedTypeBoolean                   PerformanceReviewMappedType = "boolean"
+	PerformanceReviewMappedTypeArrayOfPerformanceReview5 PerformanceReviewMappedType = "arrayOfPerformanceReview5"
+)
+
+// PerformanceReviewMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PerformanceReviewMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfPerformanceReview5 []PerformanceReview5 `queryParam:"inline" union:"member"`
+
+	Type PerformanceReviewMappedType
+}
+
+func CreatePerformanceReviewMappedMapOfAny(mapOfAny map[string]any) PerformanceReviewMapped {
+	typ := PerformanceReviewMappedTypeMapOfAny
+
+	return PerformanceReviewMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePerformanceReviewMappedStr(str string) PerformanceReviewMapped {
+	typ := PerformanceReviewMappedTypeStr
+
+	return PerformanceReviewMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePerformanceReviewMappedNumber(number float64) PerformanceReviewMapped {
+	typ := PerformanceReviewMappedTypeNumber
+
+	return PerformanceReviewMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePerformanceReviewMappedBoolean(boolean bool) PerformanceReviewMapped {
+	typ := PerformanceReviewMappedTypeBoolean
+
+	return PerformanceReviewMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePerformanceReviewMappedArrayOfPerformanceReview5(arrayOfPerformanceReview5 []PerformanceReview5) PerformanceReviewMapped {
+	typ := PerformanceReviewMappedTypeArrayOfPerformanceReview5
+
+	return PerformanceReviewMapped{
+		ArrayOfPerformanceReview5: arrayOfPerformanceReview5,
+		Type:                      typ,
+	}
+}
+
+func (u *PerformanceReviewMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PerformanceReviewMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PerformanceReviewMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PerformanceReviewMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PerformanceReviewMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PerformanceReviewMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPerformanceReview5 []PerformanceReview5 = []PerformanceReview5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPerformanceReview5, "", true, nil); err == nil {
+		u.ArrayOfPerformanceReview5 = arrayOfPerformanceReview5
+		u.Type = PerformanceReviewMappedTypeArrayOfPerformanceReview5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PerformanceReviewMapped", string(data))
+}
+
+func (u PerformanceReviewMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPerformanceReview5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPerformanceReview5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PerformanceReviewMapped: all fields are null")
+}
 
 type PerformanceReviewStatus string
 
@@ -94,9 +364,11 @@ type PerformanceReview struct {
 	CycleID *string `json:"cycle_id,omitempty"`
 	ID      *string `json:"id,omitempty"`
 	// whether the reviewee acknowledged this review
-	IsAcknowledged *bool                       `json:"is_acknowledged,omitempty"`
-	Metadata       []PerformanceMetadata       `json:"metadata,omitempty"`
-	Questions      []PerformanceReviewQuestion `json:"questions,omitempty"`
+	IsAcknowledged *bool `json:"is_acknowledged,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped    *PerformanceReviewMapped    `json:"mapped,omitempty"`
+	Metadata  []PerformanceMetadata       `json:"metadata,omitempty"`
+	Questions []PerformanceReviewQuestion `json:"questions,omitempty"`
 	// the overall rating/score of this review
 	Rating *float64 `json:"rating,omitempty"`
 	// label of the rating on the provider's scale (e.g. "Exceeds expectations")
@@ -169,6 +441,13 @@ func (p *PerformanceReview) GetIsAcknowledged() *bool {
 		return nil
 	}
 	return p.IsAcknowledged
+}
+
+func (p *PerformanceReview) GetMapped() *PerformanceReviewMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PerformanceReview) GetMetadata() []PerformanceMetadata {

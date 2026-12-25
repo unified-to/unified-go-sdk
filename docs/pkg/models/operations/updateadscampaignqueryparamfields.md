@@ -47,3 +47,4 @@ value := operations.UpdateAdsCampaignQueryParamFieldsID
 | `UpdateAdsCampaignQueryParamFieldsOptimizationScore`        | optimization_score                                          |
 | `UpdateAdsCampaignQueryParamFieldsMetadata`                 | metadata                                                    |
 | `UpdateAdsCampaignQueryParamFieldsRaw`                      | raw                                                         |
+| `UpdateAdsCampaignQueryParamFieldsMapped`                   | mapped                                                      |

@@ -26,6 +26,7 @@ const (
 	UpdateKmsPageQueryParamFieldsHasChildren UpdateKmsPageQueryParamFields = "has_children"
 	UpdateKmsPageQueryParamFieldsWebURL      UpdateKmsPageQueryParamFields = "web_url"
 	UpdateKmsPageQueryParamFieldsRaw         UpdateKmsPageQueryParamFields = "raw"
+	UpdateKmsPageQueryParamFieldsMapped      UpdateKmsPageQueryParamFields = "mapped"
 	UpdateKmsPageQueryParamFieldsContent     UpdateKmsPageQueryParamFields = "content"
 )
 
@@ -50,6 +51,7 @@ func UpdateKmsPageQueryParamFieldsValues() []UpdateKmsPageQueryParamFields {
 		UpdateKmsPageQueryParamFieldsHasChildren,
 		UpdateKmsPageQueryParamFieldsWebURL,
 		UpdateKmsPageQueryParamFieldsRaw,
+		UpdateKmsPageQueryParamFieldsMapped,
 		UpdateKmsPageQueryParamFieldsContent,
 	}
 }
@@ -86,6 +88,8 @@ func (e *UpdateKmsPageQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "web_url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "content":
 		*e = UpdateKmsPageQueryParamFields(v)

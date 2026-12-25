@@ -41,6 +41,7 @@ const (
 	GetTaskTaskQueryParamFieldsStoryPoints     GetTaskTaskQueryParamFields = "story_points"
 	GetTaskTaskQueryParamFieldsOriginalStatus  GetTaskTaskQueryParamFields = "original_status"
 	GetTaskTaskQueryParamFieldsRaw             GetTaskTaskQueryParamFields = "raw"
+	GetTaskTaskQueryParamFieldsMapped          GetTaskTaskQueryParamFields = "mapped"
 )
 
 func (e GetTaskTaskQueryParamFields) ToPointer() *GetTaskTaskQueryParamFields {
@@ -79,6 +80,7 @@ func GetTaskTaskQueryParamFieldsValues() []GetTaskTaskQueryParamFields {
 		GetTaskTaskQueryParamFieldsStoryPoints,
 		GetTaskTaskQueryParamFieldsOriginalStatus,
 		GetTaskTaskQueryParamFieldsRaw,
+		GetTaskTaskQueryParamFieldsMapped,
 	}
 }
 func (e *GetTaskTaskQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -144,6 +146,8 @@ func (e *GetTaskTaskQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "original_status":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetTaskTaskQueryParamFields(v)
 		return nil
 	default:

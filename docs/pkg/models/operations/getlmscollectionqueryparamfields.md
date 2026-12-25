@@ -25,3 +25,4 @@ value := operations.GetLmsCollectionQueryParamFieldsID
 | `GetLmsCollectionQueryParamFieldsParentID`    | parent_id                                     |
 | `GetLmsCollectionQueryParamFieldsMetadata`    | metadata                                      |
 | `GetLmsCollectionQueryParamFieldsRaw`         | raw                                           |
+| `GetLmsCollectionQueryParamFieldsMapped`      | mapped                                        |

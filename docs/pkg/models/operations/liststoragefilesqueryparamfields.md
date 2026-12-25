@@ -35,3 +35,4 @@ value := operations.ListStorageFilesQueryParamFieldsID
 | `ListStorageFilesQueryParamFieldsTags`        | tags                                          |
 | `ListStorageFilesQueryParamFieldsMetadata`    | metadata                                      |
 | `ListStorageFilesQueryParamFieldsRaw`         | raw                                           |
+| `ListStorageFilesQueryParamFieldsMapped`      | mapped                                        |

@@ -42,6 +42,7 @@ const (
 	GetAccountingExpenseQueryParamFieldsExchangeRate     GetAccountingExpenseQueryParamFields = "exchange_rate"
 	GetAccountingExpenseQueryParamFieldsType             GetAccountingExpenseQueryParamFields = "type"
 	GetAccountingExpenseQueryParamFieldsRaw              GetAccountingExpenseQueryParamFields = "raw"
+	GetAccountingExpenseQueryParamFieldsMapped           GetAccountingExpenseQueryParamFields = "mapped"
 )
 
 func (e GetAccountingExpenseQueryParamFields) ToPointer() *GetAccountingExpenseQueryParamFields {
@@ -81,6 +82,7 @@ func GetAccountingExpenseQueryParamFieldsValues() []GetAccountingExpenseQueryPar
 		GetAccountingExpenseQueryParamFieldsExchangeRate,
 		GetAccountingExpenseQueryParamFieldsType,
 		GetAccountingExpenseQueryParamFieldsRaw,
+		GetAccountingExpenseQueryParamFieldsMapped,
 	}
 }
 func (e *GetAccountingExpenseQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -148,6 +150,8 @@ func (e *GetAccountingExpenseQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "type":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAccountingExpenseQueryParamFields(v)
 		return nil
 	default:

@@ -38,3 +38,4 @@ value := operations.GetQmsActionQueryParamFieldsID
 | `GetQmsActionQueryParamFieldsURL`            | url                                          |
 | `GetQmsActionQueryParamFieldsMetadata`       | metadata                                     |
 | `GetQmsActionQueryParamFieldsRaw`            | raw                                          |
+| `GetQmsActionQueryParamFieldsMapped`         | mapped                                       |

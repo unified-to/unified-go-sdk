@@ -20,6 +20,7 @@ const (
 	GetTaskChangeQueryParamFieldsItems     GetTaskChangeQueryParamFields = "items"
 	GetTaskChangeQueryParamFieldsMetadata  GetTaskChangeQueryParamFields = "metadata"
 	GetTaskChangeQueryParamFieldsRaw       GetTaskChangeQueryParamFields = "raw"
+	GetTaskChangeQueryParamFieldsMapped    GetTaskChangeQueryParamFields = "mapped"
 )
 
 func (e GetTaskChangeQueryParamFields) ToPointer() *GetTaskChangeQueryParamFields {
@@ -37,6 +38,7 @@ func GetTaskChangeQueryParamFieldsValues() []GetTaskChangeQueryParamFields {
 		GetTaskChangeQueryParamFieldsItems,
 		GetTaskChangeQueryParamFieldsMetadata,
 		GetTaskChangeQueryParamFieldsRaw,
+		GetTaskChangeQueryParamFieldsMapped,
 	}
 }
 func (e *GetTaskChangeQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -60,6 +62,8 @@ func (e *GetTaskChangeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetTaskChangeQueryParamFields(v)
 		return nil
 	default:

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -44,6 +46,274 @@ func (e *CdpProfileGender) IsExact() bool {
 	return false
 }
 
+type CdpProfile1 struct {
+}
+
+func (c CdpProfile1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CdpProfile1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-cdpprofile1
+// #endregion class-body-cdpprofile1
+
+type CdpProfile5Type string
+
+const (
+	CdpProfile5TypeCdpProfile1 CdpProfile5Type = "CdpProfile_1"
+	CdpProfile5TypeStr         CdpProfile5Type = "str"
+	CdpProfile5TypeNumber      CdpProfile5Type = "number"
+	CdpProfile5TypeBoolean     CdpProfile5Type = "boolean"
+)
+
+type CdpProfile5 struct {
+	CdpProfile1 *CdpProfile1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type CdpProfile5Type
+}
+
+func CreateCdpProfile5CdpProfile1(cdpProfile1 CdpProfile1) CdpProfile5 {
+	typ := CdpProfile5TypeCdpProfile1
+
+	return CdpProfile5{
+		CdpProfile1: &cdpProfile1,
+		Type:        typ,
+	}
+}
+
+func CreateCdpProfile5Str(str string) CdpProfile5 {
+	typ := CdpProfile5TypeStr
+
+	return CdpProfile5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpProfile5Number(number float64) CdpProfile5 {
+	typ := CdpProfile5TypeNumber
+
+	return CdpProfile5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpProfile5Boolean(boolean bool) CdpProfile5 {
+	typ := CdpProfile5TypeBoolean
+
+	return CdpProfile5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CdpProfile5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpProfile5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var cdpProfile1 CdpProfile1 = CdpProfile1{}
+	if err := utils.UnmarshalJSON(data, &cdpProfile1, "", true, nil); err == nil {
+		u.CdpProfile1 = &cdpProfile1
+		u.Type = CdpProfile5TypeCdpProfile1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpProfile5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpProfile5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpProfile5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpProfile5", string(data))
+}
+
+func (u CdpProfile5) MarshalJSON() ([]byte, error) {
+	if u.CdpProfile1 != nil {
+		return utils.MarshalJSON(u.CdpProfile1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpProfile5: all fields are null")
+}
+
+type CdpProfileMappedType string
+
+const (
+	CdpProfileMappedTypeMapOfAny           CdpProfileMappedType = "mapOfAny"
+	CdpProfileMappedTypeStr                CdpProfileMappedType = "str"
+	CdpProfileMappedTypeNumber             CdpProfileMappedType = "number"
+	CdpProfileMappedTypeBoolean            CdpProfileMappedType = "boolean"
+	CdpProfileMappedTypeArrayOfCdpProfile5 CdpProfileMappedType = "arrayOfCdpProfile5"
+)
+
+// CdpProfileMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CdpProfileMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCdpProfile5 []CdpProfile5  `queryParam:"inline" union:"member"`
+
+	Type CdpProfileMappedType
+}
+
+func CreateCdpProfileMappedMapOfAny(mapOfAny map[string]any) CdpProfileMapped {
+	typ := CdpProfileMappedTypeMapOfAny
+
+	return CdpProfileMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCdpProfileMappedStr(str string) CdpProfileMapped {
+	typ := CdpProfileMappedTypeStr
+
+	return CdpProfileMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpProfileMappedNumber(number float64) CdpProfileMapped {
+	typ := CdpProfileMappedTypeNumber
+
+	return CdpProfileMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpProfileMappedBoolean(boolean bool) CdpProfileMapped {
+	typ := CdpProfileMappedTypeBoolean
+
+	return CdpProfileMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCdpProfileMappedArrayOfCdpProfile5(arrayOfCdpProfile5 []CdpProfile5) CdpProfileMapped {
+	typ := CdpProfileMappedTypeArrayOfCdpProfile5
+
+	return CdpProfileMapped{
+		ArrayOfCdpProfile5: arrayOfCdpProfile5,
+		Type:               typ,
+	}
+}
+
+func (u *CdpProfileMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpProfileMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CdpProfileMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpProfileMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpProfileMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpProfileMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCdpProfile5 []CdpProfile5 = []CdpProfile5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCdpProfile5, "", true, nil); err == nil {
+		u.ArrayOfCdpProfile5 = arrayOfCdpProfile5
+		u.Type = CdpProfileMappedTypeArrayOfCdpProfile5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpProfileMapped", string(data))
+}
+
+func (u CdpProfileMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCdpProfile5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCdpProfile5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpProfileMapped: all fields are null")
+}
+
 type CdpProfile struct {
 	// The address of the profile
 	Address *PropertyCdpProfileAddress `json:"address,omitempty"`
@@ -69,6 +339,8 @@ type CdpProfile struct {
 	IsAnonymous *bool `json:"is_anonymous,omitempty"`
 	// The last name of the profile
 	LastName *string `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *CdpProfileMapped `json:"mapped,omitempty"`
 	// The traits/attributes of the profile
 	Metadata []CdpMetadata `json:"metadata,omitempty"`
 	// The full name of the profile
@@ -180,6 +452,13 @@ func (c *CdpProfile) GetLastName() *string {
 		return nil
 	}
 	return c.LastName
+}
+
+func (c *CdpProfile) GetMapped() *CdpProfileMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CdpProfile) GetMetadata() []CdpMetadata {

@@ -27,6 +27,7 @@ const (
 	GetShippingTrackingQueryParamFieldsCarrierStatusDescription GetShippingTrackingQueryParamFields = "carrier_status_description"
 	GetShippingTrackingQueryParamFieldsMetadata                 GetShippingTrackingQueryParamFields = "metadata"
 	GetShippingTrackingQueryParamFieldsRaw                      GetShippingTrackingQueryParamFields = "raw"
+	GetShippingTrackingQueryParamFieldsMapped                   GetShippingTrackingQueryParamFields = "mapped"
 )
 
 func (e GetShippingTrackingQueryParamFields) ToPointer() *GetShippingTrackingQueryParamFields {
@@ -51,6 +52,7 @@ func GetShippingTrackingQueryParamFieldsValues() []GetShippingTrackingQueryParam
 		GetShippingTrackingQueryParamFieldsCarrierStatusDescription,
 		GetShippingTrackingQueryParamFieldsMetadata,
 		GetShippingTrackingQueryParamFieldsRaw,
+		GetShippingTrackingQueryParamFieldsMapped,
 	}
 }
 func (e *GetShippingTrackingQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *GetShippingTrackingQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetShippingTrackingQueryParamFields(v)
 		return nil
 	default:

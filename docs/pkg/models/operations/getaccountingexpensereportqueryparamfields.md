@@ -39,3 +39,4 @@ value := operations.GetAccountingExpensereportQueryParamFieldsID
 | `GetAccountingExpensereportQueryParamFieldsOrganizationID`   | organization_id                                              |
 | `GetAccountingExpensereportQueryParamFieldsMetadata`         | metadata                                                     |
 | `GetAccountingExpensereportQueryParamFieldsRaw`              | raw                                                          |
+| `GetAccountingExpensereportQueryParamFieldsMapped`           | mapped                                                       |

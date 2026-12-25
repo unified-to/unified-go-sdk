@@ -34,3 +34,4 @@ value := operations.PatchCrmEventQueryParamFieldsID
 | `PatchCrmEventQueryParamFieldsUserID`         | user_id                                       |
 | `PatchCrmEventQueryParamFieldsMetadata`       | metadata                                      |
 | `PatchCrmEventQueryParamFieldsRaw`            | raw                                           |
+| `PatchCrmEventQueryParamFieldsMapped`         | mapped                                        |

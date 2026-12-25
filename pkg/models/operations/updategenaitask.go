@@ -37,6 +37,7 @@ const (
 	UpdateGenaiTaskQueryParamFieldsAgentID                UpdateGenaiTaskQueryParamFields = "agent_id"
 	UpdateGenaiTaskQueryParamFieldsOrganizationID         UpdateGenaiTaskQueryParamFields = "organization_id"
 	UpdateGenaiTaskQueryParamFieldsRaw                    UpdateGenaiTaskQueryParamFields = "raw"
+	UpdateGenaiTaskQueryParamFieldsMapped                 UpdateGenaiTaskQueryParamFields = "mapped"
 )
 
 func (e UpdateGenaiTaskQueryParamFields) ToPointer() *UpdateGenaiTaskQueryParamFields {
@@ -71,6 +72,7 @@ func UpdateGenaiTaskQueryParamFieldsValues() []UpdateGenaiTaskQueryParamFields {
 		UpdateGenaiTaskQueryParamFieldsAgentID,
 		UpdateGenaiTaskQueryParamFieldsOrganizationID,
 		UpdateGenaiTaskQueryParamFieldsRaw,
+		UpdateGenaiTaskQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateGenaiTaskQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -128,6 +130,8 @@ func (e *UpdateGenaiTaskQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "organization_id":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateGenaiTaskQueryParamFields(v)
 		return nil
 	default:

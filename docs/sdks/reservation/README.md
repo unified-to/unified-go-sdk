@@ -50,13 +50,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("52481d59-11e4-4b5a-80ad-417dbc623c0c"),
+            ID: unifiedgosdk.Pointer("71791c17-8105-4a24-b119-4008ce093483"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-17T19:08:31.680Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-18T00:08:34.253Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -65,7 +65,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReservation != nil {
-        // handle response
+        switch res.CommerceReservation.Mapped.Type {
+            case shared.CommerceReservationMappedTypeMapOfAny:
+                // res.CommerceReservation.Mapped.MapOfAny is populated
+            case shared.CommerceReservationMappedTypeStr:
+                // res.CommerceReservation.Mapped.Str is populated
+            case shared.CommerceReservationMappedTypeNumber:
+                // res.CommerceReservation.Mapped.Number is populated
+            case shared.CommerceReservationMappedTypeBoolean:
+                // res.CommerceReservation.Mapped.Boolean is populated
+            case shared.CommerceReservationMappedTypeArrayOfCommerceReservation5:
+                // res.CommerceReservation.Mapped.ArrayOfCommerceReservation5 is populated
+        }
+
     }
 }
 ```
@@ -127,7 +139,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("985c7bb3-0b85-419f-87b3-b52053ca6dd4"),
+            ID: unifiedgosdk.Pointer("8ce2cdad-db43-4a99-97d8-56ad5c5c93df"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -164,7 +176,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-22T03:03:07.656Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-22T05:25:45.295Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -173,7 +185,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```
@@ -211,6 +235,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -228,7 +253,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReservation != nil {
-        // handle response
+        switch res.CommerceReservation.Mapped.Type {
+            case shared.CommerceReservationMappedTypeMapOfAny:
+                // res.CommerceReservation.Mapped.MapOfAny is populated
+            case shared.CommerceReservationMappedTypeStr:
+                // res.CommerceReservation.Mapped.Str is populated
+            case shared.CommerceReservationMappedTypeNumber:
+                // res.CommerceReservation.Mapped.Number is populated
+            case shared.CommerceReservationMappedTypeBoolean:
+                // res.CommerceReservation.Mapped.Boolean is populated
+            case shared.CommerceReservationMappedTypeArrayOfCommerceReservation5:
+                // res.CommerceReservation.Mapped.ArrayOfCommerceReservation5 is populated
+        }
+
     }
 }
 ```
@@ -266,6 +303,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -283,7 +321,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```
@@ -447,13 +497,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("3533607c-0dac-4804-8f29-74fff0060f2b"),
+            ID: unifiedgosdk.Pointer("08ed08d0-ff00-4ae9-bd75-b880b70199b0"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-17T19:08:31.680Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-18T00:08:34.254Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -463,7 +513,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReservation != nil {
-        // handle response
+        switch res.CommerceReservation.Mapped.Type {
+            case shared.CommerceReservationMappedTypeMapOfAny:
+                // res.CommerceReservation.Mapped.MapOfAny is populated
+            case shared.CommerceReservationMappedTypeStr:
+                // res.CommerceReservation.Mapped.Str is populated
+            case shared.CommerceReservationMappedTypeNumber:
+                // res.CommerceReservation.Mapped.Number is populated
+            case shared.CommerceReservationMappedTypeBoolean:
+                // res.CommerceReservation.Mapped.Boolean is populated
+            case shared.CommerceReservationMappedTypeArrayOfCommerceReservation5:
+                // res.CommerceReservation.Mapped.ArrayOfCommerceReservation5 is populated
+        }
+
     }
 }
 ```
@@ -525,7 +587,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("72f0e79b-f195-48f0-9cb7-a5195bbb4a10"),
+            ID: unifiedgosdk.Pointer("406afe03-d272-4d73-b67e-f328022a7e57"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -562,7 +624,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-22T03:03:07.657Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-22T05:25:45.297Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -572,7 +634,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```
@@ -738,13 +812,13 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("alford.schiller@icloud.com"),
             GuestName: unifiedgosdk.Pointer("Alford Schiller"),
             GuestPhone: unifiedgosdk.Pointer("(849) 626-2062"),
-            ID: unifiedgosdk.Pointer("3533607c-0dac-4804-8f29-74fff0060f2b"),
+            ID: unifiedgosdk.Pointer("08ed08d0-ff00-4ae9-bd75-b880b70199b0"),
             Metadata: []shared.CommerceMetadata{},
             Notes: unifiedgosdk.Pointer("Despecto stultus calculus."),
             Size: unifiedgosdk.Pointer[float64](10.0),
             StartAt: types.MustNewTimeFromString("2021-12-18T00:40:25.125Z"),
             Status: shared.CommerceReservationStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-01-17T19:08:31.680Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-01-18T00:08:34.254Z"),
             URL: unifiedgosdk.Pointer("https://wee-tuba.biz/"),
         },
         ConnectionID: "<id>",
@@ -754,7 +828,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CommerceReservation != nil {
-        // handle response
+        switch res.CommerceReservation.Mapped.Type {
+            case shared.CommerceReservationMappedTypeMapOfAny:
+                // res.CommerceReservation.Mapped.MapOfAny is populated
+            case shared.CommerceReservationMappedTypeStr:
+                // res.CommerceReservation.Mapped.Str is populated
+            case shared.CommerceReservationMappedTypeNumber:
+                // res.CommerceReservation.Mapped.Number is populated
+            case shared.CommerceReservationMappedTypeBoolean:
+                // res.CommerceReservation.Mapped.Boolean is populated
+            case shared.CommerceReservationMappedTypeArrayOfCommerceReservation5:
+                // res.CommerceReservation.Mapped.ArrayOfCommerceReservation5 is populated
+        }
+
     }
 }
 ```
@@ -816,7 +902,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("72f0e79b-f195-48f0-9cb7-a5195bbb4a10"),
+            ID: unifiedgosdk.Pointer("406afe03-d272-4d73-b67e-f328022a7e57"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -853,7 +939,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-22T03:03:07.657Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-22T05:25:45.297Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -863,7 +949,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```

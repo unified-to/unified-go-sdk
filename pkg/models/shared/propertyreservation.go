@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyReservation1 struct {
+}
+
+func (p PropertyReservation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyReservation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyreservation1
+// #endregion class-body-propertyreservation1
+
+type PropertyReservation5Type string
+
+const (
+	PropertyReservation5TypePropertyReservation1 PropertyReservation5Type = "PropertyReservation_1"
+	PropertyReservation5TypeStr                  PropertyReservation5Type = "str"
+	PropertyReservation5TypeNumber               PropertyReservation5Type = "number"
+	PropertyReservation5TypeBoolean              PropertyReservation5Type = "boolean"
+)
+
+type PropertyReservation5 struct {
+	PropertyReservation1 *PropertyReservation1 `queryParam:"inline" union:"member"`
+	Str                  *string               `queryParam:"inline" union:"member"`
+	Number               *float64              `queryParam:"inline" union:"member"`
+	Boolean              *bool                 `queryParam:"inline" union:"member"`
+
+	Type PropertyReservation5Type
+}
+
+func CreatePropertyReservation5PropertyReservation1(propertyReservation1 PropertyReservation1) PropertyReservation5 {
+	typ := PropertyReservation5TypePropertyReservation1
+
+	return PropertyReservation5{
+		PropertyReservation1: &propertyReservation1,
+		Type:                 typ,
+	}
+}
+
+func CreatePropertyReservation5Str(str string) PropertyReservation5 {
+	typ := PropertyReservation5TypeStr
+
+	return PropertyReservation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyReservation5Number(number float64) PropertyReservation5 {
+	typ := PropertyReservation5TypeNumber
+
+	return PropertyReservation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyReservation5Boolean(boolean bool) PropertyReservation5 {
+	typ := PropertyReservation5TypeBoolean
+
+	return PropertyReservation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyReservation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyReservation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyReservation1 PropertyReservation1 = PropertyReservation1{}
+	if err := utils.UnmarshalJSON(data, &propertyReservation1, "", true, nil); err == nil {
+		u.PropertyReservation1 = &propertyReservation1
+		u.Type = PropertyReservation5TypePropertyReservation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyReservation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyReservation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyReservation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyReservation5", string(data))
+}
+
+func (u PropertyReservation5) MarshalJSON() ([]byte, error) {
+	if u.PropertyReservation1 != nil {
+		return utils.MarshalJSON(u.PropertyReservation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyReservation5: all fields are null")
+}
+
+type PropertyReservationMappedType string
+
+const (
+	PropertyReservationMappedTypeMapOfAny                    PropertyReservationMappedType = "mapOfAny"
+	PropertyReservationMappedTypeStr                         PropertyReservationMappedType = "str"
+	PropertyReservationMappedTypeNumber                      PropertyReservationMappedType = "number"
+	PropertyReservationMappedTypeBoolean                     PropertyReservationMappedType = "boolean"
+	PropertyReservationMappedTypeArrayOfPropertyReservation5 PropertyReservationMappedType = "arrayOfPropertyReservation5"
+)
+
+// PropertyReservationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyReservationMapped struct {
+	MapOfAny                    map[string]any         `queryParam:"inline" union:"member"`
+	Str                         *string                `queryParam:"inline" union:"member"`
+	Number                      *float64               `queryParam:"inline" union:"member"`
+	Boolean                     *bool                  `queryParam:"inline" union:"member"`
+	ArrayOfPropertyReservation5 []PropertyReservation5 `queryParam:"inline" union:"member"`
+
+	Type PropertyReservationMappedType
+}
+
+func CreatePropertyReservationMappedMapOfAny(mapOfAny map[string]any) PropertyReservationMapped {
+	typ := PropertyReservationMappedTypeMapOfAny
+
+	return PropertyReservationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyReservationMappedStr(str string) PropertyReservationMapped {
+	typ := PropertyReservationMappedTypeStr
+
+	return PropertyReservationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyReservationMappedNumber(number float64) PropertyReservationMapped {
+	typ := PropertyReservationMappedTypeNumber
+
+	return PropertyReservationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyReservationMappedBoolean(boolean bool) PropertyReservationMapped {
+	typ := PropertyReservationMappedTypeBoolean
+
+	return PropertyReservationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyReservationMappedArrayOfPropertyReservation5(arrayOfPropertyReservation5 []PropertyReservation5) PropertyReservationMapped {
+	typ := PropertyReservationMappedTypeArrayOfPropertyReservation5
+
+	return PropertyReservationMapped{
+		ArrayOfPropertyReservation5: arrayOfPropertyReservation5,
+		Type:                        typ,
+	}
+}
+
+func (u *PropertyReservationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyReservationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyReservationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyReservationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyReservationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyReservationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyReservation5 []PropertyReservation5 = []PropertyReservation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyReservation5, "", true, nil); err == nil {
+		u.ArrayOfPropertyReservation5 = arrayOfPropertyReservation5
+		u.Type = PropertyReservationMappedTypeArrayOfPropertyReservation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyReservationMapped", string(data))
+}
+
+func (u PropertyReservationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyReservation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyReservation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyReservationMapped: all fields are null")
+}
 
 // PropertyReservationStatus - the reservation status
 type PropertyReservationStatus string
@@ -89,6 +359,8 @@ type PropertyReservation struct {
 	LineItems []PropertyLineitem `json:"line_items,omitempty"`
 	// pointer to the Property Listing that is booked
 	ListingID *string `json:"listing_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyReservationMapped `json:"mapped,omitempty"`
 	// custom field values
 	Metadata []PropertyMetadata `json:"metadata,omitempty"`
 	// number of nights
@@ -261,6 +533,13 @@ func (p *PropertyReservation) GetListingID() *string {
 		return nil
 	}
 	return p.ListingID
+}
+
+func (p *PropertyReservation) GetMapped() *PropertyReservationMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyReservation) GetMetadata() []PropertyMetadata {

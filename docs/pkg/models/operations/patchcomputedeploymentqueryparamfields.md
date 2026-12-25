@@ -32,3 +32,4 @@ value := operations.PatchComputeDeploymentQueryParamFieldsID
 | `PatchComputeDeploymentQueryParamFieldsError`            | error                                                    |
 | `PatchComputeDeploymentQueryParamFieldsMetadata`         | metadata                                                 |
 | `PatchComputeDeploymentQueryParamFieldsRaw`              | raw                                                      |
+| `PatchComputeDeploymentQueryParamFieldsMapped`           | mapped                                                   |

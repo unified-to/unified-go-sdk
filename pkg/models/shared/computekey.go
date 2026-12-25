@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ComputeKey1 struct {
+}
+
+func (c ComputeKey1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeKey1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computekey1
+// #endregion class-body-computekey1
+
+type ComputeKey5Type string
+
+const (
+	ComputeKey5TypeComputeKey1 ComputeKey5Type = "ComputeKey_1"
+	ComputeKey5TypeStr         ComputeKey5Type = "str"
+	ComputeKey5TypeNumber      ComputeKey5Type = "number"
+	ComputeKey5TypeBoolean     ComputeKey5Type = "boolean"
+)
+
+type ComputeKey5 struct {
+	ComputeKey1 *ComputeKey1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type ComputeKey5Type
+}
+
+func CreateComputeKey5ComputeKey1(computeKey1 ComputeKey1) ComputeKey5 {
+	typ := ComputeKey5TypeComputeKey1
+
+	return ComputeKey5{
+		ComputeKey1: &computeKey1,
+		Type:        typ,
+	}
+}
+
+func CreateComputeKey5Str(str string) ComputeKey5 {
+	typ := ComputeKey5TypeStr
+
+	return ComputeKey5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeKey5Number(number float64) ComputeKey5 {
+	typ := ComputeKey5TypeNumber
+
+	return ComputeKey5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeKey5Boolean(boolean bool) ComputeKey5 {
+	typ := ComputeKey5TypeBoolean
+
+	return ComputeKey5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeKey5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeKey5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeKey1 ComputeKey1 = ComputeKey1{}
+	if err := utils.UnmarshalJSON(data, &computeKey1, "", true, nil); err == nil {
+		u.ComputeKey1 = &computeKey1
+		u.Type = ComputeKey5TypeComputeKey1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeKey5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeKey5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeKey5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeKey5", string(data))
+}
+
+func (u ComputeKey5) MarshalJSON() ([]byte, error) {
+	if u.ComputeKey1 != nil {
+		return utils.MarshalJSON(u.ComputeKey1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeKey5: all fields are null")
+}
+
+type ComputeKeyMappedType string
+
+const (
+	ComputeKeyMappedTypeMapOfAny           ComputeKeyMappedType = "mapOfAny"
+	ComputeKeyMappedTypeStr                ComputeKeyMappedType = "str"
+	ComputeKeyMappedTypeNumber             ComputeKeyMappedType = "number"
+	ComputeKeyMappedTypeBoolean            ComputeKeyMappedType = "boolean"
+	ComputeKeyMappedTypeArrayOfComputeKey5 ComputeKeyMappedType = "arrayOfComputeKey5"
+)
+
+// ComputeKeyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeKeyMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfComputeKey5 []ComputeKey5  `queryParam:"inline" union:"member"`
+
+	Type ComputeKeyMappedType
+}
+
+func CreateComputeKeyMappedMapOfAny(mapOfAny map[string]any) ComputeKeyMapped {
+	typ := ComputeKeyMappedTypeMapOfAny
+
+	return ComputeKeyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeKeyMappedStr(str string) ComputeKeyMapped {
+	typ := ComputeKeyMappedTypeStr
+
+	return ComputeKeyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeKeyMappedNumber(number float64) ComputeKeyMapped {
+	typ := ComputeKeyMappedTypeNumber
+
+	return ComputeKeyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeKeyMappedBoolean(boolean bool) ComputeKeyMapped {
+	typ := ComputeKeyMappedTypeBoolean
+
+	return ComputeKeyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeKeyMappedArrayOfComputeKey5(arrayOfComputeKey5 []ComputeKey5) ComputeKeyMapped {
+	typ := ComputeKeyMappedTypeArrayOfComputeKey5
+
+	return ComputeKeyMapped{
+		ArrayOfComputeKey5: arrayOfComputeKey5,
+		Type:               typ,
+	}
+}
+
+func (u *ComputeKeyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeKeyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeKeyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeKeyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeKeyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeKeyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeKey5 []ComputeKey5 = []ComputeKey5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeKey5, "", true, nil); err == nil {
+		u.ArrayOfComputeKey5 = arrayOfComputeKey5
+		u.Type = ComputeKeyMappedTypeArrayOfComputeKey5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeKeyMapped", string(data))
+}
+
+func (u ComputeKeyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeKey5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeKey5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeKeyMapped: all fields are null")
+}
 
 // ComputeKeyType - The kind of credential
 type ComputeKeyType string
@@ -52,8 +322,10 @@ type ComputeKey struct {
 	// Unique identifier for the key
 	ID *string `json:"id,omitempty"`
 	// The instance this key is scoped to, for per-instance keys
-	InstanceID *string           `json:"instance_id,omitempty"`
-	Metadata   []ComputeMetadata `json:"metadata,omitempty"`
+	InstanceID *string `json:"instance_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ComputeKeyMapped `json:"mapped,omitempty"`
+	Metadata []ComputeMetadata `json:"metadata,omitempty"`
 	// Display name of the key
 	Name *string `json:"name,omitempty"`
 	// SSH private key generated by the vendor; returned only in the create response
@@ -118,6 +390,13 @@ func (c *ComputeKey) GetInstanceID() *string {
 		return nil
 	}
 	return c.InstanceID
+}
+
+func (c *ComputeKey) GetMapped() *ComputeKeyMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeKey) GetMetadata() []ComputeMetadata {

@@ -34,6 +34,7 @@ const (
 	PatchCrmCompanyQueryParamFieldsDomains     PatchCrmCompanyQueryParamFields = "domains"
 	PatchCrmCompanyQueryParamFieldsLogoURL     PatchCrmCompanyQueryParamFields = "logo_url"
 	PatchCrmCompanyQueryParamFieldsRaw         PatchCrmCompanyQueryParamFields = "raw"
+	PatchCrmCompanyQueryParamFieldsMapped      PatchCrmCompanyQueryParamFields = "mapped"
 )
 
 func (e PatchCrmCompanyQueryParamFields) ToPointer() *PatchCrmCompanyQueryParamFields {
@@ -65,6 +66,7 @@ func PatchCrmCompanyQueryParamFieldsValues() []PatchCrmCompanyQueryParamFields {
 		PatchCrmCompanyQueryParamFieldsDomains,
 		PatchCrmCompanyQueryParamFieldsLogoURL,
 		PatchCrmCompanyQueryParamFieldsRaw,
+		PatchCrmCompanyQueryParamFieldsMapped,
 	}
 }
 func (e *PatchCrmCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *PatchCrmCompanyQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "logo_url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchCrmCompanyQueryParamFields(v)
 		return nil
 	default:

@@ -34,3 +34,4 @@ value := operations.GetPlmDocumentQueryParamFieldsID
 | `GetPlmDocumentQueryParamFieldsURL`              | url                                              |
 | `GetPlmDocumentQueryParamFieldsMetadata`         | metadata                                         |
 | `GetPlmDocumentQueryParamFieldsRaw`              | raw                                              |
+| `GetPlmDocumentQueryParamFieldsMapped`           | mapped                                           |

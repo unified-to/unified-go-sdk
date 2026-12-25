@@ -43,13 +43,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("354bf71d-4ad0-44f4-8444-7bd4aeaa70b2"),
+            ID: unifiedgosdk.Pointer("9347055a-e94c-4bbc-a169-f8e9003e5b66"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T05:35:44.321Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T06:22:16.963Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -58,7 +58,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```
@@ -96,6 +108,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -113,7 +126,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```
@@ -222,13 +247,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("fd1bd10d-ec5b-4fe7-8dc2-acf41536af2e"),
+            ID: unifiedgosdk.Pointer("c09ad45d-2b25-464e-8c1a-f37667963758"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T05:35:44.321Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T06:22:16.963Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -238,7 +263,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```
@@ -348,13 +385,13 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
             Currency: unifiedgosdk.Pointer("JOD"),
             Description: unifiedgosdk.Pointer("Torrens volaticus comburo."),
-            ID: unifiedgosdk.Pointer("fd1bd10d-ec5b-4fe7-8dc2-acf41536af2e"),
+            ID: unifiedgosdk.Pointer("c09ad45d-2b25-464e-8c1a-f37667963758"),
             IsBillable: unifiedgosdk.Pointer(true),
             Metadata: []shared.LegalMetadata{},
             Minutes: unifiedgosdk.Pointer[float64](390.0),
             RateAmount: unifiedgosdk.Pointer[float64](637.0),
             TotalAmount: unifiedgosdk.Pointer[float64](4140.5),
-            UpdatedAt: types.MustNewTimeFromString("2022-07-02T05:35:44.321Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-07-02T06:22:16.963Z"),
             WorkedAt: types.MustNewTimeFromString("2022-05-06T03:26:03.756Z"),
         },
         ConnectionID: "<id>",
@@ -364,7 +401,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalTimeentry != nil {
-        // handle response
+        switch res.LegalTimeentry.Mapped.Type {
+            case shared.LegalTimeentryMappedTypeMapOfAny:
+                // res.LegalTimeentry.Mapped.MapOfAny is populated
+            case shared.LegalTimeentryMappedTypeStr:
+                // res.LegalTimeentry.Mapped.Str is populated
+            case shared.LegalTimeentryMappedTypeNumber:
+                // res.LegalTimeentry.Mapped.Number is populated
+            case shared.LegalTimeentryMappedTypeBoolean:
+                // res.LegalTimeentry.Mapped.Boolean is populated
+            case shared.LegalTimeentryMappedTypeArrayOfLegalTimeentry5:
+                // res.LegalTimeentry.Mapped.ArrayOfLegalTimeentry5 is populated
+        }
+
     }
 }
 ```

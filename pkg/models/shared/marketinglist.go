@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type MarketingList1 struct {
+}
+
+func (m MarketingList1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MarketingList1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-marketinglist1
+// #endregion class-body-marketinglist1
+
+type MarketingList5Type string
+
+const (
+	MarketingList5TypeMarketingList1 MarketingList5Type = "MarketingList_1"
+	MarketingList5TypeStr            MarketingList5Type = "str"
+	MarketingList5TypeNumber         MarketingList5Type = "number"
+	MarketingList5TypeBoolean        MarketingList5Type = "boolean"
+)
+
+type MarketingList5 struct {
+	MarketingList1 *MarketingList1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type MarketingList5Type
+}
+
+func CreateMarketingList5MarketingList1(marketingList1 MarketingList1) MarketingList5 {
+	typ := MarketingList5TypeMarketingList1
+
+	return MarketingList5{
+		MarketingList1: &marketingList1,
+		Type:           typ,
+	}
+}
+
+func CreateMarketingList5Str(str string) MarketingList5 {
+	typ := MarketingList5TypeStr
+
+	return MarketingList5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMarketingList5Number(number float64) MarketingList5 {
+	typ := MarketingList5TypeNumber
+
+	return MarketingList5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMarketingList5Boolean(boolean bool) MarketingList5 {
+	typ := MarketingList5TypeBoolean
+
+	return MarketingList5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *MarketingList5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MarketingList5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var marketingList1 MarketingList1 = MarketingList1{}
+	if err := utils.UnmarshalJSON(data, &marketingList1, "", true, nil); err == nil {
+		u.MarketingList1 = &marketingList1
+		u.Type = MarketingList5TypeMarketingList1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MarketingList5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MarketingList5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MarketingList5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MarketingList5", string(data))
+}
+
+func (u MarketingList5) MarshalJSON() ([]byte, error) {
+	if u.MarketingList1 != nil {
+		return utils.MarshalJSON(u.MarketingList1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MarketingList5: all fields are null")
+}
+
+type MarketingListMappedType string
+
+const (
+	MarketingListMappedTypeMapOfAny              MarketingListMappedType = "mapOfAny"
+	MarketingListMappedTypeStr                   MarketingListMappedType = "str"
+	MarketingListMappedTypeNumber                MarketingListMappedType = "number"
+	MarketingListMappedTypeBoolean               MarketingListMappedType = "boolean"
+	MarketingListMappedTypeArrayOfMarketingList5 MarketingListMappedType = "arrayOfMarketingList5"
+)
+
+// MarketingListMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type MarketingListMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfMarketingList5 []MarketingList5 `queryParam:"inline" union:"member"`
+
+	Type MarketingListMappedType
+}
+
+func CreateMarketingListMappedMapOfAny(mapOfAny map[string]any) MarketingListMapped {
+	typ := MarketingListMappedTypeMapOfAny
+
+	return MarketingListMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateMarketingListMappedStr(str string) MarketingListMapped {
+	typ := MarketingListMappedTypeStr
+
+	return MarketingListMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMarketingListMappedNumber(number float64) MarketingListMapped {
+	typ := MarketingListMappedTypeNumber
+
+	return MarketingListMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMarketingListMappedBoolean(boolean bool) MarketingListMapped {
+	typ := MarketingListMappedTypeBoolean
+
+	return MarketingListMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateMarketingListMappedArrayOfMarketingList5(arrayOfMarketingList5 []MarketingList5) MarketingListMapped {
+	typ := MarketingListMappedTypeArrayOfMarketingList5
+
+	return MarketingListMapped{
+		ArrayOfMarketingList5: arrayOfMarketingList5,
+		Type:                  typ,
+	}
+}
+
+func (u *MarketingListMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MarketingListMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = MarketingListMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MarketingListMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MarketingListMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MarketingListMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfMarketingList5 []MarketingList5 = []MarketingList5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfMarketingList5, "", true, nil); err == nil {
+		u.ArrayOfMarketingList5 = arrayOfMarketingList5
+		u.Type = MarketingListMappedTypeArrayOfMarketingList5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MarketingListMapped", string(data))
+}
+
+func (u MarketingListMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfMarketingList5 != nil {
+		return utils.MarshalJSON(u.ArrayOfMarketingList5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MarketingListMapped: all fields are null")
+}
 
 // MarketingList - Mailing List
 type MarketingList struct {
@@ -16,10 +286,12 @@ type MarketingList struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	EndAt *time.Time `json:"end_at,omitempty"`
 	// Identifier for this list
-	ID       *string             `json:"id,omitempty"`
-	IsActive *bool               `json:"is_active,omitempty"`
-	Language *string             `json:"language,omitempty"`
-	Metadata []MarketingMetadata `json:"metadata,omitempty"`
+	ID       *string `json:"id,omitempty"`
+	IsActive *bool   `json:"is_active,omitempty"`
+	Language *string `json:"language,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *MarketingListMapped `json:"mapped,omitempty"`
+	Metadata []MarketingMetadata  `json:"metadata,omitempty"`
 	// The list's name
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this list
@@ -95,6 +367,13 @@ func (m *MarketingList) GetLanguage() *string {
 		return nil
 	}
 	return m.Language
+}
+
+func (m *MarketingList) GetMapped() *MarketingListMapped {
+	if m == nil {
+		return nil
+	}
+	return m.Mapped
 }
 
 func (m *MarketingList) GetMetadata() []MarketingMetadata {

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AtsActivity1 struct {
+}
+
+func (a AtsActivity1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsActivity1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atsactivity1
+// #endregion class-body-atsactivity1
+
+type AtsActivity5Type string
+
+const (
+	AtsActivity5TypeAtsActivity1 AtsActivity5Type = "AtsActivity_1"
+	AtsActivity5TypeStr          AtsActivity5Type = "str"
+	AtsActivity5TypeNumber       AtsActivity5Type = "number"
+	AtsActivity5TypeBoolean      AtsActivity5Type = "boolean"
+)
+
+type AtsActivity5 struct {
+	AtsActivity1 *AtsActivity1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type AtsActivity5Type
+}
+
+func CreateAtsActivity5AtsActivity1(atsActivity1 AtsActivity1) AtsActivity5 {
+	typ := AtsActivity5TypeAtsActivity1
+
+	return AtsActivity5{
+		AtsActivity1: &atsActivity1,
+		Type:         typ,
+	}
+}
+
+func CreateAtsActivity5Str(str string) AtsActivity5 {
+	typ := AtsActivity5TypeStr
+
+	return AtsActivity5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsActivity5Number(number float64) AtsActivity5 {
+	typ := AtsActivity5TypeNumber
+
+	return AtsActivity5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsActivity5Boolean(boolean bool) AtsActivity5 {
+	typ := AtsActivity5TypeBoolean
+
+	return AtsActivity5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsActivity5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsActivity5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsActivity1 AtsActivity1 = AtsActivity1{}
+	if err := utils.UnmarshalJSON(data, &atsActivity1, "", true, nil); err == nil {
+		u.AtsActivity1 = &atsActivity1
+		u.Type = AtsActivity5TypeAtsActivity1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsActivity5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsActivity5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsActivity5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsActivity5", string(data))
+}
+
+func (u AtsActivity5) MarshalJSON() ([]byte, error) {
+	if u.AtsActivity1 != nil {
+		return utils.MarshalJSON(u.AtsActivity1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsActivity5: all fields are null")
+}
+
+type AtsActivityMappedType string
+
+const (
+	AtsActivityMappedTypeMapOfAny            AtsActivityMappedType = "mapOfAny"
+	AtsActivityMappedTypeStr                 AtsActivityMappedType = "str"
+	AtsActivityMappedTypeNumber              AtsActivityMappedType = "number"
+	AtsActivityMappedTypeBoolean             AtsActivityMappedType = "boolean"
+	AtsActivityMappedTypeArrayOfAtsActivity5 AtsActivityMappedType = "arrayOfAtsActivity5"
+)
+
+// AtsActivityMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsActivityMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAtsActivity5 []AtsActivity5 `queryParam:"inline" union:"member"`
+
+	Type AtsActivityMappedType
+}
+
+func CreateAtsActivityMappedMapOfAny(mapOfAny map[string]any) AtsActivityMapped {
+	typ := AtsActivityMappedTypeMapOfAny
+
+	return AtsActivityMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsActivityMappedStr(str string) AtsActivityMapped {
+	typ := AtsActivityMappedTypeStr
+
+	return AtsActivityMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsActivityMappedNumber(number float64) AtsActivityMapped {
+	typ := AtsActivityMappedTypeNumber
+
+	return AtsActivityMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsActivityMappedBoolean(boolean bool) AtsActivityMapped {
+	typ := AtsActivityMappedTypeBoolean
+
+	return AtsActivityMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsActivityMappedArrayOfAtsActivity5(arrayOfAtsActivity5 []AtsActivity5) AtsActivityMapped {
+	typ := AtsActivityMappedTypeArrayOfAtsActivity5
+
+	return AtsActivityMapped{
+		ArrayOfAtsActivity5: arrayOfAtsActivity5,
+		Type:                typ,
+	}
+}
+
+func (u *AtsActivityMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsActivityMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsActivityMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsActivityMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsActivityMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsActivityMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsActivity5 []AtsActivity5 = []AtsActivity5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsActivity5, "", true, nil); err == nil {
+		u.ArrayOfAtsActivity5 = arrayOfAtsActivity5
+		u.Type = AtsActivityMappedTypeArrayOfAtsActivity5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsActivityMapped", string(data))
+}
+
+func (u AtsActivityMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsActivity5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsActivity5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsActivityMapped: all fields are null")
+}
 
 type AtsActivityType string
 
@@ -58,12 +328,14 @@ type AtsActivity struct {
 	InterviewID *string                  `json:"interview_id,omitempty"`
 	IsPrivate   *bool                    `json:"is_private,omitempty"`
 	JobID       *string                  `json:"job_id,omitempty"`
-	Metadata    []AtsMetadata            `json:"metadata,omitempty"`
-	Raw         map[string]any           `json:"raw,omitempty"`
-	SubType     *string                  `json:"sub_type,omitempty"`
-	Title       *string                  `json:"title,omitempty"`
-	To          []AtsEmail               `json:"to,omitempty"`
-	Type        *AtsActivityType         `json:"type,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AtsActivityMapped `json:"mapped,omitempty"`
+	Metadata []AtsMetadata      `json:"metadata,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
+	SubType  *string            `json:"sub_type,omitempty"`
+	Title    *string            `json:"title,omitempty"`
+	To       []AtsEmail         `json:"to,omitempty"`
+	Type     *AtsActivityType   `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// id values of the recruiters associated with the activity.
@@ -170,6 +442,13 @@ func (a *AtsActivity) GetJobID() *string {
 		return nil
 	}
 	return a.JobID
+}
+
+func (a *AtsActivity) GetMapped() *AtsActivityMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsActivity) GetMetadata() []AtsMetadata {

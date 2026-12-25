@@ -57,7 +57,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("0e640642-bf61-4c80-a747-e63139ddd71e"),
+            ID: unifiedgosdk.Pointer("b6a3f605-2af5-4377-bf74-20cdc90f4bef"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -72,11 +72,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-05-01T22:40:22.480Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-02T12:41:17.809Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-28T19:54:54.701Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-29T11:14:40.685Z"),
         },
         ConnectionID: "<id>",
     })
@@ -84,7 +84,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```
@@ -122,6 +134,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -139,7 +152,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```
@@ -262,7 +287,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("44444930-7e4e-418b-84a2-640a683e6236"),
+            ID: unifiedgosdk.Pointer("ba6d3921-c455-43a4-a0f8-9012ba14abbf"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -277,11 +302,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-05-01T22:40:22.486Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-02T12:41:17.817Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-28T19:54:54.707Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-29T11:14:40.694Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -290,7 +315,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```
@@ -414,7 +451,7 @@ func main() {
             },
             GpuCount: unifiedgosdk.Pointer[float64](0.0),
             HasInternetAccess: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("44444930-7e4e-418b-84a2-640a683e6236"),
+            ID: unifiedgosdk.Pointer("ba6d3921-c455-43a4-a0f8-9012ba14abbf"),
             Image: unifiedgosdk.Pointer("ubuntu:24.04"),
             Market: shared.MarketSpot.ToPointer(),
             MemoryMb: unifiedgosdk.Pointer[float64](2048.0),
@@ -429,11 +466,11 @@ func main() {
                 Port: unifiedgosdk.Pointer[float64](22.0),
                 Username: unifiedgosdk.Pointer("root"),
             },
-            StartedAt: types.MustNewTimeFromString("2025-05-01T22:40:22.486Z"),
+            StartedAt: types.MustNewTimeFromString("2025-05-02T12:41:17.817Z"),
             Status: shared.ComputeInstanceStatusError.ToPointer(),
             StatusReason: unifiedgosdk.Pointer("Alioqui reiciendis arca."),
             Type: shared.ComputeInstanceTypeBaremetal.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-07-28T19:54:54.707Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-07-29T11:14:40.694Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -442,7 +479,19 @@ func main() {
         log.Fatal(err)
     }
     if res.ComputeInstance != nil {
-        // handle response
+        switch res.ComputeInstance.Mapped.Type {
+            case shared.ComputeInstanceMappedTypeMapOfAny:
+                // res.ComputeInstance.Mapped.MapOfAny is populated
+            case shared.ComputeInstanceMappedTypeStr:
+                // res.ComputeInstance.Mapped.Str is populated
+            case shared.ComputeInstanceMappedTypeNumber:
+                // res.ComputeInstance.Mapped.Number is populated
+            case shared.ComputeInstanceMappedTypeBoolean:
+                // res.ComputeInstance.Mapped.Boolean is populated
+            case shared.ComputeInstanceMappedTypeArrayOfComputeInstance5:
+                // res.ComputeInstance.Mapped.ArrayOfComputeInstance5 is populated
+        }
+
     }
 }
 ```

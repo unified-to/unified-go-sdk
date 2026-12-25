@@ -39,3 +39,4 @@ value := operations.GetAffiliateConversionQueryParamFieldsID
 | `GetAffiliateConversionQueryParamFieldsDeliveredAt`           | delivered_at                                                  |
 | `GetAffiliateConversionQueryParamFieldsMetadata`              | metadata                                                      |
 | `GetAffiliateConversionQueryParamFieldsRaw`                   | raw                                                           |
+| `GetAffiliateConversionQueryParamFieldsMapped`                | mapped                                                        |

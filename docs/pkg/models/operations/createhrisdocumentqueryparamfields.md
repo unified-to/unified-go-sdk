@@ -26,3 +26,4 @@ value := operations.CreateHrisDocumentQueryParamFieldsID
 | `CreateHrisDocumentQueryParamFieldsCompanyID`    | company_id                                       |
 | `CreateHrisDocumentQueryParamFieldsMetadata`     | metadata                                         |
 | `CreateHrisDocumentQueryParamFieldsRaw`          | raw                                              |
+| `CreateHrisDocumentQueryParamFieldsMapped`       | mapped                                           |

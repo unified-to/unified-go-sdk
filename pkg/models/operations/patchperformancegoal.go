@@ -31,6 +31,7 @@ const (
 	PatchPerformanceGoalQueryParamFieldsMilestones  PatchPerformanceGoalQueryParamFields = "milestones"
 	PatchPerformanceGoalQueryParamFieldsMetadata    PatchPerformanceGoalQueryParamFields = "metadata"
 	PatchPerformanceGoalQueryParamFieldsRaw         PatchPerformanceGoalQueryParamFields = "raw"
+	PatchPerformanceGoalQueryParamFieldsMapped      PatchPerformanceGoalQueryParamFields = "mapped"
 )
 
 func (e PatchPerformanceGoalQueryParamFields) ToPointer() *PatchPerformanceGoalQueryParamFields {
@@ -59,6 +60,7 @@ func PatchPerformanceGoalQueryParamFieldsValues() []PatchPerformanceGoalQueryPar
 		PatchPerformanceGoalQueryParamFieldsMilestones,
 		PatchPerformanceGoalQueryParamFieldsMetadata,
 		PatchPerformanceGoalQueryParamFieldsRaw,
+		PatchPerformanceGoalQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPerformanceGoalQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *PatchPerformanceGoalQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPerformanceGoalQueryParamFields(v)
 		return nil
 	default:

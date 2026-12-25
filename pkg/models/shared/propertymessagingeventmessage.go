@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PropertyMessagingEventMessage1 struct {
+}
+
+func (p PropertyMessagingEventMessage1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyMessagingEventMessage1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertymessagingeventmessage1
+// #endregion class-body-propertymessagingeventmessage1
+
+type PropertyMessagingEventMessage5Type string
+
+const (
+	PropertyMessagingEventMessage5TypePropertyMessagingEventMessage1 PropertyMessagingEventMessage5Type = "property_MessagingEvent_message_1"
+	PropertyMessagingEventMessage5TypeStr                            PropertyMessagingEventMessage5Type = "str"
+	PropertyMessagingEventMessage5TypeNumber                         PropertyMessagingEventMessage5Type = "number"
+	PropertyMessagingEventMessage5TypeBoolean                        PropertyMessagingEventMessage5Type = "boolean"
+)
+
+type PropertyMessagingEventMessage5 struct {
+	PropertyMessagingEventMessage1 *PropertyMessagingEventMessage1 `queryParam:"inline" union:"member"`
+	Str                            *string                         `queryParam:"inline" union:"member"`
+	Number                         *float64                        `queryParam:"inline" union:"member"`
+	Boolean                        *bool                           `queryParam:"inline" union:"member"`
+
+	Type PropertyMessagingEventMessage5Type
+}
+
+func CreatePropertyMessagingEventMessage5PropertyMessagingEventMessage1(propertyMessagingEventMessage1 PropertyMessagingEventMessage1) PropertyMessagingEventMessage5 {
+	typ := PropertyMessagingEventMessage5TypePropertyMessagingEventMessage1
+
+	return PropertyMessagingEventMessage5{
+		PropertyMessagingEventMessage1: &propertyMessagingEventMessage1,
+		Type:                           typ,
+	}
+}
+
+func CreatePropertyMessagingEventMessage5Str(str string) PropertyMessagingEventMessage5 {
+	typ := PropertyMessagingEventMessage5TypeStr
+
+	return PropertyMessagingEventMessage5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyMessagingEventMessage5Number(number float64) PropertyMessagingEventMessage5 {
+	typ := PropertyMessagingEventMessage5TypeNumber
+
+	return PropertyMessagingEventMessage5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyMessagingEventMessage5Boolean(boolean bool) PropertyMessagingEventMessage5 {
+	typ := PropertyMessagingEventMessage5TypeBoolean
+
+	return PropertyMessagingEventMessage5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyMessagingEventMessage5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyMessagingEventMessage5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyMessagingEventMessage1 PropertyMessagingEventMessage1 = PropertyMessagingEventMessage1{}
+	if err := utils.UnmarshalJSON(data, &propertyMessagingEventMessage1, "", true, nil); err == nil {
+		u.PropertyMessagingEventMessage1 = &propertyMessagingEventMessage1
+		u.Type = PropertyMessagingEventMessage5TypePropertyMessagingEventMessage1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyMessagingEventMessage5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyMessagingEventMessage5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyMessagingEventMessage5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyMessagingEventMessage5", string(data))
+}
+
+func (u PropertyMessagingEventMessage5) MarshalJSON() ([]byte, error) {
+	if u.PropertyMessagingEventMessage1 != nil {
+		return utils.MarshalJSON(u.PropertyMessagingEventMessage1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyMessagingEventMessage5: all fields are null")
+}
+
+type PropertyMessagingEventMessageMappedType string
+
+const (
+	PropertyMessagingEventMessageMappedTypeMapOfAny                              PropertyMessagingEventMessageMappedType = "mapOfAny"
+	PropertyMessagingEventMessageMappedTypeStr                                   PropertyMessagingEventMessageMappedType = "str"
+	PropertyMessagingEventMessageMappedTypeNumber                                PropertyMessagingEventMessageMappedType = "number"
+	PropertyMessagingEventMessageMappedTypeBoolean                               PropertyMessagingEventMessageMappedType = "boolean"
+	PropertyMessagingEventMessageMappedTypeArrayOfPropertyMessagingEventMessage5 PropertyMessagingEventMessageMappedType = "arrayOfPropertyMessagingEventMessage5"
+)
+
+// PropertyMessagingEventMessageMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyMessagingEventMessageMapped struct {
+	MapOfAny                              map[string]any                   `queryParam:"inline" union:"member"`
+	Str                                   *string                          `queryParam:"inline" union:"member"`
+	Number                                *float64                         `queryParam:"inline" union:"member"`
+	Boolean                               *bool                            `queryParam:"inline" union:"member"`
+	ArrayOfPropertyMessagingEventMessage5 []PropertyMessagingEventMessage5 `queryParam:"inline" union:"member"`
+
+	Type PropertyMessagingEventMessageMappedType
+}
+
+func CreatePropertyMessagingEventMessageMappedMapOfAny(mapOfAny map[string]any) PropertyMessagingEventMessageMapped {
+	typ := PropertyMessagingEventMessageMappedTypeMapOfAny
+
+	return PropertyMessagingEventMessageMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyMessagingEventMessageMappedStr(str string) PropertyMessagingEventMessageMapped {
+	typ := PropertyMessagingEventMessageMappedTypeStr
+
+	return PropertyMessagingEventMessageMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyMessagingEventMessageMappedNumber(number float64) PropertyMessagingEventMessageMapped {
+	typ := PropertyMessagingEventMessageMappedTypeNumber
+
+	return PropertyMessagingEventMessageMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyMessagingEventMessageMappedBoolean(boolean bool) PropertyMessagingEventMessageMapped {
+	typ := PropertyMessagingEventMessageMappedTypeBoolean
+
+	return PropertyMessagingEventMessageMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyMessagingEventMessageMappedArrayOfPropertyMessagingEventMessage5(arrayOfPropertyMessagingEventMessage5 []PropertyMessagingEventMessage5) PropertyMessagingEventMessageMapped {
+	typ := PropertyMessagingEventMessageMappedTypeArrayOfPropertyMessagingEventMessage5
+
+	return PropertyMessagingEventMessageMapped{
+		ArrayOfPropertyMessagingEventMessage5: arrayOfPropertyMessagingEventMessage5,
+		Type:                                  typ,
+	}
+}
+
+func (u *PropertyMessagingEventMessageMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyMessagingEventMessageMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyMessagingEventMessageMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyMessagingEventMessageMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyMessagingEventMessageMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyMessagingEventMessageMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyMessagingEventMessage5 []PropertyMessagingEventMessage5 = []PropertyMessagingEventMessage5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyMessagingEventMessage5, "", true, nil); err == nil {
+		u.ArrayOfPropertyMessagingEventMessage5 = arrayOfPropertyMessagingEventMessage5
+		u.Type = PropertyMessagingEventMessageMappedTypeArrayOfPropertyMessagingEventMessage5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyMessagingEventMessageMapped", string(data))
+}
+
+func (u PropertyMessagingEventMessageMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyMessagingEventMessage5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyMessagingEventMessage5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyMessagingEventMessageMapped: all fields are null")
+}
 
 type PropertyMessagingEventMessage struct {
 	Attachments []MessagingAttachment `json:"attachments,omitempty"`
@@ -23,6 +293,8 @@ type PropertyMessagingEventMessage struct {
 	HiddenMembers []MessagingMember `json:"hidden_members,omitempty"`
 	ID            *string           `json:"id,omitempty"`
 	IsUnread      *bool             `json:"is_unread,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyMessagingEventMessageMapped `json:"mapped,omitempty"`
 	// for email systems, this field represents the CC value
 	MentionedMembers []MessagingMember `json:"mentioned_members,omitempty"`
 	// The message body as plain text
@@ -123,6 +395,13 @@ func (p *PropertyMessagingEventMessage) GetIsUnread() *bool {
 		return nil
 	}
 	return p.IsUnread
+}
+
+func (p *PropertyMessagingEventMessage) GetMapped() *PropertyMessagingEventMessageMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyMessagingEventMessage) GetMentionedMembers() []MessagingMember {

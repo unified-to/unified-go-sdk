@@ -38,3 +38,4 @@ value := operations.CreateComputeServiceQueryParamFieldsID
 | `CreateComputeServiceQueryParamFieldsEnv`               | env                                                     |
 | `CreateComputeServiceQueryParamFieldsMetadata`          | metadata                                                |
 | `CreateComputeServiceQueryParamFieldsRaw`               | raw                                                     |
+| `CreateComputeServiceQueryParamFieldsMapped`            | mapped                                                  |

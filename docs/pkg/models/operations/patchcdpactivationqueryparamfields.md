@@ -28,3 +28,4 @@ value := operations.PatchCdpActivationQueryParamFieldsID
 | `PatchCdpActivationQueryParamFieldsIsEnabled`     | is_enabled                                        |
 | `PatchCdpActivationQueryParamFieldsMetadata`      | metadata                                          |
 | `PatchCdpActivationQueryParamFieldsRaw`           | raw                                               |
+| `PatchCdpActivationQueryParamFieldsMapped`        | mapped                                            |

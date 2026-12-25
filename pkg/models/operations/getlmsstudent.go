@@ -24,6 +24,7 @@ const (
 	GetLmsStudentQueryParamFieldsImageURL         GetLmsStudentQueryParamFields = "image_url"
 	GetLmsStudentQueryParamFieldsMetadata         GetLmsStudentQueryParamFields = "metadata"
 	GetLmsStudentQueryParamFieldsRaw              GetLmsStudentQueryParamFields = "raw"
+	GetLmsStudentQueryParamFieldsMapped           GetLmsStudentQueryParamFields = "mapped"
 	GetLmsStudentQueryParamFieldsUnifiedPersonIds GetLmsStudentQueryParamFields = "__unified_person_ids"
 )
 
@@ -46,6 +47,7 @@ func GetLmsStudentQueryParamFieldsValues() []GetLmsStudentQueryParamFields {
 		GetLmsStudentQueryParamFieldsImageURL,
 		GetLmsStudentQueryParamFieldsMetadata,
 		GetLmsStudentQueryParamFieldsRaw,
+		GetLmsStudentQueryParamFieldsMapped,
 		GetLmsStudentQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -78,6 +80,8 @@ func (e *GetLmsStudentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = GetLmsStudentQueryParamFields(v)

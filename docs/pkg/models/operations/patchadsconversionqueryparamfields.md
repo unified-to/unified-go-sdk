@@ -31,5 +31,6 @@ value := operations.PatchAdsConversionQueryParamFieldsID
 | `PatchAdsConversionQueryParamFieldsIsPrimary`           | is_primary                                              |
 | `PatchAdsConversionQueryParamFieldsMetadata`            | metadata                                                |
 | `PatchAdsConversionQueryParamFieldsRaw`                 | raw                                                     |
+| `PatchAdsConversionQueryParamFieldsMapped`              | mapped                                                  |
 | `PatchAdsConversionQueryParamFieldsPromotedID`          | promoted_id                                             |
 | `PatchAdsConversionQueryParamFieldsURLRules`            | url_rules                                               |

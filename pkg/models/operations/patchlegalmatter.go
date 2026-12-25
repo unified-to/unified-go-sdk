@@ -37,6 +37,7 @@ const (
 	PatchLegalMatterQueryParamFieldsStatuteOfLimitationsAt PatchLegalMatterQueryParamFields = "statute_of_limitations_at"
 	PatchLegalMatterQueryParamFieldsMetadata               PatchLegalMatterQueryParamFields = "metadata"
 	PatchLegalMatterQueryParamFieldsRaw                    PatchLegalMatterQueryParamFields = "raw"
+	PatchLegalMatterQueryParamFieldsMapped                 PatchLegalMatterQueryParamFields = "mapped"
 )
 
 func (e PatchLegalMatterQueryParamFields) ToPointer() *PatchLegalMatterQueryParamFields {
@@ -71,6 +72,7 @@ func PatchLegalMatterQueryParamFieldsValues() []PatchLegalMatterQueryParamFields
 		PatchLegalMatterQueryParamFieldsStatuteOfLimitationsAt,
 		PatchLegalMatterQueryParamFieldsMetadata,
 		PatchLegalMatterQueryParamFieldsRaw,
+		PatchLegalMatterQueryParamFieldsMapped,
 	}
 }
 func (e *PatchLegalMatterQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -128,6 +130,8 @@ func (e *PatchLegalMatterQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchLegalMatterQueryParamFields(v)
 		return nil
 	default:

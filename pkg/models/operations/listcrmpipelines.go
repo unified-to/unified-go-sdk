@@ -22,6 +22,7 @@ const (
 	ListCrmPipelinesQueryParamFieldsStages          ListCrmPipelinesQueryParamFields = "stages"
 	ListCrmPipelinesQueryParamFieldsMetadata        ListCrmPipelinesQueryParamFields = "metadata"
 	ListCrmPipelinesQueryParamFieldsRaw             ListCrmPipelinesQueryParamFields = "raw"
+	ListCrmPipelinesQueryParamFieldsMapped          ListCrmPipelinesQueryParamFields = "mapped"
 )
 
 func (e ListCrmPipelinesQueryParamFields) ToPointer() *ListCrmPipelinesQueryParamFields {
@@ -41,6 +42,7 @@ func ListCrmPipelinesQueryParamFieldsValues() []ListCrmPipelinesQueryParamFields
 		ListCrmPipelinesQueryParamFieldsStages,
 		ListCrmPipelinesQueryParamFieldsMetadata,
 		ListCrmPipelinesQueryParamFieldsRaw,
+		ListCrmPipelinesQueryParamFieldsMapped,
 	}
 }
 func (e *ListCrmPipelinesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *ListCrmPipelinesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListCrmPipelinesQueryParamFields(v)
 		return nil
 	default:

@@ -30,3 +30,4 @@ value := operations.PatchAtsInterviewQueryParamFieldsID
 | `PatchAtsInterviewQueryParamFieldsExternalEventXref` | external_event_xref                                  |
 | `PatchAtsInterviewQueryParamFieldsMetadata`          | metadata                                             |
 | `PatchAtsInterviewQueryParamFieldsRaw`               | raw                                                  |
+| `PatchAtsInterviewQueryParamFieldsMapped`            | mapped                                               |

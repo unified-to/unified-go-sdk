@@ -32,6 +32,7 @@ const (
 	PatchDmsAppointmentQueryParamFieldsServices       PatchDmsAppointmentQueryParamFields = "services"
 	PatchDmsAppointmentQueryParamFieldsMetadata       PatchDmsAppointmentQueryParamFields = "metadata"
 	PatchDmsAppointmentQueryParamFieldsRaw            PatchDmsAppointmentQueryParamFields = "raw"
+	PatchDmsAppointmentQueryParamFieldsMapped         PatchDmsAppointmentQueryParamFields = "mapped"
 )
 
 func (e PatchDmsAppointmentQueryParamFields) ToPointer() *PatchDmsAppointmentQueryParamFields {
@@ -61,6 +62,7 @@ func PatchDmsAppointmentQueryParamFieldsValues() []PatchDmsAppointmentQueryParam
 		PatchDmsAppointmentQueryParamFieldsServices,
 		PatchDmsAppointmentQueryParamFieldsMetadata,
 		PatchDmsAppointmentQueryParamFieldsRaw,
+		PatchDmsAppointmentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchDmsAppointmentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *PatchDmsAppointmentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchDmsAppointmentQueryParamFields(v)
 		return nil
 	default:

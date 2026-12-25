@@ -34,3 +34,4 @@ value := operations.UpdateCrmEventQueryParamFieldsID
 | `UpdateCrmEventQueryParamFieldsUserID`         | user_id                                        |
 | `UpdateCrmEventQueryParamFieldsMetadata`       | metadata                                       |
 | `UpdateCrmEventQueryParamFieldsRaw`            | raw                                            |
+| `UpdateCrmEventQueryParamFieldsMapped`         | mapped                                         |

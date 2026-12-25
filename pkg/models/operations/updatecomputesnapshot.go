@@ -24,6 +24,7 @@ const (
 	UpdateComputeSnapshotQueryParamFieldsExpiresAt  UpdateComputeSnapshotQueryParamFields = "expires_at"
 	UpdateComputeSnapshotQueryParamFieldsMetadata   UpdateComputeSnapshotQueryParamFields = "metadata"
 	UpdateComputeSnapshotQueryParamFieldsRaw        UpdateComputeSnapshotQueryParamFields = "raw"
+	UpdateComputeSnapshotQueryParamFieldsMapped     UpdateComputeSnapshotQueryParamFields = "mapped"
 )
 
 func (e UpdateComputeSnapshotQueryParamFields) ToPointer() *UpdateComputeSnapshotQueryParamFields {
@@ -45,6 +46,7 @@ func UpdateComputeSnapshotQueryParamFieldsValues() []UpdateComputeSnapshotQueryP
 		UpdateComputeSnapshotQueryParamFieldsExpiresAt,
 		UpdateComputeSnapshotQueryParamFieldsMetadata,
 		UpdateComputeSnapshotQueryParamFieldsRaw,
+		UpdateComputeSnapshotQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateComputeSnapshotQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *UpdateComputeSnapshotQueryParamFields) UnmarshalJSON(data []byte) error
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateComputeSnapshotQueryParamFields(v)
 		return nil
 	default:

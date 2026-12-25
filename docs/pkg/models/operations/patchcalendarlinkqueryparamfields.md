@@ -27,3 +27,4 @@ value := operations.PatchCalendarLinkQueryParamFieldsID
 | `PatchCalendarLinkQueryParamFieldsPriceCurrency` | price_currency                                   |
 | `PatchCalendarLinkQueryParamFieldsMetadata`      | metadata                                         |
 | `PatchCalendarLinkQueryParamFieldsRaw`           | raw                                              |
+| `PatchCalendarLinkQueryParamFieldsMapped`        | mapped                                           |

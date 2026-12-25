@@ -43,6 +43,7 @@ const (
 	GetPaymentPaymentQueryParamFieldsNetAmount      GetPaymentPaymentQueryParamFields = "net_amount"
 	GetPaymentPaymentQueryParamFieldsMetadata       GetPaymentPaymentQueryParamFields = "metadata"
 	GetPaymentPaymentQueryParamFieldsRaw            GetPaymentPaymentQueryParamFields = "raw"
+	GetPaymentPaymentQueryParamFieldsMapped         GetPaymentPaymentQueryParamFields = "mapped"
 )
 
 func (e GetPaymentPaymentQueryParamFields) ToPointer() *GetPaymentPaymentQueryParamFields {
@@ -83,6 +84,7 @@ func GetPaymentPaymentQueryParamFieldsValues() []GetPaymentPaymentQueryParamFiel
 		GetPaymentPaymentQueryParamFieldsNetAmount,
 		GetPaymentPaymentQueryParamFieldsMetadata,
 		GetPaymentPaymentQueryParamFieldsRaw,
+		GetPaymentPaymentQueryParamFieldsMapped,
 	}
 }
 func (e *GetPaymentPaymentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -152,6 +154,8 @@ func (e *GetPaymentPaymentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPaymentPaymentQueryParamFields(v)
 		return nil
 	default:

@@ -120,10 +120,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("f40e36eb-5a3e-46df-955a-6ba6a01a5791"),
+            ID: unifiedgosdk.Pointer("6a6bfee3-0a31-405d-99af-29ab536845de"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:52:05.738Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:58:46.515Z"),
         },
         ConnectionID: "<id>",
     })
@@ -131,7 +131,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsProperty != nil {
-        // handle response
+        switch res.AnalyticsProperty.Mapped.Type {
+            case shared.AnalyticsPropertyMappedTypeMapOfAny:
+                // res.AnalyticsProperty.Mapped.MapOfAny is populated
+            case shared.AnalyticsPropertyMappedTypeStr:
+                // res.AnalyticsProperty.Mapped.Str is populated
+            case shared.AnalyticsPropertyMappedTypeNumber:
+                // res.AnalyticsProperty.Mapped.Number is populated
+            case shared.AnalyticsPropertyMappedTypeBoolean:
+                // res.AnalyticsProperty.Mapped.Boolean is populated
+            case shared.AnalyticsPropertyMappedTypeArrayOfAnalyticsProperty5:
+                // res.AnalyticsProperty.Mapped.ArrayOfAnalyticsProperty5 is populated
+        }
+
     }
 }
 ```
@@ -199,7 +211,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("1ea70d06-05eb-4c7a-a242-4c3091fe9b69"),
+            ID: unifiedgosdk.Pointer("a1298434-a8c4-45df-8e2b-8050b9e6428b"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -217,7 +229,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T13:58:14.865Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T11:38:52.668Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -226,7 +238,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```
@@ -281,14 +305,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("389debd8-3314-4748-9eda-dd451cbc86eb"),
+            ID: unifiedgosdk.Pointer("3e09b4b1-f95e-4fbb-86d7-0d5fb7a0c024"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-09T03:37:01.807Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-09T08:35:53.302Z"),
         },
         ConnectionID: "<id>",
     })
@@ -296,7 +320,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```
@@ -349,13 +385,13 @@ func main() {
         PropertyConversation: shared.PropertyConversation{
             CreatedAt: types.MustNewTimeFromString("2022-06-20T00:02:46.530Z"),
             GuestName: unifiedgosdk.Pointer("Maida Funk"),
-            ID: unifiedgosdk.Pointer("a85b9380-bd49-46dc-8168-7087dcf3ed17"),
+            ID: unifiedgosdk.Pointer("978057e2-d4e7-4569-8f02-47011529fbbd"),
             IsUnread: unifiedgosdk.Pointer(false),
             Messages: []shared.PropertyMessage{
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2025-05-28T04:30:25.564Z"),
-                    ID: unifiedgosdk.Pointer("74456005-a508-4ba8-95a1-acc6414ed451"),
+                    CreatedAt: types.MustNewTimeFromString("2025-05-28T19:29:11.100Z"),
+                    ID: unifiedgosdk.Pointer("7216ae95-fcaa-4d89-b177-59c52f67b661"),
                     IsAutomatic: unifiedgosdk.Pointer(false),
                     Message: unifiedgosdk.Pointer("Sophismata admitto colo."),
                     SenderName: unifiedgosdk.Pointer("Maida Funk"),
@@ -363,8 +399,8 @@ func main() {
                 },
                 shared.PropertyMessage{
                     Attachments: []shared.PropertyAttachment{},
-                    CreatedAt: types.MustNewTimeFromString("2026-06-23T12:04:03.801Z"),
-                    ID: unifiedgosdk.Pointer("83ef80b0-0dd1-44db-bfdf-971021076a23"),
+                    CreatedAt: types.MustNewTimeFromString("2026-06-24T08:30:32.169Z"),
+                    ID: unifiedgosdk.Pointer("59e28706-2784-4e81-b528-60e73ca98229"),
                     Message: unifiedgosdk.Pointer("Aufero torrens tonsor aequitas torqueo curiositas cimentarius repellendus auditor."),
                     SenderName: unifiedgosdk.Pointer("Alysson Sanford"),
                     SenderType: shared.SenderTypeHost.ToPointer(),
@@ -372,7 +408,7 @@ func main() {
             },
             Metadata: []shared.PropertyMetadata{},
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-23T12:04:03.801Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-24T08:30:32.169Z"),
         },
         ConnectionID: "<id>",
     })
@@ -380,7 +416,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyConversation != nil {
-        // handle response
+        switch res.PropertyConversation.Mapped.Type {
+            case shared.PropertyConversationMappedTypeMapOfAny:
+                // res.PropertyConversation.Mapped.MapOfAny is populated
+            case shared.PropertyConversationMappedTypeStr:
+                // res.PropertyConversation.Mapped.Str is populated
+            case shared.PropertyConversationMappedTypeNumber:
+                // res.PropertyConversation.Mapped.Number is populated
+            case shared.PropertyConversationMappedTypeBoolean:
+                // res.PropertyConversation.Mapped.Boolean is populated
+            case shared.PropertyConversationMappedTypeArrayOfPropertyConversation5:
+                // res.PropertyConversation.Mapped.ArrayOfPropertyConversation5 is populated
+        }
+
     }
 }
 ```
@@ -448,7 +496,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("7098ca73-406d-4427-b21c-893830919878"),
+            ID: unifiedgosdk.Pointer("aebff98a-2c09-426b-ac43-22523eccc19c"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -462,7 +510,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-13T01:24:45.788Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T18:22:00.612Z"),
         },
         ConnectionID: "<id>",
     })
@@ -470,7 +518,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```
@@ -525,7 +585,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("a83ca04c-29ca-427a-abbf-fd86def627f5"),
+            ID: unifiedgosdk.Pointer("eba63745-f259-450c-a04d-f0877472ac87"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -533,7 +593,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-27T12:21:51.441Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-27T16:21:16.755Z"),
         },
         ConnectionID: "<id>",
     })
@@ -541,7 +601,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```
@@ -623,7 +695,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("dfa73861-a3f0-4f5d-8add-4dffa27eb570"),
+            ID: unifiedgosdk.Pointer("06042466-89c2-48e2-abf3-9f34c8a180fb"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -640,7 +712,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T10:48:57.002Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T09:14:28.829Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -649,7 +721,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```
@@ -702,14 +786,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("8baf3624-eaff-4ad1-9e05-27d45f75dcad"),
+            ID: unifiedgosdk.Pointer("fd6ea2ae-dc8f-4f6a-b4c2-136187152812"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-24T05:09:00.844Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-24T07:58:26.153Z"),
         },
         ConnectionID: "<id>",
     })
@@ -717,7 +801,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyPayment != nil {
-        // handle response
+        switch res.PropertyPayment.Mapped.Type {
+            case shared.PropertyPaymentMappedTypeMapOfAny:
+                // res.PropertyPayment.Mapped.MapOfAny is populated
+            case shared.PropertyPaymentMappedTypeStr:
+                // res.PropertyPayment.Mapped.Str is populated
+            case shared.PropertyPaymentMappedTypeNumber:
+                // res.PropertyPayment.Mapped.Number is populated
+            case shared.PropertyPaymentMappedTypeBoolean:
+                // res.PropertyPayment.Mapped.Boolean is populated
+            case shared.PropertyPaymentMappedTypeArrayOfPropertyPayment5:
+                // res.PropertyPayment.Mapped.ArrayOfPropertyPayment5 is populated
+        }
+
     }
 }
 ```
@@ -778,7 +874,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("3dd07336-c7bc-46b5-8354-8a4a7d6a3296"),
+            ID: unifiedgosdk.Pointer("160ae067-5024-4a22-bce3-080beda56392"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -791,7 +887,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-18T16:47:20.884Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-19T15:25:46.380Z"),
         },
         ConnectionID: "<id>",
     })
@@ -799,7 +895,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```
@@ -855,9 +963,9 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-12-18T19:14:11.415Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DepositAmount: unifiedgosdk.Pointer[float64](594.54),
-            EndAt: types.MustNewTimeFromString("2027-01-07"),
+            EndAt: types.MustNewTimeFromString("2027-01-08"),
             Guests: unifiedgosdk.Pointer[float64](2.0),
-            ID: unifiedgosdk.Pointer("945a8d91-7c27-41bf-a141-a9f82ae41742"),
+            ID: unifiedgosdk.Pointer("4b39ee0c-85ab-419e-a2c5-b3188423444b"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1665.0),
@@ -879,7 +987,7 @@ func main() {
                     Type: shared.PropertyLineitemTypeTax.ToPointer(),
                 },
             },
-            StartAt: types.MustNewTimeFromString("2026-12-29"),
+            StartAt: types.MustNewTimeFromString("2026-12-30"),
             TotalAmount: unifiedgosdk.Pointer[float64](1981.8),
         },
         ConnectionID: "<id>",
@@ -888,7 +996,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyQuote != nil {
-        // handle response
+        switch res.PropertyQuote.Mapped.Type {
+            case shared.PropertyQuoteMappedTypeMapOfAny:
+                // res.PropertyQuote.Mapped.MapOfAny is populated
+            case shared.PropertyQuoteMappedTypeStr:
+                // res.PropertyQuote.Mapped.Str is populated
+            case shared.PropertyQuoteMappedTypeNumber:
+                // res.PropertyQuote.Mapped.Number is populated
+            case shared.PropertyQuoteMappedTypeBoolean:
+                // res.PropertyQuote.Mapped.Boolean is populated
+            case shared.PropertyQuoteMappedTypeArrayOfPropertyQuote5:
+                // res.PropertyQuote.Mapped.ArrayOfPropertyQuote5 is populated
+        }
+
     }
 }
 ```
@@ -950,7 +1070,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("985c7bb3-0b85-419f-87b3-b52053ca6dd4"),
+            ID: unifiedgosdk.Pointer("8ce2cdad-db43-4a99-97d8-56ad5c5c93df"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -987,7 +1107,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-22T03:03:07.656Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-22T05:25:45.295Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -996,7 +1116,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```
@@ -1057,7 +1189,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("186b37e5-b031-4515-81cf-688dded3db54"),
+            ID: unifiedgosdk.Pointer("d700f864-3124-4500-ae76-46781669f974"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -1071,7 +1203,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-01T21:33:48.928Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-02T02:50:46.889Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1079,7 +1211,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```
@@ -1141,7 +1285,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("59f0cdcc-a3eb-4643-a7d2-6b2407a2c57f"),
+            ID: unifiedgosdk.Pointer("9ae81cce-4d70-4906-89dd-674cfb4bc338"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -1149,7 +1293,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-27T20:15:55.771Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-28T15:57:22.141Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1157,7 +1301,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```
@@ -1209,20 +1365,20 @@ func main() {
     res, err := s.Property.CreatePropertyWorkorder(ctx, operations.CreatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-16T13:53:57.390Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-16T19:57:39.425Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("d117096d-d821-4493-bd2c-b04d3b7669d9"),
+            ID: unifiedgosdk.Pointer("5b8053ff-1b74-4fcb-ad89-773e03645ca9"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-29T10:33:17.875Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-29T13:05:08.641Z"),
         },
         ConnectionID: "<id>",
     })
@@ -1230,7 +1386,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```
@@ -1268,6 +1436,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1285,7 +1454,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsProperty != nil {
-        // handle response
+        switch res.AnalyticsProperty.Mapped.Type {
+            case shared.AnalyticsPropertyMappedTypeMapOfAny:
+                // res.AnalyticsProperty.Mapped.MapOfAny is populated
+            case shared.AnalyticsPropertyMappedTypeStr:
+                // res.AnalyticsProperty.Mapped.Str is populated
+            case shared.AnalyticsPropertyMappedTypeNumber:
+                // res.AnalyticsProperty.Mapped.Number is populated
+            case shared.AnalyticsPropertyMappedTypeBoolean:
+                // res.AnalyticsProperty.Mapped.Boolean is populated
+            case shared.AnalyticsPropertyMappedTypeArrayOfAnalyticsProperty5:
+                // res.AnalyticsProperty.Mapped.ArrayOfAnalyticsProperty5 is populated
+        }
+
     }
 }
 ```
@@ -1323,6 +1504,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1340,7 +1522,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```
@@ -1378,6 +1572,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1395,7 +1590,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```
@@ -1433,6 +1640,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1450,7 +1658,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyConversation != nil {
-        // handle response
+        switch res.PropertyConversation.Mapped.Type {
+            case shared.PropertyConversationMappedTypeMapOfAny:
+                // res.PropertyConversation.Mapped.MapOfAny is populated
+            case shared.PropertyConversationMappedTypeStr:
+                // res.PropertyConversation.Mapped.Str is populated
+            case shared.PropertyConversationMappedTypeNumber:
+                // res.PropertyConversation.Mapped.Number is populated
+            case shared.PropertyConversationMappedTypeBoolean:
+                // res.PropertyConversation.Mapped.Boolean is populated
+            case shared.PropertyConversationMappedTypeArrayOfPropertyConversation5:
+                // res.PropertyConversation.Mapped.ArrayOfPropertyConversation5 is populated
+        }
+
     }
 }
 ```
@@ -1488,6 +1708,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1505,7 +1726,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```
@@ -1543,6 +1776,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1560,7 +1794,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```
@@ -1598,6 +1844,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1615,7 +1862,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```
@@ -1653,6 +1912,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1670,7 +1930,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyPayment != nil {
-        // handle response
+        switch res.PropertyPayment.Mapped.Type {
+            case shared.PropertyPaymentMappedTypeMapOfAny:
+                // res.PropertyPayment.Mapped.MapOfAny is populated
+            case shared.PropertyPaymentMappedTypeStr:
+                // res.PropertyPayment.Mapped.Str is populated
+            case shared.PropertyPaymentMappedTypeNumber:
+                // res.PropertyPayment.Mapped.Number is populated
+            case shared.PropertyPaymentMappedTypeBoolean:
+                // res.PropertyPayment.Mapped.Boolean is populated
+            case shared.PropertyPaymentMappedTypeArrayOfPropertyPayment5:
+                // res.PropertyPayment.Mapped.ArrayOfPropertyPayment5 is populated
+        }
+
     }
 }
 ```
@@ -1708,6 +1980,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1725,7 +1998,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```
@@ -1763,6 +2048,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1780,7 +2066,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyRateplan != nil {
-        // handle response
+        switch res.PropertyRateplan.Mapped.Type {
+            case shared.PropertyRateplanMappedTypeMapOfAny:
+                // res.PropertyRateplan.Mapped.MapOfAny is populated
+            case shared.PropertyRateplanMappedTypeStr:
+                // res.PropertyRateplan.Mapped.Str is populated
+            case shared.PropertyRateplanMappedTypeNumber:
+                // res.PropertyRateplan.Mapped.Number is populated
+            case shared.PropertyRateplanMappedTypeBoolean:
+                // res.PropertyRateplan.Mapped.Boolean is populated
+            case shared.PropertyRateplanMappedTypeArrayOfPropertyRateplan5:
+                // res.PropertyRateplan.Mapped.ArrayOfPropertyRateplan5 is populated
+        }
+
     }
 }
 ```
@@ -1818,6 +2116,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1835,7 +2134,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```
@@ -1873,6 +2184,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1890,7 +2202,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```
@@ -1928,6 +2252,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -1945,7 +2270,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReview != nil {
-        // handle response
+        switch res.PropertyReview.Mapped.Type {
+            case shared.PropertyReviewMappedTypeMapOfAny:
+                // res.PropertyReview.Mapped.MapOfAny is populated
+            case shared.PropertyReviewMappedTypeStr:
+                // res.PropertyReview.Mapped.Str is populated
+            case shared.PropertyReviewMappedTypeNumber:
+                // res.PropertyReview.Mapped.Number is populated
+            case shared.PropertyReviewMappedTypeBoolean:
+                // res.PropertyReview.Mapped.Boolean is populated
+            case shared.PropertyReviewMappedTypeArrayOfPropertyReview5:
+                // res.PropertyReview.Mapped.ArrayOfPropertyReview5 is populated
+        }
+
     }
 }
 ```
@@ -1983,6 +2320,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -2000,7 +2338,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```
@@ -2038,6 +2388,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -2055,7 +2406,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnittype != nil {
-        // handle response
+        switch res.PropertyUnittype.Mapped.Type {
+            case shared.PropertyUnittypeMappedTypeMapOfAny:
+                // res.PropertyUnittype.Mapped.MapOfAny is populated
+            case shared.PropertyUnittypeMappedTypeStr:
+                // res.PropertyUnittype.Mapped.Str is populated
+            case shared.PropertyUnittypeMappedTypeNumber:
+                // res.PropertyUnittype.Mapped.Number is populated
+            case shared.PropertyUnittypeMappedTypeBoolean:
+                // res.PropertyUnittype.Mapped.Boolean is populated
+            case shared.PropertyUnittypeMappedTypeArrayOfPropertyUnittype5:
+                // res.PropertyUnittype.Mapped.ArrayOfPropertyUnittype5 is populated
+        }
+
     }
 }
 ```
@@ -2093,6 +2456,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -2110,7 +2474,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```
@@ -3081,10 +3457,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("d7aa4885-8f93-4d32-a957-2abfe6b1d5c9"),
+            ID: unifiedgosdk.Pointer("2fbaee33-150d-44a8-a716-63477c3f6f6d"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:52:05.738Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:58:46.515Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3093,7 +3469,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsProperty != nil {
-        // handle response
+        switch res.AnalyticsProperty.Mapped.Type {
+            case shared.AnalyticsPropertyMappedTypeMapOfAny:
+                // res.AnalyticsProperty.Mapped.MapOfAny is populated
+            case shared.AnalyticsPropertyMappedTypeStr:
+                // res.AnalyticsProperty.Mapped.Str is populated
+            case shared.AnalyticsPropertyMappedTypeNumber:
+                // res.AnalyticsProperty.Mapped.Number is populated
+            case shared.AnalyticsPropertyMappedTypeBoolean:
+                // res.AnalyticsProperty.Mapped.Boolean is populated
+            case shared.AnalyticsPropertyMappedTypeArrayOfAnalyticsProperty5:
+                // res.AnalyticsProperty.Mapped.ArrayOfAnalyticsProperty5 is populated
+        }
+
     }
 }
 ```
@@ -3161,7 +3549,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("0d2cada6-ac99-4ef4-bb45-0e2a2960eb6a"),
+            ID: unifiedgosdk.Pointer("22946110-2913-45c0-9f0f-29132ede86dd"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -3179,7 +3567,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T13:58:14.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T11:38:52.677Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -3189,7 +3577,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```
@@ -3244,14 +3644,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("d00de1a0-9759-43b6-987f-1f35197dc57e"),
+            ID: unifiedgosdk.Pointer("c8f5e14f-77e9-40ed-ae26-6c8e78295603"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-09T03:37:01.808Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-09T08:35:53.304Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3260,7 +3660,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```
@@ -3328,7 +3740,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("f43d99b6-c1f0-4ba6-96c2-a6dcdd9de672"),
+            ID: unifiedgosdk.Pointer("c1ca40c2-317b-47cd-8c49-1c490ef45d2f"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -3342,7 +3754,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-13T01:24:45.792Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T18:22:00.618Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3351,7 +3763,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```
@@ -3406,7 +3830,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("664fac25-c1ac-4726-9a83-4b4e1413df77"),
+            ID: unifiedgosdk.Pointer("5a5ec5d6-dee4-4c2b-98d2-57c7646e541e"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -3414,7 +3838,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-27T12:21:51.442Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-27T16:21:16.756Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3423,7 +3847,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```
@@ -3505,7 +3941,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("d09a9af3-3b92-4201-af0d-3adb07a65e3f"),
+            ID: unifiedgosdk.Pointer("a3b9268b-7610-45aa-a7cd-4fa7d2039c86"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -3522,7 +3958,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T10:48:57.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T09:14:28.843Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -3532,7 +3968,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```
@@ -3585,14 +4033,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3cdea891-b692-4281-b30a-b7d01bf29398"),
+            ID: unifiedgosdk.Pointer("6f2b15a2-38b9-4917-ab7f-abdb856cf6f6"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-24T05:09:00.845Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-24T07:58:26.154Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3601,7 +4049,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyPayment != nil {
-        // handle response
+        switch res.PropertyPayment.Mapped.Type {
+            case shared.PropertyPaymentMappedTypeMapOfAny:
+                // res.PropertyPayment.Mapped.MapOfAny is populated
+            case shared.PropertyPaymentMappedTypeStr:
+                // res.PropertyPayment.Mapped.Str is populated
+            case shared.PropertyPaymentMappedTypeNumber:
+                // res.PropertyPayment.Mapped.Number is populated
+            case shared.PropertyPaymentMappedTypeBoolean:
+                // res.PropertyPayment.Mapped.Boolean is populated
+            case shared.PropertyPaymentMappedTypeArrayOfPropertyPayment5:
+                // res.PropertyPayment.Mapped.ArrayOfPropertyPayment5 is populated
+        }
+
     }
 }
 ```
@@ -3662,7 +4122,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8472edcd-ccf6-4ee8-b0d2-595944548c80"),
+            ID: unifiedgosdk.Pointer("678da9e4-93fa-4404-a9a5-19fcedb32182"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -3675,7 +4135,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-18T16:47:20.888Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-19T15:25:46.388Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3684,7 +4144,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```
@@ -3746,7 +4218,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("72f0e79b-f195-48f0-9cb7-a5195bbb4a10"),
+            ID: unifiedgosdk.Pointer("406afe03-d272-4d73-b67e-f328022a7e57"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -3783,7 +4255,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-22T03:03:07.657Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-22T05:25:45.297Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -3793,7 +4265,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```
@@ -3854,7 +4338,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("77f57c98-8cc9-4210-b587-435eacde5fff"),
+            ID: unifiedgosdk.Pointer("ea481e95-269b-410a-a655-28c87a3afd49"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -3868,7 +4352,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-01T21:33:48.929Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-02T02:50:46.892Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3877,7 +4361,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```
@@ -3960,13 +4456,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("2e347ef6-e515-4f18-acff-6d3616d0c21a"),
+            ID: unifiedgosdk.Pointer("5cc636a6-5aa2-4af0-b7b4-a89da6d8f0f0"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-04T21:08:29.010Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-05T16:11:03.334Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -3975,7 +4471,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReview != nil {
-        // handle response
+        switch res.PropertyReview.Mapped.Type {
+            case shared.PropertyReviewMappedTypeMapOfAny:
+                // res.PropertyReview.Mapped.MapOfAny is populated
+            case shared.PropertyReviewMappedTypeStr:
+                // res.PropertyReview.Mapped.Str is populated
+            case shared.PropertyReviewMappedTypeNumber:
+                // res.PropertyReview.Mapped.Number is populated
+            case shared.PropertyReviewMappedTypeBoolean:
+                // res.PropertyReview.Mapped.Boolean is populated
+            case shared.PropertyReviewMappedTypeArrayOfPropertyReview5:
+                // res.PropertyReview.Mapped.ArrayOfPropertyReview5 is populated
+        }
+
     }
 }
 ```
@@ -4037,7 +4545,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("67ff6db7-adbd-4ed5-8432-07e2d081f9bd"),
+            ID: unifiedgosdk.Pointer("dcd638f4-90d1-4f42-902c-517174268521"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -4045,7 +4553,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-27T20:15:55.778Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-28T15:57:22.149Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4054,7 +4562,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```
@@ -4106,20 +4626,20 @@ func main() {
     res, err := s.Property.PatchPropertyWorkorder(ctx, operations.PatchPropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-16T13:53:57.391Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-16T19:57:39.426Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("90347b1e-f123-47a2-8d54-717010d8aba5"),
+            ID: unifiedgosdk.Pointer("294cef26-6aee-4f8c-8a99-b052039b3a5f"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-29T10:33:17.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-29T13:05:08.641Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4128,7 +4648,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```
@@ -4841,10 +5373,10 @@ func main() {
         AnalyticsProperty: shared.AnalyticsProperty{
             CreatedAt: types.MustNewTimeFromString("2021-09-05T19:04:58.430Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("d7aa4885-8f93-4d32-a957-2abfe6b1d5c9"),
+            ID: unifiedgosdk.Pointer("2fbaee33-150d-44a8-a716-63477c3f6f6d"),
             Name: unifiedgosdk.Pointer("Graham - Glover"),
             Timezone: unifiedgosdk.Pointer("UTC"),
-            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:52:05.738Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-09-15T03:58:46.515Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -4853,7 +5385,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AnalyticsProperty != nil {
-        // handle response
+        switch res.AnalyticsProperty.Mapped.Type {
+            case shared.AnalyticsPropertyMappedTypeMapOfAny:
+                // res.AnalyticsProperty.Mapped.MapOfAny is populated
+            case shared.AnalyticsPropertyMappedTypeStr:
+                // res.AnalyticsProperty.Mapped.Str is populated
+            case shared.AnalyticsPropertyMappedTypeNumber:
+                // res.AnalyticsProperty.Mapped.Number is populated
+            case shared.AnalyticsPropertyMappedTypeBoolean:
+                // res.AnalyticsProperty.Mapped.Boolean is populated
+            case shared.AnalyticsPropertyMappedTypeArrayOfAnalyticsProperty5:
+                // res.AnalyticsProperty.Mapped.ArrayOfAnalyticsProperty5 is populated
+        }
+
     }
 }
 ```
@@ -4921,7 +5465,7 @@ func main() {
                     Type: shared.PropertyEmailTypeWork.ToPointer(),
                 },
             },
-            ID: unifiedgosdk.Pointer("0d2cada6-ac99-4ef4-bb45-0e2a2960eb6a"),
+            ID: unifiedgosdk.Pointer("22946110-2913-45c0-9f0f-29132ede86dd"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/iKwTH/3933/54",
             },
@@ -4939,7 +5483,7 @@ func main() {
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyBuildingTypeStudent.ToPointer(),
             UnitCount: unifiedgosdk.Pointer[float64](132.0),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-08T13:58:14.871Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-09T11:38:52.677Z"),
             YearBuilt: unifiedgosdk.Pointer[float64](1963.0),
         },
         ConnectionID: "<id>",
@@ -4949,7 +5493,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyBuilding != nil {
-        // handle response
+        switch res.PropertyBuilding.Mapped.Type {
+            case shared.PropertyBuildingMappedTypeMapOfAny:
+                // res.PropertyBuilding.Mapped.MapOfAny is populated
+            case shared.PropertyBuildingMappedTypeStr:
+                // res.PropertyBuilding.Mapped.Str is populated
+            case shared.PropertyBuildingMappedTypeNumber:
+                // res.PropertyBuilding.Mapped.Number is populated
+            case shared.PropertyBuildingMappedTypeBoolean:
+                // res.PropertyBuilding.Mapped.Boolean is populated
+            case shared.PropertyBuildingMappedTypeArrayOfPropertyBuilding5:
+                // res.PropertyBuilding.Mapped.ArrayOfPropertyBuilding5 is populated
+        }
+
     }
 }
 ```
@@ -5004,14 +5560,14 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-02-13T15:06:35.052Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             DueAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
-            ID: unifiedgosdk.Pointer("d00de1a0-9759-43b6-987f-1f35197dc57e"),
+            ID: unifiedgosdk.Pointer("c8f5e14f-77e9-40ed-ae26-6c8e78295603"),
             IsRecurring: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Rent"),
             PostedAt: types.MustNewTimeFromString("2023-06-13T08:54:02.758Z"),
             TotalAmount: unifiedgosdk.Pointer[float64](2174.0),
             Type: shared.PropertyChargeTypeRent.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2021-08-09T03:37:01.808Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-08-09T08:35:53.304Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5020,7 +5576,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyCharge != nil {
-        // handle response
+        switch res.PropertyCharge.Mapped.Type {
+            case shared.PropertyChargeMappedTypeMapOfAny:
+                // res.PropertyCharge.Mapped.MapOfAny is populated
+            case shared.PropertyChargeMappedTypeStr:
+                // res.PropertyCharge.Mapped.Str is populated
+            case shared.PropertyChargeMappedTypeNumber:
+                // res.PropertyCharge.Mapped.Number is populated
+            case shared.PropertyChargeMappedTypeBoolean:
+                // res.PropertyCharge.Mapped.Boolean is populated
+            case shared.PropertyChargeMappedTypeArrayOfPropertyCharge5:
+                // res.PropertyCharge.Mapped.ArrayOfPropertyCharge5 is populated
+        }
+
     }
 }
 ```
@@ -5088,7 +5656,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Ed"),
-            ID: unifiedgosdk.Pointer("f43d99b6-c1f0-4ba6-96c2-a6dcdd9de672"),
+            ID: unifiedgosdk.Pointer("c1ca40c2-317b-47cd-8c49-1c490ef45d2f"),
             ImageURL: unifiedgosdk.Pointer("https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/female/512/48.jpg"),
             Language: unifiedgosdk.Pointer("es"),
             LastName: unifiedgosdk.Pointer("Pacocha"),
@@ -5102,7 +5670,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2025-08-13T01:24:45.792Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-08-13T18:22:00.618Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5111,7 +5679,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyGuest != nil {
-        // handle response
+        switch res.PropertyGuest.Mapped.Type {
+            case shared.PropertyGuestMappedTypeMapOfAny:
+                // res.PropertyGuest.Mapped.MapOfAny is populated
+            case shared.PropertyGuestMappedTypeStr:
+                // res.PropertyGuest.Mapped.Str is populated
+            case shared.PropertyGuestMappedTypeNumber:
+                // res.PropertyGuest.Mapped.Number is populated
+            case shared.PropertyGuestMappedTypeBoolean:
+                // res.PropertyGuest.Mapped.Boolean is populated
+            case shared.PropertyGuestMappedTypeArrayOfPropertyGuest5:
+                // res.PropertyGuest.Mapped.ArrayOfPropertyGuest5 is populated
+        }
+
     }
 }
 ```
@@ -5166,7 +5746,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-06-18T17:26:45.443Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             EndAt: types.MustNewTimeFromString("2023-10-11T17:49:50.467Z"),
-            ID: unifiedgosdk.Pointer("664fac25-c1ac-4726-9a83-4b4e1413df77"),
+            ID: unifiedgosdk.Pointer("5a5ec5d6-dee4-4c2b-98d2-57c7646e541e"),
             IsMonthToMonth: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
@@ -5174,7 +5754,7 @@ func main() {
             RentAmount: unifiedgosdk.Pointer[float64](974.0),
             StartAt: types.MustNewTimeFromString("2022-10-11T17:49:50.467Z"),
             Status: shared.PropertyLeaseStatusActive.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-27T12:21:51.442Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-27T16:21:16.756Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5183,7 +5763,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyLease != nil {
-        // handle response
+        switch res.PropertyLease.Mapped.Type {
+            case shared.PropertyLeaseMappedTypeMapOfAny:
+                // res.PropertyLease.Mapped.MapOfAny is populated
+            case shared.PropertyLeaseMappedTypeStr:
+                // res.PropertyLease.Mapped.Str is populated
+            case shared.PropertyLeaseMappedTypeNumber:
+                // res.PropertyLease.Mapped.Number is populated
+            case shared.PropertyLeaseMappedTypeBoolean:
+                // res.PropertyLease.Mapped.Boolean is populated
+            case shared.PropertyLeaseMappedTypeArrayOfPropertyLease5:
+                // res.PropertyLease.Mapped.ArrayOfPropertyLease5 is populated
+        }
+
     }
 }
 ```
@@ -5265,7 +5857,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("d09a9af3-3b92-4201-af0d-3adb07a65e3f"),
+            ID: unifiedgosdk.Pointer("a3b9268b-7610-45aa-a7cd-4fa7d2039c86"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -5282,7 +5874,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T10:48:57.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T09:14:28.843Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -5292,7 +5884,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```
@@ -5345,14 +5949,14 @@ func main() {
         PropertyPayment: shared.PropertyPayment{
             CreatedAt: types.MustNewTimeFromString("2021-04-12T17:20:54.352Z"),
             Currency: unifiedgosdk.Pointer("USD"),
-            ID: unifiedgosdk.Pointer("3cdea891-b692-4281-b30a-b7d01bf29398"),
+            ID: unifiedgosdk.Pointer("6f2b15a2-38b9-4917-ab7f-abdb856cf6f6"),
             Metadata: []shared.PropertyMetadata{},
             Method: shared.MethodDebitCard.ToPointer(),
             Notes: unifiedgosdk.Pointer("Velum sequi sumptus acquiro totus cruciamentum conscendo dolor cruciamentum."),
             PaidAt: types.MustNewTimeFromString("2023-12-18T07:11:07.579Z"),
             Status: shared.PropertyPaymentStatusOther.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](4484.0),
-            UpdatedAt: types.MustNewTimeFromString("2021-12-24T05:09:00.845Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-12-24T07:58:26.154Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5361,7 +5965,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyPayment != nil {
-        // handle response
+        switch res.PropertyPayment.Mapped.Type {
+            case shared.PropertyPaymentMappedTypeMapOfAny:
+                // res.PropertyPayment.Mapped.MapOfAny is populated
+            case shared.PropertyPaymentMappedTypeStr:
+                // res.PropertyPayment.Mapped.Str is populated
+            case shared.PropertyPaymentMappedTypeNumber:
+                // res.PropertyPayment.Mapped.Number is populated
+            case shared.PropertyPaymentMappedTypeBoolean:
+                // res.PropertyPayment.Mapped.Boolean is populated
+            case shared.PropertyPaymentMappedTypeArrayOfPropertyPayment5:
+                // res.PropertyPayment.Mapped.ArrayOfPropertyPayment5 is populated
+        }
+
     }
 }
 ```
@@ -5422,7 +6038,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8472edcd-ccf6-4ee8-b0d2-595944548c80"),
+            ID: unifiedgosdk.Pointer("678da9e4-93fa-4404-a9a5-19fcedb32182"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -5435,7 +6051,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-18T16:47:20.888Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-19T15:25:46.388Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5444,7 +6060,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```
@@ -5506,7 +6134,7 @@ func main() {
             GuestEmail: unifiedgosdk.Pointer("mariam.metz@hotmail.com"),
             GuestName: unifiedgosdk.Pointer("Mariam Metz"),
             Guests: unifiedgosdk.Pointer[float64](6.0),
-            ID: unifiedgosdk.Pointer("72f0e79b-f195-48f0-9cb7-a5195bbb4a10"),
+            ID: unifiedgosdk.Pointer("406afe03-d272-4d73-b67e-f328022a7e57"),
             LineItems: []shared.PropertyLineitem{
                 shared.PropertyLineitem{
                     Amount: unifiedgosdk.Pointer[float64](1980.0),
@@ -5543,7 +6171,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2022-09-25T17:17:08.838Z"),
             Status: shared.PropertyReservationStatusPending.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](2181.6),
-            UpdatedAt: types.MustNewTimeFromString("2022-11-22T03:03:07.657Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-11-22T05:25:45.297Z"),
             WebURL: unifiedgosdk.Pointer("https://winged-lox.name/"),
         },
         ConnectionID: "<id>",
@@ -5553,7 +6181,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReservation != nil {
-        // handle response
+        switch res.PropertyReservation.Mapped.Type {
+            case shared.PropertyReservationMappedTypeMapOfAny:
+                // res.PropertyReservation.Mapped.MapOfAny is populated
+            case shared.PropertyReservationMappedTypeStr:
+                // res.PropertyReservation.Mapped.Str is populated
+            case shared.PropertyReservationMappedTypeNumber:
+                // res.PropertyReservation.Mapped.Number is populated
+            case shared.PropertyReservationMappedTypeBoolean:
+                // res.PropertyReservation.Mapped.Boolean is populated
+            case shared.PropertyReservationMappedTypeArrayOfPropertyReservation5:
+                // res.PropertyReservation.Mapped.ArrayOfPropertyReservation5 is populated
+        }
+
     }
 }
 ```
@@ -5614,7 +6254,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Sallie"),
-            ID: unifiedgosdk.Pointer("77f57c98-8cc9-4210-b587-435eacde5fff"),
+            ID: unifiedgosdk.Pointer("ea481e95-269b-410a-a655-28c87a3afd49"),
             LastName: unifiedgosdk.Pointer("Daniel"),
             Metadata: []shared.PropertyMetadata{},
             MoveInAt: types.MustNewTimeFromString("2022-12-15T17:17:10.101Z"),
@@ -5628,7 +6268,7 @@ func main() {
                 },
             },
             Type: shared.PropertyResidentTypeCoResident.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-01T21:33:48.929Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-02T02:50:46.892Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5637,7 +6277,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyResident != nil {
-        // handle response
+        switch res.PropertyResident.Mapped.Type {
+            case shared.PropertyResidentMappedTypeMapOfAny:
+                // res.PropertyResident.Mapped.MapOfAny is populated
+            case shared.PropertyResidentMappedTypeStr:
+                // res.PropertyResident.Mapped.Str is populated
+            case shared.PropertyResidentMappedTypeNumber:
+                // res.PropertyResident.Mapped.Number is populated
+            case shared.PropertyResidentMappedTypeBoolean:
+                // res.PropertyResident.Mapped.Boolean is populated
+            case shared.PropertyResidentMappedTypeArrayOfPropertyResident5:
+                // res.PropertyResident.Mapped.ArrayOfPropertyResident5 is populated
+        }
+
     }
 }
 ```
@@ -5720,13 +6372,13 @@ func main() {
             },
             Content: unifiedgosdk.Pointer("Attonbitus comitatus auditor. Tergo nostrum deleo vomica comprehendo tertius summopere. Apparatus incidunt tabula pauci confido colo fugiat umquam perferendis amitto."),
             CreatedAt: types.MustNewTimeFromString("2022-10-17T11:17:07.682Z"),
-            ID: unifiedgosdk.Pointer("2e347ef6-e515-4f18-acff-6d3616d0c21a"),
+            ID: unifiedgosdk.Pointer("5cc636a6-5aa2-4af0-b7b4-a89da6d8f0f0"),
             IsPublic: unifiedgosdk.Pointer(true),
             Metadata: []shared.PropertyMetadata{},
             PrivateFeedback: unifiedgosdk.Pointer("Patria stella magni."),
             Rating: unifiedgosdk.Pointer[float64](3.0),
             Source: unifiedgosdk.Pointer("Airbnb"),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-04T21:08:29.010Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-05T16:11:03.334Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5735,7 +6387,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyReview != nil {
-        // handle response
+        switch res.PropertyReview.Mapped.Type {
+            case shared.PropertyReviewMappedTypeMapOfAny:
+                // res.PropertyReview.Mapped.MapOfAny is populated
+            case shared.PropertyReviewMappedTypeStr:
+                // res.PropertyReview.Mapped.Str is populated
+            case shared.PropertyReviewMappedTypeNumber:
+                // res.PropertyReview.Mapped.Number is populated
+            case shared.PropertyReviewMappedTypeBoolean:
+                // res.PropertyReview.Mapped.Boolean is populated
+            case shared.PropertyReviewMappedTypeArrayOfPropertyReview5:
+                // res.PropertyReview.Mapped.ArrayOfPropertyReview5 is populated
+        }
+
     }
 }
 ```
@@ -5797,7 +6461,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Conqueror optio vix fuga voveo."),
             Floor: unifiedgosdk.Pointer("2"),
-            ID: unifiedgosdk.Pointer("67ff6db7-adbd-4ed5-8432-07e2d081f9bd"),
+            ID: unifiedgosdk.Pointer("dcd638f4-90d1-4f42-902c-517174268521"),
             ImageUrls: []string{},
             IsAvailable: unifiedgosdk.Pointer(false),
             MarketRentAmount: unifiedgosdk.Pointer[float64](3829.0),
@@ -5805,7 +6469,7 @@ func main() {
             Name: unifiedgosdk.Pointer("1946"),
             SquareFeet: unifiedgosdk.Pointer[float64](598.0),
             Status: shared.PropertyUnitStatusUnavailable.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-27T20:15:55.778Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-28T15:57:22.149Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5814,7 +6478,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyUnit != nil {
-        // handle response
+        switch res.PropertyUnit.Mapped.Type {
+            case shared.PropertyUnitMappedTypeMapOfAny:
+                // res.PropertyUnit.Mapped.MapOfAny is populated
+            case shared.PropertyUnitMappedTypeStr:
+                // res.PropertyUnit.Mapped.Str is populated
+            case shared.PropertyUnitMappedTypeNumber:
+                // res.PropertyUnit.Mapped.Number is populated
+            case shared.PropertyUnitMappedTypeBoolean:
+                // res.PropertyUnit.Mapped.Boolean is populated
+            case shared.PropertyUnitMappedTypeArrayOfPropertyUnit5:
+                // res.PropertyUnit.Mapped.ArrayOfPropertyUnit5 is populated
+        }
+
     }
 }
 ```
@@ -5866,20 +6542,20 @@ func main() {
     res, err := s.Property.UpdatePropertyWorkorder(ctx, operations.UpdatePropertyWorkorderRequest{
         PropertyWorkorder: shared.PropertyWorkorder{
             Category: unifiedgosdk.Pointer("General"),
-            CompletedAt: types.MustNewTimeFromString("2021-12-16T13:53:57.391Z"),
+            CompletedAt: types.MustNewTimeFromString("2021-12-16T19:57:39.426Z"),
             CostAmount: unifiedgosdk.Pointer[float64](1363.0),
             CreatedAt: types.MustNewTimeFromString("2020-02-29T13:01:14.602Z"),
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Substantia confido accommodo verumtamen valetudo numquam."),
             DueAt: types.MustNewTimeFromString("2024-01-05T21:50:39.334Z"),
-            ID: unifiedgosdk.Pointer("90347b1e-f123-47a2-8d54-717010d8aba5"),
+            ID: unifiedgosdk.Pointer("294cef26-6aee-4f8c-8a99-b052039b3a5f"),
             IsEntryPermitted: unifiedgosdk.Pointer(false),
             Metadata: []shared.PropertyMetadata{},
             Name: unifiedgosdk.Pointer("Broken dishwasher"),
             Priority: shared.PriorityHigh.ToPointer(),
             ScheduledAt: types.MustNewTimeFromString("2024-01-02T03:43:37.840Z"),
             Status: shared.PropertyWorkorderStatusCompleted.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-11-29T10:33:17.876Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-11-29T13:05:08.641Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -5888,7 +6564,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyWorkorder != nil {
-        // handle response
+        switch res.PropertyWorkorder.Mapped.Type {
+            case shared.PropertyWorkorderMappedTypeMapOfAny:
+                // res.PropertyWorkorder.Mapped.MapOfAny is populated
+            case shared.PropertyWorkorderMappedTypeStr:
+                // res.PropertyWorkorder.Mapped.Str is populated
+            case shared.PropertyWorkorderMappedTypeNumber:
+                // res.PropertyWorkorder.Mapped.Number is populated
+            case shared.PropertyWorkorderMappedTypeBoolean:
+                // res.PropertyWorkorder.Mapped.Boolean is populated
+            case shared.PropertyWorkorderMappedTypeArrayOfPropertyWorkorder5:
+                // res.PropertyWorkorder.Mapped.ArrayOfPropertyWorkorder5 is populated
+        }
+
     }
 }
 ```

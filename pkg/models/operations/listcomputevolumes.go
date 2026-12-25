@@ -25,6 +25,7 @@ const (
 	ListComputeVolumesQueryParamFieldsInstanceIds      ListComputeVolumesQueryParamFields = "instance_ids"
 	ListComputeVolumesQueryParamFieldsMetadata         ListComputeVolumesQueryParamFields = "metadata"
 	ListComputeVolumesQueryParamFieldsRaw              ListComputeVolumesQueryParamFields = "raw"
+	ListComputeVolumesQueryParamFieldsMapped           ListComputeVolumesQueryParamFields = "mapped"
 )
 
 func (e ListComputeVolumesQueryParamFields) ToPointer() *ListComputeVolumesQueryParamFields {
@@ -47,6 +48,7 @@ func ListComputeVolumesQueryParamFieldsValues() []ListComputeVolumesQueryParamFi
 		ListComputeVolumesQueryParamFieldsInstanceIds,
 		ListComputeVolumesQueryParamFieldsMetadata,
 		ListComputeVolumesQueryParamFieldsRaw,
+		ListComputeVolumesQueryParamFieldsMapped,
 	}
 }
 func (e *ListComputeVolumesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *ListComputeVolumesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListComputeVolumesQueryParamFields(v)
 		return nil
 	default:

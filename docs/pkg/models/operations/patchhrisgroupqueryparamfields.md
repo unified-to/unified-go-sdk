@@ -30,3 +30,4 @@ value := operations.PatchHrisGroupQueryParamFieldsID
 | `PatchHrisGroupQueryParamFieldsNextPaidAt`   | next_paid_at                                 |
 | `PatchHrisGroupQueryParamFieldsMetadata`     | metadata                                     |
 | `PatchHrisGroupQueryParamFieldsRaw`          | raw                                          |
+| `PatchHrisGroupQueryParamFieldsMapped`       | mapped                                       |

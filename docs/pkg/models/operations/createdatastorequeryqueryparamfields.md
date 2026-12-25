@@ -21,3 +21,4 @@ value := operations.CreateDatastoreQueryQueryParamFieldsTableID
 | `CreateDatastoreQueryQueryParamFieldsResponse`   | response                                         |
 | `CreateDatastoreQueryQueryParamFieldsMetadata`   | metadata                                         |
 | `CreateDatastoreQueryQueryParamFieldsRaw`        | raw                                              |
+| `CreateDatastoreQueryQueryParamFieldsMapped`     | mapped                                           |

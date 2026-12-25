@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -48,6 +50,274 @@ func (e *LabelFormat) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type ShippingLabel1 struct {
+}
+
+func (s ShippingLabel1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *ShippingLabel1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-shippinglabel1
+// #endregion class-body-shippinglabel1
+
+type ShippingLabel5Type string
+
+const (
+	ShippingLabel5TypeShippingLabel1 ShippingLabel5Type = "ShippingLabel_1"
+	ShippingLabel5TypeStr            ShippingLabel5Type = "str"
+	ShippingLabel5TypeNumber         ShippingLabel5Type = "number"
+	ShippingLabel5TypeBoolean        ShippingLabel5Type = "boolean"
+)
+
+type ShippingLabel5 struct {
+	ShippingLabel1 *ShippingLabel1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type ShippingLabel5Type
+}
+
+func CreateShippingLabel5ShippingLabel1(shippingLabel1 ShippingLabel1) ShippingLabel5 {
+	typ := ShippingLabel5TypeShippingLabel1
+
+	return ShippingLabel5{
+		ShippingLabel1: &shippingLabel1,
+		Type:           typ,
+	}
+}
+
+func CreateShippingLabel5Str(str string) ShippingLabel5 {
+	typ := ShippingLabel5TypeStr
+
+	return ShippingLabel5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateShippingLabel5Number(number float64) ShippingLabel5 {
+	typ := ShippingLabel5TypeNumber
+
+	return ShippingLabel5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateShippingLabel5Boolean(boolean bool) ShippingLabel5 {
+	typ := ShippingLabel5TypeBoolean
+
+	return ShippingLabel5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ShippingLabel5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ShippingLabel5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var shippingLabel1 ShippingLabel1 = ShippingLabel1{}
+	if err := utils.UnmarshalJSON(data, &shippingLabel1, "", true, nil); err == nil {
+		u.ShippingLabel1 = &shippingLabel1
+		u.Type = ShippingLabel5TypeShippingLabel1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ShippingLabel5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ShippingLabel5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ShippingLabel5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ShippingLabel5", string(data))
+}
+
+func (u ShippingLabel5) MarshalJSON() ([]byte, error) {
+	if u.ShippingLabel1 != nil {
+		return utils.MarshalJSON(u.ShippingLabel1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ShippingLabel5: all fields are null")
+}
+
+type ShippingLabelMappedType string
+
+const (
+	ShippingLabelMappedTypeMapOfAny              ShippingLabelMappedType = "mapOfAny"
+	ShippingLabelMappedTypeStr                   ShippingLabelMappedType = "str"
+	ShippingLabelMappedTypeNumber                ShippingLabelMappedType = "number"
+	ShippingLabelMappedTypeBoolean               ShippingLabelMappedType = "boolean"
+	ShippingLabelMappedTypeArrayOfShippingLabel5 ShippingLabelMappedType = "arrayOfShippingLabel5"
+)
+
+// ShippingLabelMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ShippingLabelMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfShippingLabel5 []ShippingLabel5 `queryParam:"inline" union:"member"`
+
+	Type ShippingLabelMappedType
+}
+
+func CreateShippingLabelMappedMapOfAny(mapOfAny map[string]any) ShippingLabelMapped {
+	typ := ShippingLabelMappedTypeMapOfAny
+
+	return ShippingLabelMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateShippingLabelMappedStr(str string) ShippingLabelMapped {
+	typ := ShippingLabelMappedTypeStr
+
+	return ShippingLabelMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateShippingLabelMappedNumber(number float64) ShippingLabelMapped {
+	typ := ShippingLabelMappedTypeNumber
+
+	return ShippingLabelMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateShippingLabelMappedBoolean(boolean bool) ShippingLabelMapped {
+	typ := ShippingLabelMappedTypeBoolean
+
+	return ShippingLabelMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateShippingLabelMappedArrayOfShippingLabel5(arrayOfShippingLabel5 []ShippingLabel5) ShippingLabelMapped {
+	typ := ShippingLabelMappedTypeArrayOfShippingLabel5
+
+	return ShippingLabelMapped{
+		ArrayOfShippingLabel5: arrayOfShippingLabel5,
+		Type:                  typ,
+	}
+}
+
+func (u *ShippingLabelMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ShippingLabelMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ShippingLabelMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ShippingLabelMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ShippingLabelMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ShippingLabelMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfShippingLabel5 []ShippingLabel5 = []ShippingLabel5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfShippingLabel5, "", true, nil); err == nil {
+		u.ArrayOfShippingLabel5 = arrayOfShippingLabel5
+		u.Type = ShippingLabelMappedTypeArrayOfShippingLabel5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ShippingLabelMapped", string(data))
+}
+
+func (u ShippingLabelMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfShippingLabel5 != nil {
+		return utils.MarshalJSON(u.ArrayOfShippingLabel5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ShippingLabelMapped: all fields are null")
 }
 
 // ShippingLabelStatus - Status of the label
@@ -118,8 +388,10 @@ type ShippingLabel struct {
 	// Format of the label (PDF, PNG, ZPL, EPL2)
 	LabelFormat *LabelFormat `json:"label_format,omitempty"`
 	// URL to download the label
-	LabelURL *string            `json:"label_url,omitempty"`
-	Metadata []ShippingMetadata `json:"metadata,omitempty"`
+	LabelURL *string `json:"label_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ShippingLabelMapped `json:"mapped,omitempty"`
+	Metadata []ShippingMetadata   `json:"metadata,omitempty"`
 	// Rate used for this label; points to ShippingRate
 	RateID *string `json:"rate_id,omitempty"`
 	// The raw data returned by the integration for this label
@@ -194,6 +466,13 @@ func (s *ShippingLabel) GetLabelURL() *string {
 		return nil
 	}
 	return s.LabelURL
+}
+
+func (s *ShippingLabel) GetMapped() *ShippingLabelMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *ShippingLabel) GetMetadata() []ShippingMetadata {

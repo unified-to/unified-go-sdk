@@ -31,3 +31,4 @@ value := operations.PatchHrisTimeshiftQueryParamFieldsID
 | `PatchHrisTimeshiftQueryParamFieldsIsApproved`     | is_approved                                        |
 | `PatchHrisTimeshiftQueryParamFieldsMetadata`       | metadata                                           |
 | `PatchHrisTimeshiftQueryParamFieldsRaw`            | raw                                                |
+| `PatchHrisTimeshiftQueryParamFieldsMapped`         | mapped                                             |

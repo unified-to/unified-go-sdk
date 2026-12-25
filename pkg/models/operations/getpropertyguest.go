@@ -28,6 +28,7 @@ const (
 	GetPropertyGuestQueryParamFieldsNotes       GetPropertyGuestQueryParamFields = "notes"
 	GetPropertyGuestQueryParamFieldsMetadata    GetPropertyGuestQueryParamFields = "metadata"
 	GetPropertyGuestQueryParamFieldsRaw         GetPropertyGuestQueryParamFields = "raw"
+	GetPropertyGuestQueryParamFieldsMapped      GetPropertyGuestQueryParamFields = "mapped"
 )
 
 func (e GetPropertyGuestQueryParamFields) ToPointer() *GetPropertyGuestQueryParamFields {
@@ -53,6 +54,7 @@ func GetPropertyGuestQueryParamFieldsValues() []GetPropertyGuestQueryParamFields
 		GetPropertyGuestQueryParamFieldsNotes,
 		GetPropertyGuestQueryParamFieldsMetadata,
 		GetPropertyGuestQueryParamFieldsRaw,
+		GetPropertyGuestQueryParamFieldsMapped,
 	}
 }
 func (e *GetPropertyGuestQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *GetPropertyGuestQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPropertyGuestQueryParamFields(v)
 		return nil
 	default:

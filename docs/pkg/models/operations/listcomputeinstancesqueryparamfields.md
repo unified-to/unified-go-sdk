@@ -56,3 +56,4 @@ value := operations.ListComputeInstancesQueryParamFieldsID
 | `ListComputeInstancesQueryParamFieldsTerminatedAt`       | terminated_at                                            |
 | `ListComputeInstancesQueryParamFieldsMetadata`           | metadata                                                 |
 | `ListComputeInstancesQueryParamFieldsRaw`                | raw                                                      |
+| `ListComputeInstancesQueryParamFieldsMapped`             | mapped                                                   |

@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CalendarBot1 struct {
+}
+
+func (c CalendarBot1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CalendarBot1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-calendarbot1
+// #endregion class-body-calendarbot1
+
+type CalendarBot5Type string
+
+const (
+	CalendarBot5TypeCalendarBot1 CalendarBot5Type = "CalendarBot_1"
+	CalendarBot5TypeStr          CalendarBot5Type = "str"
+	CalendarBot5TypeNumber       CalendarBot5Type = "number"
+	CalendarBot5TypeBoolean      CalendarBot5Type = "boolean"
+)
+
+type CalendarBot5 struct {
+	CalendarBot1 *CalendarBot1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type CalendarBot5Type
+}
+
+func CreateCalendarBot5CalendarBot1(calendarBot1 CalendarBot1) CalendarBot5 {
+	typ := CalendarBot5TypeCalendarBot1
+
+	return CalendarBot5{
+		CalendarBot1: &calendarBot1,
+		Type:         typ,
+	}
+}
+
+func CreateCalendarBot5Str(str string) CalendarBot5 {
+	typ := CalendarBot5TypeStr
+
+	return CalendarBot5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarBot5Number(number float64) CalendarBot5 {
+	typ := CalendarBot5TypeNumber
+
+	return CalendarBot5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarBot5Boolean(boolean bool) CalendarBot5 {
+	typ := CalendarBot5TypeBoolean
+
+	return CalendarBot5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CalendarBot5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarBot5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var calendarBot1 CalendarBot1 = CalendarBot1{}
+	if err := utils.UnmarshalJSON(data, &calendarBot1, "", true, nil); err == nil {
+		u.CalendarBot1 = &calendarBot1
+		u.Type = CalendarBot5TypeCalendarBot1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarBot5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarBot5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarBot5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarBot5", string(data))
+}
+
+func (u CalendarBot5) MarshalJSON() ([]byte, error) {
+	if u.CalendarBot1 != nil {
+		return utils.MarshalJSON(u.CalendarBot1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarBot5: all fields are null")
+}
+
+type CalendarBotMappedType string
+
+const (
+	CalendarBotMappedTypeMapOfAny            CalendarBotMappedType = "mapOfAny"
+	CalendarBotMappedTypeStr                 CalendarBotMappedType = "str"
+	CalendarBotMappedTypeNumber              CalendarBotMappedType = "number"
+	CalendarBotMappedTypeBoolean             CalendarBotMappedType = "boolean"
+	CalendarBotMappedTypeArrayOfCalendarBot5 CalendarBotMappedType = "arrayOfCalendarBot5"
+)
+
+// CalendarBotMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CalendarBotMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCalendarBot5 []CalendarBot5 `queryParam:"inline" union:"member"`
+
+	Type CalendarBotMappedType
+}
+
+func CreateCalendarBotMappedMapOfAny(mapOfAny map[string]any) CalendarBotMapped {
+	typ := CalendarBotMappedTypeMapOfAny
+
+	return CalendarBotMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCalendarBotMappedStr(str string) CalendarBotMapped {
+	typ := CalendarBotMappedTypeStr
+
+	return CalendarBotMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCalendarBotMappedNumber(number float64) CalendarBotMapped {
+	typ := CalendarBotMappedTypeNumber
+
+	return CalendarBotMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCalendarBotMappedBoolean(boolean bool) CalendarBotMapped {
+	typ := CalendarBotMappedTypeBoolean
+
+	return CalendarBotMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCalendarBotMappedArrayOfCalendarBot5(arrayOfCalendarBot5 []CalendarBot5) CalendarBotMapped {
+	typ := CalendarBotMappedTypeArrayOfCalendarBot5
+
+	return CalendarBotMapped{
+		ArrayOfCalendarBot5: arrayOfCalendarBot5,
+		Type:                typ,
+	}
+}
+
+func (u *CalendarBotMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CalendarBotMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CalendarBotMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CalendarBotMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CalendarBotMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CalendarBotMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCalendarBot5 []CalendarBot5 = []CalendarBot5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCalendarBot5, "", true, nil); err == nil {
+		u.ArrayOfCalendarBot5 = arrayOfCalendarBot5
+		u.Type = CalendarBotMappedTypeArrayOfCalendarBot5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CalendarBotMapped", string(data))
+}
+
+func (u CalendarBotMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCalendarBot5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCalendarBot5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CalendarBotMapped: all fields are null")
+}
 
 type CalendarBotStatus string
 
@@ -63,7 +333,9 @@ type CalendarBot struct {
 	EventID *string `json:"event_id,omitempty"`
 	ID      *string `json:"id,omitempty"`
 	// When to join the meeting (for scheduled bots) (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	JoinAt          *time.Time                          `json:"join_at,omitempty"`
+	JoinAt *time.Time `json:"join_at,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped          *CalendarBotMapped                  `json:"mapped,omitempty"`
 	MeetingMetadata *PropertyCalendarBotMeetingMetadata `json:"meeting_metadata,omitempty"`
 	// URL of the meeting to join
 	MeetingURL *string `json:"meeting_url,omitempty"`
@@ -134,6 +406,13 @@ func (c *CalendarBot) GetJoinAt() *time.Time {
 		return nil
 	}
 	return c.JoinAt
+}
+
+func (c *CalendarBot) GetMapped() *CalendarBotMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CalendarBot) GetMeetingMetadata() *PropertyCalendarBotMeetingMetadata {

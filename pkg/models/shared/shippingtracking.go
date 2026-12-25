@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type ShippingTracking1 struct {
+}
+
+func (s ShippingTracking1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *ShippingTracking1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-shippingtracking1
+// #endregion class-body-shippingtracking1
+
+type ShippingTracking5Type string
+
+const (
+	ShippingTracking5TypeShippingTracking1 ShippingTracking5Type = "ShippingTracking_1"
+	ShippingTracking5TypeStr               ShippingTracking5Type = "str"
+	ShippingTracking5TypeNumber            ShippingTracking5Type = "number"
+	ShippingTracking5TypeBoolean           ShippingTracking5Type = "boolean"
+)
+
+type ShippingTracking5 struct {
+	ShippingTracking1 *ShippingTracking1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type ShippingTracking5Type
+}
+
+func CreateShippingTracking5ShippingTracking1(shippingTracking1 ShippingTracking1) ShippingTracking5 {
+	typ := ShippingTracking5TypeShippingTracking1
+
+	return ShippingTracking5{
+		ShippingTracking1: &shippingTracking1,
+		Type:              typ,
+	}
+}
+
+func CreateShippingTracking5Str(str string) ShippingTracking5 {
+	typ := ShippingTracking5TypeStr
+
+	return ShippingTracking5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateShippingTracking5Number(number float64) ShippingTracking5 {
+	typ := ShippingTracking5TypeNumber
+
+	return ShippingTracking5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateShippingTracking5Boolean(boolean bool) ShippingTracking5 {
+	typ := ShippingTracking5TypeBoolean
+
+	return ShippingTracking5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ShippingTracking5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ShippingTracking5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var shippingTracking1 ShippingTracking1 = ShippingTracking1{}
+	if err := utils.UnmarshalJSON(data, &shippingTracking1, "", true, nil); err == nil {
+		u.ShippingTracking1 = &shippingTracking1
+		u.Type = ShippingTracking5TypeShippingTracking1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ShippingTracking5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ShippingTracking5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ShippingTracking5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ShippingTracking5", string(data))
+}
+
+func (u ShippingTracking5) MarshalJSON() ([]byte, error) {
+	if u.ShippingTracking1 != nil {
+		return utils.MarshalJSON(u.ShippingTracking1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ShippingTracking5: all fields are null")
+}
+
+type ShippingTrackingMappedType string
+
+const (
+	ShippingTrackingMappedTypeMapOfAny                 ShippingTrackingMappedType = "mapOfAny"
+	ShippingTrackingMappedTypeStr                      ShippingTrackingMappedType = "str"
+	ShippingTrackingMappedTypeNumber                   ShippingTrackingMappedType = "number"
+	ShippingTrackingMappedTypeBoolean                  ShippingTrackingMappedType = "boolean"
+	ShippingTrackingMappedTypeArrayOfShippingTracking5 ShippingTrackingMappedType = "arrayOfShippingTracking5"
+)
+
+// ShippingTrackingMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ShippingTrackingMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfShippingTracking5 []ShippingTracking5 `queryParam:"inline" union:"member"`
+
+	Type ShippingTrackingMappedType
+}
+
+func CreateShippingTrackingMappedMapOfAny(mapOfAny map[string]any) ShippingTrackingMapped {
+	typ := ShippingTrackingMappedTypeMapOfAny
+
+	return ShippingTrackingMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateShippingTrackingMappedStr(str string) ShippingTrackingMapped {
+	typ := ShippingTrackingMappedTypeStr
+
+	return ShippingTrackingMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateShippingTrackingMappedNumber(number float64) ShippingTrackingMapped {
+	typ := ShippingTrackingMappedTypeNumber
+
+	return ShippingTrackingMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateShippingTrackingMappedBoolean(boolean bool) ShippingTrackingMapped {
+	typ := ShippingTrackingMappedTypeBoolean
+
+	return ShippingTrackingMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateShippingTrackingMappedArrayOfShippingTracking5(arrayOfShippingTracking5 []ShippingTracking5) ShippingTrackingMapped {
+	typ := ShippingTrackingMappedTypeArrayOfShippingTracking5
+
+	return ShippingTrackingMapped{
+		ArrayOfShippingTracking5: arrayOfShippingTracking5,
+		Type:                     typ,
+	}
+}
+
+func (u *ShippingTrackingMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ShippingTrackingMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ShippingTrackingMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ShippingTrackingMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ShippingTrackingMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ShippingTrackingMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfShippingTracking5 []ShippingTracking5 = []ShippingTracking5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfShippingTracking5, "", true, nil); err == nil {
+		u.ArrayOfShippingTracking5 = arrayOfShippingTracking5
+		u.Type = ShippingTrackingMappedTypeArrayOfShippingTracking5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ShippingTrackingMapped", string(data))
+}
+
+func (u ShippingTrackingMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfShippingTracking5 != nil {
+		return utils.MarshalJSON(u.ArrayOfShippingTracking5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ShippingTrackingMapped: all fields are null")
+}
 
 // ShippingTrackingStatus - Current status of the shipment
 type ShippingTrackingStatus string
@@ -78,8 +348,10 @@ type ShippingTracking struct {
 	// Array of tracking events
 	Events []ShippingTrackingEvent `json:"events,omitempty"`
 	// Unique identifier for this tracking object
-	ID       *string            `json:"id,omitempty"`
-	Metadata []ShippingMetadata `json:"metadata,omitempty"`
+	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ShippingTrackingMapped `json:"mapped,omitempty"`
+	Metadata []ShippingMetadata      `json:"metadata,omitempty"`
 	// The raw data returned by the integration for this tracking
 	Raw map[string]any `json:"raw,omitempty"`
 	// Reference to the shipment
@@ -159,6 +431,13 @@ func (s *ShippingTracking) GetID() *string {
 		return nil
 	}
 	return s.ID
+}
+
+func (s *ShippingTracking) GetMapped() *ShippingTrackingMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *ShippingTracking) GetMetadata() []ShippingMetadata {

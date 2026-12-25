@@ -44,7 +44,7 @@ func main() {
                 "Giuseppe71@gmail.com",
             },
             EventIdentifier: unifiedgosdk.Pointer("43af85e4-db0e-4351-968f-8df92f480f7e"),
-            ID: unifiedgosdk.Pointer("a7523b32-3232-4c2e-9407-f453cd3b122d"),
+            ID: unifiedgosdk.Pointer("699e6693-ed69-47eb-a436-5abe01f7f365"),
             Items: []shared.AdsConversioneventItem{
                 shared.AdsConversioneventItem{
                     Identifier: "uVc1e9Ay",
@@ -58,7 +58,7 @@ func main() {
             Source: shared.SourceWebsite.ToPointer(),
             SourceURL: unifiedgosdk.Pointer("https://circular-mixture.name/"),
             Type: shared.AdsConversioneventTypeConversion.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-10-18T23:28:17.654Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-10-19T10:25:40.483Z"),
             UserAgent: unifiedgosdk.Pointer("Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 5.1; Trident/4.0)"),
             ValueAmount: unifiedgosdk.Pointer[float64](23.588218060322106),
         },
@@ -68,7 +68,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsConversionevent != nil {
-        // handle response
+        switch res.AdsConversionevent.Mapped.Type {
+            case shared.AdsConversioneventMappedTypeMapOfAny:
+                // res.AdsConversionevent.Mapped.MapOfAny is populated
+            case shared.AdsConversioneventMappedTypeStr:
+                // res.AdsConversionevent.Mapped.Str is populated
+            case shared.AdsConversioneventMappedTypeNumber:
+                // res.AdsConversionevent.Mapped.Number is populated
+            case shared.AdsConversioneventMappedTypeBoolean:
+                // res.AdsConversionevent.Mapped.Boolean is populated
+            case shared.AdsConversioneventMappedTypeArrayOfAdsConversionevent5:
+                // res.AdsConversionevent.Mapped.ArrayOfAdsConversionevent5 is populated
+        }
+
     }
 }
 ```

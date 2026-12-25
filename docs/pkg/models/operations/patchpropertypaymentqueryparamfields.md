@@ -32,3 +32,4 @@ value := operations.PatchPropertyPaymentQueryParamFieldsID
 | `PatchPropertyPaymentQueryParamFieldsNotes`       | notes                                             |
 | `PatchPropertyPaymentQueryParamFieldsMetadata`    | metadata                                          |
 | `PatchPropertyPaymentQueryParamFieldsRaw`         | raw                                               |
+| `PatchPropertyPaymentQueryParamFieldsMapped`      | mapped                                            |

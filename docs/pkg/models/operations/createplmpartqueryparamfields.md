@@ -37,3 +37,4 @@ value := operations.CreatePlmPartQueryParamFieldsID
 | `CreatePlmPartQueryParamFieldsURL`              | url                                             |
 | `CreatePlmPartQueryParamFieldsMetadata`         | metadata                                        |
 | `CreatePlmPartQueryParamFieldsRaw`              | raw                                             |
+| `CreatePlmPartQueryParamFieldsMapped`           | mapped                                          |

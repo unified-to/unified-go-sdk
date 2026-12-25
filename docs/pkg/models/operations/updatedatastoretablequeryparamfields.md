@@ -27,3 +27,4 @@ value := operations.UpdateDatastoreTableQueryParamFieldsID
 | `UpdateDatastoreTableQueryParamFieldsParentID`      | parent_id                                           |
 | `UpdateDatastoreTableQueryParamFieldsMetadata`      | metadata                                            |
 | `UpdateDatastoreTableQueryParamFieldsRaw`           | raw                                                 |
+| `UpdateDatastoreTableQueryParamFieldsMapped`        | mapped                                              |

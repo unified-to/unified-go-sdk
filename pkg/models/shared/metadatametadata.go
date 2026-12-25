@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -60,6 +62,274 @@ func (e *MetadataMetadataFormat) IsExact() bool {
 	return false
 }
 
+type MetadataMetadata1 struct {
+}
+
+func (m MetadataMetadata1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MetadataMetadata1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-metadatametadata1
+// #endregion class-body-metadatametadata1
+
+type MetadataMetadata5Type string
+
+const (
+	MetadataMetadata5TypeMetadataMetadata1 MetadataMetadata5Type = "MetadataMetadata_1"
+	MetadataMetadata5TypeStr               MetadataMetadata5Type = "str"
+	MetadataMetadata5TypeNumber            MetadataMetadata5Type = "number"
+	MetadataMetadata5TypeBoolean           MetadataMetadata5Type = "boolean"
+)
+
+type MetadataMetadata5 struct {
+	MetadataMetadata1 *MetadataMetadata1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type MetadataMetadata5Type
+}
+
+func CreateMetadataMetadata5MetadataMetadata1(metadataMetadata1 MetadataMetadata1) MetadataMetadata5 {
+	typ := MetadataMetadata5TypeMetadataMetadata1
+
+	return MetadataMetadata5{
+		MetadataMetadata1: &metadataMetadata1,
+		Type:              typ,
+	}
+}
+
+func CreateMetadataMetadata5Str(str string) MetadataMetadata5 {
+	typ := MetadataMetadata5TypeStr
+
+	return MetadataMetadata5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMetadataMetadata5Number(number float64) MetadataMetadata5 {
+	typ := MetadataMetadata5TypeNumber
+
+	return MetadataMetadata5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMetadataMetadata5Boolean(boolean bool) MetadataMetadata5 {
+	typ := MetadataMetadata5TypeBoolean
+
+	return MetadataMetadata5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *MetadataMetadata5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MetadataMetadata5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var metadataMetadata1 MetadataMetadata1 = MetadataMetadata1{}
+	if err := utils.UnmarshalJSON(data, &metadataMetadata1, "", true, nil); err == nil {
+		u.MetadataMetadata1 = &metadataMetadata1
+		u.Type = MetadataMetadata5TypeMetadataMetadata1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MetadataMetadata5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MetadataMetadata5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MetadataMetadata5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MetadataMetadata5", string(data))
+}
+
+func (u MetadataMetadata5) MarshalJSON() ([]byte, error) {
+	if u.MetadataMetadata1 != nil {
+		return utils.MarshalJSON(u.MetadataMetadata1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MetadataMetadata5: all fields are null")
+}
+
+type MetadataMetadataMappedType string
+
+const (
+	MetadataMetadataMappedTypeMapOfAny                 MetadataMetadataMappedType = "mapOfAny"
+	MetadataMetadataMappedTypeStr                      MetadataMetadataMappedType = "str"
+	MetadataMetadataMappedTypeNumber                   MetadataMetadataMappedType = "number"
+	MetadataMetadataMappedTypeBoolean                  MetadataMetadataMappedType = "boolean"
+	MetadataMetadataMappedTypeArrayOfMetadataMetadata5 MetadataMetadataMappedType = "arrayOfMetadataMetadata5"
+)
+
+// MetadataMetadataMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type MetadataMetadataMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfMetadataMetadata5 []MetadataMetadata5 `queryParam:"inline" union:"member"`
+
+	Type MetadataMetadataMappedType
+}
+
+func CreateMetadataMetadataMappedMapOfAny(mapOfAny map[string]any) MetadataMetadataMapped {
+	typ := MetadataMetadataMappedTypeMapOfAny
+
+	return MetadataMetadataMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateMetadataMetadataMappedStr(str string) MetadataMetadataMapped {
+	typ := MetadataMetadataMappedTypeStr
+
+	return MetadataMetadataMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMetadataMetadataMappedNumber(number float64) MetadataMetadataMapped {
+	typ := MetadataMetadataMappedTypeNumber
+
+	return MetadataMetadataMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMetadataMetadataMappedBoolean(boolean bool) MetadataMetadataMapped {
+	typ := MetadataMetadataMappedTypeBoolean
+
+	return MetadataMetadataMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateMetadataMetadataMappedArrayOfMetadataMetadata5(arrayOfMetadataMetadata5 []MetadataMetadata5) MetadataMetadataMapped {
+	typ := MetadataMetadataMappedTypeArrayOfMetadataMetadata5
+
+	return MetadataMetadataMapped{
+		ArrayOfMetadataMetadata5: arrayOfMetadataMetadata5,
+		Type:                     typ,
+	}
+}
+
+func (u *MetadataMetadataMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MetadataMetadataMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = MetadataMetadataMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MetadataMetadataMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MetadataMetadataMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MetadataMetadataMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfMetadataMetadata5 []MetadataMetadata5 = []MetadataMetadata5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfMetadataMetadata5, "", true, nil); err == nil {
+		u.ArrayOfMetadataMetadata5 = arrayOfMetadataMetadata5
+		u.Type = MetadataMetadataMappedTypeArrayOfMetadataMetadata5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MetadataMetadataMapped", string(data))
+}
+
+func (u MetadataMetadataMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfMetadataMetadata5 != nil {
+		return utils.MarshalJSON(u.ArrayOfMetadataMetadata5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MetadataMetadataMapped: all fields are null")
+}
+
 type MetadataMetadata struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -68,6 +338,8 @@ type MetadataMetadata struct {
 	ID     *string                 `json:"id,omitempty"`
 	// When true, this metadata slug is required for create for this integration.
 	IsRequired *bool `json:"is_required,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *MetadataMetadataMapped `json:"mapped,omitempty"`
 	// The display name of the custom field
 	Name string `json:"name"`
 	// This is the unified object type that this metadata is associated with. eg. crm_contact or commerce_item
@@ -118,6 +390,13 @@ func (m *MetadataMetadata) GetIsRequired() *bool {
 		return nil
 	}
 	return m.IsRequired
+}
+
+func (m *MetadataMetadata) GetMapped() *MetadataMetadataMapped {
+	if m == nil {
+		return nil
+	}
+	return m.Mapped
 }
 
 func (m *MetadataMetadata) GetName() string {

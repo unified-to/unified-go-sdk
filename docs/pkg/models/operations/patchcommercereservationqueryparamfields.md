@@ -34,3 +34,4 @@ value := operations.PatchCommerceReservationQueryParamFieldsID
 | `PatchCommerceReservationQueryParamFieldsURL`         | url                                                   |
 | `PatchCommerceReservationQueryParamFieldsMetadata`    | metadata                                              |
 | `PatchCommerceReservationQueryParamFieldsRaw`         | raw                                                   |
+| `PatchCommerceReservationQueryParamFieldsMapped`      | mapped                                                |

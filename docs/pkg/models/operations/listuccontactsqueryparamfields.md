@@ -27,4 +27,5 @@ value := operations.ListUcContactsQueryParamFieldsID
 | `ListUcContactsQueryParamFieldsTelephones`       | telephones                                       |
 | `ListUcContactsQueryParamFieldsMetadata`         | metadata                                         |
 | `ListUcContactsQueryParamFieldsRaw`              | raw                                              |
+| `ListUcContactsQueryParamFieldsMapped`           | mapped                                           |
 | `ListUcContactsQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                             |

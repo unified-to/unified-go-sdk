@@ -24,3 +24,4 @@ value := operations.GetAdsTargetQueryParamFieldsID
 | `GetAdsTargetQueryParamFieldsAudienceCountMax` | audience_count_max                             |
 | `GetAdsTargetQueryParamFieldsMetadata`         | metadata                                       |
 | `GetAdsTargetQueryParamFieldsRaw`              | raw                                            |
+| `GetAdsTargetQueryParamFieldsMapped`           | mapped                                         |

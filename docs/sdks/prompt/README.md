@@ -63,7 +63,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiPrompt != nil {
-        // handle response
+        switch res.GenaiPrompt.Mapped.Type {
+            case shared.GenaiPromptMappedTypeMapOfAny:
+                // res.GenaiPrompt.Mapped.MapOfAny is populated
+            case shared.GenaiPromptMappedTypeStr:
+                // res.GenaiPrompt.Mapped.Str is populated
+            case shared.GenaiPromptMappedTypeNumber:
+                // res.GenaiPrompt.Mapped.Number is populated
+            case shared.GenaiPromptMappedTypeBoolean:
+                // res.GenaiPrompt.Mapped.Boolean is populated
+            case shared.GenaiPromptMappedTypeArrayOfGenaiPrompt5:
+                // res.GenaiPrompt.Mapped.ArrayOfGenaiPrompt5 is populated
+        }
+
     }
 }
 ```

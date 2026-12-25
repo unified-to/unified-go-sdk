@@ -27,3 +27,4 @@ value := operations.CreateCalendarLinkQueryParamFieldsID
 | `CreateCalendarLinkQueryParamFieldsPriceCurrency` | price_currency                                    |
 | `CreateCalendarLinkQueryParamFieldsMetadata`      | metadata                                          |
 | `CreateCalendarLinkQueryParamFieldsRaw`           | raw                                               |
+| `CreateCalendarLinkQueryParamFieldsMapped`        | mapped                                            |

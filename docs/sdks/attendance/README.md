@@ -47,32 +47,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T22:17:08.142Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T22:46:03.804Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-16T11:51:24.075Z"),
-                    ID: unifiedgosdk.Pointer("95de5af6-0943-46d8-a7de-3f921d227df1"),
+                    EndAt: types.MustNewTimeFromString("2024-03-16T22:59:00.055Z"),
+                    ID: unifiedgosdk.Pointer("acbfef93-52b6-4f8c-ba1e-b2635dbe7e51"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-26T06:34:50.555Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-26T16:24:10.477Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-26T14:02:27.225Z"),
+            EndAt: types.MustTimeFromString("2024-05-27T02:00:04.895Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("407e2b20-e9dc-4ad1-a23e-75e18af9568f"),
+            ID: unifiedgosdk.Pointer("b214c66b-e73d-408d-8bff-f81170a0eb24"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-14T03:33:07.735Z"),
+            StartAt: types.MustTimeFromString("2021-11-14T04:40:12.715Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-25T08:12:20.451Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-25T10:10:13.689Z"),
         },
         ConnectionID: "<id>",
     })
@@ -80,7 +80,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisAttendance != nil {
-        // handle response
+        switch res.HrisAttendance.Mapped.Type {
+            case shared.HrisAttendanceMappedTypeMapOfAny:
+                // res.HrisAttendance.Mapped.MapOfAny is populated
+            case shared.HrisAttendanceMappedTypeStr:
+                // res.HrisAttendance.Mapped.Str is populated
+            case shared.HrisAttendanceMappedTypeNumber:
+                // res.HrisAttendance.Mapped.Number is populated
+            case shared.HrisAttendanceMappedTypeBoolean:
+                // res.HrisAttendance.Mapped.Boolean is populated
+            case shared.HrisAttendanceMappedTypeArrayOfHrisAttendance5:
+                // res.HrisAttendance.Mapped.ArrayOfHrisAttendance5 is populated
+        }
+
     }
 }
 ```
@@ -118,6 +130,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -135,7 +148,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisAttendance != nil {
-        // handle response
+        switch res.HrisAttendance.Mapped.Type {
+            case shared.HrisAttendanceMappedTypeMapOfAny:
+                // res.HrisAttendance.Mapped.MapOfAny is populated
+            case shared.HrisAttendanceMappedTypeStr:
+                // res.HrisAttendance.Mapped.Str is populated
+            case shared.HrisAttendanceMappedTypeNumber:
+                // res.HrisAttendance.Mapped.Number is populated
+            case shared.HrisAttendanceMappedTypeBoolean:
+                // res.HrisAttendance.Mapped.Boolean is populated
+            case shared.HrisAttendanceMappedTypeArrayOfHrisAttendance5:
+                // res.HrisAttendance.Mapped.ArrayOfHrisAttendance5 is populated
+        }
+
     }
 }
 ```
@@ -248,32 +273,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T22:17:08.142Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T22:46:03.804Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-16T11:51:24.079Z"),
-                    ID: unifiedgosdk.Pointer("d14982a4-cbc9-41b7-a581-9d8b341d4aed"),
+                    EndAt: types.MustNewTimeFromString("2024-03-16T22:59:00.059Z"),
+                    ID: unifiedgosdk.Pointer("ad7322b9-88ef-4957-ab7f-f5c98070b59d"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-26T06:34:50.558Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-26T16:24:10.481Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-26T14:02:27.229Z"),
+            EndAt: types.MustTimeFromString("2024-05-27T02:00:04.899Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("73eca5c4-0188-4245-afd1-c28de0b24532"),
+            ID: unifiedgosdk.Pointer("fb151786-0ebc-40d9-8c67-710cd425324e"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-14T03:33:07.735Z"),
+            StartAt: types.MustTimeFromString("2021-11-14T04:40:12.715Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-25T08:12:20.452Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-25T10:10:13.689Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -282,7 +307,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisAttendance != nil {
-        // handle response
+        switch res.HrisAttendance.Mapped.Type {
+            case shared.HrisAttendanceMappedTypeMapOfAny:
+                // res.HrisAttendance.Mapped.MapOfAny is populated
+            case shared.HrisAttendanceMappedTypeStr:
+                // res.HrisAttendance.Mapped.Str is populated
+            case shared.HrisAttendanceMappedTypeNumber:
+                // res.HrisAttendance.Mapped.Number is populated
+            case shared.HrisAttendanceMappedTypeBoolean:
+                // res.HrisAttendance.Mapped.Boolean is populated
+            case shared.HrisAttendanceMappedTypeArrayOfHrisAttendance5:
+                // res.HrisAttendance.Mapped.ArrayOfHrisAttendance5 is populated
+        }
+
     }
 }
 ```
@@ -396,32 +433,32 @@ func main() {
                 Region: unifiedgosdk.Pointer("Vermont"),
                 RegionCode: unifiedgosdk.Pointer("MI"),
             },
-            ApprovedAt: types.MustNewTimeFromString("2021-09-20T22:17:08.142Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-09-20T22:46:03.804Z"),
             Breaks: []shared.HrisAttendanceBreak{
                 shared.HrisAttendanceBreak{
                     DurationMinutes: unifiedgosdk.Pointer[float64](51.0),
-                    EndAt: types.MustNewTimeFromString("2024-03-16T11:51:24.079Z"),
-                    ID: unifiedgosdk.Pointer("d14982a4-cbc9-41b7-a581-9d8b341d4aed"),
+                    EndAt: types.MustNewTimeFromString("2024-03-16T22:59:00.059Z"),
+                    ID: unifiedgosdk.Pointer("ad7322b9-88ef-4957-ab7f-f5c98070b59d"),
                     IsPaid: unifiedgosdk.Pointer(false),
                     Name: unifiedgosdk.Pointer("Lunch"),
-                    StartAt: types.MustNewTimeFromString("2023-11-26T06:34:50.558Z"),
+                    StartAt: types.MustNewTimeFromString("2023-11-26T16:24:10.481Z"),
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2021-08-10T19:43:18.452Z"),
             Currency: unifiedgosdk.Pointer("EUR"),
             DeclaredTipsAmount: unifiedgosdk.Pointer[float64](54.0),
             EmployeeUserID: "<id>",
-            EndAt: types.MustTimeFromString("2024-05-26T14:02:27.229Z"),
+            EndAt: types.MustTimeFromString("2024-05-27T02:00:04.899Z"),
             HourlyRate: unifiedgosdk.Pointer[float64](16.0),
             Hours: unifiedgosdk.Pointer[float64](10.0),
-            ID: unifiedgosdk.Pointer("73eca5c4-0188-4245-afd1-c28de0b24532"),
+            ID: unifiedgosdk.Pointer("fb151786-0ebc-40d9-8c67-710cd425324e"),
             JobName: unifiedgosdk.Pointer("Human Accountability Administrator"),
             Metadata: []shared.HrisMetadata{},
             NonCashTipsAmount: unifiedgosdk.Pointer[float64](167.0),
-            StartAt: types.MustTimeFromString("2021-11-14T03:33:07.735Z"),
+            StartAt: types.MustTimeFromString("2021-11-14T04:40:12.715Z"),
             Status: shared.HrisAttendanceStatusOpen.ToPointer(),
             Timezone: unifiedgosdk.Pointer("Africa/Ouagadougou"),
-            UpdatedAt: types.MustNewTimeFromString("2022-01-25T08:12:20.452Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-01-25T10:10:13.689Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -430,7 +467,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisAttendance != nil {
-        // handle response
+        switch res.HrisAttendance.Mapped.Type {
+            case shared.HrisAttendanceMappedTypeMapOfAny:
+                // res.HrisAttendance.Mapped.MapOfAny is populated
+            case shared.HrisAttendanceMappedTypeStr:
+                // res.HrisAttendance.Mapped.Str is populated
+            case shared.HrisAttendanceMappedTypeNumber:
+                // res.HrisAttendance.Mapped.Number is populated
+            case shared.HrisAttendanceMappedTypeBoolean:
+                // res.HrisAttendance.Mapped.Boolean is populated
+            case shared.HrisAttendanceMappedTypeArrayOfHrisAttendance5:
+                // res.HrisAttendance.Mapped.ArrayOfHrisAttendance5 is populated
+        }
+
     }
 }
 ```

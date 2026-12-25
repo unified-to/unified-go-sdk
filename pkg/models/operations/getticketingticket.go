@@ -32,6 +32,7 @@ const (
 	GetTicketingTicketQueryParamFieldsMetadata       GetTicketingTicketQueryParamFields = "metadata"
 	GetTicketingTicketQueryParamFieldsOriginalStatus GetTicketingTicketQueryParamFields = "original_status"
 	GetTicketingTicketQueryParamFieldsRaw            GetTicketingTicketQueryParamFields = "raw"
+	GetTicketingTicketQueryParamFieldsMapped         GetTicketingTicketQueryParamFields = "mapped"
 )
 
 func (e GetTicketingTicketQueryParamFields) ToPointer() *GetTicketingTicketQueryParamFields {
@@ -61,6 +62,7 @@ func GetTicketingTicketQueryParamFieldsValues() []GetTicketingTicketQueryParamFi
 		GetTicketingTicketQueryParamFieldsMetadata,
 		GetTicketingTicketQueryParamFieldsOriginalStatus,
 		GetTicketingTicketQueryParamFieldsRaw,
+		GetTicketingTicketQueryParamFieldsMapped,
 	}
 }
 func (e *GetTicketingTicketQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *GetTicketingTicketQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "original_status":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetTicketingTicketQueryParamFields(v)
 		return nil
 	default:

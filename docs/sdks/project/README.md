@@ -50,7 +50,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingProject != nil {
-        // handle response
+        switch res.AccountingProject.Mapped.Type {
+            case shared.AccountingProjectMappedTypeMapOfAny:
+                // res.AccountingProject.Mapped.MapOfAny is populated
+            case shared.AccountingProjectMappedTypeStr:
+                // res.AccountingProject.Mapped.Str is populated
+            case shared.AccountingProjectMappedTypeNumber:
+                // res.AccountingProject.Mapped.Number is populated
+            case shared.AccountingProjectMappedTypeBoolean:
+                // res.AccountingProject.Mapped.Boolean is populated
+            case shared.AccountingProjectMappedTypeArrayOfAccountingProject5:
+                // res.AccountingProject.Mapped.ArrayOfAccountingProject5 is populated
+        }
+
     }
 }
 ```
@@ -105,7 +117,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("6e64468a-2d10-467a-81ad-163727dc90e4"),
+            ID: unifiedgosdk.Pointer("91bd2bb9-6ad1-431e-bb1f-1f8ad50339ec"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -114,7 +126,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("ed10acb2-e3d3-4560-ae1c-578377d31ea3"),
+                    ID: unifiedgosdk.Pointer("e6558030-a794-44c7-a6c3-9853827309a4"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -128,7 +140,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("fbe0d1f7-3b4c-4074-a7c9-4da8c888a6ce"),
+                    ID: unifiedgosdk.Pointer("e6cf4b1e-b554-4d36-8b2f-7eadbde283d7"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -137,7 +149,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T09:20:36.116Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:25:24.994Z"),
         },
         ConnectionID: "<id>",
     })
@@ -145,7 +157,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```
@@ -183,6 +207,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -200,7 +225,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingProject != nil {
-        // handle response
+        switch res.AccountingProject.Mapped.Type {
+            case shared.AccountingProjectMappedTypeMapOfAny:
+                // res.AccountingProject.Mapped.MapOfAny is populated
+            case shared.AccountingProjectMappedTypeStr:
+                // res.AccountingProject.Mapped.Str is populated
+            case shared.AccountingProjectMappedTypeNumber:
+                // res.AccountingProject.Mapped.Number is populated
+            case shared.AccountingProjectMappedTypeBoolean:
+                // res.AccountingProject.Mapped.Boolean is populated
+            case shared.AccountingProjectMappedTypeArrayOfAccountingProject5:
+                // res.AccountingProject.Mapped.ArrayOfAccountingProject5 is populated
+        }
+
     }
 }
 ```
@@ -238,6 +275,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -255,7 +293,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```
@@ -420,7 +470,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingProject != nil {
-        // handle response
+        switch res.AccountingProject.Mapped.Type {
+            case shared.AccountingProjectMappedTypeMapOfAny:
+                // res.AccountingProject.Mapped.MapOfAny is populated
+            case shared.AccountingProjectMappedTypeStr:
+                // res.AccountingProject.Mapped.Str is populated
+            case shared.AccountingProjectMappedTypeNumber:
+                // res.AccountingProject.Mapped.Number is populated
+            case shared.AccountingProjectMappedTypeBoolean:
+                // res.AccountingProject.Mapped.Boolean is populated
+            case shared.AccountingProjectMappedTypeArrayOfAccountingProject5:
+                // res.AccountingProject.Mapped.ArrayOfAccountingProject5 is populated
+        }
+
     }
 }
 ```
@@ -475,7 +537,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("63cc5fa3-0885-4e33-aaf2-c81b270faf92"),
+            ID: unifiedgosdk.Pointer("d3ab84ed-767f-46e3-8bfd-77cbe987b25b"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -484,7 +546,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b0a9cdcf-1341-4ad1-b0af-d7f50877c95a"),
+                    ID: unifiedgosdk.Pointer("6c9dbf20-280a-4bb7-8e1a-71aad653baf5"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -498,7 +560,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d3c6a1f9-4f93-4ea7-b512-4da05a0f1a1e"),
+                    ID: unifiedgosdk.Pointer("669d619a-4411-416b-b015-ececaf73abca"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -507,7 +569,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T09:20:36.117Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:25:24.995Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -516,7 +578,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```
@@ -683,7 +757,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingProject != nil {
-        // handle response
+        switch res.AccountingProject.Mapped.Type {
+            case shared.AccountingProjectMappedTypeMapOfAny:
+                // res.AccountingProject.Mapped.MapOfAny is populated
+            case shared.AccountingProjectMappedTypeStr:
+                // res.AccountingProject.Mapped.Str is populated
+            case shared.AccountingProjectMappedTypeNumber:
+                // res.AccountingProject.Mapped.Number is populated
+            case shared.AccountingProjectMappedTypeBoolean:
+                // res.AccountingProject.Mapped.Boolean is populated
+            case shared.AccountingProjectMappedTypeArrayOfAccountingProject5:
+                // res.AccountingProject.Mapped.ArrayOfAccountingProject5 is populated
+        }
+
     }
 }
 ```
@@ -738,7 +824,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Curiositas."),
             HasChildren: unifiedgosdk.Pointer(false),
             HasTasks: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("63cc5fa3-0885-4e33-aaf2-c81b270faf92"),
+            ID: unifiedgosdk.Pointer("d3ab84ed-767f-46e3-8bfd-77cbe987b25b"),
             Metadata: []shared.TaskMetadata{
                 shared.TaskMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateTaskMetadataExtraDataMapOfAny(
@@ -747,7 +833,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("b0a9cdcf-1341-4ad1-b0af-d7f50877c95a"),
+                    ID: unifiedgosdk.Pointer("6c9dbf20-280a-4bb7-8e1a-71aad653baf5"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("vox"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -761,7 +847,7 @@ func main() {
                         },
                     )),
                     Format: shared.TaskMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("d3c6a1f9-4f93-4ea7-b512-4da05a0f1a1e"),
+                    ID: unifiedgosdk.Pointer("669d619a-4411-416b-b015-ececaf73abca"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("uterque"),
                     Value: unifiedgosdk.Pointer(shared.CreateTaskMetadataValueStr(
@@ -770,7 +856,7 @@ func main() {
                 },
             },
             Name: unifiedgosdk.Pointer("Baby"),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-17T09:20:36.117Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-17T11:25:24.995Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -779,7 +865,19 @@ func main() {
         log.Fatal(err)
     }
     if res.TaskProject != nil {
-        // handle response
+        switch res.TaskProject.Mapped.Type {
+            case shared.TaskProjectMappedTypeMapOfAny:
+                // res.TaskProject.Mapped.MapOfAny is populated
+            case shared.TaskProjectMappedTypeStr:
+                // res.TaskProject.Mapped.Str is populated
+            case shared.TaskProjectMappedTypeNumber:
+                // res.TaskProject.Mapped.Number is populated
+            case shared.TaskProjectMappedTypeBoolean:
+                // res.TaskProject.Mapped.Boolean is populated
+            case shared.TaskProjectMappedTypeArrayOfTaskProject5:
+                // res.TaskProject.Mapped.ArrayOfTaskProject5 is populated
+        }
+
     }
 }
 ```

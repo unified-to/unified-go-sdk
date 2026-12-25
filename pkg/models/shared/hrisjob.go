@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -53,6 +55,274 @@ func (e *HrisJobEmploymentType) IsExact() bool {
 	return false
 }
 
+type HrisJob1 struct {
+}
+
+func (h HrisJob1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisJob1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrisjob1
+// #endregion class-body-hrisjob1
+
+type HrisJob5Type string
+
+const (
+	HrisJob5TypeHrisJob1 HrisJob5Type = "HrisJob_1"
+	HrisJob5TypeStr      HrisJob5Type = "str"
+	HrisJob5TypeNumber   HrisJob5Type = "number"
+	HrisJob5TypeBoolean  HrisJob5Type = "boolean"
+)
+
+type HrisJob5 struct {
+	HrisJob1 *HrisJob1 `queryParam:"inline" union:"member"`
+	Str      *string   `queryParam:"inline" union:"member"`
+	Number   *float64  `queryParam:"inline" union:"member"`
+	Boolean  *bool     `queryParam:"inline" union:"member"`
+
+	Type HrisJob5Type
+}
+
+func CreateHrisJob5HrisJob1(hrisJob1 HrisJob1) HrisJob5 {
+	typ := HrisJob5TypeHrisJob1
+
+	return HrisJob5{
+		HrisJob1: &hrisJob1,
+		Type:     typ,
+	}
+}
+
+func CreateHrisJob5Str(str string) HrisJob5 {
+	typ := HrisJob5TypeStr
+
+	return HrisJob5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisJob5Number(number float64) HrisJob5 {
+	typ := HrisJob5TypeNumber
+
+	return HrisJob5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisJob5Boolean(boolean bool) HrisJob5 {
+	typ := HrisJob5TypeBoolean
+
+	return HrisJob5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisJob5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisJob5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisJob1 HrisJob1 = HrisJob1{}
+	if err := utils.UnmarshalJSON(data, &hrisJob1, "", true, nil); err == nil {
+		u.HrisJob1 = &hrisJob1
+		u.Type = HrisJob5TypeHrisJob1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisJob5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisJob5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisJob5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisJob5", string(data))
+}
+
+func (u HrisJob5) MarshalJSON() ([]byte, error) {
+	if u.HrisJob1 != nil {
+		return utils.MarshalJSON(u.HrisJob1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisJob5: all fields are null")
+}
+
+type HrisJobMappedType string
+
+const (
+	HrisJobMappedTypeMapOfAny        HrisJobMappedType = "mapOfAny"
+	HrisJobMappedTypeStr             HrisJobMappedType = "str"
+	HrisJobMappedTypeNumber          HrisJobMappedType = "number"
+	HrisJobMappedTypeBoolean         HrisJobMappedType = "boolean"
+	HrisJobMappedTypeArrayOfHrisJob5 HrisJobMappedType = "arrayOfHrisJob5"
+)
+
+// HrisJobMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisJobMapped struct {
+	MapOfAny        map[string]any `queryParam:"inline" union:"member"`
+	Str             *string        `queryParam:"inline" union:"member"`
+	Number          *float64       `queryParam:"inline" union:"member"`
+	Boolean         *bool          `queryParam:"inline" union:"member"`
+	ArrayOfHrisJob5 []HrisJob5     `queryParam:"inline" union:"member"`
+
+	Type HrisJobMappedType
+}
+
+func CreateHrisJobMappedMapOfAny(mapOfAny map[string]any) HrisJobMapped {
+	typ := HrisJobMappedTypeMapOfAny
+
+	return HrisJobMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisJobMappedStr(str string) HrisJobMapped {
+	typ := HrisJobMappedTypeStr
+
+	return HrisJobMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisJobMappedNumber(number float64) HrisJobMapped {
+	typ := HrisJobMappedTypeNumber
+
+	return HrisJobMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisJobMappedBoolean(boolean bool) HrisJobMapped {
+	typ := HrisJobMappedTypeBoolean
+
+	return HrisJobMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisJobMappedArrayOfHrisJob5(arrayOfHrisJob5 []HrisJob5) HrisJobMapped {
+	typ := HrisJobMappedTypeArrayOfHrisJob5
+
+	return HrisJobMapped{
+		ArrayOfHrisJob5: arrayOfHrisJob5,
+		Type:            typ,
+	}
+}
+
+func (u *HrisJobMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisJobMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisJobMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisJobMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisJobMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisJobMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisJob5 []HrisJob5 = []HrisJob5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisJob5, "", true, nil); err == nil {
+		u.ArrayOfHrisJob5 = arrayOfHrisJob5
+		u.Type = HrisJobMappedTypeArrayOfHrisJob5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisJobMapped", string(data))
+}
+
+func (u HrisJobMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisJob5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisJob5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisJobMapped: all fields are null")
+}
+
 type HrisJob struct {
 	// the integration's job code or position number, when it differs from id
 	Code *string `json:"code,omitempty"`
@@ -72,7 +342,9 @@ type HrisJob struct {
 	JobLevel *string `json:"job_level,omitempty"`
 	// where this job is worked. May not have all of the Location fields present, but should have id and name
 	Locations []HrisLocation `json:"locations,omitempty"`
-	Metadata  []HrisMetadata `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisJobMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata `json:"metadata,omitempty"`
 	// the job or position title
 	Name *string `json:"name,omitempty"`
 	// the hris_job this job reports to (position hierarchy)
@@ -170,6 +442,13 @@ func (h *HrisJob) GetLocations() []HrisLocation {
 		return nil
 	}
 	return h.Locations
+}
+
+func (h *HrisJob) GetMapped() *HrisJobMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisJob) GetMetadata() []HrisMetadata {

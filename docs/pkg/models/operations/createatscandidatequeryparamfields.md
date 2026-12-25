@@ -46,4 +46,5 @@ value := operations.CreateAtsCandidateQueryParamFieldsID
 | `CreateAtsCandidateQueryParamFieldsIsPrivate`          | is_private                                             |
 | `CreateAtsCandidateQueryParamFieldsHasDoNotContact`    | has_do_not_contact                                     |
 | `CreateAtsCandidateQueryParamFieldsRaw`                | raw                                                    |
+| `CreateAtsCandidateQueryParamFieldsMapped`             | mapped                                                 |
 | `CreateAtsCandidateQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                   |

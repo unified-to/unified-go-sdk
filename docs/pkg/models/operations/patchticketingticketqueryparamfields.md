@@ -35,3 +35,4 @@ value := operations.PatchTicketingTicketQueryParamFieldsID
 | `PatchTicketingTicketQueryParamFieldsMetadata`       | metadata                                             |
 | `PatchTicketingTicketQueryParamFieldsOriginalStatus` | original_status                                      |
 | `PatchTicketingTicketQueryParamFieldsRaw`            | raw                                                  |
+| `PatchTicketingTicketQueryParamFieldsMapped`         | mapped                                               |

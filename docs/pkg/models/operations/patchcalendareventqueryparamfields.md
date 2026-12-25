@@ -42,3 +42,4 @@ value := operations.PatchCalendarEventQueryParamFieldsID
 | `PatchCalendarEventQueryParamFieldsMetadata`          | metadata                                              |
 | `PatchCalendarEventQueryParamFieldsRooms`             | rooms                                                 |
 | `PatchCalendarEventQueryParamFieldsRaw`               | raw                                                   |
+| `PatchCalendarEventQueryParamFieldsMapped`            | mapped                                                |

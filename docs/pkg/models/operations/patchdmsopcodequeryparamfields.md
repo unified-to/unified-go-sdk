@@ -35,3 +35,4 @@ value := operations.PatchDmsOpcodeQueryParamFieldsID
 | `PatchDmsOpcodeQueryParamFieldsParts`           | parts                                           |
 | `PatchDmsOpcodeQueryParamFieldsMetadata`        | metadata                                        |
 | `PatchDmsOpcodeQueryParamFieldsRaw`             | raw                                             |
+| `PatchDmsOpcodeQueryParamFieldsMapped`          | mapped                                          |

@@ -64,11 +64,11 @@ func main() {
     res, err := s.Repo.CreateRepoBranch(ctx, operations.CreateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("a572d695-88c7-429d-8163-dbf983646229"),
+            ID: unifiedgosdk.Pointer("b586492b-23a6-4e24-afd3-cff3b7952a30"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T14:05:04.042Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T16:41:31.764Z"),
         },
         ConnectionID: "<id>",
     })
@@ -76,7 +76,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```
@@ -128,14 +140,14 @@ func main() {
     res, err := s.Repo.CreateRepoCommit(ctx, operations.CreateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("1e4a035e-f2fb-4cc1-a0a5-4672d6975c15"),
+            ID: unifiedgosdk.Pointer("f202a5bf-ab7d-4334-ae0f-e6f80664af35"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-29T16:04:17.076Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-30T02:38:17.290Z"),
         },
         ConnectionID: "<id>",
     })
@@ -143,7 +155,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```
@@ -197,10 +221,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("c29a1ae6-cbf5-47d5-be4d-8fc54fd552d3"),
+            ID: unifiedgosdk.Pointer("b846f2af-80bd-4d1f-8483-07c1085639b1"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-07T09:24:20.833Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-07T15:25:59.683Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -209,7 +233,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -260,9 +296,9 @@ func main() {
 
     res, err := s.Repo.CreateRepoPullrequest(ctx, operations.CreateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-08T17:26:33.734Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-09T07:09:40.343Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("fa0e1780-2e7b-4e49-bd0b-4dd10b23d4f7"),
+            ID: unifiedgosdk.Pointer("09c49992-374c-480e-a073-fac96ee2ca74"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -271,7 +307,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-08T23:13:38.038Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-09T17:26:57.584Z"),
         },
         ConnectionID: "<id>",
     })
@@ -279,7 +315,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```
@@ -332,11 +380,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("8a09de9b-4d9d-4bdf-92fa-2f35194ed89e"),
+            ID: unifiedgosdk.Pointer("7449e264-e11f-441c-bfc0-6a3910c88216"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-14T18:50:26.218Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-14T23:45:59.758Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -345,7 +393,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoRepository != nil {
-        // handle response
+        switch res.RepoRepository.Mapped.Type {
+            case shared.RepoRepositoryMappedTypeMapOfAny:
+                // res.RepoRepository.Mapped.MapOfAny is populated
+            case shared.RepoRepositoryMappedTypeStr:
+                // res.RepoRepository.Mapped.Str is populated
+            case shared.RepoRepositoryMappedTypeNumber:
+                // res.RepoRepository.Mapped.Number is populated
+            case shared.RepoRepositoryMappedTypeBoolean:
+                // res.RepoRepository.Mapped.Boolean is populated
+            case shared.RepoRepositoryMappedTypeArrayOfRepoRepository5:
+                // res.RepoRepository.Mapped.ArrayOfRepoRepository5 is populated
+        }
+
     }
 }
 ```
@@ -383,6 +443,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -400,7 +461,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```
@@ -438,6 +511,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -455,7 +529,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```
@@ -493,6 +579,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -510,7 +597,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -548,6 +647,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -565,7 +665,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```
@@ -603,6 +715,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -620,7 +733,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoRepository != nil {
-        // handle response
+        switch res.RepoRepository.Mapped.Type {
+            case shared.RepoRepositoryMappedTypeMapOfAny:
+                // res.RepoRepository.Mapped.MapOfAny is populated
+            case shared.RepoRepositoryMappedTypeStr:
+                // res.RepoRepository.Mapped.Str is populated
+            case shared.RepoRepositoryMappedTypeNumber:
+                // res.RepoRepository.Mapped.Number is populated
+            case shared.RepoRepositoryMappedTypeBoolean:
+                // res.RepoRepository.Mapped.Boolean is populated
+            case shared.RepoRepositoryMappedTypeArrayOfRepoRepository5:
+                // res.RepoRepository.Mapped.ArrayOfRepoRepository5 is populated
+        }
+
     }
 }
 ```
@@ -942,11 +1067,11 @@ func main() {
     res, err := s.Repo.PatchRepoBranch(ctx, operations.PatchRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("7e3c1b96-7087-4228-bde1-98ac1dba735f"),
+            ID: unifiedgosdk.Pointer("61ddb0b7-976b-4134-b510-eb28350daadc"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T14:05:04.043Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T16:41:31.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -955,7 +1080,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```
@@ -1007,14 +1144,14 @@ func main() {
     res, err := s.Repo.PatchRepoCommit(ctx, operations.PatchRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("94a57137-9c5b-42dc-849b-3262fdb25782"),
+            ID: unifiedgosdk.Pointer("96e7ea43-7f5d-4f9e-afbc-e2a7464b6fca"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-29T16:04:17.077Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-30T02:38:17.291Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1023,7 +1160,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```
@@ -1077,10 +1226,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("945b82ec-b0dc-493f-b146-2fc04947f140"),
+            ID: unifiedgosdk.Pointer("dd609178-6fcb-4248-868a-a328eb8bc05e"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-07T09:24:20.834Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-07T15:25:59.684Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1090,7 +1239,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -1141,9 +1302,9 @@ func main() {
 
     res, err := s.Repo.PatchRepoPullrequest(ctx, operations.PatchRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-08T17:26:33.736Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-09T07:09:40.346Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("ea741c16-1404-411e-99fd-2a6a40e652bc"),
+            ID: unifiedgosdk.Pointer("3a08ee4d-3f95-405d-a3c9-97a745112806"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -1152,7 +1313,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-08T23:13:38.041Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-09T17:26:57.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1161,7 +1322,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```
@@ -1214,11 +1387,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("ff05f5a5-63a5-45ba-823f-bf4c6582657b"),
+            ID: unifiedgosdk.Pointer("89c203f9-53dc-4638-818a-e308ac0bf42e"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-14T18:50:26.219Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-14T23:45:59.759Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -1228,7 +1401,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoRepository != nil {
-        // handle response
+        switch res.RepoRepository.Mapped.Type {
+            case shared.RepoRepositoryMappedTypeMapOfAny:
+                // res.RepoRepository.Mapped.MapOfAny is populated
+            case shared.RepoRepositoryMappedTypeStr:
+                // res.RepoRepository.Mapped.Str is populated
+            case shared.RepoRepositoryMappedTypeNumber:
+                // res.RepoRepository.Mapped.Number is populated
+            case shared.RepoRepositoryMappedTypeBoolean:
+                // res.RepoRepository.Mapped.Boolean is populated
+            case shared.RepoRepositoryMappedTypeArrayOfRepoRepository5:
+                // res.RepoRepository.Mapped.ArrayOfRepoRepository5 is populated
+        }
+
     }
 }
 ```
@@ -1555,11 +1740,11 @@ func main() {
     res, err := s.Repo.UpdateRepoBranch(ctx, operations.UpdateRepoBranchRequest{
         RepoBranch: shared.RepoBranch{
             CreatedAt: types.MustNewTimeFromString("2019-02-24T09:33:48.540Z"),
-            ID: unifiedgosdk.Pointer("7e3c1b96-7087-4228-bde1-98ac1dba735f"),
+            ID: unifiedgosdk.Pointer("61ddb0b7-976b-4134-b510-eb28350daadc"),
             Metadata: []shared.RepoMetadata{},
             Name: "feed-generate",
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2020-01-14T14:05:04.043Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-01-14T16:41:31.765Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1568,7 +1753,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoBranch != nil {
-        // handle response
+        switch res.RepoBranch.Mapped.Type {
+            case shared.RepoBranchMappedTypeMapOfAny:
+                // res.RepoBranch.Mapped.MapOfAny is populated
+            case shared.RepoBranchMappedTypeStr:
+                // res.RepoBranch.Mapped.Str is populated
+            case shared.RepoBranchMappedTypeNumber:
+                // res.RepoBranch.Mapped.Number is populated
+            case shared.RepoBranchMappedTypeBoolean:
+                // res.RepoBranch.Mapped.Boolean is populated
+            case shared.RepoBranchMappedTypeArrayOfRepoBranch5:
+                // res.RepoBranch.Mapped.ArrayOfRepoBranch5 is populated
+        }
+
     }
 }
 ```
@@ -1620,14 +1817,14 @@ func main() {
     res, err := s.Repo.UpdateRepoCommit(ctx, operations.UpdateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("94a57137-9c5b-42dc-849b-3262fdb25782"),
+            ID: unifiedgosdk.Pointer("96e7ea43-7f5d-4f9e-afbc-e2a7464b6fca"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-29T16:04:17.077Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-30T02:38:17.291Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1636,7 +1833,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```
@@ -1690,10 +1899,10 @@ func main() {
             AvatarURL: unifiedgosdk.Pointer("https://picsum.photos/seed/lrhLYL/442/3048"),
             CreatedAt: types.MustNewTimeFromString("2022-07-07T00:18:40.748Z"),
             Description: unifiedgosdk.Pointer("Stella coniuratio."),
-            ID: unifiedgosdk.Pointer("945b82ec-b0dc-493f-b146-2fc04947f140"),
+            ID: unifiedgosdk.Pointer("dd609178-6fcb-4248-868a-a328eb8bc05e"),
             Metadata: []shared.RepoMetadata{},
             Name: unifiedgosdk.Pointer("Reilly, Schamberger and Dickens"),
-            UpdatedAt: types.MustNewTimeFromString("2023-09-07T09:24:20.834Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-09-07T15:25:59.684Z"),
             WebURL: unifiedgosdk.Pointer("https://authorized-convection.name/"),
         },
         ConnectionID: "<id>",
@@ -1703,7 +1912,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoOrganization != nil {
-        // handle response
+        switch res.RepoOrganization.Mapped.Type {
+            case shared.RepoOrganizationMappedTypeMapOfAny:
+                // res.RepoOrganization.Mapped.MapOfAny is populated
+            case shared.RepoOrganizationMappedTypeStr:
+                // res.RepoOrganization.Mapped.Str is populated
+            case shared.RepoOrganizationMappedTypeNumber:
+                // res.RepoOrganization.Mapped.Number is populated
+            case shared.RepoOrganizationMappedTypeBoolean:
+                // res.RepoOrganization.Mapped.Boolean is populated
+            case shared.RepoOrganizationMappedTypeArrayOfRepoOrganization5:
+                // res.RepoOrganization.Mapped.ArrayOfRepoOrganization5 is populated
+        }
+
     }
 }
 ```
@@ -1754,9 +1975,9 @@ func main() {
 
     res, err := s.Repo.UpdateRepoPullrequest(ctx, operations.UpdateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-08T17:26:33.736Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-09T07:09:40.346Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("ea741c16-1404-411e-99fd-2a6a40e652bc"),
+            ID: unifiedgosdk.Pointer("3a08ee4d-3f95-405d-a3c9-97a745112806"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -1765,7 +1986,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-08T23:13:38.041Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-09T17:26:57.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1774,7 +1995,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoPullrequest != nil {
-        // handle response
+        switch res.RepoPullrequest.Mapped.Type {
+            case shared.RepoPullrequestMappedTypeMapOfAny:
+                // res.RepoPullrequest.Mapped.MapOfAny is populated
+            case shared.RepoPullrequestMappedTypeStr:
+                // res.RepoPullrequest.Mapped.Str is populated
+            case shared.RepoPullrequestMappedTypeNumber:
+                // res.RepoPullrequest.Mapped.Number is populated
+            case shared.RepoPullrequestMappedTypeBoolean:
+                // res.RepoPullrequest.Mapped.Boolean is populated
+            case shared.RepoPullrequestMappedTypeArrayOfRepoPullrequest5:
+                // res.RepoPullrequest.Mapped.ArrayOfRepoPullrequest5 is populated
+        }
+
     }
 }
 ```
@@ -1827,11 +2060,11 @@ func main() {
         RepoRepository: shared.RepoRepository{
             CreatedAt: types.MustNewTimeFromString("2023-06-12T09:42:00.080Z"),
             Description: unifiedgosdk.Pointer("Armarium suus depono apostolus."),
-            ID: unifiedgosdk.Pointer("ff05f5a5-63a5-45ba-823f-bf4c6582657b"),
+            ID: unifiedgosdk.Pointer("89c203f9-53dc-4638-818a-e308ac0bf42e"),
             IsPrivate: unifiedgosdk.Pointer(false),
             Metadata: []shared.RepoMetadata{},
             Name: "intently-book",
-            UpdatedAt: types.MustNewTimeFromString("2024-03-14T18:50:26.219Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-03-14T23:45:59.759Z"),
             WebURL: unifiedgosdk.Pointer("https://evil-pantyhose.name"),
         },
         ConnectionID: "<id>",
@@ -1841,7 +2074,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoRepository != nil {
-        // handle response
+        switch res.RepoRepository.Mapped.Type {
+            case shared.RepoRepositoryMappedTypeMapOfAny:
+                // res.RepoRepository.Mapped.MapOfAny is populated
+            case shared.RepoRepositoryMappedTypeStr:
+                // res.RepoRepository.Mapped.Str is populated
+            case shared.RepoRepositoryMappedTypeNumber:
+                // res.RepoRepository.Mapped.Number is populated
+            case shared.RepoRepositoryMappedTypeBoolean:
+                // res.RepoRepository.Mapped.Boolean is populated
+            case shared.RepoRepositoryMappedTypeArrayOfRepoRepository5:
+                // res.RepoRepository.Mapped.ArrayOfRepoRepository5 is populated
+        }
+
     }
 }
 ```

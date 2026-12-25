@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -47,6 +49,274 @@ func (e *FulfillmentType) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AccountingSalesorder1 struct {
+}
+
+func (a AccountingSalesorder1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingSalesorder1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingsalesorder1
+// #endregion class-body-accountingsalesorder1
+
+type AccountingSalesorder5Type string
+
+const (
+	AccountingSalesorder5TypeAccountingSalesorder1 AccountingSalesorder5Type = "AccountingSalesorder_1"
+	AccountingSalesorder5TypeStr                   AccountingSalesorder5Type = "str"
+	AccountingSalesorder5TypeNumber                AccountingSalesorder5Type = "number"
+	AccountingSalesorder5TypeBoolean               AccountingSalesorder5Type = "boolean"
+)
+
+type AccountingSalesorder5 struct {
+	AccountingSalesorder1 *AccountingSalesorder1 `queryParam:"inline" union:"member"`
+	Str                   *string                `queryParam:"inline" union:"member"`
+	Number                *float64               `queryParam:"inline" union:"member"`
+	Boolean               *bool                  `queryParam:"inline" union:"member"`
+
+	Type AccountingSalesorder5Type
+}
+
+func CreateAccountingSalesorder5AccountingSalesorder1(accountingSalesorder1 AccountingSalesorder1) AccountingSalesorder5 {
+	typ := AccountingSalesorder5TypeAccountingSalesorder1
+
+	return AccountingSalesorder5{
+		AccountingSalesorder1: &accountingSalesorder1,
+		Type:                  typ,
+	}
+}
+
+func CreateAccountingSalesorder5Str(str string) AccountingSalesorder5 {
+	typ := AccountingSalesorder5TypeStr
+
+	return AccountingSalesorder5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingSalesorder5Number(number float64) AccountingSalesorder5 {
+	typ := AccountingSalesorder5TypeNumber
+
+	return AccountingSalesorder5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingSalesorder5Boolean(boolean bool) AccountingSalesorder5 {
+	typ := AccountingSalesorder5TypeBoolean
+
+	return AccountingSalesorder5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingSalesorder5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingSalesorder5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingSalesorder1 AccountingSalesorder1 = AccountingSalesorder1{}
+	if err := utils.UnmarshalJSON(data, &accountingSalesorder1, "", true, nil); err == nil {
+		u.AccountingSalesorder1 = &accountingSalesorder1
+		u.Type = AccountingSalesorder5TypeAccountingSalesorder1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingSalesorder5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingSalesorder5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingSalesorder5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingSalesorder5", string(data))
+}
+
+func (u AccountingSalesorder5) MarshalJSON() ([]byte, error) {
+	if u.AccountingSalesorder1 != nil {
+		return utils.MarshalJSON(u.AccountingSalesorder1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingSalesorder5: all fields are null")
+}
+
+type AccountingSalesorderMappedType string
+
+const (
+	AccountingSalesorderMappedTypeMapOfAny                     AccountingSalesorderMappedType = "mapOfAny"
+	AccountingSalesorderMappedTypeStr                          AccountingSalesorderMappedType = "str"
+	AccountingSalesorderMappedTypeNumber                       AccountingSalesorderMappedType = "number"
+	AccountingSalesorderMappedTypeBoolean                      AccountingSalesorderMappedType = "boolean"
+	AccountingSalesorderMappedTypeArrayOfAccountingSalesorder5 AccountingSalesorderMappedType = "arrayOfAccountingSalesorder5"
+)
+
+// AccountingSalesorderMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingSalesorderMapped struct {
+	MapOfAny                     map[string]any          `queryParam:"inline" union:"member"`
+	Str                          *string                 `queryParam:"inline" union:"member"`
+	Number                       *float64                `queryParam:"inline" union:"member"`
+	Boolean                      *bool                   `queryParam:"inline" union:"member"`
+	ArrayOfAccountingSalesorder5 []AccountingSalesorder5 `queryParam:"inline" union:"member"`
+
+	Type AccountingSalesorderMappedType
+}
+
+func CreateAccountingSalesorderMappedMapOfAny(mapOfAny map[string]any) AccountingSalesorderMapped {
+	typ := AccountingSalesorderMappedTypeMapOfAny
+
+	return AccountingSalesorderMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingSalesorderMappedStr(str string) AccountingSalesorderMapped {
+	typ := AccountingSalesorderMappedTypeStr
+
+	return AccountingSalesorderMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingSalesorderMappedNumber(number float64) AccountingSalesorderMapped {
+	typ := AccountingSalesorderMappedTypeNumber
+
+	return AccountingSalesorderMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingSalesorderMappedBoolean(boolean bool) AccountingSalesorderMapped {
+	typ := AccountingSalesorderMappedTypeBoolean
+
+	return AccountingSalesorderMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingSalesorderMappedArrayOfAccountingSalesorder5(arrayOfAccountingSalesorder5 []AccountingSalesorder5) AccountingSalesorderMapped {
+	typ := AccountingSalesorderMappedTypeArrayOfAccountingSalesorder5
+
+	return AccountingSalesorderMapped{
+		ArrayOfAccountingSalesorder5: arrayOfAccountingSalesorder5,
+		Type:                         typ,
+	}
+}
+
+func (u *AccountingSalesorderMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingSalesorderMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingSalesorderMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingSalesorderMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingSalesorderMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingSalesorderMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingSalesorder5 []AccountingSalesorder5 = []AccountingSalesorder5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingSalesorder5, "", true, nil); err == nil {
+		u.ArrayOfAccountingSalesorder5 = arrayOfAccountingSalesorder5
+		u.Type = AccountingSalesorderMappedTypeArrayOfAccountingSalesorder5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingSalesorderMapped", string(data))
+}
+
+func (u AccountingSalesorderMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingSalesorder5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingSalesorder5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingSalesorderMapped: all fields are null")
 }
 
 type AccountingSalesorderStatus string
@@ -124,8 +394,10 @@ type AccountingSalesorder struct {
 	ID              *string              `json:"id,omitempty"`
 	Lineitems       []AccountingLineitem `json:"lineitems,omitempty"`
 	// store/site; reference to a commerce_location or hris_location
-	LocationID *string              `json:"location_id,omitempty"`
-	Metadata   []AccountingMetadata `json:"metadata,omitempty"`
+	LocationID *string `json:"location_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AccountingSalesorderMapped `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata        `json:"metadata,omitempty"`
 	// human-facing receipt/ticket/check number, distinct from id
 	OrderNumber    *string `json:"order_number,omitempty"`
 	OrganizationID *string `json:"organization_id,omitempty"`
@@ -282,6 +554,13 @@ func (a *AccountingSalesorder) GetLocationID() *string {
 		return nil
 	}
 	return a.LocationID
+}
+
+func (a *AccountingSalesorder) GetMapped() *AccountingSalesorderMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingSalesorder) GetMetadata() []AccountingMetadata {

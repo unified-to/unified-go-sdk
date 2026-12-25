@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -56,6 +58,274 @@ func (e *LastFundingType) IsExact() bool {
 	return false
 }
 
+type EnrichCompany1 struct {
+}
+
+func (e EnrichCompany1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnrichCompany1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-enrichcompany1
+// #endregion class-body-enrichcompany1
+
+type EnrichCompany5Type string
+
+const (
+	EnrichCompany5TypeEnrichCompany1 EnrichCompany5Type = "EnrichCompany_1"
+	EnrichCompany5TypeStr            EnrichCompany5Type = "str"
+	EnrichCompany5TypeNumber         EnrichCompany5Type = "number"
+	EnrichCompany5TypeBoolean        EnrichCompany5Type = "boolean"
+)
+
+type EnrichCompany5 struct {
+	EnrichCompany1 *EnrichCompany1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type EnrichCompany5Type
+}
+
+func CreateEnrichCompany5EnrichCompany1(enrichCompany1 EnrichCompany1) EnrichCompany5 {
+	typ := EnrichCompany5TypeEnrichCompany1
+
+	return EnrichCompany5{
+		EnrichCompany1: &enrichCompany1,
+		Type:           typ,
+	}
+}
+
+func CreateEnrichCompany5Str(str string) EnrichCompany5 {
+	typ := EnrichCompany5TypeStr
+
+	return EnrichCompany5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateEnrichCompany5Number(number float64) EnrichCompany5 {
+	typ := EnrichCompany5TypeNumber
+
+	return EnrichCompany5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateEnrichCompany5Boolean(boolean bool) EnrichCompany5 {
+	typ := EnrichCompany5TypeBoolean
+
+	return EnrichCompany5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *EnrichCompany5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = EnrichCompany5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var enrichCompany1 EnrichCompany1 = EnrichCompany1{}
+	if err := utils.UnmarshalJSON(data, &enrichCompany1, "", true, nil); err == nil {
+		u.EnrichCompany1 = &enrichCompany1
+		u.Type = EnrichCompany5TypeEnrichCompany1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = EnrichCompany5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = EnrichCompany5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = EnrichCompany5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnrichCompany5", string(data))
+}
+
+func (u EnrichCompany5) MarshalJSON() ([]byte, error) {
+	if u.EnrichCompany1 != nil {
+		return utils.MarshalJSON(u.EnrichCompany1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnrichCompany5: all fields are null")
+}
+
+type EnrichCompanyMappedType string
+
+const (
+	EnrichCompanyMappedTypeMapOfAny              EnrichCompanyMappedType = "mapOfAny"
+	EnrichCompanyMappedTypeStr                   EnrichCompanyMappedType = "str"
+	EnrichCompanyMappedTypeNumber                EnrichCompanyMappedType = "number"
+	EnrichCompanyMappedTypeBoolean               EnrichCompanyMappedType = "boolean"
+	EnrichCompanyMappedTypeArrayOfEnrichCompany5 EnrichCompanyMappedType = "arrayOfEnrichCompany5"
+)
+
+// EnrichCompanyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type EnrichCompanyMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfEnrichCompany5 []EnrichCompany5 `queryParam:"inline" union:"member"`
+
+	Type EnrichCompanyMappedType
+}
+
+func CreateEnrichCompanyMappedMapOfAny(mapOfAny map[string]any) EnrichCompanyMapped {
+	typ := EnrichCompanyMappedTypeMapOfAny
+
+	return EnrichCompanyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateEnrichCompanyMappedStr(str string) EnrichCompanyMapped {
+	typ := EnrichCompanyMappedTypeStr
+
+	return EnrichCompanyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateEnrichCompanyMappedNumber(number float64) EnrichCompanyMapped {
+	typ := EnrichCompanyMappedTypeNumber
+
+	return EnrichCompanyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateEnrichCompanyMappedBoolean(boolean bool) EnrichCompanyMapped {
+	typ := EnrichCompanyMappedTypeBoolean
+
+	return EnrichCompanyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateEnrichCompanyMappedArrayOfEnrichCompany5(arrayOfEnrichCompany5 []EnrichCompany5) EnrichCompanyMapped {
+	typ := EnrichCompanyMappedTypeArrayOfEnrichCompany5
+
+	return EnrichCompanyMapped{
+		ArrayOfEnrichCompany5: arrayOfEnrichCompany5,
+		Type:                  typ,
+	}
+}
+
+func (u *EnrichCompanyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = EnrichCompanyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = EnrichCompanyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = EnrichCompanyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = EnrichCompanyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = EnrichCompanyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfEnrichCompany5 []EnrichCompany5 = []EnrichCompany5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfEnrichCompany5, "", true, nil); err == nil {
+		u.ArrayOfEnrichCompany5 = arrayOfEnrichCompany5
+		u.Type = EnrichCompanyMappedTypeArrayOfEnrichCompany5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnrichCompanyMapped", string(data))
+}
+
+func (u EnrichCompanyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfEnrichCompany5 != nil {
+		return utils.MarshalJSON(u.ArrayOfEnrichCompany5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnrichCompanyMapped: all fields are null")
+}
+
 // EnrichCompany - A company object from an enrichment integration
 type EnrichCompany struct {
 	// The address of the company
@@ -92,6 +362,8 @@ type EnrichCompany struct {
 	LinkedinURL *string `json:"linkedin_url,omitempty"`
 	// The URL of the logo of the company
 	LogoURL *string `json:"logo_url,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *EnrichCompanyMapped `json:"mapped,omitempty"`
 	// The NAICS code of the company
 	NaicsCode *float64 `json:"naics_code,omitempty"`
 	// The name of the company
@@ -252,6 +524,13 @@ func (e *EnrichCompany) GetLogoURL() *string {
 		return nil
 	}
 	return e.LogoURL
+}
+
+func (e *EnrichCompany) GetMapped() *EnrichCompanyMapped {
+	if e == nil {
+		return nil
+	}
+	return e.Mapped
 }
 
 func (e *EnrichCompany) GetNaicsCode() *float64 {

@@ -24,3 +24,4 @@ value := operations.CreateCommerceSaleschannelQueryParamFieldsID
 | `CreateCommerceSaleschannelQueryParamFieldsCollections` | collections                                             |
 | `CreateCommerceSaleschannelQueryParamFieldsMetadata`    | metadata                                                |
 | `CreateCommerceSaleschannelQueryParamFieldsRaw`         | raw                                                     |
+| `CreateCommerceSaleschannelQueryParamFieldsMapped`      | mapped                                                  |

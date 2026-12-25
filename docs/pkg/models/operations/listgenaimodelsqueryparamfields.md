@@ -24,3 +24,4 @@ value := operations.ListGenaiModelsQueryParamFieldsID
 | `ListGenaiModelsQueryParamFieldsHasQuestions`   | has_questions                                   |
 | `ListGenaiModelsQueryParamFieldsHasVision`      | has_vision                                      |
 | `ListGenaiModelsQueryParamFieldsRaw`            | raw                                             |
+| `ListGenaiModelsQueryParamFieldsMapped`         | mapped                                          |

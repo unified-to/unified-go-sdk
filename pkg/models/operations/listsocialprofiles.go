@@ -32,6 +32,7 @@ const (
 	ListSocialProfilesQueryParamFieldsPlatform    ListSocialProfilesQueryParamFields = "platform"
 	ListSocialProfilesQueryParamFieldsMetadata    ListSocialProfilesQueryParamFields = "metadata"
 	ListSocialProfilesQueryParamFieldsRaw         ListSocialProfilesQueryParamFields = "raw"
+	ListSocialProfilesQueryParamFieldsMapped      ListSocialProfilesQueryParamFields = "mapped"
 )
 
 func (e ListSocialProfilesQueryParamFields) ToPointer() *ListSocialProfilesQueryParamFields {
@@ -61,6 +62,7 @@ func ListSocialProfilesQueryParamFieldsValues() []ListSocialProfilesQueryParamFi
 		ListSocialProfilesQueryParamFieldsPlatform,
 		ListSocialProfilesQueryParamFieldsMetadata,
 		ListSocialProfilesQueryParamFieldsRaw,
+		ListSocialProfilesQueryParamFieldsMapped,
 	}
 }
 func (e *ListSocialProfilesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -108,6 +110,8 @@ func (e *ListSocialProfilesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListSocialProfilesQueryParamFields(v)
 		return nil
 	default:

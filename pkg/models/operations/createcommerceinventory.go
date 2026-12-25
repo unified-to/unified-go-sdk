@@ -21,6 +21,7 @@ const (
 	CreateCommerceInventoryQueryParamFieldsAvailable     CreateCommerceInventoryQueryParamFields = "available"
 	CreateCommerceInventoryQueryParamFieldsMetadata      CreateCommerceInventoryQueryParamFields = "metadata"
 	CreateCommerceInventoryQueryParamFieldsRaw           CreateCommerceInventoryQueryParamFields = "raw"
+	CreateCommerceInventoryQueryParamFieldsMapped        CreateCommerceInventoryQueryParamFields = "mapped"
 )
 
 func (e CreateCommerceInventoryQueryParamFields) ToPointer() *CreateCommerceInventoryQueryParamFields {
@@ -39,6 +40,7 @@ func CreateCommerceInventoryQueryParamFieldsValues() []CreateCommerceInventoryQu
 		CreateCommerceInventoryQueryParamFieldsAvailable,
 		CreateCommerceInventoryQueryParamFieldsMetadata,
 		CreateCommerceInventoryQueryParamFieldsRaw,
+		CreateCommerceInventoryQueryParamFieldsMapped,
 	}
 }
 func (e *CreateCommerceInventoryQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -64,6 +66,8 @@ func (e *CreateCommerceInventoryQueryParamFields) UnmarshalJSON(data []byte) err
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateCommerceInventoryQueryParamFields(v)
 		return nil
 	default:

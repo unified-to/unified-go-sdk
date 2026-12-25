@@ -29,6 +29,7 @@ const (
 	PatchAccountingPurchaseorderQueryParamFieldsMetadata        PatchAccountingPurchaseorderQueryParamFields = "metadata"
 	PatchAccountingPurchaseorderQueryParamFieldsAttachments     PatchAccountingPurchaseorderQueryParamFields = "attachments"
 	PatchAccountingPurchaseorderQueryParamFieldsRaw             PatchAccountingPurchaseorderQueryParamFields = "raw"
+	PatchAccountingPurchaseorderQueryParamFieldsMapped          PatchAccountingPurchaseorderQueryParamFields = "mapped"
 )
 
 func (e PatchAccountingPurchaseorderQueryParamFields) ToPointer() *PatchAccountingPurchaseorderQueryParamFields {
@@ -55,6 +56,7 @@ func PatchAccountingPurchaseorderQueryParamFieldsValues() []PatchAccountingPurch
 		PatchAccountingPurchaseorderQueryParamFieldsMetadata,
 		PatchAccountingPurchaseorderQueryParamFieldsAttachments,
 		PatchAccountingPurchaseorderQueryParamFieldsRaw,
+		PatchAccountingPurchaseorderQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAccountingPurchaseorderQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *PatchAccountingPurchaseorderQueryParamFields) UnmarshalJSON(data []byte
 	case "attachments":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAccountingPurchaseorderQueryParamFields(v)
 		return nil
 	default:

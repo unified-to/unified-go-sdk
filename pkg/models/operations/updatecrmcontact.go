@@ -31,6 +31,7 @@ const (
 	UpdateCrmContactQueryParamFieldsDepartment       UpdateCrmContactQueryParamFields = "department"
 	UpdateCrmContactQueryParamFieldsImageURL         UpdateCrmContactQueryParamFields = "image_url"
 	UpdateCrmContactQueryParamFieldsRaw              UpdateCrmContactQueryParamFields = "raw"
+	UpdateCrmContactQueryParamFieldsMapped           UpdateCrmContactQueryParamFields = "mapped"
 	UpdateCrmContactQueryParamFieldsUnifiedPersonIds UpdateCrmContactQueryParamFields = "__unified_person_ids"
 )
 
@@ -60,6 +61,7 @@ func UpdateCrmContactQueryParamFieldsValues() []UpdateCrmContactQueryParamFields
 		UpdateCrmContactQueryParamFieldsDepartment,
 		UpdateCrmContactQueryParamFieldsImageURL,
 		UpdateCrmContactQueryParamFieldsRaw,
+		UpdateCrmContactQueryParamFieldsMapped,
 		UpdateCrmContactQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -106,6 +108,8 @@ func (e *UpdateCrmContactQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "image_url":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = UpdateCrmContactQueryParamFields(v)

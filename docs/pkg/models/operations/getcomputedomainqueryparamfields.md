@@ -25,3 +25,4 @@ value := operations.GetComputeDomainQueryParamFieldsID
 | `GetComputeDomainQueryParamFieldsRedirectURL` | redirect_url                                  |
 | `GetComputeDomainQueryParamFieldsMetadata`    | metadata                                      |
 | `GetComputeDomainQueryParamFieldsRaw`         | raw                                           |
+| `GetComputeDomainQueryParamFieldsMapped`      | mapped                                        |

@@ -24,6 +24,7 @@ const (
 	ListAffiliateReportsQueryParamFieldsMetrics   ListAffiliateReportsQueryParamFields = "metrics"
 	ListAffiliateReportsQueryParamFieldsMetadata  ListAffiliateReportsQueryParamFields = "metadata"
 	ListAffiliateReportsQueryParamFieldsRaw       ListAffiliateReportsQueryParamFields = "raw"
+	ListAffiliateReportsQueryParamFieldsMapped    ListAffiliateReportsQueryParamFields = "mapped"
 )
 
 func (e ListAffiliateReportsQueryParamFields) ToPointer() *ListAffiliateReportsQueryParamFields {
@@ -45,6 +46,7 @@ func ListAffiliateReportsQueryParamFieldsValues() []ListAffiliateReportsQueryPar
 		ListAffiliateReportsQueryParamFieldsMetrics,
 		ListAffiliateReportsQueryParamFieldsMetadata,
 		ListAffiliateReportsQueryParamFieldsRaw,
+		ListAffiliateReportsQueryParamFieldsMapped,
 	}
 }
 func (e *ListAffiliateReportsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *ListAffiliateReportsQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListAffiliateReportsQueryParamFields(v)
 		return nil
 	default:

@@ -69,8 +69,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("94e2a802-758f-4190-8e10-db9eedd67c6e"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-12T06:40:40.955Z"),
+            ID: unifiedgosdk.Pointer("f52a80cf-630d-4666-acb7-aa742cb03c47"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-12T09:30:01.003Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -85,7 +85,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-14T11:21:05.021Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-15T08:32:19.411Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -94,7 +94,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsInspection != nil {
-        // handle response
+        switch res.QmsInspection.Mapped.Type {
+            case shared.QmsInspectionMappedTypeMapOfAny:
+                // res.QmsInspection.Mapped.MapOfAny is populated
+            case shared.QmsInspectionMappedTypeStr:
+                // res.QmsInspection.Mapped.Str is populated
+            case shared.QmsInspectionMappedTypeNumber:
+                // res.QmsInspection.Mapped.Number is populated
+            case shared.QmsInspectionMappedTypeBoolean:
+                // res.QmsInspection.Mapped.Boolean is populated
+            case shared.QmsInspectionMappedTypeArrayOfQmsInspection5:
+                // res.QmsInspection.Mapped.ArrayOfQmsInspection5 is populated
+        }
+
     }
 }
 ```
@@ -132,6 +144,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -149,7 +162,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsInspection != nil {
-        // handle response
+        switch res.QmsInspection.Mapped.Type {
+            case shared.QmsInspectionMappedTypeMapOfAny:
+                // res.QmsInspection.Mapped.MapOfAny is populated
+            case shared.QmsInspectionMappedTypeStr:
+                // res.QmsInspection.Mapped.Str is populated
+            case shared.QmsInspectionMappedTypeNumber:
+                // res.QmsInspection.Mapped.Number is populated
+            case shared.QmsInspectionMappedTypeBoolean:
+                // res.QmsInspection.Mapped.Boolean is populated
+            case shared.QmsInspectionMappedTypeArrayOfQmsInspection5:
+                // res.QmsInspection.Mapped.ArrayOfQmsInspection5 is populated
+        }
+
     }
 }
 ```
@@ -285,8 +310,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("600b6610-6405-419f-a255-8a684f115735"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-12T06:40:40.956Z"),
+            ID: unifiedgosdk.Pointer("c8292e3d-081e-4b9f-8fee-2201d8ce51c2"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-12T09:30:01.005Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -301,7 +326,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-14T11:21:05.030Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-15T08:32:19.424Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -311,7 +336,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsInspection != nil {
-        // handle response
+        switch res.QmsInspection.Mapped.Type {
+            case shared.QmsInspectionMappedTypeMapOfAny:
+                // res.QmsInspection.Mapped.MapOfAny is populated
+            case shared.QmsInspectionMappedTypeStr:
+                // res.QmsInspection.Mapped.Str is populated
+            case shared.QmsInspectionMappedTypeNumber:
+                // res.QmsInspection.Mapped.Number is populated
+            case shared.QmsInspectionMappedTypeBoolean:
+                // res.QmsInspection.Mapped.Boolean is populated
+            case shared.QmsInspectionMappedTypeArrayOfQmsInspection5:
+                // res.QmsInspection.Mapped.ArrayOfQmsInspection5 is populated
+        }
+
     }
 }
 ```
@@ -393,8 +430,8 @@ func main() {
             },
             CreatedAt: types.MustNewTimeFromString("2020-04-18T21:23:54.000Z"),
             FileIds: []string{},
-            ID: unifiedgosdk.Pointer("600b6610-6405-419f-a255-8a684f115735"),
-            InspectedAt: types.MustNewTimeFromString("2021-02-12T06:40:40.956Z"),
+            ID: unifiedgosdk.Pointer("c8292e3d-081e-4b9f-8fee-2201d8ce51c2"),
+            InspectedAt: types.MustNewTimeFromString("2021-02-12T09:30:01.005Z"),
             IssueIds: []string{},
             LifecycleState: unifiedgosdk.Pointer("Complete"),
             Metadata: []shared.QmsMetadata{},
@@ -409,7 +446,7 @@ func main() {
             Status: shared.QmsInspectionStatusClosed.ToPointer(),
             SupplierName: unifiedgosdk.Pointer("Lehner Inc"),
             Type: shared.QmsInspectionTypeSource.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-06-14T11:21:05.030Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-06-15T08:32:19.424Z"),
             URL: unifiedgosdk.Pointer("https://willing-petal.name/"),
         },
         ConnectionID: "<id>",
@@ -419,7 +456,19 @@ func main() {
         log.Fatal(err)
     }
     if res.QmsInspection != nil {
-        // handle response
+        switch res.QmsInspection.Mapped.Type {
+            case shared.QmsInspectionMappedTypeMapOfAny:
+                // res.QmsInspection.Mapped.MapOfAny is populated
+            case shared.QmsInspectionMappedTypeStr:
+                // res.QmsInspection.Mapped.Str is populated
+            case shared.QmsInspectionMappedTypeNumber:
+                // res.QmsInspection.Mapped.Number is populated
+            case shared.QmsInspectionMappedTypeBoolean:
+                // res.QmsInspection.Mapped.Boolean is populated
+            case shared.QmsInspectionMappedTypeArrayOfQmsInspection5:
+                // res.QmsInspection.Mapped.ArrayOfQmsInspection5 is populated
+        }
+
     }
 }
 ```

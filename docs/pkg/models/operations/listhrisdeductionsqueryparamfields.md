@@ -37,3 +37,4 @@ value := operations.ListHrisDeductionsQueryParamFieldsID
 | `ListHrisDeductionsQueryParamFieldsLoanIdentifier`  | loan_identifier                                     |
 | `ListHrisDeductionsQueryParamFieldsMetadata`        | metadata                                            |
 | `ListHrisDeductionsQueryParamFieldsRaw`             | raw                                                 |
+| `ListHrisDeductionsQueryParamFieldsMapped`          | mapped                                              |

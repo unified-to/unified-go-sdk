@@ -48,7 +48,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Urbs tergiversatio admitto summa accusator."),
             HasRedirectURL: unifiedgosdk.Pointer(true),
             HasTargetURL: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3997e109-8b0e-4783-80e0-53a88cc11e1a"),
+            ID: unifiedgosdk.Pointer("78785f5e-7c07-4972-aa37-66307b1b369a"),
             InfoURL: unifiedgosdk.Pointer("https://unkempt-habit.net"),
             IntegrationTypes: []string{
                 "tabesco",
@@ -63,7 +63,7 @@ func main() {
                 "eos",
             },
             Type: shared.AssessmentPackageTypeVideoInterview,
-            UpdatedAt: types.MustNewTimeFromString("2023-10-09T06:07:33.631Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-09T11:06:49.587Z"),
         },
         ConnectionID: "<id>",
     })
@@ -71,7 +71,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AssessmentPackage != nil {
-        // handle response
+        switch res.AssessmentPackage.Mapped.Type {
+            case shared.AssessmentPackageMappedTypeMapOfAny:
+                // res.AssessmentPackage.Mapped.MapOfAny is populated
+            case shared.AssessmentPackageMappedTypeStr:
+                // res.AssessmentPackage.Mapped.Str is populated
+            case shared.AssessmentPackageMappedTypeNumber:
+                // res.AssessmentPackage.Mapped.Number is populated
+            case shared.AssessmentPackageMappedTypeBoolean:
+                // res.AssessmentPackage.Mapped.Boolean is populated
+            case shared.AssessmentPackageMappedTypeArrayOfAssessmentPackage5:
+                // res.AssessmentPackage.Mapped.ArrayOfAssessmentPackage5 is populated
+        }
+
     }
 }
 ```
@@ -109,6 +121,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -126,7 +139,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AssessmentPackage != nil {
-        // handle response
+        switch res.AssessmentPackage.Mapped.Type {
+            case shared.AssessmentPackageMappedTypeMapOfAny:
+                // res.AssessmentPackage.Mapped.MapOfAny is populated
+            case shared.AssessmentPackageMappedTypeStr:
+                // res.AssessmentPackage.Mapped.Str is populated
+            case shared.AssessmentPackageMappedTypeNumber:
+                // res.AssessmentPackage.Mapped.Number is populated
+            case shared.AssessmentPackageMappedTypeBoolean:
+                // res.AssessmentPackage.Mapped.Boolean is populated
+            case shared.AssessmentPackageMappedTypeArrayOfAssessmentPackage5:
+                // res.AssessmentPackage.Mapped.ArrayOfAssessmentPackage5 is populated
+        }
+
     }
 }
 ```
@@ -164,6 +189,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -181,7 +207,19 @@ func main() {
         log.Fatal(err)
     }
     if res.VerificationPackage != nil {
-        // handle response
+        switch res.VerificationPackage.Mapped.Type {
+            case shared.VerificationPackageMappedTypeMapOfAny:
+                // res.VerificationPackage.Mapped.MapOfAny is populated
+            case shared.VerificationPackageMappedTypeStr:
+                // res.VerificationPackage.Mapped.Str is populated
+            case shared.VerificationPackageMappedTypeNumber:
+                // res.VerificationPackage.Mapped.Number is populated
+            case shared.VerificationPackageMappedTypeBoolean:
+                // res.VerificationPackage.Mapped.Boolean is populated
+            case shared.VerificationPackageMappedTypeArrayOfVerificationPackage5:
+                // res.VerificationPackage.Mapped.ArrayOfVerificationPackage5 is populated
+        }
+
     }
 }
 ```
@@ -347,7 +385,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Urbs tergiversatio admitto summa accusator."),
             HasRedirectURL: unifiedgosdk.Pointer(true),
             HasTargetURL: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("acdb112a-062a-4920-9180-a8f2365fd6a6"),
+            ID: unifiedgosdk.Pointer("c6a665e3-84a3-4c53-be6b-dc888a63b7b6"),
             InfoURL: unifiedgosdk.Pointer("https://unkempt-habit.net"),
             IntegrationTypes: []string{
                 "tabesco",
@@ -362,7 +400,7 @@ func main() {
                 "eos",
             },
             Type: shared.AssessmentPackageTypeVideoInterview,
-            UpdatedAt: types.MustNewTimeFromString("2023-10-09T06:07:33.633Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-09T11:06:49.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -371,7 +409,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AssessmentPackage != nil {
-        // handle response
+        switch res.AssessmentPackage.Mapped.Type {
+            case shared.AssessmentPackageMappedTypeMapOfAny:
+                // res.AssessmentPackage.Mapped.MapOfAny is populated
+            case shared.AssessmentPackageMappedTypeStr:
+                // res.AssessmentPackage.Mapped.Str is populated
+            case shared.AssessmentPackageMappedTypeNumber:
+                // res.AssessmentPackage.Mapped.Number is populated
+            case shared.AssessmentPackageMappedTypeBoolean:
+                // res.AssessmentPackage.Mapped.Boolean is populated
+            case shared.AssessmentPackageMappedTypeArrayOfAssessmentPackage5:
+                // res.AssessmentPackage.Mapped.ArrayOfAssessmentPackage5 is populated
+        }
+
     }
 }
 ```
@@ -484,7 +534,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Urbs tergiversatio admitto summa accusator."),
             HasRedirectURL: unifiedgosdk.Pointer(true),
             HasTargetURL: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("acdb112a-062a-4920-9180-a8f2365fd6a6"),
+            ID: unifiedgosdk.Pointer("c6a665e3-84a3-4c53-be6b-dc888a63b7b6"),
             InfoURL: unifiedgosdk.Pointer("https://unkempt-habit.net"),
             IntegrationTypes: []string{
                 "tabesco",
@@ -499,7 +549,7 @@ func main() {
                 "eos",
             },
             Type: shared.AssessmentPackageTypeVideoInterview,
-            UpdatedAt: types.MustNewTimeFromString("2023-10-09T06:07:33.633Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-09T11:06:49.588Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -508,7 +558,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AssessmentPackage != nil {
-        // handle response
+        switch res.AssessmentPackage.Mapped.Type {
+            case shared.AssessmentPackageMappedTypeMapOfAny:
+                // res.AssessmentPackage.Mapped.MapOfAny is populated
+            case shared.AssessmentPackageMappedTypeStr:
+                // res.AssessmentPackage.Mapped.Str is populated
+            case shared.AssessmentPackageMappedTypeNumber:
+                // res.AssessmentPackage.Mapped.Number is populated
+            case shared.AssessmentPackageMappedTypeBoolean:
+                // res.AssessmentPackage.Mapped.Boolean is populated
+            case shared.AssessmentPackageMappedTypeArrayOfAssessmentPackage5:
+                // res.AssessmentPackage.Mapped.ArrayOfAssessmentPackage5 is populated
+        }
+
     }
 }
 ```

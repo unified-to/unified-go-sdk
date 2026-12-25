@@ -38,4 +38,5 @@ value := operations.PatchHealthcarePatientQueryParamFieldsID
 | `PatchHealthcarePatientQueryParamFieldsContacts`         | contacts                                                 |
 | `PatchHealthcarePatientQueryParamFieldsMetadata`         | metadata                                                 |
 | `PatchHealthcarePatientQueryParamFieldsRaw`              | raw                                                      |
+| `PatchHealthcarePatientQueryParamFieldsMapped`           | mapped                                                   |
 | `PatchHealthcarePatientQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                                     |

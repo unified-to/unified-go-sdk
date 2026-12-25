@@ -36,3 +36,4 @@ value := operations.ListAtsActivitiesQueryParamFieldsID
 | `ListAtsActivitiesQueryParamFieldsCompanyID`     | company_id                                       |
 | `ListAtsActivitiesQueryParamFieldsMetadata`      | metadata                                         |
 | `ListAtsActivitiesQueryParamFieldsRaw`           | raw                                              |
+| `ListAtsActivitiesQueryParamFieldsMapped`        | mapped                                           |

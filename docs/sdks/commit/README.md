@@ -40,14 +40,14 @@ func main() {
     res, err := s.Commit.CreateRepoCommit(ctx, operations.CreateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("1e4a035e-f2fb-4cc1-a0a5-4672d6975c15"),
+            ID: unifiedgosdk.Pointer("f202a5bf-ab7d-4334-ae0f-e6f80664af35"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-29T16:04:17.076Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-30T02:38:17.290Z"),
         },
         ConnectionID: "<id>",
     })
@@ -55,7 +55,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```
@@ -93,6 +105,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -110,7 +123,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```
@@ -216,14 +241,14 @@ func main() {
     res, err := s.Commit.PatchRepoCommit(ctx, operations.PatchRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("94a57137-9c5b-42dc-849b-3262fdb25782"),
+            ID: unifiedgosdk.Pointer("96e7ea43-7f5d-4f9e-afbc-e2a7464b6fca"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-29T16:04:17.077Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-30T02:38:17.291Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -232,7 +257,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```
@@ -339,14 +376,14 @@ func main() {
     res, err := s.Commit.UpdateRepoCommit(ctx, operations.UpdateRepoCommitRequest{
         RepoCommit: shared.RepoCommit{
             CreatedAt: types.MustNewTimeFromString("2020-07-12T16:20:42.520Z"),
-            ID: unifiedgosdk.Pointer("94a57137-9c5b-42dc-849b-3262fdb25782"),
+            ID: unifiedgosdk.Pointer("96e7ea43-7f5d-4f9e-afbc-e2a7464b6fca"),
             LinesAdded: unifiedgosdk.Pointer[float64](313.0),
             LinesChanged: unifiedgosdk.Pointer[float64](659.0),
             LinesDeleted: unifiedgosdk.Pointer[float64](482.0),
             Message: unifiedgosdk.Pointer("input bluetooth circuit"),
             Metadata: []shared.RepoMetadata{},
             RepoID: "<id>",
-            UpdatedAt: types.MustNewTimeFromString("2023-06-29T16:04:17.077Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-06-30T02:38:17.291Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -355,7 +392,19 @@ func main() {
         log.Fatal(err)
     }
     if res.RepoCommit != nil {
-        // handle response
+        switch res.RepoCommit.Mapped.Type {
+            case shared.RepoCommitMappedTypeMapOfAny:
+                // res.RepoCommit.Mapped.MapOfAny is populated
+            case shared.RepoCommitMappedTypeStr:
+                // res.RepoCommit.Mapped.Str is populated
+            case shared.RepoCommitMappedTypeNumber:
+                // res.RepoCommit.Mapped.Number is populated
+            case shared.RepoCommitMappedTypeBoolean:
+                // res.RepoCommit.Mapped.Boolean is populated
+            case shared.RepoCommitMappedTypeArrayOfRepoCommit5:
+                // res.RepoCommit.Mapped.ArrayOfRepoCommit5 is populated
+        }
+
     }
 }
 ```

@@ -57,7 +57,7 @@ func main() {
             },
             Finance: &shared.PropertyDmsVehiclesaleFinance{
                 FinancedAmount: unifiedgosdk.Pointer[float64](0.0),
-                FirstPaymentAt: types.MustNewTimeFromString("2022-08-26T01:42:53.037Z"),
+                FirstPaymentAt: types.MustNewTimeFromString("2022-08-26T09:53:56.594Z"),
                 InterestRate: unifiedgosdk.Pointer[float64](6.68),
                 LenderName: unifiedgosdk.Pointer("Mueller, Yundt and Murray Financial"),
                 PaymentAmount: unifiedgosdk.Pointer[float64](339.0),
@@ -65,7 +65,7 @@ func main() {
                 TermMonths: unifiedgosdk.Pointer[float64](72.0),
             },
             FinanceType: shared.FinanceTypeFinance.ToPointer(),
-            ID: unifiedgosdk.Pointer("39657bf8-4673-4d90-b48b-d67a2e0ec6e4"),
+            ID: unifiedgosdk.Pointer("ce7466c9-e0e7-442a-9a7c-6dd20faf7c48"),
             Metadata: []shared.DmsMetadata{},
             Number: unifiedgosdk.Pointer("D84591"),
             Products: []shared.DmsVehiclesaleProduct{
@@ -90,7 +90,7 @@ func main() {
                 },
             },
             RebateAmount: unifiedgosdk.Pointer[float64](500.0),
-            SoldAt: types.MustNewTimeFromString("2022-08-24T10:27:18.750Z"),
+            SoldAt: types.MustNewTimeFromString("2022-08-24T18:38:22.307Z"),
             Source: unifiedgosdk.Pointer("Website"),
             Status: shared.DmsVehiclesaleStatusSold.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -104,7 +104,7 @@ func main() {
             TotalAmount: unifiedgosdk.Pointer[float64](7891.0),
             TradeIns: []shared.DmsVehiclesaleTradein{},
             Type: shared.DmsVehiclesaleTypeRetail.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-07T07:45:49.538Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-08T01:11:18.733Z"),
             Vehicles: []shared.DmsVehiclesaleVehicle{},
         },
         ConnectionID: "<id>",
@@ -113,7 +113,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehiclesale != nil {
-        // handle response
+        switch res.DmsVehiclesale.Mapped.Type {
+            case shared.DmsVehiclesaleMappedTypeMapOfAny:
+                // res.DmsVehiclesale.Mapped.MapOfAny is populated
+            case shared.DmsVehiclesaleMappedTypeStr:
+                // res.DmsVehiclesale.Mapped.Str is populated
+            case shared.DmsVehiclesaleMappedTypeNumber:
+                // res.DmsVehiclesale.Mapped.Number is populated
+            case shared.DmsVehiclesaleMappedTypeBoolean:
+                // res.DmsVehiclesale.Mapped.Boolean is populated
+            case shared.DmsVehiclesaleMappedTypeArrayOfDmsVehiclesale5:
+                // res.DmsVehiclesale.Mapped.ArrayOfDmsVehiclesale5 is populated
+        }
+
     }
 }
 ```
@@ -151,6 +163,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -168,7 +181,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehiclesale != nil {
-        // handle response
+        switch res.DmsVehiclesale.Mapped.Type {
+            case shared.DmsVehiclesaleMappedTypeMapOfAny:
+                // res.DmsVehiclesale.Mapped.MapOfAny is populated
+            case shared.DmsVehiclesaleMappedTypeStr:
+                // res.DmsVehiclesale.Mapped.Str is populated
+            case shared.DmsVehiclesaleMappedTypeNumber:
+                // res.DmsVehiclesale.Mapped.Number is populated
+            case shared.DmsVehiclesaleMappedTypeBoolean:
+                // res.DmsVehiclesale.Mapped.Boolean is populated
+            case shared.DmsVehiclesaleMappedTypeArrayOfDmsVehiclesale5:
+                // res.DmsVehiclesale.Mapped.ArrayOfDmsVehiclesale5 is populated
+        }
+
     }
 }
 ```
@@ -292,7 +317,7 @@ func main() {
             },
             Finance: &shared.PropertyDmsVehiclesaleFinance{
                 FinancedAmount: unifiedgosdk.Pointer[float64](0.0),
-                FirstPaymentAt: types.MustNewTimeFromString("2022-08-26T01:42:53.042Z"),
+                FirstPaymentAt: types.MustNewTimeFromString("2022-08-26T09:53:56.601Z"),
                 InterestRate: unifiedgosdk.Pointer[float64](6.68),
                 LenderName: unifiedgosdk.Pointer("Mueller, Yundt and Murray Financial"),
                 PaymentAmount: unifiedgosdk.Pointer[float64](339.0),
@@ -300,7 +325,7 @@ func main() {
                 TermMonths: unifiedgosdk.Pointer[float64](72.0),
             },
             FinanceType: shared.FinanceTypeFinance.ToPointer(),
-            ID: unifiedgosdk.Pointer("41941734-76ac-49de-90f0-e8699c34726a"),
+            ID: unifiedgosdk.Pointer("97c28509-9b53-49a0-8498-34ff20fdede0"),
             Metadata: []shared.DmsMetadata{},
             Number: unifiedgosdk.Pointer("D84591"),
             Products: []shared.DmsVehiclesaleProduct{
@@ -325,7 +350,7 @@ func main() {
                 },
             },
             RebateAmount: unifiedgosdk.Pointer[float64](500.0),
-            SoldAt: types.MustNewTimeFromString("2022-08-24T10:27:18.755Z"),
+            SoldAt: types.MustNewTimeFromString("2022-08-24T18:38:22.314Z"),
             Source: unifiedgosdk.Pointer("Website"),
             Status: shared.DmsVehiclesaleStatusSold.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -339,7 +364,7 @@ func main() {
             TotalAmount: unifiedgosdk.Pointer[float64](7891.0),
             TradeIns: []shared.DmsVehiclesaleTradein{},
             Type: shared.DmsVehiclesaleTypeRetail.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-07T07:45:49.548Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-08T01:11:18.748Z"),
             Vehicles: []shared.DmsVehiclesaleVehicle{},
         },
         ConnectionID: "<id>",
@@ -349,7 +374,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehiclesale != nil {
-        // handle response
+        switch res.DmsVehiclesale.Mapped.Type {
+            case shared.DmsVehiclesaleMappedTypeMapOfAny:
+                // res.DmsVehiclesale.Mapped.MapOfAny is populated
+            case shared.DmsVehiclesaleMappedTypeStr:
+                // res.DmsVehiclesale.Mapped.Str is populated
+            case shared.DmsVehiclesaleMappedTypeNumber:
+                // res.DmsVehiclesale.Mapped.Number is populated
+            case shared.DmsVehiclesaleMappedTypeBoolean:
+                // res.DmsVehiclesale.Mapped.Boolean is populated
+            case shared.DmsVehiclesaleMappedTypeArrayOfDmsVehiclesale5:
+                // res.DmsVehiclesale.Mapped.ArrayOfDmsVehiclesale5 is populated
+        }
+
     }
 }
 ```
@@ -419,7 +456,7 @@ func main() {
             },
             Finance: &shared.PropertyDmsVehiclesaleFinance{
                 FinancedAmount: unifiedgosdk.Pointer[float64](0.0),
-                FirstPaymentAt: types.MustNewTimeFromString("2022-08-26T01:42:53.042Z"),
+                FirstPaymentAt: types.MustNewTimeFromString("2022-08-26T09:53:56.601Z"),
                 InterestRate: unifiedgosdk.Pointer[float64](6.68),
                 LenderName: unifiedgosdk.Pointer("Mueller, Yundt and Murray Financial"),
                 PaymentAmount: unifiedgosdk.Pointer[float64](339.0),
@@ -427,7 +464,7 @@ func main() {
                 TermMonths: unifiedgosdk.Pointer[float64](72.0),
             },
             FinanceType: shared.FinanceTypeFinance.ToPointer(),
-            ID: unifiedgosdk.Pointer("41941734-76ac-49de-90f0-e8699c34726a"),
+            ID: unifiedgosdk.Pointer("97c28509-9b53-49a0-8498-34ff20fdede0"),
             Metadata: []shared.DmsMetadata{},
             Number: unifiedgosdk.Pointer("D84591"),
             Products: []shared.DmsVehiclesaleProduct{
@@ -452,7 +489,7 @@ func main() {
                 },
             },
             RebateAmount: unifiedgosdk.Pointer[float64](500.0),
-            SoldAt: types.MustNewTimeFromString("2022-08-24T10:27:18.755Z"),
+            SoldAt: types.MustNewTimeFromString("2022-08-24T18:38:22.314Z"),
             Source: unifiedgosdk.Pointer("Website"),
             Status: shared.DmsVehiclesaleStatusSold.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -466,7 +503,7 @@ func main() {
             TotalAmount: unifiedgosdk.Pointer[float64](7891.0),
             TradeIns: []shared.DmsVehiclesaleTradein{},
             Type: shared.DmsVehiclesaleTypeRetail.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-05-07T07:45:49.548Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-05-08T01:11:18.748Z"),
             Vehicles: []shared.DmsVehiclesaleVehicle{},
         },
         ConnectionID: "<id>",
@@ -476,7 +513,19 @@ func main() {
         log.Fatal(err)
     }
     if res.DmsVehiclesale != nil {
-        // handle response
+        switch res.DmsVehiclesale.Mapped.Type {
+            case shared.DmsVehiclesaleMappedTypeMapOfAny:
+                // res.DmsVehiclesale.Mapped.MapOfAny is populated
+            case shared.DmsVehiclesaleMappedTypeStr:
+                // res.DmsVehiclesale.Mapped.Str is populated
+            case shared.DmsVehiclesaleMappedTypeNumber:
+                // res.DmsVehiclesale.Mapped.Number is populated
+            case shared.DmsVehiclesaleMappedTypeBoolean:
+                // res.DmsVehiclesale.Mapped.Boolean is populated
+            case shared.DmsVehiclesaleMappedTypeArrayOfDmsVehiclesale5:
+                // res.DmsVehiclesale.Mapped.ArrayOfDmsVehiclesale5 is populated
+        }
+
     }
 }
 ```

@@ -31,6 +31,7 @@ const (
 	GetCommerceReservationQueryParamFieldsURL         GetCommerceReservationQueryParamFields = "url"
 	GetCommerceReservationQueryParamFieldsMetadata    GetCommerceReservationQueryParamFields = "metadata"
 	GetCommerceReservationQueryParamFieldsRaw         GetCommerceReservationQueryParamFields = "raw"
+	GetCommerceReservationQueryParamFieldsMapped      GetCommerceReservationQueryParamFields = "mapped"
 )
 
 func (e GetCommerceReservationQueryParamFields) ToPointer() *GetCommerceReservationQueryParamFields {
@@ -59,6 +60,7 @@ func GetCommerceReservationQueryParamFieldsValues() []GetCommerceReservationQuer
 		GetCommerceReservationQueryParamFieldsURL,
 		GetCommerceReservationQueryParamFieldsMetadata,
 		GetCommerceReservationQueryParamFieldsRaw,
+		GetCommerceReservationQueryParamFieldsMapped,
 	}
 }
 func (e *GetCommerceReservationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *GetCommerceReservationQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetCommerceReservationQueryParamFields(v)
 		return nil
 	default:

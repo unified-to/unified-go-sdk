@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type MessagingEvent1 struct {
+}
+
+func (m MessagingEvent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MessagingEvent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-messagingevent1
+// #endregion class-body-messagingevent1
+
+type MessagingEvent5Type string
+
+const (
+	MessagingEvent5TypeMessagingEvent1 MessagingEvent5Type = "MessagingEvent_1"
+	MessagingEvent5TypeStr             MessagingEvent5Type = "str"
+	MessagingEvent5TypeNumber          MessagingEvent5Type = "number"
+	MessagingEvent5TypeBoolean         MessagingEvent5Type = "boolean"
+)
+
+type MessagingEvent5 struct {
+	MessagingEvent1 *MessagingEvent1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type MessagingEvent5Type
+}
+
+func CreateMessagingEvent5MessagingEvent1(messagingEvent1 MessagingEvent1) MessagingEvent5 {
+	typ := MessagingEvent5TypeMessagingEvent1
+
+	return MessagingEvent5{
+		MessagingEvent1: &messagingEvent1,
+		Type:            typ,
+	}
+}
+
+func CreateMessagingEvent5Str(str string) MessagingEvent5 {
+	typ := MessagingEvent5TypeStr
+
+	return MessagingEvent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMessagingEvent5Number(number float64) MessagingEvent5 {
+	typ := MessagingEvent5TypeNumber
+
+	return MessagingEvent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMessagingEvent5Boolean(boolean bool) MessagingEvent5 {
+	typ := MessagingEvent5TypeBoolean
+
+	return MessagingEvent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *MessagingEvent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MessagingEvent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var messagingEvent1 MessagingEvent1 = MessagingEvent1{}
+	if err := utils.UnmarshalJSON(data, &messagingEvent1, "", true, nil); err == nil {
+		u.MessagingEvent1 = &messagingEvent1
+		u.Type = MessagingEvent5TypeMessagingEvent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MessagingEvent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MessagingEvent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MessagingEvent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MessagingEvent5", string(data))
+}
+
+func (u MessagingEvent5) MarshalJSON() ([]byte, error) {
+	if u.MessagingEvent1 != nil {
+		return utils.MarshalJSON(u.MessagingEvent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MessagingEvent5: all fields are null")
+}
+
+type MessagingEventMappedType string
+
+const (
+	MessagingEventMappedTypeMapOfAny               MessagingEventMappedType = "mapOfAny"
+	MessagingEventMappedTypeStr                    MessagingEventMappedType = "str"
+	MessagingEventMappedTypeNumber                 MessagingEventMappedType = "number"
+	MessagingEventMappedTypeBoolean                MessagingEventMappedType = "boolean"
+	MessagingEventMappedTypeArrayOfMessagingEvent5 MessagingEventMappedType = "arrayOfMessagingEvent5"
+)
+
+// MessagingEventMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type MessagingEventMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfMessagingEvent5 []MessagingEvent5 `queryParam:"inline" union:"member"`
+
+	Type MessagingEventMappedType
+}
+
+func CreateMessagingEventMappedMapOfAny(mapOfAny map[string]any) MessagingEventMapped {
+	typ := MessagingEventMappedTypeMapOfAny
+
+	return MessagingEventMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateMessagingEventMappedStr(str string) MessagingEventMapped {
+	typ := MessagingEventMappedTypeStr
+
+	return MessagingEventMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMessagingEventMappedNumber(number float64) MessagingEventMapped {
+	typ := MessagingEventMappedTypeNumber
+
+	return MessagingEventMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMessagingEventMappedBoolean(boolean bool) MessagingEventMapped {
+	typ := MessagingEventMappedTypeBoolean
+
+	return MessagingEventMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateMessagingEventMappedArrayOfMessagingEvent5(arrayOfMessagingEvent5 []MessagingEvent5) MessagingEventMapped {
+	typ := MessagingEventMappedTypeArrayOfMessagingEvent5
+
+	return MessagingEventMapped{
+		ArrayOfMessagingEvent5: arrayOfMessagingEvent5,
+		Type:                   typ,
+	}
+}
+
+func (u *MessagingEventMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = MessagingEventMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = MessagingEventMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MessagingEventMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MessagingEventMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MessagingEventMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfMessagingEvent5 []MessagingEvent5 = []MessagingEvent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfMessagingEvent5, "", true, nil); err == nil {
+		u.ArrayOfMessagingEvent5 = arrayOfMessagingEvent5
+		u.Type = MessagingEventMappedTypeArrayOfMessagingEvent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MessagingEventMapped", string(data))
+}
+
+func (u MessagingEventMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfMessagingEvent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfMessagingEvent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type MessagingEventMapped: all fields are null")
+}
 
 type MessagingEventType string
 
@@ -65,13 +335,15 @@ type MessagingEvent struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// not used
-	ID                  *string                        `json:"id,omitempty"`
-	IsReplacingOriginal *bool                          `json:"is_replacing_original,omitempty"`
-	Message             *PropertyMessagingEventMessage `json:"message,omitempty"`
-	Metadata            []MessagingMetadata            `json:"metadata,omitempty"`
-	Raw                 map[string]any                 `json:"raw,omitempty"`
-	Type                *MessagingEventType            `json:"type,omitempty"`
-	User                *PropertyMessagingEventUser    `json:"user,omitempty"`
+	ID                  *string `json:"id,omitempty"`
+	IsReplacingOriginal *bool   `json:"is_replacing_original,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *MessagingEventMapped          `json:"mapped,omitempty"`
+	Message  *PropertyMessagingEventMessage `json:"message,omitempty"`
+	Metadata []MessagingMetadata            `json:"metadata,omitempty"`
+	Raw      map[string]any                 `json:"raw,omitempty"`
+	Type     *MessagingEventType            `json:"type,omitempty"`
+	User     *PropertyMessagingEventUser    `json:"user,omitempty"`
 }
 
 func (m MessagingEvent) MarshalJSON() ([]byte, error) {
@@ -118,6 +390,13 @@ func (m *MessagingEvent) GetIsReplacingOriginal() *bool {
 		return nil
 	}
 	return m.IsReplacingOriginal
+}
+
+func (m *MessagingEvent) GetMapped() *MessagingEventMapped {
+	if m == nil {
+		return nil
+	}
+	return m.Mapped
 }
 
 func (m *MessagingEvent) GetMessage() *PropertyMessagingEventMessage {

@@ -3,18 +3,290 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type PrintingTemplate1 struct {
+}
+
+func (p PrintingTemplate1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrintingTemplate1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-printingtemplate1
+// #endregion class-body-printingtemplate1
+
+type PrintingTemplate5Type string
+
+const (
+	PrintingTemplate5TypePrintingTemplate1 PrintingTemplate5Type = "PrintingTemplate_1"
+	PrintingTemplate5TypeStr               PrintingTemplate5Type = "str"
+	PrintingTemplate5TypeNumber            PrintingTemplate5Type = "number"
+	PrintingTemplate5TypeBoolean           PrintingTemplate5Type = "boolean"
+)
+
+type PrintingTemplate5 struct {
+	PrintingTemplate1 *PrintingTemplate1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type PrintingTemplate5Type
+}
+
+func CreatePrintingTemplate5PrintingTemplate1(printingTemplate1 PrintingTemplate1) PrintingTemplate5 {
+	typ := PrintingTemplate5TypePrintingTemplate1
+
+	return PrintingTemplate5{
+		PrintingTemplate1: &printingTemplate1,
+		Type:              typ,
+	}
+}
+
+func CreatePrintingTemplate5Str(str string) PrintingTemplate5 {
+	typ := PrintingTemplate5TypeStr
+
+	return PrintingTemplate5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingTemplate5Number(number float64) PrintingTemplate5 {
+	typ := PrintingTemplate5TypeNumber
+
+	return PrintingTemplate5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingTemplate5Boolean(boolean bool) PrintingTemplate5 {
+	typ := PrintingTemplate5TypeBoolean
+
+	return PrintingTemplate5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PrintingTemplate5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingTemplate5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var printingTemplate1 PrintingTemplate1 = PrintingTemplate1{}
+	if err := utils.UnmarshalJSON(data, &printingTemplate1, "", true, nil); err == nil {
+		u.PrintingTemplate1 = &printingTemplate1
+		u.Type = PrintingTemplate5TypePrintingTemplate1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingTemplate5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingTemplate5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingTemplate5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingTemplate5", string(data))
+}
+
+func (u PrintingTemplate5) MarshalJSON() ([]byte, error) {
+	if u.PrintingTemplate1 != nil {
+		return utils.MarshalJSON(u.PrintingTemplate1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingTemplate5: all fields are null")
+}
+
+type PrintingTemplateMappedType string
+
+const (
+	PrintingTemplateMappedTypeMapOfAny                 PrintingTemplateMappedType = "mapOfAny"
+	PrintingTemplateMappedTypeStr                      PrintingTemplateMappedType = "str"
+	PrintingTemplateMappedTypeNumber                   PrintingTemplateMappedType = "number"
+	PrintingTemplateMappedTypeBoolean                  PrintingTemplateMappedType = "boolean"
+	PrintingTemplateMappedTypeArrayOfPrintingTemplate5 PrintingTemplateMappedType = "arrayOfPrintingTemplate5"
+)
+
+// PrintingTemplateMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PrintingTemplateMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfPrintingTemplate5 []PrintingTemplate5 `queryParam:"inline" union:"member"`
+
+	Type PrintingTemplateMappedType
+}
+
+func CreatePrintingTemplateMappedMapOfAny(mapOfAny map[string]any) PrintingTemplateMapped {
+	typ := PrintingTemplateMappedTypeMapOfAny
+
+	return PrintingTemplateMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePrintingTemplateMappedStr(str string) PrintingTemplateMapped {
+	typ := PrintingTemplateMappedTypeStr
+
+	return PrintingTemplateMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingTemplateMappedNumber(number float64) PrintingTemplateMapped {
+	typ := PrintingTemplateMappedTypeNumber
+
+	return PrintingTemplateMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingTemplateMappedBoolean(boolean bool) PrintingTemplateMapped {
+	typ := PrintingTemplateMappedTypeBoolean
+
+	return PrintingTemplateMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePrintingTemplateMappedArrayOfPrintingTemplate5(arrayOfPrintingTemplate5 []PrintingTemplate5) PrintingTemplateMapped {
+	typ := PrintingTemplateMappedTypeArrayOfPrintingTemplate5
+
+	return PrintingTemplateMapped{
+		ArrayOfPrintingTemplate5: arrayOfPrintingTemplate5,
+		Type:                     typ,
+	}
+}
+
+func (u *PrintingTemplateMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingTemplateMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PrintingTemplateMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingTemplateMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingTemplateMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingTemplateMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPrintingTemplate5 []PrintingTemplate5 = []PrintingTemplate5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPrintingTemplate5, "", true, nil); err == nil {
+		u.ArrayOfPrintingTemplate5 = arrayOfPrintingTemplate5
+		u.Type = PrintingTemplateMappedTypeArrayOfPrintingTemplate5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingTemplateMapped", string(data))
+}
+
+func (u PrintingTemplateMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPrintingTemplate5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPrintingTemplate5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingTemplateMapped: all fields are null")
+}
+
 // PrintingTemplate - A saved design template: a blank product with artwork placed on it
 type PrintingTemplate struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time         `json:"created_at,omitempty"`
-	Description *string            `json:"description,omitempty"`
-	ID          *string            `json:"id,omitempty"`
-	Metadata    []PrintingMetadata `json:"metadata,omitempty"`
-	Name        *string            `json:"name,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PrintingTemplateMapped `json:"mapped,omitempty"`
+	Metadata []PrintingMetadata      `json:"metadata,omitempty"`
+	Name     *string                 `json:"name,omitempty"`
 	// Print areas used by this template
 	Placements []PrintingPlacement `json:"placements,omitempty"`
 	// Mockup or preview image URL
@@ -59,6 +331,13 @@ func (p *PrintingTemplate) GetID() *string {
 		return nil
 	}
 	return p.ID
+}
+
+func (p *PrintingTemplate) GetMapped() *PrintingTemplateMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PrintingTemplate) GetMetadata() []PrintingMetadata {

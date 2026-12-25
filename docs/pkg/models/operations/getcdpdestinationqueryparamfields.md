@@ -25,3 +25,4 @@ value := operations.GetCdpDestinationQueryParamFieldsID
 | `GetCdpDestinationQueryParamFieldsIsEnabled` | is_enabled                                   |
 | `GetCdpDestinationQueryParamFieldsMetadata`  | metadata                                     |
 | `GetCdpDestinationQueryParamFieldsRaw`       | raw                                          |
+| `GetCdpDestinationQueryParamFieldsMapped`    | mapped                                       |

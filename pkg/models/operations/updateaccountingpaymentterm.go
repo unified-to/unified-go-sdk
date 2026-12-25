@@ -29,6 +29,7 @@ const (
 	UpdateAccountingPaymenttermQueryParamFieldsOrganizationID     UpdateAccountingPaymenttermQueryParamFields = "organization_id"
 	UpdateAccountingPaymenttermQueryParamFieldsMetadata           UpdateAccountingPaymenttermQueryParamFields = "metadata"
 	UpdateAccountingPaymenttermQueryParamFieldsRaw                UpdateAccountingPaymenttermQueryParamFields = "raw"
+	UpdateAccountingPaymenttermQueryParamFieldsMapped             UpdateAccountingPaymenttermQueryParamFields = "mapped"
 )
 
 func (e UpdateAccountingPaymenttermQueryParamFields) ToPointer() *UpdateAccountingPaymenttermQueryParamFields {
@@ -55,6 +56,7 @@ func UpdateAccountingPaymenttermQueryParamFieldsValues() []UpdateAccountingPayme
 		UpdateAccountingPaymenttermQueryParamFieldsOrganizationID,
 		UpdateAccountingPaymenttermQueryParamFieldsMetadata,
 		UpdateAccountingPaymenttermQueryParamFieldsRaw,
+		UpdateAccountingPaymenttermQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateAccountingPaymenttermQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *UpdateAccountingPaymenttermQueryParamFields) UnmarshalJSON(data []byte)
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateAccountingPaymenttermQueryParamFields(v)
 		return nil
 	default:

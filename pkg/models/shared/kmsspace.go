@@ -3,19 +3,291 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type KmsSpace1 struct {
+}
+
+func (k KmsSpace1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(k, "", false)
+}
+
+func (k *KmsSpace1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &k, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-kmsspace1
+// #endregion class-body-kmsspace1
+
+type KmsSpace5Type string
+
+const (
+	KmsSpace5TypeKmsSpace1 KmsSpace5Type = "KmsSpace_1"
+	KmsSpace5TypeStr       KmsSpace5Type = "str"
+	KmsSpace5TypeNumber    KmsSpace5Type = "number"
+	KmsSpace5TypeBoolean   KmsSpace5Type = "boolean"
+)
+
+type KmsSpace5 struct {
+	KmsSpace1 *KmsSpace1 `queryParam:"inline" union:"member"`
+	Str       *string    `queryParam:"inline" union:"member"`
+	Number    *float64   `queryParam:"inline" union:"member"`
+	Boolean   *bool      `queryParam:"inline" union:"member"`
+
+	Type KmsSpace5Type
+}
+
+func CreateKmsSpace5KmsSpace1(kmsSpace1 KmsSpace1) KmsSpace5 {
+	typ := KmsSpace5TypeKmsSpace1
+
+	return KmsSpace5{
+		KmsSpace1: &kmsSpace1,
+		Type:      typ,
+	}
+}
+
+func CreateKmsSpace5Str(str string) KmsSpace5 {
+	typ := KmsSpace5TypeStr
+
+	return KmsSpace5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateKmsSpace5Number(number float64) KmsSpace5 {
+	typ := KmsSpace5TypeNumber
+
+	return KmsSpace5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateKmsSpace5Boolean(boolean bool) KmsSpace5 {
+	typ := KmsSpace5TypeBoolean
+
+	return KmsSpace5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *KmsSpace5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = KmsSpace5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var kmsSpace1 KmsSpace1 = KmsSpace1{}
+	if err := utils.UnmarshalJSON(data, &kmsSpace1, "", true, nil); err == nil {
+		u.KmsSpace1 = &kmsSpace1
+		u.Type = KmsSpace5TypeKmsSpace1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = KmsSpace5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = KmsSpace5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = KmsSpace5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for KmsSpace5", string(data))
+}
+
+func (u KmsSpace5) MarshalJSON() ([]byte, error) {
+	if u.KmsSpace1 != nil {
+		return utils.MarshalJSON(u.KmsSpace1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type KmsSpace5: all fields are null")
+}
+
+type KmsSpaceMappedType string
+
+const (
+	KmsSpaceMappedTypeMapOfAny         KmsSpaceMappedType = "mapOfAny"
+	KmsSpaceMappedTypeStr              KmsSpaceMappedType = "str"
+	KmsSpaceMappedTypeNumber           KmsSpaceMappedType = "number"
+	KmsSpaceMappedTypeBoolean          KmsSpaceMappedType = "boolean"
+	KmsSpaceMappedTypeArrayOfKmsSpace5 KmsSpaceMappedType = "arrayOfKmsSpace5"
+)
+
+// KmsSpaceMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type KmsSpaceMapped struct {
+	MapOfAny         map[string]any `queryParam:"inline" union:"member"`
+	Str              *string        `queryParam:"inline" union:"member"`
+	Number           *float64       `queryParam:"inline" union:"member"`
+	Boolean          *bool          `queryParam:"inline" union:"member"`
+	ArrayOfKmsSpace5 []KmsSpace5    `queryParam:"inline" union:"member"`
+
+	Type KmsSpaceMappedType
+}
+
+func CreateKmsSpaceMappedMapOfAny(mapOfAny map[string]any) KmsSpaceMapped {
+	typ := KmsSpaceMappedTypeMapOfAny
+
+	return KmsSpaceMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateKmsSpaceMappedStr(str string) KmsSpaceMapped {
+	typ := KmsSpaceMappedTypeStr
+
+	return KmsSpaceMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateKmsSpaceMappedNumber(number float64) KmsSpaceMapped {
+	typ := KmsSpaceMappedTypeNumber
+
+	return KmsSpaceMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateKmsSpaceMappedBoolean(boolean bool) KmsSpaceMapped {
+	typ := KmsSpaceMappedTypeBoolean
+
+	return KmsSpaceMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateKmsSpaceMappedArrayOfKmsSpace5(arrayOfKmsSpace5 []KmsSpace5) KmsSpaceMapped {
+	typ := KmsSpaceMappedTypeArrayOfKmsSpace5
+
+	return KmsSpaceMapped{
+		ArrayOfKmsSpace5: arrayOfKmsSpace5,
+		Type:             typ,
+	}
+}
+
+func (u *KmsSpaceMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = KmsSpaceMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = KmsSpaceMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = KmsSpaceMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = KmsSpaceMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = KmsSpaceMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfKmsSpace5 []KmsSpace5 = []KmsSpace5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfKmsSpace5, "", true, nil); err == nil {
+		u.ArrayOfKmsSpace5 = arrayOfKmsSpace5
+		u.Type = KmsSpaceMappedTypeArrayOfKmsSpace5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for KmsSpaceMapped", string(data))
+}
+
+func (u KmsSpaceMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfKmsSpace5 != nil {
+		return utils.MarshalJSON(u.ArrayOfKmsSpace5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type KmsSpaceMapped: all fields are null")
+}
+
 type KmsSpace struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time        `json:"created_at,omitempty"`
-	Description *string           `json:"description,omitempty"`
-	ID          *string           `json:"id,omitempty"`
-	IsActive    *bool             `json:"is_active,omitempty"`
-	Metadata    []KmsPageMetadata `json:"metadata,omitempty"`
-	Name        *string           `json:"name,omitempty"`
-	ParentID    *string           `json:"parent_id,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *KmsSpaceMapped   `json:"mapped,omitempty"`
+	Metadata []KmsPageMetadata `json:"metadata,omitempty"`
+	Name     *string           `json:"name,omitempty"`
+	ParentID *string           `json:"parent_id,omitempty"`
 	// (reference to KmsPage)
 	ParentPageID *string        `json:"parent_page_id,omitempty"`
 	Raw          map[string]any `json:"raw,omitempty"`
@@ -62,6 +334,13 @@ func (k *KmsSpace) GetIsActive() *bool {
 		return nil
 	}
 	return k.IsActive
+}
+
+func (k *KmsSpace) GetMapped() *KmsSpaceMapped {
+	if k == nil {
+		return nil
+	}
+	return k.Mapped
 }
 
 func (k *KmsSpace) GetMetadata() []KmsPageMetadata {

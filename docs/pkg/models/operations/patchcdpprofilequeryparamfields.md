@@ -35,3 +35,4 @@ value := operations.PatchCdpProfileQueryParamFieldsID
 | `PatchCdpProfileQueryParamFieldsConsent`     | consent                                      |
 | `PatchCdpProfileQueryParamFieldsSourceID`    | source_id                                    |
 | `PatchCdpProfileQueryParamFieldsRaw`         | raw                                          |
+| `PatchCdpProfileQueryParamFieldsMapped`      | mapped                                       |

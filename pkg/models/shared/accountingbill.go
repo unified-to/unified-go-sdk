@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AccountingBill1 struct {
+}
+
+func (a AccountingBill1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AccountingBill1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-accountingbill1
+// #endregion class-body-accountingbill1
+
+type AccountingBill5Type string
+
+const (
+	AccountingBill5TypeAccountingBill1 AccountingBill5Type = "AccountingBill_1"
+	AccountingBill5TypeStr             AccountingBill5Type = "str"
+	AccountingBill5TypeNumber          AccountingBill5Type = "number"
+	AccountingBill5TypeBoolean         AccountingBill5Type = "boolean"
+)
+
+type AccountingBill5 struct {
+	AccountingBill1 *AccountingBill1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type AccountingBill5Type
+}
+
+func CreateAccountingBill5AccountingBill1(accountingBill1 AccountingBill1) AccountingBill5 {
+	typ := AccountingBill5TypeAccountingBill1
+
+	return AccountingBill5{
+		AccountingBill1: &accountingBill1,
+		Type:            typ,
+	}
+}
+
+func CreateAccountingBill5Str(str string) AccountingBill5 {
+	typ := AccountingBill5TypeStr
+
+	return AccountingBill5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingBill5Number(number float64) AccountingBill5 {
+	typ := AccountingBill5TypeNumber
+
+	return AccountingBill5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingBill5Boolean(boolean bool) AccountingBill5 {
+	typ := AccountingBill5TypeBoolean
+
+	return AccountingBill5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AccountingBill5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingBill5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var accountingBill1 AccountingBill1 = AccountingBill1{}
+	if err := utils.UnmarshalJSON(data, &accountingBill1, "", true, nil); err == nil {
+		u.AccountingBill1 = &accountingBill1
+		u.Type = AccountingBill5TypeAccountingBill1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingBill5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingBill5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingBill5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingBill5", string(data))
+}
+
+func (u AccountingBill5) MarshalJSON() ([]byte, error) {
+	if u.AccountingBill1 != nil {
+		return utils.MarshalJSON(u.AccountingBill1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingBill5: all fields are null")
+}
+
+type AccountingBillMappedType string
+
+const (
+	AccountingBillMappedTypeMapOfAny               AccountingBillMappedType = "mapOfAny"
+	AccountingBillMappedTypeStr                    AccountingBillMappedType = "str"
+	AccountingBillMappedTypeNumber                 AccountingBillMappedType = "number"
+	AccountingBillMappedTypeBoolean                AccountingBillMappedType = "boolean"
+	AccountingBillMappedTypeArrayOfAccountingBill5 AccountingBillMappedType = "arrayOfAccountingBill5"
+)
+
+// AccountingBillMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AccountingBillMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfAccountingBill5 []AccountingBill5 `queryParam:"inline" union:"member"`
+
+	Type AccountingBillMappedType
+}
+
+func CreateAccountingBillMappedMapOfAny(mapOfAny map[string]any) AccountingBillMapped {
+	typ := AccountingBillMappedTypeMapOfAny
+
+	return AccountingBillMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAccountingBillMappedStr(str string) AccountingBillMapped {
+	typ := AccountingBillMappedTypeStr
+
+	return AccountingBillMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAccountingBillMappedNumber(number float64) AccountingBillMapped {
+	typ := AccountingBillMappedTypeNumber
+
+	return AccountingBillMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAccountingBillMappedBoolean(boolean bool) AccountingBillMapped {
+	typ := AccountingBillMappedTypeBoolean
+
+	return AccountingBillMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAccountingBillMappedArrayOfAccountingBill5(arrayOfAccountingBill5 []AccountingBill5) AccountingBillMapped {
+	typ := AccountingBillMappedTypeArrayOfAccountingBill5
+
+	return AccountingBillMapped{
+		ArrayOfAccountingBill5: arrayOfAccountingBill5,
+		Type:                   typ,
+	}
+}
+
+func (u *AccountingBillMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AccountingBillMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AccountingBillMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AccountingBillMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AccountingBillMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AccountingBillMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAccountingBill5 []AccountingBill5 = []AccountingBill5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAccountingBill5, "", true, nil); err == nil {
+		u.ArrayOfAccountingBill5 = arrayOfAccountingBill5
+		u.Type = AccountingBillMappedTypeArrayOfAccountingBill5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AccountingBillMapped", string(data))
+}
+
+func (u AccountingBillMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAccountingBill5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAccountingBill5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AccountingBillMapped: all fields are null")
+}
 
 // PaymentCollectionMethod - When set to charging_automatically, an automated attempt will occur to pay this invoice using the default payment source attached to the contactcustomer. When set to send_invoice, an will email will be sent with this invoice to the contact/customer with payment instructions.
 type PaymentCollectionMethod string
@@ -206,11 +476,13 @@ type AccountingBill struct {
 	// Date printed on the document (the invoice date); posted_at is the bookkeeping entry date (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	IssuedAt *time.Time `json:"issued_at,omitempty"`
 	// The bill's line items: what is billed, with the quantity, price and amount of each
-	Lineitems      []AccountingLineitem `json:"lineitems,omitempty"`
-	Metadata       []AccountingMetadata `json:"metadata,omitempty"`
-	Notes          *string              `json:"notes,omitempty"`
-	OrganizationID *string              `json:"organization_id,omitempty"`
-	PaidAmount     *float64             `json:"paid_amount,omitempty"`
+	Lineitems []AccountingLineitem `json:"lineitems,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AccountingBillMapped `json:"mapped,omitempty"`
+	Metadata       []AccountingMetadata  `json:"metadata,omitempty"`
+	Notes          *string               `json:"notes,omitempty"`
+	OrganizationID *string               `json:"organization_id,omitempty"`
+	PaidAmount     *float64              `json:"paid_amount,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	PaidAt *time.Time `json:"paid_at,omitempty"`
 	// When set to charging_automatically, an automated attempt will occur to pay this invoice using the default payment source attached to the contactcustomer. When set to send_invoice, an will email will be sent with this invoice to the contact/customer with payment instructions.
@@ -369,6 +641,13 @@ func (a *AccountingBill) GetLineitems() []AccountingLineitem {
 		return nil
 	}
 	return a.Lineitems
+}
+
+func (a *AccountingBill) GetMapped() *AccountingBillMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingBill) GetMetadata() []AccountingMetadata {

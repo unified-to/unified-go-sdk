@@ -46,7 +46,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("1406fa8f-e5cb-47b6-9681-01c355e68641"),
+            ID: unifiedgosdk.Pointer("87293da8-c08a-4fb5-92c2-d63ca350c420"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -54,7 +54,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-03T03:28:36.326Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-04T01:44:40.099Z"),
         },
         ConnectionID: "<id>",
     })
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxwithholding != nil {
-        // handle response
+        switch res.HrisTaxwithholding.Mapped.Type {
+            case shared.HrisTaxwithholdingMappedTypeMapOfAny:
+                // res.HrisTaxwithholding.Mapped.MapOfAny is populated
+            case shared.HrisTaxwithholdingMappedTypeStr:
+                // res.HrisTaxwithholding.Mapped.Str is populated
+            case shared.HrisTaxwithholdingMappedTypeNumber:
+                // res.HrisTaxwithholding.Mapped.Number is populated
+            case shared.HrisTaxwithholdingMappedTypeBoolean:
+                // res.HrisTaxwithholding.Mapped.Boolean is populated
+            case shared.HrisTaxwithholdingMappedTypeArrayOfHrisTaxwithholding5:
+                // res.HrisTaxwithholding.Mapped.ArrayOfHrisTaxwithholding5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxwithholding != nil {
-        // handle response
+        switch res.HrisTaxwithholding.Mapped.Type {
+            case shared.HrisTaxwithholdingMappedTypeMapOfAny:
+                // res.HrisTaxwithholding.Mapped.MapOfAny is populated
+            case shared.HrisTaxwithholdingMappedTypeStr:
+                // res.HrisTaxwithholding.Mapped.Str is populated
+            case shared.HrisTaxwithholdingMappedTypeNumber:
+                // res.HrisTaxwithholding.Mapped.Number is populated
+            case shared.HrisTaxwithholdingMappedTypeBoolean:
+                // res.HrisTaxwithholding.Mapped.Boolean is populated
+            case shared.HrisTaxwithholdingMappedTypeArrayOfHrisTaxwithholding5:
+                // res.HrisTaxwithholding.Mapped.ArrayOfHrisTaxwithholding5 is populated
+        }
+
     }
 }
 ```
@@ -229,7 +254,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("2d910857-13c9-4c81-beb6-b99674942184"),
+            ID: unifiedgosdk.Pointer("ff72ca2b-5d1f-4801-b7eb-f6fc159b94cd"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -237,7 +262,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-03T03:28:36.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-04T01:44:40.105Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -246,7 +271,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxwithholding != nil {
-        // handle response
+        switch res.HrisTaxwithholding.Mapped.Type {
+            case shared.HrisTaxwithholdingMappedTypeMapOfAny:
+                // res.HrisTaxwithholding.Mapped.MapOfAny is populated
+            case shared.HrisTaxwithholdingMappedTypeStr:
+                // res.HrisTaxwithholding.Mapped.Str is populated
+            case shared.HrisTaxwithholdingMappedTypeNumber:
+                // res.HrisTaxwithholding.Mapped.Number is populated
+            case shared.HrisTaxwithholdingMappedTypeBoolean:
+                // res.HrisTaxwithholding.Mapped.Boolean is populated
+            case shared.HrisTaxwithholdingMappedTypeArrayOfHrisTaxwithholding5:
+                // res.HrisTaxwithholding.Mapped.ArrayOfHrisTaxwithholding5 is populated
+        }
+
     }
 }
 ```
@@ -359,7 +396,7 @@ func main() {
             ExtraWithholdingAmount: unifiedgosdk.Pointer[float64](10.0),
             FilingStatus: shared.FilingStatusQualifyingSurvivor.ToPointer(),
             Form: shared.FormStateForm.ToPointer(),
-            ID: unifiedgosdk.Pointer("2d910857-13c9-4c81-beb6-b99674942184"),
+            ID: unifiedgosdk.Pointer("ff72ca2b-5d1f-4801-b7eb-f6fc159b94cd"),
             IsExempt: unifiedgosdk.Pointer(false),
             IsResident: unifiedgosdk.Pointer(true),
             Jurisdiction: unifiedgosdk.Pointer("MI"),
@@ -367,7 +404,7 @@ func main() {
             Metadata: []shared.HrisMetadata{},
             OverrideAmount: unifiedgosdk.Pointer[float64](19.0),
             OverrideType: shared.OverrideTypeFixedAmount.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-03T03:28:36.333Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-04T01:44:40.105Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -376,7 +413,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisTaxwithholding != nil {
-        // handle response
+        switch res.HrisTaxwithholding.Mapped.Type {
+            case shared.HrisTaxwithholdingMappedTypeMapOfAny:
+                // res.HrisTaxwithholding.Mapped.MapOfAny is populated
+            case shared.HrisTaxwithholdingMappedTypeStr:
+                // res.HrisTaxwithholding.Mapped.Str is populated
+            case shared.HrisTaxwithholdingMappedTypeNumber:
+                // res.HrisTaxwithholding.Mapped.Number is populated
+            case shared.HrisTaxwithholdingMappedTypeBoolean:
+                // res.HrisTaxwithholding.Mapped.Boolean is populated
+            case shared.HrisTaxwithholdingMappedTypeArrayOfHrisTaxwithholding5:
+                // res.HrisTaxwithholding.Mapped.ArrayOfHrisTaxwithholding5 is populated
+        }
+
     }
 }
 ```

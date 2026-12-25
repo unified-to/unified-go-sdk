@@ -31,6 +31,7 @@ const (
 	ListPlmChangesQueryParamFieldsURL           ListPlmChangesQueryParamFields = "url"
 	ListPlmChangesQueryParamFieldsMetadata      ListPlmChangesQueryParamFields = "metadata"
 	ListPlmChangesQueryParamFieldsRaw           ListPlmChangesQueryParamFields = "raw"
+	ListPlmChangesQueryParamFieldsMapped        ListPlmChangesQueryParamFields = "mapped"
 )
 
 func (e ListPlmChangesQueryParamFields) ToPointer() *ListPlmChangesQueryParamFields {
@@ -59,6 +60,7 @@ func ListPlmChangesQueryParamFieldsValues() []ListPlmChangesQueryParamFields {
 		ListPlmChangesQueryParamFieldsURL,
 		ListPlmChangesQueryParamFieldsMetadata,
 		ListPlmChangesQueryParamFieldsRaw,
+		ListPlmChangesQueryParamFieldsMapped,
 	}
 }
 func (e *ListPlmChangesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *ListPlmChangesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListPlmChangesQueryParamFields(v)
 		return nil
 	default:

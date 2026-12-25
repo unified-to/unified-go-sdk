@@ -19,6 +19,7 @@ const (
 	ListGenaiOrganizationsQueryParamFieldsDescription ListGenaiOrganizationsQueryParamFields = "description"
 	ListGenaiOrganizationsQueryParamFieldsIsActive    ListGenaiOrganizationsQueryParamFields = "is_active"
 	ListGenaiOrganizationsQueryParamFieldsRaw         ListGenaiOrganizationsQueryParamFields = "raw"
+	ListGenaiOrganizationsQueryParamFieldsMapped      ListGenaiOrganizationsQueryParamFields = "mapped"
 )
 
 func (e ListGenaiOrganizationsQueryParamFields) ToPointer() *ListGenaiOrganizationsQueryParamFields {
@@ -35,6 +36,7 @@ func ListGenaiOrganizationsQueryParamFieldsValues() []ListGenaiOrganizationsQuer
 		ListGenaiOrganizationsQueryParamFieldsDescription,
 		ListGenaiOrganizationsQueryParamFieldsIsActive,
 		ListGenaiOrganizationsQueryParamFieldsRaw,
+		ListGenaiOrganizationsQueryParamFieldsMapped,
 	}
 }
 func (e *ListGenaiOrganizationsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -56,6 +58,8 @@ func (e *ListGenaiOrganizationsQueryParamFields) UnmarshalJSON(data []byte) erro
 	case "is_active":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListGenaiOrganizationsQueryParamFields(v)
 		return nil
 	default:

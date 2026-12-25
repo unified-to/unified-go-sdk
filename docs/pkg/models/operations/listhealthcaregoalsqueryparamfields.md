@@ -30,3 +30,4 @@ value := operations.ListHealthcareGoalsQueryParamFieldsID
 | `ListHealthcareGoalsQueryParamFieldsNotes`             | notes                                                  |
 | `ListHealthcareGoalsQueryParamFieldsMetadata`          | metadata                                               |
 | `ListHealthcareGoalsQueryParamFieldsRaw`               | raw                                                    |
+| `ListHealthcareGoalsQueryParamFieldsMapped`            | mapped                                                 |

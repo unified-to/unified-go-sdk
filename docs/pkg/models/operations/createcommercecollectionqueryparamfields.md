@@ -32,3 +32,4 @@ value := operations.CreateCommerceCollectionQueryParamFieldsID
 | `CreateCommerceCollectionQueryParamFieldsMetadata`          | metadata                                                    |
 | `CreateCommerceCollectionQueryParamFieldsItemMetadata`      | item_metadata                                               |
 | `CreateCommerceCollectionQueryParamFieldsRaw`               | raw                                                         |
+| `CreateCommerceCollectionQueryParamFieldsMapped`            | mapped                                                      |

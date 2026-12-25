@@ -34,3 +34,4 @@ value := operations.PatchPerformanceGoalQueryParamFieldsID
 | `PatchPerformanceGoalQueryParamFieldsMilestones`  | milestones                                        |
 | `PatchPerformanceGoalQueryParamFieldsMetadata`    | metadata                                          |
 | `PatchPerformanceGoalQueryParamFieldsRaw`         | raw                                               |
+| `PatchPerformanceGoalQueryParamFieldsMapped`      | mapped                                            |

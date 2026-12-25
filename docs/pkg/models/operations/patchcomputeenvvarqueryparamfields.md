@@ -25,3 +25,4 @@ value := operations.PatchComputeEnvvarQueryParamFieldsID
 | `PatchComputeEnvvarQueryParamFieldsIsSecret`     | is_secret                                        |
 | `PatchComputeEnvvarQueryParamFieldsMetadata`     | metadata                                         |
 | `PatchComputeEnvvarQueryParamFieldsRaw`          | raw                                              |
+| `PatchComputeEnvvarQueryParamFieldsMapped`       | mapped                                           |

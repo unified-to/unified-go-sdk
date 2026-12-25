@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CrmLead1 struct {
+}
+
+func (c CrmLead1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CrmLead1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-crmlead1
+// #endregion class-body-crmlead1
+
+type CrmLead5Type string
+
+const (
+	CrmLead5TypeCrmLead1 CrmLead5Type = "CrmLead_1"
+	CrmLead5TypeStr      CrmLead5Type = "str"
+	CrmLead5TypeNumber   CrmLead5Type = "number"
+	CrmLead5TypeBoolean  CrmLead5Type = "boolean"
+)
+
+type CrmLead5 struct {
+	CrmLead1 *CrmLead1 `queryParam:"inline" union:"member"`
+	Str      *string   `queryParam:"inline" union:"member"`
+	Number   *float64  `queryParam:"inline" union:"member"`
+	Boolean  *bool     `queryParam:"inline" union:"member"`
+
+	Type CrmLead5Type
+}
+
+func CreateCrmLead5CrmLead1(crmLead1 CrmLead1) CrmLead5 {
+	typ := CrmLead5TypeCrmLead1
+
+	return CrmLead5{
+		CrmLead1: &crmLead1,
+		Type:     typ,
+	}
+}
+
+func CreateCrmLead5Str(str string) CrmLead5 {
+	typ := CrmLead5TypeStr
+
+	return CrmLead5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmLead5Number(number float64) CrmLead5 {
+	typ := CrmLead5TypeNumber
+
+	return CrmLead5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmLead5Boolean(boolean bool) CrmLead5 {
+	typ := CrmLead5TypeBoolean
+
+	return CrmLead5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CrmLead5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmLead5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var crmLead1 CrmLead1 = CrmLead1{}
+	if err := utils.UnmarshalJSON(data, &crmLead1, "", true, nil); err == nil {
+		u.CrmLead1 = &crmLead1
+		u.Type = CrmLead5TypeCrmLead1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmLead5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmLead5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmLead5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmLead5", string(data))
+}
+
+func (u CrmLead5) MarshalJSON() ([]byte, error) {
+	if u.CrmLead1 != nil {
+		return utils.MarshalJSON(u.CrmLead1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmLead5: all fields are null")
+}
+
+type CrmLeadMappedType string
+
+const (
+	CrmLeadMappedTypeMapOfAny        CrmLeadMappedType = "mapOfAny"
+	CrmLeadMappedTypeStr             CrmLeadMappedType = "str"
+	CrmLeadMappedTypeNumber          CrmLeadMappedType = "number"
+	CrmLeadMappedTypeBoolean         CrmLeadMappedType = "boolean"
+	CrmLeadMappedTypeArrayOfCrmLead5 CrmLeadMappedType = "arrayOfCrmLead5"
+)
+
+// CrmLeadMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CrmLeadMapped struct {
+	MapOfAny        map[string]any `queryParam:"inline" union:"member"`
+	Str             *string        `queryParam:"inline" union:"member"`
+	Number          *float64       `queryParam:"inline" union:"member"`
+	Boolean         *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCrmLead5 []CrmLead5     `queryParam:"inline" union:"member"`
+
+	Type CrmLeadMappedType
+}
+
+func CreateCrmLeadMappedMapOfAny(mapOfAny map[string]any) CrmLeadMapped {
+	typ := CrmLeadMappedTypeMapOfAny
+
+	return CrmLeadMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCrmLeadMappedStr(str string) CrmLeadMapped {
+	typ := CrmLeadMappedTypeStr
+
+	return CrmLeadMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmLeadMappedNumber(number float64) CrmLeadMapped {
+	typ := CrmLeadMappedTypeNumber
+
+	return CrmLeadMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmLeadMappedBoolean(boolean bool) CrmLeadMapped {
+	typ := CrmLeadMappedTypeBoolean
+
+	return CrmLeadMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCrmLeadMappedArrayOfCrmLead5(arrayOfCrmLead5 []CrmLead5) CrmLeadMapped {
+	typ := CrmLeadMappedTypeArrayOfCrmLead5
+
+	return CrmLeadMapped{
+		ArrayOfCrmLead5: arrayOfCrmLead5,
+		Type:            typ,
+	}
+}
+
+func (u *CrmLeadMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmLeadMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CrmLeadMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmLeadMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmLeadMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmLeadMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCrmLead5 []CrmLead5 = []CrmLead5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCrmLead5, "", true, nil); err == nil {
+		u.ArrayOfCrmLead5 = arrayOfCrmLead5
+		u.Type = CrmLeadMappedTypeArrayOfCrmLead5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmLeadMapped", string(data))
+}
+
+func (u CrmLeadMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCrmLead5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCrmLead5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmLeadMapped: all fields are null")
+}
 
 type CrmLead struct {
 	// Global unified person ids: the current id first, then every id merged into it. Two records are the same person when these arrays intersect. Only returned when requested in fields
@@ -27,6 +297,8 @@ type CrmLead struct {
 	IsActive      *bool      `json:"is_active,omitempty"`
 	LastName      *string    `json:"last_name,omitempty"`
 	LinkUrls      []string   `json:"link_urls,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *CrmLeadMapped `json:"mapped,omitempty"`
 	// Custom field values. Include only existing custom fields and only the ones being set; omit to leave them unchanged.
 	Metadata []CrmMetadata `json:"metadata,omitempty"`
 	// The lead's full name
@@ -145,6 +417,13 @@ func (c *CrmLead) GetLinkUrls() []string {
 		return nil
 	}
 	return c.LinkUrls
+}
+
+func (c *CrmLead) GetMapped() *CrmLeadMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CrmLead) GetMetadata() []CrmMetadata {

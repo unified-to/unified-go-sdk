@@ -38,6 +38,7 @@ const (
 	ListDmsPartsQueryParamFieldsIsActive               ListDmsPartsQueryParamFields = "is_active"
 	ListDmsPartsQueryParamFieldsMetadata               ListDmsPartsQueryParamFields = "metadata"
 	ListDmsPartsQueryParamFieldsRaw                    ListDmsPartsQueryParamFields = "raw"
+	ListDmsPartsQueryParamFieldsMapped                 ListDmsPartsQueryParamFields = "mapped"
 )
 
 func (e ListDmsPartsQueryParamFields) ToPointer() *ListDmsPartsQueryParamFields {
@@ -73,6 +74,7 @@ func ListDmsPartsQueryParamFieldsValues() []ListDmsPartsQueryParamFields {
 		ListDmsPartsQueryParamFieldsIsActive,
 		ListDmsPartsQueryParamFieldsMetadata,
 		ListDmsPartsQueryParamFieldsRaw,
+		ListDmsPartsQueryParamFieldsMapped,
 	}
 }
 func (e *ListDmsPartsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -132,6 +134,8 @@ func (e *ListDmsPartsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListDmsPartsQueryParamFields(v)
 		return nil
 	default:

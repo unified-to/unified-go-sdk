@@ -34,6 +34,7 @@ const (
 	UpdateHrisDeductionQueryParamFieldsLoanIdentifier  UpdateHrisDeductionQueryParamFields = "loan_identifier"
 	UpdateHrisDeductionQueryParamFieldsMetadata        UpdateHrisDeductionQueryParamFields = "metadata"
 	UpdateHrisDeductionQueryParamFieldsRaw             UpdateHrisDeductionQueryParamFields = "raw"
+	UpdateHrisDeductionQueryParamFieldsMapped          UpdateHrisDeductionQueryParamFields = "mapped"
 )
 
 func (e UpdateHrisDeductionQueryParamFields) ToPointer() *UpdateHrisDeductionQueryParamFields {
@@ -65,6 +66,7 @@ func UpdateHrisDeductionQueryParamFieldsValues() []UpdateHrisDeductionQueryParam
 		UpdateHrisDeductionQueryParamFieldsLoanIdentifier,
 		UpdateHrisDeductionQueryParamFieldsMetadata,
 		UpdateHrisDeductionQueryParamFieldsRaw,
+		UpdateHrisDeductionQueryParamFieldsMapped,
 	}
 }
 func (e *UpdateHrisDeductionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -116,6 +118,8 @@ func (e *UpdateHrisDeductionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = UpdateHrisDeductionQueryParamFields(v)
 		return nil
 	default:

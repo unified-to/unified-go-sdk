@@ -31,3 +31,4 @@ value := operations.UpdateHrisTaxonomyQueryParamFieldsID
 | `UpdateHrisTaxonomyQueryParamFieldsIsActive`         | is_active                                            |
 | `UpdateHrisTaxonomyQueryParamFieldsMetadata`         | metadata                                             |
 | `UpdateHrisTaxonomyQueryParamFieldsRaw`              | raw                                                  |
+| `UpdateHrisTaxonomyQueryParamFieldsMapped`           | mapped                                               |

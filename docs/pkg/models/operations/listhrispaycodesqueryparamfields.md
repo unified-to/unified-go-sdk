@@ -30,3 +30,4 @@ value := operations.ListHrisPaycodesQueryParamFieldsID
 | `ListHrisPaycodesQueryParamFieldsIsRetirementEligible` | is_retirement_eligible                                 |
 | `ListHrisPaycodesQueryParamFieldsMetadata`             | metadata                                               |
 | `ListHrisPaycodesQueryParamFieldsRaw`                  | raw                                                    |
+| `ListHrisPaycodesQueryParamFieldsMapped`               | mapped                                                 |

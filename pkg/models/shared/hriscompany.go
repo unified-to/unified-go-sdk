@@ -3,19 +3,291 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type HrisCompany1 struct {
+}
+
+func (h HrisCompany1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisCompany1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hriscompany1
+// #endregion class-body-hriscompany1
+
+type HrisCompany5Type string
+
+const (
+	HrisCompany5TypeHrisCompany1 HrisCompany5Type = "HrisCompany_1"
+	HrisCompany5TypeStr          HrisCompany5Type = "str"
+	HrisCompany5TypeNumber       HrisCompany5Type = "number"
+	HrisCompany5TypeBoolean      HrisCompany5Type = "boolean"
+)
+
+type HrisCompany5 struct {
+	HrisCompany1 *HrisCompany1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type HrisCompany5Type
+}
+
+func CreateHrisCompany5HrisCompany1(hrisCompany1 HrisCompany1) HrisCompany5 {
+	typ := HrisCompany5TypeHrisCompany1
+
+	return HrisCompany5{
+		HrisCompany1: &hrisCompany1,
+		Type:         typ,
+	}
+}
+
+func CreateHrisCompany5Str(str string) HrisCompany5 {
+	typ := HrisCompany5TypeStr
+
+	return HrisCompany5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisCompany5Number(number float64) HrisCompany5 {
+	typ := HrisCompany5TypeNumber
+
+	return HrisCompany5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisCompany5Boolean(boolean bool) HrisCompany5 {
+	typ := HrisCompany5TypeBoolean
+
+	return HrisCompany5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisCompany5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisCompany5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisCompany1 HrisCompany1 = HrisCompany1{}
+	if err := utils.UnmarshalJSON(data, &hrisCompany1, "", true, nil); err == nil {
+		u.HrisCompany1 = &hrisCompany1
+		u.Type = HrisCompany5TypeHrisCompany1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisCompany5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisCompany5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisCompany5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisCompany5", string(data))
+}
+
+func (u HrisCompany5) MarshalJSON() ([]byte, error) {
+	if u.HrisCompany1 != nil {
+		return utils.MarshalJSON(u.HrisCompany1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisCompany5: all fields are null")
+}
+
+type HrisCompanyMappedType string
+
+const (
+	HrisCompanyMappedTypeMapOfAny            HrisCompanyMappedType = "mapOfAny"
+	HrisCompanyMappedTypeStr                 HrisCompanyMappedType = "str"
+	HrisCompanyMappedTypeNumber              HrisCompanyMappedType = "number"
+	HrisCompanyMappedTypeBoolean             HrisCompanyMappedType = "boolean"
+	HrisCompanyMappedTypeArrayOfHrisCompany5 HrisCompanyMappedType = "arrayOfHrisCompany5"
+)
+
+// HrisCompanyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisCompanyMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfHrisCompany5 []HrisCompany5 `queryParam:"inline" union:"member"`
+
+	Type HrisCompanyMappedType
+}
+
+func CreateHrisCompanyMappedMapOfAny(mapOfAny map[string]any) HrisCompanyMapped {
+	typ := HrisCompanyMappedTypeMapOfAny
+
+	return HrisCompanyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisCompanyMappedStr(str string) HrisCompanyMapped {
+	typ := HrisCompanyMappedTypeStr
+
+	return HrisCompanyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisCompanyMappedNumber(number float64) HrisCompanyMapped {
+	typ := HrisCompanyMappedTypeNumber
+
+	return HrisCompanyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisCompanyMappedBoolean(boolean bool) HrisCompanyMapped {
+	typ := HrisCompanyMappedTypeBoolean
+
+	return HrisCompanyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisCompanyMappedArrayOfHrisCompany5(arrayOfHrisCompany5 []HrisCompany5) HrisCompanyMapped {
+	typ := HrisCompanyMappedTypeArrayOfHrisCompany5
+
+	return HrisCompanyMapped{
+		ArrayOfHrisCompany5: arrayOfHrisCompany5,
+		Type:                typ,
+	}
+}
+
+func (u *HrisCompanyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisCompanyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisCompanyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisCompanyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisCompanyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisCompanyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisCompany5 []HrisCompany5 = []HrisCompany5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisCompany5, "", true, nil); err == nil {
+		u.ArrayOfHrisCompany5 = arrayOfHrisCompany5
+		u.Type = HrisCompanyMappedTypeArrayOfHrisCompany5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisCompanyMapped", string(data))
+}
+
+func (u HrisCompanyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisCompany5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisCompany5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisCompanyMapped: all fields are null")
+}
+
 type HrisCompany struct {
 	Address *PropertyHrisCompanyAddress `json:"address,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time     `json:"created_at,omitempty"`
-	ID        *string        `json:"id,omitempty"`
-	LegalName *string        `json:"legal_name,omitempty"`
-	Metadata  []HrisMetadata `json:"metadata,omitempty"`
-	Name      *string        `json:"name,omitempty"`
-	Raw       map[string]any `json:"raw,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	LegalName *string    `json:"legal_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisCompanyMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata     `json:"metadata,omitempty"`
+	Name     *string            `json:"name,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -57,6 +329,13 @@ func (h *HrisCompany) GetLegalName() *string {
 		return nil
 	}
 	return h.LegalName
+}
+
+func (h *HrisCompany) GetMapped() *HrisCompanyMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisCompany) GetMetadata() []HrisMetadata {

@@ -23,6 +23,7 @@ const (
 	ListGenaiMemoriesQueryParamFieldsDescription    ListGenaiMemoriesQueryParamFields = "description"
 	ListGenaiMemoriesQueryParamFieldsMetadata       ListGenaiMemoriesQueryParamFields = "metadata"
 	ListGenaiMemoriesQueryParamFieldsRaw            ListGenaiMemoriesQueryParamFields = "raw"
+	ListGenaiMemoriesQueryParamFieldsMapped         ListGenaiMemoriesQueryParamFields = "mapped"
 )
 
 func (e ListGenaiMemoriesQueryParamFields) ToPointer() *ListGenaiMemoriesQueryParamFields {
@@ -43,6 +44,7 @@ func ListGenaiMemoriesQueryParamFieldsValues() []ListGenaiMemoriesQueryParamFiel
 		ListGenaiMemoriesQueryParamFieldsDescription,
 		ListGenaiMemoriesQueryParamFieldsMetadata,
 		ListGenaiMemoriesQueryParamFieldsRaw,
+		ListGenaiMemoriesQueryParamFieldsMapped,
 	}
 }
 func (e *ListGenaiMemoriesQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *ListGenaiMemoriesQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListGenaiMemoriesQueryParamFields(v)
 		return nil
 	default:

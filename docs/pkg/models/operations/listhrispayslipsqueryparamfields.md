@@ -43,3 +43,4 @@ value := operations.ListHrisPayslipsQueryParamFieldsID
 | `ListHrisPayslipsQueryParamFieldsYtdHours`                   | ytd_hours                                                    |
 | `ListHrisPayslipsQueryParamFieldsMetadata`                   | metadata                                                     |
 | `ListHrisPayslipsQueryParamFieldsRaw`                        | raw                                                          |
+| `ListHrisPayslipsQueryParamFieldsMapped`                     | mapped                                                       |

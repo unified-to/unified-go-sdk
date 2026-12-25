@@ -48,6 +48,7 @@ value := operations.CreateAdsGroupQueryParamFieldsID
 | `CreateAdsGroupQueryParamFieldsCreativeSelection`    | creative_selection                                   |
 | `CreateAdsGroupQueryParamFieldsMetadata`             | metadata                                             |
 | `CreateAdsGroupQueryParamFieldsRaw`                  | raw                                                  |
+| `CreateAdsGroupQueryParamFieldsMapped`               | mapped                                               |
 | `CreateAdsGroupQueryParamFieldsDeliveryType`         | delivery_type                                        |
 | `CreateAdsGroupQueryParamFieldsPriority`             | priority                                             |
 | `CreateAdsGroupQueryParamFieldsCostType`             | cost_type                                            |

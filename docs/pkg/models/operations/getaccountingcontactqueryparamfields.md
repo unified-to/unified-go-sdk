@@ -45,4 +45,5 @@ value := operations.GetAccountingContactQueryParamFieldsID
 | `GetAccountingContactQueryParamFieldsMetadata`           | metadata                                                 |
 | `GetAccountingContactQueryParamFieldsRegistrationNumber` | registration_number                                      |
 | `GetAccountingContactQueryParamFieldsRaw`                | raw                                                      |
+| `GetAccountingContactQueryParamFieldsMapped`             | mapped                                                   |
 | `GetAccountingContactQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                     |

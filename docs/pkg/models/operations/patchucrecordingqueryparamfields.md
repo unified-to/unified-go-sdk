@@ -32,3 +32,4 @@ value := operations.PatchUcRecordingQueryParamFieldsID
 | `PatchUcRecordingQueryParamFieldsConversationIdentifier` | conversation_identifier                                  |
 | `PatchUcRecordingQueryParamFieldsMetadata`               | metadata                                                 |
 | `PatchUcRecordingQueryParamFieldsRaw`                    | raw                                                      |
+| `PatchUcRecordingQueryParamFieldsMapped`                 | mapped                                                   |

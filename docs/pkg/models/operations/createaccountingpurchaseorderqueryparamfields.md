@@ -32,3 +32,4 @@ value := operations.CreateAccountingPurchaseorderQueryParamFieldsID
 | `CreateAccountingPurchaseorderQueryParamFieldsMetadata`        | metadata                                                       |
 | `CreateAccountingPurchaseorderQueryParamFieldsAttachments`     | attachments                                                    |
 | `CreateAccountingPurchaseorderQueryParamFieldsRaw`             | raw                                                            |
+| `CreateAccountingPurchaseorderQueryParamFieldsMapped`          | mapped                                                         |

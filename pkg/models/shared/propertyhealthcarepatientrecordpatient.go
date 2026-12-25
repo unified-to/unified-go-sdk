@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -40,6 +42,274 @@ func (e *PropertyHealthcarePatientRecordPatientGender) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type PropertyHealthcarePatientRecordPatient1 struct {
+}
+
+func (p PropertyHealthcarePatientRecordPatient1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PropertyHealthcarePatientRecordPatient1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-propertyhealthcarepatientrecordpatient1
+// #endregion class-body-propertyhealthcarepatientrecordpatient1
+
+type PropertyHealthcarePatientRecordPatient5Type string
+
+const (
+	PropertyHealthcarePatientRecordPatient5TypePropertyHealthcarePatientRecordPatient1 PropertyHealthcarePatientRecordPatient5Type = "property_HealthcarePatientRecord_patient_1"
+	PropertyHealthcarePatientRecordPatient5TypeStr                                     PropertyHealthcarePatientRecordPatient5Type = "str"
+	PropertyHealthcarePatientRecordPatient5TypeNumber                                  PropertyHealthcarePatientRecordPatient5Type = "number"
+	PropertyHealthcarePatientRecordPatient5TypeBoolean                                 PropertyHealthcarePatientRecordPatient5Type = "boolean"
+)
+
+type PropertyHealthcarePatientRecordPatient5 struct {
+	PropertyHealthcarePatientRecordPatient1 *PropertyHealthcarePatientRecordPatient1 `queryParam:"inline" union:"member"`
+	Str                                     *string                                  `queryParam:"inline" union:"member"`
+	Number                                  *float64                                 `queryParam:"inline" union:"member"`
+	Boolean                                 *bool                                    `queryParam:"inline" union:"member"`
+
+	Type PropertyHealthcarePatientRecordPatient5Type
+}
+
+func CreatePropertyHealthcarePatientRecordPatient5PropertyHealthcarePatientRecordPatient1(propertyHealthcarePatientRecordPatient1 PropertyHealthcarePatientRecordPatient1) PropertyHealthcarePatientRecordPatient5 {
+	typ := PropertyHealthcarePatientRecordPatient5TypePropertyHealthcarePatientRecordPatient1
+
+	return PropertyHealthcarePatientRecordPatient5{
+		PropertyHealthcarePatientRecordPatient1: &propertyHealthcarePatientRecordPatient1,
+		Type:                                    typ,
+	}
+}
+
+func CreatePropertyHealthcarePatientRecordPatient5Str(str string) PropertyHealthcarePatientRecordPatient5 {
+	typ := PropertyHealthcarePatientRecordPatient5TypeStr
+
+	return PropertyHealthcarePatientRecordPatient5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyHealthcarePatientRecordPatient5Number(number float64) PropertyHealthcarePatientRecordPatient5 {
+	typ := PropertyHealthcarePatientRecordPatient5TypeNumber
+
+	return PropertyHealthcarePatientRecordPatient5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyHealthcarePatientRecordPatient5Boolean(boolean bool) PropertyHealthcarePatientRecordPatient5 {
+	typ := PropertyHealthcarePatientRecordPatient5TypeBoolean
+
+	return PropertyHealthcarePatientRecordPatient5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PropertyHealthcarePatientRecordPatient5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyHealthcarePatientRecordPatient5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var propertyHealthcarePatientRecordPatient1 PropertyHealthcarePatientRecordPatient1 = PropertyHealthcarePatientRecordPatient1{}
+	if err := utils.UnmarshalJSON(data, &propertyHealthcarePatientRecordPatient1, "", true, nil); err == nil {
+		u.PropertyHealthcarePatientRecordPatient1 = &propertyHealthcarePatientRecordPatient1
+		u.Type = PropertyHealthcarePatientRecordPatient5TypePropertyHealthcarePatientRecordPatient1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyHealthcarePatientRecordPatient5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyHealthcarePatientRecordPatient5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyHealthcarePatientRecordPatient5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyHealthcarePatientRecordPatient5", string(data))
+}
+
+func (u PropertyHealthcarePatientRecordPatient5) MarshalJSON() ([]byte, error) {
+	if u.PropertyHealthcarePatientRecordPatient1 != nil {
+		return utils.MarshalJSON(u.PropertyHealthcarePatientRecordPatient1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyHealthcarePatientRecordPatient5: all fields are null")
+}
+
+type PropertyHealthcarePatientRecordPatientMappedType string
+
+const (
+	PropertyHealthcarePatientRecordPatientMappedTypeMapOfAny                                       PropertyHealthcarePatientRecordPatientMappedType = "mapOfAny"
+	PropertyHealthcarePatientRecordPatientMappedTypeStr                                            PropertyHealthcarePatientRecordPatientMappedType = "str"
+	PropertyHealthcarePatientRecordPatientMappedTypeNumber                                         PropertyHealthcarePatientRecordPatientMappedType = "number"
+	PropertyHealthcarePatientRecordPatientMappedTypeBoolean                                        PropertyHealthcarePatientRecordPatientMappedType = "boolean"
+	PropertyHealthcarePatientRecordPatientMappedTypeArrayOfPropertyHealthcarePatientRecordPatient5 PropertyHealthcarePatientRecordPatientMappedType = "arrayOfPropertyHealthcarePatientRecordPatient5"
+)
+
+// PropertyHealthcarePatientRecordPatientMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PropertyHealthcarePatientRecordPatientMapped struct {
+	MapOfAny                                       map[string]any                            `queryParam:"inline" union:"member"`
+	Str                                            *string                                   `queryParam:"inline" union:"member"`
+	Number                                         *float64                                  `queryParam:"inline" union:"member"`
+	Boolean                                        *bool                                     `queryParam:"inline" union:"member"`
+	ArrayOfPropertyHealthcarePatientRecordPatient5 []PropertyHealthcarePatientRecordPatient5 `queryParam:"inline" union:"member"`
+
+	Type PropertyHealthcarePatientRecordPatientMappedType
+}
+
+func CreatePropertyHealthcarePatientRecordPatientMappedMapOfAny(mapOfAny map[string]any) PropertyHealthcarePatientRecordPatientMapped {
+	typ := PropertyHealthcarePatientRecordPatientMappedTypeMapOfAny
+
+	return PropertyHealthcarePatientRecordPatientMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePropertyHealthcarePatientRecordPatientMappedStr(str string) PropertyHealthcarePatientRecordPatientMapped {
+	typ := PropertyHealthcarePatientRecordPatientMappedTypeStr
+
+	return PropertyHealthcarePatientRecordPatientMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePropertyHealthcarePatientRecordPatientMappedNumber(number float64) PropertyHealthcarePatientRecordPatientMapped {
+	typ := PropertyHealthcarePatientRecordPatientMappedTypeNumber
+
+	return PropertyHealthcarePatientRecordPatientMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePropertyHealthcarePatientRecordPatientMappedBoolean(boolean bool) PropertyHealthcarePatientRecordPatientMapped {
+	typ := PropertyHealthcarePatientRecordPatientMappedTypeBoolean
+
+	return PropertyHealthcarePatientRecordPatientMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePropertyHealthcarePatientRecordPatientMappedArrayOfPropertyHealthcarePatientRecordPatient5(arrayOfPropertyHealthcarePatientRecordPatient5 []PropertyHealthcarePatientRecordPatient5) PropertyHealthcarePatientRecordPatientMapped {
+	typ := PropertyHealthcarePatientRecordPatientMappedTypeArrayOfPropertyHealthcarePatientRecordPatient5
+
+	return PropertyHealthcarePatientRecordPatientMapped{
+		ArrayOfPropertyHealthcarePatientRecordPatient5: arrayOfPropertyHealthcarePatientRecordPatient5,
+		Type: typ,
+	}
+}
+
+func (u *PropertyHealthcarePatientRecordPatientMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PropertyHealthcarePatientRecordPatientMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PropertyHealthcarePatientRecordPatientMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PropertyHealthcarePatientRecordPatientMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PropertyHealthcarePatientRecordPatientMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PropertyHealthcarePatientRecordPatientMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPropertyHealthcarePatientRecordPatient5 []PropertyHealthcarePatientRecordPatient5 = []PropertyHealthcarePatientRecordPatient5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPropertyHealthcarePatientRecordPatient5, "", true, nil); err == nil {
+		u.ArrayOfPropertyHealthcarePatientRecordPatient5 = arrayOfPropertyHealthcarePatientRecordPatient5
+		u.Type = PropertyHealthcarePatientRecordPatientMappedTypeArrayOfPropertyHealthcarePatientRecordPatient5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PropertyHealthcarePatientRecordPatientMapped", string(data))
+}
+
+func (u PropertyHealthcarePatientRecordPatientMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPropertyHealthcarePatientRecordPatient5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPropertyHealthcarePatientRecordPatient5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PropertyHealthcarePatientRecordPatientMapped: all fields are null")
 }
 
 // PropertyHealthcarePatientRecordPatientMaritalStatus - Marital status of the patient
@@ -121,6 +391,8 @@ type PropertyHealthcarePatientRecordPatient struct {
 	Language *string `json:"language,omitempty"`
 	// Family name of the patient
 	LastName *string `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *PropertyHealthcarePatientRecordPatientMapped `json:"mapped,omitempty"`
 	// Marital status of the patient
 	MaritalStatus *PropertyHealthcarePatientRecordPatientMaritalStatus `json:"marital_status,omitempty"`
 	// Custom field values
@@ -260,6 +532,13 @@ func (p *PropertyHealthcarePatientRecordPatient) GetLastName() *string {
 		return nil
 	}
 	return p.LastName
+}
+
+func (p *PropertyHealthcarePatientRecordPatient) GetMapped() *PropertyHealthcarePatientRecordPatientMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PropertyHealthcarePatientRecordPatient) GetMaritalStatus() *PropertyHealthcarePatientRecordPatientMaritalStatus {

@@ -28,6 +28,7 @@ const (
 	FieldsOrganizationID      Fields = "organization_id"
 	FieldsMetadata            Fields = "metadata"
 	FieldsRaw                 Fields = "raw"
+	FieldsMapped              Fields = "mapped"
 )
 
 func (e Fields) ToPointer() *Fields {
@@ -53,6 +54,7 @@ func FieldsValues() []Fields {
 		FieldsOrganizationID,
 		FieldsMetadata,
 		FieldsRaw,
+		FieldsMapped,
 	}
 }
 func (e *Fields) UnmarshalJSON(data []byte) error {
@@ -92,6 +94,8 @@ func (e *Fields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = Fields(v)
 		return nil
 	default:

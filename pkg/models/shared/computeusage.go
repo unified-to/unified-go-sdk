@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -44,6 +46,274 @@ func (e *ComputeUsageCategory) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type ComputeUsage1 struct {
+}
+
+func (c ComputeUsage1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ComputeUsage1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-computeusage1
+// #endregion class-body-computeusage1
+
+type ComputeUsage5Type string
+
+const (
+	ComputeUsage5TypeComputeUsage1 ComputeUsage5Type = "ComputeUsage_1"
+	ComputeUsage5TypeStr           ComputeUsage5Type = "str"
+	ComputeUsage5TypeNumber        ComputeUsage5Type = "number"
+	ComputeUsage5TypeBoolean       ComputeUsage5Type = "boolean"
+)
+
+type ComputeUsage5 struct {
+	ComputeUsage1 *ComputeUsage1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type ComputeUsage5Type
+}
+
+func CreateComputeUsage5ComputeUsage1(computeUsage1 ComputeUsage1) ComputeUsage5 {
+	typ := ComputeUsage5TypeComputeUsage1
+
+	return ComputeUsage5{
+		ComputeUsage1: &computeUsage1,
+		Type:          typ,
+	}
+}
+
+func CreateComputeUsage5Str(str string) ComputeUsage5 {
+	typ := ComputeUsage5TypeStr
+
+	return ComputeUsage5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeUsage5Number(number float64) ComputeUsage5 {
+	typ := ComputeUsage5TypeNumber
+
+	return ComputeUsage5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeUsage5Boolean(boolean bool) ComputeUsage5 {
+	typ := ComputeUsage5TypeBoolean
+
+	return ComputeUsage5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *ComputeUsage5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeUsage5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var computeUsage1 ComputeUsage1 = ComputeUsage1{}
+	if err := utils.UnmarshalJSON(data, &computeUsage1, "", true, nil); err == nil {
+		u.ComputeUsage1 = &computeUsage1
+		u.Type = ComputeUsage5TypeComputeUsage1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeUsage5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeUsage5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeUsage5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeUsage5", string(data))
+}
+
+func (u ComputeUsage5) MarshalJSON() ([]byte, error) {
+	if u.ComputeUsage1 != nil {
+		return utils.MarshalJSON(u.ComputeUsage1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeUsage5: all fields are null")
+}
+
+type ComputeUsageMappedType string
+
+const (
+	ComputeUsageMappedTypeMapOfAny             ComputeUsageMappedType = "mapOfAny"
+	ComputeUsageMappedTypeStr                  ComputeUsageMappedType = "str"
+	ComputeUsageMappedTypeNumber               ComputeUsageMappedType = "number"
+	ComputeUsageMappedTypeBoolean              ComputeUsageMappedType = "boolean"
+	ComputeUsageMappedTypeArrayOfComputeUsage5 ComputeUsageMappedType = "arrayOfComputeUsage5"
+)
+
+// ComputeUsageMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type ComputeUsageMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfComputeUsage5 []ComputeUsage5 `queryParam:"inline" union:"member"`
+
+	Type ComputeUsageMappedType
+}
+
+func CreateComputeUsageMappedMapOfAny(mapOfAny map[string]any) ComputeUsageMapped {
+	typ := ComputeUsageMappedTypeMapOfAny
+
+	return ComputeUsageMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateComputeUsageMappedStr(str string) ComputeUsageMapped {
+	typ := ComputeUsageMappedTypeStr
+
+	return ComputeUsageMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateComputeUsageMappedNumber(number float64) ComputeUsageMapped {
+	typ := ComputeUsageMappedTypeNumber
+
+	return ComputeUsageMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateComputeUsageMappedBoolean(boolean bool) ComputeUsageMapped {
+	typ := ComputeUsageMappedTypeBoolean
+
+	return ComputeUsageMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateComputeUsageMappedArrayOfComputeUsage5(arrayOfComputeUsage5 []ComputeUsage5) ComputeUsageMapped {
+	typ := ComputeUsageMappedTypeArrayOfComputeUsage5
+
+	return ComputeUsageMapped{
+		ArrayOfComputeUsage5: arrayOfComputeUsage5,
+		Type:                 typ,
+	}
+}
+
+func (u *ComputeUsageMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ComputeUsageMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = ComputeUsageMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = ComputeUsageMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = ComputeUsageMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = ComputeUsageMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfComputeUsage5 []ComputeUsage5 = []ComputeUsage5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfComputeUsage5, "", true, nil); err == nil {
+		u.ArrayOfComputeUsage5 = arrayOfComputeUsage5
+		u.Type = ComputeUsageMappedTypeArrayOfComputeUsage5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ComputeUsageMapped", string(data))
+}
+
+func (u ComputeUsageMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfComputeUsage5 != nil {
+		return utils.MarshalJSON(u.ArrayOfComputeUsage5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ComputeUsageMapped: all fields are null")
 }
 
 // ComputeUsageUnit - Unit of quantity
@@ -101,8 +371,10 @@ type ComputeUsage struct {
 	// Unique identifier for the usage record
 	ID *string `json:"id,omitempty"`
 	// The instance the usage belongs to, when per-instance
-	InstanceID *string           `json:"instance_id,omitempty"`
-	Metadata   []ComputeMetadata `json:"metadata,omitempty"`
+	InstanceID *string `json:"instance_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *ComputeUsageMapped `json:"mapped,omitempty"`
+	Metadata []ComputeMetadata   `json:"metadata,omitempty"`
 	// Amount consumed, in unit
 	Quantity *float64 `json:"quantity,omitempty"`
 	// Raw data from integration
@@ -173,6 +445,13 @@ func (c *ComputeUsage) GetInstanceID() *string {
 		return nil
 	}
 	return c.InstanceID
+}
+
+func (c *ComputeUsage) GetMapped() *ComputeUsageMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *ComputeUsage) GetMetadata() []ComputeMetadata {

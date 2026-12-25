@@ -31,6 +31,7 @@ const (
 	CreateHrisEarningQueryParamFieldsNotes      CreateHrisEarningQueryParamFields = "notes"
 	CreateHrisEarningQueryParamFieldsMetadata   CreateHrisEarningQueryParamFields = "metadata"
 	CreateHrisEarningQueryParamFieldsRaw        CreateHrisEarningQueryParamFields = "raw"
+	CreateHrisEarningQueryParamFieldsMapped     CreateHrisEarningQueryParamFields = "mapped"
 )
 
 func (e CreateHrisEarningQueryParamFields) ToPointer() *CreateHrisEarningQueryParamFields {
@@ -59,6 +60,7 @@ func CreateHrisEarningQueryParamFieldsValues() []CreateHrisEarningQueryParamFiel
 		CreateHrisEarningQueryParamFieldsNotes,
 		CreateHrisEarningQueryParamFieldsMetadata,
 		CreateHrisEarningQueryParamFieldsRaw,
+		CreateHrisEarningQueryParamFieldsMapped,
 	}
 }
 func (e *CreateHrisEarningQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *CreateHrisEarningQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateHrisEarningQueryParamFields(v)
 		return nil
 	default:

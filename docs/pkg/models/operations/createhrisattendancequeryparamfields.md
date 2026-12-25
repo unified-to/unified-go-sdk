@@ -39,3 +39,4 @@ value := operations.CreateHrisAttendanceQueryParamFieldsID
 | `CreateHrisAttendanceQueryParamFieldsApprovedAt`         | approved_at                                              |
 | `CreateHrisAttendanceQueryParamFieldsMetadata`           | metadata                                                 |
 | `CreateHrisAttendanceQueryParamFieldsRaw`                | raw                                                      |
+| `CreateHrisAttendanceQueryParamFieldsMapped`             | mapped                                                   |

@@ -31,6 +31,7 @@ const (
 	GetPerformanceReviewQueryParamFieldsCompletedAt        GetPerformanceReviewQueryParamFields = "completed_at"
 	GetPerformanceReviewQueryParamFieldsMetadata           GetPerformanceReviewQueryParamFields = "metadata"
 	GetPerformanceReviewQueryParamFieldsRaw                GetPerformanceReviewQueryParamFields = "raw"
+	GetPerformanceReviewQueryParamFieldsMapped             GetPerformanceReviewQueryParamFields = "mapped"
 )
 
 func (e GetPerformanceReviewQueryParamFields) ToPointer() *GetPerformanceReviewQueryParamFields {
@@ -59,6 +60,7 @@ func GetPerformanceReviewQueryParamFieldsValues() []GetPerformanceReviewQueryPar
 		GetPerformanceReviewQueryParamFieldsCompletedAt,
 		GetPerformanceReviewQueryParamFieldsMetadata,
 		GetPerformanceReviewQueryParamFieldsRaw,
+		GetPerformanceReviewQueryParamFieldsMapped,
 	}
 }
 func (e *GetPerformanceReviewQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -104,6 +106,8 @@ func (e *GetPerformanceReviewQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetPerformanceReviewQueryParamFields(v)
 		return nil
 	default:

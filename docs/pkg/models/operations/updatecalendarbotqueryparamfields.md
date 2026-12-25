@@ -32,3 +32,4 @@ value := operations.UpdateCalendarBotQueryParamFieldsID
 | `UpdateCalendarBotQueryParamFieldsParticipants`    | participants                                       |
 | `UpdateCalendarBotQueryParamFieldsRecordingID`     | recording_id                                       |
 | `UpdateCalendarBotQueryParamFieldsRaw`             | raw                                                |
+| `UpdateCalendarBotQueryParamFieldsMapped`          | mapped                                             |

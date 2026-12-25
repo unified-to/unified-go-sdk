@@ -35,3 +35,4 @@ value := operations.GetTicketingTicketQueryParamFieldsID
 | `GetTicketingTicketQueryParamFieldsMetadata`       | metadata                                           |
 | `GetTicketingTicketQueryParamFieldsOriginalStatus` | original_status                                    |
 | `GetTicketingTicketQueryParamFieldsRaw`            | raw                                                |
+| `GetTicketingTicketQueryParamFieldsMapped`         | mapped                                             |

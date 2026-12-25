@@ -36,3 +36,4 @@ value := operations.ListPropertyUnittypesQueryParamFieldsID
 | `ListPropertyUnittypesQueryParamFieldsAmenities`            | amenities                                                   |
 | `ListPropertyUnittypesQueryParamFieldsMetadata`             | metadata                                                    |
 | `ListPropertyUnittypesQueryParamFieldsRaw`                  | raw                                                         |
+| `ListPropertyUnittypesQueryParamFieldsMapped`               | mapped                                                      |

@@ -39,3 +39,4 @@ value := operations.CreateAdsAudiencememberQueryParamFieldsID
 | `CreateAdsAudiencememberQueryParamFieldsAdPersonalizationConsent` | ad_personalization_consent                                        |
 | `CreateAdsAudiencememberQueryParamFieldsMetadata`                 | metadata                                                          |
 | `CreateAdsAudiencememberQueryParamFieldsRaw`                      | raw                                                               |
+| `CreateAdsAudiencememberQueryParamFieldsMapped`                   | mapped                                                            |

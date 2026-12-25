@@ -22,6 +22,7 @@ const (
 	PatchCdpDestinationQueryParamFieldsIsEnabled PatchCdpDestinationQueryParamFields = "is_enabled"
 	PatchCdpDestinationQueryParamFieldsMetadata  PatchCdpDestinationQueryParamFields = "metadata"
 	PatchCdpDestinationQueryParamFieldsRaw       PatchCdpDestinationQueryParamFields = "raw"
+	PatchCdpDestinationQueryParamFieldsMapped    PatchCdpDestinationQueryParamFields = "mapped"
 )
 
 func (e PatchCdpDestinationQueryParamFields) ToPointer() *PatchCdpDestinationQueryParamFields {
@@ -41,6 +42,7 @@ func PatchCdpDestinationQueryParamFieldsValues() []PatchCdpDestinationQueryParam
 		PatchCdpDestinationQueryParamFieldsIsEnabled,
 		PatchCdpDestinationQueryParamFieldsMetadata,
 		PatchCdpDestinationQueryParamFieldsRaw,
+		PatchCdpDestinationQueryParamFieldsMapped,
 	}
 }
 func (e *PatchCdpDestinationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *PatchCdpDestinationQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchCdpDestinationQueryParamFields(v)
 		return nil
 	default:

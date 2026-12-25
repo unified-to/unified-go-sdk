@@ -45,15 +45,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("d3769b81-9996-419b-926f-6d9c2eb79957"),
+            ID: unifiedgosdk.Pointer("973fa2fb-c37d-4cbb-85a8-cd5b22f6a902"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-27T13:59:06.128Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-28T05:21:30.674Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-04T05:09:59.797Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-04T06:55:10.719Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T09:51:43.850Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T10:42:10.917Z"),
         },
         ConnectionID: "<id>",
     })
@@ -61,7 +61,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedtransaction != nil {
-        // handle response
+        switch res.AccountingBankfeedtransaction.Mapped.Type {
+            case shared.AccountingBankfeedtransactionMappedTypeMapOfAny:
+                // res.AccountingBankfeedtransaction.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedtransactionMappedTypeStr:
+                // res.AccountingBankfeedtransaction.Mapped.Str is populated
+            case shared.AccountingBankfeedtransactionMappedTypeNumber:
+                // res.AccountingBankfeedtransaction.Mapped.Number is populated
+            case shared.AccountingBankfeedtransactionMappedTypeBoolean:
+                // res.AccountingBankfeedtransaction.Mapped.Boolean is populated
+            case shared.AccountingBankfeedtransactionMappedTypeArrayOfAccountingBankfeedtransaction5:
+                // res.AccountingBankfeedtransaction.Mapped.ArrayOfAccountingBankfeedtransaction5 is populated
+        }
+
     }
 }
 ```
@@ -99,6 +111,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -116,7 +129,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedtransaction != nil {
-        // handle response
+        switch res.AccountingBankfeedtransaction.Mapped.Type {
+            case shared.AccountingBankfeedtransactionMappedTypeMapOfAny:
+                // res.AccountingBankfeedtransaction.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedtransactionMappedTypeStr:
+                // res.AccountingBankfeedtransaction.Mapped.Str is populated
+            case shared.AccountingBankfeedtransactionMappedTypeNumber:
+                // res.AccountingBankfeedtransaction.Mapped.Number is populated
+            case shared.AccountingBankfeedtransactionMappedTypeBoolean:
+                // res.AccountingBankfeedtransaction.Mapped.Boolean is populated
+            case shared.AccountingBankfeedtransactionMappedTypeArrayOfAccountingBankfeedtransaction5:
+                // res.AccountingBankfeedtransaction.Mapped.ArrayOfAccountingBankfeedtransaction5 is populated
+        }
+
     }
 }
 ```
@@ -227,15 +252,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("f63a7546-c350-4840-a9d0-48493e2a2819"),
+            ID: unifiedgosdk.Pointer("b152f8c2-4a30-4eac-8079-41de50d1d8f5"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-27T13:59:06.131Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-28T05:21:30.678Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-04T05:09:59.797Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-04T06:55:10.720Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T09:51:43.850Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T10:42:10.917Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -244,7 +269,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedtransaction != nil {
-        // handle response
+        switch res.AccountingBankfeedtransaction.Mapped.Type {
+            case shared.AccountingBankfeedtransactionMappedTypeMapOfAny:
+                // res.AccountingBankfeedtransaction.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedtransactionMappedTypeStr:
+                // res.AccountingBankfeedtransaction.Mapped.Str is populated
+            case shared.AccountingBankfeedtransactionMappedTypeNumber:
+                // res.AccountingBankfeedtransaction.Mapped.Number is populated
+            case shared.AccountingBankfeedtransactionMappedTypeBoolean:
+                // res.AccountingBankfeedtransaction.Mapped.Boolean is populated
+            case shared.AccountingBankfeedtransactionMappedTypeArrayOfAccountingBankfeedtransaction5:
+                // res.AccountingBankfeedtransaction.Mapped.ArrayOfAccountingBankfeedtransaction5 is populated
+        }
+
     }
 }
 ```
@@ -356,15 +393,15 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2022-03-24T23:41:08.374Z"),
             Currency: unifiedgosdk.Pointer("CAD"),
             Description: unifiedgosdk.Pointer("deposit processed at Renner - Quigley for SSP 824.35, using card ending ****1112. Account: ***7957."),
-            ID: unifiedgosdk.Pointer("f63a7546-c350-4840-a9d0-48493e2a2819"),
+            ID: unifiedgosdk.Pointer("b152f8c2-4a30-4eac-8079-41de50d1d8f5"),
             IsPending: unifiedgosdk.Pointer(true),
             MerchantName: unifiedgosdk.Pointer("McKenzie Inc"),
             Metadata: []shared.AccountingMetadata{},
-            PostedAt: types.MustNewTimeFromString("2025-05-27T13:59:06.131Z"),
+            PostedAt: types.MustNewTimeFromString("2025-05-28T05:21:30.678Z"),
             Reference: unifiedgosdk.Pointer("09339705"),
-            TransactionAt: types.MustNewTimeFromString("2022-08-04T05:09:59.797Z"),
+            TransactionAt: types.MustNewTimeFromString("2022-08-04T06:55:10.720Z"),
             Type: shared.AccountingBankfeedtransactionTypeCredit.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2022-05-27T09:51:43.850Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-05-27T10:42:10.917Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -373,7 +410,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingBankfeedtransaction != nil {
-        // handle response
+        switch res.AccountingBankfeedtransaction.Mapped.Type {
+            case shared.AccountingBankfeedtransactionMappedTypeMapOfAny:
+                // res.AccountingBankfeedtransaction.Mapped.MapOfAny is populated
+            case shared.AccountingBankfeedtransactionMappedTypeStr:
+                // res.AccountingBankfeedtransaction.Mapped.Str is populated
+            case shared.AccountingBankfeedtransactionMappedTypeNumber:
+                // res.AccountingBankfeedtransaction.Mapped.Number is populated
+            case shared.AccountingBankfeedtransactionMappedTypeBoolean:
+                // res.AccountingBankfeedtransaction.Mapped.Boolean is populated
+            case shared.AccountingBankfeedtransactionMappedTypeArrayOfAccountingBankfeedtransaction5:
+                // res.AccountingBankfeedtransaction.Mapped.ArrayOfAccountingBankfeedtransaction5 is populated
+        }
+
     }
 }
 ```

@@ -45,7 +45,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("41515a5a-5b1f-456b-b848-78ea947fd741"),
+            ID: unifiedgosdk.Pointer("2e8a4f21-eff0-4d18-ab4b-daca27431b91"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -54,7 +54,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-12T02:19:33.272Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-12T05:02:40.592Z"),
         },
         ConnectionID: "<id>",
     })
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentSubscription != nil {
-        // handle response
+        switch res.PaymentSubscription.Mapped.Type {
+            case shared.PaymentSubscriptionMappedTypeMapOfAny:
+                // res.PaymentSubscription.Mapped.MapOfAny is populated
+            case shared.PaymentSubscriptionMappedTypeStr:
+                // res.PaymentSubscription.Mapped.Str is populated
+            case shared.PaymentSubscriptionMappedTypeNumber:
+                // res.PaymentSubscription.Mapped.Number is populated
+            case shared.PaymentSubscriptionMappedTypeBoolean:
+                // res.PaymentSubscription.Mapped.Boolean is populated
+            case shared.PaymentSubscriptionMappedTypeArrayOfPaymentSubscription5:
+                // res.PaymentSubscription.Mapped.ArrayOfPaymentSubscription5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentSubscription != nil {
-        // handle response
+        switch res.PaymentSubscription.Mapped.Type {
+            case shared.PaymentSubscriptionMappedTypeMapOfAny:
+                // res.PaymentSubscription.Mapped.MapOfAny is populated
+            case shared.PaymentSubscriptionMappedTypeStr:
+                // res.PaymentSubscription.Mapped.Str is populated
+            case shared.PaymentSubscriptionMappedTypeNumber:
+                // res.PaymentSubscription.Mapped.Number is populated
+            case shared.PaymentSubscriptionMappedTypeBoolean:
+                // res.PaymentSubscription.Mapped.Boolean is populated
+            case shared.PaymentSubscriptionMappedTypeArrayOfPaymentSubscription5:
+                // res.PaymentSubscription.Mapped.ArrayOfPaymentSubscription5 is populated
+        }
+
     }
 }
 ```
@@ -228,7 +253,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("3717541a-0fa8-4b09-be26-fec44ac1fb2b"),
+            ID: unifiedgosdk.Pointer("8819c4a3-ad46-4345-ac95-bdd8924f1057"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -237,7 +262,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-12T02:19:33.273Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-12T05:02:40.593Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -246,7 +271,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentSubscription != nil {
-        // handle response
+        switch res.PaymentSubscription.Mapped.Type {
+            case shared.PaymentSubscriptionMappedTypeMapOfAny:
+                // res.PaymentSubscription.Mapped.MapOfAny is populated
+            case shared.PaymentSubscriptionMappedTypeStr:
+                // res.PaymentSubscription.Mapped.Str is populated
+            case shared.PaymentSubscriptionMappedTypeNumber:
+                // res.PaymentSubscription.Mapped.Number is populated
+            case shared.PaymentSubscriptionMappedTypeBoolean:
+                // res.PaymentSubscription.Mapped.Boolean is populated
+            case shared.PaymentSubscriptionMappedTypeArrayOfPaymentSubscription5:
+                // res.PaymentSubscription.Mapped.ArrayOfPaymentSubscription5 is populated
+        }
+
     }
 }
 ```
@@ -358,7 +395,7 @@ func main() {
             CurrentPeriodStartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             DayOfMonth: unifiedgosdk.Pointer[float64](8.0),
             Description: unifiedgosdk.Pointer("New Bike model with 94 GB RAM, 813 GB storage, and narrow features"),
-            ID: unifiedgosdk.Pointer("3717541a-0fa8-4b09-be26-fec44ac1fb2b"),
+            ID: unifiedgosdk.Pointer("8819c4a3-ad46-4345-ac95-bdd8924f1057"),
             Interval: unifiedgosdk.Pointer[float64](1.0),
             IntervalUnit: shared.IntervalUnitYear.ToPointer(),
             Lineitems: []shared.PaymentLineitem{},
@@ -367,7 +404,7 @@ func main() {
             StartAt: types.MustNewTimeFromString("2023-05-08T10:11:03.414Z"),
             Status: shared.PaymentSubscriptionStatusActive.ToPointer(),
             TotalAmount: unifiedgosdk.Pointer[float64](0.0),
-            UpdatedAt: types.MustNewTimeFromString("2023-10-12T02:19:33.273Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-10-12T05:02:40.593Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -376,7 +413,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PaymentSubscription != nil {
-        // handle response
+        switch res.PaymentSubscription.Mapped.Type {
+            case shared.PaymentSubscriptionMappedTypeMapOfAny:
+                // res.PaymentSubscription.Mapped.MapOfAny is populated
+            case shared.PaymentSubscriptionMappedTypeStr:
+                // res.PaymentSubscription.Mapped.Str is populated
+            case shared.PaymentSubscriptionMappedTypeNumber:
+                // res.PaymentSubscription.Mapped.Number is populated
+            case shared.PaymentSubscriptionMappedTypeBoolean:
+                // res.PaymentSubscription.Mapped.Boolean is populated
+            case shared.PaymentSubscriptionMappedTypeArrayOfPaymentSubscription5:
+                // res.PaymentSubscription.Mapped.ArrayOfPaymentSubscription5 is populated
+        }
+
     }
 }
 ```

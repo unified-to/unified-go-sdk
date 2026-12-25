@@ -40,3 +40,4 @@ value := operations.CreateDmsPartsaleQueryParamFieldsID
 | `CreateDmsPartsaleQueryParamFieldsLines`               | lines                                                  |
 | `CreateDmsPartsaleQueryParamFieldsMetadata`            | metadata                                               |
 | `CreateDmsPartsaleQueryParamFieldsRaw`                 | raw                                                    |
+| `CreateDmsPartsaleQueryParamFieldsMapped`              | mapped                                                 |

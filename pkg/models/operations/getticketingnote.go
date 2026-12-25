@@ -21,6 +21,7 @@ const (
 	GetTicketingNoteQueryParamFieldsUserID      GetTicketingNoteQueryParamFields = "user_id"
 	GetTicketingNoteQueryParamFieldsMetadata    GetTicketingNoteQueryParamFields = "metadata"
 	GetTicketingNoteQueryParamFieldsRaw         GetTicketingNoteQueryParamFields = "raw"
+	GetTicketingNoteQueryParamFieldsMapped      GetTicketingNoteQueryParamFields = "mapped"
 	GetTicketingNoteQueryParamFieldsIsPrivate   GetTicketingNoteQueryParamFields = "is_private"
 )
 
@@ -40,6 +41,7 @@ func GetTicketingNoteQueryParamFieldsValues() []GetTicketingNoteQueryParamFields
 		GetTicketingNoteQueryParamFieldsUserID,
 		GetTicketingNoteQueryParamFieldsMetadata,
 		GetTicketingNoteQueryParamFieldsRaw,
+		GetTicketingNoteQueryParamFieldsMapped,
 		GetTicketingNoteQueryParamFieldsIsPrivate,
 	}
 }
@@ -66,6 +68,8 @@ func (e *GetTicketingNoteQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "is_private":
 		*e = GetTicketingNoteQueryParamFields(v)

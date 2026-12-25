@@ -30,6 +30,7 @@ const (
 	PatchPropertyChargeQueryParamFieldsIsRecurring   PatchPropertyChargeQueryParamFields = "is_recurring"
 	PatchPropertyChargeQueryParamFieldsMetadata      PatchPropertyChargeQueryParamFields = "metadata"
 	PatchPropertyChargeQueryParamFieldsRaw           PatchPropertyChargeQueryParamFields = "raw"
+	PatchPropertyChargeQueryParamFieldsMapped        PatchPropertyChargeQueryParamFields = "mapped"
 )
 
 func (e PatchPropertyChargeQueryParamFields) ToPointer() *PatchPropertyChargeQueryParamFields {
@@ -57,6 +58,7 @@ func PatchPropertyChargeQueryParamFieldsValues() []PatchPropertyChargeQueryParam
 		PatchPropertyChargeQueryParamFieldsIsRecurring,
 		PatchPropertyChargeQueryParamFieldsMetadata,
 		PatchPropertyChargeQueryParamFieldsRaw,
+		PatchPropertyChargeQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPropertyChargeQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -100,6 +102,8 @@ func (e *PatchPropertyChargeQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPropertyChargeQueryParamFields(v)
 		return nil
 	default:

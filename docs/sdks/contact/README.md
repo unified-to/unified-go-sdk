@@ -75,7 +75,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("8d6ff969-84c1-42e9-aa2a-6b54c807f658"),
+            ID: unifiedgosdk.Pointer("c02a5b97-317e-463d-b23b-763fafc8a874"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -86,7 +86,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("e51c793d-e890-4070-89a4-92ffdf94ba1c"),
+                    ID: unifiedgosdk.Pointer("0424f537-0dd6-43a5-80ab-2e7a12d7b416"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -109,7 +109,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-17T19:27:13.336Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-18T05:51:40.547Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -118,7 +118,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingContact != nil {
-        // handle response
+        switch res.AccountingContact.Mapped.Type {
+            case shared.AccountingContactMappedTypeMapOfAny:
+                // res.AccountingContact.Mapped.MapOfAny is populated
+            case shared.AccountingContactMappedTypeStr:
+                // res.AccountingContact.Mapped.Str is populated
+            case shared.AccountingContactMappedTypeNumber:
+                // res.AccountingContact.Mapped.Number is populated
+            case shared.AccountingContactMappedTypeBoolean:
+                // res.AccountingContact.Mapped.Boolean is populated
+            case shared.AccountingContactMappedTypeArrayOfAccountingContact5:
+                // res.AccountingContact.Mapped.ArrayOfAccountingContact5 is populated
+        }
+
     }
 }
 ```
@@ -187,7 +199,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("cea48b1b-913c-485c-96ec-aef418cf6467"),
+            ID: unifiedgosdk.Pointer("e9ae0539-735b-456b-b6b8-b6651866e829"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -201,7 +213,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("a30436ab-753a-45d5-90a9-149e722a133f"),
+                    ID: unifiedgosdk.Pointer("be6c9e11-c50b-4b17-af0f-15bf76307907"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -221,7 +233,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T19:39:25.135Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T20:14:04.442Z"),
         },
         ConnectionID: "<id>",
     })
@@ -229,7 +241,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmContact != nil {
-        // handle response
+        switch res.CrmContact.Mapped.Type {
+            case shared.CrmContactMappedTypeMapOfAny:
+                // res.CrmContact.Mapped.MapOfAny is populated
+            case shared.CrmContactMappedTypeStr:
+                // res.CrmContact.Mapped.Str is populated
+            case shared.CrmContactMappedTypeNumber:
+                // res.CrmContact.Mapped.Number is populated
+            case shared.CrmContactMappedTypeBoolean:
+                // res.CrmContact.Mapped.Boolean is populated
+            case shared.CrmContactMappedTypeArrayOfCrmContact5:
+                // res.CrmContact.Mapped.ArrayOfCrmContact5 is populated
+        }
+
     }
 }
 ```
@@ -289,7 +313,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("d98a8844-2e63-45af-bc01-2753634ca806"),
+            ID: unifiedgosdk.Pointer("0aac87b2-69ce-4cd9-ae08-8357ee96ebde"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -308,7 +332,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-15T01:26:17.015Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-15T14:59:17.135Z"),
         },
         ConnectionID: "<id>",
     })
@@ -316,7 +340,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcContact != nil {
-        // handle response
+        switch res.UcContact.Mapped.Type {
+            case shared.UcContactMappedTypeMapOfAny:
+                // res.UcContact.Mapped.MapOfAny is populated
+            case shared.UcContactMappedTypeStr:
+                // res.UcContact.Mapped.Str is populated
+            case shared.UcContactMappedTypeNumber:
+                // res.UcContact.Mapped.Number is populated
+            case shared.UcContactMappedTypeBoolean:
+                // res.UcContact.Mapped.Boolean is populated
+            case shared.UcContactMappedTypeArrayOfUcContact5:
+                // res.UcContact.Mapped.ArrayOfUcContact5 is populated
+        }
+
     }
 }
 ```
@@ -354,6 +390,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -371,7 +408,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingContact != nil {
-        // handle response
+        switch res.AccountingContact.Mapped.Type {
+            case shared.AccountingContactMappedTypeMapOfAny:
+                // res.AccountingContact.Mapped.MapOfAny is populated
+            case shared.AccountingContactMappedTypeStr:
+                // res.AccountingContact.Mapped.Str is populated
+            case shared.AccountingContactMappedTypeNumber:
+                // res.AccountingContact.Mapped.Number is populated
+            case shared.AccountingContactMappedTypeBoolean:
+                // res.AccountingContact.Mapped.Boolean is populated
+            case shared.AccountingContactMappedTypeArrayOfAccountingContact5:
+                // res.AccountingContact.Mapped.ArrayOfAccountingContact5 is populated
+        }
+
     }
 }
 ```
@@ -409,6 +458,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -426,7 +476,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmContact != nil {
-        // handle response
+        switch res.CrmContact.Mapped.Type {
+            case shared.CrmContactMappedTypeMapOfAny:
+                // res.CrmContact.Mapped.MapOfAny is populated
+            case shared.CrmContactMappedTypeStr:
+                // res.CrmContact.Mapped.Str is populated
+            case shared.CrmContactMappedTypeNumber:
+                // res.CrmContact.Mapped.Number is populated
+            case shared.CrmContactMappedTypeBoolean:
+                // res.CrmContact.Mapped.Boolean is populated
+            case shared.CrmContactMappedTypeArrayOfCrmContact5:
+                // res.CrmContact.Mapped.ArrayOfCrmContact5 is populated
+        }
+
     }
 }
 ```
@@ -464,6 +526,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -481,7 +544,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcContact != nil {
-        // handle response
+        switch res.UcContact.Mapped.Type {
+            case shared.UcContactMappedTypeMapOfAny:
+                // res.UcContact.Mapped.MapOfAny is populated
+            case shared.UcContactMappedTypeStr:
+                // res.UcContact.Mapped.Str is populated
+            case shared.UcContactMappedTypeNumber:
+                // res.UcContact.Mapped.Number is populated
+            case shared.UcContactMappedTypeBoolean:
+                // res.UcContact.Mapped.Boolean is populated
+            case shared.UcContactMappedTypeArrayOfUcContact5:
+                // res.UcContact.Mapped.ArrayOfUcContact5 is populated
+        }
+
     }
 }
 ```
@@ -718,7 +793,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("f230e883-6659-4ad7-a4b4-08bb5e1904da"),
+            ID: unifiedgosdk.Pointer("1c9161fd-1526-4f12-b8d1-b42d2e7727af"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -729,7 +804,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("fc4e24e6-d409-4002-87fe-337ff1b4e73b"),
+                    ID: unifiedgosdk.Pointer("3a7725e6-8cb6-473f-9fe3-c5a310e29b3a"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -752,7 +827,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-17T19:27:13.341Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-18T05:51:40.555Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -762,7 +837,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingContact != nil {
-        // handle response
+        switch res.AccountingContact.Mapped.Type {
+            case shared.AccountingContactMappedTypeMapOfAny:
+                // res.AccountingContact.Mapped.MapOfAny is populated
+            case shared.AccountingContactMappedTypeStr:
+                // res.AccountingContact.Mapped.Str is populated
+            case shared.AccountingContactMappedTypeNumber:
+                // res.AccountingContact.Mapped.Number is populated
+            case shared.AccountingContactMappedTypeBoolean:
+                // res.AccountingContact.Mapped.Boolean is populated
+            case shared.AccountingContactMappedTypeArrayOfAccountingContact5:
+                // res.AccountingContact.Mapped.ArrayOfAccountingContact5 is populated
+        }
+
     }
 }
 ```
@@ -831,7 +918,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("0b382330-0161-4d1b-8e6a-e24c68e13ab5"),
+            ID: unifiedgosdk.Pointer("c3de7c70-4d6f-4843-86b1-5b0f8d735713"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -845,7 +932,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("6df754f0-7c23-4402-825e-40660e430553"),
+                    ID: unifiedgosdk.Pointer("5894769a-7431-4905-8f94-08114ac950c9"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -865,7 +952,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T19:39:25.135Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T20:14:04.443Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -874,7 +961,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmContact != nil {
-        // handle response
+        switch res.CrmContact.Mapped.Type {
+            case shared.CrmContactMappedTypeMapOfAny:
+                // res.CrmContact.Mapped.MapOfAny is populated
+            case shared.CrmContactMappedTypeStr:
+                // res.CrmContact.Mapped.Str is populated
+            case shared.CrmContactMappedTypeNumber:
+                // res.CrmContact.Mapped.Number is populated
+            case shared.CrmContactMappedTypeBoolean:
+                // res.CrmContact.Mapped.Boolean is populated
+            case shared.CrmContactMappedTypeArrayOfCrmContact5:
+                // res.CrmContact.Mapped.ArrayOfCrmContact5 is populated
+        }
+
     }
 }
 ```
@@ -934,7 +1033,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("8eab2804-63c6-4338-a903-4da6cc8711a4"),
+            ID: unifiedgosdk.Pointer("60274617-bd7f-4f06-938e-86bd4cf36271"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -953,7 +1052,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-15T01:26:17.018Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-15T14:59:17.138Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -962,7 +1061,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcContact != nil {
-        // handle response
+        switch res.UcContact.Mapped.Type {
+            case shared.UcContactMappedTypeMapOfAny:
+                // res.UcContact.Mapped.MapOfAny is populated
+            case shared.UcContactMappedTypeStr:
+                // res.UcContact.Mapped.Str is populated
+            case shared.UcContactMappedTypeNumber:
+                // res.UcContact.Mapped.Number is populated
+            case shared.UcContactMappedTypeBoolean:
+                // res.UcContact.Mapped.Boolean is populated
+            case shared.UcContactMappedTypeArrayOfUcContact5:
+                // res.UcContact.Mapped.ArrayOfUcContact5 is populated
+        }
+
     }
 }
 ```
@@ -1202,7 +1313,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Michele"),
-            ID: unifiedgosdk.Pointer("f230e883-6659-4ad7-a4b4-08bb5e1904da"),
+            ID: unifiedgosdk.Pointer("1c9161fd-1526-4f12-b8d1-b42d2e7727af"),
             Identification: unifiedgosdk.Pointer("508720595"),
             IsActive: unifiedgosdk.Pointer(true),
             IsCustomer: unifiedgosdk.Pointer(true),
@@ -1213,7 +1324,7 @@ func main() {
             PaymentMethods: []shared.AccountingContactPaymentMethod{
                 shared.AccountingContactPaymentMethod{
                     Default: unifiedgosdk.Pointer(true),
-                    ID: unifiedgosdk.Pointer("fc4e24e6-d409-4002-87fe-337ff1b4e73b"),
+                    ID: unifiedgosdk.Pointer("3a7725e6-8cb6-473f-9fe3-c5a310e29b3a"),
                     Name: unifiedgosdk.Pointer("Visa 5318"),
                     Type: shared.AccountingContactPaymentMethodTypeCard,
                 },
@@ -1236,7 +1347,7 @@ func main() {
                     Type: shared.AccountingTelephoneTypeFax.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2024-01-17T19:27:13.341Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-18T05:51:40.555Z"),
             Website: unifiedgosdk.Pointer("https://ricellc.com"),
         },
         ConnectionID: "<id>",
@@ -1246,7 +1357,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingContact != nil {
-        // handle response
+        switch res.AccountingContact.Mapped.Type {
+            case shared.AccountingContactMappedTypeMapOfAny:
+                // res.AccountingContact.Mapped.MapOfAny is populated
+            case shared.AccountingContactMappedTypeStr:
+                // res.AccountingContact.Mapped.Str is populated
+            case shared.AccountingContactMappedTypeNumber:
+                // res.AccountingContact.Mapped.Number is populated
+            case shared.AccountingContactMappedTypeBoolean:
+                // res.AccountingContact.Mapped.Boolean is populated
+            case shared.AccountingContactMappedTypeArrayOfAccountingContact5:
+                // res.AccountingContact.Mapped.ArrayOfAccountingContact5 is populated
+        }
+
     }
 }
 ```
@@ -1315,7 +1438,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Alexandro"),
-            ID: unifiedgosdk.Pointer("0b382330-0161-4d1b-8e6a-e24c68e13ab5"),
+            ID: unifiedgosdk.Pointer("c3de7c70-4d6f-4843-86b1-5b0f8d735713"),
             ImageURL: unifiedgosdk.Pointer("https://avatars.githubusercontent.com/u/26594214"),
             LastName: unifiedgosdk.Pointer("Kuphal"),
             LinkUrls: []string{
@@ -1329,7 +1452,7 @@ func main() {
                         },
                     )),
                     Format: shared.CrmMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("6df754f0-7c23-4402-825e-40660e430553"),
+                    ID: unifiedgosdk.Pointer("5894769a-7431-4905-8f94-08114ac950c9"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateCrmMetadataValueStr(
@@ -1349,7 +1472,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Direct Infrastructure Administrator"),
-            UpdatedAt: types.MustNewTimeFromString("2021-02-25T19:39:25.135Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-02-25T20:14:04.443Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1358,7 +1481,19 @@ func main() {
         log.Fatal(err)
     }
     if res.CrmContact != nil {
-        // handle response
+        switch res.CrmContact.Mapped.Type {
+            case shared.CrmContactMappedTypeMapOfAny:
+                // res.CrmContact.Mapped.MapOfAny is populated
+            case shared.CrmContactMappedTypeStr:
+                // res.CrmContact.Mapped.Str is populated
+            case shared.CrmContactMappedTypeNumber:
+                // res.CrmContact.Mapped.Number is populated
+            case shared.CrmContactMappedTypeBoolean:
+                // res.CrmContact.Mapped.Boolean is populated
+            case shared.CrmContactMappedTypeArrayOfCrmContact5:
+                // res.CrmContact.Mapped.ArrayOfCrmContact5 is populated
+        }
+
     }
 }
 ```
@@ -1418,7 +1553,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Norval"),
-            ID: unifiedgosdk.Pointer("8eab2804-63c6-4338-a903-4da6cc8711a4"),
+            ID: unifiedgosdk.Pointer("60274617-bd7f-4f06-938e-86bd4cf36271"),
             LastName: unifiedgosdk.Pointer("Brekke"),
             Metadata: []shared.UcMetadata{},
             Name: unifiedgosdk.Pointer("Norval Brekke"),
@@ -1437,7 +1572,7 @@ func main() {
                 },
             },
             Title: unifiedgosdk.Pointer("Internal Creative Director"),
-            UpdatedAt: types.MustNewTimeFromString("2024-01-15T01:26:17.018Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-01-15T14:59:17.138Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1446,7 +1581,19 @@ func main() {
         log.Fatal(err)
     }
     if res.UcContact != nil {
-        // handle response
+        switch res.UcContact.Mapped.Type {
+            case shared.UcContactMappedTypeMapOfAny:
+                // res.UcContact.Mapped.MapOfAny is populated
+            case shared.UcContactMappedTypeStr:
+                // res.UcContact.Mapped.Str is populated
+            case shared.UcContactMappedTypeNumber:
+                // res.UcContact.Mapped.Number is populated
+            case shared.UcContactMappedTypeBoolean:
+                // res.UcContact.Mapped.Boolean is populated
+            case shared.UcContactMappedTypeArrayOfUcContact5:
+                // res.UcContact.Mapped.ArrayOfUcContact5 is populated
+        }
+
     }
 }
 ```

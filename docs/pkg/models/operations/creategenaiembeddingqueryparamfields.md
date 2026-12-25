@@ -24,4 +24,5 @@ value := operations.CreateGenaiEmbeddingQueryParamFieldsModelID
 | `CreateGenaiEmbeddingQueryParamFieldsEmbeddings`     | embeddings                                           |
 | `CreateGenaiEmbeddingQueryParamFieldsTokensUsed`     | tokens_used                                          |
 | `CreateGenaiEmbeddingQueryParamFieldsRaw`            | raw                                                  |
+| `CreateGenaiEmbeddingQueryParamFieldsMapped`         | mapped                                               |
 | `CreateGenaiEmbeddingQueryParamFieldsID`             | id                                                   |

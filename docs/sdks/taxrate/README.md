@@ -50,7 +50,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("9ff5cb9a-c4a0-4cb1-ac0e-927c2266ff2d"),
+            ID: unifiedgosdk.Pointer("e9b277fd-43ce-4477-a021-ffc619b5b958"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -59,7 +59,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T05:46:03.554Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T06:08:10.688Z"),
         },
         ConnectionID: "<id>",
     })
@@ -67,7 +67,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTaxrate != nil {
-        // handle response
+        switch res.AccountingTaxrate.Mapped.Type {
+            case shared.AccountingTaxrateMappedTypeMapOfAny:
+                // res.AccountingTaxrate.Mapped.MapOfAny is populated
+            case shared.AccountingTaxrateMappedTypeStr:
+                // res.AccountingTaxrate.Mapped.Str is populated
+            case shared.AccountingTaxrateMappedTypeNumber:
+                // res.AccountingTaxrate.Mapped.Number is populated
+            case shared.AccountingTaxrateMappedTypeBoolean:
+                // res.AccountingTaxrate.Mapped.Boolean is populated
+            case shared.AccountingTaxrateMappedTypeArrayOfAccountingTaxrate5:
+                // res.AccountingTaxrate.Mapped.ArrayOfAccountingTaxrate5 is populated
+        }
+
     }
 }
 ```
@@ -105,6 +117,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -122,7 +135,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTaxrate != nil {
-        // handle response
+        switch res.AccountingTaxrate.Mapped.Type {
+            case shared.AccountingTaxrateMappedTypeMapOfAny:
+                // res.AccountingTaxrate.Mapped.MapOfAny is populated
+            case shared.AccountingTaxrateMappedTypeStr:
+                // res.AccountingTaxrate.Mapped.Str is populated
+            case shared.AccountingTaxrateMappedTypeNumber:
+                // res.AccountingTaxrate.Mapped.Number is populated
+            case shared.AccountingTaxrateMappedTypeBoolean:
+                // res.AccountingTaxrate.Mapped.Boolean is populated
+            case shared.AccountingTaxrateMappedTypeArrayOfAccountingTaxrate5:
+                // res.AccountingTaxrate.Mapped.ArrayOfAccountingTaxrate5 is populated
+        }
+
     }
 }
 ```
@@ -238,7 +263,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("b57b9840-ff1d-4600-be82-168ec2b49a2c"),
+            ID: unifiedgosdk.Pointer("8fb5a633-cd53-4071-8f24-1242202f376e"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -247,7 +272,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T05:46:03.554Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T06:08:10.688Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -256,7 +281,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTaxrate != nil {
-        // handle response
+        switch res.AccountingTaxrate.Mapped.Type {
+            case shared.AccountingTaxrateMappedTypeMapOfAny:
+                // res.AccountingTaxrate.Mapped.MapOfAny is populated
+            case shared.AccountingTaxrateMappedTypeStr:
+                // res.AccountingTaxrate.Mapped.Str is populated
+            case shared.AccountingTaxrateMappedTypeNumber:
+                // res.AccountingTaxrate.Mapped.Number is populated
+            case shared.AccountingTaxrateMappedTypeBoolean:
+                // res.AccountingTaxrate.Mapped.Boolean is populated
+            case shared.AccountingTaxrateMappedTypeArrayOfAccountingTaxrate5:
+                // res.AccountingTaxrate.Mapped.ArrayOfAccountingTaxrate5 is populated
+        }
+
     }
 }
 ```
@@ -373,7 +410,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-01-04T10:37:56.894Z"),
             Description: unifiedgosdk.Pointer("Exempt (0%)"),
             EffectiveRate: unifiedgosdk.Pointer[float64](0.0),
-            ID: unifiedgosdk.Pointer("b57b9840-ff1d-4600-be82-168ec2b49a2c"),
+            ID: unifiedgosdk.Pointer("8fb5a633-cd53-4071-8f24-1242202f376e"),
             IsActive: unifiedgosdk.Pointer(false),
             IsCompound: unifiedgosdk.Pointer(false),
             Metadata: []shared.AccountingMetadata{},
@@ -382,7 +419,7 @@ func main() {
             Region: unifiedgosdk.Pointer("FL"),
             TotalRate: unifiedgosdk.Pointer[float64](0.0),
             Type: shared.AccountingTaxrateTypeSales.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2020-02-14T05:46:03.554Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-02-14T06:08:10.688Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -391,7 +428,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AccountingTaxrate != nil {
-        // handle response
+        switch res.AccountingTaxrate.Mapped.Type {
+            case shared.AccountingTaxrateMappedTypeMapOfAny:
+                // res.AccountingTaxrate.Mapped.MapOfAny is populated
+            case shared.AccountingTaxrateMappedTypeStr:
+                // res.AccountingTaxrate.Mapped.Str is populated
+            case shared.AccountingTaxrateMappedTypeNumber:
+                // res.AccountingTaxrate.Mapped.Number is populated
+            case shared.AccountingTaxrateMappedTypeBoolean:
+                // res.AccountingTaxrate.Mapped.Boolean is populated
+            case shared.AccountingTaxrateMappedTypeArrayOfAccountingTaxrate5:
+                // res.AccountingTaxrate.Mapped.ArrayOfAccountingTaxrate5 is populated
+        }
+
     }
 }
 ```

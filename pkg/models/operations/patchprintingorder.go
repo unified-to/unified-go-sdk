@@ -30,6 +30,7 @@ const (
 	PatchPrintingOrderQueryParamFieldsShipments          PatchPrintingOrderQueryParamFields = "shipments"
 	PatchPrintingOrderQueryParamFieldsMetadata           PatchPrintingOrderQueryParamFields = "metadata"
 	PatchPrintingOrderQueryParamFieldsRaw                PatchPrintingOrderQueryParamFields = "raw"
+	PatchPrintingOrderQueryParamFieldsMapped             PatchPrintingOrderQueryParamFields = "mapped"
 )
 
 func (e PatchPrintingOrderQueryParamFields) ToPointer() *PatchPrintingOrderQueryParamFields {
@@ -57,6 +58,7 @@ func PatchPrintingOrderQueryParamFieldsValues() []PatchPrintingOrderQueryParamFi
 		PatchPrintingOrderQueryParamFieldsShipments,
 		PatchPrintingOrderQueryParamFieldsMetadata,
 		PatchPrintingOrderQueryParamFieldsRaw,
+		PatchPrintingOrderQueryParamFieldsMapped,
 	}
 }
 func (e *PatchPrintingOrderQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -100,6 +102,8 @@ func (e *PatchPrintingOrderQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchPrintingOrderQueryParamFields(v)
 		return nil
 	default:

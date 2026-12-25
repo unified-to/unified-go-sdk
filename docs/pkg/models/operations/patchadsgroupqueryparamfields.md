@@ -48,6 +48,7 @@ value := operations.PatchAdsGroupQueryParamFieldsID
 | `PatchAdsGroupQueryParamFieldsCreativeSelection`    | creative_selection                                  |
 | `PatchAdsGroupQueryParamFieldsMetadata`             | metadata                                            |
 | `PatchAdsGroupQueryParamFieldsRaw`                  | raw                                                 |
+| `PatchAdsGroupQueryParamFieldsMapped`               | mapped                                              |
 | `PatchAdsGroupQueryParamFieldsDeliveryType`         | delivery_type                                       |
 | `PatchAdsGroupQueryParamFieldsPriority`             | priority                                            |
 | `PatchAdsGroupQueryParamFieldsCostType`             | cost_type                                           |

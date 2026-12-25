@@ -23,6 +23,7 @@ const (
 	GetKmsCommentQueryParamFieldsParentID    GetKmsCommentQueryParamFields = "parent_id"
 	GetKmsCommentQueryParamFieldsMetadata    GetKmsCommentQueryParamFields = "metadata"
 	GetKmsCommentQueryParamFieldsRaw         GetKmsCommentQueryParamFields = "raw"
+	GetKmsCommentQueryParamFieldsMapped      GetKmsCommentQueryParamFields = "mapped"
 )
 
 func (e GetKmsCommentQueryParamFields) ToPointer() *GetKmsCommentQueryParamFields {
@@ -43,6 +44,7 @@ func GetKmsCommentQueryParamFieldsValues() []GetKmsCommentQueryParamFields {
 		GetKmsCommentQueryParamFieldsParentID,
 		GetKmsCommentQueryParamFieldsMetadata,
 		GetKmsCommentQueryParamFieldsRaw,
+		GetKmsCommentQueryParamFieldsMapped,
 	}
 }
 func (e *GetKmsCommentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *GetKmsCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetKmsCommentQueryParamFields(v)
 		return nil
 	default:

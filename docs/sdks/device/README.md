@@ -47,7 +47,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("a12e77ea-70e6-453c-b422-cb749ac33cb7"),
+            ID: unifiedgosdk.Pointer("82910b36-9efe-48cf-8d7f-97923ef0443c"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -55,7 +55,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-13T17:01:40.459Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-14T05:45:32.890Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -64,7 +64,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDevice != nil {
-        // handle response
+        switch res.HrisDevice.Mapped.Type {
+            case shared.HrisDeviceMappedTypeMapOfAny:
+                // res.HrisDevice.Mapped.MapOfAny is populated
+            case shared.HrisDeviceMappedTypeStr:
+                // res.HrisDevice.Mapped.Str is populated
+            case shared.HrisDeviceMappedTypeNumber:
+                // res.HrisDevice.Mapped.Number is populated
+            case shared.HrisDeviceMappedTypeBoolean:
+                // res.HrisDevice.Mapped.Boolean is populated
+            case shared.HrisDeviceMappedTypeArrayOfHrisDevice5:
+                // res.HrisDevice.Mapped.ArrayOfHrisDevice5 is populated
+        }
+
     }
 }
 ```
@@ -102,6 +114,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -119,7 +132,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDevice != nil {
-        // handle response
+        switch res.HrisDevice.Mapped.Type {
+            case shared.HrisDeviceMappedTypeMapOfAny:
+                // res.HrisDevice.Mapped.MapOfAny is populated
+            case shared.HrisDeviceMappedTypeStr:
+                // res.HrisDevice.Mapped.Str is populated
+            case shared.HrisDeviceMappedTypeNumber:
+                // res.HrisDevice.Mapped.Number is populated
+            case shared.HrisDeviceMappedTypeBoolean:
+                // res.HrisDevice.Mapped.Boolean is populated
+            case shared.HrisDeviceMappedTypeArrayOfHrisDevice5:
+                // res.HrisDevice.Mapped.ArrayOfHrisDevice5 is populated
+        }
+
     }
 }
 ```
@@ -232,7 +257,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("49459511-0a76-4e7e-87bb-c9f312d0cf36"),
+            ID: unifiedgosdk.Pointer("399aa006-3624-4722-b74c-208bedebb826"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -240,7 +265,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-13T17:01:40.461Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-14T05:45:32.893Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -250,7 +275,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDevice != nil {
-        // handle response
+        switch res.HrisDevice.Mapped.Type {
+            case shared.HrisDeviceMappedTypeMapOfAny:
+                // res.HrisDevice.Mapped.MapOfAny is populated
+            case shared.HrisDeviceMappedTypeStr:
+                // res.HrisDevice.Mapped.Str is populated
+            case shared.HrisDeviceMappedTypeNumber:
+                // res.HrisDevice.Mapped.Number is populated
+            case shared.HrisDeviceMappedTypeBoolean:
+                // res.HrisDevice.Mapped.Boolean is populated
+            case shared.HrisDeviceMappedTypeArrayOfHrisDevice5:
+                // res.HrisDevice.Mapped.ArrayOfHrisDevice5 is populated
+        }
+
     }
 }
 ```
@@ -364,7 +401,7 @@ func main() {
             HasHdEncrypted: unifiedgosdk.Pointer(true),
             HasPasswordManager: unifiedgosdk.Pointer(true),
             HasScreenlock: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("49459511-0a76-4e7e-87bb-c9f312d0cf36"),
+            ID: unifiedgosdk.Pointer("399aa006-3624-4722-b74c-208bedebb826"),
             IsMissing: unifiedgosdk.Pointer(false),
             Manufacturer: unifiedgosdk.Pointer("Erdman - Huels"),
             Metadata: []shared.HrisMetadata{},
@@ -372,7 +409,7 @@ func main() {
             Name: unifiedgosdk.Pointer("nedra-laptop"),
             Os: unifiedgosdk.Pointer("program"),
             OsVersion: unifiedgosdk.Pointer("4.14.16"),
-            UpdatedAt: types.MustNewTimeFromString("2023-07-13T17:01:40.461Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-07-14T05:45:32.893Z"),
             Version: unifiedgosdk.Pointer("2.15.16"),
         },
         ConnectionID: "<id>",
@@ -382,7 +419,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDevice != nil {
-        // handle response
+        switch res.HrisDevice.Mapped.Type {
+            case shared.HrisDeviceMappedTypeMapOfAny:
+                // res.HrisDevice.Mapped.MapOfAny is populated
+            case shared.HrisDeviceMappedTypeStr:
+                // res.HrisDevice.Mapped.Str is populated
+            case shared.HrisDeviceMappedTypeNumber:
+                // res.HrisDevice.Mapped.Number is populated
+            case shared.HrisDeviceMappedTypeBoolean:
+                // res.HrisDevice.Mapped.Boolean is populated
+            case shared.HrisDeviceMappedTypeArrayOfHrisDevice5:
+                // res.HrisDevice.Mapped.ArrayOfHrisDevice5 is populated
+        }
+
     }
 }
 ```

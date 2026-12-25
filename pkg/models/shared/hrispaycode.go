@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -134,6 +136,274 @@ func (e *DetailType) IsExact() bool {
 	return false
 }
 
+type HrisPaycode1 struct {
+}
+
+func (h HrisPaycode1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisPaycode1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hrispaycode1
+// #endregion class-body-hrispaycode1
+
+type HrisPaycode5Type string
+
+const (
+	HrisPaycode5TypeHrisPaycode1 HrisPaycode5Type = "HrisPaycode_1"
+	HrisPaycode5TypeStr          HrisPaycode5Type = "str"
+	HrisPaycode5TypeNumber       HrisPaycode5Type = "number"
+	HrisPaycode5TypeBoolean      HrisPaycode5Type = "boolean"
+)
+
+type HrisPaycode5 struct {
+	HrisPaycode1 *HrisPaycode1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type HrisPaycode5Type
+}
+
+func CreateHrisPaycode5HrisPaycode1(hrisPaycode1 HrisPaycode1) HrisPaycode5 {
+	typ := HrisPaycode5TypeHrisPaycode1
+
+	return HrisPaycode5{
+		HrisPaycode1: &hrisPaycode1,
+		Type:         typ,
+	}
+}
+
+func CreateHrisPaycode5Str(str string) HrisPaycode5 {
+	typ := HrisPaycode5TypeStr
+
+	return HrisPaycode5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisPaycode5Number(number float64) HrisPaycode5 {
+	typ := HrisPaycode5TypeNumber
+
+	return HrisPaycode5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisPaycode5Boolean(boolean bool) HrisPaycode5 {
+	typ := HrisPaycode5TypeBoolean
+
+	return HrisPaycode5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisPaycode5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisPaycode5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisPaycode1 HrisPaycode1 = HrisPaycode1{}
+	if err := utils.UnmarshalJSON(data, &hrisPaycode1, "", true, nil); err == nil {
+		u.HrisPaycode1 = &hrisPaycode1
+		u.Type = HrisPaycode5TypeHrisPaycode1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisPaycode5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisPaycode5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisPaycode5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisPaycode5", string(data))
+}
+
+func (u HrisPaycode5) MarshalJSON() ([]byte, error) {
+	if u.HrisPaycode1 != nil {
+		return utils.MarshalJSON(u.HrisPaycode1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisPaycode5: all fields are null")
+}
+
+type HrisPaycodeMappedType string
+
+const (
+	HrisPaycodeMappedTypeMapOfAny            HrisPaycodeMappedType = "mapOfAny"
+	HrisPaycodeMappedTypeStr                 HrisPaycodeMappedType = "str"
+	HrisPaycodeMappedTypeNumber              HrisPaycodeMappedType = "number"
+	HrisPaycodeMappedTypeBoolean             HrisPaycodeMappedType = "boolean"
+	HrisPaycodeMappedTypeArrayOfHrisPaycode5 HrisPaycodeMappedType = "arrayOfHrisPaycode5"
+)
+
+// HrisPaycodeMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisPaycodeMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfHrisPaycode5 []HrisPaycode5 `queryParam:"inline" union:"member"`
+
+	Type HrisPaycodeMappedType
+}
+
+func CreateHrisPaycodeMappedMapOfAny(mapOfAny map[string]any) HrisPaycodeMapped {
+	typ := HrisPaycodeMappedTypeMapOfAny
+
+	return HrisPaycodeMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisPaycodeMappedStr(str string) HrisPaycodeMapped {
+	typ := HrisPaycodeMappedTypeStr
+
+	return HrisPaycodeMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisPaycodeMappedNumber(number float64) HrisPaycodeMapped {
+	typ := HrisPaycodeMappedTypeNumber
+
+	return HrisPaycodeMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisPaycodeMappedBoolean(boolean bool) HrisPaycodeMapped {
+	typ := HrisPaycodeMappedTypeBoolean
+
+	return HrisPaycodeMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisPaycodeMappedArrayOfHrisPaycode5(arrayOfHrisPaycode5 []HrisPaycode5) HrisPaycodeMapped {
+	typ := HrisPaycodeMappedTypeArrayOfHrisPaycode5
+
+	return HrisPaycodeMapped{
+		ArrayOfHrisPaycode5: arrayOfHrisPaycode5,
+		Type:                typ,
+	}
+}
+
+func (u *HrisPaycodeMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisPaycodeMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisPaycodeMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisPaycodeMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisPaycodeMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisPaycodeMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisPaycode5 []HrisPaycode5 = []HrisPaycode5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisPaycode5, "", true, nil); err == nil {
+		u.ArrayOfHrisPaycode5 = arrayOfHrisPaycode5
+		u.Type = HrisPaycodeMappedTypeArrayOfHrisPaycode5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisPaycodeMapped", string(data))
+}
+
+func (u HrisPaycodeMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisPaycode5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisPaycode5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisPaycodeMapped: all fields are null")
+}
+
 type HrisPaycodeType string
 
 const (
@@ -185,11 +455,13 @@ type HrisPaycode struct {
 	IsEmployer *bool       `json:"is_employer,omitempty"`
 	IsPreTax   *bool       `json:"is_pre_tax,omitempty"`
 	// true when earnings under this code count as retirement-plan compensation
-	IsRetirementEligible *bool            `json:"is_retirement_eligible,omitempty"`
-	Metadata             []HrisMetadata   `json:"metadata,omitempty"`
-	Name                 *string          `json:"name,omitempty"`
-	Raw                  map[string]any   `json:"raw,omitempty"`
-	Type                 *HrisPaycodeType `json:"type,omitempty"`
+	IsRetirementEligible *bool `json:"is_retirement_eligible,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisPaycodeMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata     `json:"metadata,omitempty"`
+	Name     *string            `json:"name,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
+	Type     *HrisPaycodeType   `json:"type,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -273,6 +545,13 @@ func (h *HrisPaycode) GetIsRetirementEligible() *bool {
 		return nil
 	}
 	return h.IsRetirementEligible
+}
+
+func (h *HrisPaycode) GetMapped() *HrisPaycodeMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisPaycode) GetMetadata() []HrisMetadata {

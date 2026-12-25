@@ -22,6 +22,7 @@ const (
 	CreateLmsCollectionQueryParamFieldsParentID    CreateLmsCollectionQueryParamFields = "parent_id"
 	CreateLmsCollectionQueryParamFieldsMetadata    CreateLmsCollectionQueryParamFields = "metadata"
 	CreateLmsCollectionQueryParamFieldsRaw         CreateLmsCollectionQueryParamFields = "raw"
+	CreateLmsCollectionQueryParamFieldsMapped      CreateLmsCollectionQueryParamFields = "mapped"
 )
 
 func (e CreateLmsCollectionQueryParamFields) ToPointer() *CreateLmsCollectionQueryParamFields {
@@ -41,6 +42,7 @@ func CreateLmsCollectionQueryParamFieldsValues() []CreateLmsCollectionQueryParam
 		CreateLmsCollectionQueryParamFieldsParentID,
 		CreateLmsCollectionQueryParamFieldsMetadata,
 		CreateLmsCollectionQueryParamFieldsRaw,
+		CreateLmsCollectionQueryParamFieldsMapped,
 	}
 }
 func (e *CreateLmsCollectionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -68,6 +70,8 @@ func (e *CreateLmsCollectionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateLmsCollectionQueryParamFields(v)
 		return nil
 	default:

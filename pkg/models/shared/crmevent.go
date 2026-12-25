@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CrmEvent1 struct {
+}
+
+func (c CrmEvent1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CrmEvent1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-crmevent1
+// #endregion class-body-crmevent1
+
+type CrmEvent5Type string
+
+const (
+	CrmEvent5TypeCrmEvent1 CrmEvent5Type = "CrmEvent_1"
+	CrmEvent5TypeStr       CrmEvent5Type = "str"
+	CrmEvent5TypeNumber    CrmEvent5Type = "number"
+	CrmEvent5TypeBoolean   CrmEvent5Type = "boolean"
+)
+
+type CrmEvent5 struct {
+	CrmEvent1 *CrmEvent1 `queryParam:"inline" union:"member"`
+	Str       *string    `queryParam:"inline" union:"member"`
+	Number    *float64   `queryParam:"inline" union:"member"`
+	Boolean   *bool      `queryParam:"inline" union:"member"`
+
+	Type CrmEvent5Type
+}
+
+func CreateCrmEvent5CrmEvent1(crmEvent1 CrmEvent1) CrmEvent5 {
+	typ := CrmEvent5TypeCrmEvent1
+
+	return CrmEvent5{
+		CrmEvent1: &crmEvent1,
+		Type:      typ,
+	}
+}
+
+func CreateCrmEvent5Str(str string) CrmEvent5 {
+	typ := CrmEvent5TypeStr
+
+	return CrmEvent5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmEvent5Number(number float64) CrmEvent5 {
+	typ := CrmEvent5TypeNumber
+
+	return CrmEvent5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmEvent5Boolean(boolean bool) CrmEvent5 {
+	typ := CrmEvent5TypeBoolean
+
+	return CrmEvent5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CrmEvent5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmEvent5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var crmEvent1 CrmEvent1 = CrmEvent1{}
+	if err := utils.UnmarshalJSON(data, &crmEvent1, "", true, nil); err == nil {
+		u.CrmEvent1 = &crmEvent1
+		u.Type = CrmEvent5TypeCrmEvent1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmEvent5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmEvent5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmEvent5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmEvent5", string(data))
+}
+
+func (u CrmEvent5) MarshalJSON() ([]byte, error) {
+	if u.CrmEvent1 != nil {
+		return utils.MarshalJSON(u.CrmEvent1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmEvent5: all fields are null")
+}
+
+type CrmEventMappedType string
+
+const (
+	CrmEventMappedTypeMapOfAny         CrmEventMappedType = "mapOfAny"
+	CrmEventMappedTypeStr              CrmEventMappedType = "str"
+	CrmEventMappedTypeNumber           CrmEventMappedType = "number"
+	CrmEventMappedTypeBoolean          CrmEventMappedType = "boolean"
+	CrmEventMappedTypeArrayOfCrmEvent5 CrmEventMappedType = "arrayOfCrmEvent5"
+)
+
+// CrmEventMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CrmEventMapped struct {
+	MapOfAny         map[string]any `queryParam:"inline" union:"member"`
+	Str              *string        `queryParam:"inline" union:"member"`
+	Number           *float64       `queryParam:"inline" union:"member"`
+	Boolean          *bool          `queryParam:"inline" union:"member"`
+	ArrayOfCrmEvent5 []CrmEvent5    `queryParam:"inline" union:"member"`
+
+	Type CrmEventMappedType
+}
+
+func CreateCrmEventMappedMapOfAny(mapOfAny map[string]any) CrmEventMapped {
+	typ := CrmEventMappedTypeMapOfAny
+
+	return CrmEventMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCrmEventMappedStr(str string) CrmEventMapped {
+	typ := CrmEventMappedTypeStr
+
+	return CrmEventMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCrmEventMappedNumber(number float64) CrmEventMapped {
+	typ := CrmEventMappedTypeNumber
+
+	return CrmEventMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCrmEventMappedBoolean(boolean bool) CrmEventMapped {
+	typ := CrmEventMappedTypeBoolean
+
+	return CrmEventMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCrmEventMappedArrayOfCrmEvent5(arrayOfCrmEvent5 []CrmEvent5) CrmEventMapped {
+	typ := CrmEventMappedTypeArrayOfCrmEvent5
+
+	return CrmEventMapped{
+		ArrayOfCrmEvent5: arrayOfCrmEvent5,
+		Type:             typ,
+	}
+}
+
+func (u *CrmEventMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CrmEventMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CrmEventMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CrmEventMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CrmEventMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CrmEventMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCrmEvent5 []CrmEvent5 = []CrmEvent5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCrmEvent5, "", true, nil); err == nil {
+		u.ArrayOfCrmEvent5 = arrayOfCrmEvent5
+		u.Type = CrmEventMappedTypeArrayOfCrmEvent5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CrmEventMapped", string(data))
+}
+
+func (u CrmEventMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCrmEvent5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCrmEvent5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CrmEventMapped: all fields are null")
+}
 
 // CrmEventType - The type of event
 type CrmEventType string
@@ -66,8 +336,10 @@ type CrmEvent struct {
 	Email *PropertyCrmEventEmail `json:"email,omitempty"`
 	Form  *PropertyCrmEventForm  `json:"form,omitempty"`
 	// Unique identifier for this event object
-	ID             *string                         `json:"id,omitempty"`
-	LeadIds        []string                        `json:"lead_ids,omitempty"`
+	ID      *string  `json:"id,omitempty"`
+	LeadIds []string `json:"lead_ids,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *CrmEventMapped                 `json:"mapped,omitempty"`
 	MarketingEmail *PropertyCrmEventMarketingEmail `json:"marketing_email,omitempty"`
 	// The meeting object, when type = meeting
 	Meeting  *PropertyCrmEventMeeting `json:"meeting,omitempty"`
@@ -159,6 +431,13 @@ func (c *CrmEvent) GetLeadIds() []string {
 		return nil
 	}
 	return c.LeadIds
+}
+
+func (c *CrmEvent) GetMapped() *CrmEventMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CrmEvent) GetMarketingEmail() *PropertyCrmEventMarketingEmail {

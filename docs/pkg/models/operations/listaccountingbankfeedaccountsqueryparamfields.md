@@ -32,3 +32,4 @@ value := operations.ListAccountingBankfeedaccountsQueryParamFieldsID
 | `ListAccountingBankfeedaccountsQueryParamFieldsStatus`             | status                                                             |
 | `ListAccountingBankfeedaccountsQueryParamFieldsMetadata`           | metadata                                                           |
 | `ListAccountingBankfeedaccountsQueryParamFieldsRaw`                | raw                                                                |
+| `ListAccountingBankfeedaccountsQueryParamFieldsMapped`             | mapped                                                             |

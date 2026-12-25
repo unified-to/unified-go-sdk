@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AffiliatePartner1 struct {
+}
+
+func (a AffiliatePartner1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AffiliatePartner1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-affiliatepartner1
+// #endregion class-body-affiliatepartner1
+
+type AffiliatePartner5Type string
+
+const (
+	AffiliatePartner5TypeAffiliatePartner1 AffiliatePartner5Type = "AffiliatePartner_1"
+	AffiliatePartner5TypeStr               AffiliatePartner5Type = "str"
+	AffiliatePartner5TypeNumber            AffiliatePartner5Type = "number"
+	AffiliatePartner5TypeBoolean           AffiliatePartner5Type = "boolean"
+)
+
+type AffiliatePartner5 struct {
+	AffiliatePartner1 *AffiliatePartner1 `queryParam:"inline" union:"member"`
+	Str               *string            `queryParam:"inline" union:"member"`
+	Number            *float64           `queryParam:"inline" union:"member"`
+	Boolean           *bool              `queryParam:"inline" union:"member"`
+
+	Type AffiliatePartner5Type
+}
+
+func CreateAffiliatePartner5AffiliatePartner1(affiliatePartner1 AffiliatePartner1) AffiliatePartner5 {
+	typ := AffiliatePartner5TypeAffiliatePartner1
+
+	return AffiliatePartner5{
+		AffiliatePartner1: &affiliatePartner1,
+		Type:              typ,
+	}
+}
+
+func CreateAffiliatePartner5Str(str string) AffiliatePartner5 {
+	typ := AffiliatePartner5TypeStr
+
+	return AffiliatePartner5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAffiliatePartner5Number(number float64) AffiliatePartner5 {
+	typ := AffiliatePartner5TypeNumber
+
+	return AffiliatePartner5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAffiliatePartner5Boolean(boolean bool) AffiliatePartner5 {
+	typ := AffiliatePartner5TypeBoolean
+
+	return AffiliatePartner5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AffiliatePartner5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AffiliatePartner5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var affiliatePartner1 AffiliatePartner1 = AffiliatePartner1{}
+	if err := utils.UnmarshalJSON(data, &affiliatePartner1, "", true, nil); err == nil {
+		u.AffiliatePartner1 = &affiliatePartner1
+		u.Type = AffiliatePartner5TypeAffiliatePartner1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AffiliatePartner5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AffiliatePartner5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AffiliatePartner5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AffiliatePartner5", string(data))
+}
+
+func (u AffiliatePartner5) MarshalJSON() ([]byte, error) {
+	if u.AffiliatePartner1 != nil {
+		return utils.MarshalJSON(u.AffiliatePartner1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AffiliatePartner5: all fields are null")
+}
+
+type AffiliatePartnerMappedType string
+
+const (
+	AffiliatePartnerMappedTypeMapOfAny                 AffiliatePartnerMappedType = "mapOfAny"
+	AffiliatePartnerMappedTypeStr                      AffiliatePartnerMappedType = "str"
+	AffiliatePartnerMappedTypeNumber                   AffiliatePartnerMappedType = "number"
+	AffiliatePartnerMappedTypeBoolean                  AffiliatePartnerMappedType = "boolean"
+	AffiliatePartnerMappedTypeArrayOfAffiliatePartner5 AffiliatePartnerMappedType = "arrayOfAffiliatePartner5"
+)
+
+// AffiliatePartnerMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AffiliatePartnerMapped struct {
+	MapOfAny                 map[string]any      `queryParam:"inline" union:"member"`
+	Str                      *string             `queryParam:"inline" union:"member"`
+	Number                   *float64            `queryParam:"inline" union:"member"`
+	Boolean                  *bool               `queryParam:"inline" union:"member"`
+	ArrayOfAffiliatePartner5 []AffiliatePartner5 `queryParam:"inline" union:"member"`
+
+	Type AffiliatePartnerMappedType
+}
+
+func CreateAffiliatePartnerMappedMapOfAny(mapOfAny map[string]any) AffiliatePartnerMapped {
+	typ := AffiliatePartnerMappedTypeMapOfAny
+
+	return AffiliatePartnerMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAffiliatePartnerMappedStr(str string) AffiliatePartnerMapped {
+	typ := AffiliatePartnerMappedTypeStr
+
+	return AffiliatePartnerMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAffiliatePartnerMappedNumber(number float64) AffiliatePartnerMapped {
+	typ := AffiliatePartnerMappedTypeNumber
+
+	return AffiliatePartnerMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAffiliatePartnerMappedBoolean(boolean bool) AffiliatePartnerMapped {
+	typ := AffiliatePartnerMappedTypeBoolean
+
+	return AffiliatePartnerMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAffiliatePartnerMappedArrayOfAffiliatePartner5(arrayOfAffiliatePartner5 []AffiliatePartner5) AffiliatePartnerMapped {
+	typ := AffiliatePartnerMappedTypeArrayOfAffiliatePartner5
+
+	return AffiliatePartnerMapped{
+		ArrayOfAffiliatePartner5: arrayOfAffiliatePartner5,
+		Type:                     typ,
+	}
+}
+
+func (u *AffiliatePartnerMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AffiliatePartnerMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AffiliatePartnerMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AffiliatePartnerMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AffiliatePartnerMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AffiliatePartnerMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAffiliatePartner5 []AffiliatePartner5 = []AffiliatePartner5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAffiliatePartner5, "", true, nil); err == nil {
+		u.ArrayOfAffiliatePartner5 = arrayOfAffiliatePartner5
+		u.Type = AffiliatePartnerMappedTypeArrayOfAffiliatePartner5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AffiliatePartnerMapped", string(data))
+}
+
+func (u AffiliatePartnerMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAffiliatePartner5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAffiliatePartner5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AffiliatePartnerMapped: all fields are null")
+}
 
 // AffiliatePartner - An affiliate, creator or influencer who promotes products for commission
 type AffiliatePartner struct {
@@ -15,9 +285,11 @@ type AffiliatePartner struct {
 	// Bio
 	Description *string `json:"description,omitempty"`
 	// Whether the partner has collaborated with this account before
-	HasCollaborated *bool               `json:"has_collaborated,omitempty"`
-	ID              *string             `json:"id,omitempty"`
-	Metadata        []AffiliateMetadata `json:"metadata,omitempty"`
+	HasCollaborated *bool   `json:"has_collaborated,omitempty"`
+	ID              *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AffiliatePartnerMapped `json:"mapped,omitempty"`
+	Metadata []AffiliateMetadata     `json:"metadata,omitempty"`
 	// Performance metrics, e.g. followers, revenue (GMV), units sold
 	Metrics []AffiliateMetric `json:"metrics,omitempty"`
 	// Display name of the partner
@@ -76,6 +348,13 @@ func (a *AffiliatePartner) GetID() *string {
 		return nil
 	}
 	return a.ID
+}
+
+func (a *AffiliatePartner) GetMapped() *AffiliatePartnerMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AffiliatePartner) GetMetadata() []AffiliateMetadata {

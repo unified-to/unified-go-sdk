@@ -34,3 +34,4 @@ value := operations.CreatePlmChangeQueryParamFieldsID
 | `CreatePlmChangeQueryParamFieldsURL`           | url                                            |
 | `CreatePlmChangeQueryParamFieldsMetadata`      | metadata                                       |
 | `CreatePlmChangeQueryParamFieldsRaw`           | raw                                            |
+| `CreatePlmChangeQueryParamFieldsMapped`        | mapped                                         |

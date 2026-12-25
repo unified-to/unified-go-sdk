@@ -50,3 +50,4 @@ value := operations.ListAccountingCreditmemoesQueryParamFieldsID
 | `ListAccountingCreditmemoesQueryParamFieldsServiceStartAt`          | service_start_at                                                    |
 | `ListAccountingCreditmemoesQueryParamFieldsServiceEndAt`            | service_end_at                                                      |
 | `ListAccountingCreditmemoesQueryParamFieldsRaw`                     | raw                                                                 |
+| `ListAccountingCreditmemoesQueryParamFieldsMapped`                  | mapped                                                              |

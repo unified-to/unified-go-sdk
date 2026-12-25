@@ -41,3 +41,4 @@ value := operations.CreateHrisTaxwithholdingQueryParamFieldsID
 | `CreateHrisTaxwithholdingQueryParamFieldsEffectiveAt`             | effective_at                                                      |
 | `CreateHrisTaxwithholdingQueryParamFieldsMetadata`                | metadata                                                          |
 | `CreateHrisTaxwithholdingQueryParamFieldsRaw`                     | raw                                                               |
+| `CreateHrisTaxwithholdingQueryParamFieldsMapped`                  | mapped                                                            |

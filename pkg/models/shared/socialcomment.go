@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type SocialComment1 struct {
+}
+
+func (s SocialComment1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SocialComment1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-socialcomment1
+// #endregion class-body-socialcomment1
+
+type SocialComment5Type string
+
+const (
+	SocialComment5TypeSocialComment1 SocialComment5Type = "SocialComment_1"
+	SocialComment5TypeStr            SocialComment5Type = "str"
+	SocialComment5TypeNumber         SocialComment5Type = "number"
+	SocialComment5TypeBoolean        SocialComment5Type = "boolean"
+)
+
+type SocialComment5 struct {
+	SocialComment1 *SocialComment1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type SocialComment5Type
+}
+
+func CreateSocialComment5SocialComment1(socialComment1 SocialComment1) SocialComment5 {
+	typ := SocialComment5TypeSocialComment1
+
+	return SocialComment5{
+		SocialComment1: &socialComment1,
+		Type:           typ,
+	}
+}
+
+func CreateSocialComment5Str(str string) SocialComment5 {
+	typ := SocialComment5TypeStr
+
+	return SocialComment5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialComment5Number(number float64) SocialComment5 {
+	typ := SocialComment5TypeNumber
+
+	return SocialComment5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialComment5Boolean(boolean bool) SocialComment5 {
+	typ := SocialComment5TypeBoolean
+
+	return SocialComment5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *SocialComment5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialComment5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var socialComment1 SocialComment1 = SocialComment1{}
+	if err := utils.UnmarshalJSON(data, &socialComment1, "", true, nil); err == nil {
+		u.SocialComment1 = &socialComment1
+		u.Type = SocialComment5TypeSocialComment1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialComment5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialComment5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialComment5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialComment5", string(data))
+}
+
+func (u SocialComment5) MarshalJSON() ([]byte, error) {
+	if u.SocialComment1 != nil {
+		return utils.MarshalJSON(u.SocialComment1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialComment5: all fields are null")
+}
+
+type SocialCommentMappedType string
+
+const (
+	SocialCommentMappedTypeMapOfAny              SocialCommentMappedType = "mapOfAny"
+	SocialCommentMappedTypeStr                   SocialCommentMappedType = "str"
+	SocialCommentMappedTypeNumber                SocialCommentMappedType = "number"
+	SocialCommentMappedTypeBoolean               SocialCommentMappedType = "boolean"
+	SocialCommentMappedTypeArrayOfSocialComment5 SocialCommentMappedType = "arrayOfSocialComment5"
+)
+
+// SocialCommentMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type SocialCommentMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfSocialComment5 []SocialComment5 `queryParam:"inline" union:"member"`
+
+	Type SocialCommentMappedType
+}
+
+func CreateSocialCommentMappedMapOfAny(mapOfAny map[string]any) SocialCommentMapped {
+	typ := SocialCommentMappedTypeMapOfAny
+
+	return SocialCommentMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateSocialCommentMappedStr(str string) SocialCommentMapped {
+	typ := SocialCommentMappedTypeStr
+
+	return SocialCommentMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateSocialCommentMappedNumber(number float64) SocialCommentMapped {
+	typ := SocialCommentMappedTypeNumber
+
+	return SocialCommentMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateSocialCommentMappedBoolean(boolean bool) SocialCommentMapped {
+	typ := SocialCommentMappedTypeBoolean
+
+	return SocialCommentMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateSocialCommentMappedArrayOfSocialComment5(arrayOfSocialComment5 []SocialComment5) SocialCommentMapped {
+	typ := SocialCommentMappedTypeArrayOfSocialComment5
+
+	return SocialCommentMapped{
+		ArrayOfSocialComment5: arrayOfSocialComment5,
+		Type:                  typ,
+	}
+}
+
+func (u *SocialCommentMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = SocialCommentMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = SocialCommentMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = SocialCommentMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = SocialCommentMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = SocialCommentMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfSocialComment5 []SocialComment5 = []SocialComment5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfSocialComment5, "", true, nil); err == nil {
+		u.ArrayOfSocialComment5 = arrayOfSocialComment5
+		u.Type = SocialCommentMappedTypeArrayOfSocialComment5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SocialCommentMapped", string(data))
+}
+
+func (u SocialCommentMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfSocialComment5 != nil {
+		return utils.MarshalJSON(u.ArrayOfSocialComment5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type SocialCommentMapped: all fields are null")
+}
 
 type SocialComment struct {
 	// Avatar URL of the commenter
@@ -27,8 +297,10 @@ type SocialComment struct {
 	// True if the connected social profile wrote the comment
 	IsFromProfile *bool `json:"is_from_profile,omitempty"`
 	// True if the comment is hidden or held for moderation
-	IsHidden *bool                         `json:"is_hidden,omitempty"`
-	Metrics  *PropertySocialCommentMetrics `json:"metrics,omitempty"`
+	IsHidden *bool `json:"is_hidden,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped  *SocialCommentMapped          `json:"mapped,omitempty"`
+	Metrics *PropertySocialCommentMetrics `json:"metrics,omitempty"`
 	// Set when this comment is a reply; the id of the comment being replied to
 	ParentID *string `json:"parent_id,omitempty"`
 	// The post (or video) the comment belongs to
@@ -120,6 +392,13 @@ func (s *SocialComment) GetIsHidden() *bool {
 		return nil
 	}
 	return s.IsHidden
+}
+
+func (s *SocialComment) GetMapped() *SocialCommentMapped {
+	if s == nil {
+		return nil
+	}
+	return s.Mapped
 }
 
 func (s *SocialComment) GetMetrics() *PropertySocialCommentMetrics {

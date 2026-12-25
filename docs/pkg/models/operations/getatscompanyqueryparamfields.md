@@ -28,3 +28,4 @@ value := operations.GetAtsCompanyQueryParamFieldsID
 | `GetAtsCompanyQueryParamFieldsFees`         | fees                                        |
 | `GetAtsCompanyQueryParamFieldsLogoURL`      | logo_url                                    |
 | `GetAtsCompanyQueryParamFieldsRaw`          | raw                                         |
+| `GetAtsCompanyQueryParamFieldsMapped`       | mapped                                      |

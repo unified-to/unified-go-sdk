@@ -24,6 +24,7 @@ const (
 	GetClubsMemberQueryParamFieldsMembershipStatus GetClubsMemberQueryParamFields = "membership_status"
 	GetClubsMemberQueryParamFieldsMetadata         GetClubsMemberQueryParamFields = "metadata"
 	GetClubsMemberQueryParamFieldsRaw              GetClubsMemberQueryParamFields = "raw"
+	GetClubsMemberQueryParamFieldsMapped           GetClubsMemberQueryParamFields = "mapped"
 	GetClubsMemberQueryParamFieldsEmails           GetClubsMemberQueryParamFields = "emails"
 	GetClubsMemberQueryParamFieldsTelephones       GetClubsMemberQueryParamFields = "telephones"
 	GetClubsMemberQueryParamFieldsAddress          GetClubsMemberQueryParamFields = "address"
@@ -50,6 +51,7 @@ func GetClubsMemberQueryParamFieldsValues() []GetClubsMemberQueryParamFields {
 		GetClubsMemberQueryParamFieldsMembershipStatus,
 		GetClubsMemberQueryParamFieldsMetadata,
 		GetClubsMemberQueryParamFieldsRaw,
+		GetClubsMemberQueryParamFieldsMapped,
 		GetClubsMemberQueryParamFieldsEmails,
 		GetClubsMemberQueryParamFieldsTelephones,
 		GetClubsMemberQueryParamFieldsAddress,
@@ -86,6 +88,8 @@ func (e *GetClubsMemberQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "emails":
 		fallthrough

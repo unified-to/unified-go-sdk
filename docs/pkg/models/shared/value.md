@@ -32,7 +32,7 @@ value := shared.CreateValueBoolean(bool{/* values here */})
 ### 
 
 ```go
-value := shared.CreateValueArrayOfAccountingMetadata5([]shared.AccountingMetadata5{/* values here */})
+value := shared.CreateValueArrayOfAccountingMetadataSchemas5([]shared.AccountingMetadataSchemas5{/* values here */})
 ```
 
 ## Union Discrimination
@@ -49,7 +49,7 @@ switch value.Type {
 		// value.Number is populated
 	case shared.ValueTypeBoolean:
 		// value.Boolean is populated
-	case shared.ValueTypeArrayOfAccountingMetadata5:
-		// value.ArrayOfAccountingMetadata5 is populated
+	case shared.ValueTypeArrayOfAccountingMetadataSchemas5:
+		// value.ArrayOfAccountingMetadataSchemas5 is populated
 }
 ```

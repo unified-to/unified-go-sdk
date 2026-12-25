@@ -22,3 +22,4 @@ value := operations.PatchGenaiOrganizationQueryParamFieldsID
 | `PatchGenaiOrganizationQueryParamFieldsDescription` | description                                         |
 | `PatchGenaiOrganizationQueryParamFieldsIsActive`    | is_active                                           |
 | `PatchGenaiOrganizationQueryParamFieldsRaw`         | raw                                                 |
+| `PatchGenaiOrganizationQueryParamFieldsMapped`      | mapped                                              |

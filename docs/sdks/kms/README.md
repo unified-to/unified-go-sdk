@@ -54,10 +54,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("a529adea-4014-4395-9587-80172f6251d8"),
+            ID: unifiedgosdk.Pointer("fce08873-9fb5-43cd-881e-45fdb4a1029e"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-15T13:06:25.446Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-15T20:02:03.134Z"),
         },
         ConnectionID: "<id>",
     })
@@ -65,7 +65,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -119,12 +131,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("e5ab53c2-fa85-47e0-aac8-aa4fb922c218"),
+            ID: unifiedgosdk.Pointer("23272420-73d9-496c-b437-21be9d0a4e9a"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-12-03T06:03:25.541Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-04T01:51:38.517Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -133,7 +145,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsPage != nil {
-        // handle response
+        switch res.KmsPage.Mapped.Type {
+            case shared.KmsPageMappedTypeMapOfAny:
+                // res.KmsPage.Mapped.MapOfAny is populated
+            case shared.KmsPageMappedTypeStr:
+                // res.KmsPage.Mapped.Str is populated
+            case shared.KmsPageMappedTypeNumber:
+                // res.KmsPage.Mapped.Number is populated
+            case shared.KmsPageMappedTypeBoolean:
+                // res.KmsPage.Mapped.Boolean is populated
+            case shared.KmsPageMappedTypeArrayOfKmsPage5:
+                // res.KmsPage.Mapped.ArrayOfKmsPage5 is populated
+        }
+
     }
 }
 ```
@@ -186,11 +210,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("66cac7ff-0a23-4619-9d38-e640310c3083"),
+            ID: unifiedgosdk.Pointer("87359d8d-222e-46ca-bdaf-02e3c1d01f4d"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:50:10.180Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-19T16:09:38.089Z"),
         },
         ConnectionID: "<id>",
     })
@@ -198,7 +222,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```
@@ -236,6 +272,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -253,7 +290,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -291,6 +340,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -308,7 +358,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsPage != nil {
-        // handle response
+        switch res.KmsPage.Mapped.Type {
+            case shared.KmsPageMappedTypeMapOfAny:
+                // res.KmsPage.Mapped.MapOfAny is populated
+            case shared.KmsPageMappedTypeStr:
+                // res.KmsPage.Mapped.Str is populated
+            case shared.KmsPageMappedTypeNumber:
+                // res.KmsPage.Mapped.Number is populated
+            case shared.KmsPageMappedTypeBoolean:
+                // res.KmsPage.Mapped.Boolean is populated
+            case shared.KmsPageMappedTypeArrayOfKmsPage5:
+                // res.KmsPage.Mapped.ArrayOfKmsPage5 is populated
+        }
+
     }
 }
 ```
@@ -346,6 +408,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -363,7 +426,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```
@@ -579,10 +654,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("a505cbe5-c966-4ac5-b318-458f3efcb826"),
+            ID: unifiedgosdk.Pointer("da1f6d96-938a-4797-b738-74bf00ef4457"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-15T13:06:25.447Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-15T20:02:03.135Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -591,7 +666,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -645,12 +732,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("0daf00ea-6bfa-4517-8637-06ff3cf73d12"),
+            ID: unifiedgosdk.Pointer("31dade57-c7de-4e78-bb27-d214757a9c53"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-12-03T06:03:25.545Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-04T01:51:38.524Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -660,7 +747,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsPage != nil {
-        // handle response
+        switch res.KmsPage.Mapped.Type {
+            case shared.KmsPageMappedTypeMapOfAny:
+                // res.KmsPage.Mapped.MapOfAny is populated
+            case shared.KmsPageMappedTypeStr:
+                // res.KmsPage.Mapped.Str is populated
+            case shared.KmsPageMappedTypeNumber:
+                // res.KmsPage.Mapped.Number is populated
+            case shared.KmsPageMappedTypeBoolean:
+                // res.KmsPage.Mapped.Boolean is populated
+            case shared.KmsPageMappedTypeArrayOfKmsPage5:
+                // res.KmsPage.Mapped.ArrayOfKmsPage5 is populated
+        }
+
     }
 }
 ```
@@ -713,11 +812,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("d3bb4e10-950c-4924-abdd-0f0fac6f3cbc"),
+            ID: unifiedgosdk.Pointer("cd70c627-e06e-4cde-b6fd-5c02853cc4e7"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:50:10.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-19T16:09:38.093Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -726,7 +825,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```
@@ -945,10 +1056,10 @@ func main() {
             Content: unifiedgosdk.Pointer("Usque arbor laudantium somniculosus officiis conicio vox artificiose crux truculenter."),
             ContentType: shared.KmsCommentContentTypeHTML.ToPointer(),
             CreatedAt: types.MustNewTimeFromString("2022-08-26T14:40:49.732Z"),
-            ID: unifiedgosdk.Pointer("a505cbe5-c966-4ac5-b318-458f3efcb826"),
+            ID: unifiedgosdk.Pointer("da1f6d96-938a-4797-b738-74bf00ef4457"),
             Metadata: []shared.KmsPageMetadata{},
             Type: shared.KmsCommentTypePage.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-15T13:06:25.447Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-15T20:02:03.135Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -957,7 +1068,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsComment != nil {
-        // handle response
+        switch res.KmsComment.Mapped.Type {
+            case shared.KmsCommentMappedTypeMapOfAny:
+                // res.KmsComment.Mapped.MapOfAny is populated
+            case shared.KmsCommentMappedTypeStr:
+                // res.KmsComment.Mapped.Str is populated
+            case shared.KmsCommentMappedTypeNumber:
+                // res.KmsComment.Mapped.Number is populated
+            case shared.KmsCommentMappedTypeBoolean:
+                // res.KmsComment.Mapped.Boolean is populated
+            case shared.KmsCommentMappedTypeArrayOfKmsComment5:
+                // res.KmsComment.Mapped.ArrayOfKmsComment5 is populated
+        }
+
     }
 }
 ```
@@ -1011,12 +1134,12 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2019-05-20T18:06:50.749Z"),
             DownloadURL: unifiedgosdk.Pointer("https://rusty-amnesty.name/"),
             HasChildren: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("0daf00ea-6bfa-4517-8637-06ff3cf73d12"),
+            ID: unifiedgosdk.Pointer("31dade57-c7de-4e78-bb27-d214757a9c53"),
             IsActive: unifiedgosdk.Pointer(true),
             Metadata: []shared.KmsPageMetadata{},
             Title: unifiedgosdk.Pointer("unbearably phooey validity"),
             Type: shared.KmsPageTypeHTML,
-            UpdatedAt: types.MustNewTimeFromString("2025-12-03T06:03:25.545Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-12-04T01:51:38.524Z"),
             WebURL: unifiedgosdk.Pointer("https://spiffy-bend.org/"),
         },
         ConnectionID: "<id>",
@@ -1026,7 +1149,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsPage != nil {
-        // handle response
+        switch res.KmsPage.Mapped.Type {
+            case shared.KmsPageMappedTypeMapOfAny:
+                // res.KmsPage.Mapped.MapOfAny is populated
+            case shared.KmsPageMappedTypeStr:
+                // res.KmsPage.Mapped.Str is populated
+            case shared.KmsPageMappedTypeNumber:
+                // res.KmsPage.Mapped.Number is populated
+            case shared.KmsPageMappedTypeBoolean:
+                // res.KmsPage.Mapped.Boolean is populated
+            case shared.KmsPageMappedTypeArrayOfKmsPage5:
+                // res.KmsPage.Mapped.ArrayOfKmsPage5 is populated
+        }
+
     }
 }
 ```
@@ -1079,11 +1214,11 @@ func main() {
         KmsSpace: shared.KmsSpace{
             CreatedAt: types.MustNewTimeFromString("2022-10-31T00:56:54.246Z"),
             Description: unifiedgosdk.Pointer("Ante statua defluo virga autem."),
-            ID: unifiedgosdk.Pointer("d3bb4e10-950c-4924-abdd-0f0fac6f3cbc"),
+            ID: unifiedgosdk.Pointer("cd70c627-e06e-4cde-b6fd-5c02853cc4e7"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.KmsPageMetadata{},
             Name: unifiedgosdk.Pointer("remark"),
-            UpdatedAt: types.MustNewTimeFromString("2026-02-18T21:50:10.183Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-02-19T16:09:38.093Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1092,7 +1227,19 @@ func main() {
         log.Fatal(err)
     }
     if res.KmsSpace != nil {
-        // handle response
+        switch res.KmsSpace.Mapped.Type {
+            case shared.KmsSpaceMappedTypeMapOfAny:
+                // res.KmsSpace.Mapped.MapOfAny is populated
+            case shared.KmsSpaceMappedTypeStr:
+                // res.KmsSpace.Mapped.Str is populated
+            case shared.KmsSpaceMappedTypeNumber:
+                // res.KmsSpace.Mapped.Number is populated
+            case shared.KmsSpaceMappedTypeBoolean:
+                // res.KmsSpace.Mapped.Boolean is populated
+            case shared.KmsSpaceMappedTypeArrayOfKmsSpace5:
+                // res.KmsSpace.Mapped.ArrayOfKmsSpace5 is populated
+        }
+
     }
 }
 ```

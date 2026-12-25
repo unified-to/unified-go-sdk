@@ -31,3 +31,4 @@ value := operations.UpdateHrisTimeshiftQueryParamFieldsID
 | `UpdateHrisTimeshiftQueryParamFieldsIsApproved`     | is_approved                                         |
 | `UpdateHrisTimeshiftQueryParamFieldsMetadata`       | metadata                                            |
 | `UpdateHrisTimeshiftQueryParamFieldsRaw`            | raw                                                 |
+| `UpdateHrisTimeshiftQueryParamFieldsMapped`         | mapped                                              |

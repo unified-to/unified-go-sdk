@@ -45,24 +45,24 @@ func main() {
             Fields: []shared.FormField{
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
-                    ID: unifiedgosdk.Pointer("2819bf7c-8791-40fb-889a-7e6934845e0f"),
+                    ID: unifiedgosdk.Pointer("7f65107f-91d8-4d8d-82d0-3fcd8eb9583a"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(true),
                     MaxLength: unifiedgosdk.Pointer[float64](146.0),
                     Name: "voluntarius argumentum decumbo",
                     Order: unifiedgosdk.Pointer[float64](0.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2025-05-31T12:46:37.504Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-06-01T00:35:35.554Z"),
                 },
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
-                    ID: unifiedgosdk.Pointer("a69e12b8-d84a-4c5b-b544-5f76c9aef28c"),
+                    ID: unifiedgosdk.Pointer("a6172f01-d2b1-4679-92e6-ae01579fedc6"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "desidero clibanus calcar",
                     Order: unifiedgosdk.Pointer[float64](1.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2024-09-21T07:06:22.079Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-09-21T13:59:05.037Z"),
                 },
                 shared.FormField{
                     Choices: []string{
@@ -74,36 +74,36 @@ func main() {
                     },
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
                     DefaultValue: unifiedgosdk.Pointer("fugiat"),
-                    ID: unifiedgosdk.Pointer("b84fb073-921f-4a9c-8977-02fc3a97e2f9"),
+                    ID: unifiedgosdk.Pointer("da9a7685-b93c-48a6-8026-0ada68aea9a4"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "consequatur error cena",
                     Order: unifiedgosdk.Pointer[float64](2.0),
                     Type: shared.FormFieldTypeMultipleSelect,
-                    UpdatedAt: types.MustNewTimeFromString("2024-03-05T14:42:31.972Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-03-05T17:40:43.253Z"),
                 },
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
                     Description: unifiedgosdk.Pointer("Aurum voluptatum placeat audax tripudio amo."),
-                    ID: unifiedgosdk.Pointer("b4531c2e-7c3c-4fb2-9a7a-3030bdff775e"),
+                    ID: unifiedgosdk.Pointer("2ad0feb3-a934-4076-ae3b-f51b0afd1a93"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "audentia subseco antepono",
                     Order: unifiedgosdk.Pointer[float64](3.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2024-12-21T12:18:52.566Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-12-21T20:58:43.588Z"),
                 },
             },
             HasMultipleSubmissions: unifiedgosdk.Pointer(false),
             HasProgressBar: unifiedgosdk.Pointer(false),
             HasShuffleQuestions: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("7be837e1-86af-400f-8c0f-40948abce540"),
+            ID: unifiedgosdk.Pointer("22291d18-cdd3-4d9a-98b9-2a3e12dc3c0a"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.FormsMetadata{},
             Name: unifiedgosdk.Pointer("tandem tracto vivo Form"),
             PublishedURL: unifiedgosdk.Pointer("https://massive-blowgun.info"),
             ResponseCount: unifiedgosdk.Pointer[float64](423.0),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-12T10:48:39.095Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-12T17:30:58.700Z"),
         },
         ConnectionID: "<id>",
     })
@@ -111,7 +111,19 @@ func main() {
         log.Fatal(err)
     }
     if res.FormsForm != nil {
-        // handle response
+        switch res.FormsForm.Mapped.Type {
+            case shared.FormsFormMappedTypeMapOfAny:
+                // res.FormsForm.Mapped.MapOfAny is populated
+            case shared.FormsFormMappedTypeStr:
+                // res.FormsForm.Mapped.Str is populated
+            case shared.FormsFormMappedTypeNumber:
+                // res.FormsForm.Mapped.Number is populated
+            case shared.FormsFormMappedTypeBoolean:
+                // res.FormsForm.Mapped.Boolean is populated
+            case shared.FormsFormMappedTypeArrayOfFormsForm5:
+                // res.FormsForm.Mapped.ArrayOfFormsForm5 is populated
+        }
+
     }
 }
 ```
@@ -149,6 +161,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -166,7 +179,19 @@ func main() {
         log.Fatal(err)
     }
     if res.FormsForm != nil {
-        // handle response
+        switch res.FormsForm.Mapped.Type {
+            case shared.FormsFormMappedTypeMapOfAny:
+                // res.FormsForm.Mapped.MapOfAny is populated
+            case shared.FormsFormMappedTypeStr:
+                // res.FormsForm.Mapped.Str is populated
+            case shared.FormsFormMappedTypeNumber:
+                // res.FormsForm.Mapped.Number is populated
+            case shared.FormsFormMappedTypeBoolean:
+                // res.FormsForm.Mapped.Boolean is populated
+            case shared.FormsFormMappedTypeArrayOfFormsForm5:
+                // res.FormsForm.Mapped.ArrayOfFormsForm5 is populated
+        }
+
     }
 }
 ```
@@ -277,24 +302,24 @@ func main() {
             Fields: []shared.FormField{
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
-                    ID: unifiedgosdk.Pointer("ebdfa8fb-c820-4ac0-88dc-8b9d3e8eafa5"),
+                    ID: unifiedgosdk.Pointer("24e564a8-8fcd-424d-aced-6704633f80c6"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(true),
                     MaxLength: unifiedgosdk.Pointer[float64](146.0),
                     Name: "voluntarius argumentum decumbo",
                     Order: unifiedgosdk.Pointer[float64](0.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2025-05-31T12:46:37.507Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-06-01T00:35:35.558Z"),
                 },
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
-                    ID: unifiedgosdk.Pointer("906e4759-6caa-438d-95a5-9eeef145a4cf"),
+                    ID: unifiedgosdk.Pointer("4be79024-c8bd-4577-ba51-e74f6f9ab6ef"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "desidero clibanus calcar",
                     Order: unifiedgosdk.Pointer[float64](1.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2024-09-21T07:06:22.080Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-09-21T13:59:05.039Z"),
                 },
                 shared.FormField{
                     Choices: []string{
@@ -306,36 +331,36 @@ func main() {
                     },
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
                     DefaultValue: unifiedgosdk.Pointer("fugiat"),
-                    ID: unifiedgosdk.Pointer("b30e9e00-2cb6-4c37-a6b0-37940d7c624c"),
+                    ID: unifiedgosdk.Pointer("3bbe5523-6645-4e48-bed4-aceaa436d248"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "consequatur error cena",
                     Order: unifiedgosdk.Pointer[float64](2.0),
                     Type: shared.FormFieldTypeMultipleSelect,
-                    UpdatedAt: types.MustNewTimeFromString("2024-03-05T14:42:31.973Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-03-05T17:40:43.254Z"),
                 },
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
                     Description: unifiedgosdk.Pointer("Aurum voluptatum placeat audax tripudio amo."),
-                    ID: unifiedgosdk.Pointer("c83e78bf-f41b-40b0-9254-7a47ac7b89c5"),
+                    ID: unifiedgosdk.Pointer("3860bf2d-6bd9-4a7c-95e0-2e668bafbd46"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "audentia subseco antepono",
                     Order: unifiedgosdk.Pointer[float64](3.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2024-12-21T12:18:52.568Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-12-21T20:58:43.591Z"),
                 },
             },
             HasMultipleSubmissions: unifiedgosdk.Pointer(false),
             HasProgressBar: unifiedgosdk.Pointer(false),
             HasShuffleQuestions: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("cccbf0e0-e51a-4dd1-97c4-3bef86e28e6e"),
+            ID: unifiedgosdk.Pointer("bed04480-b655-40ef-8638-e3f8b784dc8b"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.FormsMetadata{},
             Name: unifiedgosdk.Pointer("tandem tracto vivo Form"),
             PublishedURL: unifiedgosdk.Pointer("https://massive-blowgun.info"),
             ResponseCount: unifiedgosdk.Pointer[float64](423.0),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-12T10:48:39.096Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-12T17:30:58.702Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -344,7 +369,19 @@ func main() {
         log.Fatal(err)
     }
     if res.FormsForm != nil {
-        // handle response
+        switch res.FormsForm.Mapped.Type {
+            case shared.FormsFormMappedTypeMapOfAny:
+                // res.FormsForm.Mapped.MapOfAny is populated
+            case shared.FormsFormMappedTypeStr:
+                // res.FormsForm.Mapped.Str is populated
+            case shared.FormsFormMappedTypeNumber:
+                // res.FormsForm.Mapped.Number is populated
+            case shared.FormsFormMappedTypeBoolean:
+                // res.FormsForm.Mapped.Boolean is populated
+            case shared.FormsFormMappedTypeArrayOfFormsForm5:
+                // res.FormsForm.Mapped.ArrayOfFormsForm5 is populated
+        }
+
     }
 }
 ```
@@ -456,24 +493,24 @@ func main() {
             Fields: []shared.FormField{
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
-                    ID: unifiedgosdk.Pointer("ebdfa8fb-c820-4ac0-88dc-8b9d3e8eafa5"),
+                    ID: unifiedgosdk.Pointer("24e564a8-8fcd-424d-aced-6704633f80c6"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(true),
                     MaxLength: unifiedgosdk.Pointer[float64](146.0),
                     Name: "voluntarius argumentum decumbo",
                     Order: unifiedgosdk.Pointer[float64](0.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2025-05-31T12:46:37.507Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2025-06-01T00:35:35.558Z"),
                 },
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
-                    ID: unifiedgosdk.Pointer("906e4759-6caa-438d-95a5-9eeef145a4cf"),
+                    ID: unifiedgosdk.Pointer("4be79024-c8bd-4577-ba51-e74f6f9ab6ef"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "desidero clibanus calcar",
                     Order: unifiedgosdk.Pointer[float64](1.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2024-09-21T07:06:22.080Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-09-21T13:59:05.039Z"),
                 },
                 shared.FormField{
                     Choices: []string{
@@ -485,36 +522,36 @@ func main() {
                     },
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
                     DefaultValue: unifiedgosdk.Pointer("fugiat"),
-                    ID: unifiedgosdk.Pointer("b30e9e00-2cb6-4c37-a6b0-37940d7c624c"),
+                    ID: unifiedgosdk.Pointer("3bbe5523-6645-4e48-bed4-aceaa436d248"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "consequatur error cena",
                     Order: unifiedgosdk.Pointer[float64](2.0),
                     Type: shared.FormFieldTypeMultipleSelect,
-                    UpdatedAt: types.MustNewTimeFromString("2024-03-05T14:42:31.973Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-03-05T17:40:43.254Z"),
                 },
                 shared.FormField{
                     CreatedAt: types.MustNewTimeFromString("2023-10-05T21:34:29.094Z"),
                     Description: unifiedgosdk.Pointer("Aurum voluptatum placeat audax tripudio amo."),
-                    ID: unifiedgosdk.Pointer("c83e78bf-f41b-40b0-9254-7a47ac7b89c5"),
+                    ID: unifiedgosdk.Pointer("3860bf2d-6bd9-4a7c-95e0-2e668bafbd46"),
                     IsActive: unifiedgosdk.Pointer(true),
                     IsRequired: unifiedgosdk.Pointer(false),
                     Name: "audentia subseco antepono",
                     Order: unifiedgosdk.Pointer[float64](3.0),
                     Type: shared.FormFieldTypeTextarea,
-                    UpdatedAt: types.MustNewTimeFromString("2024-12-21T12:18:52.568Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2024-12-21T20:58:43.591Z"),
                 },
             },
             HasMultipleSubmissions: unifiedgosdk.Pointer(false),
             HasProgressBar: unifiedgosdk.Pointer(false),
             HasShuffleQuestions: unifiedgosdk.Pointer(true),
-            ID: unifiedgosdk.Pointer("cccbf0e0-e51a-4dd1-97c4-3bef86e28e6e"),
+            ID: unifiedgosdk.Pointer("bed04480-b655-40ef-8638-e3f8b784dc8b"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.FormsMetadata{},
             Name: unifiedgosdk.Pointer("tandem tracto vivo Form"),
             PublishedURL: unifiedgosdk.Pointer("https://massive-blowgun.info"),
             ResponseCount: unifiedgosdk.Pointer[float64](423.0),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-12T10:48:39.096Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-12T17:30:58.702Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -523,7 +560,19 @@ func main() {
         log.Fatal(err)
     }
     if res.FormsForm != nil {
-        // handle response
+        switch res.FormsForm.Mapped.Type {
+            case shared.FormsFormMappedTypeMapOfAny:
+                // res.FormsForm.Mapped.MapOfAny is populated
+            case shared.FormsFormMappedTypeStr:
+                // res.FormsForm.Mapped.Str is populated
+            case shared.FormsFormMappedTypeNumber:
+                // res.FormsForm.Mapped.Number is populated
+            case shared.FormsFormMappedTypeBoolean:
+                // res.FormsForm.Mapped.Boolean is populated
+            case shared.FormsFormMappedTypeArrayOfFormsForm5:
+                // res.FormsForm.Mapped.ArrayOfFormsForm5 is populated
+        }
+
     }
 }
 ```

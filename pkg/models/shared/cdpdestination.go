@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -40,6 +42,274 @@ func (e *Direction) IsExact() bool {
 	return false
 }
 
+type CdpDestination1 struct {
+}
+
+func (c CdpDestination1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CdpDestination1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-cdpdestination1
+// #endregion class-body-cdpdestination1
+
+type CdpDestination5Type string
+
+const (
+	CdpDestination5TypeCdpDestination1 CdpDestination5Type = "CdpDestination_1"
+	CdpDestination5TypeStr             CdpDestination5Type = "str"
+	CdpDestination5TypeNumber          CdpDestination5Type = "number"
+	CdpDestination5TypeBoolean         CdpDestination5Type = "boolean"
+)
+
+type CdpDestination5 struct {
+	CdpDestination1 *CdpDestination1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type CdpDestination5Type
+}
+
+func CreateCdpDestination5CdpDestination1(cdpDestination1 CdpDestination1) CdpDestination5 {
+	typ := CdpDestination5TypeCdpDestination1
+
+	return CdpDestination5{
+		CdpDestination1: &cdpDestination1,
+		Type:            typ,
+	}
+}
+
+func CreateCdpDestination5Str(str string) CdpDestination5 {
+	typ := CdpDestination5TypeStr
+
+	return CdpDestination5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpDestination5Number(number float64) CdpDestination5 {
+	typ := CdpDestination5TypeNumber
+
+	return CdpDestination5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpDestination5Boolean(boolean bool) CdpDestination5 {
+	typ := CdpDestination5TypeBoolean
+
+	return CdpDestination5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CdpDestination5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpDestination5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var cdpDestination1 CdpDestination1 = CdpDestination1{}
+	if err := utils.UnmarshalJSON(data, &cdpDestination1, "", true, nil); err == nil {
+		u.CdpDestination1 = &cdpDestination1
+		u.Type = CdpDestination5TypeCdpDestination1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpDestination5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpDestination5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpDestination5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpDestination5", string(data))
+}
+
+func (u CdpDestination5) MarshalJSON() ([]byte, error) {
+	if u.CdpDestination1 != nil {
+		return utils.MarshalJSON(u.CdpDestination1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpDestination5: all fields are null")
+}
+
+type CdpDestinationMappedType string
+
+const (
+	CdpDestinationMappedTypeMapOfAny               CdpDestinationMappedType = "mapOfAny"
+	CdpDestinationMappedTypeStr                    CdpDestinationMappedType = "str"
+	CdpDestinationMappedTypeNumber                 CdpDestinationMappedType = "number"
+	CdpDestinationMappedTypeBoolean                CdpDestinationMappedType = "boolean"
+	CdpDestinationMappedTypeArrayOfCdpDestination5 CdpDestinationMappedType = "arrayOfCdpDestination5"
+)
+
+// CdpDestinationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CdpDestinationMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfCdpDestination5 []CdpDestination5 `queryParam:"inline" union:"member"`
+
+	Type CdpDestinationMappedType
+}
+
+func CreateCdpDestinationMappedMapOfAny(mapOfAny map[string]any) CdpDestinationMapped {
+	typ := CdpDestinationMappedTypeMapOfAny
+
+	return CdpDestinationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCdpDestinationMappedStr(str string) CdpDestinationMapped {
+	typ := CdpDestinationMappedTypeStr
+
+	return CdpDestinationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCdpDestinationMappedNumber(number float64) CdpDestinationMapped {
+	typ := CdpDestinationMappedTypeNumber
+
+	return CdpDestinationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCdpDestinationMappedBoolean(boolean bool) CdpDestinationMapped {
+	typ := CdpDestinationMappedTypeBoolean
+
+	return CdpDestinationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCdpDestinationMappedArrayOfCdpDestination5(arrayOfCdpDestination5 []CdpDestination5) CdpDestinationMapped {
+	typ := CdpDestinationMappedTypeArrayOfCdpDestination5
+
+	return CdpDestinationMapped{
+		ArrayOfCdpDestination5: arrayOfCdpDestination5,
+		Type:                   typ,
+	}
+}
+
+func (u *CdpDestinationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CdpDestinationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CdpDestinationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CdpDestinationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CdpDestinationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CdpDestinationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCdpDestination5 []CdpDestination5 = []CdpDestination5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCdpDestination5, "", true, nil); err == nil {
+		u.ArrayOfCdpDestination5 = arrayOfCdpDestination5
+		u.Type = CdpDestinationMappedTypeArrayOfCdpDestination5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CdpDestinationMapped", string(data))
+}
+
+func (u CdpDestinationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCdpDestination5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCdpDestination5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CdpDestinationMapped: all fields are null")
+}
+
 type CdpDestination struct {
 	// The date that this destination object was created (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -48,8 +318,10 @@ type CdpDestination struct {
 	// Unique identifier for this destination object
 	ID *string `json:"id,omitempty"`
 	// Whether the destination is active/enabled
-	IsEnabled *bool         `json:"is_enabled,omitempty"`
-	Metadata  []CdpMetadata `json:"metadata,omitempty"`
+	IsEnabled *bool `json:"is_enabled,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CdpDestinationMapped `json:"mapped,omitempty"`
+	Metadata []CdpMetadata         `json:"metadata,omitempty"`
 	// The name of the outbound activation destination
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this destination
@@ -99,6 +371,13 @@ func (c *CdpDestination) GetIsEnabled() *bool {
 		return nil
 	}
 	return c.IsEnabled
+}
+
+func (c *CdpDestination) GetMapped() *CdpDestinationMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CdpDestination) GetMetadata() []CdpMetadata {

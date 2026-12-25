@@ -53,3 +53,4 @@ value := operations.CreateAdsAssetQueryParamFieldsID
 | `CreateAdsAssetQueryParamFieldsIsOrganizationLevel`     | is_organization_level                                   |
 | `CreateAdsAssetQueryParamFieldsMetadata`                | metadata                                                |
 | `CreateAdsAssetQueryParamFieldsRaw`                     | raw                                                     |
+| `CreateAdsAssetQueryParamFieldsMapped`                  | mapped                                                  |

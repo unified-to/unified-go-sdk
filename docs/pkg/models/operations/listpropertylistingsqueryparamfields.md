@@ -51,3 +51,4 @@ value := operations.ListPropertyListingsQueryParamFieldsID
 | `ListPropertyListingsQueryParamFieldsWebURL`             | web_url                                                  |
 | `ListPropertyListingsQueryParamFieldsMetadata`           | metadata                                                 |
 | `ListPropertyListingsQueryParamFieldsRaw`                | raw                                                      |
+| `ListPropertyListingsQueryParamFieldsMapped`             | mapped                                                   |

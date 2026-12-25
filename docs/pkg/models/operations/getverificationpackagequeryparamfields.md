@@ -35,3 +35,4 @@ value := operations.GetVerificationPackageQueryParamFieldsID
 | `GetVerificationPackageQueryParamFieldsValidRegions`           | valid_regions                                                  |
 | `GetVerificationPackageQueryParamFieldsMetadata`               | metadata                                                       |
 | `GetVerificationPackageQueryParamFieldsRaw`                    | raw                                                            |
+| `GetVerificationPackageQueryParamFieldsMapped`                 | mapped                                                         |

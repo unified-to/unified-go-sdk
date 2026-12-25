@@ -46,4 +46,5 @@ value := operations.PatchAtsCandidateQueryParamFieldsID
 | `PatchAtsCandidateQueryParamFieldsIsPrivate`          | is_private                                            |
 | `PatchAtsCandidateQueryParamFieldsHasDoNotContact`    | has_do_not_contact                                    |
 | `PatchAtsCandidateQueryParamFieldsRaw`                | raw                                                   |
+| `PatchAtsCandidateQueryParamFieldsMapped`             | mapped                                                |
 | `PatchAtsCandidateQueryParamFieldsUnifiedPersonIds`   | __unified_person_ids                                  |

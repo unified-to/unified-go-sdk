@@ -3,17 +3,289 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type DatastoreDatabase1 struct {
+}
+
+func (d DatastoreDatabase1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(d, "", false)
+}
+
+func (d *DatastoreDatabase1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &d, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-datastoredatabase1
+// #endregion class-body-datastoredatabase1
+
+type DatastoreDatabase5Type string
+
+const (
+	DatastoreDatabase5TypeDatastoreDatabase1 DatastoreDatabase5Type = "DatastoreDatabase_1"
+	DatastoreDatabase5TypeStr                DatastoreDatabase5Type = "str"
+	DatastoreDatabase5TypeNumber             DatastoreDatabase5Type = "number"
+	DatastoreDatabase5TypeBoolean            DatastoreDatabase5Type = "boolean"
+)
+
+type DatastoreDatabase5 struct {
+	DatastoreDatabase1 *DatastoreDatabase1 `queryParam:"inline" union:"member"`
+	Str                *string             `queryParam:"inline" union:"member"`
+	Number             *float64            `queryParam:"inline" union:"member"`
+	Boolean            *bool               `queryParam:"inline" union:"member"`
+
+	Type DatastoreDatabase5Type
+}
+
+func CreateDatastoreDatabase5DatastoreDatabase1(datastoreDatabase1 DatastoreDatabase1) DatastoreDatabase5 {
+	typ := DatastoreDatabase5TypeDatastoreDatabase1
+
+	return DatastoreDatabase5{
+		DatastoreDatabase1: &datastoreDatabase1,
+		Type:               typ,
+	}
+}
+
+func CreateDatastoreDatabase5Str(str string) DatastoreDatabase5 {
+	typ := DatastoreDatabase5TypeStr
+
+	return DatastoreDatabase5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDatastoreDatabase5Number(number float64) DatastoreDatabase5 {
+	typ := DatastoreDatabase5TypeNumber
+
+	return DatastoreDatabase5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDatastoreDatabase5Boolean(boolean bool) DatastoreDatabase5 {
+	typ := DatastoreDatabase5TypeBoolean
+
+	return DatastoreDatabase5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *DatastoreDatabase5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DatastoreDatabase5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var datastoreDatabase1 DatastoreDatabase1 = DatastoreDatabase1{}
+	if err := utils.UnmarshalJSON(data, &datastoreDatabase1, "", true, nil); err == nil {
+		u.DatastoreDatabase1 = &datastoreDatabase1
+		u.Type = DatastoreDatabase5TypeDatastoreDatabase1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DatastoreDatabase5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DatastoreDatabase5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DatastoreDatabase5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DatastoreDatabase5", string(data))
+}
+
+func (u DatastoreDatabase5) MarshalJSON() ([]byte, error) {
+	if u.DatastoreDatabase1 != nil {
+		return utils.MarshalJSON(u.DatastoreDatabase1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DatastoreDatabase5: all fields are null")
+}
+
+type DatastoreDatabaseMappedType string
+
+const (
+	DatastoreDatabaseMappedTypeMapOfAny                  DatastoreDatabaseMappedType = "mapOfAny"
+	DatastoreDatabaseMappedTypeStr                       DatastoreDatabaseMappedType = "str"
+	DatastoreDatabaseMappedTypeNumber                    DatastoreDatabaseMappedType = "number"
+	DatastoreDatabaseMappedTypeBoolean                   DatastoreDatabaseMappedType = "boolean"
+	DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5 DatastoreDatabaseMappedType = "arrayOfDatastoreDatabase5"
+)
+
+// DatastoreDatabaseMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type DatastoreDatabaseMapped struct {
+	MapOfAny                  map[string]any       `queryParam:"inline" union:"member"`
+	Str                       *string              `queryParam:"inline" union:"member"`
+	Number                    *float64             `queryParam:"inline" union:"member"`
+	Boolean                   *bool                `queryParam:"inline" union:"member"`
+	ArrayOfDatastoreDatabase5 []DatastoreDatabase5 `queryParam:"inline" union:"member"`
+
+	Type DatastoreDatabaseMappedType
+}
+
+func CreateDatastoreDatabaseMappedMapOfAny(mapOfAny map[string]any) DatastoreDatabaseMapped {
+	typ := DatastoreDatabaseMappedTypeMapOfAny
+
+	return DatastoreDatabaseMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateDatastoreDatabaseMappedStr(str string) DatastoreDatabaseMapped {
+	typ := DatastoreDatabaseMappedTypeStr
+
+	return DatastoreDatabaseMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateDatastoreDatabaseMappedNumber(number float64) DatastoreDatabaseMapped {
+	typ := DatastoreDatabaseMappedTypeNumber
+
+	return DatastoreDatabaseMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateDatastoreDatabaseMappedBoolean(boolean bool) DatastoreDatabaseMapped {
+	typ := DatastoreDatabaseMappedTypeBoolean
+
+	return DatastoreDatabaseMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateDatastoreDatabaseMappedArrayOfDatastoreDatabase5(arrayOfDatastoreDatabase5 []DatastoreDatabase5) DatastoreDatabaseMapped {
+	typ := DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5
+
+	return DatastoreDatabaseMapped{
+		ArrayOfDatastoreDatabase5: arrayOfDatastoreDatabase5,
+		Type:                      typ,
+	}
+}
+
+func (u *DatastoreDatabaseMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = DatastoreDatabaseMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = DatastoreDatabaseMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = DatastoreDatabaseMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = DatastoreDatabaseMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = DatastoreDatabaseMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfDatastoreDatabase5 []DatastoreDatabase5 = []DatastoreDatabase5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfDatastoreDatabase5, "", true, nil); err == nil {
+		u.ArrayOfDatastoreDatabase5 = arrayOfDatastoreDatabase5
+		u.Type = DatastoreDatabaseMappedTypeArrayOfDatastoreDatabase5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DatastoreDatabaseMapped", string(data))
+}
+
+func (u DatastoreDatabaseMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfDatastoreDatabase5 != nil {
+		return utils.MarshalJSON(u.ArrayOfDatastoreDatabase5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type DatastoreDatabaseMapped: all fields are null")
+}
+
 type DatastoreDatabase struct {
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt   *time.Time          `json:"created_at,omitempty"`
-	Description *string             `json:"description,omitempty"`
-	ID          *string             `json:"id,omitempty"`
-	IsActive    *bool               `json:"is_active,omitempty"`
-	Metadata    []DatastoreMetadata `json:"metadata,omitempty"`
+	CreatedAt   *time.Time `json:"created_at,omitempty"`
+	Description *string    `json:"description,omitempty"`
+	ID          *string    `json:"id,omitempty"`
+	IsActive    *bool      `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *DatastoreDatabaseMapped `json:"mapped,omitempty"`
+	Metadata []DatastoreMetadata      `json:"metadata,omitempty"`
 	// The database's name
 	Name     *string        `json:"name,omitempty"`
 	Password *string        `json:"password,omitempty"`
@@ -61,6 +333,13 @@ func (d *DatastoreDatabase) GetIsActive() *bool {
 		return nil
 	}
 	return d.IsActive
+}
+
+func (d *DatastoreDatabase) GetMapped() *DatastoreDatabaseMapped {
+	if d == nil {
+		return nil
+	}
+	return d.Mapped
 }
 
 func (d *DatastoreDatabase) GetMetadata() []DatastoreMetadata {

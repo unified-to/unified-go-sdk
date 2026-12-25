@@ -44,3 +44,4 @@ value := operations.PatchTaskTaskQueryParamFieldsID
 | `PatchTaskTaskQueryParamFieldsStoryPoints`     | story_points                                   |
 | `PatchTaskTaskQueryParamFieldsOriginalStatus`  | original_status                                |
 | `PatchTaskTaskQueryParamFieldsRaw`             | raw                                            |
+| `PatchTaskTaskQueryParamFieldsMapped`          | mapped                                         |

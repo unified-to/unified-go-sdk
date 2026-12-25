@@ -23,3 +23,4 @@ value := operations.PatchHrisCompanyQueryParamFieldsID
 | `PatchHrisCompanyQueryParamFieldsAddress`   | address                                     |
 | `PatchHrisCompanyQueryParamFieldsMetadata`  | metadata                                    |
 | `PatchHrisCompanyQueryParamFieldsRaw`       | raw                                         |
+| `PatchHrisCompanyQueryParamFieldsMapped`    | mapped                                      |

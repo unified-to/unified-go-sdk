@@ -43,7 +43,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("70f1a191-c837-45eb-b16c-65b8997f2afa"),
+            ID: unifiedgosdk.Pointer("bd9f94e9-47ae-40d0-9dab-e6e6735a22a8"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -66,7 +66,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-05T12:16:13.455Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-06T03:17:54.383Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -75,7 +75,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliatePartner != nil {
-        // handle response
+        switch res.AffiliatePartner.Mapped.Type {
+            case shared.AffiliatePartnerMappedTypeMapOfAny:
+                // res.AffiliatePartner.Mapped.MapOfAny is populated
+            case shared.AffiliatePartnerMappedTypeStr:
+                // res.AffiliatePartner.Mapped.Str is populated
+            case shared.AffiliatePartnerMappedTypeNumber:
+                // res.AffiliatePartner.Mapped.Number is populated
+            case shared.AffiliatePartnerMappedTypeBoolean:
+                // res.AffiliatePartner.Mapped.Boolean is populated
+            case shared.AffiliatePartnerMappedTypeArrayOfAffiliatePartner5:
+                // res.AffiliatePartner.Mapped.ArrayOfAffiliatePartner5 is populated
+        }
+
     }
 }
 ```
@@ -113,6 +125,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -130,7 +143,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliatePartner != nil {
-        // handle response
+        switch res.AffiliatePartner.Mapped.Type {
+            case shared.AffiliatePartnerMappedTypeMapOfAny:
+                // res.AffiliatePartner.Mapped.MapOfAny is populated
+            case shared.AffiliatePartnerMappedTypeStr:
+                // res.AffiliatePartner.Mapped.Str is populated
+            case shared.AffiliatePartnerMappedTypeNumber:
+                // res.AffiliatePartner.Mapped.Number is populated
+            case shared.AffiliatePartnerMappedTypeBoolean:
+                // res.AffiliatePartner.Mapped.Boolean is populated
+            case shared.AffiliatePartnerMappedTypeArrayOfAffiliatePartner5:
+                // res.AffiliatePartner.Mapped.ArrayOfAffiliatePartner5 is populated
+        }
+
     }
 }
 ```
@@ -239,7 +264,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3a0b5321-fa68-43fb-b107-799f21d9d895"),
+            ID: unifiedgosdk.Pointer("79fde1c8-1ef0-4f45-86a5-6fecd4f1b574"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -262,7 +287,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-05T12:16:13.458Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-06T03:17:54.387Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -272,7 +297,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliatePartner != nil {
-        // handle response
+        switch res.AffiliatePartner.Mapped.Type {
+            case shared.AffiliatePartnerMappedTypeMapOfAny:
+                // res.AffiliatePartner.Mapped.MapOfAny is populated
+            case shared.AffiliatePartnerMappedTypeStr:
+                // res.AffiliatePartner.Mapped.Str is populated
+            case shared.AffiliatePartnerMappedTypeNumber:
+                // res.AffiliatePartner.Mapped.Number is populated
+            case shared.AffiliatePartnerMappedTypeBoolean:
+                // res.AffiliatePartner.Mapped.Boolean is populated
+            case shared.AffiliatePartnerMappedTypeArrayOfAffiliatePartner5:
+                // res.AffiliatePartner.Mapped.ArrayOfAffiliatePartner5 is populated
+        }
+
     }
 }
 ```
@@ -382,7 +419,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-05-07T10:20:02.883Z"),
             Description: unifiedgosdk.Pointer("Vaco corrumpo deleo censura soleo defaeco stillicidium eligendi."),
             HasCollaborated: unifiedgosdk.Pointer(false),
-            ID: unifiedgosdk.Pointer("3a0b5321-fa68-43fb-b107-799f21d9d895"),
+            ID: unifiedgosdk.Pointer("79fde1c8-1ef0-4f45-86a5-6fecd4f1b574"),
             Metadata: []shared.AffiliateMetadata{},
             Metrics: []shared.AffiliateMetric{
                 shared.AffiliateMetric{
@@ -405,7 +442,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("Harry Schumm"),
             Region: unifiedgosdk.Pointer("VN"),
-            UpdatedAt: types.MustNewTimeFromString("2024-09-05T12:16:13.458Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-09-06T03:17:54.387Z"),
             Username: unifiedgosdk.Pointer("harry.grant"),
         },
         ConnectionID: "<id>",
@@ -415,7 +452,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AffiliatePartner != nil {
-        // handle response
+        switch res.AffiliatePartner.Mapped.Type {
+            case shared.AffiliatePartnerMappedTypeMapOfAny:
+                // res.AffiliatePartner.Mapped.MapOfAny is populated
+            case shared.AffiliatePartnerMappedTypeStr:
+                // res.AffiliatePartner.Mapped.Str is populated
+            case shared.AffiliatePartnerMappedTypeNumber:
+                // res.AffiliatePartner.Mapped.Number is populated
+            case shared.AffiliatePartnerMappedTypeBoolean:
+                // res.AffiliatePartner.Mapped.Boolean is populated
+            case shared.AffiliatePartnerMappedTypeArrayOfAffiliatePartner5:
+                // res.AffiliatePartner.Mapped.ArrayOfAffiliatePartner5 is populated
+        }
+
     }
 }
 ```

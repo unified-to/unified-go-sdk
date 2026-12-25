@@ -2,6 +2,280 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type GenaiModel1 struct {
+}
+
+func (g GenaiModel1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenaiModel1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-genaimodel1
+// #endregion class-body-genaimodel1
+
+type GenaiModel5Type string
+
+const (
+	GenaiModel5TypeGenaiModel1 GenaiModel5Type = "GenaiModel_1"
+	GenaiModel5TypeStr         GenaiModel5Type = "str"
+	GenaiModel5TypeNumber      GenaiModel5Type = "number"
+	GenaiModel5TypeBoolean     GenaiModel5Type = "boolean"
+)
+
+type GenaiModel5 struct {
+	GenaiModel1 *GenaiModel1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type GenaiModel5Type
+}
+
+func CreateGenaiModel5GenaiModel1(genaiModel1 GenaiModel1) GenaiModel5 {
+	typ := GenaiModel5TypeGenaiModel1
+
+	return GenaiModel5{
+		GenaiModel1: &genaiModel1,
+		Type:        typ,
+	}
+}
+
+func CreateGenaiModel5Str(str string) GenaiModel5 {
+	typ := GenaiModel5TypeStr
+
+	return GenaiModel5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiModel5Number(number float64) GenaiModel5 {
+	typ := GenaiModel5TypeNumber
+
+	return GenaiModel5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiModel5Boolean(boolean bool) GenaiModel5 {
+	typ := GenaiModel5TypeBoolean
+
+	return GenaiModel5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *GenaiModel5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiModel5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var genaiModel1 GenaiModel1 = GenaiModel1{}
+	if err := utils.UnmarshalJSON(data, &genaiModel1, "", true, nil); err == nil {
+		u.GenaiModel1 = &genaiModel1
+		u.Type = GenaiModel5TypeGenaiModel1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiModel5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiModel5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiModel5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiModel5", string(data))
+}
+
+func (u GenaiModel5) MarshalJSON() ([]byte, error) {
+	if u.GenaiModel1 != nil {
+		return utils.MarshalJSON(u.GenaiModel1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiModel5: all fields are null")
+}
+
+type GenaiModelMappedType string
+
+const (
+	GenaiModelMappedTypeMapOfAny           GenaiModelMappedType = "mapOfAny"
+	GenaiModelMappedTypeStr                GenaiModelMappedType = "str"
+	GenaiModelMappedTypeNumber             GenaiModelMappedType = "number"
+	GenaiModelMappedTypeBoolean            GenaiModelMappedType = "boolean"
+	GenaiModelMappedTypeArrayOfGenaiModel5 GenaiModelMappedType = "arrayOfGenaiModel5"
+)
+
+// GenaiModelMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type GenaiModelMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfGenaiModel5 []GenaiModel5  `queryParam:"inline" union:"member"`
+
+	Type GenaiModelMappedType
+}
+
+func CreateGenaiModelMappedMapOfAny(mapOfAny map[string]any) GenaiModelMapped {
+	typ := GenaiModelMappedTypeMapOfAny
+
+	return GenaiModelMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateGenaiModelMappedStr(str string) GenaiModelMapped {
+	typ := GenaiModelMappedTypeStr
+
+	return GenaiModelMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateGenaiModelMappedNumber(number float64) GenaiModelMapped {
+	typ := GenaiModelMappedTypeNumber
+
+	return GenaiModelMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateGenaiModelMappedBoolean(boolean bool) GenaiModelMapped {
+	typ := GenaiModelMappedTypeBoolean
+
+	return GenaiModelMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateGenaiModelMappedArrayOfGenaiModel5(arrayOfGenaiModel5 []GenaiModel5) GenaiModelMapped {
+	typ := GenaiModelMappedTypeArrayOfGenaiModel5
+
+	return GenaiModelMapped{
+		ArrayOfGenaiModel5: arrayOfGenaiModel5,
+		Type:               typ,
+	}
+}
+
+func (u *GenaiModelMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = GenaiModelMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = GenaiModelMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = GenaiModelMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = GenaiModelMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = GenaiModelMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfGenaiModel5 []GenaiModel5 = []GenaiModel5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfGenaiModel5, "", true, nil); err == nil {
+		u.ArrayOfGenaiModel5 = arrayOfGenaiModel5
+		u.Type = GenaiModelMappedTypeArrayOfGenaiModel5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GenaiModelMapped", string(data))
+}
+
+func (u GenaiModelMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfGenaiModel5 != nil {
+		return utils.MarshalJSON(u.ArrayOfGenaiModel5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type GenaiModelMapped: all fields are null")
+}
+
 type GenaiModel struct {
 	Description *string `json:"description,omitempty"`
 	// Whether the model is a decision model (such as TypeSafe Jev or Cloudflare Clef) that answers the typed questions of a genai_decision with answers instead of generating text responses (genai_prompt).
@@ -11,6 +285,8 @@ type GenaiModel struct {
 	// Whether the model accepts images as input (see the images on each prompt message).
 	HasVision *bool   `json:"has_vision,omitempty"`
 	ID        *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *GenaiModelMapped `json:"mapped,omitempty"`
 	// The maximum number of tokens that the model can process in a single response. This limits ensures computational efficiency and resource management.
 	MaxTokens *float64       `json:"max_tokens,omitempty"`
 	Name      *string        `json:"name,omitempty"`
@@ -51,6 +327,13 @@ func (g *GenaiModel) GetID() *string {
 		return nil
 	}
 	return g.ID
+}
+
+func (g *GenaiModel) GetMapped() *GenaiModelMapped {
+	if g == nil {
+		return nil
+	}
+	return g.Mapped
 }
 
 func (g *GenaiModel) GetMaxTokens() *float64 {

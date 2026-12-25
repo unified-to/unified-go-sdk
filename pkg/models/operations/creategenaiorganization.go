@@ -19,6 +19,7 @@ const (
 	CreateGenaiOrganizationQueryParamFieldsDescription CreateGenaiOrganizationQueryParamFields = "description"
 	CreateGenaiOrganizationQueryParamFieldsIsActive    CreateGenaiOrganizationQueryParamFields = "is_active"
 	CreateGenaiOrganizationQueryParamFieldsRaw         CreateGenaiOrganizationQueryParamFields = "raw"
+	CreateGenaiOrganizationQueryParamFieldsMapped      CreateGenaiOrganizationQueryParamFields = "mapped"
 )
 
 func (e CreateGenaiOrganizationQueryParamFields) ToPointer() *CreateGenaiOrganizationQueryParamFields {
@@ -35,6 +36,7 @@ func CreateGenaiOrganizationQueryParamFieldsValues() []CreateGenaiOrganizationQu
 		CreateGenaiOrganizationQueryParamFieldsDescription,
 		CreateGenaiOrganizationQueryParamFieldsIsActive,
 		CreateGenaiOrganizationQueryParamFieldsRaw,
+		CreateGenaiOrganizationQueryParamFieldsMapped,
 	}
 }
 func (e *CreateGenaiOrganizationQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -56,6 +58,8 @@ func (e *CreateGenaiOrganizationQueryParamFields) UnmarshalJSON(data []byte) err
 	case "is_active":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateGenaiOrganizationQueryParamFields(v)
 		return nil
 	default:

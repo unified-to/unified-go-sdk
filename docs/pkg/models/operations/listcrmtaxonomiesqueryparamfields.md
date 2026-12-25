@@ -21,3 +21,4 @@ value := operations.ListCrmTaxonomiesQueryParamFieldsID
 | `ListCrmTaxonomiesQueryParamFieldsType`     | type                                        |
 | `ListCrmTaxonomiesQueryParamFieldsMetadata` | metadata                                    |
 | `ListCrmTaxonomiesQueryParamFieldsRaw`      | raw                                         |
+| `ListCrmTaxonomiesQueryParamFieldsMapped`   | mapped                                      |

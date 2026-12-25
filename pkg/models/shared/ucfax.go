@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type UcFax1 struct {
+}
+
+func (u UcFax1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UcFax1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-ucfax1
+// #endregion class-body-ucfax1
+
+type UcFax5Type string
+
+const (
+	UcFax5TypeUcFax1  UcFax5Type = "UcFax_1"
+	UcFax5TypeStr     UcFax5Type = "str"
+	UcFax5TypeNumber  UcFax5Type = "number"
+	UcFax5TypeBoolean UcFax5Type = "boolean"
+)
+
+type UcFax5 struct {
+	UcFax1  *UcFax1  `queryParam:"inline" union:"member"`
+	Str     *string  `queryParam:"inline" union:"member"`
+	Number  *float64 `queryParam:"inline" union:"member"`
+	Boolean *bool    `queryParam:"inline" union:"member"`
+
+	Type UcFax5Type
+}
+
+func CreateUcFax5UcFax1(ucFax1 UcFax1) UcFax5 {
+	typ := UcFax5TypeUcFax1
+
+	return UcFax5{
+		UcFax1: &ucFax1,
+		Type:   typ,
+	}
+}
+
+func CreateUcFax5Str(str string) UcFax5 {
+	typ := UcFax5TypeStr
+
+	return UcFax5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcFax5Number(number float64) UcFax5 {
+	typ := UcFax5TypeNumber
+
+	return UcFax5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcFax5Boolean(boolean bool) UcFax5 {
+	typ := UcFax5TypeBoolean
+
+	return UcFax5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *UcFax5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcFax5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ucFax1 UcFax1 = UcFax1{}
+	if err := utils.UnmarshalJSON(data, &ucFax1, "", true, nil); err == nil {
+		u.UcFax1 = &ucFax1
+		u.Type = UcFax5TypeUcFax1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcFax5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcFax5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcFax5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcFax5", string(data))
+}
+
+func (u UcFax5) MarshalJSON() ([]byte, error) {
+	if u.UcFax1 != nil {
+		return utils.MarshalJSON(u.UcFax1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcFax5: all fields are null")
+}
+
+type UcFaxMappedType string
+
+const (
+	UcFaxMappedTypeMapOfAny      UcFaxMappedType = "mapOfAny"
+	UcFaxMappedTypeStr           UcFaxMappedType = "str"
+	UcFaxMappedTypeNumber        UcFaxMappedType = "number"
+	UcFaxMappedTypeBoolean       UcFaxMappedType = "boolean"
+	UcFaxMappedTypeArrayOfUcFax5 UcFaxMappedType = "arrayOfUcFax5"
+)
+
+// UcFaxMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type UcFaxMapped struct {
+	MapOfAny      map[string]any `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+	ArrayOfUcFax5 []UcFax5       `queryParam:"inline" union:"member"`
+
+	Type UcFaxMappedType
+}
+
+func CreateUcFaxMappedMapOfAny(mapOfAny map[string]any) UcFaxMapped {
+	typ := UcFaxMappedTypeMapOfAny
+
+	return UcFaxMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateUcFaxMappedStr(str string) UcFaxMapped {
+	typ := UcFaxMappedTypeStr
+
+	return UcFaxMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcFaxMappedNumber(number float64) UcFaxMapped {
+	typ := UcFaxMappedTypeNumber
+
+	return UcFaxMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcFaxMappedBoolean(boolean bool) UcFaxMapped {
+	typ := UcFaxMappedTypeBoolean
+
+	return UcFaxMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateUcFaxMappedArrayOfUcFax5(arrayOfUcFax5 []UcFax5) UcFaxMapped {
+	typ := UcFaxMappedTypeArrayOfUcFax5
+
+	return UcFaxMapped{
+		ArrayOfUcFax5: arrayOfUcFax5,
+		Type:          typ,
+	}
+}
+
+func (u *UcFaxMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcFaxMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = UcFaxMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcFaxMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcFaxMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcFaxMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfUcFax5 []UcFax5 = []UcFax5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfUcFax5, "", true, nil); err == nil {
+		u.ArrayOfUcFax5 = arrayOfUcFax5
+		u.Type = UcFaxMappedTypeArrayOfUcFax5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcFaxMapped", string(data))
+}
+
+func (u UcFaxMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfUcFax5 != nil {
+		return utils.MarshalJSON(u.ArrayOfUcFax5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcFaxMapped: all fields are null")
+}
 
 // UcFaxStatus - The current or final status of the fax
 type UcFaxStatus string
@@ -95,6 +365,8 @@ type UcFax struct {
 	FromTelephone *string `json:"from_telephone,omitempty"`
 	// Unique identifier for this fax object
 	ID *string `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *UcFaxMapped `json:"mapped,omitempty"`
 	// URL of the fax document (PDF); on create, a public URL of the document to send
 	MediaURL *string      `json:"media_url,omitempty"`
 	Metadata []UcMetadata `json:"metadata,omitempty"`
@@ -165,6 +437,13 @@ func (u *UcFax) GetID() *string {
 		return nil
 	}
 	return u.ID
+}
+
+func (u *UcFax) GetMapped() *UcFaxMapped {
+	if u == nil {
+		return nil
+	}
+	return u.Mapped
 }
 
 func (u *UcFax) GetMediaURL() *string {

@@ -2,6 +2,280 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type AdsPromoted1 struct {
+}
+
+func (a AdsPromoted1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsPromoted1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adspromoted1
+// #endregion class-body-adspromoted1
+
+type AdsPromoted5Type string
+
+const (
+	AdsPromoted5TypeAdsPromoted1 AdsPromoted5Type = "AdsPromoted_1"
+	AdsPromoted5TypeStr          AdsPromoted5Type = "str"
+	AdsPromoted5TypeNumber       AdsPromoted5Type = "number"
+	AdsPromoted5TypeBoolean      AdsPromoted5Type = "boolean"
+)
+
+type AdsPromoted5 struct {
+	AdsPromoted1 *AdsPromoted1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type AdsPromoted5Type
+}
+
+func CreateAdsPromoted5AdsPromoted1(adsPromoted1 AdsPromoted1) AdsPromoted5 {
+	typ := AdsPromoted5TypeAdsPromoted1
+
+	return AdsPromoted5{
+		AdsPromoted1: &adsPromoted1,
+		Type:         typ,
+	}
+}
+
+func CreateAdsPromoted5Str(str string) AdsPromoted5 {
+	typ := AdsPromoted5TypeStr
+
+	return AdsPromoted5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsPromoted5Number(number float64) AdsPromoted5 {
+	typ := AdsPromoted5TypeNumber
+
+	return AdsPromoted5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsPromoted5Boolean(boolean bool) AdsPromoted5 {
+	typ := AdsPromoted5TypeBoolean
+
+	return AdsPromoted5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsPromoted5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsPromoted5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsPromoted1 AdsPromoted1 = AdsPromoted1{}
+	if err := utils.UnmarshalJSON(data, &adsPromoted1, "", true, nil); err == nil {
+		u.AdsPromoted1 = &adsPromoted1
+		u.Type = AdsPromoted5TypeAdsPromoted1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsPromoted5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsPromoted5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsPromoted5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsPromoted5", string(data))
+}
+
+func (u AdsPromoted5) MarshalJSON() ([]byte, error) {
+	if u.AdsPromoted1 != nil {
+		return utils.MarshalJSON(u.AdsPromoted1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsPromoted5: all fields are null")
+}
+
+type AdsPromotedMappedType string
+
+const (
+	AdsPromotedMappedTypeMapOfAny            AdsPromotedMappedType = "mapOfAny"
+	AdsPromotedMappedTypeStr                 AdsPromotedMappedType = "str"
+	AdsPromotedMappedTypeNumber              AdsPromotedMappedType = "number"
+	AdsPromotedMappedTypeBoolean             AdsPromotedMappedType = "boolean"
+	AdsPromotedMappedTypeArrayOfAdsPromoted5 AdsPromotedMappedType = "arrayOfAdsPromoted5"
+)
+
+// AdsPromotedMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsPromotedMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAdsPromoted5 []AdsPromoted5 `queryParam:"inline" union:"member"`
+
+	Type AdsPromotedMappedType
+}
+
+func CreateAdsPromotedMappedMapOfAny(mapOfAny map[string]any) AdsPromotedMapped {
+	typ := AdsPromotedMappedTypeMapOfAny
+
+	return AdsPromotedMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsPromotedMappedStr(str string) AdsPromotedMapped {
+	typ := AdsPromotedMappedTypeStr
+
+	return AdsPromotedMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsPromotedMappedNumber(number float64) AdsPromotedMapped {
+	typ := AdsPromotedMappedTypeNumber
+
+	return AdsPromotedMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsPromotedMappedBoolean(boolean bool) AdsPromotedMapped {
+	typ := AdsPromotedMappedTypeBoolean
+
+	return AdsPromotedMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsPromotedMappedArrayOfAdsPromoted5(arrayOfAdsPromoted5 []AdsPromoted5) AdsPromotedMapped {
+	typ := AdsPromotedMappedTypeArrayOfAdsPromoted5
+
+	return AdsPromotedMapped{
+		ArrayOfAdsPromoted5: arrayOfAdsPromoted5,
+		Type:                typ,
+	}
+}
+
+func (u *AdsPromotedMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsPromotedMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsPromotedMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsPromotedMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsPromotedMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsPromotedMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsPromoted5 []AdsPromoted5 = []AdsPromoted5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsPromoted5, "", true, nil); err == nil {
+		u.ArrayOfAdsPromoted5 = arrayOfAdsPromoted5
+		u.Type = AdsPromotedMappedTypeArrayOfAdsPromoted5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsPromotedMapped", string(data))
+}
+
+func (u AdsPromotedMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsPromoted5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsPromoted5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsPromotedMapped: all fields are null")
+}
+
 // AdsPromotedType - Promoted entity types for ads_promoted list endpoint
 type AdsPromotedType string
 
@@ -65,10 +339,12 @@ func (e *AdsPromotedType) IsExact() bool {
 
 // AdsPromoted - Promoted entity (e.g. page, app, product, tweet) for ads create
 type AdsPromoted struct {
-	ID       string         `json:"id"`
-	Metadata []AdsMetadata  `json:"metadata,omitempty"`
-	Name     *string        `json:"name,omitempty"`
-	Raw      map[string]any `json:"raw,omitempty"`
+	ID string `json:"id"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AdsPromotedMapped `json:"mapped,omitempty"`
+	Metadata []AdsMetadata      `json:"metadata,omitempty"`
+	Name     *string            `json:"name,omitempty"`
+	Raw      map[string]any     `json:"raw,omitempty"`
 	// Promoted entity types for ads_promoted list endpoint
 	Type AdsPromotedType `json:"type"`
 }
@@ -78,6 +354,13 @@ func (a *AdsPromoted) GetID() string {
 		return ""
 	}
 	return a.ID
+}
+
+func (a *AdsPromoted) GetMapped() *AdsPromotedMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsPromoted) GetMetadata() []AdsMetadata {

@@ -28,3 +28,4 @@ value := operations.ListAtsScorecardsQueryParamFieldsID
 | `ListAtsScorecardsQueryParamFieldsQuestions`      | questions                                         |
 | `ListAtsScorecardsQueryParamFieldsMetadata`       | metadata                                          |
 | `ListAtsScorecardsQueryParamFieldsRaw`            | raw                                               |
+| `ListAtsScorecardsQueryParamFieldsMapped`         | mapped                                            |

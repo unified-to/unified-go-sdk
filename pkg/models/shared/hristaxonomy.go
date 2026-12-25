@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type HrisTaxonomy1 struct {
+}
+
+func (h HrisTaxonomy1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(h, "", false)
+}
+
+func (h *HrisTaxonomy1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &h, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-hristaxonomy1
+// #endregion class-body-hristaxonomy1
+
+type HrisTaxonomy5Type string
+
+const (
+	HrisTaxonomy5TypeHrisTaxonomy1 HrisTaxonomy5Type = "HrisTaxonomy_1"
+	HrisTaxonomy5TypeStr           HrisTaxonomy5Type = "str"
+	HrisTaxonomy5TypeNumber        HrisTaxonomy5Type = "number"
+	HrisTaxonomy5TypeBoolean       HrisTaxonomy5Type = "boolean"
+)
+
+type HrisTaxonomy5 struct {
+	HrisTaxonomy1 *HrisTaxonomy1 `queryParam:"inline" union:"member"`
+	Str           *string        `queryParam:"inline" union:"member"`
+	Number        *float64       `queryParam:"inline" union:"member"`
+	Boolean       *bool          `queryParam:"inline" union:"member"`
+
+	Type HrisTaxonomy5Type
+}
+
+func CreateHrisTaxonomy5HrisTaxonomy1(hrisTaxonomy1 HrisTaxonomy1) HrisTaxonomy5 {
+	typ := HrisTaxonomy5TypeHrisTaxonomy1
+
+	return HrisTaxonomy5{
+		HrisTaxonomy1: &hrisTaxonomy1,
+		Type:          typ,
+	}
+}
+
+func CreateHrisTaxonomy5Str(str string) HrisTaxonomy5 {
+	typ := HrisTaxonomy5TypeStr
+
+	return HrisTaxonomy5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisTaxonomy5Number(number float64) HrisTaxonomy5 {
+	typ := HrisTaxonomy5TypeNumber
+
+	return HrisTaxonomy5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisTaxonomy5Boolean(boolean bool) HrisTaxonomy5 {
+	typ := HrisTaxonomy5TypeBoolean
+
+	return HrisTaxonomy5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *HrisTaxonomy5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisTaxonomy5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var hrisTaxonomy1 HrisTaxonomy1 = HrisTaxonomy1{}
+	if err := utils.UnmarshalJSON(data, &hrisTaxonomy1, "", true, nil); err == nil {
+		u.HrisTaxonomy1 = &hrisTaxonomy1
+		u.Type = HrisTaxonomy5TypeHrisTaxonomy1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisTaxonomy5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisTaxonomy5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisTaxonomy5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisTaxonomy5", string(data))
+}
+
+func (u HrisTaxonomy5) MarshalJSON() ([]byte, error) {
+	if u.HrisTaxonomy1 != nil {
+		return utils.MarshalJSON(u.HrisTaxonomy1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisTaxonomy5: all fields are null")
+}
+
+type HrisTaxonomyMappedType string
+
+const (
+	HrisTaxonomyMappedTypeMapOfAny             HrisTaxonomyMappedType = "mapOfAny"
+	HrisTaxonomyMappedTypeStr                  HrisTaxonomyMappedType = "str"
+	HrisTaxonomyMappedTypeNumber               HrisTaxonomyMappedType = "number"
+	HrisTaxonomyMappedTypeBoolean              HrisTaxonomyMappedType = "boolean"
+	HrisTaxonomyMappedTypeArrayOfHrisTaxonomy5 HrisTaxonomyMappedType = "arrayOfHrisTaxonomy5"
+)
+
+// HrisTaxonomyMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type HrisTaxonomyMapped struct {
+	MapOfAny             map[string]any  `queryParam:"inline" union:"member"`
+	Str                  *string         `queryParam:"inline" union:"member"`
+	Number               *float64        `queryParam:"inline" union:"member"`
+	Boolean              *bool           `queryParam:"inline" union:"member"`
+	ArrayOfHrisTaxonomy5 []HrisTaxonomy5 `queryParam:"inline" union:"member"`
+
+	Type HrisTaxonomyMappedType
+}
+
+func CreateHrisTaxonomyMappedMapOfAny(mapOfAny map[string]any) HrisTaxonomyMapped {
+	typ := HrisTaxonomyMappedTypeMapOfAny
+
+	return HrisTaxonomyMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateHrisTaxonomyMappedStr(str string) HrisTaxonomyMapped {
+	typ := HrisTaxonomyMappedTypeStr
+
+	return HrisTaxonomyMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateHrisTaxonomyMappedNumber(number float64) HrisTaxonomyMapped {
+	typ := HrisTaxonomyMappedTypeNumber
+
+	return HrisTaxonomyMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateHrisTaxonomyMappedBoolean(boolean bool) HrisTaxonomyMapped {
+	typ := HrisTaxonomyMappedTypeBoolean
+
+	return HrisTaxonomyMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateHrisTaxonomyMappedArrayOfHrisTaxonomy5(arrayOfHrisTaxonomy5 []HrisTaxonomy5) HrisTaxonomyMapped {
+	typ := HrisTaxonomyMappedTypeArrayOfHrisTaxonomy5
+
+	return HrisTaxonomyMapped{
+		ArrayOfHrisTaxonomy5: arrayOfHrisTaxonomy5,
+		Type:                 typ,
+	}
+}
+
+func (u *HrisTaxonomyMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = HrisTaxonomyMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = HrisTaxonomyMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = HrisTaxonomyMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = HrisTaxonomyMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = HrisTaxonomyMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfHrisTaxonomy5 []HrisTaxonomy5 = []HrisTaxonomy5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfHrisTaxonomy5, "", true, nil); err == nil {
+		u.ArrayOfHrisTaxonomy5 = arrayOfHrisTaxonomy5
+		u.Type = HrisTaxonomyMappedTypeArrayOfHrisTaxonomy5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for HrisTaxonomyMapped", string(data))
+}
+
+func (u HrisTaxonomyMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfHrisTaxonomy5 != nil {
+		return utils.MarshalJSON(u.ArrayOfHrisTaxonomy5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type HrisTaxonomyMapped: all fields are null")
+}
 
 // HrisTaxonomyType - the kind of taxonomy item: skill, knowledge, competence, ability, certification or role/occupation
 type HrisTaxonomyType string
@@ -59,10 +329,12 @@ type HrisTaxonomy struct {
 	CreatedAt   *time.Time `json:"created_at,omitempty"`
 	Description *string    `json:"description,omitempty"`
 	// 1st-level grouping (broadest)
-	Domain   *string        `json:"domain,omitempty"`
-	ID       *string        `json:"id,omitempty"`
-	IsActive *bool          `json:"is_active,omitempty"`
-	Metadata []HrisMetadata `json:"metadata,omitempty"`
+	Domain   *string `json:"domain,omitempty"`
+	ID       *string `json:"id,omitempty"`
+	IsActive *bool   `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *HrisTaxonomyMapped `json:"mapped,omitempty"`
+	Metadata []HrisMetadata      `json:"metadata,omitempty"`
 	// the preferred label of the skill/role
 	Name *string `json:"name,omitempty"`
 	// id of the parent taxonomy item, for providers exposing arbitrary-depth trees
@@ -138,6 +410,13 @@ func (h *HrisTaxonomy) GetIsActive() *bool {
 		return nil
 	}
 	return h.IsActive
+}
+
+func (h *HrisTaxonomy) GetMapped() *HrisTaxonomyMapped {
+	if h == nil {
+		return nil
+	}
+	return h.Mapped
 }
 
 func (h *HrisTaxonomy) GetMetadata() []HrisMetadata {

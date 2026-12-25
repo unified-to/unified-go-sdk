@@ -36,6 +36,7 @@ const (
 	GetAnalyticsSessionQueryParamFieldsIsConversion    GetAnalyticsSessionQueryParamFields = "is_conversion"
 	GetAnalyticsSessionQueryParamFieldsMetadata        GetAnalyticsSessionQueryParamFields = "metadata"
 	GetAnalyticsSessionQueryParamFieldsRaw             GetAnalyticsSessionQueryParamFields = "raw"
+	GetAnalyticsSessionQueryParamFieldsMapped          GetAnalyticsSessionQueryParamFields = "mapped"
 )
 
 func (e GetAnalyticsSessionQueryParamFields) ToPointer() *GetAnalyticsSessionQueryParamFields {
@@ -69,6 +70,7 @@ func GetAnalyticsSessionQueryParamFieldsValues() []GetAnalyticsSessionQueryParam
 		GetAnalyticsSessionQueryParamFieldsIsConversion,
 		GetAnalyticsSessionQueryParamFieldsMetadata,
 		GetAnalyticsSessionQueryParamFieldsRaw,
+		GetAnalyticsSessionQueryParamFieldsMapped,
 	}
 }
 func (e *GetAnalyticsSessionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -124,6 +126,8 @@ func (e *GetAnalyticsSessionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = GetAnalyticsSessionQueryParamFields(v)
 		return nil
 	default:

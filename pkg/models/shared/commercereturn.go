@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type CommerceReturn1 struct {
+}
+
+func (c CommerceReturn1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CommerceReturn1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-commercereturn1
+// #endregion class-body-commercereturn1
+
+type CommerceReturn5Type string
+
+const (
+	CommerceReturn5TypeCommerceReturn1 CommerceReturn5Type = "CommerceReturn_1"
+	CommerceReturn5TypeStr             CommerceReturn5Type = "str"
+	CommerceReturn5TypeNumber          CommerceReturn5Type = "number"
+	CommerceReturn5TypeBoolean         CommerceReturn5Type = "boolean"
+)
+
+type CommerceReturn5 struct {
+	CommerceReturn1 *CommerceReturn1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type CommerceReturn5Type
+}
+
+func CreateCommerceReturn5CommerceReturn1(commerceReturn1 CommerceReturn1) CommerceReturn5 {
+	typ := CommerceReturn5TypeCommerceReturn1
+
+	return CommerceReturn5{
+		CommerceReturn1: &commerceReturn1,
+		Type:            typ,
+	}
+}
+
+func CreateCommerceReturn5Str(str string) CommerceReturn5 {
+	typ := CommerceReturn5TypeStr
+
+	return CommerceReturn5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceReturn5Number(number float64) CommerceReturn5 {
+	typ := CommerceReturn5TypeNumber
+
+	return CommerceReturn5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceReturn5Boolean(boolean bool) CommerceReturn5 {
+	typ := CommerceReturn5TypeBoolean
+
+	return CommerceReturn5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *CommerceReturn5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceReturn5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var commerceReturn1 CommerceReturn1 = CommerceReturn1{}
+	if err := utils.UnmarshalJSON(data, &commerceReturn1, "", true, nil); err == nil {
+		u.CommerceReturn1 = &commerceReturn1
+		u.Type = CommerceReturn5TypeCommerceReturn1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceReturn5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceReturn5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceReturn5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceReturn5", string(data))
+}
+
+func (u CommerceReturn5) MarshalJSON() ([]byte, error) {
+	if u.CommerceReturn1 != nil {
+		return utils.MarshalJSON(u.CommerceReturn1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceReturn5: all fields are null")
+}
+
+type CommerceReturnMappedType string
+
+const (
+	CommerceReturnMappedTypeMapOfAny               CommerceReturnMappedType = "mapOfAny"
+	CommerceReturnMappedTypeStr                    CommerceReturnMappedType = "str"
+	CommerceReturnMappedTypeNumber                 CommerceReturnMappedType = "number"
+	CommerceReturnMappedTypeBoolean                CommerceReturnMappedType = "boolean"
+	CommerceReturnMappedTypeArrayOfCommerceReturn5 CommerceReturnMappedType = "arrayOfCommerceReturn5"
+)
+
+// CommerceReturnMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type CommerceReturnMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfCommerceReturn5 []CommerceReturn5 `queryParam:"inline" union:"member"`
+
+	Type CommerceReturnMappedType
+}
+
+func CreateCommerceReturnMappedMapOfAny(mapOfAny map[string]any) CommerceReturnMapped {
+	typ := CommerceReturnMappedTypeMapOfAny
+
+	return CommerceReturnMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateCommerceReturnMappedStr(str string) CommerceReturnMapped {
+	typ := CommerceReturnMappedTypeStr
+
+	return CommerceReturnMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateCommerceReturnMappedNumber(number float64) CommerceReturnMapped {
+	typ := CommerceReturnMappedTypeNumber
+
+	return CommerceReturnMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateCommerceReturnMappedBoolean(boolean bool) CommerceReturnMapped {
+	typ := CommerceReturnMappedTypeBoolean
+
+	return CommerceReturnMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateCommerceReturnMappedArrayOfCommerceReturn5(arrayOfCommerceReturn5 []CommerceReturn5) CommerceReturnMapped {
+	typ := CommerceReturnMappedTypeArrayOfCommerceReturn5
+
+	return CommerceReturnMapped{
+		ArrayOfCommerceReturn5: arrayOfCommerceReturn5,
+		Type:                   typ,
+	}
+}
+
+func (u *CommerceReturnMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = CommerceReturnMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = CommerceReturnMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = CommerceReturnMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = CommerceReturnMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = CommerceReturnMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfCommerceReturn5 []CommerceReturn5 = []CommerceReturn5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfCommerceReturn5, "", true, nil); err == nil {
+		u.ArrayOfCommerceReturn5 = arrayOfCommerceReturn5
+		u.Type = CommerceReturnMappedTypeArrayOfCommerceReturn5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CommerceReturnMapped", string(data))
+}
+
+func (u CommerceReturnMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfCommerceReturn5 != nil {
+		return utils.MarshalJSON(u.ArrayOfCommerceReturn5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type CommerceReturnMapped: all fields are null")
+}
 
 type CommerceReturnStatus string
 
@@ -55,9 +325,11 @@ type CommerceReturn struct {
 	CustomerName  *string                  `json:"customer_name,omitempty"`
 	ID            *string                  `json:"id,omitempty"`
 	Lineitems     []CommerceReturnLineitem `json:"lineitems,omitempty"`
-	Metadata      []CommerceMetadata       `json:"metadata,omitempty"`
-	OrderID       *string                  `json:"order_id,omitempty"`
-	Raw           map[string]any           `json:"raw,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *CommerceReturnMapped `json:"mapped,omitempty"`
+	Metadata []CommerceMetadata    `json:"metadata,omitempty"`
+	OrderID  *string               `json:"order_id,omitempty"`
+	Raw      map[string]any        `json:"raw,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
 	ReturnByAt        *time.Time            `json:"return_by_at,omitempty"`
 	Status            *CommerceReturnStatus `json:"status,omitempty"`
@@ -118,6 +390,13 @@ func (c *CommerceReturn) GetLineitems() []CommerceReturnLineitem {
 		return nil
 	}
 	return c.Lineitems
+}
+
+func (c *CommerceReturn) GetMapped() *CommerceReturnMapped {
+	if c == nil {
+		return nil
+	}
+	return c.Mapped
 }
 
 func (c *CommerceReturn) GetMetadata() []CommerceMetadata {

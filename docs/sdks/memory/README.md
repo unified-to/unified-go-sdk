@@ -41,7 +41,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("e2ace49e-9daa-4e84-8371-f5b96945cd02"),
+            ID: unifiedgosdk.Pointer("3d2769b5-2cd8-4f82-814c-5e68571733f0"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -60,7 +60,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-15T04:46:11.649Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-15T11:42:41.905Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -69,7 +69,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```
@@ -107,6 +119,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -124,7 +137,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```
@@ -231,7 +256,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("c87d5bc6-17ca-40db-9499-8d16eb519402"),
+            ID: unifiedgosdk.Pointer("3695e54d-fcf2-49d9-8ab3-d99c77a98993"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -250,7 +275,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-15T04:46:11.649Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-15T11:42:41.907Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -260,7 +285,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```
@@ -368,7 +405,7 @@ func main() {
         GenaiMemory: shared.GenaiMemory{
             Content: unifiedgosdk.Pointer("Spiculum deserunt comitatus despecto. Aveho utroque accedo vinitor repellendus tam curis corona eos vobis."),
             CreatedAt: types.MustNewTimeFromString("2021-10-22T04:14:41.668Z"),
-            ID: unifiedgosdk.Pointer("c87d5bc6-17ca-40db-9499-8d16eb519402"),
+            ID: unifiedgosdk.Pointer("3695e54d-fcf2-49d9-8ab3-d99c77a98993"),
             Metadata: []shared.GenaiMetadata{
                 shared.GenaiMetadata{
                     ExtraData: unifiedgosdk.Pointer(shared.CreateGenaiMetadataExtraDataMapOfAny(
@@ -387,7 +424,7 @@ func main() {
             },
             Name: unifiedgosdk.Pointer("tabella.md"),
             Type: shared.GenaiMemoryTypeMemory.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-05-15T04:46:11.649Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-05-15T11:42:41.907Z"),
             UserIdentifier: unifiedgosdk.Pointer("70613433-847d-4db6-a8ea-96a2d7513dad"),
         },
         ConnectionID: "<id>",
@@ -397,7 +434,19 @@ func main() {
         log.Fatal(err)
     }
     if res.GenaiMemory != nil {
-        // handle response
+        switch res.GenaiMemory.Mapped.Type {
+            case shared.GenaiMemoryMappedTypeMapOfAny:
+                // res.GenaiMemory.Mapped.MapOfAny is populated
+            case shared.GenaiMemoryMappedTypeStr:
+                // res.GenaiMemory.Mapped.Str is populated
+            case shared.GenaiMemoryMappedTypeNumber:
+                // res.GenaiMemory.Mapped.Number is populated
+            case shared.GenaiMemoryMappedTypeBoolean:
+                // res.GenaiMemory.Mapped.Boolean is populated
+            case shared.GenaiMemoryMappedTypeArrayOfGenaiMemory5:
+                // res.GenaiMemory.Mapped.ArrayOfGenaiMemory5 is populated
+        }
+
     }
 }
 ```

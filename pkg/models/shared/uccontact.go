@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type UcContact1 struct {
+}
+
+func (u UcContact1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UcContact1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-uccontact1
+// #endregion class-body-uccontact1
+
+type UcContact5Type string
+
+const (
+	UcContact5TypeUcContact1 UcContact5Type = "UcContact_1"
+	UcContact5TypeStr        UcContact5Type = "str"
+	UcContact5TypeNumber     UcContact5Type = "number"
+	UcContact5TypeBoolean    UcContact5Type = "boolean"
+)
+
+type UcContact5 struct {
+	UcContact1 *UcContact1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type UcContact5Type
+}
+
+func CreateUcContact5UcContact1(ucContact1 UcContact1) UcContact5 {
+	typ := UcContact5TypeUcContact1
+
+	return UcContact5{
+		UcContact1: &ucContact1,
+		Type:       typ,
+	}
+}
+
+func CreateUcContact5Str(str string) UcContact5 {
+	typ := UcContact5TypeStr
+
+	return UcContact5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcContact5Number(number float64) UcContact5 {
+	typ := UcContact5TypeNumber
+
+	return UcContact5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcContact5Boolean(boolean bool) UcContact5 {
+	typ := UcContact5TypeBoolean
+
+	return UcContact5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *UcContact5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcContact5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ucContact1 UcContact1 = UcContact1{}
+	if err := utils.UnmarshalJSON(data, &ucContact1, "", true, nil); err == nil {
+		u.UcContact1 = &ucContact1
+		u.Type = UcContact5TypeUcContact1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcContact5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcContact5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcContact5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcContact5", string(data))
+}
+
+func (u UcContact5) MarshalJSON() ([]byte, error) {
+	if u.UcContact1 != nil {
+		return utils.MarshalJSON(u.UcContact1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcContact5: all fields are null")
+}
+
+type UcContactMappedType string
+
+const (
+	UcContactMappedTypeMapOfAny          UcContactMappedType = "mapOfAny"
+	UcContactMappedTypeStr               UcContactMappedType = "str"
+	UcContactMappedTypeNumber            UcContactMappedType = "number"
+	UcContactMappedTypeBoolean           UcContactMappedType = "boolean"
+	UcContactMappedTypeArrayOfUcContact5 UcContactMappedType = "arrayOfUcContact5"
+)
+
+// UcContactMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type UcContactMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfUcContact5 []UcContact5   `queryParam:"inline" union:"member"`
+
+	Type UcContactMappedType
+}
+
+func CreateUcContactMappedMapOfAny(mapOfAny map[string]any) UcContactMapped {
+	typ := UcContactMappedTypeMapOfAny
+
+	return UcContactMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateUcContactMappedStr(str string) UcContactMapped {
+	typ := UcContactMappedTypeStr
+
+	return UcContactMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcContactMappedNumber(number float64) UcContactMapped {
+	typ := UcContactMappedTypeNumber
+
+	return UcContactMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcContactMappedBoolean(boolean bool) UcContactMapped {
+	typ := UcContactMappedTypeBoolean
+
+	return UcContactMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateUcContactMappedArrayOfUcContact5(arrayOfUcContact5 []UcContact5) UcContactMapped {
+	typ := UcContactMappedTypeArrayOfUcContact5
+
+	return UcContactMapped{
+		ArrayOfUcContact5: arrayOfUcContact5,
+		Type:              typ,
+	}
+}
+
+func (u *UcContactMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcContactMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = UcContactMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcContactMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcContactMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcContactMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfUcContact5 []UcContact5 = []UcContact5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfUcContact5, "", true, nil); err == nil {
+		u.ArrayOfUcContact5 = arrayOfUcContact5
+		u.Type = UcContactMappedTypeArrayOfUcContact5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcContactMapped", string(data))
+}
+
+func (u UcContactMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfUcContact5 != nil {
+		return utils.MarshalJSON(u.ArrayOfUcContact5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcContactMapped: all fields are null")
+}
 
 // UcContact - A contact represents a person that optionally is associated with a call
 type UcContact struct {
@@ -19,9 +289,11 @@ type UcContact struct {
 	Emails    []UcEmail `json:"emails,omitempty"`
 	FirstName *string   `json:"first_name,omitempty"`
 	// Unique identifier for this contact object
-	ID       *string      `json:"id,omitempty"`
-	LastName *string      `json:"last_name,omitempty"`
-	Metadata []UcMetadata `json:"metadata,omitempty"`
+	ID       *string `json:"id,omitempty"`
+	LastName *string `json:"last_name,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *UcContactMapped `json:"mapped,omitempty"`
+	Metadata []UcMetadata     `json:"metadata,omitempty"`
 	// The name of the contact
 	Name *string `json:"name,omitempty"`
 	// The raw data returned by the integration for this contact
@@ -92,6 +364,13 @@ func (u *UcContact) GetLastName() *string {
 		return nil
 	}
 	return u.LastName
+}
+
+func (u *UcContact) GetMapped() *UcContactMapped {
+	if u == nil {
+		return nil
+	}
+	return u.Mapped
 }
 
 func (u *UcContact) GetMetadata() []UcMetadata {

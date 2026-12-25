@@ -28,3 +28,4 @@ value := operations.CreateAtsCompanyQueryParamFieldsID
 | `CreateAtsCompanyQueryParamFieldsFees`         | fees                                           |
 | `CreateAtsCompanyQueryParamFieldsLogoURL`      | logo_url                                       |
 | `CreateAtsCompanyQueryParamFieldsRaw`          | raw                                            |
+| `CreateAtsCompanyQueryParamFieldsMapped`       | mapped                                         |

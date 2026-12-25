@@ -24,3 +24,4 @@ value := operations.PatchLegalPracticeareaQueryParamFieldsID
 | `PatchLegalPracticeareaQueryParamFieldsIsActive`  | is_active                                         |
 | `PatchLegalPracticeareaQueryParamFieldsMetadata`  | metadata                                          |
 | `PatchLegalPracticeareaQueryParamFieldsRaw`       | raw                                               |
+| `PatchLegalPracticeareaQueryParamFieldsMapped`    | mapped                                            |

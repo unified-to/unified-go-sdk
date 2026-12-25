@@ -41,11 +41,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("d6c0132d-3f5c-47ef-b6a7-3e93b7c96672"),
+            ID: unifiedgosdk.Pointer("276834ed-0b5e-4910-a729-5f6d232cd9eb"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-29T00:55:14.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-29T06:08:21.369Z"),
         },
         ConnectionID: "<id>",
     })
@@ -53,7 +53,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```
@@ -91,6 +103,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -108,7 +121,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```
@@ -215,11 +240,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("a46e19c6-f060-4a76-acae-cf09c2fec115"),
+            ID: unifiedgosdk.Pointer("e6dcc9f0-3cd7-4344-a032-196111e5d277"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-29T00:55:14.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-29T06:08:21.370Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -228,7 +253,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```
@@ -336,11 +373,11 @@ func main() {
         PlmBomline: shared.PlmBomline{
             CreatedAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
             EffectiveAt: types.MustNewTimeFromString("2022-04-02T07:09:29.598Z"),
-            ID: unifiedgosdk.Pointer("a46e19c6-f060-4a76-acae-cf09c2fec115"),
+            ID: unifiedgosdk.Pointer("e6dcc9f0-3cd7-4344-a032-196111e5d277"),
             Quantity: unifiedgosdk.Pointer[float64](7.0),
             ReferenceDesignators: []string{},
             UnitOfMeasure: unifiedgosdk.Pointer("EA"),
-            UpdatedAt: types.MustNewTimeFromString("2023-04-29T00:55:14.403Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-04-29T06:08:21.370Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -349,7 +386,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PlmBomline != nil {
-        // handle response
+        switch res.PlmBomline.Mapped.Type {
+            case shared.PlmBomlineMappedTypeMapOfAny:
+                // res.PlmBomline.Mapped.MapOfAny is populated
+            case shared.PlmBomlineMappedTypeStr:
+                // res.PlmBomline.Mapped.Str is populated
+            case shared.PlmBomlineMappedTypeNumber:
+                // res.PlmBomline.Mapped.Number is populated
+            case shared.PlmBomlineMappedTypeBoolean:
+                // res.PlmBomline.Mapped.Boolean is populated
+            case shared.PlmBomlineMappedTypeArrayOfPlmBomline5:
+                // res.PlmBomline.Mapped.ArrayOfPlmBomline5 is populated
+        }
+
     }
 }
 ```

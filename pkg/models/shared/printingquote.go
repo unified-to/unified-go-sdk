@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type PrintingQuote1 struct {
+}
+
+func (p PrintingQuote1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(p, "", false)
+}
+
+func (p *PrintingQuote1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-printingquote1
+// #endregion class-body-printingquote1
+
+type PrintingQuote5Type string
+
+const (
+	PrintingQuote5TypePrintingQuote1 PrintingQuote5Type = "PrintingQuote_1"
+	PrintingQuote5TypeStr            PrintingQuote5Type = "str"
+	PrintingQuote5TypeNumber         PrintingQuote5Type = "number"
+	PrintingQuote5TypeBoolean        PrintingQuote5Type = "boolean"
+)
+
+type PrintingQuote5 struct {
+	PrintingQuote1 *PrintingQuote1 `queryParam:"inline" union:"member"`
+	Str            *string         `queryParam:"inline" union:"member"`
+	Number         *float64        `queryParam:"inline" union:"member"`
+	Boolean        *bool           `queryParam:"inline" union:"member"`
+
+	Type PrintingQuote5Type
+}
+
+func CreatePrintingQuote5PrintingQuote1(printingQuote1 PrintingQuote1) PrintingQuote5 {
+	typ := PrintingQuote5TypePrintingQuote1
+
+	return PrintingQuote5{
+		PrintingQuote1: &printingQuote1,
+		Type:           typ,
+	}
+}
+
+func CreatePrintingQuote5Str(str string) PrintingQuote5 {
+	typ := PrintingQuote5TypeStr
+
+	return PrintingQuote5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingQuote5Number(number float64) PrintingQuote5 {
+	typ := PrintingQuote5TypeNumber
+
+	return PrintingQuote5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingQuote5Boolean(boolean bool) PrintingQuote5 {
+	typ := PrintingQuote5TypeBoolean
+
+	return PrintingQuote5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *PrintingQuote5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingQuote5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var printingQuote1 PrintingQuote1 = PrintingQuote1{}
+	if err := utils.UnmarshalJSON(data, &printingQuote1, "", true, nil); err == nil {
+		u.PrintingQuote1 = &printingQuote1
+		u.Type = PrintingQuote5TypePrintingQuote1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingQuote5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingQuote5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingQuote5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingQuote5", string(data))
+}
+
+func (u PrintingQuote5) MarshalJSON() ([]byte, error) {
+	if u.PrintingQuote1 != nil {
+		return utils.MarshalJSON(u.PrintingQuote1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingQuote5: all fields are null")
+}
+
+type PrintingQuoteMappedType string
+
+const (
+	PrintingQuoteMappedTypeMapOfAny              PrintingQuoteMappedType = "mapOfAny"
+	PrintingQuoteMappedTypeStr                   PrintingQuoteMappedType = "str"
+	PrintingQuoteMappedTypeNumber                PrintingQuoteMappedType = "number"
+	PrintingQuoteMappedTypeBoolean               PrintingQuoteMappedType = "boolean"
+	PrintingQuoteMappedTypeArrayOfPrintingQuote5 PrintingQuoteMappedType = "arrayOfPrintingQuote5"
+)
+
+// PrintingQuoteMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type PrintingQuoteMapped struct {
+	MapOfAny              map[string]any   `queryParam:"inline" union:"member"`
+	Str                   *string          `queryParam:"inline" union:"member"`
+	Number                *float64         `queryParam:"inline" union:"member"`
+	Boolean               *bool            `queryParam:"inline" union:"member"`
+	ArrayOfPrintingQuote5 []PrintingQuote5 `queryParam:"inline" union:"member"`
+
+	Type PrintingQuoteMappedType
+}
+
+func CreatePrintingQuoteMappedMapOfAny(mapOfAny map[string]any) PrintingQuoteMapped {
+	typ := PrintingQuoteMappedTypeMapOfAny
+
+	return PrintingQuoteMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreatePrintingQuoteMappedStr(str string) PrintingQuoteMapped {
+	typ := PrintingQuoteMappedTypeStr
+
+	return PrintingQuoteMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreatePrintingQuoteMappedNumber(number float64) PrintingQuoteMapped {
+	typ := PrintingQuoteMappedTypeNumber
+
+	return PrintingQuoteMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreatePrintingQuoteMappedBoolean(boolean bool) PrintingQuoteMapped {
+	typ := PrintingQuoteMappedTypeBoolean
+
+	return PrintingQuoteMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreatePrintingQuoteMappedArrayOfPrintingQuote5(arrayOfPrintingQuote5 []PrintingQuote5) PrintingQuoteMapped {
+	typ := PrintingQuoteMappedTypeArrayOfPrintingQuote5
+
+	return PrintingQuoteMapped{
+		ArrayOfPrintingQuote5: arrayOfPrintingQuote5,
+		Type:                  typ,
+	}
+}
+
+func (u *PrintingQuoteMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = PrintingQuoteMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = PrintingQuoteMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = PrintingQuoteMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = PrintingQuoteMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = PrintingQuoteMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfPrintingQuote5 []PrintingQuote5 = []PrintingQuote5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfPrintingQuote5, "", true, nil); err == nil {
+		u.ArrayOfPrintingQuote5 = arrayOfPrintingQuote5
+		u.Type = PrintingQuoteMappedTypeArrayOfPrintingQuote5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for PrintingQuoteMapped", string(data))
+}
+
+func (u PrintingQuoteMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfPrintingQuote5 != nil {
+		return utils.MarshalJSON(u.ArrayOfPrintingQuote5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type PrintingQuoteMapped: all fields are null")
+}
 
 // PrintingQuote - A cost and shipping estimate for a prospective print order
 type PrintingQuote struct {
@@ -16,7 +286,9 @@ type PrintingQuote struct {
 	DiscountAmount *float64           `json:"discount_amount,omitempty"`
 	ID             *string            `json:"id,omitempty"`
 	Lineitems      []PrintingLineitem `json:"lineitems,omitempty"`
-	Metadata       []PrintingMetadata `json:"metadata,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *PrintingQuoteMapped `json:"mapped,omitempty"`
+	Metadata []PrintingMetadata   `json:"metadata,omitempty"`
 	// Raw data from integration
 	Raw map[string]any `json:"raw,omitempty"`
 	// Recipient and delivery address
@@ -81,6 +353,13 @@ func (p *PrintingQuote) GetLineitems() []PrintingLineitem {
 		return nil
 	}
 	return p.Lineitems
+}
+
+func (p *PrintingQuote) GetMapped() *PrintingQuoteMapped {
+	if p == nil {
+		return nil
+	}
+	return p.Mapped
 }
 
 func (p *PrintingQuote) GetMetadata() []PrintingMetadata {

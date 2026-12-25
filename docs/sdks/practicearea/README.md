@@ -41,11 +41,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("4e4dd8ca-e44c-4e93-b233-f80802677562"),
+            ID: unifiedgosdk.Pointer("625371a7-90bc-4727-a64c-946028685328"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-10T23:22:56.982Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-11T15:17:55.718Z"),
         },
         ConnectionID: "<id>",
     })
@@ -53,7 +53,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```
@@ -91,6 +103,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -108,7 +121,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```
@@ -215,11 +240,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("34e50dae-580c-41ec-8233-e3d49c544105"),
+            ID: unifiedgosdk.Pointer("df66882d-3e95-4c2f-9d12-dea0e9eb490d"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-10T23:22:56.984Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-11T15:17:55.722Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -228,7 +253,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```
@@ -336,11 +373,11 @@ func main() {
         LegalPracticearea: shared.LegalPracticearea{
             Code: unifiedgosdk.Pointer("TLV"),
             CreatedAt: types.MustNewTimeFromString("2023-01-28T21:00:26.264Z"),
-            ID: unifiedgosdk.Pointer("34e50dae-580c-41ec-8233-e3d49c544105"),
+            ID: unifiedgosdk.Pointer("df66882d-3e95-4c2f-9d12-dea0e9eb490d"),
             Metadata: []shared.LegalMetadata{},
             Name: unifiedgosdk.Pointer("advanced Law"),
             Type: shared.LegalPracticeareaTypeEducation.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-10-10T23:22:56.984Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-10-11T15:17:55.722Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -349,7 +386,19 @@ func main() {
         log.Fatal(err)
     }
     if res.LegalPracticearea != nil {
-        // handle response
+        switch res.LegalPracticearea.Mapped.Type {
+            case shared.LegalPracticeareaMappedTypeMapOfAny:
+                // res.LegalPracticearea.Mapped.MapOfAny is populated
+            case shared.LegalPracticeareaMappedTypeStr:
+                // res.LegalPracticearea.Mapped.Str is populated
+            case shared.LegalPracticeareaMappedTypeNumber:
+                // res.LegalPracticearea.Mapped.Number is populated
+            case shared.LegalPracticeareaMappedTypeBoolean:
+                // res.LegalPracticearea.Mapped.Boolean is populated
+            case shared.LegalPracticeareaMappedTypeArrayOfLegalPracticearea5:
+                // res.LegalPracticearea.Mapped.ArrayOfLegalPracticearea5 is populated
+        }
+
     }
 }
 ```

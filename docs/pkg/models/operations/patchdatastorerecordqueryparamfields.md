@@ -24,3 +24,4 @@ value := operations.PatchDatastoreRecordQueryParamFieldsID
 | `PatchDatastoreRecordQueryParamFieldsRowNumber`  | row_number                                       |
 | `PatchDatastoreRecordQueryParamFieldsMetadata`   | metadata                                         |
 | `PatchDatastoreRecordQueryParamFieldsRaw`        | raw                                              |
+| `PatchDatastoreRecordQueryParamFieldsMapped`     | mapped                                           |

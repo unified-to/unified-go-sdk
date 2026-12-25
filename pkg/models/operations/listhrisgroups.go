@@ -27,6 +27,7 @@ const (
 	ListHrisGroupsQueryParamFieldsNextPaidAt   ListHrisGroupsQueryParamFields = "next_paid_at"
 	ListHrisGroupsQueryParamFieldsMetadata     ListHrisGroupsQueryParamFields = "metadata"
 	ListHrisGroupsQueryParamFieldsRaw          ListHrisGroupsQueryParamFields = "raw"
+	ListHrisGroupsQueryParamFieldsMapped       ListHrisGroupsQueryParamFields = "mapped"
 )
 
 func (e ListHrisGroupsQueryParamFields) ToPointer() *ListHrisGroupsQueryParamFields {
@@ -51,6 +52,7 @@ func ListHrisGroupsQueryParamFieldsValues() []ListHrisGroupsQueryParamFields {
 		ListHrisGroupsQueryParamFieldsNextPaidAt,
 		ListHrisGroupsQueryParamFieldsMetadata,
 		ListHrisGroupsQueryParamFieldsRaw,
+		ListHrisGroupsQueryParamFieldsMapped,
 	}
 }
 func (e *ListHrisGroupsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -88,6 +90,8 @@ func (e *ListHrisGroupsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListHrisGroupsQueryParamFields(v)
 		return nil
 	default:

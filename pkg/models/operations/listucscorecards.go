@@ -25,6 +25,7 @@ const (
 	ListUcScorecardsQueryParamFieldsQuestions           ListUcScorecardsQueryParamFields = "questions"
 	ListUcScorecardsQueryParamFieldsMetadata            ListUcScorecardsQueryParamFields = "metadata"
 	ListUcScorecardsQueryParamFieldsRaw                 ListUcScorecardsQueryParamFields = "raw"
+	ListUcScorecardsQueryParamFieldsMapped              ListUcScorecardsQueryParamFields = "mapped"
 )
 
 func (e ListUcScorecardsQueryParamFields) ToPointer() *ListUcScorecardsQueryParamFields {
@@ -47,6 +48,7 @@ func ListUcScorecardsQueryParamFieldsValues() []ListUcScorecardsQueryParamFields
 		ListUcScorecardsQueryParamFieldsQuestions,
 		ListUcScorecardsQueryParamFieldsMetadata,
 		ListUcScorecardsQueryParamFieldsRaw,
+		ListUcScorecardsQueryParamFieldsMapped,
 	}
 }
 func (e *ListUcScorecardsQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -80,6 +82,8 @@ func (e *ListUcScorecardsQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = ListUcScorecardsQueryParamFields(v)
 		return nil
 	default:

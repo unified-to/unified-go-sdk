@@ -43,14 +43,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("5a94d077-dc90-4c8f-b26b-149589207a4d"),
+            ID: unifiedgosdk.Pointer("28e8a0a4-417e-4f7f-945a-0475bfa7013b"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-18T07:11:39.962Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-18T12:37:10.698Z"),
         },
         ConnectionID: "<id>",
     })
@@ -58,7 +58,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsKeyword != nil {
-        // handle response
+        switch res.AdsKeyword.Mapped.Type {
+            case shared.AdsKeywordMappedTypeMapOfAny:
+                // res.AdsKeyword.Mapped.MapOfAny is populated
+            case shared.AdsKeywordMappedTypeStr:
+                // res.AdsKeyword.Mapped.Str is populated
+            case shared.AdsKeywordMappedTypeNumber:
+                // res.AdsKeyword.Mapped.Number is populated
+            case shared.AdsKeywordMappedTypeBoolean:
+                // res.AdsKeyword.Mapped.Boolean is populated
+            case shared.AdsKeywordMappedTypeArrayOfAdsKeyword5:
+                // res.AdsKeyword.Mapped.ArrayOfAdsKeyword5 is populated
+        }
+
     }
 }
 ```
@@ -96,6 +108,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -113,7 +126,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsKeyword != nil {
-        // handle response
+        switch res.AdsKeyword.Mapped.Type {
+            case shared.AdsKeywordMappedTypeMapOfAny:
+                // res.AdsKeyword.Mapped.MapOfAny is populated
+            case shared.AdsKeywordMappedTypeStr:
+                // res.AdsKeyword.Mapped.Str is populated
+            case shared.AdsKeywordMappedTypeNumber:
+                // res.AdsKeyword.Mapped.Number is populated
+            case shared.AdsKeywordMappedTypeBoolean:
+                // res.AdsKeyword.Mapped.Boolean is populated
+            case shared.AdsKeywordMappedTypeArrayOfAdsKeyword5:
+                // res.AdsKeyword.Mapped.ArrayOfAdsKeyword5 is populated
+        }
+
     }
 }
 ```
@@ -222,14 +247,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("4146d874-50d1-4826-9670-f6a3a3c7a6bd"),
+            ID: unifiedgosdk.Pointer("05827ac0-ada2-4de0-b8ef-629a8b4884c5"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordPatchMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordPatchStatusPaused.ToPointer(),
             Text: unifiedgosdk.Pointer("trail running shoes"),
-            UpdatedAt: types.MustNewTimeFromString("2020-12-18T07:11:39.964Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-18T12:37:10.700Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -238,7 +263,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsKeyword != nil {
-        // handle response
+        switch res.AdsKeyword.Mapped.Type {
+            case shared.AdsKeywordMappedTypeMapOfAny:
+                // res.AdsKeyword.Mapped.MapOfAny is populated
+            case shared.AdsKeywordMappedTypeStr:
+                // res.AdsKeyword.Mapped.Str is populated
+            case shared.AdsKeywordMappedTypeNumber:
+                // res.AdsKeyword.Mapped.Number is populated
+            case shared.AdsKeywordMappedTypeBoolean:
+                // res.AdsKeyword.Mapped.Boolean is populated
+            case shared.AdsKeywordMappedTypeArrayOfAdsKeyword5:
+                // res.AdsKeyword.Mapped.ArrayOfAdsKeyword5 is populated
+        }
+
     }
 }
 ```
@@ -348,14 +385,14 @@ func main() {
             BidAmount: unifiedgosdk.Pointer[float64](1.4326869390904902),
             CreatedAt: types.MustNewTimeFromString("2019-02-09T06:31:13.682Z"),
             FinalURL: unifiedgosdk.Pointer("https://focused-utilization.info/"),
-            ID: unifiedgosdk.Pointer("c9edc9e8-6ec4-4f73-b8ed-f3f5876dec54"),
+            ID: unifiedgosdk.Pointer("8aa93d65-8f5e-409b-b404-fb27dd81d488"),
             IsNegative: unifiedgosdk.Pointer(false),
             MatchType: shared.AdsKeywordMatchTypePhrase.ToPointer(),
             Metadata: []shared.AdsMetadata{},
             QualityScore: unifiedgosdk.Pointer[float64](10.0),
             Status: shared.AdsKeywordStatusPaused.ToPointer(),
             Text: "trail running shoes",
-            UpdatedAt: types.MustNewTimeFromString("2020-12-18T07:11:39.963Z"),
+            UpdatedAt: types.MustNewTimeFromString("2020-12-18T12:37:10.699Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -364,7 +401,19 @@ func main() {
         log.Fatal(err)
     }
     if res.AdsKeyword != nil {
-        // handle response
+        switch res.AdsKeyword.Mapped.Type {
+            case shared.AdsKeywordMappedTypeMapOfAny:
+                // res.AdsKeyword.Mapped.MapOfAny is populated
+            case shared.AdsKeywordMappedTypeStr:
+                // res.AdsKeyword.Mapped.Str is populated
+            case shared.AdsKeywordMappedTypeNumber:
+                // res.AdsKeyword.Mapped.Number is populated
+            case shared.AdsKeywordMappedTypeBoolean:
+                // res.AdsKeyword.Mapped.Boolean is populated
+            case shared.AdsKeywordMappedTypeArrayOfAdsKeyword5:
+                // res.AdsKeyword.Mapped.ArrayOfAdsKeyword5 is populated
+        }
+
     }
 }
 ```

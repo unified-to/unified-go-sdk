@@ -37,3 +37,4 @@ value := operations.CreateCrmCompanyQueryParamFieldsID
 | `CreateCrmCompanyQueryParamFieldsDomains`     | domains                                       |
 | `CreateCrmCompanyQueryParamFieldsLogoURL`     | logo_url                                      |
 | `CreateCrmCompanyQueryParamFieldsRaw`         | raw                                           |
+| `CreateCrmCompanyQueryParamFieldsMapped`      | mapped                                        |

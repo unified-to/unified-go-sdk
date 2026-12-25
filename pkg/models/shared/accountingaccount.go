@@ -3,9 +3,276 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type One struct {
+}
+
+func (o One) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *One) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+type FiveType string
+
+const (
+	FiveTypeOne     FiveType = "1"
+	FiveTypeStr     FiveType = "str"
+	FiveTypeNumber  FiveType = "number"
+	FiveTypeBoolean FiveType = "boolean"
+)
+
+type Five struct {
+	One     *One     `queryParam:"inline" union:"member"`
+	Str     *string  `queryParam:"inline" union:"member"`
+	Number  *float64 `queryParam:"inline" union:"member"`
+	Boolean *bool    `queryParam:"inline" union:"member"`
+
+	Type FiveType
+}
+
+func CreateFiveOne(one One) Five {
+	typ := FiveTypeOne
+
+	return Five{
+		One:  &one,
+		Type: typ,
+	}
+}
+
+func CreateFiveStr(str string) Five {
+	typ := FiveTypeStr
+
+	return Five{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateFiveNumber(number float64) Five {
+	typ := FiveTypeNumber
+
+	return Five{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateFiveBoolean(boolean bool) Five {
+	typ := FiveTypeBoolean
+
+	return Five{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *Five) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Five{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var one One = One{}
+	if err := utils.UnmarshalJSON(data, &one, "", true, nil); err == nil {
+		u.One = &one
+		u.Type = FiveTypeOne
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = FiveTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = FiveTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = FiveTypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Five", string(data))
+}
+
+func (u Five) MarshalJSON() ([]byte, error) {
+	if u.One != nil {
+		return utils.MarshalJSON(u.One, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type Five: all fields are null")
+}
+
+type MappedType string
+
+const (
+	MappedTypeMapOfAny MappedType = "mapOfAny"
+	MappedTypeStr      MappedType = "str"
+	MappedTypeNumber   MappedType = "number"
+	MappedTypeBoolean  MappedType = "boolean"
+	MappedTypeArrayOf5 MappedType = "arrayOf5"
+)
+
+// Mapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type Mapped struct {
+	MapOfAny map[string]any `queryParam:"inline" union:"member"`
+	Str      *string        `queryParam:"inline" union:"member"`
+	Number   *float64       `queryParam:"inline" union:"member"`
+	Boolean  *bool          `queryParam:"inline" union:"member"`
+	ArrayOf5 []Five         `queryParam:"inline" union:"member"`
+
+	Type MappedType
+}
+
+func CreateMappedMapOfAny(mapOfAny map[string]any) Mapped {
+	typ := MappedTypeMapOfAny
+
+	return Mapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateMappedStr(str string) Mapped {
+	typ := MappedTypeStr
+
+	return Mapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateMappedNumber(number float64) Mapped {
+	typ := MappedTypeNumber
+
+	return Mapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateMappedBoolean(boolean bool) Mapped {
+	typ := MappedTypeBoolean
+
+	return Mapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateMappedArrayOf5(arrayOf5 []Five) Mapped {
+	typ := MappedTypeArrayOf5
+
+	return Mapped{
+		ArrayOf5: arrayOf5,
+		Type:     typ,
+	}
+}
+
+func (u *Mapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Mapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = MappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = MappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = MappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = MappedTypeBoolean
+		return nil
+	}
+
+	var arrayOf5 []Five = []Five{}
+	if err := utils.UnmarshalJSON(data, &arrayOf5, "", true, nil); err == nil {
+		u.ArrayOf5 = arrayOf5
+		u.Type = MappedTypeArrayOf5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Mapped", string(data))
+}
+
+func (u Mapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOf5 != nil {
+		return utils.MarshalJSON(u.ArrayOf5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type Mapped: all fields are null")
+}
 
 // Status - Account status, such as ACTIVE or ARCHIVED
 type Status string
@@ -100,8 +367,10 @@ type AccountingAccount struct {
 	// Identifier used by the SaaS application to uniquely identify the Account
 	ID *string `json:"id,omitempty"`
 	// True if the account is an “accounts payable” account
-	IsPayable *bool                `json:"is_payable,omitempty"`
-	Metadata  []AccountingMetadata `json:"metadata,omitempty"`
+	IsPayable *bool `json:"is_payable,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *Mapped              `json:"mapped,omitempty"`
+	Metadata []AccountingMetadata `json:"metadata,omitempty"`
 	// Account name
 	Name           *string `json:"name,omitempty"`
 	OrganizationID *string `json:"organization_id,omitempty"`
@@ -176,6 +445,13 @@ func (a *AccountingAccount) GetIsPayable() *bool {
 		return nil
 	}
 	return a.IsPayable
+}
+
+func (a *AccountingAccount) GetMapped() *Mapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AccountingAccount) GetMetadata() []AccountingMetadata {

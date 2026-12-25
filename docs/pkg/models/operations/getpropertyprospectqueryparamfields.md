@@ -36,3 +36,4 @@ value := operations.GetPropertyProspectQueryParamFieldsID
 | `GetPropertyProspectQueryParamFieldsNotes`           | notes                                                |
 | `GetPropertyProspectQueryParamFieldsMetadata`        | metadata                                             |
 | `GetPropertyProspectQueryParamFieldsRaw`             | raw                                                  |
+| `GetPropertyProspectQueryParamFieldsMapped`          | mapped                                               |

@@ -24,6 +24,7 @@ const (
 	CreateDatastoreTableQueryParamFieldsParentID      CreateDatastoreTableQueryParamFields = "parent_id"
 	CreateDatastoreTableQueryParamFieldsMetadata      CreateDatastoreTableQueryParamFields = "metadata"
 	CreateDatastoreTableQueryParamFieldsRaw           CreateDatastoreTableQueryParamFields = "raw"
+	CreateDatastoreTableQueryParamFieldsMapped        CreateDatastoreTableQueryParamFields = "mapped"
 )
 
 func (e CreateDatastoreTableQueryParamFields) ToPointer() *CreateDatastoreTableQueryParamFields {
@@ -45,6 +46,7 @@ func CreateDatastoreTableQueryParamFieldsValues() []CreateDatastoreTableQueryPar
 		CreateDatastoreTableQueryParamFieldsParentID,
 		CreateDatastoreTableQueryParamFieldsMetadata,
 		CreateDatastoreTableQueryParamFieldsRaw,
+		CreateDatastoreTableQueryParamFieldsMapped,
 	}
 }
 func (e *CreateDatastoreTableQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -76,6 +78,8 @@ func (e *CreateDatastoreTableQueryParamFields) UnmarshalJSON(data []byte) error 
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateDatastoreTableQueryParamFields(v)
 		return nil
 	default:

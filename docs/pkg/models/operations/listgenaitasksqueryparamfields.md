@@ -40,3 +40,4 @@ value := operations.ListGenaiTasksQueryParamFieldsID
 | `ListGenaiTasksQueryParamFieldsAgentID`                | agent_id                                               |
 | `ListGenaiTasksQueryParamFieldsOrganizationID`         | organization_id                                        |
 | `ListGenaiTasksQueryParamFieldsRaw`                    | raw                                                    |
+| `ListGenaiTasksQueryParamFieldsMapped`                 | mapped                                                 |

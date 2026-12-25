@@ -36,3 +36,4 @@ value := operations.PatchPropertyResidentQueryParamFieldsID
 | `PatchPropertyResidentQueryParamFieldsNotes`         | notes                                                |
 | `PatchPropertyResidentQueryParamFieldsMetadata`      | metadata                                             |
 | `PatchPropertyResidentQueryParamFieldsRaw`           | raw                                                  |
+| `PatchPropertyResidentQueryParamFieldsMapped`        | mapped                                               |

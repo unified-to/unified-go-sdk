@@ -23,3 +23,4 @@ value := operations.PatchUcCommentQueryParamFieldsID
 | `PatchUcCommentQueryParamFieldsCallID`    | call_id                                   |
 | `PatchUcCommentQueryParamFieldsMetadata`  | metadata                                  |
 | `PatchUcCommentQueryParamFieldsRaw`       | raw                                       |
+| `PatchUcCommentQueryParamFieldsMapped`    | mapped                                    |

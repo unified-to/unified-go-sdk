@@ -46,15 +46,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("5e8f7219-0cc7-4630-a8e5-b14f06a04d3b"),
+            ID: unifiedgosdk.Pointer("77068282-d065-4d8d-982f-65eb171022b8"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-05-03T00:26:12.133Z"),
+            StartAt: types.MustNewTimeFromString("2025-05-03T17:56:55.959Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-30T15:24:35.443Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-01T05:33:38.187Z"),
         },
         ConnectionID: "<id>",
     })
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDeduction != nil {
-        // handle response
+        switch res.HrisDeduction.Mapped.Type {
+            case shared.HrisDeductionMappedTypeMapOfAny:
+                // res.HrisDeduction.Mapped.MapOfAny is populated
+            case shared.HrisDeductionMappedTypeStr:
+                // res.HrisDeduction.Mapped.Str is populated
+            case shared.HrisDeductionMappedTypeNumber:
+                // res.HrisDeduction.Mapped.Number is populated
+            case shared.HrisDeductionMappedTypeBoolean:
+                // res.HrisDeduction.Mapped.Boolean is populated
+            case shared.HrisDeductionMappedTypeArrayOfHrisDeduction5:
+                // res.HrisDeduction.Mapped.ArrayOfHrisDeduction5 is populated
+        }
+
     }
 }
 ```
@@ -100,6 +112,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -117,7 +130,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDeduction != nil {
-        // handle response
+        switch res.HrisDeduction.Mapped.Type {
+            case shared.HrisDeductionMappedTypeMapOfAny:
+                // res.HrisDeduction.Mapped.MapOfAny is populated
+            case shared.HrisDeductionMappedTypeStr:
+                // res.HrisDeduction.Mapped.Str is populated
+            case shared.HrisDeductionMappedTypeNumber:
+                // res.HrisDeduction.Mapped.Number is populated
+            case shared.HrisDeductionMappedTypeBoolean:
+                // res.HrisDeduction.Mapped.Boolean is populated
+            case shared.HrisDeductionMappedTypeArrayOfHrisDeduction5:
+                // res.HrisDeduction.Mapped.ArrayOfHrisDeduction5 is populated
+        }
+
     }
 }
 ```
@@ -229,15 +254,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("06b0c8ef-5b15-4ae5-93a5-71dc899d385a"),
+            ID: unifiedgosdk.Pointer("bd2e00a5-8f0b-48a7-a27c-a3a2e23f5e28"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-05-03T00:26:12.137Z"),
+            StartAt: types.MustNewTimeFromString("2025-05-03T17:56:55.964Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-30T15:24:35.446Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-01T05:33:38.191Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -246,7 +271,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDeduction != nil {
-        // handle response
+        switch res.HrisDeduction.Mapped.Type {
+            case shared.HrisDeductionMappedTypeMapOfAny:
+                // res.HrisDeduction.Mapped.MapOfAny is populated
+            case shared.HrisDeductionMappedTypeStr:
+                // res.HrisDeduction.Mapped.Str is populated
+            case shared.HrisDeductionMappedTypeNumber:
+                // res.HrisDeduction.Mapped.Number is populated
+            case shared.HrisDeductionMappedTypeBoolean:
+                // res.HrisDeduction.Mapped.Boolean is populated
+            case shared.HrisDeductionMappedTypeArrayOfHrisDeduction5:
+                // res.HrisDeduction.Mapped.ArrayOfHrisDeduction5 is populated
+        }
+
     }
 }
 ```
@@ -359,15 +396,15 @@ func main() {
             EmployerType: shared.EmployerTypePercentage.ToPointer(),
             Frequency: shared.HrisDeductionFrequencyOneTime.ToPointer(),
             GarnishmentType: shared.GarnishmentTypeChildSupport.ToPointer(),
-            ID: unifiedgosdk.Pointer("06b0c8ef-5b15-4ae5-93a5-71dc899d385a"),
+            ID: unifiedgosdk.Pointer("bd2e00a5-8f0b-48a7-a27c-a3a2e23f5e28"),
             IsActive: unifiedgosdk.Pointer(true),
             LoanIdentifier: unifiedgosdk.Pointer("9M6VMN15"),
             MaxAmount: unifiedgosdk.Pointer[float64](21794.0),
             Metadata: []shared.HrisMetadata{},
             Notes: unifiedgosdk.Pointer("Tepidus colligo."),
-            StartAt: types.MustNewTimeFromString("2025-05-03T00:26:12.137Z"),
+            StartAt: types.MustNewTimeFromString("2025-05-03T17:56:55.964Z"),
             Type: shared.HrisDeductionTypeFixed.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2024-04-30T15:24:35.446Z"),
+            UpdatedAt: types.MustNewTimeFromString("2024-05-01T05:33:38.191Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -376,7 +413,19 @@ func main() {
         log.Fatal(err)
     }
     if res.HrisDeduction != nil {
-        // handle response
+        switch res.HrisDeduction.Mapped.Type {
+            case shared.HrisDeductionMappedTypeMapOfAny:
+                // res.HrisDeduction.Mapped.MapOfAny is populated
+            case shared.HrisDeductionMappedTypeStr:
+                // res.HrisDeduction.Mapped.Str is populated
+            case shared.HrisDeductionMappedTypeNumber:
+                // res.HrisDeduction.Mapped.Number is populated
+            case shared.HrisDeductionMappedTypeBoolean:
+                // res.HrisDeduction.Mapped.Boolean is populated
+            case shared.HrisDeductionMappedTypeArrayOfHrisDeduction5:
+                // res.HrisDeduction.Mapped.ArrayOfHrisDeduction5 is populated
+        }
+
     }
 }
 ```

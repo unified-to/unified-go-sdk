@@ -23,6 +23,7 @@ const (
 	PatchTaskCommentQueryParamFieldsHasChildren PatchTaskCommentQueryParamFields = "has_children"
 	PatchTaskCommentQueryParamFieldsMetadata    PatchTaskCommentQueryParamFields = "metadata"
 	PatchTaskCommentQueryParamFieldsRaw         PatchTaskCommentQueryParamFields = "raw"
+	PatchTaskCommentQueryParamFieldsMapped      PatchTaskCommentQueryParamFields = "mapped"
 )
 
 func (e PatchTaskCommentQueryParamFields) ToPointer() *PatchTaskCommentQueryParamFields {
@@ -43,6 +44,7 @@ func PatchTaskCommentQueryParamFieldsValues() []PatchTaskCommentQueryParamFields
 		PatchTaskCommentQueryParamFieldsHasChildren,
 		PatchTaskCommentQueryParamFieldsMetadata,
 		PatchTaskCommentQueryParamFieldsRaw,
+		PatchTaskCommentQueryParamFieldsMapped,
 	}
 }
 func (e *PatchTaskCommentQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -72,6 +74,8 @@ func (e *PatchTaskCommentQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchTaskCommentQueryParamFields(v)
 		return nil
 	default:

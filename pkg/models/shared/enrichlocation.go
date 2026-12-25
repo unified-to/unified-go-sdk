@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type EnrichLocation1 struct {
+}
+
+func (e EnrichLocation1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(e, "", false)
+}
+
+func (e *EnrichLocation1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &e, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-enrichlocation1
+// #endregion class-body-enrichlocation1
+
+type EnrichLocation5Type string
+
+const (
+	EnrichLocation5TypeEnrichLocation1 EnrichLocation5Type = "EnrichLocation_1"
+	EnrichLocation5TypeStr             EnrichLocation5Type = "str"
+	EnrichLocation5TypeNumber          EnrichLocation5Type = "number"
+	EnrichLocation5TypeBoolean         EnrichLocation5Type = "boolean"
+)
+
+type EnrichLocation5 struct {
+	EnrichLocation1 *EnrichLocation1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type EnrichLocation5Type
+}
+
+func CreateEnrichLocation5EnrichLocation1(enrichLocation1 EnrichLocation1) EnrichLocation5 {
+	typ := EnrichLocation5TypeEnrichLocation1
+
+	return EnrichLocation5{
+		EnrichLocation1: &enrichLocation1,
+		Type:            typ,
+	}
+}
+
+func CreateEnrichLocation5Str(str string) EnrichLocation5 {
+	typ := EnrichLocation5TypeStr
+
+	return EnrichLocation5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateEnrichLocation5Number(number float64) EnrichLocation5 {
+	typ := EnrichLocation5TypeNumber
+
+	return EnrichLocation5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateEnrichLocation5Boolean(boolean bool) EnrichLocation5 {
+	typ := EnrichLocation5TypeBoolean
+
+	return EnrichLocation5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *EnrichLocation5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = EnrichLocation5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var enrichLocation1 EnrichLocation1 = EnrichLocation1{}
+	if err := utils.UnmarshalJSON(data, &enrichLocation1, "", true, nil); err == nil {
+		u.EnrichLocation1 = &enrichLocation1
+		u.Type = EnrichLocation5TypeEnrichLocation1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = EnrichLocation5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = EnrichLocation5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = EnrichLocation5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnrichLocation5", string(data))
+}
+
+func (u EnrichLocation5) MarshalJSON() ([]byte, error) {
+	if u.EnrichLocation1 != nil {
+		return utils.MarshalJSON(u.EnrichLocation1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnrichLocation5: all fields are null")
+}
+
+type EnrichLocationMappedType string
+
+const (
+	EnrichLocationMappedTypeMapOfAny               EnrichLocationMappedType = "mapOfAny"
+	EnrichLocationMappedTypeStr                    EnrichLocationMappedType = "str"
+	EnrichLocationMappedTypeNumber                 EnrichLocationMappedType = "number"
+	EnrichLocationMappedTypeBoolean                EnrichLocationMappedType = "boolean"
+	EnrichLocationMappedTypeArrayOfEnrichLocation5 EnrichLocationMappedType = "arrayOfEnrichLocation5"
+)
+
+// EnrichLocationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type EnrichLocationMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfEnrichLocation5 []EnrichLocation5 `queryParam:"inline" union:"member"`
+
+	Type EnrichLocationMappedType
+}
+
+func CreateEnrichLocationMappedMapOfAny(mapOfAny map[string]any) EnrichLocationMapped {
+	typ := EnrichLocationMappedTypeMapOfAny
+
+	return EnrichLocationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateEnrichLocationMappedStr(str string) EnrichLocationMapped {
+	typ := EnrichLocationMappedTypeStr
+
+	return EnrichLocationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateEnrichLocationMappedNumber(number float64) EnrichLocationMapped {
+	typ := EnrichLocationMappedTypeNumber
+
+	return EnrichLocationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateEnrichLocationMappedBoolean(boolean bool) EnrichLocationMapped {
+	typ := EnrichLocationMappedTypeBoolean
+
+	return EnrichLocationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateEnrichLocationMappedArrayOfEnrichLocation5(arrayOfEnrichLocation5 []EnrichLocation5) EnrichLocationMapped {
+	typ := EnrichLocationMappedTypeArrayOfEnrichLocation5
+
+	return EnrichLocationMapped{
+		ArrayOfEnrichLocation5: arrayOfEnrichLocation5,
+		Type:                   typ,
+	}
+}
+
+func (u *EnrichLocationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = EnrichLocationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = EnrichLocationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = EnrichLocationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = EnrichLocationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = EnrichLocationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfEnrichLocation5 []EnrichLocation5 = []EnrichLocation5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfEnrichLocation5, "", true, nil); err == nil {
+		u.ArrayOfEnrichLocation5 = arrayOfEnrichLocation5
+		u.Type = EnrichLocationMappedTypeArrayOfEnrichLocation5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EnrichLocationMapped", string(data))
+}
+
+func (u EnrichLocationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfEnrichLocation5 != nil {
+		return utils.MarshalJSON(u.ArrayOfEnrichLocation5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type EnrichLocationMapped: all fields are null")
+}
 
 // EnrichLocationType - How precisely the result matches: a rooftop or interpolated address, an intersection, a street, or a postal code, city, region, country or place
 type EnrichLocationType string
@@ -70,6 +340,8 @@ type EnrichLocation struct {
 	Latitude *float64 `json:"latitude,omitempty"`
 	// The longitude of the location, in decimal degrees (WGS 84)
 	Longitude *float64 `json:"longitude,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped *EnrichLocationMapped `json:"mapped,omitempty"`
 	// The raw data returned by the integration for this location
 	Raw map[string]any `json:"raw,omitempty"`
 	// How precisely the result matches: a rooftop or interpolated address, an intersection, a street, or a postal code, city, region, country or place
@@ -136,6 +408,13 @@ func (e *EnrichLocation) GetLongitude() *float64 {
 		return nil
 	}
 	return e.Longitude
+}
+
+func (e *EnrichLocation) GetMapped() *EnrichLocationMapped {
+	if e == nil {
+		return nil
+	}
+	return e.Mapped
 }
 
 func (e *EnrichLocation) GetRaw() map[string]any {

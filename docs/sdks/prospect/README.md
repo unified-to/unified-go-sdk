@@ -49,7 +49,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("3dd07336-c7bc-46b5-8354-8a4a7d6a3296"),
+            ID: unifiedgosdk.Pointer("160ae067-5024-4a22-bce3-080beda56392"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -62,7 +62,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-18T16:47:20.884Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-19T15:25:46.380Z"),
         },
         ConnectionID: "<id>",
     })
@@ -70,7 +70,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```
@@ -108,6 +120,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -125,7 +138,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```
@@ -240,7 +265,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8472edcd-ccf6-4ee8-b0d2-595944548c80"),
+            ID: unifiedgosdk.Pointer("678da9e4-93fa-4404-a9a5-19fcedb32182"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -253,7 +278,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-18T16:47:20.888Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-19T15:25:46.388Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -262,7 +287,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```
@@ -378,7 +415,7 @@ func main() {
                 },
             },
             FirstName: unifiedgosdk.Pointer("Kristian"),
-            ID: unifiedgosdk.Pointer("8472edcd-ccf6-4ee8-b0d2-595944548c80"),
+            ID: unifiedgosdk.Pointer("678da9e4-93fa-4404-a9a5-19fcedb32182"),
             LastName: unifiedgosdk.Pointer("Howe"),
             MaxRentAmount: unifiedgosdk.Pointer[float64](1113.0),
             Metadata: []shared.PropertyMetadata{},
@@ -391,7 +428,7 @@ func main() {
                     Type: shared.PropertyTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-11-18T16:47:20.888Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-19T15:25:46.388Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -400,7 +437,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyProspect != nil {
-        // handle response
+        switch res.PropertyProspect.Mapped.Type {
+            case shared.PropertyProspectMappedTypeMapOfAny:
+                // res.PropertyProspect.Mapped.MapOfAny is populated
+            case shared.PropertyProspectMappedTypeStr:
+                // res.PropertyProspect.Mapped.Str is populated
+            case shared.PropertyProspectMappedTypeNumber:
+                // res.PropertyProspect.Mapped.Number is populated
+            case shared.PropertyProspectMappedTypeBoolean:
+                // res.PropertyProspect.Mapped.Boolean is populated
+            case shared.PropertyProspectMappedTypeArrayOfPropertyProspect5:
+                // res.PropertyProspect.Mapped.ArrayOfPropertyProspect5 is populated
+        }
+
     }
 }
 ```

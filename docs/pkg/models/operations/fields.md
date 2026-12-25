@@ -31,3 +31,4 @@ value := operations.FieldsID
 | `FieldsOrganizationID`      | organization_id             |
 | `FieldsMetadata`            | metadata                    |
 | `FieldsRaw`                 | raw                         |
+| `FieldsMapped`              | mapped                      |

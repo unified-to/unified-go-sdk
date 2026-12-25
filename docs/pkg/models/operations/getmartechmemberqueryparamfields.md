@@ -28,4 +28,5 @@ value := operations.GetMartechMemberQueryParamFieldsID
 | `GetMartechMemberQueryParamFieldsStatus`           | status                                             |
 | `GetMartechMemberQueryParamFieldsMetadata`         | metadata                                           |
 | `GetMartechMemberQueryParamFieldsRaw`              | raw                                                |
+| `GetMartechMemberQueryParamFieldsMapped`           | mapped                                             |
 | `GetMartechMemberQueryParamFieldsUnifiedPersonIds` | __unified_person_ids                               |

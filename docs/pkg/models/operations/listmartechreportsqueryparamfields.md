@@ -44,3 +44,4 @@ value := operations.ListMartechReportsQueryParamFieldsID
 | `ListMartechReportsQueryParamFieldsHumanOpenRate`          | human_open_rate                                            |
 | `ListMartechReportsQueryParamFieldsMetadata`               | metadata                                                   |
 | `ListMartechReportsQueryParamFieldsRaw`                    | raw                                                        |
+| `ListMartechReportsQueryParamFieldsMapped`                 | mapped                                                     |

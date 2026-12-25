@@ -2,6 +2,280 @@
 
 package shared
 
+import (
+	"errors"
+	"fmt"
+	"github.com/unified-to/unified-go-sdk/pkg/utils"
+)
+
+type AdsTarget1 struct {
+}
+
+func (a AdsTarget1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsTarget1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adstarget1
+// #endregion class-body-adstarget1
+
+type AdsTarget5Type string
+
+const (
+	AdsTarget5TypeAdsTarget1 AdsTarget5Type = "AdsTarget_1"
+	AdsTarget5TypeStr        AdsTarget5Type = "str"
+	AdsTarget5TypeNumber     AdsTarget5Type = "number"
+	AdsTarget5TypeBoolean    AdsTarget5Type = "boolean"
+)
+
+type AdsTarget5 struct {
+	AdsTarget1 *AdsTarget1 `queryParam:"inline" union:"member"`
+	Str        *string     `queryParam:"inline" union:"member"`
+	Number     *float64    `queryParam:"inline" union:"member"`
+	Boolean    *bool       `queryParam:"inline" union:"member"`
+
+	Type AdsTarget5Type
+}
+
+func CreateAdsTarget5AdsTarget1(adsTarget1 AdsTarget1) AdsTarget5 {
+	typ := AdsTarget5TypeAdsTarget1
+
+	return AdsTarget5{
+		AdsTarget1: &adsTarget1,
+		Type:       typ,
+	}
+}
+
+func CreateAdsTarget5Str(str string) AdsTarget5 {
+	typ := AdsTarget5TypeStr
+
+	return AdsTarget5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsTarget5Number(number float64) AdsTarget5 {
+	typ := AdsTarget5TypeNumber
+
+	return AdsTarget5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsTarget5Boolean(boolean bool) AdsTarget5 {
+	typ := AdsTarget5TypeBoolean
+
+	return AdsTarget5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsTarget5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsTarget5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsTarget1 AdsTarget1 = AdsTarget1{}
+	if err := utils.UnmarshalJSON(data, &adsTarget1, "", true, nil); err == nil {
+		u.AdsTarget1 = &adsTarget1
+		u.Type = AdsTarget5TypeAdsTarget1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsTarget5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsTarget5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsTarget5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsTarget5", string(data))
+}
+
+func (u AdsTarget5) MarshalJSON() ([]byte, error) {
+	if u.AdsTarget1 != nil {
+		return utils.MarshalJSON(u.AdsTarget1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsTarget5: all fields are null")
+}
+
+type AdsTargetMappedType string
+
+const (
+	AdsTargetMappedTypeMapOfAny          AdsTargetMappedType = "mapOfAny"
+	AdsTargetMappedTypeStr               AdsTargetMappedType = "str"
+	AdsTargetMappedTypeNumber            AdsTargetMappedType = "number"
+	AdsTargetMappedTypeBoolean           AdsTargetMappedType = "boolean"
+	AdsTargetMappedTypeArrayOfAdsTarget5 AdsTargetMappedType = "arrayOfAdsTarget5"
+)
+
+// AdsTargetMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsTargetMapped struct {
+	MapOfAny          map[string]any `queryParam:"inline" union:"member"`
+	Str               *string        `queryParam:"inline" union:"member"`
+	Number            *float64       `queryParam:"inline" union:"member"`
+	Boolean           *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAdsTarget5 []AdsTarget5   `queryParam:"inline" union:"member"`
+
+	Type AdsTargetMappedType
+}
+
+func CreateAdsTargetMappedMapOfAny(mapOfAny map[string]any) AdsTargetMapped {
+	typ := AdsTargetMappedTypeMapOfAny
+
+	return AdsTargetMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsTargetMappedStr(str string) AdsTargetMapped {
+	typ := AdsTargetMappedTypeStr
+
+	return AdsTargetMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsTargetMappedNumber(number float64) AdsTargetMapped {
+	typ := AdsTargetMappedTypeNumber
+
+	return AdsTargetMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsTargetMappedBoolean(boolean bool) AdsTargetMapped {
+	typ := AdsTargetMappedTypeBoolean
+
+	return AdsTargetMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsTargetMappedArrayOfAdsTarget5(arrayOfAdsTarget5 []AdsTarget5) AdsTargetMapped {
+	typ := AdsTargetMappedTypeArrayOfAdsTarget5
+
+	return AdsTargetMapped{
+		ArrayOfAdsTarget5: arrayOfAdsTarget5,
+		Type:              typ,
+	}
+}
+
+func (u *AdsTargetMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsTargetMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsTargetMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsTargetMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsTargetMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsTargetMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsTarget5 []AdsTarget5 = []AdsTarget5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsTarget5, "", true, nil); err == nil {
+		u.ArrayOfAdsTarget5 = arrayOfAdsTarget5
+		u.Type = AdsTargetMappedTypeArrayOfAdsTarget5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsTargetMapped", string(data))
+}
+
+func (u AdsTargetMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsTarget5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsTarget5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsTargetMapped: all fields are null")
+}
+
 // AdsTargetType - Targeting search types for ads_target list endpoint (Meta: adinterest, adbehavior, adlocale, adgeolocation; Google: geoTargetConstants, user_interest, topic_constant, language_constant)
 type AdsTargetType string
 
@@ -73,14 +347,16 @@ func (e *AdsTargetType) IsExact() bool {
 
 // AdsTarget - Targeting search result (for ads_target list endpoint)
 type AdsTarget struct {
-	AudienceCountMax *float64       `json:"audience_count_max,omitempty"`
-	AudienceCountMin *float64       `json:"audience_count_min,omitempty"`
-	ID               string         `json:"id"`
-	IsActive         *bool          `json:"is_active,omitempty"`
-	Metadata         []AdsMetadata  `json:"metadata,omitempty"`
-	Name             *string        `json:"name,omitempty"`
-	ParentID         *string        `json:"parent_id,omitempty"`
-	Raw              map[string]any `json:"raw,omitempty"`
+	AudienceCountMax *float64 `json:"audience_count_max,omitempty"`
+	AudienceCountMin *float64 `json:"audience_count_min,omitempty"`
+	ID               string   `json:"id"`
+	IsActive         *bool    `json:"is_active,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AdsTargetMapped `json:"mapped,omitempty"`
+	Metadata []AdsMetadata    `json:"metadata,omitempty"`
+	Name     *string          `json:"name,omitempty"`
+	ParentID *string          `json:"parent_id,omitempty"`
+	Raw      map[string]any   `json:"raw,omitempty"`
 	// Targeting search types for ads_target list endpoint (Meta: adinterest, adbehavior, adlocale, adgeolocation; Google: geoTargetConstants, user_interest, topic_constant, language_constant)
 	Type *AdsTargetType `json:"type,omitempty"`
 }
@@ -111,6 +387,13 @@ func (a *AdsTarget) GetIsActive() *bool {
 		return nil
 	}
 	return a.IsActive
+}
+
+func (a *AdsTarget) GetMapped() *AdsTargetMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsTarget) GetMetadata() []AdsMetadata {

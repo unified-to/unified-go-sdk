@@ -40,3 +40,4 @@ value := operations.GetLmsContentQueryParamFieldsID
 | `GetLmsContentQueryParamFieldsPublishedAt`       | published_at                                     |
 | `GetLmsContentQueryParamFieldsMetadata`          | metadata                                         |
 | `GetLmsContentQueryParamFieldsRaw`               | raw                                              |
+| `GetLmsContentQueryParamFieldsMapped`            | mapped                                           |

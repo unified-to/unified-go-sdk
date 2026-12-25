@@ -34,3 +34,4 @@ value := operations.GetHealthcareCoverageQueryParamFieldsID
 | `GetHealthcareCoverageQueryParamFieldsIdentifiers`      | identifiers                                             |
 | `GetHealthcareCoverageQueryParamFieldsMetadata`         | metadata                                                |
 | `GetHealthcareCoverageQueryParamFieldsRaw`              | raw                                                     |
+| `GetHealthcareCoverageQueryParamFieldsMapped`           | mapped                                                  |

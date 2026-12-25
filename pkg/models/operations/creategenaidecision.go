@@ -18,6 +18,7 @@ const (
 	CreateGenaiDecisionQueryParamFieldsAnswers    CreateGenaiDecisionQueryParamFields = "answers"
 	CreateGenaiDecisionQueryParamFieldsTokensUsed CreateGenaiDecisionQueryParamFields = "tokens_used"
 	CreateGenaiDecisionQueryParamFieldsRaw        CreateGenaiDecisionQueryParamFields = "raw"
+	CreateGenaiDecisionQueryParamFieldsMapped     CreateGenaiDecisionQueryParamFields = "mapped"
 )
 
 func (e CreateGenaiDecisionQueryParamFields) ToPointer() *CreateGenaiDecisionQueryParamFields {
@@ -33,6 +34,7 @@ func CreateGenaiDecisionQueryParamFieldsValues() []CreateGenaiDecisionQueryParam
 		CreateGenaiDecisionQueryParamFieldsAnswers,
 		CreateGenaiDecisionQueryParamFieldsTokensUsed,
 		CreateGenaiDecisionQueryParamFieldsRaw,
+		CreateGenaiDecisionQueryParamFieldsMapped,
 	}
 }
 func (e *CreateGenaiDecisionQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -52,6 +54,8 @@ func (e *CreateGenaiDecisionQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "tokens_used":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateGenaiDecisionQueryParamFields(v)
 		return nil
 	default:

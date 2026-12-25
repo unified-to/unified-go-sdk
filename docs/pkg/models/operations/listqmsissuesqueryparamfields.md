@@ -42,3 +42,4 @@ value := operations.ListQmsIssuesQueryParamFieldsID
 | `ListQmsIssuesQueryParamFieldsURL`                 | url                                                |
 | `ListQmsIssuesQueryParamFieldsMetadata`            | metadata                                           |
 | `ListQmsIssuesQueryParamFieldsRaw`                 | raw                                                |
+| `ListQmsIssuesQueryParamFieldsMapped`              | mapped                                             |

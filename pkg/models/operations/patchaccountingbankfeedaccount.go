@@ -29,6 +29,7 @@ const (
 	PatchAccountingBankfeedaccountQueryParamFieldsStatus             PatchAccountingBankfeedaccountQueryParamFields = "status"
 	PatchAccountingBankfeedaccountQueryParamFieldsMetadata           PatchAccountingBankfeedaccountQueryParamFields = "metadata"
 	PatchAccountingBankfeedaccountQueryParamFieldsRaw                PatchAccountingBankfeedaccountQueryParamFields = "raw"
+	PatchAccountingBankfeedaccountQueryParamFieldsMapped             PatchAccountingBankfeedaccountQueryParamFields = "mapped"
 )
 
 func (e PatchAccountingBankfeedaccountQueryParamFields) ToPointer() *PatchAccountingBankfeedaccountQueryParamFields {
@@ -55,6 +56,7 @@ func PatchAccountingBankfeedaccountQueryParamFieldsValues() []PatchAccountingBan
 		PatchAccountingBankfeedaccountQueryParamFieldsStatus,
 		PatchAccountingBankfeedaccountQueryParamFieldsMetadata,
 		PatchAccountingBankfeedaccountQueryParamFieldsRaw,
+		PatchAccountingBankfeedaccountQueryParamFieldsMapped,
 	}
 }
 func (e *PatchAccountingBankfeedaccountQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -96,6 +98,8 @@ func (e *PatchAccountingBankfeedaccountQueryParamFields) UnmarshalJSON(data []by
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = PatchAccountingBankfeedaccountQueryParamFields(v)
 		return nil
 	default:

@@ -3,6 +3,8 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
@@ -87,6 +89,274 @@ func (e *AdsKeywordEffectiveStatus) IsExact() bool {
 		}
 	}
 	return false
+}
+
+type AdsKeyword1 struct {
+}
+
+func (a AdsKeyword1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AdsKeyword1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-adskeyword1
+// #endregion class-body-adskeyword1
+
+type AdsKeyword5Type string
+
+const (
+	AdsKeyword5TypeAdsKeyword1 AdsKeyword5Type = "AdsKeyword_1"
+	AdsKeyword5TypeStr         AdsKeyword5Type = "str"
+	AdsKeyword5TypeNumber      AdsKeyword5Type = "number"
+	AdsKeyword5TypeBoolean     AdsKeyword5Type = "boolean"
+)
+
+type AdsKeyword5 struct {
+	AdsKeyword1 *AdsKeyword1 `queryParam:"inline" union:"member"`
+	Str         *string      `queryParam:"inline" union:"member"`
+	Number      *float64     `queryParam:"inline" union:"member"`
+	Boolean     *bool        `queryParam:"inline" union:"member"`
+
+	Type AdsKeyword5Type
+}
+
+func CreateAdsKeyword5AdsKeyword1(adsKeyword1 AdsKeyword1) AdsKeyword5 {
+	typ := AdsKeyword5TypeAdsKeyword1
+
+	return AdsKeyword5{
+		AdsKeyword1: &adsKeyword1,
+		Type:        typ,
+	}
+}
+
+func CreateAdsKeyword5Str(str string) AdsKeyword5 {
+	typ := AdsKeyword5TypeStr
+
+	return AdsKeyword5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsKeyword5Number(number float64) AdsKeyword5 {
+	typ := AdsKeyword5TypeNumber
+
+	return AdsKeyword5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsKeyword5Boolean(boolean bool) AdsKeyword5 {
+	typ := AdsKeyword5TypeBoolean
+
+	return AdsKeyword5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AdsKeyword5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsKeyword5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var adsKeyword1 AdsKeyword1 = AdsKeyword1{}
+	if err := utils.UnmarshalJSON(data, &adsKeyword1, "", true, nil); err == nil {
+		u.AdsKeyword1 = &adsKeyword1
+		u.Type = AdsKeyword5TypeAdsKeyword1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsKeyword5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsKeyword5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsKeyword5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsKeyword5", string(data))
+}
+
+func (u AdsKeyword5) MarshalJSON() ([]byte, error) {
+	if u.AdsKeyword1 != nil {
+		return utils.MarshalJSON(u.AdsKeyword1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsKeyword5: all fields are null")
+}
+
+type AdsKeywordMappedType string
+
+const (
+	AdsKeywordMappedTypeMapOfAny           AdsKeywordMappedType = "mapOfAny"
+	AdsKeywordMappedTypeStr                AdsKeywordMappedType = "str"
+	AdsKeywordMappedTypeNumber             AdsKeywordMappedType = "number"
+	AdsKeywordMappedTypeBoolean            AdsKeywordMappedType = "boolean"
+	AdsKeywordMappedTypeArrayOfAdsKeyword5 AdsKeywordMappedType = "arrayOfAdsKeyword5"
+)
+
+// AdsKeywordMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AdsKeywordMapped struct {
+	MapOfAny           map[string]any `queryParam:"inline" union:"member"`
+	Str                *string        `queryParam:"inline" union:"member"`
+	Number             *float64       `queryParam:"inline" union:"member"`
+	Boolean            *bool          `queryParam:"inline" union:"member"`
+	ArrayOfAdsKeyword5 []AdsKeyword5  `queryParam:"inline" union:"member"`
+
+	Type AdsKeywordMappedType
+}
+
+func CreateAdsKeywordMappedMapOfAny(mapOfAny map[string]any) AdsKeywordMapped {
+	typ := AdsKeywordMappedTypeMapOfAny
+
+	return AdsKeywordMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAdsKeywordMappedStr(str string) AdsKeywordMapped {
+	typ := AdsKeywordMappedTypeStr
+
+	return AdsKeywordMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAdsKeywordMappedNumber(number float64) AdsKeywordMapped {
+	typ := AdsKeywordMappedTypeNumber
+
+	return AdsKeywordMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAdsKeywordMappedBoolean(boolean bool) AdsKeywordMapped {
+	typ := AdsKeywordMappedTypeBoolean
+
+	return AdsKeywordMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAdsKeywordMappedArrayOfAdsKeyword5(arrayOfAdsKeyword5 []AdsKeyword5) AdsKeywordMapped {
+	typ := AdsKeywordMappedTypeArrayOfAdsKeyword5
+
+	return AdsKeywordMapped{
+		ArrayOfAdsKeyword5: arrayOfAdsKeyword5,
+		Type:               typ,
+	}
+}
+
+func (u *AdsKeywordMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AdsKeywordMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AdsKeywordMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AdsKeywordMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AdsKeywordMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AdsKeywordMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAdsKeyword5 []AdsKeyword5 = []AdsKeyword5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAdsKeyword5, "", true, nil); err == nil {
+		u.ArrayOfAdsKeyword5 = arrayOfAdsKeyword5
+		u.Type = AdsKeywordMappedTypeArrayOfAdsKeyword5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdsKeywordMapped", string(data))
+}
+
+func (u AdsKeywordMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAdsKeyword5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAdsKeyword5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AdsKeywordMapped: all fields are null")
 }
 
 type AdsKeywordMatchType string
@@ -177,8 +447,10 @@ type AdsKeyword struct {
 	// Unset for campaign-level (negative) keywords (reference to AdsGroup)
 	GroupID *string `json:"group_id,omitempty"`
 	// Set when the keyword is an ads_keyword object; targeting entries leave the fields below unset
-	ID             *string              `json:"id,omitempty"`
-	IsNegative     *bool                `json:"is_negative,omitempty"`
+	ID         *string `json:"id,omitempty"`
+	IsNegative *bool   `json:"is_negative,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped         *AdsKeywordMapped    `json:"mapped,omitempty"`
 	MatchType      *AdsKeywordMatchType `json:"match_type,omitempty"`
 	Metadata       []AdsMetadata        `json:"metadata,omitempty"`
 	OrganizationID *string              `json:"organization_id,omitempty"`
@@ -263,6 +535,13 @@ func (a *AdsKeyword) GetIsNegative() *bool {
 		return nil
 	}
 	return a.IsNegative
+}
+
+func (a *AdsKeyword) GetMapped() *AdsKeywordMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AdsKeyword) GetMatchType() *AdsKeywordMatchType {

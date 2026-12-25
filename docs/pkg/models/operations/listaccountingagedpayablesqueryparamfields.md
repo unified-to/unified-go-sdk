@@ -28,3 +28,4 @@ value := operations.ListAccountingAgedpayablesQueryParamFieldsID
 | `ListAccountingAgedpayablesQueryParamFieldsOrganizationID`     | organization_id                                                |
 | `ListAccountingAgedpayablesQueryParamFieldsMetadata`           | metadata                                                       |
 | `ListAccountingAgedpayablesQueryParamFieldsRaw`                | raw                                                            |
+| `ListAccountingAgedpayablesQueryParamFieldsMapped`             | mapped                                                         |

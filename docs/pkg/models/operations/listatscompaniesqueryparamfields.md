@@ -28,3 +28,4 @@ value := operations.ListAtsCompaniesQueryParamFieldsID
 | `ListAtsCompaniesQueryParamFieldsFees`         | fees                                           |
 | `ListAtsCompaniesQueryParamFieldsLogoURL`      | logo_url                                       |
 | `ListAtsCompaniesQueryParamFieldsRaw`          | raw                                            |
+| `ListAtsCompaniesQueryParamFieldsMapped`       | mapped                                         |

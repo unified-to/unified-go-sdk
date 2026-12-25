@@ -70,7 +70,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("dfa73861-a3f0-4f5d-8add-4dffa27eb570"),
+            ID: unifiedgosdk.Pointer("06042466-89c2-48e2-abf3-9f34c8a180fb"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -87,7 +87,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T10:48:57.002Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T09:14:28.829Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -96,7 +96,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```
@@ -134,6 +146,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -151,7 +164,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```
@@ -287,7 +312,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("d09a9af3-3b92-4201-af0d-3adb07a65e3f"),
+            ID: unifiedgosdk.Pointer("a3b9268b-7610-45aa-a7cd-4fa7d2039c86"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -304,7 +329,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T10:48:57.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T09:14:28.843Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -314,7 +339,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```
@@ -451,7 +488,7 @@ func main() {
             Currency: unifiedgosdk.Pointer("USD"),
             Description: unifiedgosdk.Pointer("Cruentus demoror censura caveo sponte statim. Cursim angulus arbitro barba summopere subnecto curto vulticulus comparo surgo. Carmen deputo defluo abscido conatus arbustum sequi abbas complectus demum."),
             HouseRules: unifiedgosdk.Pointer("No smoking. No parties or events."),
-            ID: unifiedgosdk.Pointer("d09a9af3-3b92-4201-af0d-3adb07a65e3f"),
+            ID: unifiedgosdk.Pointer("a3b9268b-7610-45aa-a7cd-4fa7d2039c86"),
             ImageUrls: []string{
                 "https://picsum.photos/seed/cCdY57x3Vw/2822/2061",
                 "https://picsum.photos/seed/nH6zsBCr/1004/2259",
@@ -468,7 +505,7 @@ func main() {
             StartPriceAmount: unifiedgosdk.Pointer[float64](470.0),
             Timezone: unifiedgosdk.Pointer("America/Los_Angeles"),
             Type: shared.PropertyListingTypeRoom.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-30T10:48:57.009Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-31T09:14:28.843Z"),
             WebURL: unifiedgosdk.Pointer("https://oval-junior.info"),
         },
         ConnectionID: "<id>",
@@ -478,7 +515,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PropertyListing != nil {
-        // handle response
+        switch res.PropertyListing.Mapped.Type {
+            case shared.PropertyListingMappedTypeMapOfAny:
+                // res.PropertyListing.Mapped.MapOfAny is populated
+            case shared.PropertyListingMappedTypeStr:
+                // res.PropertyListing.Mapped.Str is populated
+            case shared.PropertyListingMappedTypeNumber:
+                // res.PropertyListing.Mapped.Number is populated
+            case shared.PropertyListingMappedTypeBoolean:
+                // res.PropertyListing.Mapped.Boolean is populated
+            case shared.PropertyListingMappedTypeArrayOfPropertyListing5:
+                // res.PropertyListing.Mapped.ArrayOfPropertyListing5 is populated
+        }
+
     }
 }
 ```

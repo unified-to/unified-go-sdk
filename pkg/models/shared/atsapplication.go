@@ -3,9 +3,279 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
+
+type AtsApplication1 struct {
+}
+
+func (a AtsApplication1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AtsApplication1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-atsapplication1
+// #endregion class-body-atsapplication1
+
+type AtsApplication5Type string
+
+const (
+	AtsApplication5TypeAtsApplication1 AtsApplication5Type = "AtsApplication_1"
+	AtsApplication5TypeStr             AtsApplication5Type = "str"
+	AtsApplication5TypeNumber          AtsApplication5Type = "number"
+	AtsApplication5TypeBoolean         AtsApplication5Type = "boolean"
+)
+
+type AtsApplication5 struct {
+	AtsApplication1 *AtsApplication1 `queryParam:"inline" union:"member"`
+	Str             *string          `queryParam:"inline" union:"member"`
+	Number          *float64         `queryParam:"inline" union:"member"`
+	Boolean         *bool            `queryParam:"inline" union:"member"`
+
+	Type AtsApplication5Type
+}
+
+func CreateAtsApplication5AtsApplication1(atsApplication1 AtsApplication1) AtsApplication5 {
+	typ := AtsApplication5TypeAtsApplication1
+
+	return AtsApplication5{
+		AtsApplication1: &atsApplication1,
+		Type:            typ,
+	}
+}
+
+func CreateAtsApplication5Str(str string) AtsApplication5 {
+	typ := AtsApplication5TypeStr
+
+	return AtsApplication5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsApplication5Number(number float64) AtsApplication5 {
+	typ := AtsApplication5TypeNumber
+
+	return AtsApplication5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsApplication5Boolean(boolean bool) AtsApplication5 {
+	typ := AtsApplication5TypeBoolean
+
+	return AtsApplication5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *AtsApplication5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsApplication5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var atsApplication1 AtsApplication1 = AtsApplication1{}
+	if err := utils.UnmarshalJSON(data, &atsApplication1, "", true, nil); err == nil {
+		u.AtsApplication1 = &atsApplication1
+		u.Type = AtsApplication5TypeAtsApplication1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsApplication5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsApplication5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsApplication5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsApplication5", string(data))
+}
+
+func (u AtsApplication5) MarshalJSON() ([]byte, error) {
+	if u.AtsApplication1 != nil {
+		return utils.MarshalJSON(u.AtsApplication1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsApplication5: all fields are null")
+}
+
+type AtsApplicationMappedType string
+
+const (
+	AtsApplicationMappedTypeMapOfAny               AtsApplicationMappedType = "mapOfAny"
+	AtsApplicationMappedTypeStr                    AtsApplicationMappedType = "str"
+	AtsApplicationMappedTypeNumber                 AtsApplicationMappedType = "number"
+	AtsApplicationMappedTypeBoolean                AtsApplicationMappedType = "boolean"
+	AtsApplicationMappedTypeArrayOfAtsApplication5 AtsApplicationMappedType = "arrayOfAtsApplication5"
+)
+
+// AtsApplicationMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type AtsApplicationMapped struct {
+	MapOfAny               map[string]any    `queryParam:"inline" union:"member"`
+	Str                    *string           `queryParam:"inline" union:"member"`
+	Number                 *float64          `queryParam:"inline" union:"member"`
+	Boolean                *bool             `queryParam:"inline" union:"member"`
+	ArrayOfAtsApplication5 []AtsApplication5 `queryParam:"inline" union:"member"`
+
+	Type AtsApplicationMappedType
+}
+
+func CreateAtsApplicationMappedMapOfAny(mapOfAny map[string]any) AtsApplicationMapped {
+	typ := AtsApplicationMappedTypeMapOfAny
+
+	return AtsApplicationMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateAtsApplicationMappedStr(str string) AtsApplicationMapped {
+	typ := AtsApplicationMappedTypeStr
+
+	return AtsApplicationMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateAtsApplicationMappedNumber(number float64) AtsApplicationMapped {
+	typ := AtsApplicationMappedTypeNumber
+
+	return AtsApplicationMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateAtsApplicationMappedBoolean(boolean bool) AtsApplicationMapped {
+	typ := AtsApplicationMappedTypeBoolean
+
+	return AtsApplicationMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateAtsApplicationMappedArrayOfAtsApplication5(arrayOfAtsApplication5 []AtsApplication5) AtsApplicationMapped {
+	typ := AtsApplicationMappedTypeArrayOfAtsApplication5
+
+	return AtsApplicationMapped{
+		ArrayOfAtsApplication5: arrayOfAtsApplication5,
+		Type:                   typ,
+	}
+}
+
+func (u *AtsApplicationMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = AtsApplicationMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = AtsApplicationMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = AtsApplicationMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = AtsApplicationMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = AtsApplicationMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfAtsApplication5 []AtsApplication5 = []AtsApplication5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfAtsApplication5, "", true, nil); err == nil {
+		u.ArrayOfAtsApplication5 = arrayOfAtsApplication5
+		u.Type = AtsApplicationMappedTypeArrayOfAtsApplication5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for AtsApplicationMapped", string(data))
+}
+
+func (u AtsApplicationMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfAtsApplication5 != nil {
+		return utils.MarshalJSON(u.ArrayOfAtsApplication5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type AtsApplicationMapped: all fields are null")
+}
 
 type AtsApplicationStatus string
 
@@ -73,9 +343,11 @@ type AtsApplication struct {
 	HiredAt *time.Time `json:"hired_at,omitempty"`
 	ID      *string    `json:"id,omitempty"`
 	// The ID of the job being applied to (an AtsJob ID)
-	JobID    *string       `json:"job_id,omitempty"`
-	Metadata []AtsMetadata `json:"metadata,omitempty"`
-	Offers   []AtsOffer    `json:"offers,omitempty"`
+	JobID *string `json:"job_id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *AtsApplicationMapped `json:"mapped,omitempty"`
+	Metadata []AtsMetadata         `json:"metadata,omitempty"`
+	Offers   []AtsOffer            `json:"offers,omitempty"`
 	// The integration's original status.  Mostly used to have your customers chose the application status/stage so that your software can trigger an event.
 	OriginalStatus *string `json:"original_status,omitempty"`
 	// The provider's secondary/sub status, when distinct from original_status (e.g. UKG Ready hiring_stage)
@@ -152,6 +424,13 @@ func (a *AtsApplication) GetJobID() *string {
 		return nil
 	}
 	return a.JobID
+}
+
+func (a *AtsApplication) GetMapped() *AtsApplicationMapped {
+	if a == nil {
+		return nil
+	}
+	return a.Mapped
 }
 
 func (a *AtsApplication) GetMetadata() []AtsMetadata {

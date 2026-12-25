@@ -36,3 +36,4 @@ value := operations.PatchPropertyWorkorderQueryParamFieldsID
 | `PatchPropertyWorkorderQueryParamFieldsCostAmount`       | cost_amount                                              |
 | `PatchPropertyWorkorderQueryParamFieldsMetadata`         | metadata                                                 |
 | `PatchPropertyWorkorderQueryParamFieldsRaw`              | raw                                                      |
+| `PatchPropertyWorkorderQueryParamFieldsMapped`           | mapped                                                   |

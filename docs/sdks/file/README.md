@@ -45,7 +45,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-22T04:25:39.825Z"),
             Dpi: unifiedgosdk.Pointer[float64](300.0),
             Height: unifiedgosdk.Pointer[float64](5400.0),
-            ID: unifiedgosdk.Pointer("9f1560e5-a5e1-4eb2-babc-3da4a15da8ca"),
+            ID: unifiedgosdk.Pointer("87424a71-167d-461f-beb0-6af944f18665"),
             Metadata: []shared.PrintingMetadata{},
             MimeType: unifiedgosdk.Pointer("image/jpeg"),
             Name: unifiedgosdk.Pointer("blond-ecliptic.jpg"),
@@ -62,7 +62,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingFile != nil {
-        // handle response
+        switch res.PrintingFile.Mapped.Type {
+            case shared.PrintingFileMappedTypeMapOfAny:
+                // res.PrintingFile.Mapped.MapOfAny is populated
+            case shared.PrintingFileMappedTypeStr:
+                // res.PrintingFile.Mapped.Str is populated
+            case shared.PrintingFileMappedTypeNumber:
+                // res.PrintingFile.Mapped.Number is populated
+            case shared.PrintingFileMappedTypeBoolean:
+                // res.PrintingFile.Mapped.Boolean is populated
+            case shared.PrintingFileMappedTypeArrayOfPrintingFile5:
+                // res.PrintingFile.Mapped.ArrayOfPrintingFile5 is populated
+        }
+
     }
 }
 ```
@@ -117,7 +129,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("851fa6d0-3617-4731-9a6e-f77a06a1ef96"),
+            ID: unifiedgosdk.Pointer("2e9fcd74-c3bf-4960-8c1f-ed2d37c16bfc"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -126,7 +138,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-23T01:38:48.635Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-23T07:56:58.501Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },
@@ -136,7 +148,19 @@ func main() {
         log.Fatal(err)
     }
     if res.StorageFile != nil {
-        // handle response
+        switch res.StorageFile.Mapped.Type {
+            case shared.StorageFileMappedTypeMapOfAny:
+                // res.StorageFile.Mapped.MapOfAny is populated
+            case shared.StorageFileMappedTypeStr:
+                // res.StorageFile.Mapped.Str is populated
+            case shared.StorageFileMappedTypeNumber:
+                // res.StorageFile.Mapped.Number is populated
+            case shared.StorageFileMappedTypeBoolean:
+                // res.StorageFile.Mapped.Boolean is populated
+            case shared.StorageFileMappedTypeArrayOfStorageFile5:
+                // res.StorageFile.Mapped.ArrayOfStorageFile5 is populated
+        }
+
     }
 }
 ```
@@ -174,6 +198,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -191,7 +216,19 @@ func main() {
         log.Fatal(err)
     }
     if res.PrintingFile != nil {
-        // handle response
+        switch res.PrintingFile.Mapped.Type {
+            case shared.PrintingFileMappedTypeMapOfAny:
+                // res.PrintingFile.Mapped.MapOfAny is populated
+            case shared.PrintingFileMappedTypeStr:
+                // res.PrintingFile.Mapped.Str is populated
+            case shared.PrintingFileMappedTypeNumber:
+                // res.PrintingFile.Mapped.Number is populated
+            case shared.PrintingFileMappedTypeBoolean:
+                // res.PrintingFile.Mapped.Boolean is populated
+            case shared.PrintingFileMappedTypeArrayOfPrintingFile5:
+                // res.PrintingFile.Mapped.ArrayOfPrintingFile5 is populated
+        }
+
     }
 }
 ```
@@ -229,6 +266,7 @@ import(
 	unifiedgosdk "github.com/unified-to/unified-go-sdk"
 	"github.com/unified-to/unified-go-sdk/pkg/models/operations"
 	"log"
+	"github.com/unified-to/unified-go-sdk/pkg/models/shared"
 )
 
 func main() {
@@ -246,7 +284,19 @@ func main() {
         log.Fatal(err)
     }
     if res.StorageFile != nil {
-        // handle response
+        switch res.StorageFile.Mapped.Type {
+            case shared.StorageFileMappedTypeMapOfAny:
+                // res.StorageFile.Mapped.MapOfAny is populated
+            case shared.StorageFileMappedTypeStr:
+                // res.StorageFile.Mapped.Str is populated
+            case shared.StorageFileMappedTypeNumber:
+                // res.StorageFile.Mapped.Number is populated
+            case shared.StorageFileMappedTypeBoolean:
+                // res.StorageFile.Mapped.Boolean is populated
+            case shared.StorageFileMappedTypeArrayOfStorageFile5:
+                // res.StorageFile.Mapped.ArrayOfStorageFile5 is populated
+        }
+
     }
 }
 ```
@@ -409,7 +459,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("8c86fea2-e2ff-4cf8-84ac-98feeeab2f32"),
+            ID: unifiedgosdk.Pointer("70d31f2c-f0ab-4972-b387-7be81ab3e1ea"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -418,7 +468,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-23T01:38:48.637Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-23T07:56:58.503Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },
@@ -429,7 +479,19 @@ func main() {
         log.Fatal(err)
     }
     if res.StorageFile != nil {
-        // handle response
+        switch res.StorageFile.Mapped.Type {
+            case shared.StorageFileMappedTypeMapOfAny:
+                // res.StorageFile.Mapped.MapOfAny is populated
+            case shared.StorageFileMappedTypeStr:
+                // res.StorageFile.Mapped.Str is populated
+            case shared.StorageFileMappedTypeNumber:
+                // res.StorageFile.Mapped.Number is populated
+            case shared.StorageFileMappedTypeBoolean:
+                // res.StorageFile.Mapped.Boolean is populated
+            case shared.StorageFileMappedTypeArrayOfStorageFile5:
+                // res.StorageFile.Mapped.ArrayOfStorageFile5 is populated
+        }
+
     }
 }
 ```
@@ -539,7 +601,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Debilito cimentarius virgo acidus thymbra."),
             DownloadURL: unifiedgosdk.Pointer("https://messy-clamp.net/"),
             Hash: unifiedgosdk.Pointer("9d88dda7bc0acaa8472fdef2307f94a1fc355cef"),
-            ID: unifiedgosdk.Pointer("8c86fea2-e2ff-4cf8-84ac-98feeeab2f32"),
+            ID: unifiedgosdk.Pointer("70d31f2c-f0ab-4972-b387-7be81ab3e1ea"),
             Metadata: []shared.StorageMetadata{},
             MimeType: unifiedgosdk.Pointer("application/pdf"),
             Name: unifiedgosdk.Pointer("joshingly.pdf"),
@@ -548,7 +610,7 @@ func main() {
                 "derelinquo",
             },
             Type: shared.StorageFileTypeFolder.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-23T01:38:48.637Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-23T07:56:58.503Z"),
             Version: unifiedgosdk.Pointer("1"),
             WebURL: unifiedgosdk.Pointer("https://likable-widow.org/"),
         },
@@ -559,7 +621,19 @@ func main() {
         log.Fatal(err)
     }
     if res.StorageFile != nil {
-        // handle response
+        switch res.StorageFile.Mapped.Type {
+            case shared.StorageFileMappedTypeMapOfAny:
+                // res.StorageFile.Mapped.MapOfAny is populated
+            case shared.StorageFileMappedTypeStr:
+                // res.StorageFile.Mapped.Str is populated
+            case shared.StorageFileMappedTypeNumber:
+                // res.StorageFile.Mapped.Number is populated
+            case shared.StorageFileMappedTypeBoolean:
+                // res.StorageFile.Mapped.Boolean is populated
+            case shared.StorageFileMappedTypeArrayOfStorageFile5:
+                // res.StorageFile.Mapped.ArrayOfStorageFile5 is populated
+        }
+
     }
 }
 ```

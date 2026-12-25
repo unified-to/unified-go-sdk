@@ -29,3 +29,4 @@ value := operations.GetPlmBomlineQueryParamFieldsID
 | `GetPlmBomlineQueryParamFieldsExpiresAt`            | expires_at                                          |
 | `GetPlmBomlineQueryParamFieldsNotes`                | notes                                               |
 | `GetPlmBomlineQueryParamFieldsRaw`                  | raw                                                 |
+| `GetPlmBomlineQueryParamFieldsMapped`               | mapped                                              |

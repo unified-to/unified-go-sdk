@@ -21,3 +21,4 @@ value := operations.CreateGenaiDecisionQueryParamFieldsModelID
 | `CreateGenaiDecisionQueryParamFieldsAnswers`    | answers                                         |
 | `CreateGenaiDecisionQueryParamFieldsTokensUsed` | tokens_used                                     |
 | `CreateGenaiDecisionQueryParamFieldsRaw`        | raw                                             |
+| `CreateGenaiDecisionQueryParamFieldsMapped`     | mapped                                          |

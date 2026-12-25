@@ -38,6 +38,7 @@ const (
 	CreateVerificationRequestQueryParamFieldsResponseSource            CreateVerificationRequestQueryParamFields = "response_source"
 	CreateVerificationRequestQueryParamFieldsMetadata                  CreateVerificationRequestQueryParamFields = "metadata"
 	CreateVerificationRequestQueryParamFieldsRaw                       CreateVerificationRequestQueryParamFields = "raw"
+	CreateVerificationRequestQueryParamFieldsMapped                    CreateVerificationRequestQueryParamFields = "mapped"
 )
 
 func (e CreateVerificationRequestQueryParamFields) ToPointer() *CreateVerificationRequestQueryParamFields {
@@ -73,6 +74,7 @@ func CreateVerificationRequestQueryParamFieldsValues() []CreateVerificationReque
 		CreateVerificationRequestQueryParamFieldsResponseSource,
 		CreateVerificationRequestQueryParamFieldsMetadata,
 		CreateVerificationRequestQueryParamFieldsRaw,
+		CreateVerificationRequestQueryParamFieldsMapped,
 	}
 }
 func (e *CreateVerificationRequestQueryParamFields) UnmarshalJSON(data []byte) error {
@@ -132,6 +134,8 @@ func (e *CreateVerificationRequestQueryParamFields) UnmarshalJSON(data []byte) e
 	case "metadata":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		*e = CreateVerificationRequestQueryParamFields(v)
 		return nil
 	default:

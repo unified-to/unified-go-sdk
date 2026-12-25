@@ -25,3 +25,4 @@ value := operations.GetPlmCategoryQueryParamFieldsID
 | `GetPlmCategoryQueryParamFieldsParentID`    | parent_id                                   |
 | `GetPlmCategoryQueryParamFieldsMetadata`    | metadata                                    |
 | `GetPlmCategoryQueryParamFieldsRaw`         | raw                                         |
+| `GetPlmCategoryQueryParamFieldsMapped`      | mapped                                      |

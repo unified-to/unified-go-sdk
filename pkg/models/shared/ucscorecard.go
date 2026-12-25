@@ -3,16 +3,288 @@
 package shared
 
 import (
+	"errors"
+	"fmt"
 	"github.com/unified-to/unified-go-sdk/pkg/utils"
 	"time"
 )
 
+type UcScorecard1 struct {
+}
+
+func (u UcScorecard1) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UcScorecard1) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+// #region class-body-ucscorecard1
+// #endregion class-body-ucscorecard1
+
+type UcScorecard5Type string
+
+const (
+	UcScorecard5TypeUcScorecard1 UcScorecard5Type = "UcScorecard_1"
+	UcScorecard5TypeStr          UcScorecard5Type = "str"
+	UcScorecard5TypeNumber       UcScorecard5Type = "number"
+	UcScorecard5TypeBoolean      UcScorecard5Type = "boolean"
+)
+
+type UcScorecard5 struct {
+	UcScorecard1 *UcScorecard1 `queryParam:"inline" union:"member"`
+	Str          *string       `queryParam:"inline" union:"member"`
+	Number       *float64      `queryParam:"inline" union:"member"`
+	Boolean      *bool         `queryParam:"inline" union:"member"`
+
+	Type UcScorecard5Type
+}
+
+func CreateUcScorecard5UcScorecard1(ucScorecard1 UcScorecard1) UcScorecard5 {
+	typ := UcScorecard5TypeUcScorecard1
+
+	return UcScorecard5{
+		UcScorecard1: &ucScorecard1,
+		Type:         typ,
+	}
+}
+
+func CreateUcScorecard5Str(str string) UcScorecard5 {
+	typ := UcScorecard5TypeStr
+
+	return UcScorecard5{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcScorecard5Number(number float64) UcScorecard5 {
+	typ := UcScorecard5TypeNumber
+
+	return UcScorecard5{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcScorecard5Boolean(boolean bool) UcScorecard5 {
+	typ := UcScorecard5TypeBoolean
+
+	return UcScorecard5{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func (u *UcScorecard5) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcScorecard5{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var ucScorecard1 UcScorecard1 = UcScorecard1{}
+	if err := utils.UnmarshalJSON(data, &ucScorecard1, "", true, nil); err == nil {
+		u.UcScorecard1 = &ucScorecard1
+		u.Type = UcScorecard5TypeUcScorecard1
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcScorecard5TypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcScorecard5TypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcScorecard5TypeBoolean
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcScorecard5", string(data))
+}
+
+func (u UcScorecard5) MarshalJSON() ([]byte, error) {
+	if u.UcScorecard1 != nil {
+		return utils.MarshalJSON(u.UcScorecard1, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcScorecard5: all fields are null")
+}
+
+type UcScorecardMappedType string
+
+const (
+	UcScorecardMappedTypeMapOfAny            UcScorecardMappedType = "mapOfAny"
+	UcScorecardMappedTypeStr                 UcScorecardMappedType = "str"
+	UcScorecardMappedTypeNumber              UcScorecardMappedType = "number"
+	UcScorecardMappedTypeBoolean             UcScorecardMappedType = "boolean"
+	UcScorecardMappedTypeArrayOfUcScorecard5 UcScorecardMappedType = "arrayOfUcScorecard5"
+)
+
+// UcScorecardMapped - Values from this connection's saved field mappings, keyed by the mapping's name
+type UcScorecardMapped struct {
+	MapOfAny            map[string]any `queryParam:"inline" union:"member"`
+	Str                 *string        `queryParam:"inline" union:"member"`
+	Number              *float64       `queryParam:"inline" union:"member"`
+	Boolean             *bool          `queryParam:"inline" union:"member"`
+	ArrayOfUcScorecard5 []UcScorecard5 `queryParam:"inline" union:"member"`
+
+	Type UcScorecardMappedType
+}
+
+func CreateUcScorecardMappedMapOfAny(mapOfAny map[string]any) UcScorecardMapped {
+	typ := UcScorecardMappedTypeMapOfAny
+
+	return UcScorecardMapped{
+		MapOfAny: mapOfAny,
+		Type:     typ,
+	}
+}
+
+func CreateUcScorecardMappedStr(str string) UcScorecardMapped {
+	typ := UcScorecardMappedTypeStr
+
+	return UcScorecardMapped{
+		Str:  &str,
+		Type: typ,
+	}
+}
+
+func CreateUcScorecardMappedNumber(number float64) UcScorecardMapped {
+	typ := UcScorecardMappedTypeNumber
+
+	return UcScorecardMapped{
+		Number: &number,
+		Type:   typ,
+	}
+}
+
+func CreateUcScorecardMappedBoolean(boolean bool) UcScorecardMapped {
+	typ := UcScorecardMappedTypeBoolean
+
+	return UcScorecardMapped{
+		Boolean: &boolean,
+		Type:    typ,
+	}
+}
+
+func CreateUcScorecardMappedArrayOfUcScorecard5(arrayOfUcScorecard5 []UcScorecard5) UcScorecardMapped {
+	typ := UcScorecardMappedTypeArrayOfUcScorecard5
+
+	return UcScorecardMapped{
+		ArrayOfUcScorecard5: arrayOfUcScorecard5,
+		Type:                typ,
+	}
+}
+
+func (u *UcScorecardMapped) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = UcScorecardMapped{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var mapOfAny map[string]any = map[string]any{}
+	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
+		u.MapOfAny = mapOfAny
+		u.Type = UcScorecardMappedTypeMapOfAny
+		return nil
+	}
+
+	var str string = ""
+	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
+		u.Str = &str
+		u.Type = UcScorecardMappedTypeStr
+		return nil
+	}
+
+	var number float64 = float64(0)
+	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
+		u.Number = &number
+		u.Type = UcScorecardMappedTypeNumber
+		return nil
+	}
+
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		u.Boolean = &boolean
+		u.Type = UcScorecardMappedTypeBoolean
+		return nil
+	}
+
+	var arrayOfUcScorecard5 []UcScorecard5 = []UcScorecard5{}
+	if err := utils.UnmarshalJSON(data, &arrayOfUcScorecard5, "", true, nil); err == nil {
+		u.ArrayOfUcScorecard5 = arrayOfUcScorecard5
+		u.Type = UcScorecardMappedTypeArrayOfUcScorecard5
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UcScorecardMapped", string(data))
+}
+
+func (u UcScorecardMapped) MarshalJSON() ([]byte, error) {
+	if u.MapOfAny != nil {
+		return utils.MarshalJSON(u.MapOfAny, "", true)
+	}
+
+	if u.Str != nil {
+		return utils.MarshalJSON(u.Str, "", true)
+	}
+
+	if u.Number != nil {
+		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
+	}
+
+	if u.ArrayOfUcScorecard5 != nil {
+		return utils.MarshalJSON(u.ArrayOfUcScorecard5, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type UcScorecardMapped: all fields are null")
+}
+
 type UcScorecard struct {
 	CallID *string `json:"call_id,omitempty"`
 	// (ISO-8601 / YYYY-MM-DDTHH:MM:SSZ format)
-	CreatedAt *time.Time   `json:"created_at,omitempty"`
-	ID        *string      `json:"id,omitempty"`
-	Metadata  []UcMetadata `json:"metadata,omitempty"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	ID        *string    `json:"id,omitempty"`
+	// Values from this connection's saved field mappings, keyed by the mapping's name
+	Mapped   *UcScorecardMapped `json:"mapped,omitempty"`
+	Metadata []UcMetadata       `json:"metadata,omitempty"`
 	// name of the scorecard template that was filled in
 	Name      *string               `json:"name,omitempty"`
 	Questions []UcScorecardQuestion `json:"questions,omitempty"`
@@ -60,6 +332,13 @@ func (u *UcScorecard) GetID() *string {
 		return nil
 	}
 	return u.ID
+}
+
+func (u *UcScorecard) GetMapped() *UcScorecardMapped {
+	if u == nil {
+		return nil
+	}
+	return u.Mapped
 }
 
 func (u *UcScorecard) GetMetadata() []UcMetadata {

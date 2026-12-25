@@ -43,6 +43,7 @@ const (
 	CreateAtsCandidateQueryParamFieldsIsPrivate          CreateAtsCandidateQueryParamFields = "is_private"
 	CreateAtsCandidateQueryParamFieldsHasDoNotContact    CreateAtsCandidateQueryParamFields = "has_do_not_contact"
 	CreateAtsCandidateQueryParamFieldsRaw                CreateAtsCandidateQueryParamFields = "raw"
+	CreateAtsCandidateQueryParamFieldsMapped             CreateAtsCandidateQueryParamFields = "mapped"
 	CreateAtsCandidateQueryParamFieldsUnifiedPersonIds   CreateAtsCandidateQueryParamFields = "__unified_person_ids"
 )
 
@@ -84,6 +85,7 @@ func CreateAtsCandidateQueryParamFieldsValues() []CreateAtsCandidateQueryParamFi
 		CreateAtsCandidateQueryParamFieldsIsPrivate,
 		CreateAtsCandidateQueryParamFieldsHasDoNotContact,
 		CreateAtsCandidateQueryParamFieldsRaw,
+		CreateAtsCandidateQueryParamFieldsMapped,
 		CreateAtsCandidateQueryParamFieldsUnifiedPersonIds,
 	}
 }
@@ -154,6 +156,8 @@ func (e *CreateAtsCandidateQueryParamFields) UnmarshalJSON(data []byte) error {
 	case "has_do_not_contact":
 		fallthrough
 	case "raw":
+		fallthrough
+	case "mapped":
 		fallthrough
 	case "__unified_person_ids":
 		*e = CreateAtsCandidateQueryParamFields(v)

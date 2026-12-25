@@ -41,3 +41,4 @@ value := operations.PatchVerificationRequestQueryParamFieldsID
 | `PatchVerificationRequestQueryParamFieldsResponseSource`            | response_source                                                     |
 | `PatchVerificationRequestQueryParamFieldsMetadata`                  | metadata                                                            |
 | `PatchVerificationRequestQueryParamFieldsRaw`                       | raw                                                                 |
+| `PatchVerificationRequestQueryParamFieldsMapped`                    | mapped                                                              |
