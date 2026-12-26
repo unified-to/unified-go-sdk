@@ -308,6 +308,7 @@ type UnifiedTo struct {
 	Apicall              *Apicall
 	Connection           *Connection
 	Environment          *Environment
+	Fieldmapping         *Fieldmapping
 	Integration          *Integration
 	Auth                 *Auth
 	Login                *Login
@@ -394,10 +395,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *UnifiedTo {
 	sdk := &UnifiedTo{
-		SDKVersion: "0.39.55",
+		SDKVersion: "0.39.56",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.39.55 2.973.9 1.0 github.com/unified-to/unified-go-sdk",
-			SDKVersion:        "0.39.55",
+			UserAgent:         "speakeasy-sdk/go 0.39.56 2.973.9 1.0 github.com/unified-to/unified-go-sdk",
+			SDKVersion:        "0.39.56",
 			GenVersion:        "2.973.9",
 			OpenAPIDocVersion: "1.0",
 			ServerList:        ServerList,
@@ -671,6 +672,7 @@ func New(opts ...SDKOption) *UnifiedTo {
 	sdk.Apicall = newApicall(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Connection = newConnection(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Environment = newEnvironment(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Fieldmapping = newFieldmapping(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Integration = newIntegration(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Auth = newAuth(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Login = newLogin(sdk, sdk.sdkConfiguration, sdk.hooks)

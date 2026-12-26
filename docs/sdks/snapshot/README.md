@@ -40,13 +40,13 @@ func main() {
     res, err := s.Snapshot.CreateComputeSnapshot(ctx, operations.CreateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("c310bbd8-58a1-44cd-a832-e3f12dab858b"),
+            ID: unifiedgosdk.Pointer("1948e0f6-fb41-4e12-b74f-6dd9c9654fbd"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.372Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-28T12:19:16.252Z"),
         },
         ConnectionID: "<id>",
     })
@@ -240,13 +240,13 @@ func main() {
     res, err := s.Snapshot.PatchComputeSnapshot(ctx, operations.PatchComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6"),
+            ID: unifiedgosdk.Pointer("ff9b2cbc-fafc-4cc6-9141-c55e8d783050"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.377Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-28T12:19:16.257Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -374,13 +374,13 @@ func main() {
     res, err := s.Snapshot.UpdateComputeSnapshot(ctx, operations.UpdateComputeSnapshotRequest{
         ComputeSnapshot: shared.ComputeSnapshot{
             CreatedAt: types.MustNewTimeFromString("2021-09-24T14:40:06.110Z"),
-            ID: unifiedgosdk.Pointer("c99b50fe-e2ba-48e5-9d8a-e40bfcdc67c6"),
+            ID: unifiedgosdk.Pointer("ff9b2cbc-fafc-4cc6-9141-c55e8d783050"),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("snap-cito"),
             SizeMb: unifiedgosdk.Pointer[float64](169984.0),
             Status: shared.ComputeSnapshotStatusDeleting.ToPointer(),
             Type: shared.ComputeSnapshotTypeDisk.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-27T15:50:33.377Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-28T12:19:16.257Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

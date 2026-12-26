@@ -66,7 +66,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("edb0d2e3-0423-41cd-a625-31ad3cf590e1"),
+			ID:                  unifiedgosdk.Pointer("9e54d191-652e-4a95-9463-c6c6e23cf30d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -79,7 +79,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-23T09:45:13.028Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-23T15:36:13.964Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -1551,6 +1551,15 @@ func main() {
 * [ListFhirPatients](docs/sdks/fhir/README.md#listfhirpatients) - Search Patient resources
 * [ListFhirPractitioners](docs/sdks/fhir/README.md#listfhirpractitioners) - Search Practitioner resources
 * [ListFhirProcedures](docs/sdks/fhir/README.md#listfhirprocedures) - Search Procedure resources
+
+### [Fieldmapping](docs/sdks/fieldmapping/README.md)
+
+* [CreateUnifiedFieldmapping](docs/sdks/fieldmapping/README.md#createunifiedfieldmapping) - Create field mappings for an integration and object
+* [GetUnifiedFieldmapping](docs/sdks/fieldmapping/README.md#getunifiedfieldmapping) - Retrieve field mappings
+* [ListUnifiedFieldmappings](docs/sdks/fieldmapping/README.md#listunifiedfieldmappings) - List field mappings
+* [PatchUnifiedFieldmapping](docs/sdks/fieldmapping/README.md#patchunifiedfieldmapping) - Update field mappings
+* [RemoveUnifiedFieldmapping](docs/sdks/fieldmapping/README.md#removeunifiedfieldmapping) - Remove field mappings
+* [UpdateUnifiedFieldmapping](docs/sdks/fieldmapping/README.md#updateunifiedfieldmapping) - Update field mappings
 
 ### [File](docs/sdks/file/README.md)
 
@@ -3391,11 +3400,13 @@ func main() {
 * [CreateUnifiedConnection](docs/sdks/unified/README.md#createunifiedconnection) - Create connection
 * [CreateUnifiedConnectionReauth](docs/sdks/unified/README.md#createunifiedconnectionreauth) - Create a re-authorization token for a connection
 * [CreateUnifiedEnvironment](docs/sdks/unified/README.md#createunifiedenvironment) - Create new environments
+* [CreateUnifiedFieldmapping](docs/sdks/unified/README.md#createunifiedfieldmapping) - Create field mappings for an integration and object
 * [CreateUnifiedSecretsmanager](docs/sdks/unified/README.md#createunifiedsecretsmanager) - Create secrets manager
 * [CreateUnifiedWebhook](docs/sdks/unified/README.md#createunifiedwebhook) - Create webhook subscription
 * [CreateUnifiedWorkspaceintegration](docs/sdks/unified/README.md#createunifiedworkspaceintegration) - Create workspace integration
 * [GetUnifiedApicall](docs/sdks/unified/README.md#getunifiedapicall) - Retrieve specific API Call by its ID
 * [GetUnifiedConnection](docs/sdks/unified/README.md#getunifiedconnection) - Retrieve connection
+* [GetUnifiedFieldmapping](docs/sdks/unified/README.md#getunifiedfieldmapping) - Retrieve field mappings
 * [GetUnifiedIntegrationAuth](docs/sdks/unified/README.md#getunifiedintegrationauth) - Authorize or re-authorize a connection
 * [GetUnifiedIssue](docs/sdks/unified/README.md#getunifiedissue) - Retrieve support issue
 * [GetUnifiedPerson](docs/sdks/unified/README.md#getunifiedperson) - Retrieve a person by ID
@@ -3406,6 +3417,7 @@ func main() {
 * [ListUnifiedApicallusages](docs/sdks/unified/README.md#listunifiedapicallusages) - Returns API call usage
 * [ListUnifiedConnections](docs/sdks/unified/README.md#listunifiedconnections) - List all connections
 * [ListUnifiedEnvironments](docs/sdks/unified/README.md#listunifiedenvironments) - Returns all environments
+* [ListUnifiedFieldmappings](docs/sdks/unified/README.md#listunifiedfieldmappings) - List field mappings
 * [ListUnifiedIntegrationWorkspaces](docs/sdks/unified/README.md#listunifiedintegrationworkspaces) - Returns all activated integrations in a workspace
 * [ListUnifiedIntegrations](docs/sdks/unified/README.md#listunifiedintegrations) - Returns all integrations
 * [ListUnifiedIssues](docs/sdks/unified/README.md#listunifiedissues) - List support issues
@@ -3417,6 +3429,7 @@ func main() {
 * [ListUnifiedWebhooks](docs/sdks/unified/README.md#listunifiedwebhooks) - Returns all registered webhooks
 * [ListUnifiedWorkspaceintegrations](docs/sdks/unified/README.md#listunifiedworkspaceintegrations) - List workspace integrations
 * [PatchUnifiedConnection](docs/sdks/unified/README.md#patchunifiedconnection) - Update connection
+* [PatchUnifiedFieldmapping](docs/sdks/unified/README.md#patchunifiedfieldmapping) - Update field mappings
 * [PatchUnifiedSecretsmanager](docs/sdks/unified/README.md#patchunifiedsecretsmanager) - Update secrets manager
 * [PatchUnifiedWebhook](docs/sdks/unified/README.md#patchunifiedwebhook) - Update webhook subscription
 * [PatchUnifiedWebhookResume](docs/sdks/unified/README.md#patchunifiedwebhookresume) - Resume an unhealthy webhook subscription
@@ -3424,11 +3437,13 @@ func main() {
 * [PatchUnifiedWorkspaceintegration](docs/sdks/unified/README.md#patchunifiedworkspaceintegration) - Update workspace integration
 * [RemoveUnifiedConnection](docs/sdks/unified/README.md#removeunifiedconnection) - Remove connection
 * [RemoveUnifiedEnvironment](docs/sdks/unified/README.md#removeunifiedenvironment) - Remove an environment
+* [RemoveUnifiedFieldmapping](docs/sdks/unified/README.md#removeunifiedfieldmapping) - Remove field mappings
 * [RemoveUnifiedPerson](docs/sdks/unified/README.md#removeunifiedperson) - Erase email addresses from the unified persons
 * [RemoveUnifiedSecretsmanager](docs/sdks/unified/README.md#removeunifiedsecretsmanager) - Remove secrets manager
 * [RemoveUnifiedWebhook](docs/sdks/unified/README.md#removeunifiedwebhook) - Remove webhook subscription
 * [RemoveUnifiedWorkspaceintegration](docs/sdks/unified/README.md#removeunifiedworkspaceintegration) - Remove workspace integration
 * [UpdateUnifiedConnection](docs/sdks/unified/README.md#updateunifiedconnection) - Update connection
+* [UpdateUnifiedFieldmapping](docs/sdks/unified/README.md#updateunifiedfieldmapping) - Update field mappings
 * [UpdateUnifiedSecretsmanager](docs/sdks/unified/README.md#updateunifiedsecretsmanager) - Update secrets manager
 * [UpdateUnifiedWebhook](docs/sdks/unified/README.md#updateunifiedwebhook) - Update webhook subscription
 * [UpdateUnifiedWebhookResume](docs/sdks/unified/README.md#updateunifiedwebhookresume) - Resume an unhealthy webhook subscription
@@ -3610,7 +3625,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("edb0d2e3-0423-41cd-a625-31ad3cf590e1"),
+			ID:                  unifiedgosdk.Pointer("9e54d191-652e-4a95-9463-c6c6e23cf30d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3623,7 +3638,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-23T09:45:13.028Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-23T15:36:13.964Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3684,7 +3699,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("edb0d2e3-0423-41cd-a625-31ad3cf590e1"),
+			ID:                  unifiedgosdk.Pointer("9e54d191-652e-4a95-9463-c6c6e23cf30d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3697,7 +3712,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-23T09:45:13.028Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-23T15:36:13.964Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3753,7 +3768,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("edb0d2e3-0423-41cd-a625-31ad3cf590e1"),
+			ID:                  unifiedgosdk.Pointer("9e54d191-652e-4a95-9463-c6c6e23cf30d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3766,7 +3781,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-23T09:45:13.028Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-23T15:36:13.964Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3865,7 +3880,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("edb0d2e3-0423-41cd-a625-31ad3cf590e1"),
+			ID:                  unifiedgosdk.Pointer("9e54d191-652e-4a95-9463-c6c6e23cf30d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3878,7 +3893,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-23T09:45:13.028Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-23T15:36:13.964Z"),
 		},
 		ConnectionID: "<id>",
 	})
@@ -3939,7 +3954,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("edb0d2e3-0423-41cd-a625-31ad3cf590e1"),
+			ID:                  unifiedgosdk.Pointer("9e54d191-652e-4a95-9463-c6c6e23cf30d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -3952,7 +3967,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-23T09:45:13.028Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-23T15:36:13.964Z"),
 		},
 		ConnectionID: "<id>",
 	}, operations.WithRetries(
@@ -4027,7 +4042,7 @@ func main() {
 			Currency:            unifiedgosdk.Pointer("CAD"),
 			CustomerDefinedCode: unifiedgosdk.Pointer("6170"),
 			Description:         unifiedgosdk.Pointer("Comedo vilitas harum cupiditate animus quo iste."),
-			ID:                  unifiedgosdk.Pointer("edb0d2e3-0423-41cd-a625-31ad3cf590e1"),
+			ID:                  unifiedgosdk.Pointer("9e54d191-652e-4a95-9463-c6c6e23cf30d"),
 			IsPayable:           unifiedgosdk.Pointer(false),
 			Metadata:            []shared.AccountingMetadata{},
 			Name:                unifiedgosdk.Pointer("Savings Account"),
@@ -4040,7 +4055,7 @@ func main() {
 				},
 			},
 			Type:      shared.TypeAccountsReceivable.ToPointer(),
-			UpdatedAt: types.MustNewTimeFromString("2023-08-23T09:45:13.028Z"),
+			UpdatedAt: types.MustNewTimeFromString("2023-08-23T15:36:13.964Z"),
 		},
 		ConnectionID: "<id>",
 	})

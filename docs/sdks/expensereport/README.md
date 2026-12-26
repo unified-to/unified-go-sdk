@@ -39,16 +39,16 @@ func main() {
 
     res, err := s.Expensereport.CreateAccountingExpensereport(ctx, operations.CreateAccountingExpensereportRequest{
         AccountingExpensereport: shared.AccountingExpensereport{
-            ApprovedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.244Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.511Z"),
             Attachments: []shared.AccountingAttachment{},
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("ER-31240"),
-            ID: unifiedgosdk.Pointer("7d56c9d0-70e6-4ffa-9755-1c6dec9834a0"),
+            ID: unifiedgosdk.Pointer("662f409d-7f14-4c56-9d05-f0b921d45be2"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("7c8e56ac-c5e2-419f-a616-68d995eedb51"),
+                    ID: unifiedgosdk.Pointer("81303814-aaec-488e-aaec-66b42800f1cb"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](39.9),
@@ -56,7 +56,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("9ff990c9-dcc8-4eff-8423-1ecc7382b7d6"),
+                    ID: unifiedgosdk.Pointer("2cb2cd17-784e-4286-8e95-067ebe2ba052"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     Notes: unifiedgosdk.Pointer("Aliquam soluta omnis dolor."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -65,7 +65,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("6a137304-7506-42ca-a00b-06e3843be33b"),
+                    ID: unifiedgosdk.Pointer("e43158d6-10be-451c-965b-6d65be81b7b4"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     Notes: unifiedgosdk.Pointer("Altus caveo capio."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -74,7 +74,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("69dd2c72-542a-4eae-89f6-49139edf1943"),
+                    ID: unifiedgosdk.Pointer("11434547-17b5-4bfc-bb34-7e112bd436fb"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](445.27),
@@ -86,11 +86,11 @@ func main() {
             Name: unifiedgosdk.Pointer("Jamil Christiansen - October expenses"),
             PostedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             ReimbursedAmount: unifiedgosdk.Pointer[float64](908.46),
-            ReimbursedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.244Z"),
+            ReimbursedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.511Z"),
             Status: shared.AccountingExpensereportStatusPaid.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](908.46),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.244Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.511Z"),
         },
         ConnectionID: "<id>",
     })
@@ -283,16 +283,16 @@ func main() {
 
     res, err := s.Expensereport.PatchAccountingExpensereport(ctx, operations.PatchAccountingExpensereportRequest{
         AccountingExpensereport: shared.AccountingExpensereport{
-            ApprovedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.246Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.513Z"),
             Attachments: []shared.AccountingAttachment{},
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("ER-31240"),
-            ID: unifiedgosdk.Pointer("bda82b7f-6f8d-4e9f-94d9-bf3001d445d0"),
+            ID: unifiedgosdk.Pointer("ae474925-3950-4082-b758-93f57f49d2ee"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("f6b9911a-67ce-4626-bc41-1275cbabf19c"),
+                    ID: unifiedgosdk.Pointer("b0ccd4d9-9f2a-4d26-b44a-9eb588157c15"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](39.9),
@@ -300,7 +300,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("9f9b8983-ccad-4125-942e-84cffcb73ec3"),
+                    ID: unifiedgosdk.Pointer("7701048e-f88f-4690-95dc-29621578553a"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     Notes: unifiedgosdk.Pointer("Aliquam soluta omnis dolor."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -309,7 +309,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("2a52903f-8b0b-45a1-b043-5f0c678a77a0"),
+                    ID: unifiedgosdk.Pointer("48be7f32-3682-4c2c-9089-abd525d59b24"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     Notes: unifiedgosdk.Pointer("Altus caveo capio."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -318,7 +318,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("270d9dfe-3cf5-4fdc-9715-66e13abf912e"),
+                    ID: unifiedgosdk.Pointer("d35262a4-f0bb-4b6e-b065-091f390ad559"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](445.27),
@@ -330,11 +330,11 @@ func main() {
             Name: unifiedgosdk.Pointer("Jamil Christiansen - October expenses"),
             PostedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             ReimbursedAmount: unifiedgosdk.Pointer[float64](908.46),
-            ReimbursedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.246Z"),
+            ReimbursedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.513Z"),
             Status: shared.AccountingExpensereportStatusPaid.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](908.46),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.246Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.513Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -461,16 +461,16 @@ func main() {
 
     res, err := s.Expensereport.UpdateAccountingExpensereport(ctx, operations.UpdateAccountingExpensereportRequest{
         AccountingExpensereport: shared.AccountingExpensereport{
-            ApprovedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.246Z"),
+            ApprovedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.513Z"),
             Attachments: []shared.AccountingAttachment{},
             CategoryIds: []string{},
             CreatedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             Currency: unifiedgosdk.Pointer("GBP"),
             ExternalNumber: unifiedgosdk.Pointer("ER-31240"),
-            ID: unifiedgosdk.Pointer("bda82b7f-6f8d-4e9f-94d9-bf3001d445d0"),
+            ID: unifiedgosdk.Pointer("ae474925-3950-4082-b758-93f57f49d2ee"),
             Lineitems: []shared.AccountingLineitem{
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("f6b9911a-67ce-4626-bc41-1275cbabf19c"),
+                    ID: unifiedgosdk.Pointer("b0ccd4d9-9f2a-4d26-b44a-9eb588157c15"),
                     ItemName: unifiedgosdk.Pointer("Conference ticket"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](39.9),
@@ -478,7 +478,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("9f9b8983-ccad-4125-942e-84cffcb73ec3"),
+                    ID: unifiedgosdk.Pointer("7701048e-f88f-4690-95dc-29621578553a"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     Notes: unifiedgosdk.Pointer("Aliquam soluta omnis dolor."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -487,7 +487,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("2a52903f-8b0b-45a1-b043-5f0c678a77a0"),
+                    ID: unifiedgosdk.Pointer("48be7f32-3682-4c2c-9089-abd525d59b24"),
                     ItemName: unifiedgosdk.Pointer("Client dinner"),
                     Notes: unifiedgosdk.Pointer("Altus caveo capio."),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
@@ -496,7 +496,7 @@ func main() {
                     UnitQuantity: unifiedgosdk.Pointer[float64](1.0),
                 },
                 shared.AccountingLineitem{
-                    ID: unifiedgosdk.Pointer("270d9dfe-3cf5-4fdc-9715-66e13abf912e"),
+                    ID: unifiedgosdk.Pointer("d35262a4-f0bb-4b6e-b065-091f390ad559"),
                     ItemName: unifiedgosdk.Pointer("Flight"),
                     TaxAmount: unifiedgosdk.Pointer[float64](0.0),
                     TotalAmount: unifiedgosdk.Pointer[float64](445.27),
@@ -508,11 +508,11 @@ func main() {
             Name: unifiedgosdk.Pointer("Jamil Christiansen - October expenses"),
             PostedAt: types.MustNewTimeFromString("2020-05-29T02:04:59.078Z"),
             ReimbursedAmount: unifiedgosdk.Pointer[float64](908.46),
-            ReimbursedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.246Z"),
+            ReimbursedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.513Z"),
             Status: shared.AccountingExpensereportStatusPaid.ToPointer(),
             TaxAmount: unifiedgosdk.Pointer[float64](0.0),
             TotalAmount: unifiedgosdk.Pointer[float64](908.46),
-            UpdatedAt: types.MustNewTimeFromString("2021-04-28T12:31:56.246Z"),
+            UpdatedAt: types.MustNewTimeFromString("2021-04-28T15:44:17.513Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

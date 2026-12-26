@@ -46,7 +46,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("754b5982-bfdd-4b38-9897-c23ef92c6030"),
+            ID: unifiedgosdk.Pointer("d6429405-e56c-4af4-979a-ed95fa0d1295"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -106,7 +106,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-23T10:32:49.662Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-23T17:41:58.723Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -121,7 +121,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-25T06:49:58.274Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-25T14:18:37.903Z"),
         },
         ConnectionID: "<id>",
     })
@@ -321,7 +321,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("f5483f38-9775-4c7b-8370-7b8a76208834"),
+            ID: unifiedgosdk.Pointer("0bda5c6a-86e1-42f5-a238-b0feab13b1ab"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -381,7 +381,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-23T10:32:49.665Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-23T17:41:58.726Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -396,7 +396,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-25T06:49:58.277Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-25T14:18:37.906Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -530,7 +530,7 @@ func main() {
             Description: unifiedgosdk.Pointer("Adflicto despecto suppellex socius cresco."),
             Difficulty: unifiedgosdk.Pointer("Beginner"),
             DurationMinutes: unifiedgosdk.Pointer[float64](19.0),
-            ID: unifiedgosdk.Pointer("f5483f38-9775-4c7b-8370-7b8a76208834"),
+            ID: unifiedgosdk.Pointer("0bda5c6a-86e1-42f5-a238-b0feab13b1ab"),
             Instructors: []shared.LmsReference{},
             IsActive: unifiedgosdk.Pointer(true),
             Languages: []string{
@@ -590,7 +590,7 @@ func main() {
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("laboriosam"),
             ProviderName: unifiedgosdk.Pointer("Mraz - Keeling"),
-            PublishedAt: types.MustNewTimeFromString("2022-09-23T10:32:49.665Z"),
+            PublishedAt: types.MustNewTimeFromString("2022-09-23T17:41:58.726Z"),
             ShortDescription: unifiedgosdk.Pointer("Videlicet pauci."),
             Skills: []string{
                 "soleo",
@@ -605,7 +605,7 @@ func main() {
             Tags: []string{
                 "audio",
             },
-            UpdatedAt: types.MustNewTimeFromString("2022-10-25T06:49:58.277Z"),
+            UpdatedAt: types.MustNewTimeFromString("2022-10-25T14:18:37.906Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -40,12 +40,12 @@ func main() {
     res, err := s.Domain.CreateComputeDomain(ctx, operations.CreateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("4fbca816-bc1d-4632-943d-eeafadbf9e82"),
+            ID: unifiedgosdk.Pointer("c045a4a3-cd41-4dca-a363-dc58834e5914"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.223Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-11T06:22:26.054Z"),
         },
         ConnectionID: "<id>",
     })
@@ -239,12 +239,12 @@ func main() {
     res, err := s.Domain.PatchComputeDomain(ctx, operations.PatchComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("5a86ca40-a5e6-4c92-bec2-fde2d949305d"),
+            ID: unifiedgosdk.Pointer("ef39d7ca-1048-4332-afba-27a5391c882d"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.225Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-11T06:22:26.056Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -372,12 +372,12 @@ func main() {
     res, err := s.Domain.UpdateComputeDomain(ctx, operations.UpdateComputeDomainRequest{
         ComputeDomain: shared.ComputeDomain{
             CreatedAt: types.MustNewTimeFromString("2019-11-22T16:38:26.009Z"),
-            ID: unifiedgosdk.Pointer("5a86ca40-a5e6-4c92-bec2-fde2d949305d"),
+            ID: unifiedgosdk.Pointer("ef39d7ca-1048-4332-afba-27a5391c882d"),
             IsPrimary: unifiedgosdk.Pointer(false),
             Metadata: []shared.ComputeMetadata{},
             Name: unifiedgosdk.Pointer("steel-hovercraft.humiliating-lender.com"),
             Status: shared.ComputeDomainStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-10T17:13:39.225Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-11T06:22:26.056Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

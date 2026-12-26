@@ -80,7 +80,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("8c387fc2-cc29-4cc2-835a-6e20b14293b5"),
+            ID: unifiedgosdk.Pointer("0e4110ee-0db5-4404-8598-ecedce10971c"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -96,7 +96,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.647Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-25T15:21:49.245Z"),
         },
         ConnectionID: "<id>",
     })
@@ -178,7 +178,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-07-16T04:00:25.853Z"),
             DocumentURL: unifiedgosdk.Pointer("https://noxious-abacus.biz/"),
             Filename: unifiedgosdk.Pointer("quip.eot"),
-            ID: unifiedgosdk.Pointer("9983cf14-b24f-4de8-9395-f593cb392e32"),
+            ID: unifiedgosdk.Pointer("9c14b0fb-8229-40ca-b75d-a0d62ee4cbdf"),
             IsAiGenerated: unifiedgosdk.Pointer(false),
             IsDraft: unifiedgosdk.Pointer(false),
             Metadata: []shared.HealthcareMetadata{},
@@ -186,7 +186,7 @@ func main() {
             Name: unifiedgosdk.Pointer("History and physical"),
             Status: shared.HealthcareDocumentStatusSuperseded.ToPointer(),
             Type: shared.HealthcareDocumentTypeConsultationNote.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-01-24T14:18:20.676Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-01-25T00:31:26.207Z"),
         },
         ConnectionID: "<id>",
     })
@@ -289,15 +289,15 @@ func main() {
                 },
             },
             CreatedAt: types.MustNewTimeFromString("2022-12-06T21:34:04.293Z"),
-            ID: unifiedgosdk.Pointer("a3a4529c-20da-47f8-8626-80ae1166ae03"),
+            ID: unifiedgosdk.Pointer("0d1b448a-213e-4d70-b55b-6dda374159a0"),
             Interpretation: shared.InterpretationCriticalHigh.ToPointer(),
-            IssuedAt: types.MustNewTimeFromString("2025-06-21T03:19:17.239Z"),
+            IssuedAt: types.MustNewTimeFromString("2025-06-21T17:44:59.555Z"),
             Metadata: []shared.HealthcareMetadata{},
             Name: unifiedgosdk.Pointer("Blood pressure panel"),
-            ObservedAt: types.MustNewTimeFromString("2025-02-24T18:13:55.016Z"),
+            ObservedAt: types.MustNewTimeFromString("2025-02-25T06:50:58.003Z"),
             Status: shared.HealthcareObservationStatusCorrected.ToPointer(),
             Type: shared.HealthcareObservationTypeVitalSigns.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-05-18T12:20:20.607Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-05-19T07:55:26.000Z"),
         },
         ConnectionID: "<id>",
     })
@@ -375,7 +375,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-23"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-24"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -398,7 +398,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("7baa0a81-26bb-4da8-a466-aa439dc8e5ac"),
+            ID: unifiedgosdk.Pointer("6ef5668e-8dcc-4679-b275-3cfc91640c04"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -418,7 +418,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-22T19:03:43.362Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-23T16:40:04.373Z"),
         },
         ConnectionID: "<id>",
     })
@@ -2621,7 +2621,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("b01d3f0f-ddf4-4be9-a7e8-3fb1443f14c6"),
+            ID: unifiedgosdk.Pointer("89d2c6bf-9b1b-4aee-a76d-fd2b6b12a700"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -2637,7 +2637,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.656Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-25T15:21:49.254Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2716,7 +2716,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-23"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-24"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -2739,7 +2739,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("2d07d5af-b902-42d0-a79b-2d702f81aa53"),
+            ID: unifiedgosdk.Pointer("1fd8143f-3ca9-4878-a909-9f579b784877"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -2759,7 +2759,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-22T19:03:43.379Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-23T16:40:04.386Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2889,7 +2889,7 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2023-04-11T08:16:20.874Z"),
             Description: unifiedgosdk.Pointer("cubicularis caput viriliter"),
             EndAt: types.MustNewTimeFromString("2023-12-12T13:04:41.451Z"),
-            ID: unifiedgosdk.Pointer("b01d3f0f-ddf4-4be9-a7e8-3fb1443f14c6"),
+            ID: unifiedgosdk.Pointer("89d2c6bf-9b1b-4aee-a76d-fd2b6b12a700"),
             IsVirtual: unifiedgosdk.Pointer(true),
             MeetingURL: unifiedgosdk.Pointer("https://cautious-cannon.com/"),
             Metadata: []shared.HealthcareMetadata{},
@@ -2905,7 +2905,7 @@ func main() {
             SlotIds: []string{},
             StartAt: types.MustNewTimeFromString("2023-12-12T12:34:41.451Z"),
             Status: shared.HealthcareAppointmentStatusBooked.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2026-11-24T16:51:46.656Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-11-25T15:21:49.254Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -2984,7 +2984,7 @@ func main() {
                 PostalCode: unifiedgosdk.Pointer("99263-6004"),
                 Region: unifiedgosdk.Pointer("New Jersey"),
             },
-            Birthdate: unifiedgosdk.Pointer("1942-01-23"),
+            Birthdate: unifiedgosdk.Pointer("1942-01-24"),
             Contacts: []shared.HealthcarePatientContact{
                 shared.HealthcarePatientContact{
                     Emails: []shared.HealthcareEmail{},
@@ -3007,7 +3007,7 @@ func main() {
             },
             FirstName: unifiedgosdk.Pointer("Monroe"),
             Gender: shared.HealthcarePatientGenderFemale.ToPointer(),
-            ID: unifiedgosdk.Pointer("2d07d5af-b902-42d0-a79b-2d702f81aa53"),
+            ID: unifiedgosdk.Pointer("1fd8143f-3ca9-4878-a909-9f579b784877"),
             Identifiers: []shared.HealthcareIdentifier{
                 shared.HealthcareIdentifier{
                     Type: shared.HealthcareIdentifierTypeMrn.ToPointer(),
@@ -3027,7 +3027,7 @@ func main() {
                     Type: shared.HealthcareTelephoneTypeMobile.ToPointer(),
                 },
             },
-            UpdatedAt: types.MustNewTimeFromString("2026-08-22T19:03:43.379Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-08-23T16:40:04.386Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
