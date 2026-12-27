@@ -39,9 +39,9 @@ func main() {
 
     res, err := s.Pullrequest.CreateRepoPullrequest(ctx, operations.CreateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-09T20:53:14.224Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-10T08:50:06.944Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("41b8b848-27af-42a8-a7ee-cb4fdd7939ab"),
+            ID: unifiedgosdk.Pointer("740fca1f-2256-403b-a542-7ad316f91ebc"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -50,7 +50,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-10T11:40:53.354Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-11T03:33:06.552Z"),
         },
         ConnectionID: "<id>",
     })
@@ -243,9 +243,9 @@ func main() {
 
     res, err := s.Pullrequest.PatchRepoPullrequest(ctx, operations.PatchRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-09T20:53:14.227Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-10T08:50:06.949Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("5b9d16ac-7966-46f2-a65c-8ea97a361783"),
+            ID: unifiedgosdk.Pointer("2653d976-1eb5-4fb9-ac7a-813d21b1ed25"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -254,7 +254,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-10T11:40:53.358Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-11T03:33:06.558Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -381,9 +381,9 @@ func main() {
 
     res, err := s.Pullrequest.UpdateRepoPullrequest(ctx, operations.UpdateRepoPullrequestRequest{
         RepoPullrequest: shared.RepoPullrequest{
-            ClosedAt: types.MustNewTimeFromString("2025-06-09T20:53:14.227Z"),
+            ClosedAt: types.MustNewTimeFromString("2025-06-10T08:50:06.949Z"),
             CreatedAt: types.MustNewTimeFromString("2023-02-27T09:37:13.663Z"),
-            ID: unifiedgosdk.Pointer("5b9d16ac-7966-46f2-a65c-8ea97a361783"),
+            ID: unifiedgosdk.Pointer("2653d976-1eb5-4fb9-ac7a-813d21b1ed25"),
             Labels: []string{
                 "crudelis",
                 "uxor",
@@ -392,7 +392,7 @@ func main() {
             Notes: unifiedgosdk.Pointer("Amet asporto defero coadunatio. Curtus ceno consuasor aggero veritatis suggero adeo creptio tutamen. Aqua delicate adopto derelinquo caritas bibo maiores vulgivagus succurro temporibus."),
             Status: shared.RepoPullrequestStatusApproved.ToPointer(),
             Title: unifiedgosdk.Pointer("compress redundant application"),
-            UpdatedAt: types.MustNewTimeFromString("2026-03-10T11:40:53.358Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-03-11T03:33:06.558Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

@@ -42,7 +42,7 @@ func main() {
     res, err := s.Verification.CreateVerificationRequest(ctx, operations.CreateVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("0105c1d6-5175-476c-af03-86e9c1eba211"),
+            ID: unifiedgosdk.Pointer("08cce0b8-f4a4-42ba-b56c-460116374d17"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -52,7 +52,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T13:50:17.712Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T14:31:58.143Z"),
         },
         ConnectionID: "<id>",
     })
@@ -368,7 +368,7 @@ func main() {
     res, err := s.Verification.PatchVerificationRequest(ctx, operations.PatchVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("b8739597-e346-422e-8be7-7502ac92f146"),
+            ID: unifiedgosdk.Pointer("c65efd14-f876-46dd-8332-c0b716aa01fb"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -378,7 +378,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T13:50:17.712Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T14:31:58.143Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -506,7 +506,7 @@ func main() {
     res, err := s.Verification.UpdateVerificationRequest(ctx, operations.UpdateVerificationRequestRequest{
         VerificationRequest: shared.VerificationRequest{
             CreatedAt: types.MustNewTimeFromString("2023-11-20T08:17:29.950Z"),
-            ID: unifiedgosdk.Pointer("b8739597-e346-422e-8be7-7502ac92f146"),
+            ID: unifiedgosdk.Pointer("c65efd14-f876-46dd-8332-c0b716aa01fb"),
             Metadata: []shared.VerificationMetadata{},
             Parameters: []shared.VerificationParameterInput{},
             ProfileAddresses: []shared.VerificationAddress{},
@@ -516,7 +516,7 @@ func main() {
             ResponseDownloadUrls: []string{},
             ResponseSource: unifiedgosdk.Pointer("Centralized value-added infrastructure"),
             ResponseStatus: shared.VerificationRequestResponseStatusPending.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2023-12-29T13:50:17.712Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-12-29T14:31:58.143Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

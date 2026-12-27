@@ -82,7 +82,7 @@ func main() {
                 },
             },
             HiringManagers: []shared.AtsReference{},
-            ID: unifiedgosdk.Pointer("8e8ad085-614d-4770-8ebb-9b69e034591d"),
+            ID: unifiedgosdk.Pointer("5de44f55-4e24-42dc-8006-eae6bd1bade7"),
             Industry: unifiedgosdk.Pointer("Refined Ceramic Keyboard"),
             LanguageLocale: unifiedgosdk.Pointer("en"),
             Metadata: []shared.AtsMetadata{
@@ -93,7 +93,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("0cfee59e-4a7d-481c-9c69-c48d85b25b5a"),
+                    ID: unifiedgosdk.Pointer("b34f5265-6862-4988-8aae-079128d8dc01"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -108,7 +108,7 @@ func main() {
             Openings: []shared.AtsJobOpening{
                 shared.AtsJobOpening{
                     CloseReason: unifiedgosdk.Pointer("Tolero aequus tamquam inflammatio asporto canis vinitor utrum."),
-                    OpenedAt: types.MustNewTimeFromString("2026-08-05T11:51:48.373Z"),
+                    OpenedAt: types.MustNewTimeFromString("2026-08-06T05:40:57.111Z"),
                     Status: shared.AtsJobOpeningStatusOpen.ToPointer(),
                 },
             },
@@ -122,14 +122,14 @@ func main() {
                         Region: unifiedgosdk.Pointer("Utah"),
                         RegionCode: unifiedgosdk.Pointer("NE"),
                     },
-                    CreatedAt: types.MustNewTimeFromString("2026-10-02T14:11:07.047Z"),
+                    CreatedAt: types.MustNewTimeFromString("2026-10-03T08:54:27.938Z"),
                     Description: unifiedgosdk.Pointer("Sublime."),
-                    ID: unifiedgosdk.Pointer("21609c91-4ad5-4b5c-a15b-5476560f1eba"),
+                    ID: unifiedgosdk.Pointer("b53131fd-74fa-421e-8eb8-03b9e7dafd7f"),
                     IsActive: unifiedgosdk.Pointer(false),
                     Location: unifiedgosdk.Pointer("5699 Purdy Motorway"),
                     Name: unifiedgosdk.Pointer("Legacy Implementation Orchestrator"),
                     PostingURL: unifiedgosdk.Pointer("https://elementary-privilege.com/"),
-                    UpdatedAt: types.MustNewTimeFromString("2026-10-30T07:35:41.652Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2026-10-31T02:44:54.563Z"),
                 },
             },
             PublicJobUrls: []string{
@@ -139,7 +139,7 @@ func main() {
             Questions: []shared.AtsJobQuestion{
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Capitulus."),
-                    ID: unifiedgosdk.Pointer("06b41d98-9893-4894-a08a-e6b4e46baf3a"),
+                    ID: unifiedgosdk.Pointer("3ec34006-5f93-4668-83fc-0dd41b558a8b"),
                     MaxLength: unifiedgosdk.Pointer[float64](214.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -152,7 +152,7 @@ func main() {
                     Type: shared.AtsJobQuestionTypeText,
                 },
                 shared.AtsJobQuestion{
-                    ID: unifiedgosdk.Pointer("f863ab65-f469-4c43-9fa2-69d9036ea87a"),
+                    ID: unifiedgosdk.Pointer("2fa9c9c4-0b29-4c74-a90a-253cac3e81ae"),
                     MaxLength: unifiedgosdk.Pointer[float64](309.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -165,7 +165,7 @@ func main() {
                 },
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Confero trepide."),
-                    ID: unifiedgosdk.Pointer("71216cd3-d188-4df2-aefb-fdb554b20a9f"),
+                    ID: unifiedgosdk.Pointer("5fb0a360-75be-4865-af98-7c36d9a73921"),
                     MaxLength: unifiedgosdk.Pointer[float64](428.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -183,7 +183,7 @@ func main() {
             },
             Status: shared.AtsJobStatusArchived.ToPointer(),
             Summary: unifiedgosdk.Pointer("Contra damno desolo suadeo utrimque cresco aetas turpis."),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-21T14:12:46.826Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-22T06:23:07.350Z"),
         },
         ConnectionID: "<id>",
     })
@@ -258,11 +258,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("8ce05763-8efb-4c5b-b4f3-d30019d2d47e"),
+            ID: unifiedgosdk.Pointer("bcb97229-084b-4855-a8c4-2ad58bfb8062"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-24T01:59:35.175Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-24T09:33:11.149Z"),
         },
         ConnectionID: "<id>",
     })
@@ -614,7 +614,7 @@ func main() {
                 },
             },
             HiringManagers: []shared.AtsReference{},
-            ID: unifiedgosdk.Pointer("ca4748c4-77f6-4123-a3f2-3b7cbc5b1595"),
+            ID: unifiedgosdk.Pointer("7d776ab2-5a58-4492-86f1-e7fbb887df35"),
             Industry: unifiedgosdk.Pointer("Refined Ceramic Keyboard"),
             LanguageLocale: unifiedgosdk.Pointer("en"),
             Metadata: []shared.AtsMetadata{
@@ -625,7 +625,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("23ce103c-09a8-4f82-b41f-0c2c00355cd7"),
+                    ID: unifiedgosdk.Pointer("b5eee0a2-3c65-4bfa-9fa3-3e7d1fae0e9c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -640,7 +640,7 @@ func main() {
             Openings: []shared.AtsJobOpening{
                 shared.AtsJobOpening{
                     CloseReason: unifiedgosdk.Pointer("Tolero aequus tamquam inflammatio asporto canis vinitor utrum."),
-                    OpenedAt: types.MustNewTimeFromString("2026-08-05T11:51:48.392Z"),
+                    OpenedAt: types.MustNewTimeFromString("2026-08-06T05:40:57.131Z"),
                     Status: shared.AtsJobOpeningStatusOpen.ToPointer(),
                 },
             },
@@ -654,14 +654,14 @@ func main() {
                         Region: unifiedgosdk.Pointer("Utah"),
                         RegionCode: unifiedgosdk.Pointer("NE"),
                     },
-                    CreatedAt: types.MustNewTimeFromString("2026-10-02T14:11:07.066Z"),
+                    CreatedAt: types.MustNewTimeFromString("2026-10-03T08:54:27.961Z"),
                     Description: unifiedgosdk.Pointer("Sublime."),
-                    ID: unifiedgosdk.Pointer("d49bf7f2-6cf5-4414-b179-19e4d7fb32ea"),
+                    ID: unifiedgosdk.Pointer("a6efb50f-4d37-49c1-a39f-c0256b9a1a55"),
                     IsActive: unifiedgosdk.Pointer(false),
                     Location: unifiedgosdk.Pointer("5699 Purdy Motorway"),
                     Name: unifiedgosdk.Pointer("Legacy Implementation Orchestrator"),
                     PostingURL: unifiedgosdk.Pointer("https://elementary-privilege.com/"),
-                    UpdatedAt: types.MustNewTimeFromString("2026-10-30T07:35:41.672Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2026-10-31T02:44:54.585Z"),
                 },
             },
             PublicJobUrls: []string{
@@ -671,7 +671,7 @@ func main() {
             Questions: []shared.AtsJobQuestion{
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Capitulus."),
-                    ID: unifiedgosdk.Pointer("b5229ce2-ba6a-405e-96b5-e881f71da68c"),
+                    ID: unifiedgosdk.Pointer("0b7b6682-fcd1-42d8-acd9-d50670df3dd6"),
                     MaxLength: unifiedgosdk.Pointer[float64](214.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -684,7 +684,7 @@ func main() {
                     Type: shared.AtsJobQuestionTypeText,
                 },
                 shared.AtsJobQuestion{
-                    ID: unifiedgosdk.Pointer("8023c02b-56cd-4f59-8392-e018d5103e6b"),
+                    ID: unifiedgosdk.Pointer("e68a4a2e-632f-421f-a892-54a822bfd706"),
                     MaxLength: unifiedgosdk.Pointer[float64](309.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -697,7 +697,7 @@ func main() {
                 },
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Confero trepide."),
-                    ID: unifiedgosdk.Pointer("8d13b92f-df60-49f6-b4d8-72fb9e0f18bc"),
+                    ID: unifiedgosdk.Pointer("ee15fd58-c3e9-4041-ada6-1d37a5b19833"),
                     MaxLength: unifiedgosdk.Pointer[float64](428.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -715,7 +715,7 @@ func main() {
             },
             Status: shared.AtsJobStatusArchived.ToPointer(),
             Summary: unifiedgosdk.Pointer("Contra damno desolo suadeo utrimque cresco aetas turpis."),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-21T14:12:46.843Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-22T06:23:07.369Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -791,11 +791,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("f07fdd38-d828-453e-9bc5-06b4c7709b17"),
+            ID: unifiedgosdk.Pointer("05412102-58c0-4122-b55c-fcb6dc6d7117"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-24T01:59:35.195Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-24T09:33:11.172Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1014,7 +1014,7 @@ func main() {
                 },
             },
             HiringManagers: []shared.AtsReference{},
-            ID: unifiedgosdk.Pointer("ca4748c4-77f6-4123-a3f2-3b7cbc5b1595"),
+            ID: unifiedgosdk.Pointer("7d776ab2-5a58-4492-86f1-e7fbb887df35"),
             Industry: unifiedgosdk.Pointer("Refined Ceramic Keyboard"),
             LanguageLocale: unifiedgosdk.Pointer("en"),
             Metadata: []shared.AtsMetadata{
@@ -1025,7 +1025,7 @@ func main() {
                         },
                     )),
                     Format: shared.AtsMetadataFormatText.ToPointer(),
-                    ID: unifiedgosdk.Pointer("23ce103c-09a8-4f82-b41f-0c2c00355cd7"),
+                    ID: unifiedgosdk.Pointer("b5eee0a2-3c65-4bfa-9fa3-3e7d1fae0e9c"),
                     Namespace: unifiedgosdk.Pointer("custom"),
                     Slug: unifiedgosdk.Pointer("custom_property"),
                     Value: unifiedgosdk.Pointer(shared.CreateAtsMetadataValueStr(
@@ -1040,7 +1040,7 @@ func main() {
             Openings: []shared.AtsJobOpening{
                 shared.AtsJobOpening{
                     CloseReason: unifiedgosdk.Pointer("Tolero aequus tamquam inflammatio asporto canis vinitor utrum."),
-                    OpenedAt: types.MustNewTimeFromString("2026-08-05T11:51:48.392Z"),
+                    OpenedAt: types.MustNewTimeFromString("2026-08-06T05:40:57.131Z"),
                     Status: shared.AtsJobOpeningStatusOpen.ToPointer(),
                 },
             },
@@ -1054,14 +1054,14 @@ func main() {
                         Region: unifiedgosdk.Pointer("Utah"),
                         RegionCode: unifiedgosdk.Pointer("NE"),
                     },
-                    CreatedAt: types.MustNewTimeFromString("2026-10-02T14:11:07.066Z"),
+                    CreatedAt: types.MustNewTimeFromString("2026-10-03T08:54:27.961Z"),
                     Description: unifiedgosdk.Pointer("Sublime."),
-                    ID: unifiedgosdk.Pointer("d49bf7f2-6cf5-4414-b179-19e4d7fb32ea"),
+                    ID: unifiedgosdk.Pointer("a6efb50f-4d37-49c1-a39f-c0256b9a1a55"),
                     IsActive: unifiedgosdk.Pointer(false),
                     Location: unifiedgosdk.Pointer("5699 Purdy Motorway"),
                     Name: unifiedgosdk.Pointer("Legacy Implementation Orchestrator"),
                     PostingURL: unifiedgosdk.Pointer("https://elementary-privilege.com/"),
-                    UpdatedAt: types.MustNewTimeFromString("2026-10-30T07:35:41.672Z"),
+                    UpdatedAt: types.MustNewTimeFromString("2026-10-31T02:44:54.585Z"),
                 },
             },
             PublicJobUrls: []string{
@@ -1071,7 +1071,7 @@ func main() {
             Questions: []shared.AtsJobQuestion{
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Capitulus."),
-                    ID: unifiedgosdk.Pointer("b5229ce2-ba6a-405e-96b5-e881f71da68c"),
+                    ID: unifiedgosdk.Pointer("0b7b6682-fcd1-42d8-acd9-d50670df3dd6"),
                     MaxLength: unifiedgosdk.Pointer[float64](214.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -1084,7 +1084,7 @@ func main() {
                     Type: shared.AtsJobQuestionTypeText,
                 },
                 shared.AtsJobQuestion{
-                    ID: unifiedgosdk.Pointer("8023c02b-56cd-4f59-8392-e018d5103e6b"),
+                    ID: unifiedgosdk.Pointer("e68a4a2e-632f-421f-a892-54a822bfd706"),
                     MaxLength: unifiedgosdk.Pointer[float64](309.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -1097,7 +1097,7 @@ func main() {
                 },
                 shared.AtsJobQuestion{
                     Description: unifiedgosdk.Pointer("Confero trepide."),
-                    ID: unifiedgosdk.Pointer("8d13b92f-df60-49f6-b4d8-72fb9e0f18bc"),
+                    ID: unifiedgosdk.Pointer("ee15fd58-c3e9-4041-ada6-1d37a5b19833"),
                     MaxLength: unifiedgosdk.Pointer[float64](428.0),
                     MinLength: unifiedgosdk.Pointer[float64](1.0),
                     Options: []string{
@@ -1115,7 +1115,7 @@ func main() {
             },
             Status: shared.AtsJobStatusArchived.ToPointer(),
             Summary: unifiedgosdk.Pointer("Contra damno desolo suadeo utrimque cresco aetas turpis."),
-            UpdatedAt: types.MustNewTimeFromString("2026-04-21T14:12:46.843Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-04-22T06:23:07.369Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -1191,11 +1191,11 @@ func main() {
             CreatedAt: types.MustNewTimeFromString("2020-10-28T01:13:19.491Z"),
             Description: unifiedgosdk.Pointer("Bonus vobis creator tabella callide cavus triumphus caveo abbas patria."),
             EmploymentType: shared.HrisJobEmploymentTypeFreelance.ToPointer(),
-            ID: unifiedgosdk.Pointer("f07fdd38-d828-453e-9bc5-06b4c7709b17"),
+            ID: unifiedgosdk.Pointer("05412102-58c0-4122-b55c-fcb6dc6d7117"),
             IsActive: unifiedgosdk.Pointer(false),
             Metadata: []shared.HrisMetadata{},
             Name: unifiedgosdk.Pointer("Customer Security Assistant"),
-            UpdatedAt: types.MustNewTimeFromString("2023-02-24T01:59:35.195Z"),
+            UpdatedAt: types.MustNewTimeFromString("2023-02-24T09:33:11.172Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",

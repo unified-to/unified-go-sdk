@@ -47,7 +47,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("141c0f99-5dfd-405e-9e9a-faeb2aa2cf20"),
+            ID: unifiedgosdk.Pointer("26a30406-d24f-47cb-a0b6-6610c411f43b"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -56,10 +56,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("51102c60-db2f-4192-b8d9-2e2052e51ff0"),
+                    ID: unifiedgosdk.Pointer("e8db59b1-c0f7-497d-a035-f2bd1162de12"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("ebc43b14-1618-4274-8162-d83397eaa8d6"),
+                            ID: unifiedgosdk.Pointer("b7d48198-4dbe-469f-a785-5b4a477e3fd4"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -74,7 +74,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("209b0b11-a940-460b-a90e-492c870742e5"),
+                    ID: unifiedgosdk.Pointer("eb441128-c623-463c-915e-b50943270e25"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -90,7 +90,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-17T16:28:04.752Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-18T02:41:41.260Z"),
         },
         ConnectionID: "<id>",
     })
@@ -163,7 +163,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("1e701975-e01a-4e9a-94a7-d33bbe213cbe"),
+            ID: unifiedgosdk.Pointer("fb6fdeea-fca8-4db9-8922-3b686bbe0ca2"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -180,7 +180,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-02T02:17:24.666Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-02T21:41:26.677Z"),
         },
         ConnectionID: "<id>",
     })
@@ -497,7 +497,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("69244849-2229-45a9-9c3c-47b1adaf7e9d"),
+            ID: unifiedgosdk.Pointer("4c66eb4b-93c1-4d1f-952c-4106c157420c"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -506,10 +506,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("e586f204-f8fd-40a7-b801-2ba335221ecd"),
+                    ID: unifiedgosdk.Pointer("0fc81c82-8770-457e-a3c6-20e0e78623f0"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("a73f9050-a5eb-4e65-a469-4016ffba90fe"),
+                            ID: unifiedgosdk.Pointer("51e2e5a6-3af3-4cec-b39b-3b74f939b404"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -524,7 +524,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("deea8a28-e550-4edb-ac75-58477e34b61e"),
+                    ID: unifiedgosdk.Pointer("c26b64dd-2dd6-40ed-8504-a730d7862631"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -540,7 +540,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-17T16:28:04.757Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-18T02:41:41.266Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -614,7 +614,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("b795cfea-4a85-42a4-b140-12b2b922065d"),
+            ID: unifiedgosdk.Pointer("c96a18a8-59ec-47b5-8741-03d733f3bc3b"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -631,7 +631,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-02T02:17:24.674Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-02T21:41:26.683Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -815,7 +815,7 @@ func main() {
         CommerceCollection: shared.CommerceCollection{
             CreatedAt: types.MustNewTimeFromString("2023-07-14T00:42:54.742Z"),
             Description: unifiedgosdk.Pointer("Ward - Hudson's most advanced Computer technology increases graceful capabilities"),
-            ID: unifiedgosdk.Pointer("69244849-2229-45a9-9c3c-47b1adaf7e9d"),
+            ID: unifiedgosdk.Pointer("4c66eb4b-93c1-4d1f-952c-4106c157420c"),
             IsActive: unifiedgosdk.Pointer(true),
             IsFeatured: unifiedgosdk.Pointer(false),
             IsVisible: unifiedgosdk.Pointer(false),
@@ -824,10 +824,10 @@ func main() {
                 shared.CommerceItemMedia{
                     Alt: unifiedgosdk.Pointer("Armarium amiculum amet defendo."),
                     Height: unifiedgosdk.Pointer[float64](759.0),
-                    ID: unifiedgosdk.Pointer("e586f204-f8fd-40a7-b801-2ba335221ecd"),
+                    ID: unifiedgosdk.Pointer("0fc81c82-8770-457e-a3c6-20e0e78623f0"),
                     Metadata: []shared.CommerceMetadata{
                         shared.CommerceMetadata{
-                            ID: unifiedgosdk.Pointer("a73f9050-a5eb-4e65-a469-4016ffba90fe"),
+                            ID: unifiedgosdk.Pointer("51e2e5a6-3af3-4cec-b39b-3b74f939b404"),
                             Slug: unifiedgosdk.Pointer("cernuus"),
                             Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                                 "torrens",
@@ -842,7 +842,7 @@ func main() {
             },
             Metadata: []shared.CommerceMetadata{
                 shared.CommerceMetadata{
-                    ID: unifiedgosdk.Pointer("deea8a28-e550-4edb-ac75-58477e34b61e"),
+                    ID: unifiedgosdk.Pointer("c26b64dd-2dd6-40ed-8504-a730d7862631"),
                     Slug: unifiedgosdk.Pointer("velit"),
                     Value: unifiedgosdk.Pointer(shared.CreateCommerceMetadataValueStr(
                         "aureus",
@@ -858,7 +858,7 @@ func main() {
                 "comparo",
             },
             Type: shared.CommerceCollectionTypeCollection.ToPointer(),
-            UpdatedAt: types.MustNewTimeFromString("2025-04-17T16:28:04.757Z"),
+            UpdatedAt: types.MustNewTimeFromString("2025-04-18T02:41:41.266Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
@@ -932,7 +932,7 @@ func main() {
         LmsCollection: shared.LmsCollection{
             CreatedAt: types.MustNewTimeFromString("2019-08-19T14:40:29.227Z"),
             Description: unifiedgosdk.Pointer("Defluo."),
-            ID: unifiedgosdk.Pointer("b795cfea-4a85-42a4-b140-12b2b922065d"),
+            ID: unifiedgosdk.Pointer("c96a18a8-59ec-47b5-8741-03d733f3bc3b"),
             IsActive: unifiedgosdk.Pointer(true),
             Media: []shared.LmsMedia{
                 shared.LmsMedia{
@@ -949,7 +949,7 @@ func main() {
             },
             Metadata: []shared.LmsMetadata{},
             Name: unifiedgosdk.Pointer("spargo"),
-            UpdatedAt: types.MustNewTimeFromString("2026-10-02T02:17:24.674Z"),
+            UpdatedAt: types.MustNewTimeFromString("2026-10-02T21:41:26.683Z"),
         },
         ConnectionID: "<id>",
         ID: "<id>",
